@@ -6736,11 +6736,10 @@ hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SO
   the 2026 Cal Cup, where many Northern California clubs play.
 - **The events that published nothing** are listed, not dropped: `data/field-hockey/past-results-missing.json` names
   each (UC Davis 11v11 and 7s, Cal 6s, Bay Area Hawks Cup, Queens of the Turf, Thunderstruck, the SSA Games, USA Gold
-  Cup, Khalsa Cup, 4Goals) with what was looked at, so a reader knows it was looked for and where.
-- **No players.** "Rosters" are the teams each club entered. Youth club players are children, and the field hockey
-  build names only players on the high school rosters it tracks (§17.2; §43's full rosters are volleyball's league
-  teams), so no file holds a player, even where an organizer
-  published rosters (the Cal Cup's Super divisions, the NCFHA sheet, Roseville's pages). The hub says so.
+  Cup (an edition since §45), Khalsa Cup, 4Goals) with what was looked at, so a reader knows it was looked for and where.
+- **No players** (as first built; §45 replaced it the same day). "Rosters" were the teams each club entered, and no file
+  held a player, even where an organizer published rosters (the Cal Cup's Super divisions, the NCFHA sheet,
+  Roseville's pages).
 - **A team is a club's only when a source ties it**: the club's own name on the team, the club's own page, or the
   site's earlier ties (festival-clubs.json). Each edition's `clubNote` says how. Ambiguous names stay untied: "Rush
   Devils" (a RUSH and VCRD squad), HTC teams that do not say which coast, "Lightning" outside California.
@@ -6775,3 +6774,56 @@ the Worker carries none of their 3 MB; on the Worker the loader gives nothing an
 `pnpm fetch-past-results` (`scripts/lib/past-results-editions.ts` lists them, with sources, club ties, placements a
 report gives and the non-competition divisions it skips); the hand-read editions were written from the organizers'
 pages, as DATA-SOURCES §1.16c says.
+
+## 45. Club rosters of high school age and older (field hockey, 2026-12-13)
+
+The owner's decision of 2026-12-13, after §44 shipped with no player in it: "Add all of them, including Roseville's, and
+add Cal Cup 2025. Don't add U10 and U12. Do change the rule so that we can publish club rosters we find in the high
+school age range." It replaces §44.1's "No players" and, for the club results' division pages alone, §17.2's "only
+players on the tracked rosters are named" (as §43 did for volleyball's NCVA team pages).
+
+### 45.1 The rule
+
+- **A club team's roster is listed when it was published** by the event's organizer, a club about its own team, or a
+  report (a newspaper's lineup), and only **in a division of high school age or older**: open, adult (men's, women's,
+  masters', super), U19, U18, U16 and U14. U14 is the youngest, its players in the eighth and ninth grades; the
+  owner's own list took Roseville FHC's U-14 roster and left out its U10 and U12 ones. **U12 and younger never**, and a
+  division that mixes U12 with older players (Roseville's fall league's U12/U14/U16) counts as U12.
+- **A name and a shirt number, nothing else**: the number only where the source prints one (a list's running count is
+  not a number); no grade, class year, school, position, photo or contact. The sheet columns and tabs that hold more
+  (the NCFHA sign-up tab's emails and phone numbers, its positions and availability) are never read. Team staff on a
+  roster page are not players and are not copied.
+- **Names as printed.** A "SURNAME Given" listing (Altius) is put in given-name-first order, its letters unchanged;
+  anything that does not split that way is kept as printed.
+- **No school is matched.** A roster's players are not joined to the tracked high school rosters or to the club ties of
+  §17: the division page is the only page that names them, and the title and description name no player.
+
+### 45.2 The data
+
+`lib/past-results/schema.ts`: a division gains `age` (`PAST_AGES`) and `rosters` (`[{ team, url, players: [{ name,
+number }] }]`, strict); the file check refuses a roster in a division whose age is not in `ROSTER_AGES`, or with no age
+given, or naming a team twice. Each roster links the page it is printed on (an Altius team page, Roseville's page, the
+league's sheet, the report). `tests/past-results-file.test.ts` checks that no player key appears outside a roster and
+that a U12 roster or an extra field is refused.
+
+What was found and added (722 players):
+
+- **Cal Cup 2026**: the Super Men's and Super Women's rosters on Altius, 18 teams.
+- **Cal Cup 2025**, a new edition: Altius's Super Division (M) and (W), games, tables, final standings and 17 rosters;
+  and the women's U19 division as the Gilroy Dispatch reported Infinity's title (its six games, the final over VCRD,
+  and its 16-player lineup). No other 2025 division's results were found: Playbook lists only 2026's seasons.
+- **NCFHA women's spring league 2026**: the sheet's three team tabs, names alone.
+- **USA Gold Cup 2026**, a new edition (it leaves the missing list): Roseville FHC's page for its four teams, their
+  scheduled games (no scores were ever published) and the Open, U-14 and Women rosters. Its U-12 roster is not listed.
+- **Not added**: Roseville FHC's UC Davis 7s rosters (U10 and U12 only) and its fall league's (U8/U10 and a mixed
+  U12/U14/U16 division, and the league is not archived, §44.1).
+
+### 45.3 Pages
+
+- **A division page** ends with h2 Rosters (→ h3 per team, `#roster-<key>`, its name linking its row), each with its
+  player count, its club and the page it is from, and the players in the source's order in two or three columns. The
+  link row above gains "Rosters".
+- **An edition page** counts a division's rosters with its teams and games.
+- **A club page's** section is now "Recent results" (§44.3; the anchor stays `#last-season`): the archive holds two
+  Cal Cups, and each team with a roster links "Roster".
+- **The hub's** "How these results were gathered" and **/about**'s club paragraphs say which players are listed.

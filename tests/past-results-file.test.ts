@@ -21,6 +21,7 @@ import {
   pastTeamsForClub,
   type PastEdition,
 } from '../lib/past-results/past-results';
+import { ROSTER_AGES } from '../lib/past-results/schema';
 import { getClubEvents } from '../lib/players/club-events';
 import { TM_EDITIONS } from '../scripts/lib/past-results-editions';
 import { REPO } from './helpers';
@@ -62,19 +63,40 @@ describe('the files', () => {
     }
   });
 
-  it('name no player: no field holds one', () => {
-    const keys = new Set<string>();
-    const walk = (v: unknown) => {
-      if (Array.isArray(v)) v.forEach(walk);
+  it('name players only in a roster of a division of high school age or older (DESIGN §45)', () => {
+    const outside = new Set<string>();
+    const walk = (v: unknown, inRoster: boolean) => {
+      if (Array.isArray(v)) v.forEach((x) => walk(x, inRoster));
       else if (v && typeof v === 'object') {
         for (const [k, x] of Object.entries(v)) {
-          keys.add(k);
-          walk(x);
+          if (!inRoster) outside.add(k);
+          walk(x, inRoster || k === 'rosters');
         }
       }
     };
-    walk(editions);
-    for (const k of ['players', 'roster', 'rosters', 'player', 'gradYear']) expect(keys.has(k)).toBe(false);
+    walk(editions, false);
+    for (const k of ['players', 'player', 'roster', 'gradYear', 'grade', 'school', 'email', 'phone', 'position']) expect(outside.has(k), k).toBe(false);
+    for (const e of editions) {
+      for (const d of e.divisions) {
+        if (!d.rosters) continue;
+        expect(ROSTER_AGES, `${e.id} ${d.slug}`).toContain(d.age);
+        for (const r of d.rosters) for (const p of r.players) expect(Object.keys(p).sort()).toEqual(['name', 'number']);
+      }
+    }
+  });
+
+  it('refuse a roster in a U12 division, in one with no age, or with more than a name and a number', () => {
+    const file = structuredClone(editions.find((x) => x.id === 'usa-gold-cup-2026')!);
+    const u12 = file.divisions.find((d) => d.age === 'u12')!;
+    expect(u12.rosters).toBeUndefined();
+    u12.rosters = [{ team: u12.teams[0].key, url: 'https://example.com/', players: [{ name: 'A Player', number: null }] }];
+    expect(() => loadPastEdition(file)).toThrow(/age u12/);
+    delete u12.age;
+    expect(() => loadPastEdition(file)).toThrow(/age not given/);
+    const extra = structuredClone(editions.find((x) => x.id === 'usa-gold-cup-2026')!);
+    const open = extra.divisions.find((d) => d.age === 'open')!;
+    (open.rosters![0].players[0] as Record<string, unknown>).gradYear = 2030;
+    expect(() => loadPastEdition(extra)).toThrow();
   });
 });
 
@@ -134,7 +156,11 @@ describe('the joins', () => {
           relation: 'this',
         });
       }
-      if (e.next.calendarId) expect(pastEditionForCalendarEvent(e.next.calendarId)?.relation).toBe('previous');
+      if (e.next.calendarId) {
+        // The calendar entry the edition leads to is the next edition's: its own results once archived, else this one's.
+        const next = editions.find((x) => x.calendarId === e.next.calendarId);
+        expect(pastEditionForCalendarEvent(e.next.calendarId)?.relation).toBe(next ? 'this' : 'previous');
+      }
       if (e.next.href) expect(pastEditionForPage(e.next.href)?.id).toBe(e.id);
     }
     expect(pastEditionForCalendarEvent('roseville-league-fall-2026')).toBeNull();
@@ -176,6 +202,38 @@ describe('what a reader relies on', () => {
         row.team,
       ).toBe(row.gf);
     }
+  });
+
+  it('the rosters: Cal Cup’s Super divisions both years, the NCFHA league, Roseville FHC’s Gold Cup teams but its U12', () => {
+    const count = (id: string) =>
+      editions
+        .find((x) => x.id === id)!
+        .divisions.map((d) => [d.slug, (d.rosters ?? []).length, (d.rosters ?? []).reduce((n, r) => n + r.players.length, 0)]);
+    expect(count('cal-cup-2025')).toEqual([
+      ['super-division-m', 8, 148],
+      ['super-division-w', 9, 163],
+      ['u19-women', 1, 16],
+    ]);
+    expect(count('cal-cup-2026').filter(([, n]) => n !== 0)).toEqual([
+      ['super-womens', 10, 166],
+      ['super-mens', 8, 148],
+    ]);
+    expect(count('ncfha-womens-league-2026')).toEqual([['women', 3, 48]]);
+    expect(count('usa-gold-cup-2026')).toEqual([
+      ['open', 1, 11],
+      ['u-12', 0, 0],
+      ['u-14', 1, 11],
+      ['women', 1, 11],
+    ]);
+  });
+
+  it('two editions of the Cal Cup, the older leading to the newer', () => {
+    const cal = editions.filter((e) => e.series === 'cal-cup').map((e) => [e.id, e.next.calendarId]);
+    expect(cal).toEqual([
+      ['cal-cup-2025', 'cal-cup-2026'],
+      ['cal-cup-2026', 'cal-cup-2027'],
+    ]);
+    expect(pastEditionForCalendarEvent('cal-cup-2027')?.edition.id).toBe('cal-cup-2026');
   });
 
   it('the missing list names events, not editions the archive has, each with the pages read', () => {

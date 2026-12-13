@@ -396,6 +396,11 @@ A hand-read edition (a Northern California tournament's organizer page, a league
 `lib/past-results/schema.ts` directly; DATA-SOURCES §1.16c lists the sources. `pnpm test` validates every file and its
 joins to the clubs and the club calendar.
 
+**Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published
+them, a name and a shirt number each, and only in a division whose `age` is U14 or older (open, adult, U19, U18, U16,
+U14). The file check refuses a roster in a U12 or younger division, or in one with no age given; never add a grade,
+school, position or contact.
+
 ### The weekly volleyball roster check
 
 `.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 2b) re-reads

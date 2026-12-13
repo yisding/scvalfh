@@ -1,0 +1,3217 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-13",
+  "clubNote": "A team is tied to a club when it carries one of the club’s names: Bulldogs, Khalsa (San Jose Khalsa), Infinity, HTC CA, VCRD, and Knights, which the Gilroy Dispatch places in San Marcos.",
+  "divisions": [
+    {
+      "age": "adult",
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Kings FHC",
+              "seed": null,
+              "team": "kings-fhc"
+            },
+            {
+              "label": "Khalsa",
+              "seed": null,
+              "team": "khalsa"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "2",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HFS",
+              "seed": null,
+              "team": "hfs"
+            },
+            {
+              "label": "Manquehue (CHI)",
+              "seed": null,
+              "team": "manquehue-chi"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "LA United",
+              "seed": null,
+              "team": "la-united"
+            },
+            {
+              "label": "Bulldogs",
+              "seed": null,
+              "team": "bulldogs"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wolves U21",
+              "seed": null,
+              "team": "wolves-u21"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HFS",
+              "seed": null,
+              "team": "hfs"
+            },
+            {
+              "label": "Kings FHC",
+              "seed": null,
+              "team": "kings-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Manquehue (CHI)",
+              "seed": null,
+              "team": "manquehue-chi"
+            },
+            {
+              "label": "Khalsa",
+              "seed": null,
+              "team": "khalsa"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "7",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wolves U21",
+              "seed": null,
+              "team": "wolves-u21"
+            },
+            {
+              "label": "LA United",
+              "seed": null,
+              "team": "la-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            },
+            {
+              "label": "Bulldogs",
+              "seed": null,
+              "team": "bulldogs"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "9",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Kings FHC",
+              "seed": null,
+              "team": "kings-fhc"
+            },
+            {
+              "label": "Manquehue (CHI)",
+              "seed": null,
+              "team": "manquehue-chi"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "10",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Khalsa",
+              "seed": null,
+              "team": "khalsa"
+            },
+            {
+              "label": "HFS",
+              "seed": null,
+              "team": "hfs"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "11",
+          "pool": "Pool B",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "LA United",
+              "seed": null,
+              "team": "la-united"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "12",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Bulldogs",
+              "seed": null,
+              "team": "bulldogs"
+            },
+            {
+              "label": "Wolves U21",
+              "seed": null,
+              "team": "wolves-u21"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "5th–8th place, game 1",
+          "number": "13",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HFS",
+              "seed": null,
+              "team": "hfs"
+            },
+            {
+              "label": "Wolves U21",
+              "seed": null,
+              "team": "wolves-u21"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "5th–8th place, game 2",
+          "number": "14",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Manquehue (CHI)",
+              "seed": null,
+              "team": "manquehue-chi"
+            },
+            {
+              "label": "LA United",
+              "seed": null,
+              "team": "la-united"
+            }
+          ],
+          "stage": "placement",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Semi-final 1",
+          "number": "15",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Kings FHC",
+              "seed": null,
+              "team": "kings-fhc"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Semi-final 2",
+          "number": "16",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Bulldogs",
+              "seed": null,
+              "team": "bulldogs"
+            },
+            {
+              "label": "Khalsa",
+              "seed": null,
+              "team": "khalsa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "7th-place game",
+          "number": "17",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wolves U21",
+              "seed": null,
+              "team": "wolves-u21"
+            },
+            {
+              "label": "Manquehue (CHI)",
+              "seed": null,
+              "team": "manquehue-chi"
+            }
+          ],
+          "stage": "placement",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "5th-place game",
+          "number": "18",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HFS",
+              "seed": null,
+              "team": "hfs"
+            },
+            {
+              "label": "LA United",
+              "seed": null,
+              "team": "la-united"
+            }
+          ],
+          "stage": "placement",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "3rd-place game",
+          "number": "19",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            },
+            {
+              "label": "Bulldogs",
+              "seed": null,
+              "team": "bulldogs"
+            }
+          ],
+          "stage": "placement",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Final",
+          "number": "20",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Kings FHC",
+              "seed": null,
+              "team": "kings-fhc"
+            },
+            {
+              "label": "Khalsa",
+              "seed": null,
+              "team": "khalsa"
+            }
+          ],
+          "stage": "final",
+          "time": "14:40",
+          "winner": 0
+        }
+      ],
+      "name": "Super Division (M)",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "kings-fhc"
+        },
+        {
+          "place": 2,
+          "team": "khalsa"
+        },
+        {
+          "place": 3,
+          "team": "bulldogs"
+        },
+        {
+          "place": 4,
+          "team": "mexico"
+        },
+        {
+          "place": 5,
+          "team": "la-united"
+        },
+        {
+          "place": 6,
+          "team": "hfs"
+        },
+        {
+          "place": 7,
+          "team": "wolves-u21"
+        },
+        {
+          "place": 8,
+          "team": "manquehue-chi"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "kings-fhc",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "khalsa",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": null,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hfs",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": null,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "manquehue-chi",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": null,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "bulldogs",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "mexico",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "la-united",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wolves-u21",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Jon GINOLFI",
+              "number": 1
+            },
+            {
+              "name": "Kevin BARBER",
+              "number": 2
+            },
+            {
+              "name": "Jonathan BRETHERTON",
+              "number": 3
+            },
+            {
+              "name": "Scheldon SCHOUTEN",
+              "number": 4
+            },
+            {
+              "name": "Patrick HARRIS",
+              "number": 5
+            },
+            {
+              "name": "Binh HOANG",
+              "number": 6
+            },
+            {
+              "name": "Tommy HOANG",
+              "number": 7
+            },
+            {
+              "name": "Ian SCALLY",
+              "number": 9
+            },
+            {
+              "name": "Alberto MONTILLA",
+              "number": 10
+            },
+            {
+              "name": "Albert BÉLTRAN",
+              "number": 11
+            },
+            {
+              "name": "Ajai DHADWAL",
+              "number": 12
+            },
+            {
+              "name": "Henzor MOTTA",
+              "number": 13
+            },
+            {
+              "name": "Aki KAEPELLER",
+              "number": 14
+            },
+            {
+              "name": "Brendan CREED",
+              "number": 15
+            },
+            {
+              "name": "Dylan MARTIN",
+              "number": 16
+            },
+            {
+              "name": "Trent WARREN",
+              "number": 17
+            },
+            {
+              "name": "Lucas PLOCHY",
+              "number": 18
+            },
+            {
+              "name": "Lasse NOBEREIT",
+              "number": 19
+            },
+            {
+              "name": "Lars ZJIDERVELD",
+              "number": 20
+            }
+          ],
+          "team": "bulldogs",
+          "url": "https://calcup.altiusrt.com/teams/144"
+        },
+        {
+          "players": [
+            {
+              "name": "Francisco AGUILAR MONTOYA",
+              "number": 2
+            },
+            {
+              "name": "Roop DHILLON",
+              "number": 4
+            },
+            {
+              "name": "Bhavdeep DHALIWAL",
+              "number": 5
+            },
+            {
+              "name": "Avjot BUTTAR",
+              "number": 6
+            },
+            {
+              "name": "Gurkirat BANWAIT",
+              "number": 9
+            },
+            {
+              "name": "Cesar GARCIA",
+              "number": 13
+            },
+            {
+              "name": "Yamil EMILIO MENDEZ FALCON",
+              "number": 14
+            },
+            {
+              "name": "Jason GARRETT",
+              "number": 16
+            },
+            {
+              "name": "Sam CABRAL",
+              "number": 19
+            },
+            {
+              "name": "Nicholson JUDE",
+              "number": 20
+            },
+            {
+              "name": "Marc BOLTÓ",
+              "number": 21
+            },
+            {
+              "name": "Sean DAVIS",
+              "number": 23
+            },
+            {
+              "name": "Karlo DIAZ",
+              "number": 24
+            },
+            {
+              "name": "Antonio SANZ",
+              "number": 25
+            },
+            {
+              "name": "Jason WELLINGS",
+              "number": 32
+            },
+            {
+              "name": "Mike BARMINSKI",
+              "number": 321
+            }
+          ],
+          "team": "hfs",
+          "url": "https://calcup.altiusrt.com/teams/141"
+        },
+        {
+          "players": [
+            {
+              "name": "Amar SINGH",
+              "number": 1
+            },
+            {
+              "name": "Kam SIDHU",
+              "number": 5
+            },
+            {
+              "name": "Manveer JHAMAT",
+              "number": 6
+            },
+            {
+              "name": "Sander GROENHEIJDE",
+              "number": 8
+            },
+            {
+              "name": "Kabir SINGH",
+              "number": 9
+            },
+            {
+              "name": "Maansarovar SIDHU",
+              "number": 10
+            },
+            {
+              "name": "Gerrit FARREN",
+              "number": 12
+            },
+            {
+              "name": "Jaime GOLDEN",
+              "number": 14
+            },
+            {
+              "name": "Gerald CUTONE",
+              "number": 15
+            },
+            {
+              "name": "Agam SIDHU",
+              "number": 16
+            },
+            {
+              "name": "Ramandeep SANDHU",
+              "number": 17
+            },
+            {
+              "name": "Michael MENDOZA",
+              "number": 18
+            },
+            {
+              "name": "van den IJSSEL Rick",
+              "number": 19
+            },
+            {
+              "name": "Christian DEANGELIS",
+              "number": 21
+            },
+            {
+              "name": "Jyothswaroop SIDHU",
+              "number": 24
+            },
+            {
+              "name": "Craig HALEY",
+              "number": 27
+            },
+            {
+              "name": "Angad DHAMI",
+              "number": 28
+            },
+            {
+              "name": "Robin THIND",
+              "number": 30
+            },
+            {
+              "name": "Asavir KALLA",
+              "number": 34
+            },
+            {
+              "name": "Val DEBOUCHE",
+              "number": 44
+            }
+          ],
+          "team": "khalsa",
+          "url": "https://calcup.altiusrt.com/teams/140"
+        },
+        {
+          "players": [
+            {
+              "name": "Tobias REYNOLDS-COTTERILL",
+              "number": 0
+            },
+            {
+              "name": "Lovepreet SINGH",
+              "number": 1
+            },
+            {
+              "name": "Jaiveer SINGH",
+              "number": 2
+            },
+            {
+              "name": "Namit MANGAT",
+              "number": 3
+            },
+            {
+              "name": "Joppe STAPPENBELT",
+              "number": 4
+            },
+            {
+              "name": "Gursewak SOHAL",
+              "number": 5
+            },
+            {
+              "name": "Tanvir KANG",
+              "number": 7
+            },
+            {
+              "name": "Tom CARSON",
+              "number": 8
+            },
+            {
+              "name": "Sebastien DOCKIER",
+              "number": 9
+            },
+            {
+              "name": "George CARSON",
+              "number": 10
+            },
+            {
+              "name": "James CARSON",
+              "number": 11
+            },
+            {
+              "name": "Tom HIEBENDAAL",
+              "number": 12
+            },
+            {
+              "name": "Parampal BAJWA",
+              "number": 13
+            },
+            {
+              "name": "Baldeep SIVIA",
+              "number": 14
+            },
+            {
+              "name": "Amrinderpal SINGH",
+              "number": 15
+            },
+            {
+              "name": "Ed CARSON",
+              "number": 16
+            },
+            {
+              "name": "Satwinder SINGH",
+              "number": 17
+            },
+            {
+              "name": "Gaganpal BAJWA",
+              "number": 18
+            },
+            {
+              "name": "Simon GOUGNARD",
+              "number": 20
+            },
+            {
+              "name": "Dan NGUYEN",
+              "number": 23
+            }
+          ],
+          "team": "kings-fhc",
+          "url": "https://calcup.altiusrt.com/teams/139"
+        },
+        {
+          "players": [
+            {
+              "name": "Wyatt KATZ",
+              "number": 1
+            },
+            {
+              "name": "Pedro ZEPEDA",
+              "number": 2
+            },
+            {
+              "name": "Kai KOKOLAKIS",
+              "number": 3
+            },
+            {
+              "name": "Tyler SUNDEEN",
+              "number": 4
+            },
+            {
+              "name": "Balraj PANESAR",
+              "number": 5
+            },
+            {
+              "name": "Ranveer KUNDI",
+              "number": 6
+            },
+            {
+              "name": "Adam MILLER",
+              "number": 7
+            },
+            {
+              "name": "Paul SINGH",
+              "number": 8
+            },
+            {
+              "name": "Jivraj HUNDAL",
+              "number": 9
+            },
+            {
+              "name": "Amar KHOKAR",
+              "number": 10
+            },
+            {
+              "name": "Will HOLT",
+              "number": 11
+            },
+            {
+              "name": "Brett EISNER",
+              "number": 12
+            },
+            {
+              "name": "Johnny OROZCO",
+              "number": 13
+            },
+            {
+              "name": "George MCGUIGAN",
+              "number": 14
+            },
+            {
+              "name": "Ronan TAGGART",
+              "number": 15
+            },
+            {
+              "name": "Sean CICCHI",
+              "number": 16
+            },
+            {
+              "name": "Christian LINNEY",
+              "number": 18
+            },
+            {
+              "name": "Hamzah HASHMI",
+              "number": 21
+            }
+          ],
+          "team": "la-united",
+          "url": "https://calcup.altiusrt.com/teams/143"
+        },
+        {
+          "players": [
+            {
+              "name": "Gustavo RIVAS",
+              "number": 3
+            },
+            {
+              "name": "Facundo PHILIPPI",
+              "number": 4
+            },
+            {
+              "name": "Rafael DE WITT",
+              "number": 5
+            },
+            {
+              "name": "Hakim HADWA",
+              "number": 7
+            },
+            {
+              "name": "Simón FRENK",
+              "number": 8
+            },
+            {
+              "name": "Vicente PRAETORIUS",
+              "number": 11
+            },
+            {
+              "name": "Tomás ROA",
+              "number": 13
+            },
+            {
+              "name": "Matías SCHMIDT",
+              "number": 14
+            },
+            {
+              "name": "Nicolás LOEHNERT",
+              "number": 18
+            },
+            {
+              "name": "Tomás TABORGA",
+              "number": 20
+            },
+            {
+              "name": "Juan PHILIPPI",
+              "number": 22
+            },
+            {
+              "name": "Nicolás WENZ",
+              "number": 24
+            },
+            {
+              "name": "Alberto HOPPE",
+              "number": 30
+            },
+            {
+              "name": "Lucas VETH",
+              "number": 32
+            },
+            {
+              "name": "Kai SCHMIDT",
+              "number": 33
+            },
+            {
+              "name": "Cristóbal VALENZUELA",
+              "number": 34
+            },
+            {
+              "name": "Lucas LÜDERS",
+              "number": 41
+            },
+            {
+              "name": "Cristobal HERQUIÑIGO",
+              "number": 44
+            },
+            {
+              "name": "Beltrán PEDEVILA",
+              "number": 48
+            },
+            {
+              "name": "Renzo BECERRA",
+              "number": 55
+            }
+          ],
+          "team": "manquehue-chi",
+          "url": "https://calcup.altiusrt.com/teams/142"
+        },
+        {
+          "players": [
+            {
+              "name": "Alberto RANGEL",
+              "number": 2
+            },
+            {
+              "name": "José FIMBRES",
+              "number": 3
+            },
+            {
+              "name": "Alexander SANDOVAL",
+              "number": 4
+            },
+            {
+              "name": "Luis ORTIZ",
+              "number": 5
+            },
+            {
+              "name": "Bayron CAZAREZ",
+              "number": 6
+            },
+            {
+              "name": "Guillermo GONZÁLEZ",
+              "number": 7
+            },
+            {
+              "name": "Luis VILLEGAS",
+              "number": 8
+            },
+            {
+              "name": "André BENEDITH",
+              "number": 9
+            },
+            {
+              "name": "Kevin AMADOR",
+              "number": 11
+            },
+            {
+              "name": "Pablo MUÑOZ",
+              "number": 12
+            },
+            {
+              "name": "Oscar RAMIREZ",
+              "number": 13
+            },
+            {
+              "name": "Gael LOPEZ",
+              "number": 14
+            },
+            {
+              "name": "Juan SOSA",
+              "number": 16
+            },
+            {
+              "name": "Matías GUZMÁN",
+              "number": 18
+            },
+            {
+              "name": "Oscar COPADO",
+              "number": 30
+            }
+          ],
+          "team": "mexico",
+          "url": "https://calcup.altiusrt.com/teams/146"
+        },
+        {
+          "players": [
+            {
+              "name": "Chenmay KOMANDUR",
+              "number": 1
+            },
+            {
+              "name": "Mateo BARLETTI",
+              "number": 2
+            },
+            {
+              "name": "Michael FORTINI",
+              "number": 4
+            },
+            {
+              "name": "Ethan REYNOLDS",
+              "number": 5
+            },
+            {
+              "name": "Gary JOHAL",
+              "number": 7
+            },
+            {
+              "name": "Jack WEITZMAN",
+              "number": 8
+            },
+            {
+              "name": "Bennet NOBEREIT",
+              "number": 9
+            },
+            {
+              "name": "Noah MENDOZA",
+              "number": 10
+            },
+            {
+              "name": "Tyler KIM",
+              "number": 11
+            },
+            {
+              "name": "Lucas CUNNINGHAM",
+              "number": 12
+            },
+            {
+              "name": "Mehtab GREWAL",
+              "number": 13
+            },
+            {
+              "name": "Jovan BAINS",
+              "number": 14
+            },
+            {
+              "name": "Jasper POUW",
+              "number": 15
+            },
+            {
+              "name": "Zane BOLER",
+              "number": 16
+            },
+            {
+              "name": "Charlie WEBB",
+              "number": 17
+            },
+            {
+              "name": "Faaris RANA",
+              "number": 18
+            },
+            {
+              "name": "Karan BIR",
+              "number": 19
+            },
+            {
+              "name": "Aneet BIR",
+              "number": 20
+            },
+            {
+              "name": "Luke JACKSON",
+              "number": 98
+            },
+            {
+              "name": "Brett WILLIAMSON",
+              "number": 99
+            }
+          ],
+          "team": "wolves-u21",
+          "url": "https://calcup.altiusrt.com/teams/145"
+        }
+      ],
+      "slug": "super-division-m",
+      "teams": [
+        {
+          "club": "bulldogs",
+          "key": "bulldogs",
+          "name": "Bulldogs"
+        },
+        {
+          "club": null,
+          "key": "hfs",
+          "name": "HFS"
+        },
+        {
+          "club": "sj-khalsa",
+          "key": "khalsa",
+          "name": "Khalsa"
+        },
+        {
+          "club": null,
+          "key": "kings-fhc",
+          "name": "Kings FHC"
+        },
+        {
+          "club": null,
+          "key": "la-united",
+          "name": "LA United"
+        },
+        {
+          "club": null,
+          "key": "manquehue-chi",
+          "name": "Manquehue (CHI)"
+        },
+        {
+          "club": null,
+          "key": "mexico",
+          "name": "Mexico"
+        },
+        {
+          "club": null,
+          "key": "wolves-u21",
+          "name": "Wolves U21"
+        }
+      ]
+    },
+    {
+      "age": "adult",
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "1",
+          "pool": "Table",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            },
+            {
+              "label": "The Olympic Club",
+              "seed": null,
+              "team": "the-olympic-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": null
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "2",
+          "pool": "Table",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "3",
+          "pool": "Table",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            },
+            {
+              "label": "RUSH'd",
+              "seed": null,
+              "team": "rushd"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:50",
+          "winner": null
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "4",
+          "pool": "Table",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Monarcas",
+              "seed": null,
+              "team": "monarcas"
+            },
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "5",
+          "pool": "Table",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "Trash Pandas",
+              "seed": null,
+              "team": "trash-pandas"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "6",
+          "pool": "Table",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "The Olympic Club",
+              "seed": null,
+              "team": "the-olympic-club"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-23",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "7",
+          "pool": "Table",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            },
+            {
+              "label": "Trash Pandas",
+              "seed": null,
+              "team": "trash-pandas"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "8",
+          "pool": "Table",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            },
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "9",
+          "pool": "Table",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RUSH'd",
+              "seed": null,
+              "team": "rushd"
+            },
+            {
+              "label": "Monarcas",
+              "seed": null,
+              "team": "monarcas"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "10",
+          "pool": "Table",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Trash Pandas",
+              "seed": null,
+              "team": "trash-pandas"
+            },
+            {
+              "label": "The Olympic Club",
+              "seed": null,
+              "team": "the-olympic-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "11",
+          "pool": "Table",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "12",
+          "pool": "Table",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "13",
+          "pool": "Table",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            },
+            {
+              "label": "Monarcas",
+              "seed": null,
+              "team": "monarcas"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "14",
+          "pool": "Table",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The Olympic Club",
+              "seed": null,
+              "team": "the-olympic-club"
+            },
+            {
+              "label": "RUSH'd",
+              "seed": null,
+              "team": "rushd"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "15",
+          "pool": "Table",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            },
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "16",
+          "pool": "Table",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "RUSH'd",
+              "seed": null,
+              "team": "rushd"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "17",
+          "pool": "Table",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            },
+            {
+              "label": "Trash Pandas",
+              "seed": null,
+              "team": "trash-pandas"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": null,
+          "number": "18",
+          "pool": "Table",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            },
+            {
+              "label": "Monarcas",
+              "seed": null,
+              "team": "monarcas"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Quarter-final 1",
+          "number": "19",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            },
+            {
+              "label": "Monarcas",
+              "seed": null,
+              "team": "monarcas"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Semi-final 1",
+          "number": "20",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Semi-final 2",
+          "number": "21",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            },
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "7th-place game",
+          "number": "22",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "RUSH'd",
+              "seed": null,
+              "team": "rushd"
+            },
+            {
+              "label": "Team 408",
+              "seed": null,
+              "team": "team-408"
+            }
+          ],
+          "stage": "placement",
+          "time": "08:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "5th-place game",
+          "number": "23",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The Olympic Club",
+              "seed": null,
+              "team": "the-olympic-club"
+            },
+            {
+              "label": "Trash Pandas",
+              "seed": null,
+              "team": "trash-pandas"
+            }
+          ],
+          "stage": "placement",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "3rd-place game",
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Academy PA 15",
+              "seed": null,
+              "team": "academy-pa-15"
+            },
+            {
+              "label": "Thirsty Turtles",
+              "seed": null,
+              "team": "thirsty-turtles"
+            }
+          ],
+          "stage": "placement",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-26",
+          "field": "Super Turf Field - Harris Family Stadium",
+          "label": "Final",
+          "number": "25",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Team Osaka (CAN)",
+              "seed": null,
+              "team": "team-osaka-can"
+            },
+            {
+              "label": "Mexico",
+              "seed": null,
+              "team": "mexico"
+            }
+          ],
+          "stage": "final",
+          "time": "13:50",
+          "winner": 0
+        }
+      ],
+      "name": "Super Division (W)",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "team-osaka-can"
+        },
+        {
+          "place": 2,
+          "team": "mexico"
+        },
+        {
+          "place": 3,
+          "team": "thirsty-turtles"
+        },
+        {
+          "place": 4,
+          "team": "academy-pa-15"
+        },
+        {
+          "place": 5,
+          "team": "the-olympic-club"
+        },
+        {
+          "place": 6,
+          "team": "trash-pandas"
+        },
+        {
+          "place": 7,
+          "team": "team-408"
+        },
+        {
+          "place": 8,
+          "team": "rushd"
+        },
+        {
+          "place": 9,
+          "team": "monarcas"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Table",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 9,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "team-osaka-can",
+              "w": 3
+            },
+            {
+              "ga": 0,
+              "gd": null,
+              "gf": 5,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "mexico",
+              "w": 3
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 10,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "thirsty-turtles",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": null,
+              "gf": 5,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "academy-pa-15",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": null,
+              "gf": 4,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "the-olympic-club",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "trash-pandas",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": null,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "rushd",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "team-408",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": null,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "monarcas",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Ana PADILLA",
+              "number": 2
+            },
+            {
+              "name": "Sydney KORKOSZ",
+              "number": 3
+            },
+            {
+              "name": "Carolina LABAYEN",
+              "number": 4
+            },
+            {
+              "name": "Mayra LACHEÑO",
+              "number": 5
+            },
+            {
+              "name": "America LACHEÑO",
+              "number": 6
+            },
+            {
+              "name": "Sofia HOURCADE",
+              "number": 7
+            },
+            {
+              "name": "Paulina SEROWIK",
+              "number": 8
+            },
+            {
+              "name": "Florencia PALOPOLI",
+              "number": 9
+            },
+            {
+              "name": "Patricia SANZ",
+              "number": 10
+            },
+            {
+              "name": "Vania BENEDITH",
+              "number": 14
+            },
+            {
+              "name": "Bianca SCALLY",
+              "number": 15
+            },
+            {
+              "name": "Sofia FELIX",
+              "number": 17
+            },
+            {
+              "name": "Maggie KEARIN",
+              "number": 18
+            },
+            {
+              "name": "Allison MEEHAN",
+              "number": 19
+            },
+            {
+              "name": "Margarita PAREDES",
+              "number": 20
+            },
+            {
+              "name": "Fernanda GABENARA",
+              "number": 22
+            },
+            {
+              "name": "Magdalena GUTIERREZ",
+              "number": 28
+            }
+          ],
+          "team": "academy-pa-15",
+          "url": "https://calcup.altiusrt.com/teams/135"
+        },
+        {
+          "players": [
+            {
+              "name": "Jesus MARIN",
+              "number": 1
+            },
+            {
+              "name": "Samantha AGUILAR",
+              "number": 2
+            },
+            {
+              "name": "Dafne IRIGOYEN",
+              "number": 3
+            },
+            {
+              "name": "Maribel ROBLES",
+              "number": 4
+            },
+            {
+              "name": "Ximena TORRES",
+              "number": 5
+            },
+            {
+              "name": "María RODRÍGUEZ",
+              "number": 6
+            },
+            {
+              "name": "Dariana ROSILES",
+              "number": 7
+            },
+            {
+              "name": "Mitzi ZULETA",
+              "number": 8
+            },
+            {
+              "name": "Dayana ROMO",
+              "number": 9
+            },
+            {
+              "name": "Katerine RUIZ",
+              "number": 10
+            },
+            {
+              "name": "Naomi ROSILES",
+              "number": 12
+            },
+            {
+              "name": "Valeria VAZQUEZ",
+              "number": 13
+            },
+            {
+              "name": "Mariel VALEZ",
+              "number": 14
+            },
+            {
+              "name": "Fernanda GUADARRAMA",
+              "number": 16
+            },
+            {
+              "name": "Nathalia VALDEZ",
+              "number": 17
+            },
+            {
+              "name": "Alejandra BURGOS",
+              "number": 18
+            },
+            {
+              "name": "Anna BONILLA",
+              "number": 19
+            },
+            {
+              "name": "Sofia OROZCO",
+              "number": 20
+            },
+            {
+              "name": "Alondra RODRIGUEZ",
+              "number": 22
+            },
+            {
+              "name": "Itzel ARAGON",
+              "number": 29
+            }
+          ],
+          "team": "mexico",
+          "url": "https://calcup.altiusrt.com/teams/133"
+        },
+        {
+          "players": [
+            {
+              "name": "Lola CONWAY",
+              "number": 1
+            },
+            {
+              "name": "Karen OROZCO",
+              "number": 2
+            },
+            {
+              "name": "Jacqueline LALLA",
+              "number": 3
+            },
+            {
+              "name": "Bryanna FLANAGAN",
+              "number": 4
+            },
+            {
+              "name": "Sonya REYNOLDS",
+              "number": 6
+            },
+            {
+              "name": "Elisa BELL",
+              "number": 7
+            },
+            {
+              "name": "Gohar HARUTYUNYAN",
+              "number": 9
+            },
+            {
+              "name": "Siri RISLOV",
+              "number": 11
+            },
+            {
+              "name": "Maya HARUTYUNYAN",
+              "number": 13
+            },
+            {
+              "name": "Sereina FLANAGAN",
+              "number": 14
+            },
+            {
+              "name": "Megan GOOD",
+              "number": 15
+            },
+            {
+              "name": "Meve FOGARTY",
+              "number": 16
+            },
+            {
+              "name": "Margaux SCHLUMBERGER",
+              "number": 18
+            },
+            {
+              "name": "Elicia BIKHAZI-GREEN",
+              "number": 20
+            },
+            {
+              "name": "Annabel VALDEZ",
+              "number": 21
+            },
+            {
+              "name": "Maria GOMEZ",
+              "number": 22
+            },
+            {
+              "name": "Hannah SCHOFIELD",
+              "number": 23
+            }
+          ],
+          "team": "monarcas",
+          "url": "https://calcup.altiusrt.com/teams/138"
+        },
+        {
+          "players": [
+            {
+              "name": "Kylee DEL MONTE",
+              "number": 0
+            },
+            {
+              "name": "MYKLEBUST MK",
+              "number": 1
+            },
+            {
+              "name": "Morgan KALLMAN",
+              "number": 2
+            },
+            {
+              "name": "Sofia ABRAHAM",
+              "number": 4
+            },
+            {
+              "name": "Isabelle TORRALBA",
+              "number": 5
+            },
+            {
+              "name": "Isabella PANIKOWSKI",
+              "number": 7
+            },
+            {
+              "name": "Kiera DONNELLY",
+              "number": 8
+            },
+            {
+              "name": "Isabella IANNI",
+              "number": 12
+            },
+            {
+              "name": "Sami IPPOLITO",
+              "number": 14
+            },
+            {
+              "name": "Anjolie NORTON",
+              "number": 16
+            },
+            {
+              "name": "Maggie KOO",
+              "number": 18
+            },
+            {
+              "name": "Hailey BAINER",
+              "number": 20
+            },
+            {
+              "name": "Smilla KLAS",
+              "number": 21
+            },
+            {
+              "name": "Teah SAVIGNANO",
+              "number": 22
+            },
+            {
+              "name": "Tatiana BOYD",
+              "number": 23
+            },
+            {
+              "name": "Sami LEE",
+              "number": 24
+            },
+            {
+              "name": "Julia MORRIS",
+              "number": 25
+            },
+            {
+              "name": "Erin BURGESS",
+              "number": 54
+            }
+          ],
+          "team": "rushd",
+          "url": "https://calcup.altiusrt.com/teams/134"
+        },
+        {
+          "players": [
+            {
+              "name": "Skylar RICHARDS",
+              "number": 0
+            },
+            {
+              "name": "Ella MIURA",
+              "number": 1
+            },
+            {
+              "name": "Jade MONCADA",
+              "number": 3
+            },
+            {
+              "name": "Elle Louise KOCMO",
+              "number": 5
+            },
+            {
+              "name": "Annabelle STRANGE",
+              "number": 6
+            },
+            {
+              "name": "Adya KADAM",
+              "number": 7
+            },
+            {
+              "name": "Leaya CLEARY",
+              "number": 8
+            },
+            {
+              "name": "Lise KOOP",
+              "number": 9
+            },
+            {
+              "name": "Emma ROBBINS",
+              "number": 10
+            },
+            {
+              "name": "Elle OBENOUR",
+              "number": 12
+            },
+            {
+              "name": "Aurora HOGAN",
+              "number": 14
+            },
+            {
+              "name": "Sarah LOPEZ",
+              "number": 17
+            },
+            {
+              "name": "Dani PEREZ",
+              "number": 19
+            },
+            {
+              "name": "Erin PELETI",
+              "number": 23
+            },
+            {
+              "name": "Alana CLIFFORD",
+              "number": 24
+            },
+            {
+              "name": "Sofia GARCIA",
+              "number": 30
+            },
+            {
+              "name": "Leah FROEMMING",
+              "number": 31
+            },
+            {
+              "name": "Alyssa MONTEJANO",
+              "number": 32
+            },
+            {
+              "name": "Kelly EMERY",
+              "number": 33
+            },
+            {
+              "name": "Bridget BERLAND",
+              "number": 34
+            },
+            {
+              "name": "Lifon HUYNH",
+              "number": 35
+            }
+          ],
+          "team": "team-408",
+          "url": "https://calcup.altiusrt.com/teams/136"
+        },
+        {
+          "players": [
+            {
+              "name": "Bella GANOCY",
+              "number": 0
+            },
+            {
+              "name": "Maddy SPOSITO",
+              "number": 1
+            },
+            {
+              "name": "Emma TAMER",
+              "number": 2
+            },
+            {
+              "name": "Courtney HAZY",
+              "number": 3
+            },
+            {
+              "name": "Stella MALINOWSKI",
+              "number": 4
+            },
+            {
+              "name": "Scout BUTLER",
+              "number": 5
+            },
+            {
+              "name": "Elise WONG",
+              "number": 6
+            },
+            {
+              "name": "Brittany DEBOUCHE",
+              "number": 7
+            },
+            {
+              "name": "Rylie NOVAK",
+              "number": 8
+            },
+            {
+              "name": "Danielle GREGA",
+              "number": 9
+            },
+            {
+              "name": "Allie CAMPBELL",
+              "number": 10
+            },
+            {
+              "name": "Nadine BRENNINKMEYER",
+              "number": 11
+            },
+            {
+              "name": "Leilani RAMOS",
+              "number": 12
+            },
+            {
+              "name": "Sara GOODMAN",
+              "number": 13
+            },
+            {
+              "name": "Sadie LEE",
+              "number": 14
+            },
+            {
+              "name": "Iris LANGEJANS",
+              "number": 15
+            },
+            {
+              "name": "Cara SAMBETH",
+              "number": 16
+            },
+            {
+              "name": "Nora GODDARD-DESPOT",
+              "number": 21
+            }
+          ],
+          "team": "team-osaka-can",
+          "url": "https://calcup.altiusrt.com/teams/132"
+        },
+        {
+          "players": [
+            {
+              "name": "Savannah DEVARNEY",
+              "number": 1
+            },
+            {
+              "name": "Taylor HORNBECK",
+              "number": 2
+            },
+            {
+              "name": "Janaye SAKKAS",
+              "number": 4
+            },
+            {
+              "name": "Fanella SCUTT",
+              "number": 5
+            },
+            {
+              "name": "Taylor HANTMAN",
+              "number": 6
+            },
+            {
+              "name": "Jordan REICHER",
+              "number": 7
+            },
+            {
+              "name": "Agustina SINGH",
+              "number": 9
+            },
+            {
+              "name": "Lisa LOHRE",
+              "number": 10
+            },
+            {
+              "name": "Casey SWEZEY",
+              "number": 13
+            },
+            {
+              "name": "Claire JONES",
+              "number": 15
+            },
+            {
+              "name": "Loren SHEALY",
+              "number": 17
+            },
+            {
+              "name": "Paulina LEE",
+              "number": 18
+            },
+            {
+              "name": "Zoe RANDOLPH",
+              "number": 19
+            },
+            {
+              "name": "Kristin FERGUSON",
+              "number": 20
+            },
+            {
+              "name": "Brittany KNOUSE",
+              "number": 22
+            },
+            {
+              "name": "Brynn GITT",
+              "number": 23
+            },
+            {
+              "name": "Emma GIESTING",
+              "number": 24
+            },
+            {
+              "name": "Nina RANDOLPH",
+              "number": 25
+            },
+            {
+              "name": "Michelle VAN DE BRAAK",
+              "number": 26
+            },
+            {
+              "name": "Olivia VAN DE BRAAK",
+              "number": 27
+            },
+            {
+              "name": "Ella FRANKEN",
+              "number": 100
+            }
+          ],
+          "team": "the-olympic-club",
+          "url": "https://calcup.altiusrt.com/teams/131"
+        },
+        {
+          "players": [
+            {
+              "name": "Jessica VON SCHMIDT-PAULI",
+              "number": 2
+            },
+            {
+              "name": "Katrina CARTER",
+              "number": 3
+            },
+            {
+              "name": "Kasey TAPMAN",
+              "number": 4
+            },
+            {
+              "name": "Taylor MCCORMICK",
+              "number": 6
+            },
+            {
+              "name": "Ally FULLER",
+              "number": 7
+            },
+            {
+              "name": "Maggie DICKMAN",
+              "number": 8
+            },
+            {
+              "name": "Christine KNAUSS",
+              "number": 9
+            },
+            {
+              "name": "Holly TURBILL",
+              "number": 10
+            },
+            {
+              "name": "Jaclyn DOUGLAS",
+              "number": 11
+            },
+            {
+              "name": "Kellie STIGAS",
+              "number": 12
+            },
+            {
+              "name": "Erin SHANAHAN",
+              "number": 13
+            },
+            {
+              "name": "Agueda MORONI",
+              "number": 14
+            },
+            {
+              "name": "Megan FRAZER",
+              "number": 15
+            },
+            {
+              "name": "Riley DONNELLY",
+              "number": 16
+            },
+            {
+              "name": "Katie SALEM",
+              "number": 17
+            },
+            {
+              "name": "Izzy PORCO",
+              "number": 18
+            },
+            {
+              "name": "Noelle FROST",
+              "number": 80
+            }
+          ],
+          "team": "thirsty-turtles",
+          "url": "https://calcup.altiusrt.com/teams/130"
+        },
+        {
+          "players": [
+            {
+              "name": "Paula CONWAY",
+              "number": 1
+            },
+            {
+              "name": "Emmy TRAN",
+              "number": 2
+            },
+            {
+              "name": "Cody HUNKSICKER",
+              "number": 5
+            },
+            {
+              "name": "Abby SCHALOW",
+              "number": 6
+            },
+            {
+              "name": "Alana RICHARDSON",
+              "number": 7
+            },
+            {
+              "name": "Liza SHEVCHENKO",
+              "number": 8
+            },
+            {
+              "name": "Mika BLACK",
+              "number": 16
+            },
+            {
+              "name": "Taylor LECKEY",
+              "number": 17
+            },
+            {
+              "name": "Hayden RODDIS",
+              "number": 18
+            },
+            {
+              "name": "Claire TAYLOR",
+              "number": 20
+            },
+            {
+              "name": "Kelsi LYKENS",
+              "number": 22
+            },
+            {
+              "name": "Christine KEMP",
+              "number": 24
+            },
+            {
+              "name": "Sophie SCHRECK",
+              "number": 26
+            },
+            {
+              "name": "Amanda DINUNZIO",
+              "number": 33
+            }
+          ],
+          "team": "trash-pandas",
+          "url": "https://calcup.altiusrt.com/teams/137"
+        }
+      ],
+      "slug": "super-division-w",
+      "teams": [
+        {
+          "club": null,
+          "key": "academy-pa-15",
+          "name": "Academy PA 15"
+        },
+        {
+          "club": null,
+          "key": "mexico",
+          "name": "Mexico"
+        },
+        {
+          "club": null,
+          "key": "monarcas",
+          "name": "Monarcas"
+        },
+        {
+          "club": null,
+          "key": "rushd",
+          "name": "RUSH'd"
+        },
+        {
+          "club": null,
+          "key": "team-408",
+          "name": "Team 408"
+        },
+        {
+          "club": null,
+          "key": "team-osaka-can",
+          "name": "Team Osaka (CAN)"
+        },
+        {
+          "club": null,
+          "key": "the-olympic-club",
+          "name": "The Olympic Club"
+        },
+        {
+          "club": null,
+          "key": "thirsty-turtles",
+          "name": "Thirsty Turtles"
+        },
+        {
+          "club": null,
+          "key": "trash-pandas",
+          "name": "Trash Pandas"
+        }
+      ]
+    },
+    {
+      "age": "u19",
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "SoCal Whipits",
+              "seed": null,
+              "team": "socal-whipits"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "HTC CA Blue",
+              "seed": null,
+              "team": "htc-ca-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "Peak Colorado",
+              "seed": null,
+              "team": "peak-colorado"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "Knights",
+              "seed": null,
+              "team": "knights"
+            }
+          ],
+          "stage": "pool",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2025-05-26",
+          "field": null,
+          "label": "Semi-final",
+          "number": null,
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "HTC CA Burritos",
+              "seed": null,
+              "team": "htc-ca-burritos"
+            }
+          ],
+          "stage": "bracket",
+          "time": null,
+          "winner": 0
+        },
+        {
+          "date": "2025-05-26",
+          "field": null,
+          "label": "Final",
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "final",
+          "time": null,
+          "winner": 0
+        }
+      ],
+      "name": "Women’s U19",
+      "note": "Only Infinity’s six games are known, from the Gilroy Dispatch’s report of its title: four pool games, a semi-final and the final. The report gives no times and no other game of the division.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "infinity"
+        },
+        {
+          "place": 2,
+          "team": "vcrd"
+        }
+      ],
+      "pools": [],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Alyssa Montejano",
+              "number": null
+            },
+            {
+              "name": "Sophie Gonzalez",
+              "number": null
+            },
+            {
+              "name": "Ella Miura",
+              "number": null
+            },
+            {
+              "name": "Addison Tait",
+              "number": null
+            },
+            {
+              "name": "Hailey Moncada",
+              "number": null
+            },
+            {
+              "name": "Annelise Lerma",
+              "number": null
+            },
+            {
+              "name": "Brooke Baza",
+              "number": null
+            },
+            {
+              "name": "Kamryn Krejdovsky",
+              "number": null
+            },
+            {
+              "name": "Allisa Schwender",
+              "number": null
+            },
+            {
+              "name": "Ryan Hemeon",
+              "number": null
+            },
+            {
+              "name": "Alex Pires",
+              "number": null
+            },
+            {
+              "name": "Bre Hahn",
+              "number": null
+            },
+            {
+              "name": "Colette Boyd",
+              "number": null
+            },
+            {
+              "name": "Emmie Mendez",
+              "number": null
+            },
+            {
+              "name": "Reese Dubenko",
+              "number": null
+            },
+            {
+              "name": "Lea Kim",
+              "number": null
+            }
+          ],
+          "team": "infinity",
+          "url": "https://gilroydispatch.com/gilroys-infinity-field-hockey-team-wins-california-cup/"
+        }
+      ],
+      "slug": "u19-women",
+      "teams": [
+        {
+          "club": "htc",
+          "key": "htc-ca-blue",
+          "name": "HTC CA Blue"
+        },
+        {
+          "club": "htc",
+          "key": "htc-ca-burritos",
+          "name": "HTC CA Burritos"
+        },
+        {
+          "club": "infinity",
+          "key": "infinity",
+          "name": "Infinity"
+        },
+        {
+          "club": "knights-fhc",
+          "key": "knights",
+          "name": "Knights"
+        },
+        {
+          "club": null,
+          "key": "peak-colorado",
+          "name": "Peak Colorado"
+        },
+        {
+          "club": null,
+          "key": "socal-whipits",
+          "name": "SoCal Whipits"
+        },
+        {
+          "club": "vcrd",
+          "key": "vcrd",
+          "name": "VCRD"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-26",
+  "id": "cal-cup-2025",
+  "kind": "tournament",
+  "name": "2025 Cal Cup",
+  "next": {
+    "calendarId": "cal-cup-2026",
+    "href": null
+  },
+  "notes": [
+    "Only the two Super divisions’ results are still published, on Altius, with each team’s roster. We found no results for the youth and other divisions: Playbook, which carries the 2026 games, lists only 2026’s.",
+    "The women’s U19 division is the Gilroy Dispatch’s report of Infinity’s title, with Infinity’s games and lineup.",
+    "The Super divisions’ rosters give each player’s shirt number and name, put in given-name-first order."
+  ],
+  "organizer": "California Cup",
+  "place": "Moorpark, Calif.",
+  "region": "socal",
+  "resultsUrl": "https://calcup.altiusrt.com/competitions?view=all",
+  "series": "cal-cup",
+  "sources": [
+    {
+      "quote": "Day 4 after 20 games played - May 26",
+      "url": "https://calcup.altiusrt.com/competitions/18",
+      "what": "Altius, the Super Division (M)’s games, pools and final standings"
+    },
+    {
+      "quote": "Day 4 after 25 games played - May 26",
+      "url": "https://calcup.altiusrt.com/competitions/19",
+      "what": "Altius, the Super Division (W)’s games, table and final standings"
+    },
+    {
+      "quote": "The Infinity club of Gilroy traveled to southern California during the Memorial Day weekend and captured the prestigious California Cup tournament title in the Women’s U19 division.",
+      "url": "https://gilroydispatch.com/gilroys-infinity-field-hockey-team-wins-california-cup/",
+      "what": "The Gilroy Dispatch’s report of Infinity’s U19 title (July 18, 2025)"
+    }
+  ],
+  "start": "2025-05-23",
+  "venue": null
+}

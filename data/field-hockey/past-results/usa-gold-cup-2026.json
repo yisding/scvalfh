@@ -1,0 +1,496 @@
+{
+  "calendarId": "usa-gold-cup-2026",
+  "capturedOn": "2026-12-13",
+  "clubNote": "Roseville FHC’s teams are on its own page. Hayward Black and Hayward Blue are Hayward Hawks’ teams, and San Jose Khalsa is the San Jose Khalsa club’s.",
+  "divisions": [
+    {
+      "age": "open",
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-09-05",
+          "field": "Ground 1",
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Open RFHC",
+              "seed": null,
+              "team": "open-rfhc"
+            },
+            {
+              "label": "SBDS FHC A",
+              "seed": null,
+              "team": "sbds-fhc-a"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": null
+        },
+        {
+          "date": "2026-09-05",
+          "field": "Ground 1",
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Open RFHC",
+              "seed": null,
+              "team": "open-rfhc"
+            },
+            {
+              "label": "Tracy FHC",
+              "seed": null,
+              "team": "tracy-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": null
+        },
+        {
+          "date": "2026-09-06",
+          "field": "Ground 1",
+          "label": null,
+          "number": null,
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Open RFHC",
+              "seed": null,
+              "team": "open-rfhc"
+            },
+            {
+              "label": "Fairfield Eagles FHC",
+              "seed": null,
+              "team": "fairfield-eagles-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:15",
+          "winner": null
+        }
+      ],
+      "name": "Open",
+      "note": "Only Roseville FHC’s games are listed, as its page scheduled them; no scores were published. The top two of each pool went on to the semi-finals and the final on the Sunday afternoon.",
+      "placements": [],
+      "pools": [],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Binder Bassi",
+              "number": null
+            },
+            {
+              "name": "Erinne Boyd",
+              "number": null
+            },
+            {
+              "name": "Jagmeet Chahal",
+              "number": null
+            },
+            {
+              "name": "Jaswinder Gill",
+              "number": null
+            },
+            {
+              "name": "Karanvir Sibia",
+              "number": null
+            },
+            {
+              "name": "Manjinder Dhaliwal (GK)",
+              "number": null
+            },
+            {
+              "name": "Mandeep Boparai",
+              "number": null
+            },
+            {
+              "name": "Melissa Poulos",
+              "number": null
+            },
+            {
+              "name": "Ramandeep Baidwan",
+              "number": null
+            },
+            {
+              "name": "TJ Bamrah",
+              "number": null
+            },
+            {
+              "name": "Zachary Miller",
+              "number": null
+            }
+          ],
+          "team": "open-rfhc",
+          "url": "https://rosevillefhc.org/usa_gold_cup_2026"
+        }
+      ],
+      "slug": "open",
+      "teams": [
+        {
+          "club": null,
+          "key": "fairfield-eagles-fhc",
+          "name": "Fairfield Eagles FHC"
+        },
+        {
+          "club": "roseville-fhc",
+          "key": "open-rfhc",
+          "name": "Open RFHC"
+        },
+        {
+          "club": null,
+          "key": "sbds-fhc-a",
+          "name": "SBDS FHC A"
+        },
+        {
+          "club": null,
+          "key": "tracy-fhc",
+          "name": "Tracy FHC"
+        }
+      ]
+    },
+    {
+      "age": "u12",
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-09-06",
+          "field": "Ground 2",
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Roseville FHC",
+              "seed": null,
+              "team": "roseville-fhc"
+            },
+            {
+              "label": "Hayward Black",
+              "seed": null,
+              "team": "hayward-black"
+            }
+          ],
+          "stage": "other",
+          "time": "12:15",
+          "winner": null
+        },
+        {
+          "date": "2026-09-06",
+          "field": "Ground 2",
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Roseville FHC",
+              "seed": null,
+              "team": "roseville-fhc"
+            },
+            {
+              "label": "Hayward Blue",
+              "seed": null,
+              "team": "hayward-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "13:15",
+          "winner": null
+        }
+      ],
+      "name": "U-12",
+      "note": "Only Roseville FHC’s games are listed, as its page scheduled them; no scores were published.",
+      "placements": [],
+      "pools": [],
+      "slug": "u-12",
+      "teams": [
+        {
+          "club": "hayward-hawks",
+          "key": "hayward-black",
+          "name": "Hayward Black"
+        },
+        {
+          "club": "hayward-hawks",
+          "key": "hayward-blue",
+          "name": "Hayward Blue"
+        },
+        {
+          "club": "roseville-fhc",
+          "key": "roseville-fhc",
+          "name": "Roseville FHC"
+        }
+      ]
+    },
+    {
+      "age": "u14",
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-09-06",
+          "field": "Ground 1",
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Roseville FHC",
+              "seed": null,
+              "team": "roseville-fhc"
+            },
+            {
+              "label": "Tracy FHC",
+              "seed": null,
+              "team": "tracy-fhc"
+            }
+          ],
+          "stage": "other",
+          "time": "12:45",
+          "winner": null
+        },
+        {
+          "date": "2026-09-06",
+          "field": "Ground 2",
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Roseville FHC",
+              "seed": null,
+              "team": "roseville-fhc"
+            },
+            {
+              "label": "San Jose Khalsa",
+              "seed": null,
+              "team": "san-jose-khalsa"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": null
+        }
+      ],
+      "name": "U-14",
+      "note": "Only Roseville FHC’s games are listed, as its page scheduled them; no scores were published.",
+      "placements": [],
+      "pools": [],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Agamjot Singh",
+              "number": null
+            },
+            {
+              "name": "Gurtaj Sandhu",
+              "number": null
+            },
+            {
+              "name": "Harbin Singh",
+              "number": null
+            },
+            {
+              "name": "Harleen Kaur",
+              "number": null
+            },
+            {
+              "name": "Mehtab Kaur",
+              "number": null
+            },
+            {
+              "name": "Param Dhillon",
+              "number": null
+            },
+            {
+              "name": "Saavn Singh",
+              "number": null
+            },
+            {
+              "name": "Sahib Bhandal",
+              "number": null
+            },
+            {
+              "name": "Shaana Kaur",
+              "number": null
+            },
+            {
+              "name": "Sirgun Randhawa (GK)",
+              "number": null
+            },
+            {
+              "name": "Anant Singh",
+              "number": null
+            }
+          ],
+          "team": "roseville-fhc",
+          "url": "https://rosevillefhc.org/usa_gold_cup_2026"
+        }
+      ],
+      "slug": "u-14",
+      "teams": [
+        {
+          "club": "roseville-fhc",
+          "key": "roseville-fhc",
+          "name": "Roseville FHC"
+        },
+        {
+          "club": "sj-khalsa",
+          "key": "san-jose-khalsa",
+          "name": "San Jose Khalsa"
+        },
+        {
+          "club": null,
+          "key": "tracy-fhc",
+          "name": "Tracy FHC"
+        }
+      ]
+    },
+    {
+      "age": "adult",
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-09-06",
+          "field": "Ground 1",
+          "label": "Show match",
+          "number": null,
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Roseville FHC",
+              "seed": null,
+              "team": "roseville-fhc"
+            },
+            {
+              "label": "Tracy FHC Women",
+              "seed": null,
+              "team": "tracy-fhc-women"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": null
+        }
+      ],
+      "name": "Women",
+      "note": "Only Roseville FHC’s games are listed, as its page scheduled them; no scores were published.",
+      "placements": [],
+      "pools": [],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Erinne Boyd",
+              "number": null
+            },
+            {
+              "name": "Jasreet Gill",
+              "number": null
+            },
+            {
+              "name": "Melissa Poulos",
+              "number": null
+            },
+            {
+              "name": "Sirgun Randhawa (GK)",
+              "number": null
+            },
+            {
+              "name": "Sahib Bhandal",
+              "number": null
+            },
+            {
+              "name": "Shaana Kaur",
+              "number": null
+            },
+            {
+              "name": "Harleen Kaur",
+              "number": null
+            },
+            {
+              "name": "Sukhmani Sandhu",
+              "number": null
+            },
+            {
+              "name": "Ashleen Boparai",
+              "number": null
+            },
+            {
+              "name": "Sandeep Kaur",
+              "number": null
+            },
+            {
+              "name": "Mehtab Kaur",
+              "number": null
+            }
+          ],
+          "team": "roseville-fhc",
+          "url": "https://rosevillefhc.org/usa_gold_cup_2026"
+        }
+      ],
+      "slug": "women",
+      "teams": [
+        {
+          "club": "roseville-fhc",
+          "key": "roseville-fhc",
+          "name": "Roseville FHC"
+        },
+        {
+          "club": null,
+          "key": "tracy-fhc-women",
+          "name": "Tracy FHC Women"
+        }
+      ]
+    }
+  ],
+  "end": "2026-09-06",
+  "id": "usa-gold-cup-2026",
+  "kind": "tournament",
+  "name": "USA Gold Cup 2026",
+  "next": {
+    "calendarId": "usa-gold-cup-2027",
+    "href": null
+  },
+  "notes": [
+    "No scores, tables or winners were published. What is here is Roseville FHC’s page for its own four teams: the format, its games as scheduled, and its rosters. Other teams’ games are not listed anywhere.",
+    "Stick Together named the divisions differently: Competitive, Masters 55+, U14 and U12.",
+    "Roseville FHC’s U12 roster is not shown: the site lists players only in divisions of high school age and older."
+  ],
+  "organizer": "Tracy Field Hockey Club",
+  "place": "Tracy, Calif.",
+  "region": "norcal",
+  "resultsUrl": null,
+  "series": "usa-gold-cup",
+  "sources": [
+    {
+      "quote": "Open Division (Pool B): top 2 advance to semifinals ... Win: 3 pts · Draw: 1 pt · Loss: 0 pts ... Sat 9/5 12:20 PM Ground 1 SBDS FHC A",
+      "url": "https://rosevillefhc.org/usa_gold_cup_2026",
+      "what": "Roseville FHC’s page for its teams at the Gold Cup"
+    },
+    {
+      "quote": "The USA Gold Cup returned to Tracy Field Hockey Ground at Gurdwara Gur Nanak Parkash over Labor Day weekend (September 5-6). ... Congratulations to all participants and winners!",
+      "url": "https://www.sticktogetherfh.com/fall-hockey-is-here-norcal-is-ready/",
+      "what": "Stick Together’s fall 2026 newsletter"
+    },
+    {
+      "quote": "Four divisions (Competitive, Masters 55+, U14, and U12) compete for a total cash prize of $5,000.",
+      "url": "https://www.sticktogetherfh.com/celebrating-a-summer-of-wins-as-fall-season-begins/",
+      "what": "Stick Together’s preview of the Gold Cup"
+    }
+  ],
+  "start": "2026-09-05",
+  "venue": "Tracy Field Hockey Ground at Gurdwara Gur Nanak Parkash"
+}

@@ -5,7 +5,7 @@ import { buildCommitsView } from '../../commits/commit-view';
 import { buildRecruitingView } from '../../recruiting/recruiting-view';
 import SectionHeader from '../../ui/SectionHeader';
 import { getClubs } from '../../../lib/players/clubs';
-import { HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT, bySport } from '../../../lib/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, bySport } from '../../../lib/sports/current';
 
 /** The words that differ by sport (WORDS). A null sentence is left out. */
 interface RecruitingWords {
@@ -169,6 +169,9 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
           {HAS_CLUB_LEAGUE
             ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name alone, with a high school only for a player on these rosters.'
             : null}
+          {HAS_CLUB_RESULTS
+            ? ' One kind of page names more: a division page of the club results lists a team’s roster where an organizer, a club or a report published one, by name and shirt number alone, and only in divisions of high school age and older (U14 and up), never U12 or younger.'
+            : null}
         </p>
         <p id="commits-coverage">
           College commitments: the{' '}
@@ -196,6 +199,9 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             are not named here: a club&rsquo;s page links its own roster where one is public.
             {HAS_CLUB_LEAGUE
               ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player and nothing else, and a high school only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
+              : null}
+            {HAS_CLUB_RESULTS
+              ? ' The exception is the club results’ division pages, which list a team’s roster where an organizer, a club or a report published one, in divisions of high school age and older only: a name and a shirt number for each player, matched to no school.'
               : null}
           </p>
           <p>

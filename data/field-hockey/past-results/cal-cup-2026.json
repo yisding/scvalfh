@@ -9456,6 +9456,7 @@
       ]
     },
     {
+      "age": "adult",
       "format": "11v11",
       "games": [
         {
@@ -10317,6 +10318,732 @@
           ]
         }
       ],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Kellie JOYCE",
+              "number": 4
+            },
+            {
+              "name": "Frederike HELMKE",
+              "number": 9
+            },
+            {
+              "name": "Jill BERGEY",
+              "number": 10
+            },
+            {
+              "name": "Emma BOZEK",
+              "number": 14
+            },
+            {
+              "name": "Elizabeth RYAN",
+              "number": 15
+            },
+            {
+              "name": "Abbey HUTTON",
+              "number": 16
+            },
+            {
+              "name": "Colleen MCCABE",
+              "number": 17
+            },
+            {
+              "name": "Veronica SCOTT",
+              "number": 21
+            },
+            {
+              "name": "Bea BENNETT",
+              "number": 26
+            },
+            {
+              "name": "Megan BOZEK",
+              "number": 29
+            },
+            {
+              "name": "Dana BOZEK",
+              "number": 33
+            },
+            {
+              "name": "Isabelle DANAHY",
+              "number": 41
+            },
+            {
+              "name": "Casey DEEDS",
+              "number": 51
+            },
+            {
+              "name": "Amanda DINUNZIO",
+              "number": 52
+            },
+            {
+              "name": "Paula PETIT-MOLINA",
+              "number": 53
+            },
+            {
+              "name": "Erin CONRAD",
+              "number": 82
+            }
+          ],
+          "team": "colorado-bears",
+          "url": "https://calcup.altiusrt.com/teams/159"
+        },
+        {
+          "players": [
+            {
+              "name": "Siri RISLOV",
+              "number": 1
+            },
+            {
+              "name": "Ruth GOLLEY",
+              "number": 3
+            },
+            {
+              "name": "Amy VINCENT",
+              "number": 4
+            },
+            {
+              "name": "Margaret KELLY",
+              "number": 6
+            },
+            {
+              "name": "Elisa BELL",
+              "number": 7
+            },
+            {
+              "name": "Annika DHARIWAL",
+              "number": 9
+            },
+            {
+              "name": "Kirsty SULLIVAN",
+              "number": 10
+            },
+            {
+              "name": "Mackenzie KELLY",
+              "number": 11
+            },
+            {
+              "name": "Maya HARUTYUNYAN",
+              "number": 13
+            },
+            {
+              "name": "Jodie MOCHRIE",
+              "number": 14
+            },
+            {
+              "name": "Alyssa BASHFORD",
+              "number": 16
+            },
+            {
+              "name": "Tessa TAYLOR",
+              "number": 18
+            },
+            {
+              "name": "Meagen GOOD",
+              "number": 20
+            },
+            {
+              "name": "Marissa SIERGIEJ",
+              "number": 21
+            },
+            {
+              "name": "Sereina FLANAGAN",
+              "number": 22
+            },
+            {
+              "name": "Bryanna FLANAGAN",
+              "number": 23
+            }
+          ],
+          "team": "monarcas",
+          "url": "https://calcup.altiusrt.com/teams/161"
+        },
+        {
+          "players": [
+            {
+              "name": "Charley VANDENSTOCKT",
+              "number": 1
+            },
+            {
+              "name": "April KIM",
+              "number": 2
+            },
+            {
+              "name": "Ava MEEHAN",
+              "number": 3
+            },
+            {
+              "name": "Paige ARMIJO",
+              "number": 5
+            },
+            {
+              "name": "Emma GLADSTEIN",
+              "number": 7
+            },
+            {
+              "name": "Madison LEEPER",
+              "number": 8
+            },
+            {
+              "name": "Katie KIM",
+              "number": 9
+            },
+            {
+              "name": "Mia EDWARDS",
+              "number": 10
+            },
+            {
+              "name": "Jules DONATO",
+              "number": 11
+            },
+            {
+              "name": "Christina WAGNER",
+              "number": 12
+            },
+            {
+              "name": "Green LEIGH",
+              "number": 13
+            },
+            {
+              "name": "Calista SCHWARTZ",
+              "number": 15
+            },
+            {
+              "name": "Elle KOCMOND",
+              "number": 17
+            },
+            {
+              "name": "Madisyn HOWARD",
+              "number": 18
+            },
+            {
+              "name": "Magdalena GUTIERREZ",
+              "number": 19
+            }
+          ],
+          "team": "mr-assist-black",
+          "url": "https://calcup.altiusrt.com/teams/160"
+        },
+        {
+          "players": [
+            {
+              "name": "Kristi MERASHOFF",
+              "number": 0
+            },
+            {
+              "name": "Lindsey STAGG",
+              "number": 3
+            },
+            {
+              "name": "Lara MORTZ",
+              "number": 4
+            },
+            {
+              "name": "Victoria ARRA",
+              "number": 5
+            },
+            {
+              "name": "Haley CARTER",
+              "number": 6
+            },
+            {
+              "name": "Laila ROSENQUEST",
+              "number": 7
+            },
+            {
+              "name": "Paulina SEROWIK",
+              "number": 8
+            },
+            {
+              "name": "Lauren MASTERS",
+              "number": 9
+            },
+            {
+              "name": "Sonya REYNOLDS",
+              "number": 10
+            },
+            {
+              "name": "Katie SHANAHAN",
+              "number": 11
+            },
+            {
+              "name": "Julie RODIJK",
+              "number": 14
+            },
+            {
+              "name": "Izzy BIANCO",
+              "number": 16
+            },
+            {
+              "name": "Ashley KING",
+              "number": 17
+            },
+            {
+              "name": "Allison MEEHAN",
+              "number": 18
+            },
+            {
+              "name": "Laine AMBROSE",
+              "number": 19
+            },
+            {
+              "name": "Ava CLARKE",
+              "number": 20
+            }
+          ],
+          "team": "mr-assist-yellow",
+          "url": "https://calcup.altiusrt.com/teams/164"
+        },
+        {
+          "players": [
+            {
+              "name": "Anyia WOODS",
+              "number": 1
+            },
+            {
+              "name": "Lyneishka LEON",
+              "number": 4
+            },
+            {
+              "name": "Layla DUKES",
+              "number": 5
+            },
+            {
+              "name": "Lucy RIVERA",
+              "number": 6
+            },
+            {
+              "name": "Ava PETERS",
+              "number": 8
+            },
+            {
+              "name": "Maria PIANETTI",
+              "number": 11
+            },
+            {
+              "name": "Nicole SYLVESTRI",
+              "number": 12
+            },
+            {
+              "name": "Alexis MORALES",
+              "number": 13
+            },
+            {
+              "name": "Jalia COOPER",
+              "number": 14
+            },
+            {
+              "name": "Sadie RUIZ",
+              "number": 15
+            },
+            {
+              "name": "Erin GONZALEZ",
+              "number": 18
+            },
+            {
+              "name": "Antonina APONTE",
+              "number": 19
+            },
+            {
+              "name": "Liliana RIVERA",
+              "number": 20
+            },
+            {
+              "name": "Sheila VAZQUEZ",
+              "number": 21
+            },
+            {
+              "name": "Carina RAMIRES",
+              "number": 22
+            },
+            {
+              "name": "Nadia BRIDDELL",
+              "number": 23
+            },
+            {
+              "name": "Josefina FREANEY",
+              "number": 24
+            },
+            {
+              "name": "Emily YAZZETTI",
+              "number": 25
+            },
+            {
+              "name": "Marie CAMASTRO",
+              "number": 27
+            },
+            {
+              "name": "Ryhanna RIDGEWAY",
+              "number": 29
+            },
+            {
+              "name": "Abigail JOHNSON",
+              "number": 44
+            }
+          ],
+          "team": "puerto-rico",
+          "url": "https://calcup.altiusrt.com/teams/155"
+        },
+        {
+          "players": [
+            {
+              "name": "Emma FORSTER",
+              "number": 0
+            },
+            {
+              "name": "Maggie KOO",
+              "number": 3
+            },
+            {
+              "name": "Payton COWLES",
+              "number": 4
+            },
+            {
+              "name": "Mia CLARK",
+              "number": 5
+            },
+            {
+              "name": "Bianca SCALLY",
+              "number": 6
+            },
+            {
+              "name": "Rylie STORM",
+              "number": 7
+            },
+            {
+              "name": "Isabelle TORRALBA",
+              "number": 8
+            },
+            {
+              "name": "Coral PIRAMO",
+              "number": 11
+            },
+            {
+              "name": "Larissa ROLDAN",
+              "number": 12
+            },
+            {
+              "name": "Sami IPPOLITO",
+              "number": 14
+            },
+            {
+              "name": "Allison KUZYK",
+              "number": 15
+            },
+            {
+              "name": "Anjolie NORTON",
+              "number": 16
+            },
+            {
+              "name": "Sofia ABRAHAM",
+              "number": 19
+            },
+            {
+              "name": "Philine KLAS",
+              "number": 20
+            },
+            {
+              "name": "Teah SAVIGNANO",
+              "number": 23
+            },
+            {
+              "name": "Sami LEE",
+              "number": 24
+            },
+            {
+              "name": "Reese ROLDAN",
+              "number": 27
+            },
+            {
+              "name": "Eva ALLEN",
+              "number": 99
+            }
+          ],
+          "team": "rushd",
+          "url": "https://calcup.altiusrt.com/teams/163"
+        },
+        {
+          "players": [
+            {
+              "name": "Greta BEHRENS",
+              "number": 1
+            },
+            {
+              "name": "Stella MALINOWSKI",
+              "number": 4
+            },
+            {
+              "name": "Scout BUTLER",
+              "number": 5
+            },
+            {
+              "name": "Rylie NOVAK",
+              "number": 8
+            },
+            {
+              "name": "Allie CAMPBELL",
+              "number": 10
+            },
+            {
+              "name": "Sadie LEE",
+              "number": 14
+            },
+            {
+              "name": "Lotte SLIM",
+              "number": 17
+            },
+            {
+              "name": "Natalie HOPPE",
+              "number": 19
+            },
+            {
+              "name": "Emma DONNELLY",
+              "number": 22
+            },
+            {
+              "name": "Cara SAMBETH",
+              "number": 24
+            },
+            {
+              "name": "Olive BODEL",
+              "number": 25
+            },
+            {
+              "name": "Audrey SAWERS",
+              "number": 30
+            },
+            {
+              "name": "Sophie KNIGHT",
+              "number": 40
+            },
+            {
+              "name": "Dani van ROOTSELAAR",
+              "number": 55
+            }
+          ],
+          "team": "team-osaka-can",
+          "url": "https://calcup.altiusrt.com/teams/156"
+        },
+        {
+          "players": [
+            {
+              "name": "Savannah DEVARNEY",
+              "number": 1
+            },
+            {
+              "name": "Janaye SAKKAS",
+              "number": 4
+            },
+            {
+              "name": "Fenella SCUTT",
+              "number": 5
+            },
+            {
+              "name": "Nina RANDOLPH",
+              "number": 6
+            },
+            {
+              "name": "Lizzie BARMINSKI",
+              "number": 7
+            },
+            {
+              "name": "Adya KADAM",
+              "number": 8
+            },
+            {
+              "name": "Margaux SCHLUMBERGER",
+              "number": 9
+            },
+            {
+              "name": "Lisa LOHRE",
+              "number": 10
+            },
+            {
+              "name": "Hannah SANTOS",
+              "number": 14
+            },
+            {
+              "name": "Dani HEMEON",
+              "number": 15
+            },
+            {
+              "name": "Loren SHEALY",
+              "number": 17
+            },
+            {
+              "name": "Claire JONES",
+              "number": 18
+            },
+            {
+              "name": "Zoe RANDOLPH",
+              "number": 19
+            },
+            {
+              "name": "Olivia VAN DE BRAAK",
+              "number": 21
+            },
+            {
+              "name": "Brittany KNOUSE",
+              "number": 22
+            },
+            {
+              "name": "Brynn GITT",
+              "number": 23
+            },
+            {
+              "name": "Mollie D'ARCY",
+              "number": 25
+            }
+          ],
+          "team": "the-olympic-club",
+          "url": "https://calcup.altiusrt.com/teams/157"
+        },
+        {
+          "players": [
+            {
+              "name": "Lauren STANTON",
+              "number": 2
+            },
+            {
+              "name": "Carly HYND",
+              "number": 3
+            },
+            {
+              "name": "Ally FULLER",
+              "number": 4
+            },
+            {
+              "name": "Claire ENGEBRETH",
+              "number": 5
+            },
+            {
+              "name": "Eryn ZIEGLER",
+              "number": 6
+            },
+            {
+              "name": "Savannah SILVESTRE",
+              "number": 7
+            },
+            {
+              "name": "Fleur KNOPERT",
+              "number": 9
+            },
+            {
+              "name": "Lynea GREGORY",
+              "number": 10
+            },
+            {
+              "name": "Jaclyn DOUGLAS",
+              "number": 11
+            },
+            {
+              "name": "Conner ALLEN",
+              "number": 12
+            },
+            {
+              "name": "Katharina HELLING",
+              "number": 15
+            },
+            {
+              "name": "Riley DONNELLY",
+              "number": 16
+            },
+            {
+              "name": "Reilly FINEGAN",
+              "number": 18
+            },
+            {
+              "name": "Noelle FROST",
+              "number": 80
+            }
+          ],
+          "team": "thirsty-turtles",
+          "url": "https://calcup.altiusrt.com/teams/158"
+        },
+        {
+          "players": [
+            {
+              "name": "Lola CONWAY",
+              "number": 1
+            },
+            {
+              "name": "Emmy TRAN",
+              "number": 2
+            },
+            {
+              "name": "Elicia BIKHAZI-GREEN",
+              "number": 3
+            },
+            {
+              "name": "Courtney ENGE",
+              "number": 5
+            },
+            {
+              "name": "Ariana LUDWIG",
+              "number": 5
+            },
+            {
+              "name": "Katelyn GINOLFI",
+              "number": 6
+            },
+            {
+              "name": "Alana RICHARDSON",
+              "number": 7
+            },
+            {
+              "name": "Mia DIGIULIO",
+              "number": 9
+            },
+            {
+              "name": "Mika BLACK",
+              "number": 16
+            },
+            {
+              "name": "Maggie KEARIN",
+              "number": 19
+            },
+            {
+              "name": "Claire TAYLOR",
+              "number": 20
+            },
+            {
+              "name": "Brooke GIBBONS",
+              "number": 22
+            },
+            {
+              "name": "Erin REILLY",
+              "number": 25
+            },
+            {
+              "name": "Sydney MELTZER",
+              "number": 32
+            },
+            {
+              "name": "Kragen METZ",
+              "number": 33
+            },
+            {
+              "name": "Ines GARCIA-PRADO",
+              "number": 34
+            },
+            {
+              "name": "Sarah HOLLIDAY",
+              "number": 44
+            },
+            {
+              "name": "Jaiya LABANA",
+              "number": 61
+            },
+            {
+              "name": "Abby SCHALOW",
+              "number": 66
+            }
+          ],
+          "team": "trash-pandas",
+          "url": "https://calcup.altiusrt.com/teams/162"
+        }
+      ],
       "slug": "super-womens",
       "teams": [
         {
@@ -10372,6 +11099,7 @@
       ]
     },
     {
+      "age": "adult",
       "format": "11v11",
       "games": [
         {
@@ -11023,6 +11751,648 @@
           ]
         }
       ],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Jon GINOLFI",
+              "number": 1
+            },
+            {
+              "name": "Jason GARRETT",
+              "number": 3
+            },
+            {
+              "name": "Scheldon SCHOUTEN",
+              "number": 4
+            },
+            {
+              "name": "Patrick HARRIS",
+              "number": 5
+            },
+            {
+              "name": "Tinashe DZEMWA",
+              "number": 7
+            },
+            {
+              "name": "Ian SCALLY",
+              "number": 9
+            },
+            {
+              "name": "Pieter van STRAATEN",
+              "number": 10
+            },
+            {
+              "name": "Sean HARRIS",
+              "number": 11
+            },
+            {
+              "name": "Ajai DHADWAL",
+              "number": 12
+            },
+            {
+              "name": "Henzor MOTTA",
+              "number": 13
+            },
+            {
+              "name": "Aki KAEPELLER",
+              "number": 14
+            },
+            {
+              "name": "Doug ALLISON",
+              "number": 15
+            },
+            {
+              "name": "Christian FRANZ",
+              "number": 16
+            },
+            {
+              "name": "Trent WARREN",
+              "number": 17
+            },
+            {
+              "name": "Sean CICCHI",
+              "number": 20
+            },
+            {
+              "name": "Emil COLLINS",
+              "number": 30
+            }
+          ],
+          "team": "bulldogs-fhc",
+          "url": "https://calcup.altiusrt.com/teams/153"
+        },
+        {
+          "players": [
+            {
+              "name": "Matias CHAVIRA",
+              "number": 3
+            },
+            {
+              "name": "André BENEDITH",
+              "number": 4
+            },
+            {
+              "name": "Sam CABRAL",
+              "number": 6
+            },
+            {
+              "name": "Xavier ORTIZ",
+              "number": 7
+            },
+            {
+              "name": "Mitchell IVORY",
+              "number": 8
+            },
+            {
+              "name": "Isidro SANTILLAN",
+              "number": 9
+            },
+            {
+              "name": "Flynn MCCULLOCH",
+              "number": 10
+            },
+            {
+              "name": "Brooklyn ARANHA",
+              "number": 11
+            },
+            {
+              "name": "Cesar GARCIA",
+              "number": 13
+            },
+            {
+              "name": "Gurpyar BRAR",
+              "number": 14
+            },
+            {
+              "name": "Francisco AGUILAR MONTOYA",
+              "number": 15
+            },
+            {
+              "name": "Brendan GURALIUK",
+              "number": 17
+            },
+            {
+              "name": "Rowan CHILDS",
+              "number": 18
+            },
+            {
+              "name": "Matthew SARMENTO",
+              "number": 19
+            },
+            {
+              "name": "Kirin ROBINSON",
+              "number": 20
+            },
+            {
+              "name": "Karlo DIAZ",
+              "number": 24
+            },
+            {
+              "name": "Jason WELLINGS",
+              "number": 32
+            }
+          ],
+          "team": "hfs",
+          "url": "https://calcup.altiusrt.com/teams/148"
+        },
+        {
+          "players": [
+            {
+              "name": "Tobias REYNOLDS-COTTERILL",
+              "number": 0
+            },
+            {
+              "name": "Jaiveer SINGH",
+              "number": 2
+            },
+            {
+              "name": "Namit MANGAT",
+              "number": 3
+            },
+            {
+              "name": "Maninder RANDHAWA",
+              "number": 4
+            },
+            {
+              "name": "Gursewak SOHAL",
+              "number": 5
+            },
+            {
+              "name": "Matthew RAMSHAW",
+              "number": 6
+            },
+            {
+              "name": "Timothy CROSS",
+              "number": 7
+            },
+            {
+              "name": "Juan BLANCO",
+              "number": 8
+            },
+            {
+              "name": "Gonzalo MERINO",
+              "number": 9
+            },
+            {
+              "name": "Mankirat RAI",
+              "number": 11
+            },
+            {
+              "name": "Gary JOHAL",
+              "number": 12
+            },
+            {
+              "name": "Mehtab GREWAL",
+              "number": 13
+            },
+            {
+              "name": "Tsung-Yu HSIEH",
+              "number": 14
+            },
+            {
+              "name": "Antonio SANZ",
+              "number": 16
+            },
+            {
+              "name": "Mandeep SINGH",
+              "number": 17
+            },
+            {
+              "name": "Gaganpal BAJWA",
+              "number": 18
+            },
+            {
+              "name": "Matthew GUISE-BROWN",
+              "number": 19
+            },
+            {
+              "name": "Dylan ENGELBERT",
+              "number": 23
+            },
+            {
+              "name": "Amrinderpal SINGH",
+              "number": null
+            },
+            {
+              "name": "Satwinder SINGH",
+              "number": null
+            }
+          ],
+          "team": "la-kings",
+          "url": "https://calcup.altiusrt.com/teams/147"
+        },
+        {
+          "players": [
+            {
+              "name": "Wyatt KATZ",
+              "number": 1
+            },
+            {
+              "name": "Pauly KUNDI",
+              "number": 2
+            },
+            {
+              "name": "Max KELLER",
+              "number": 3
+            },
+            {
+              "name": "Tyler SUNDEEN",
+              "number": 4
+            },
+            {
+              "name": "Tyler KIM",
+              "number": 5
+            },
+            {
+              "name": "Kai KOKOLAKIS",
+              "number": 6
+            },
+            {
+              "name": "Paul SINGH",
+              "number": 8
+            },
+            {
+              "name": "Balraj PANESAR",
+              "number": 9
+            },
+            {
+              "name": "Sonu CHANA",
+              "number": 13
+            },
+            {
+              "name": "Amar KHOKAR",
+              "number": 14
+            },
+            {
+              "name": "Ronan TAGGART",
+              "number": 15
+            },
+            {
+              "name": "Linus MICHLER",
+              "number": 16
+            },
+            {
+              "name": "Amrit BEATTY",
+              "number": 17
+            },
+            {
+              "name": "Rinku BHAMBER",
+              "number": 18
+            },
+            {
+              "name": "Ranveer KUNDI",
+              "number": 19
+            },
+            {
+              "name": "Kei KAPPELER",
+              "number": 20
+            },
+            {
+              "name": "Russell SMITH",
+              "number": 23
+            }
+          ],
+          "team": "la-tigers",
+          "url": "https://calcup.altiusrt.com/teams/150"
+        },
+        {
+          "players": [
+            {
+              "name": "Amar SINGH",
+              "number": 1
+            },
+            {
+              "name": "Noah MENDOZA",
+              "number": 2
+            },
+            {
+              "name": "Agam SIDHU",
+              "number": 3
+            },
+            {
+              "name": "Roop DHILLON",
+              "number": 4
+            },
+            {
+              "name": "Jyothswaroop SIDHU",
+              "number": 5
+            },
+            {
+              "name": "Robin THIND",
+              "number": 6
+            },
+            {
+              "name": "Kam SIDHU",
+              "number": 7
+            },
+            {
+              "name": "De Souza",
+              "number": 8
+            },
+            {
+              "name": "Jatin SHARMA",
+              "number": 10
+            },
+            {
+              "name": "Paddy ROSE",
+              "number": 13
+            },
+            {
+              "name": "Liam HAWLEY",
+              "number": 14
+            },
+            {
+              "name": "Sean DAVIS",
+              "number": 15
+            },
+            {
+              "name": "SINGH PUNEET",
+              "number": 16
+            },
+            {
+              "name": "Christian DEANGELIS",
+              "number": 17
+            },
+            {
+              "name": "Michael MENDOZA",
+              "number": 19
+            },
+            {
+              "name": "Asavir KALLA",
+              "number": 21
+            },
+            {
+              "name": "Nanu SIDHU",
+              "number": 30
+            },
+            {
+              "name": "Avjot BUTTAR",
+              "number": 32
+            },
+            {
+              "name": "Gavin THIND",
+              "number": 50
+            },
+            {
+              "name": "EkNaam SINGH",
+              "number": 97
+            }
+          ],
+          "team": "san-jose-khalsa",
+          "url": "https://calcup.altiusrt.com/teams/149"
+        },
+        {
+          "players": [
+            {
+              "name": "James CALLAHAN",
+              "number": 8
+            },
+            {
+              "name": "Ian BLEEKER",
+              "number": 9
+            },
+            {
+              "name": "Ethan REYNOLDS",
+              "number": 10
+            },
+            {
+              "name": "Jack WEITZMAN",
+              "number": 11
+            },
+            {
+              "name": "Krish JUNEJA",
+              "number": 12
+            },
+            {
+              "name": "Gurmyn GOSAL",
+              "number": 13
+            },
+            {
+              "name": "Michael FORTINI",
+              "number": 14
+            },
+            {
+              "name": "Reid SMITHWICK",
+              "number": 15
+            },
+            {
+              "name": "Lucas CUNNINGHAM",
+              "number": 16
+            },
+            {
+              "name": "Alex BEAUDUIN",
+              "number": 17
+            },
+            {
+              "name": "Sekayi CHARASIKA",
+              "number": 18
+            },
+            {
+              "name": "Karan SINGH",
+              "number": 19
+            },
+            {
+              "name": "Aneet SINGH",
+              "number": 20
+            },
+            {
+              "name": "Amarinder GHUMMAN",
+              "number": 21
+            },
+            {
+              "name": "Jovan BAINS",
+              "number": 22
+            },
+            {
+              "name": "Ty CALLAHAN",
+              "number": 23
+            },
+            {
+              "name": "Kabir MANDAIR",
+              "number": 24
+            },
+            {
+              "name": "Kethan LABANA",
+              "number": 25
+            },
+            {
+              "name": "Brett WILLIAMSON",
+              "number": 93
+            },
+            {
+              "name": "Luke JACKSON",
+              "number": 95
+            }
+          ],
+          "team": "usa-jr-wolves",
+          "url": "https://calcup.altiusrt.com/teams/151"
+        },
+        {
+          "players": [
+            {
+              "name": "de la RAMBELJE Rogier",
+              "number": 1
+            },
+            {
+              "name": "Kenneth RODRIGUEZ",
+              "number": 3
+            },
+            {
+              "name": "Jeancel BARGAZA",
+              "number": 5
+            },
+            {
+              "name": "Daniel HAYDON",
+              "number": 6
+            },
+            {
+              "name": "Abdel EL KETTANI",
+              "number": 7
+            },
+            {
+              "name": "Robbert SCHENK",
+              "number": 8
+            },
+            {
+              "name": "Reginald LE MAIRE",
+              "number": 9
+            },
+            {
+              "name": "Jelle PRINS",
+              "number": 10
+            },
+            {
+              "name": "James RYDBORN",
+              "number": 11
+            },
+            {
+              "name": "Ben WHITE",
+              "number": 12
+            },
+            {
+              "name": "Derek CHENG",
+              "number": 13
+            },
+            {
+              "name": "Andres KOHRING",
+              "number": 14
+            },
+            {
+              "name": "Patrick HOLMES",
+              "number": 15
+            },
+            {
+              "name": "Carlos AGUILA",
+              "number": 17
+            },
+            {
+              "name": "Liam GANLY",
+              "number": 18
+            },
+            {
+              "name": "Shreyas MEGALAMANE",
+              "number": 19
+            },
+            {
+              "name": "Chris ANDREWS",
+              "number": 21
+            },
+            {
+              "name": "Darian ISLA",
+              "number": 23
+            },
+            {
+              "name": "Remy MASON",
+              "number": 27
+            },
+            {
+              "name": "Matt PY",
+              "number": 45
+            },
+            {
+              "name": "Charles HADFIELD",
+              "number": 72
+            }
+          ],
+          "team": "usa-o35s",
+          "url": "https://calcup.altiusrt.com/teams/152"
+        },
+        {
+          "players": [
+            {
+              "name": "Shomik CHAKRABORTY",
+              "number": 0
+            },
+            {
+              "name": "Kye SUTHERLAND",
+              "number": 1
+            },
+            {
+              "name": "Troy SUTHERLAND",
+              "number": 2
+            },
+            {
+              "name": "Mike BARMINSKI",
+              "number": 3
+            },
+            {
+              "name": "Ismael ZEPEDA",
+              "number": 4
+            },
+            {
+              "name": "Leo BAUMGARDNER",
+              "number": 5
+            },
+            {
+              "name": "Tim CULLEN",
+              "number": 6
+            },
+            {
+              "name": "Pedro ZEPEDA",
+              "number": 7
+            },
+            {
+              "name": "Graeme JACKSON",
+              "number": 8
+            },
+            {
+              "name": "Logan HARGETT",
+              "number": 9
+            },
+            {
+              "name": "Ethan LARSEN",
+              "number": 10
+            },
+            {
+              "name": "Brayden SUTHERLAND",
+              "number": 11
+            },
+            {
+              "name": "Llamparithy SUBBIAH",
+              "number": 12
+            },
+            {
+              "name": "Prakash SANDHU",
+              "number": 13
+            },
+            {
+              "name": "Jasper POUW",
+              "number": 14
+            },
+            {
+              "name": "Casey WALKER",
+              "number": 15
+            },
+            {
+              "name": "Johnny OROZCO",
+              "number": 22
+            }
+          ],
+          "team": "ventura-roadrunners",
+          "url": "https://calcup.altiusrt.com/teams/154"
+        }
+      ],
       "slug": "super-mens",
       "teams": [
         {
@@ -11079,7 +12449,8 @@
   "notes": [
     "Twelve divisions’ games are on Playbook and the two Super divisions’ on Altius, both linked from the Cal Cup’s standings page.",
     "Playbook names no stages: the crossovers, semi-finals and placement games are labeled from the organizer’s schedule.",
-    "Final places are the results of the placement games the schedule names; a place whose game was tied or has no score is not given. The Super divisions’ places are Altius’s final standings."
+    "Final places are the results of the placement games the schedule names; a place whose game was tied or has no score is not given. The Super divisions’ places are Altius’s final standings.",
+    "The Super divisions’ rosters are Altius’s team pages: each player’s shirt number and name, put in given-name-first order. No other division’s rosters were published."
   ],
   "organizer": "California Cup",
   "place": "Moorpark, Calif.",
