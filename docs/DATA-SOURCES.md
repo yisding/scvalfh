@@ -722,6 +722,33 @@ Mission Hills' Sophia Smith is, but St. Ignatius (IL) and Rise); California play
 three JV-list matches (Huntington Beach's Sarah Moniak, University City's Lala Pellegrino, Harvard-Westlake's
 Margaux Schlumberger) are players also on their varsity rows, where the pages are linked.
 
+*2026-12-13: grades from Hudl's team rosters.* For the varsity rows still ungraded (141 at 23 schools), every
+field hockey team of each school on Hudl, at every level and in every season, was read through the public GraphQL
+endpoint (`school(internalSchoolId){teamHeaders}`, `teamHeader{seasons}`, then the fan pages' own roster query,
+`roster(input: {teamId, seasonId})`, whose rows carry `graduationYear`; one request a second), and each row was
+matched by name to its own school's Hudl entries. Each cited roster page (`…/team/<id>/<slug>/roster?ss=<year>`)
+was then opened in headless Chromium and showed the same names and years. 26 grades, all kind `hudl` in
+`rosters-enrichment.json`: **San Dieguito Academy 16** (high, not derived: the coach's 2026-2027 roster on Hudl
+team 911424 puts each player's grade, 10, 11 or 12, where a last name goes and gives no class year; the eight
+marked 12 are on MaxPreps' 2026-27 roster, entered 2026-08-13, and Ella and Maya Rennie's SportsRecruits class
+years agree), **Berkeley 1** (Sage Murphy, class of 2029 on the school's 2026-2027 JV team, 893034; medium; Hudl's
+class years agree with MaxPreps' grade for the seven other Berkeley players it lists) and **Newport Harbor 9**
+(class years on the team's 2025-2026 roster, 756723, its latest; derived, medium). Newport Harbor's players are on
+the team site's own list (`otherRosters` `listed`), which no MaxPreps row backs, so the overlay's per-row records,
+joined on a MaxPreps athlete id, cannot hold their grades: since this date a team's `listedFills` records a grade
+another page gives for a player of that list, by the list's own name (`lib/players/rosters.ts` `ListedFillSchema`,
+which refuses a name the list does not have), and `pnpm build-players` reads it as the overlay's grade for her
+(`lib/players/registry-sources.ts`): it fills only a blank, as every overlay value does. Not filled: Newport
+Harbor's Jillian Becker (Hudl lists her twice, class of 2026 and of 2027), and Harper Morris and Teagan Joob,
+whose linked NCSA pages give another class (2029 against Hudl's 2028; 2028 against 2027), so the sources disagree
+and the grade stays blank. Most of the other schools' Hudl rosters are empty (Los Altos in all ten seasons since
+2017, Canyon Crest, Mt. Carmel, Archie Williams, Thousand Oaks, Point Loma, Leland, Greenfield, Mission Vista) or
+name none of the ungraded players (Escondido, Live Oak, Helix, Rancho Bernardo), and Homestead, Los Gatos, Redwood,
+Salinas, Westview, Granite Hills and Glendora have no field hockey team on Hudl. Gotchas: a Hudl team's seasons
+share members, so one roster entered once shows under every season it is attached to (San Dieguito's 16 under
+2025 and 2026 alike), and one name can be two entries with two class years; a class year is read only where
+every entry of the name agrees. 115 varsity rows have no grade after this round.
+
 Gotchas, all **[V]**:
 - **NCSA** (`ncsasports.org/field-hockey-recruiting/california/<city>/<school>/<first-last[N]>`)
   answers curl and WebFetch with a Cloudflare challenge (403, "Just a moment..."). Its six
