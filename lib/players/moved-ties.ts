@@ -35,7 +35,8 @@
  * ones apart, with since when the source stopped listing the team.
  *
  * Pure: it reads nothing and writes nothing. It writes no tie: a person moves the tie (README, "Club rosters in the
- * other sports"). Never imported by the site's build; the file it reads is never rendered.
+ * other sports"). Never imported by the site's build. (The
+ * file it reads is rendered by one page only: volleyball's club team pages list a team's roster from it, DESIGN §43.)
  */
 
 import {

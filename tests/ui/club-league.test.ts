@@ -7,8 +7,8 @@
  *   - the volleyball copy rule (scripts/copy-rules.ts) over what each page shows and its title and description, with
  *     the league's proper nouns the gate itself exempts;
  *   - the stamp on every page, and no "Live";
- *   - a team page's title and description name no player, its players' block is never called the team's roster, and
- *     it names no coach or work assignment;
+ *   - a team page's title and description name no player of its roster (every player the league roster names, DESIGN
+ *     §43, not only the tracked ones), its players are headed "Roster", and it names no coach or work assignment;
  *   - every link to a team season page goes to a page the build makes;
  *   - every team page's title is its own, and a team with no match says so and promises none;
  *   - another build makes none of them.
@@ -56,7 +56,8 @@ describe('the NCVA league pages in the volleyball build', () => {
   /** A page's text with every team's and club's name taken out: a name is the club's ('Live Wire 16', 'Coach Matt'). */
   let ownWords: (text: string) => string;
   const pages: Rendered[] = [];
-  const teamPages: (Rendered & { players: string[] })[] = [];
+  /** `players`: every name of the page's roster; `tracked`: those of them with a school. */
+  const teamPages: (Rendered & { players: string[]; tracked: number })[] = [];
 
   beforeAll(async () => {
     stubBuild('volleyball');
@@ -118,13 +119,15 @@ describe('the NCVA league pages in the volleyball build', () => {
     });
     for (const p of view.teamParams()) {
       const meta = team.teamSeasonMetadata(p.slug, p.season, p.team);
-      const players = view.teamSeasonPlayers(p.slug, p.season, p.team).map((x) => x.name);
+      const roster = view.buildTeamView(p.slug, p.season, p.team, 'varsity rosters and JV lists')!.roster;
+      const players = roster.rows.map((x) => x.name);
       const rendered = {
         path: `/clubs/${p.slug}/${p.season}/${p.team}`,
         html: await renderAsync(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })),
         title: String(meta.title),
         description: String(meta.description),
         players,
+        tracked: roster.withSchool,
       };
       pages.push(rendered);
       teamPages.push(rendered);
@@ -268,20 +271,29 @@ describe('the NCVA league pages in the volleyball build', () => {
     }
   });
 
-  it('names no player in a team page’s title or description, and never calls its players the team’s roster', () => {
+  it('names no player in a team page’s title or description, heads its players “Roster”, and names no coach or work assignment', () => {
     let withPlayers = 0;
+    let withSchools = 0;
+    let more = 0;
     for (const p of teamPages) {
       if (p.players.length > 0) withPlayers += 1;
+      if (p.tracked > 0) withSchools += 1;
+      if (p.players.length > p.tracked) more += 1;
       for (const name of p.players) {
         expect(p.title, p.path).not.toContain(name);
         expect(p.description, p.path).not.toContain(name);
       }
-      const text = ownWords(rules.visibleText(p.html));
-      expect(text, p.path).toContain('Players from tracked high school rosters');
-      expect(text, p.path).not.toMatch(/team[’']s roster|\broster of (the|this) team/i);
+      // The words of the page that are neither a team's or club's name nor a player's (a player can be named Coach).
+      const text = [...p.players].sort((a, b) => b.length - a.length).reduce((t, n) => t.split(n).join(' '), ownWords(rules.visibleText(p.html)));
+      expect(p.html, p.path).toMatch(/<h2[^>]*>(<[^>]+>)*Roster</);
+      expect(text, p.path).not.toContain('Players from tracked high school rosters');
+      expect(text, p.path).not.toContain('Not the team’s full list of players');
       expect(text, p.path).not.toMatch(/\b(coach|coaches|work team|works? match|referee|officials?)\b/i);
     }
+    // The committed league: teams with a roster, teams with a tracked player, and teams that list more than those.
     expect(withPlayers).toBeGreaterThan(0);
+    expect(withSchools).toBeGreaterThan(0);
+    expect(more).toBeGreaterThan(withSchools);
   });
 
   it('gives every team page a title of its own, and a team with no match says so and promises none', () => {

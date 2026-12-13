@@ -507,7 +507,7 @@ describe('copies the weekly run could commit pass every expectation the suite ha
     ],
     [
       'the 2026 league’s clubs empty every roster for the new season (a wave of emptied teams, carried)',
-      edit([9001, 9009, 9201, 9202, 9205], (t) => void (t.players = [])),
+      edit([9001, 9005, 9009, 9201, 9202, 9205], (t) => void (t.players = [])),
       [],
       (f) => expect(f.teams.filter((t) => t.league === L26 && t.players.length > 0).every((t) => t.carriedForward?.reason === 'emptied')).toBe(true),
     ],
@@ -637,10 +637,14 @@ describe('copies the weekly run could commit pass every expectation the suite ha
 
 /**
  * Every module a build reaches, walked from what the build starts from (as tests/build-watch-paths.test.ts walks it): the
- * kept copies of the club rosters name players who are on no tracked roster, so none may be imported, read or rendered, and
- * the weekly commit of one data/volleyball/ file therefore changes what the volleyball Worker serves not at all.
+ * kept copies of the club rosters name players who are on no tracked roster. Until 2026-12-13 none could be imported, read
+ * or rendered. Since then (owner decision, DESIGN §43) the volleyball build's team season pages list a team's roster from
+ * its copy, through ONE module, lib/players/league-rosters.ts, which reads the file at build time (never imports it, so no
+ * byte of it is in a Worker) and takes a player's two names and nothing else. No other module of a build may name a
+ * club-rosters file, none may import one, and the comparison's modules stay out of every build. The weekly commit of the
+ * volleyball copy therefore changes the team pages' rosters and nothing else the volleyball Worker serves.
  */
-describe('the kept roster copy is outside every build', () => {
+describe('the kept roster copy reaches a build through one reader only', () => {
   const entries = [
     ...sourceFiles(path.join(REPO, 'app')),
     ...sourceFiles(path.join(REPO, 'components')),
@@ -666,9 +670,23 @@ describe('the kept roster copy is outside every build', () => {
     for (const own of ['lib/players/club-rosters.ts', 'lib/players/moved-ties.ts', 'lib/players/club-rosters-change.ts']) expect(rels, own).not.toContain(own);
   });
 
-  it('is named, in the code the build runs, by no file path', () => {
+  it('is named, in the code the build runs, by the one reader and no other file', () => {
     const naming = [...reached].filter((f) => /\.(ts|tsx|js|mjs|jsx)$/.test(f) && /club-rosters/.test(stripComments(readFileSync(f, 'utf8'))));
-    expect(naming.map((f) => repoPath(f, REPO))).toEqual([]);
+    expect(naming.map((f) => repoPath(f, REPO))).toEqual(['lib/players/league-rosters.ts']);
+  });
+
+  it('the reader names the volleyball copy alone, reads it with node:fs inside the volleyball branch, and takes names only', () => {
+    const code = stripComments(readFileSync(path.join(REPO, 'lib', 'players', 'league-rosters.ts'), 'utf8'));
+    // One path, volleyball's: no other sport's copy can be read by a build.
+    expect(code.match(/data\/[a-z-]+\/club-rosters\.json/g)).toEqual(['data/volleyball/club-rosters.json']);
+    // Read at build time, never imported: the file is in no bundle and no Worker.
+    expect(code).not.toMatch(/from\s+['"][^'"]*\.json['"]|import\(\s*['"][^'"]*\.json['"]/);
+    expect(code).toContain("process.env.SCVAL_SPORT === 'volleyball'");
+    // What it parses of a player and a team: two names, the address, the rows of the same roster, the carried day.
+    const copySchema = code.slice(code.indexOf('const CopySchema'), code.indexOf('export type LeagueRostersCopy'));
+    expect([...copySchema.matchAll(/\b([A-Za-z]+): z\./g)].map((m) => m[1]).sort()).toEqual(
+      ['carriedForward', 'clubSeason', 'fetchedAt', 'firstName', 'id', 'lastListed', 'lastName', 'league', 'leagues', 'players', 'sameRoster', 'teams', 'url'].sort(),
+    );
   });
 });
 

@@ -3129,7 +3129,9 @@ The players are minors, so the pages are narrower than the data:
 
 - **Only rows on the tracked varsity rosters are named**, joined on team slug + MaxPreps athleteId
   and shown under the roster's own spelling; JV rows are out. A club's own roster names many more
-  players: the club page links it and names none of them.
+  players: the club page links it and names none of them. (One exception since 2026-12-13, the owner's
+  decision, in the volleyball build alone: a club team's season page lists the team's whole NCVA league
+  roster by name, §43. The rule holds on every other page of every build.)
 - **A source's verbatim quote, an affiliation's `basis` and its `confidence` are never rendered.**
   They are not in the view types (`components/clubs/club-view.ts`), and `scripts/assert-copy.ts`
   fails the build on any page whose text, entities decoded and RSC payload included, contains a
@@ -3257,8 +3259,9 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
   the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
   page. The list is the team page's own (`teamSeasonPlayers`, components/club-season/league-view.ts, the union over the
   season's events): the same players by the same function, a player under every team whose league roster her listing
-  cites, a team of each season. It is never
-  called the team's roster.
+  cites, a team of each season. It is the tracked
+  players only, and is not the team's roster: the team's own page lists that, every player the NCVA's league roster
+  names, since 2026-12-13 (§43).
 - **The rule** (lib/players/club-team-groups.ts, `groupByTeam`; the plan's "one rule for every build"): a club's players
   are grouped by team when at least two thirds of its rows with a current listing are on a team (all its rows when none
   is current); otherwise the teams show their counts only and the players are listed as before. Grouped, the players'
@@ -6070,12 +6073,16 @@ address. A round whose results are not public has no page; the age group page li
 
 ### 41.4 Players and privacy
 
-A team page's last section is "Players from tracked high school rosters": the players whose club tie (§17.2) cites
+Since 2026-12-13 the section is the team's "Roster" (§43, the owner's decision): every player the NCVA's league roster
+names, with the tracked players below in the place of their roster rows. What follows is how a tracked player's row is
+made, unchanged; only "It is never called the team's roster" no longer holds.
+
+A team page's last section was "Players from tracked high school rosters": the players whose club tie (§17.2) cites
 one of the team's league-roster rows, from `joinClubTeams(...).playersOf` (`lib/players/club-teams.ts`, item 4), each
 with the roster's spelling, school, grade, JV where she is on a JV list (for a team in two events of a season, the
 union over them, each player once), "Listed with <club>" when the tie's club
-differs, the tie's status and sources, and a link to her row on the school's team page. It is never called the team's
-roster, and the page's title and description name no player. No coach, official, staff member or work assignment is
+differs, the tie's status and sources, and a link to her row on the school's team page. It was never called the team's
+roster (until §43), and the page's title and description name no player. No coach, official, staff member or work assignment is
 shown, though the file has work teams. A player with ties at two clubs that both cite the team is one row: its status
 and its "Listed with" club are the strongest tie's, in the order item 4's join keeps one link a team by (current,
 unknown, past; then the smaller club slug), and its sources are every such tie's, the strongest tie's first and a
@@ -6597,3 +6604,105 @@ build (`HAS_CLUB_LEAGUE`), from `components/layout/site.ts`:
 - 8b, the volleyball Worker deployed from GitHub Actions: the commit is still the deploy through Workers Builds.
 - The tournaments, the Premier League, the day read, the frequent lines, "Live", and any change to
   `update-data-sport.yml` ("Order of work", step 5).
+
+## 43. The full roster on a club team's page (volleyball, 2026-12-13)
+
+The owner's decision of 2026-12-13: "For the club volleyball season, let's list the full roster, not just the players
+that are associated with high schools we cover. If we know the player's high school list it (in the same way we list
+the club for high school players) but show all players on all teams." It reverses, on one page of one build, §17.2's
+"only rows on the tracked rosters are named" and §41.4's "never called the team's roster", and the kept copy of the
+league's rosters, which was "never rendered", is now read by the build.
+
+### 43.1 What the page shows
+
+- **The section** is the team page's last, headed "Roster" (it was "Players from tracked high school rosters"; its
+  id is still `players`), with the count of the list and, when any row has one, how many have a high school listed
+  ("12 players · 3 with a high school listed").
+- **Every player the NCVA's league roster of the team names**, by the two names the roster gives, as it spells them
+  (spaces collapsed; no recasing: the names are the source's, as a team's name is, §17.7), and nothing else: no link,
+  no school, no grade, no class, no jersey, no position. The kept copy holds none of those for a player
+  (`tests/league-rosters.test.ts` holds it to the two names).
+- **A player whose high school is known** is shown as the page always showed her: by her high school roster's
+  spelling, with the school (its face and name, linking her row on the school's team page), JV and the grade where the
+  row has them, "Listed with <club>" when the tie's club differs, the tie's status and its sources (§41.4). Her high
+  school is known when a club tie of a player on this site's varsity rosters or JV lists cites one of the team's
+  league-roster rows: the same join as before (`joinClubTeams`), never a match on a name made by the page. She takes
+  the place of the roster row that is hers: the first row, not yet taken, of a name her tie says the roster lists her
+  under (the source's `rosterName`, else her row's name; by `nameKey`), so she is never listed twice. A tracked player
+  the roster does not list under any such name (the roster changed since the tie was made; the weekly roster check
+  reports it for a person to move) is listed all the same, as she was, until the tie is moved.
+- **Order.** By last name, then name; a tracked player by her high school row's name, among the others.
+- **The note above the list** says when the roster was read and from where ("Roster as of Dec 11, 2026, from the
+  NCVA’s team roster on TM2Sign."; the copy's `fetchedAt` as a Pacific day), that a high school is shown only for a
+  player on the tracked rosters whose club listing cites the roster, with the public pages behind it (or that no
+  tracked player is linked to the team), and that "a player with no school listed may still play for one, here or
+  elsewhere": the absence of a school is never a statement about the player.
+- **A carried roster** (§17.7's weekly check; the owner's decision of 2026-12-12: a roster the source emptied keeps
+  the players it last listed) says so in place of the stamp: "Roster as the NCVA’s team roster on TM2Sign last listed
+  it, on Nov 27, 2026; on Dec 11, 2026 it listed no player."
+- **Empty states.** "The NCVA’s roster of this team lists no player." for a roster the copy holds with nobody on it;
+  "This site has no copy of the NCVA’s roster of this team, so its players are not listed." for a team none of whose
+  rows has a roster in the copy (a team entered with no USAV code, whose roster the source answers empty; six of the
+  2025-26 file's team pages); and, where such a team has tracked players, they are listed under "This site has no
+  copy of the NCVA’s roster of this team: only players linked to it are listed."
+- **The club page is unchanged** (§17.7): each team's entry counts and lists the tracked players only, name and
+  school, and links the team's page, where the roster is. `/clubs/<slug>`'s "only players on the tracked rosters are
+  named here" is still true of that page. No other page names a player of a league roster: not the age group, round
+  or day pages, the hub, a school's page or `/recruiting`.
+- **Metadata.** The title and description name no player, as before, and are unchanged.
+- **/about** (volleyball build only, `HAS_CLUB_LEAGUE`): "Only players already on these rosters are named" gains
+  "One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it,
+  by name alone, with a high school only for a player on these rosters."; "How players are matched to clubs" says the
+  same of "They are not named here". Every other build's text is as it was.
+
+### 43.2 Where the roster comes from
+
+- **The kept copy**, `data/volleyball/club-rosters.json` (`pnpm fetch-club-rosters:volleyball`, DATA-SOURCES §1.17),
+  read by one module, `lib/players/league-rosters.ts`, at build time with `node:fs`, never imported, exactly as the
+  event files are (§41.5, `lib/ncva/ncva.ts`): the 1.5 MB file is in no bundle and no Worker, and the reader gives
+  nothing outside the volleyball build or on the Worker. It parses only what the page prints or needs to find a
+  roster: a team's league and address, its players' two names, the rows of the same roster, and the day a carried
+  roster was last listed. No other module of a build names the file (`tests/moved-club-ties.test.ts`, "the kept
+  roster copy reaches a build through one reader only").
+- **The key** is the tie join's: a kept team is a team row of the event's feed (the row id in its roster's address),
+  and a team of an event file keeps every row id it is entered under, so any of its rows finds its roster, in the
+  club season the copy's league is for (`leagues[].clubSeason`). A team in two events of a season has the union.
+- **What the fetch keeps for the pages** (changed with this decision). It kept only the age groups that can hold a
+  player in high school this season; it now also keeps any age group the league's event file keeps
+  (`lib/ncva/events.ts` `ages`, by the event's id), with no class (`classYears: []`), so no row of it is ever
+  compared with a high school row: the 2026 league's 18s, 53 teams, 52 listing players, 618 players. And the row that
+  is read for a team entered under two codes names the other row (`sameRoster`), so the second code's page finds the
+  one roster (Danville 13 Mikey, row 258110). The 53 rosters were read on 2026-12-13 and added to the read of
+  2026-12-12; nothing else of the copy changed.
+- **Measured, 2025-26 file and the copy of 2026-12-13:** 422 team pages; 416 with a roster in the copy; 413 listing
+  players, 5,011 rows in all, 502 of them tracked players, each of whom took a roster row (none is listed beside her
+  own roster row); 9 with no player (6 with no roster in the copy, 3 whose roster lists nobody).
+- **Teams with no page** are unchanged: a team whose club has no record in the clubs file has no season page (§41.1),
+  so its roster is shown nowhere (232 teams of 49 clubs on the 2025-26 file). Listing those needs their clubs'
+  records, which are researched by hand.
+
+### 43.3 What still holds, and what does not
+
+- Holds: no coach, official, staff member or work assignment is shown, and the copy keeps no staff; a source's quote,
+  a tie's `basis` and `confidence` are never rendered; metadata names no player; no link label is read from a path;
+  no source is social media; a tracked player is named by her high school roster's spelling.
+- No longer holds, on a volleyball club team's season page only: "only rows on the tracked rosters are named". A
+  player on no tracked roster is named there, by the name the NCVA publishes on its public team roster.
+- The other sports' kept copies (soccer, basketball, field hockey) are still never rendered and read by no build: the
+  reader names the volleyball copy alone, and the test above fails on any other.
+
+### 43.4 Refresh and gates
+
+- The copy is refreshed by the weekly roster check (`update-club-rosters-volleyball.yml`, mid December to February),
+  whose commit now changes the team pages' rosters; a push to `main` that changes `data/volleyball/` already builds
+  the volleyball Worker (the build watch paths). That workflow's gate is the whole suite, not the build: the suite
+  renders every team page with its roster from the committed files (`tests/ui/club-team-roster.test.ts`,
+  `tests/ui/club-league.test.ts`, which also runs the volleyball copy rule over each page), and the build's own
+  checks (budgets, `assert:copy`, `assert:text-runs`) run on the next pull request or push that starts ci. Not
+  added: the build as a gate of the weekly commit (the NCVA refresh has one, §42.3).
+- `tests/league-rosters.test.ts` holds the reader; `tests/ui/club-team-roster.test.ts` every team page's roster
+  (each roster player once, a tracked player in her row's place, a name alone for any other, the count, the stamp
+  and the empty states, the club page's lists unchanged) and the merge on rosters built in memory;
+  `tests/fetch-club-rosters-ncva.test.ts` the fetch's new rows.
+- The team page grows by its roster: a dozen short list items. Its weight line and the gates' samples are unchanged.
+
