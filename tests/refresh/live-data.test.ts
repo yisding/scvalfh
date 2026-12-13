@@ -344,19 +344,22 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     }
     if (view.clubCount === 0) expect(view.regions).toEqual([]);
     if (m.current.SPORT.scoring.allowsTies) return;
-    const words = [
-      view.lede,
-      m.commitView.buildCommitsView().lede,
-      m.recruitingView.buildRecruitingView().lede,
-      ...m.recruitingView.buildRecruitingView().regions.map((r) => r.summary),
-    ].join(' ');
     // A player's commitment in another sport ("1 in soccer" in the /commits lede's by-sport count) is a fact about the
-    // player, not this site naming another build's program. Only that count's wording is taken out, so any other use of
-    // the word in these ledes ("this soccer site") is still found.
+    // player, not this site naming another build's program. Only that count, and only in the /commits lede, is taken
+    // out, so any other use of the word ("this soccer site", or "No. 1 in soccer" in another lede) is still found.
     const sportWords = [
       ...new Set(m.commits.getCommitsFile().commitments.filter((c) => c.sport !== m.current.SPORT.id).map((c) => m.commitView.SPORT_WORDS[c.sport])),
     ];
-    const otherSports = sportWords.flatMap((w) => [...words.matchAll(new RegExp(`\\b\\d+ in ${w}\\b`, 'g'))].map((x) => x[0]));
-    expect(m.copyRules.noTiesSportClaims(words, otherSports)).toEqual([]);
+    const commitsLede = sportWords.reduce(
+      (text, w) => text.replace(new RegExp(`\\b\\d+ in ${w}\\b`, 'g'), ' '),
+      m.commitView.buildCommitsView().lede,
+    );
+    const words = [
+      view.lede,
+      commitsLede,
+      m.recruitingView.buildRecruitingView().lede,
+      ...m.recruitingView.buildRecruitingView().regions.map((r) => r.summary),
+    ].join(' ');
+    expect(m.copyRules.noTiesSportClaims(words)).toEqual([]);
   });
 });
