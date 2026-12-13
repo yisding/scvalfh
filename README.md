@@ -2845,7 +2845,19 @@ and for any claimed Prep Hoops page to be linked.
   `https://prephoops.com/player/<slug>/` (both checked by the schema), linked only where the page's own block reads
   "Player Claimed: This player is currently claimed" and the page passes the profile rule (its school link leads to
   the team page of the row's school, titled with its city, and its class year agrees with the row's grade).
-  Linked so far: Damian Arellano's (Archbishop Mitty); the sweep of every school's Prep Hoops team page and every row's name is under way.
+  **61 linked, for 61 varsity players at 33 schools** (8 have no other profile). A page's address is not always the
+  name it shows (`brady-kulage` for Brady Clugage, `micah-custudio`, `jadon-shabaglain`, `angel-gonzolos`), so the
+  round read each school's team page, which links the player pages naming the school (141 of the 158 schools have
+  one under an address made from the school's names and titled with its city), and probed every varsity and JV
+  row's name (2,394 addresses, 498 live); 562 player pages read, 293 claimed, every linked page read twice. Linked
+  under another form of the name: Alex Moore (St. Ignatius' Alexander), Mikhail Azarov (Valley Christian's Misha),
+  Scotty Cornelius (Burlingame's Scott), Judah Van Ewijk (Riordan's 'Van Ewjik'); Friedrich Fuentes' page names
+  "Lincoln High School (San Jose)" in plain text. Benjamin Vo (Bellarmine) has two claimed pages; the newer,
+  `benjamin-vo`, is linked. Left out: a school named with no city
+  or link (Eamon Connor's "Galileo highschool", Devin Gates' "St. Francis", Ryan Prakash's "BHS"); a class year
+  that disagrees (Jordan Conrad, Valley Christian; Tai Suich, Palma); a page naming another school (Hezekiah
+  Sires', Willow Glen, on King's Academy's roster); pages of players on no tracked roster (four at Riordan, Mitty's
+  Scottie Beamish and others). No JV row's page passed.
 - **The Soldiers' rosters.** Two sources carry them. EHA Connect (`ehaconnect.com`, the Elite Hoops Association's
   league site; the owner pointed to it) serves each team page with its roster and each player's class year and
   school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects, 17U Select and an
