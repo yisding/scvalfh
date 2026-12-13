@@ -6804,7 +6804,7 @@ to see recruiting pages and commits."
   link"). `TeamPlayerView` keeps `status` and `sources` for the join's tests; the page prints neither.
 - **A tracked player's recruiting.** Under her school line, what her school's roster shows under her name, by the
   same two calls (`profileLinks(p.profiles)` and `playerCommitLine`): "Committed: Stanford" linking her row on
-  /commits, then her own profiles ("NCSA profile", "SportsRecruits profile", "Hudl profile"). 336 of the 506 tracked
+  /commits, then her own profiles ("NCSA profile", "SportsRecruits profile", "Hudl profile"). 349 of the 524 tracked
   rows on the team pages show a profile, 10 a commitment.
 - **Any other player's recruiting** (the part that names more than before). A player of no tracked roster shows her
   own public SportsRecruits profile and the college that profile says she has committed to, where her club's public
@@ -6859,7 +6859,7 @@ The owner: "Regina Stella Broshear should be linked with Mitty where she's liste
 (`rosterName` "Regina Stella Broshear"), so she is on that team's page with her school. `isAnotherFormOf` learned
 the two forms the check turned up: a middle name gone by (three words and their last two) and a second surname left
 out (three words and their first two); the nickname table gained "Brie" for Gabrielle and "Iuliia" for Julia.
-`pnpm compare-club-rosters:volleyball` then lists no match left uncited. A looser sweep of the kept copy (a shared
+`pnpm compare-club-rosters:volleyball` then listed no match left uncited. A looser sweep of the kept copy (a shared
 surname with first names close, or one name's words within the other) gave 35 pairs; three are plainly one player
 and are linked: Brie Eisenberg (Sacred Heart Prep; "Gabrielle Eisenberg" on Academy West 16 National, a source added
 to her Academy tie), Marlenne Monge (Independence; "Marlenne Monge Caceres" on UVAC Urban Volleyball 16 Andrew) and
@@ -6867,6 +6867,17 @@ Julia Koksheneva (Leigh; "Iuliia Koksheneva" on Stingray 15 Black). Three are li
 Eve Dixon (Palo Alto) and "Genevieve Dixon" of Red Rock 15 Devin HYBRID; Bella Herrera (Saint Francis JV) and
 "Issabella Herrera" of MVVC G 15 Red; Devin Caditan (Piedmont Hills, class of 2027) and "Devynn Caditan" of Tropical
 Touch's 2025-26 18s. The rest read as other people (sisters, common names, clubs far away) or were already ruled on.
+
+**The 2026 league's 18s.** The same day the kept copy's 2026 18s were first compared with the high school rosters, on
+the classes of 2027 and 2028 who played up on them (§43.2), and the comparison reported 17 exact-name matches and 2
+under another form of the name that `clubs.json` did not cite. Eighteen are cited now, from the kept copy: seven new
+ties on the roster alone (medium, current for 2025-26: Emily Chan, Hannah Law, Meiko Quarton, Ellie Dong, Olivia
+Munday, Carlyn Firmansyah, Emily Shen; each name on one tracked school's roster this season and last) and eleven ties
+other pages had made, which gain the roster (nine read unknown and now read current for 2025-26 with the roster's
+team; Maddie Ridgway's Sand City tie, "Madison Ridgway" on SAND 18-Gold, reads past, Mountain View being her 2026-27
+club; Victoria Roussere's stays as it was). So those 18s team pages now show a school for them. Not linked: Isabel
+Iboa Torres (Live Oak) and the "Isabella Torres" of Kalani 17/18s - Lei, a different first name and a common surname
+at a club about 50 miles away. The comparison lists that row and no other.
 
 ## 44. Last season's club results (2026-12-13)
 
