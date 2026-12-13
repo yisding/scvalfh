@@ -15,7 +15,7 @@ import { getPastDivision, getPastEditions } from '../../../../lib/past-results/p
 import { HAS_CLUB_RESULTS } from '../../../../lib/sports/current';
 
 /**
- * /club-results/[edition]/[division] — one division of a finished edition (DESIGN §43): its champion and any other
+ * /club-results/[edition]/[division] — one division of a finished edition (DESIGN §44): its champion and any other
  * place the source states, the teams of clubs on this site, the pool tables (each row its team's anchor, the target
  * of a club page's link), the teams in no table, and every game by day.
  *

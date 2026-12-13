@@ -3,10 +3,10 @@
  "fetchedAt": "2026-12-12T06:05:40.108Z",
  "season": "26-27",
  "notes": [
-  "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Never rendered: it names players who are on no tracked roster.",
+  "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Rendered since 2026-12-13 (owner decision): a team's season page lists its players by the two names kept here, and nothing else of the file is shown.",
   "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is never matched.",
-  "Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league's 18s and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).",
-  "2026 NCVA Girls Power League (the 2025-26 club season): 591 teams read on 2026-12-12, 579 listing players; 588 kept (three second rows in the 18/17 League division, which read empty, are left out as the fetch's rule now leaves them unread; the next read writes this line again).",
+  "Kept per player: first and last name. Not kept: jerseys, staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s hold no such player either: they are kept for their teams' pages with no class (classYears []), and are never compared.",
+  "2026 NCVA Girls Power League (the 2025-26 club season): 591 teams read on 2026-12-12, 579 listing players; 588 kept (three second rows in the 18/17 League division, which read empty, are left out as the fetch's rule now leaves them unread). Its 18s, 53 teams, were read on 2026-12-13 for their teams' pages (52 listing players), when the fetch began to keep them, and added to the read of 2026-12-12; the next read writes this line again.",
   "2027 NCVA Girls Power League (the 2026-27 club season): 600 teams read on 2026-12-12, 81 listing players.",
   "Carried forward (owner decision, 2026-12-12: keep what we know while clubs empty their rosters for a new season): 3 teams whose source no longer lists the players an earlier read did keep those players, marked carriedForward (3 whose page now lists nobody, 0 no longer in the league's team list); a later read that lists players replaces them."
  ],
@@ -92,11 +92,11 @@
   "tm2-Element Volleyball Club": "element-volleyball-club"
  },
  "counts": {
-  "teams": 1188,
-  "players": 7872,
+  "teams": 1241,
+  "players": 8490,
   "hidden": 0,
   "tooYoung": 0,
-  "emptyTeams": 525
+  "emptyTeams": 526
  },
  "teams": [
   {
@@ -55470,6 +55470,2428 @@
   },
   {
    "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254582,
+   "teamName": "Absolute 18 Black",
+   "clubId": "Absolute Volleyball Club",
+   "clubName": "Absolute Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254582/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Krystal Rose",
+     "lastName": "Huff",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Boyd",
+     "lastName": "Killion",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Milan",
+     "lastName": "Schwarzinger",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "Tsai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Stanford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Paige",
+     "lastName": "Nelson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Megan",
+     "lastName": "Low",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ellie",
+     "lastName": "Corsello",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Pilar",
+     "lastName": "Kelley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "cienna",
+     "lastName": "alvarez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madison",
+     "lastName": "Mullins",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Allcroft",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254583,
+   "teamName": "NorCal 18-1 Black",
+   "clubId": "NorCal Volleyball Club",
+   "clubName": "NorCal Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254583/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Aila",
+     "lastName": "Reich",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lulu",
+     "lastName": "Malakhova",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Thomas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Allyson",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Karly",
+     "lastName": "Bonaventure",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Piper",
+     "lastName": "Coy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jenna",
+     "lastName": "Hunt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Reese",
+     "lastName": "Kuykendall",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gabrielle",
+     "lastName": "Muller",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Czyleah",
+     "lastName": "Pabustan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Terry",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zoe",
+     "lastName": "Cohen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaedyn",
+     "lastName": "Riley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254585,
+   "teamName": "OMNI 18 National",
+   "clubId": "OMNI",
+   "clubName": "OMNI",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254585/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Xanthe",
+     "lastName": "Ocampo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hadassah",
+     "lastName": "Makama",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eden",
+     "lastName": "Cha",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sasha",
+     "lastName": "Wanjala",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emma",
+     "lastName": "Sumner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brielle",
+     "lastName": "Honebein",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kaya",
+     "lastName": "CHARLES",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Simone",
+     "lastName": "Huarte",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Khloe",
+     "lastName": "Wong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Juliana",
+     "lastName": "van Boxtel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Paige",
+     "lastName": "Moyneur",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254589,
+   "teamName": "UVA 18 Matt",
+   "clubId": "UNION VOLLEYBALL ACADEMY",
+   "clubName": "UNION VOLLEYBALL ACADEMY",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254589/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Courtney",
+     "lastName": "Seiji",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Talia",
+     "lastName": "Celotto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "EMMA",
+     "lastName": "TRAN",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "McKenzie",
+     "lastName": "Anderson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Azaria",
+     "lastName": "Nelson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leann",
+     "lastName": "Jung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella Lauren",
+     "lastName": "Vertudez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "KIOMI",
+     "lastName": "NEAL",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Violet",
+     "lastName": "Bothwell",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cyniya",
+     "lastName": "Stewart",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tarika",
+     "lastName": "Vishwas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leila Luz",
+     "lastName": "Matias",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254593,
+   "teamName": "MVVC G 18 Red",
+   "clubId": "Mountain View Volleyball Club",
+   "clubName": "Mountain View Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254593/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Finley",
+     "lastName": "Corona",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaslyn",
+     "lastName": "Wallace",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Miranda",
+     "lastName": "Zeng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Melodee",
+     "lastName": "Glover",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jasmine",
+     "lastName": "Wong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Linnaea",
+     "lastName": "Moore",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katelyn",
+     "lastName": "Sentous",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "Crites",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aubrey",
+     "lastName": "Mossuto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ninya",
+     "lastName": "Udinoor",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elie",
+     "lastName": "Ahluwalia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kaylee",
+     "lastName": "Ernst",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254597,
+   "teamName": "Absolute 18 Pink",
+   "clubId": "Absolute Volleyball Club",
+   "clubName": "Absolute Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254597/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Kathleen",
+     "lastName": "Famous",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Patti",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Duxbury",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emerson",
+     "lastName": "Williams",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katie",
+     "lastName": "Lazzareschi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mia",
+     "lastName": "Horak",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lindsey",
+     "lastName": "Mills",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eva",
+     "lastName": "Hart",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eva Lucia",
+     "lastName": "Engstrom-Rahman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "imani",
+     "lastName": "west",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Dayra",
+     "lastName": "Fernandez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Charlotte",
+     "lastName": "Neves",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kyra",
+     "lastName": "Silvestri",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lucille",
+     "lastName": "Walling",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254598,
+   "teamName": "Academy West 18 National",
+   "clubId": "Academy of Volleyball",
+   "clubName": "Academy of Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254598/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Zoe",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katherine",
+     "lastName": "Chan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kayla",
+     "lastName": "Greenbaum",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Samantha",
+     "lastName": "Obot",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Erin",
+     "lastName": "Federigan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jocelyn",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Harris",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brooke",
+     "lastName": "Toomasson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ruby",
+     "lastName": "Stone",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Poema",
+     "lastName": "Ueligitone",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mailey",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kylie",
+     "lastName": "Winters",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254599,
+   "teamName": "Red Rock 18 Katie - Redwood City",
+   "clubId": "Red Rock Volleyball Club",
+   "clubName": "Red Rock Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254599/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Reese",
+     "lastName": "Japic",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Joslin",
+     "lastName": "Fiel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "Schuhmacher",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hailey",
+     "lastName": "Wald",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Quill",
+     "lastName": "Markegard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Shen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Shyla",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ivanka",
+     "lastName": "Mai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Quince",
+     "lastName": "Markegard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madison",
+     "lastName": "Mello",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Naomi",
+     "lastName": "Picard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabelle",
+     "lastName": "Anderson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Greta",
+     "lastName": "Bonollo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254602,
+   "teamName": "SF Elite 18 Gold",
+   "clubId": "SF Elite VBC",
+   "clubName": "SF Elite VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254602/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Isabelle",
+     "lastName": "Abad",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Athena",
+     "lastName": "Chui",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lilliana",
+     "lastName": "Faumuina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Clare",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "katerina",
+     "lastName": "karkazis",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Doris",
+     "lastName": "Cheung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hayden",
+     "lastName": "Chan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "‘Amelia",
+     "lastName": "Leha’uli",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emilia",
+     "lastName": "Sim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mia",
+     "lastName": "Ikonomov",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Karissa",
+     "lastName": "Karkazis",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alliel",
+     "lastName": "Schaumkel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254603,
+   "teamName": "RAGE 18 CARMELO",
+   "clubId": "RAGE VBC",
+   "clubName": "RAGE VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254603/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Emma",
+     "lastName": "Lucchesi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Colette",
+     "lastName": "Collins",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amara",
+     "lastName": "Rhodes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maryn",
+     "lastName": "Hall",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aubrey",
+     "lastName": "Ballew",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kamiyah",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Alvarez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audrey",
+     "lastName": "Mensonides",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jolie",
+     "lastName": "Leggitt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Adriana",
+     "lastName": "Dorn",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brynn",
+     "lastName": "Bohn",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Dixie",
+     "lastName": "Nessl",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Noe",
+     "lastName": "Luczy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Taylor",
+     "lastName": "Moore",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alayna",
+     "lastName": "Sprinkle",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254605,
+   "teamName": "City Beach 18-Black",
+   "clubId": "City Beach Volleyball Club",
+   "clubName": "City Beach Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254605/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Lailie",
+     "lastName": "Gomez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alenena",
+     "lastName": "Masters",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sydney",
+     "lastName": "Pagsolingan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Keira",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Capri",
+     "lastName": "Allen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kaitlyn",
+     "lastName": "Carlock",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mia",
+     "lastName": "Simpson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audrey",
+     "lastName": "Makler",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Taylor",
+     "lastName": "Escobar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cooper",
+     "lastName": "Christensen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hayden",
+     "lastName": "Moe",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Danielle",
+     "lastName": "Miller",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amaya",
+     "lastName": "Carrillo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254608,
+   "teamName": "Red Rock 18 Leslie - Walnut Creek",
+   "clubId": "Red Rock Volleyball Club",
+   "clubName": "Red Rock Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254608/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Emily",
+     "lastName": "Avila",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Annabella",
+     "lastName": "Cruz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Clara",
+     "lastName": "Biddle",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Samantha",
+     "lastName": "Ferguson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leticia",
+     "lastName": "Guerrero",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Samantha",
+     "lastName": "Corley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Danica",
+     "lastName": "Pagtakhan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Addison",
+     "lastName": "Monnastes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kalaya",
+     "lastName": "Phung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Osby",
+     "lastName": "Judd-Wade",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amaya",
+     "lastName": "Sutherland",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kate",
+     "lastName": "Gonzalez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Halo",
+     "lastName": "Phelps",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "OLIVIA",
+     "lastName": "APELADO",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254611,
+   "teamName": "MVVC G 18 Black",
+   "clubId": "Mountain View Volleyball Club",
+   "clubName": "Mountain View Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254611/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Annette",
+     "lastName": "Bassani",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mikaylee",
+     "lastName": "Forbes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zoe",
+     "lastName": "Shie",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Michaela",
+     "lastName": "Artmore",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leilah",
+     "lastName": "Bakhtiari",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Janelle",
+     "lastName": "Medina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Megan",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aadhya",
+     "lastName": "Seshadri",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emery",
+     "lastName": "Fusilero",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Naomi",
+     "lastName": "Hunt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nicole",
+     "lastName": "Jeleva",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jessica",
+     "lastName": "Dekovic",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Riley",
+     "lastName": "Adams",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254614,
+   "teamName": "Vision 18 Blue",
+   "clubId": "Vision",
+   "clubName": "Vision",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254614/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Gretta",
+     "lastName": "Gibbs",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leah",
+     "lastName": "Desai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Julia",
+     "lastName": "Grigorescu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Descalzi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Chen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Musselwhite",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sara",
+     "lastName": "Svihovec",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rylee",
+     "lastName": "Giesen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eleanor",
+     "lastName": "Alexander",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Anabelle",
+     "lastName": "Yujuico",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Song",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chelsea",
+     "lastName": "Li",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254615,
+   "teamName": "SPVC 18 Adidas",
+   "clubId": "Sac Performance Volleyball Club",
+   "clubName": "Sac Performance Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254615/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Camden",
+     "lastName": "Kallhoff",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexus",
+     "lastName": "Moua",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Del Castillo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Camryn",
+     "lastName": "White",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "paola",
+     "lastName": "trujillo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lilianna",
+     "lastName": "Haddad",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Avery",
+     "lastName": "Pettus",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Callie",
+     "lastName": "Neufeld",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Grace",
+     "lastName": "Hussey",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexa",
+     "lastName": "Harrison",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Montelongo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kate",
+     "lastName": "Ellis",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254617,
+   "teamName": "Panda 18-1",
+   "clubId": "Panda Volleyball Club",
+   "clubName": "Panda Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254617/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Isabelle",
+     "lastName": "Low",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Chan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Adwita",
+     "lastName": "Ram",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jacey",
+     "lastName": "Tseng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jocelyn",
+     "lastName": "Zou",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madeline",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kathryn",
+     "lastName": "Yu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hannah",
+     "lastName": "Law",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "McKayla",
+     "lastName": "Hsu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emmy",
+     "lastName": "Liu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nathalie",
+     "lastName": "Tan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jessica",
+     "lastName": "Wang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Xia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Victoria",
+     "lastName": "Woo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254618,
+   "teamName": "UVA 17/18 Power",
+   "clubId": "UNION VOLLEYBALL ACADEMY",
+   "clubName": "UNION VOLLEYBALL ACADEMY",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254618/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Amaya",
+     "lastName": "Taylor",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brianna",
+     "lastName": "Simmers",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Yu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aubrey",
+     "lastName": "Weed",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Yeva",
+     "lastName": "Osokina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Saanya",
+     "lastName": "Menon",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Josephine",
+     "lastName": "Baker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zoha",
+     "lastName": "Shabeer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Paradise",
+     "lastName": "Saephan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Annabella",
+     "lastName": "Mayorga",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jeyme",
+     "lastName": "Bacud",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexandria",
+     "lastName": "Marin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lydia",
+     "lastName": "Mahrazi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254623,
+   "teamName": "Slainte 18-NATIONAL",
+   "clubId": "Slainte VBC",
+   "clubName": "Slainte VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254623/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Keilani",
+     "lastName": "Der",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Yee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Barry",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chiara",
+     "lastName": "Andrichak",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Angie",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audrie",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gabrielle",
+     "lastName": "Wu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sumee",
+     "lastName": "Souryavong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "kyle",
+     "lastName": "speta",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Samantha",
+     "lastName": "Acridge",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kalleah Mariel",
+     "lastName": "Gill",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254624,
+   "teamName": "SAND 18-Gold",
+   "clubId": "Sand City Volleyball Club",
+   "clubName": "Sand City Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254624/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Hallie",
+     "lastName": "Crabbe",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Morgan",
+     "lastName": "Kristy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Heidi",
+     "lastName": "Stahlhut",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tiara",
+     "lastName": "Wortham",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Makenzie",
+     "lastName": "OHara",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Jones",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Daniela",
+     "lastName": "Orsetti",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Evelyn",
+     "lastName": "Kim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Dylan",
+     "lastName": "Schutz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bradee",
+     "lastName": "Breckenridge",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hannah",
+     "lastName": "McGhie",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jordyn",
+     "lastName": "Scettrini McCarthy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madison",
+     "lastName": "Ridgway",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254627,
+   "teamName": "Pulse 18Black",
+   "clubId": "Pulse Volleyball Club",
+   "clubName": "Pulse Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254627/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Ella",
+     "lastName": "Alavezos",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amelia",
+     "lastName": "Spaulding",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaziz",
+     "lastName": "Gomez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Pasqualicchio",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Bravo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Haley",
+     "lastName": "Kootstra",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Stella",
+     "lastName": "Pires",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Plateau",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kayliyah",
+     "lastName": "Williams",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kaydence",
+     "lastName": "Tilford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254630,
+   "teamName": "OMNI 18 Elite",
+   "clubId": "OMNI",
+   "clubName": "OMNI",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254630/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Ruby",
+     "lastName": "Reynolds",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Miller",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Riley",
+     "lastName": "Van Pelt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Haddy",
+     "lastName": "Samba",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Brennan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cate",
+     "lastName": "Wells",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katie",
+     "lastName": "Hannah",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tiara",
+     "lastName": "Hlengwa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leann",
+     "lastName": "Mendoza",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audri",
+     "lastName": "Kautz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Magalski",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Avery",
+     "lastName": "Plummer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254632,
+   "teamName": "Tstreet SN 18-Dana",
+   "clubId": "Tstreet Sierra Nevada",
+   "clubName": "Tstreet Sierra Nevada",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254632/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Aiyana",
+     "lastName": "Brown",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emersyn",
+     "lastName": "Worthington",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Justice",
+     "lastName": "Martell-Artiaga",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Addison",
+     "lastName": "McCune",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "TeLaukie",
+     "lastName": "Pedro-Cabanada",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "J'nyah",
+     "lastName": "Odom",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alauna",
+     "lastName": "Escartin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Teak",
+     "lastName": "Kiesel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leala",
+     "lastName": "Smith",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Charlee",
+     "lastName": "Sparrow",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hannah",
+     "lastName": "Gerow",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254634,
+   "teamName": "Delta Valley 18 Blue",
+   "clubId": "Delta Valley VBC",
+   "clubName": "Delta Valley VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254634/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Lileahna",
+     "lastName": "Leiva",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amari",
+     "lastName": "Currey",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vivian",
+     "lastName": "Frame",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Penelope",
+     "lastName": "Krotter",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabelle",
+     "lastName": "Saiers",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Marissa",
+     "lastName": "Terry",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Peyton",
+     "lastName": "Diehl",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Carmen",
+     "lastName": "Walker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Hudson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Marino",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Angela",
+     "lastName": "Modica",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254635,
+   "teamName": "Academy West 18 HP-1",
+   "clubId": "Academy of Volleyball",
+   "clubName": "Academy of Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254635/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Chloe",
+     "lastName": "Wong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Judi",
+     "lastName": "Abdelrazik",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "ariana",
+     "lastName": "sadigh",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Riley",
+     "lastName": "Pattison",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maia",
+     "lastName": "Wadhwani",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alaina",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elie",
+     "lastName": "Sabo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kelly",
+     "lastName": "Zhao",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Anja",
+     "lastName": "Covert",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Marley",
+     "lastName": "Shumaker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Rapadas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Keily",
+     "lastName": "Choy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
    "division": "17s",
    "teamId": 254637,
    "teamName": "Diablo 17-1 Gold",
@@ -55562,6 +57984,965 @@
     {
      "firstName": "Campbell",
      "lastName": "Carmichael",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254638,
+   "teamName": "SF TREMORS 18 JAGUARS",
+   "clubId": "SF TREMORS",
+   "clubName": "SF TREMORS",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254638/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "CARLYN",
+     "lastName": "FIRMANSYAH",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maya",
+     "lastName": "Canas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kylie",
+     "lastName": "Lam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Haley",
+     "lastName": "Chun",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ashley",
+     "lastName": "Alvarez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lillian",
+     "lastName": "Hosner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Keleyna",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sara",
+     "lastName": "Balach",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ginger",
+     "lastName": "Sullivan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Miya",
+     "lastName": "Sekioka",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Liliana",
+     "lastName": "Harrison",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254641,
+   "teamName": "ITVC 18'S",
+   "clubId": "Infinite Training Volleyball Club",
+   "clubName": "Infinite Training Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254641/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Ysabella-Simone",
+     "lastName": "Ledesma",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ysadora-Celine",
+     "lastName": "Ledesma",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elayna",
+     "lastName": "Ysmael",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabel",
+     "lastName": "Pierce",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Joelle",
+     "lastName": "Denina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gianna",
+     "lastName": "Rafael",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Milena",
+     "lastName": "Javier",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexa",
+     "lastName": "Suazo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Joy",
+     "lastName": "David",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Journie",
+     "lastName": "Smith",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alisa",
+     "lastName": "Doria",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254644,
+   "teamName": "Core 18 National",
+   "clubId": "Core VBC",
+   "clubName": "Core VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254644/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Cloe",
+     "lastName": "Hocker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lola",
+     "lastName": "Dang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zoey",
+     "lastName": "Brasier",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Regan",
+     "lastName": "Brasier",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aubrey",
+     "lastName": "Tripp",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Paige",
+     "lastName": "Jacobs",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bailey",
+     "lastName": "King",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Reece",
+     "lastName": "Bettencourt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rory",
+     "lastName": "Torres",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ashlynn",
+     "lastName": "Neel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Penelope",
+     "lastName": "Popham",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Melina",
+     "lastName": "Spencer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254648,
+   "teamName": "ENCORE 18 Navy",
+   "clubId": "ENCORE Volleyball Club",
+   "clubName": "ENCORE Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254648/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Kathryn",
+     "lastName": "Wilhelm",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bea",
+     "lastName": "Brillantes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aline",
+     "lastName": "Grinspan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Avery",
+     "lastName": "Hui-Bytof",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sadie",
+     "lastName": "Kollar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Pasion",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Peypoch",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "ARIEL",
+     "lastName": "TEPORA",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katalina",
+     "lastName": "Tuipulotu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Sales",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aria",
+     "lastName": "Feitelberg",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254651,
+   "teamName": "NorCal 18-2 Blue",
+   "clubId": "NorCal Volleyball Club",
+   "clubName": "NorCal Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254651/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Rylie",
+     "lastName": "Kong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Akshara",
+     "lastName": "Vemula",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kayla",
+     "lastName": "Lam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabelle",
+     "lastName": "Watson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lexie",
+     "lastName": "Windsor",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kierra",
+     "lastName": "Kramer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaida",
+     "lastName": "McAllister",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ayden Joely",
+     "lastName": "Petroff",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ashley",
+     "lastName": "Gehrke",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bailey",
+     "lastName": "Vincent",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lucille",
+     "lastName": "Stoop",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brynnan",
+     "lastName": "Icenogle",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Stephanie",
+     "lastName": "Sanchez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ella",
+     "lastName": "Ealy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254654,
+   "teamName": "MARIN 18 Black",
+   "clubId": "MARIN",
+   "clubName": "MARIN",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254654/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Damen",
+     "lastName": "Heath",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "West",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lily",
+     "lastName": "Gross",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sam",
+     "lastName": "Collier-Lake",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Katia",
+     "lastName": "Shelton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Luca",
+     "lastName": "Renaudin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Carly",
+     "lastName": "Morris",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Selah",
+     "lastName": "Brown",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lyla",
+     "lastName": "Gonzalez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Willa",
+     "lastName": "Kruse",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Addison",
+     "lastName": "Lenz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Brady",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254658,
+   "teamName": "Tropical Touch - 18 Teine Samoa Moni",
+   "clubId": "Tropical Touch VBC",
+   "clubName": "Tropical Touch VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254658/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Alix",
+     "lastName": "Anima",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ellie",
+     "lastName": "Dong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nitzana Zephyn",
+     "lastName": "Barthelom",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia-Denise",
+     "lastName": "James",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Blessing",
+     "lastName": "Filoialii",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ariana",
+     "lastName": "Simms",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Victoria",
+     "lastName": "Roussere",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Devynn",
+     "lastName": "Caditan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Meiko",
+     "lastName": "Quarton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Munday",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alanna",
+     "lastName": "Warner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254660,
+   "teamName": "Aftershock 18 Black",
+   "clubId": "Aftershock Volleyball",
+   "clubName": "Aftershock Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254660/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Kaylee",
+     "lastName": "Alderette",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elise",
+     "lastName": "Mitchell",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Roxana",
+     "lastName": "Corona",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kennadee",
+     "lastName": "Lane",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lucía",
+     "lastName": "Malpica-Vargas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Payton",
+     "lastName": "Mezzanatto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alondra",
+     "lastName": "Razo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Josie",
+     "lastName": "Mork",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brooke",
+     "lastName": "Anderson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jazara",
+     "lastName": "Villanueva",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Layla",
+     "lastName": "Ramirez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Whitright",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254661,
+   "teamName": "Golden State 18 Black",
+   "clubId": "Golden State Volleyball Club",
+   "clubName": "Golden State Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254661/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Camren",
+     "lastName": "Reed",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Waga",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jordynn",
+     "lastName": "Middleton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amilia",
+     "lastName": "Sessler",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rajvir",
+     "lastName": "Kaur",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mariah",
+     "lastName": "Bernardo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cyan",
+     "lastName": "Manalang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gracey",
+     "lastName": "Green",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Dafne",
+     "lastName": "Medina",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Mayorga",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kimora",
+     "lastName": "Crawford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254668,
+   "teamName": "Lakas 18 Power",
+   "clubId": "Lakas Volleyball Club",
+   "clubName": "Lakas Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254668/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Leah",
+     "lastName": "Green",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amelia",
+     "lastName": "Sprinkles-DeBacker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "AHNNAYAH",
+     "lastName": "BUENAFLOR",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Donelle Sarah",
+     "lastName": "Razon",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ava",
+     "lastName": "Pagobo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Zhao",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Anaya",
+     "lastName": "Young",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kailani",
+     "lastName": "Sacramento",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "CHANELRAE",
+     "lastName": "MENDOZA",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natasha Marie",
+     "lastName": "Lacuzong",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bianca",
+     "lastName": "Ramirez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Diara Rain",
+     "lastName": "Refuerzo",
      "gradYear": null,
      "position": null,
      "playerType": null
@@ -55683,6 +59064,1223 @@
     {
      "firstName": "Amani",
      "lastName": "Keller",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254678,
+   "teamName": "Diablo 18-1 Black",
+   "clubId": "Diablo Valley Volleyball Club",
+   "clubName": "Diablo Valley Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254678/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Malaika",
+     "lastName": "Babb",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Meher",
+     "lastName": "Jeyakrishnan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Skylar",
+     "lastName": "Howard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jerita",
+     "lastName": "Pingol",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Kenney",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madeline",
+     "lastName": "Ha",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aurora",
+     "lastName": "Cruz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gabrielle",
+     "lastName": "Paz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Angeli Keani",
+     "lastName": "Misa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tenaya",
+     "lastName": "Cooley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Clementine",
+     "lastName": "Damon-Espinas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kara",
+     "lastName": "Mendoza",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amelie",
+     "lastName": "Kim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lily",
+     "lastName": "Kim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Milla",
+     "lastName": "Hansen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254681,
+   "teamName": "IMUA 18 Savannah",
+   "clubId": "IMUA Volleyball Club",
+   "clubName": "IMUA Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254681/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Juliet",
+     "lastName": "Villegas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Anya",
+     "lastName": "Kumar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Delylah",
+     "lastName": "Ocampo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Montes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kyla",
+     "lastName": "Menendez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Banuelos",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kohana",
+     "lastName": "Gustus",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elyse",
+     "lastName": "Perez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Liana",
+     "lastName": "Ballesa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brianna",
+     "lastName": "sanchez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Darleen",
+     "lastName": "Espinoza",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254682,
+   "teamName": "ATN 18",
+   "clubId": "Above The Net VBC",
+   "clubName": "Above The Net VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254682/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Alice",
+     "lastName": "Ripley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "fatima",
+     "lastName": "talavera",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maddison",
+     "lastName": "Angelich",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Francesca",
+     "lastName": "Schroeder",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Rodriguez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zoe",
+     "lastName": "Presgrave",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kennedy",
+     "lastName": "Shepperd",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kara",
+     "lastName": "Brewer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mariah",
+     "lastName": "Lerch",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Sawitzky",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sophia",
+     "lastName": "Scarabosio",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254683,
+   "teamName": "Tstreet SN 18-Dylan",
+   "clubId": "Tstreet Sierra Nevada",
+   "clubName": "Tstreet Sierra Nevada",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254683/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Rowan",
+     "lastName": "Scyphers",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Taytum",
+     "lastName": "Ross",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maya",
+     "lastName": "Morrison",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Genevieve",
+     "lastName": "Benger Bader",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Gallagher",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Egtvedt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Carlie",
+     "lastName": "Crossman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Catiana",
+     "lastName": "Worden",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audrina",
+     "lastName": "Banta",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Haydyn",
+     "lastName": "Jenkins",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Parker",
+     "lastName": "Wilson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "KIANA",
+     "lastName": "GUZMAN",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254691,
+   "teamName": "SAND 18-Black",
+   "clubId": "Sand City Volleyball Club",
+   "clubName": "Sand City Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254691/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Samantha",
+     "lastName": "Bertoldi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gianna",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nancy",
+     "lastName": "Phelps",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sienna",
+     "lastName": "Cooper",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Olive",
+     "lastName": "Furmanek",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Savannah",
+     "lastName": "Higuera",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Avalina",
+     "lastName": "Dolowich",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brooke",
+     "lastName": "DeMare",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sara",
+     "lastName": "Neumann",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Toni",
+     "lastName": "Acab",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Asia",
+     "lastName": "Fulp",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eva",
+     "lastName": "Pohlmann",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254692,
+   "teamName": "NSDVB 18's",
+   "clubId": "Never Say Die Volleyball Club",
+   "clubName": "Never Say Die Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254692/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Ashlyn",
+     "lastName": "Wurm",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Carly",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Atiana",
+     "lastName": "Patino",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Triniti",
+     "lastName": "Kuecker",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aniya",
+     "lastName": "Jauregui",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sarah",
+     "lastName": "Morse",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aimee",
+     "lastName": "Schaefers",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lindee",
+     "lastName": "Bingham",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aliyah",
+     "lastName": "Valadez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Matisyn",
+     "lastName": "Mateer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254695,
+   "teamName": "Core 18 Elite",
+   "clubId": "Core VBC",
+   "clubName": "Core VBC",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254695/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": []
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254696,
+   "teamName": "Manteca Flight U18 MIKAELA",
+   "clubId": "Manteca Flight",
+   "clubName": "Manteca Flight",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254696/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Keyla",
+     "lastName": "Yeng",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sadie",
+     "lastName": "Nobriga",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Heather",
+     "lastName": "Vang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sarai",
+     "lastName": "Huerta An",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "jada",
+     "lastName": "ocampo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aiyana",
+     "lastName": "Pamplona",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sienna",
+     "lastName": "King",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aaliyah",
+     "lastName": "Barajas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emma",
+     "lastName": "Bravo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254698,
+   "teamName": "Bay Area Eagles 18:1 Jhunel",
+   "clubId": "Bay Area Eagles",
+   "clubName": "Bay Area Eagles",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254698/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Isabel",
+     "lastName": "Kim",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Julia",
+     "lastName": "Macaulay",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kimiko",
+     "lastName": "Bearde-Xisin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Paige",
+     "lastName": "VanDerveer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vivian",
+     "lastName": "Heyman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sydney",
+     "lastName": "Glodoveza",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Marley-Marie",
+     "lastName": "Rodrigues",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254701,
+   "teamName": "MARIN 18 Green",
+   "clubId": "MARIN",
+   "clubName": "MARIN",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254701/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Augusta",
+     "lastName": "Hatfield",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madeline",
+     "lastName": "de Mos",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rana",
+     "lastName": "Yazdi",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cherise",
+     "lastName": "Castagne",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexandra",
+     "lastName": "Brasler",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kara",
+     "lastName": "Jitodai",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jadyn",
+     "lastName": "Sullivan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mikayla",
+     "lastName": "Gounard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leslie",
+     "lastName": "Rosoff",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leila",
+     "lastName": "Moaveni",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Muller",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tess",
+     "lastName": "Hazelrigg",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254702,
+   "teamName": "NNJ 18 Braysen",
+   "clubId": "Northern Nevada Juniors Volleyball Club",
+   "clubName": "Northern Nevada Juniors Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254702/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Gabriela",
+     "lastName": "Bain",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Liliana",
+     "lastName": "Morrison",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Meleana",
+     "lastName": "Espinola",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Voss",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Makenna",
+     "lastName": "Hogland",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Larissa",
+     "lastName": "ramirez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aurora",
+     "lastName": "Derrick",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Adylenn",
+     "lastName": "Trimble",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Majken",
+     "lastName": "Burtt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sarah",
+     "lastName": "Nugent",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaxsynn",
+     "lastName": "Bailey",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254704,
+   "teamName": "Kalani 17/18s - Lei",
+   "clubId": "Kalani Volleyball",
+   "clubName": "Kalani Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254704/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Peniane",
+     "lastName": "Lelea",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nova",
+     "lastName": "Park-Tran",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eryanne",
+     "lastName": "Espinosa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ameera",
+     "lastName": "Rivas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Natalie",
+     "lastName": "Orille",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jordin",
+     "lastName": "Toro",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "ezekiele",
+     "lastName": "alaras",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Iris",
+     "lastName": "Chen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Eva",
+     "lastName": "McCants",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kayla",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isabella",
+     "lastName": "Torres",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Janelle",
+     "lastName": "Um",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254705,
+   "teamName": "COV Team FB 18-1",
+   "clubId": "COV Team FB",
+   "clubName": "COV Team FB",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254705/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Francesca Danielle",
+     "lastName": "Manalastas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jasmine",
+     "lastName": "Adam",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lehualani",
+     "lastName": "Garabilez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Keira",
+     "lastName": "Wu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Hannah Sheleigh",
+     "lastName": "Lauchengco",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Miku",
+     "lastName": "Goh",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Chloe",
+     "lastName": "Ravenscroft",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ruth",
+     "lastName": "Cronin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Martinez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Layla",
+     "lastName": "Wilson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sienna",
+     "lastName": "Lee",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Afoa",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 254706,
+   "teamName": "EBS Cesar",
+   "clubId": "East Bay Strike",
+   "clubName": "East Bay Strike",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/254706/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Lori Jasmin",
+     "lastName": "Capuyan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sofia",
+     "lastName": "Ruiz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Fatima",
+     "lastName": "Garcia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Grace",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Giovanna Nicole",
+     "lastName": "Rivas Lopez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Erika",
+     "lastName": "Garcia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gianna",
+     "lastName": "Rodriguez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bethany",
+     "lastName": "Mark",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ashley",
+     "lastName": "Saldaña Vargas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Victoria",
+     "lastName": "Espinal",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kaitlyn",
+     "lastName": "Silva",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Dafne",
+     "lastName": "Saldana Vargas",
      "gradYear": null,
      "position": null,
      "playerType": null
@@ -58169,6 +62767,9 @@
    "classYears": [
     2030
    ],
+   "sameRoster": [
+    258110
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -58346,6 +62947,475 @@
     {
      "firstName": "Isabella",
      "lastName": "Valdivia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 265226,
+   "teamName": "Sand Santa Cruz 17/18 Marc",
+   "clubId": "Sand Santa Cruz Volleyball",
+   "clubName": "Sand Santa Cruz Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/265226/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Genevieve",
+     "lastName": "Knox",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mayalazuli",
+     "lastName": "Carrillo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Macy",
+     "lastName": "Freitas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jada",
+     "lastName": "Dillard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Maggie",
+     "lastName": "Berwick",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madisyn",
+     "lastName": "Akimoto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Annel",
+     "lastName": "Zamora",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Malia",
+     "lastName": "Hughes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ruby",
+     "lastName": "KirkHart",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyson",
+     "lastName": "Misner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "jacinda",
+     "lastName": "horn",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aaliyah",
+     "lastName": "Rasul",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 265227,
+   "teamName": "SF Juniors 18 Black",
+   "clubId": "SF Juniors Volleyball",
+   "clubName": "SF Juniors Volleyball",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/265227/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Maybel",
+     "lastName": "Soe",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Chang",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rui",
+     "lastName": "Ortiz",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Frankie",
+     "lastName": "West",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Heidi",
+     "lastName": "Yeung",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Johanna",
+     "lastName": "Lehto",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ariela",
+     "lastName": "Varshavsky",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nora",
+     "lastName": "Heath",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Raya",
+     "lastName": "Moutafov",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Cynda",
+     "lastName": "Holt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Margaret",
+     "lastName": "Burke",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Caitlyn",
+     "lastName": "Hing",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alyssa",
+     "lastName": "Yep",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 265228,
+   "teamName": "Enspire U18 Tony",
+   "clubId": "Enspire Volleyball Club",
+   "clubName": "Enspire Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/265228/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Iris",
+     "lastName": "Corral",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Peyton",
+     "lastName": "Verba",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Adriana",
+     "lastName": "Lopez",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Renee-Elise",
+     "lastName": "Meneses",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Daraleigh",
+     "lastName": "Parks",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Liliana",
+     "lastName": "Entenman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sahara",
+     "lastName": "Beglinger",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Faaita",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Izel",
+     "lastName": "Ponce",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 265229,
+   "teamName": "MANGO TIDE 17/18 WAVE",
+   "clubId": "MANGO TIDE",
+   "clubName": "MANGO TIDE",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/265229/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Trinity",
+     "lastName": "Reyes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lexi",
+     "lastName": "Brereton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zallianna",
+     "lastName": "Saleh-beas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Zabella",
+     "lastName": "Saleh-Beas",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Gabrielah",
+     "lastName": "Saeteurn",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lindsey",
+     "lastName": "Tan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madilyn",
+     "lastName": "Murarik",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexandra",
+     "lastName": "Kehoe",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alexis",
+     "lastName": "Arias",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Millee",
+     "lastName": "Holguin",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alanna",
+     "lastName": "Leae",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Tatum",
+     "lastName": "Stewart",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "18s",
+   "teamId": 265230,
+   "teamName": "Spark 18 - 1 Maria",
+   "clubId": "Spark Volleyball Club",
+   "clubName": "Spark Volleyball Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/265230/roster",
+   "classYears": [],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Tori",
+     "lastName": "Shipley",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "presley",
+     "lastName": "Biegler",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elliyanah",
+     "lastName": "Pann",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brianna",
+     "lastName": "Kelly",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sa’mya",
+     "lastName": "Maynard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nyhla",
+     "lastName": "Benton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Star",
+     "lastName": "Tek",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Allison",
+     "lastName": "Neuner",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lily",
+     "lastName": "Grove",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Janaya",
+     "lastName": "Zucchelli",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Emily",
+     "lastName": "Bear",
      "gradYear": null,
      "position": null,
      "playerType": null

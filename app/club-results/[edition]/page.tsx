@@ -15,7 +15,7 @@ import { getPastEdition, getPastEditions } from '../../../lib/past-results/past-
 import { HAS_CLUB_RESULTS } from '../../../lib/sports/current';
 
 /**
- * /club-results/[edition] — one finished edition (DESIGN §43): when and where it was played and who ran it, the teams
+ * /club-results/[edition] — one finished edition (DESIGN §44): when and where it was played and who ran it, the teams
  * of clubs on this site and how they finished, each division with its champion (and any other place the source
  * states) and a link to its page, then where the results come from.
  *

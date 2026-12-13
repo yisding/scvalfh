@@ -1,6 +1,6 @@
 /**
  * The finished TourneyMachine tournaments scripts/fetch-past-results.ts captures into
- * data/field-hockey/past-results/<id>.json (DESIGN §43, DATA-SOURCES §1.16c): last season's editions of the events
+ * data/field-hockey/past-results/<id>.json (DESIGN §44, DATA-SOURCES §1.16c): last season's editions of the events
  * Northern California club teams travel to. Each entry's facts beyond TourneyMachine's pages carry their source and
  * its words; each `clubs` entry was checked by hand against the team list (the club's own page lists the event, or
  * the team carries the club's own name).

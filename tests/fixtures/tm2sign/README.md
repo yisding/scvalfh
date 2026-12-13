@@ -81,15 +81,16 @@ in each, DATA-SOURCES §1.18), so sets four and five are tested on an edited cop
 
 `roster-fetch-upstream.json` and `roster-fetch-expected.json` are not captures: no team, club or person in them
 is real. `tests/fetch-club-rosters-ncva.test.ts` drives `scripts/fetch-club-rosters-ncva.mjs` with them and
-holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `HttpClient` (2026-12-06).
+holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `HttpClient` (2026-12-06), as changed
+on 2026-12-13, when the fetch began to keep the 2026 league's 18s for their teams' pages (below).
 
 - `roster-fetch-upstream.json`: `clock` (the time the run is stamped with), `previous` (the file the run starts
   from: its `clubSlugs`, which are carried over) and `responses` (an address → the body TM2Sign would answer).
-  Eight addresses, in the source's shapes: the unpaged team list of 2136, ten rows in the real key set and out of
+  Nine addresses, in the source's shapes: the unpaged team list of 2136, ten rows in the real key set and out of
   id order (three kept NC teams, 9001, 9003 and 9009; 9002 with no region, of a club that has NC teams, kept;
   9007, a second row of 9001's `club_team_id`, read once; 9004 of another region; 9005 an 18s of the 2026
-  league; 9006 with no code; 9008 with an empty region, of a club with no NC team; 9010 a boys' code); those
-  four teams' rosters (a name with spaces to trim, a blank row, a null first name, a `staff` entry, an empty
+  league, kept with no class since 2026-12-13; 9006 with no code; 9008 with an empty region, of a club with no NC
+  team; 9010 a boys' code); those five teams' rosters (a name with spaces to trim, a blank row, a null first name, a `staff` entry, an empty
   roster and one of staff only, its `players` an empty list; the old script was run while that answer had no
   `players` key, which it read as an empty team, and the moved fetch refuses such an answer as not a roster); the
   unpaged list of 2585 (9101 a 14s, 9102 an 18s, 9103 a 13s) and
@@ -97,8 +98,11 @@ holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `Htt
 - `roster-fetch-expected.json`: what the script wrote from those answers as it stood before the move (last
   changed in 660f7a2; run with plain node and its own `fetch` loop): `fetch` answered each address from
   `responses` (404 elsewhere), the clock was held at `clock`, and a file holding `previous` stood where it
-  writes. It asked for the eight addresses in the order the test lists, and its file passes
-  `ClubRostersFileSchema`: 6 teams, 5 players, 3 empty teams.
+  writes. It asked for the eight addresses in the order the test lists, and its file passed
+  `ClubRostersFileSchema`: 6 teams, 5 players, 3 empty teams. Since 2026-12-13 the file is that one as the fetch
+  writes it now, from the same answers and 9005's roster (two made-up players and a staff entry): the 18s team
+  added with `classYears: []`, two notes reworded, the 2136 line's and the file's counts one team and two players
+  higher (7 teams, 7 players, 3 empty teams), and nothing else changed.
 
 ## The event fetch's whole read (2026-12-12)
 

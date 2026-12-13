@@ -212,7 +212,7 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   // The January 2027 events' pre-event pages (DESIGN §38).
   '/winterescape',
   '/sunshine',
-  // Last season's club results (DESIGN §43): the hub; an edition and a division page come from the sitemap.
+  // Last season's club results (DESIGN §44): the hub; an edition and a division page come from the sitemap.
   '/club-results',
 ]);
 

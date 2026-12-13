@@ -1,5 +1,5 @@
 /**
- * The committed archive of last season's results (data/field-hockey/past-results/, DESIGN §43, DATA-SOURCES §1.16c):
+ * The committed archive of last season's results (data/field-hockey/past-results/, DESIGN §44, DATA-SOURCES §1.16c):
  * every edition validates and joins the site's clubs and club calendar, the loader's checks catch a bad join, the
  * TourneyMachine editions are the capture script's list, and the facts a reader relies on hold in each file.
  */

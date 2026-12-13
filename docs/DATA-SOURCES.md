@@ -4353,7 +4353,7 @@ When an event's schedule is posted it is read as §1.16a was, and gets its own s
 
 ### 1.16c LAST SEASON'S CLUB RESULTS — finished editions (`data/field-hockey/past-results/`, `data/field-hockey/past-results-missing.json`)
 
-Read 2026-12-13 for DESIGN §43. One file per edition; each file's `sources` quote every fact beyond the results
+Read 2026-12-13 for DESIGN §44. One file per edition; each file's `sources` quote every fact beyond the results
 themselves, and its `notes` say what the source left out.
 
 - **TourneyMachine, after an event.** The JSON feed answers a 302 to an error page once a tournament is over (§1.16b),
@@ -4394,7 +4394,7 @@ themselves, and its `notes` say what the source left out.
 - **Roseville FHC's fall 2026 league** is not kept: its page prints game numbers twice, times of "5:30 AM" and tables
   that do not add up to its games.
 - **Rosters.** Roseville's, the Cal Cup Super divisions' and the NCFHA sheet's player lists exist and are not read
-  (DESIGN §43.1).
+  (DESIGN §44.1).
 
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
@@ -4418,7 +4418,11 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   Read again on 2026-12-12: 591 and 600 teams, 579 and 81 listing players, and three 2027 rosters that came back
   empty carried forward with the players they listed on 2026-11-27 (README, "An emptied roster is carried forward");
   the kept copy again leaves out the three "18/17 League" rows, which the fetch's rule no longer reads: 1,188 teams,
-  7,872 players.
+  7,872 players. Since 2026-12-13 the copy is also what a club team's season page lists its roster from (DESIGN §43,
+  the owner's decision), so the fetch keeps every age group an event file keeps: the 2026 league's 18s were read that
+  day under a generic client name (one team list and 53 rosters, 1.2 s apart, no 403 or 429; 52 list players, 618
+  players) and added with no class (`classYears: []`, never compared): 1,241 teams, 8,490 players. The twelve rows of
+  the 2026 league with no USAV code are still not read: three probed that day answered an empty roster.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
   timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not

@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Capture finished TourneyMachine tournaments (scripts/lib/past-results-editions.ts) into
- * data/field-hockey/past-results/<id>.json, the archive /club-results prints (DESIGN §43, DATA-SOURCES §1.16c).
+ * data/field-hockey/past-results/<id>.json, the archive /club-results prints (DESIGN §44, DATA-SOURCES §1.16c).
  *
  *   pnpm fetch-past-results                          every edition in the list
  *   pnpm fetch-past-results --edition <id>           one

@@ -382,7 +382,7 @@ concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over
 
 ### Last season's club results
 
-`/club-results` (DESIGN §43) is built from `data/field-hockey/past-results/<id>.json`, one file per finished edition,
+`/club-results` (DESIGN §44) is built from `data/field-hockey/past-results/<id>.json`, one file per finished edition,
 read at build time and never imported (the Worker carries none of it), and `data/field-hockey/past-results-missing.json`,
 the events that published nothing. Nothing refreshes them: an edition is over. To add a TourneyMachine edition, list it
 in `scripts/lib/past-results-editions.ts` (its sources and quotes, and each club tie checked by hand), then:
@@ -2375,6 +2375,18 @@ SCVAL_SPORT=volleyball SCVAL_A11Y_SCORE_VIEW=/schedule node scripts/a11y-axe.mjs
 and the events a club plays, from the row id and the source's `sourceDate` (the club season), never from the free-text club
 team and never from `club-rosters.json`. A season with no file (the 2027 league until it has one) links nothing.
 `tests/club-teams.test.ts` holds every citation of a season with a file to a team of it at the tie's club.
+
+**The full roster on a team's page** (2026-12-13; DESIGN §43; the owner's decision). A team's season page ends with
+its "Roster": every player the NCVA's public league roster of the team names, by name alone, and each player on this
+site's tracked rosters whose club tie cites the team in the place of her roster row, with her high school, grade, status
+and sources as before. The names come from the kept copy, `data/volleyball/club-rosters.json`, which
+`lib/players/league-rosters.ts` reads at build time (as the event files are read: never imported, nothing of it in the
+Worker) and finds by the team's row ids; a high school comes only from a tie, never from a name matched on the page.
+For that the roster fetch now also keeps the age groups an event file keeps that hold no high school player (the 2026
+league's 18s, with `classYears: []`, never compared) and names, on the row it reads, the other row of a team entered
+under two codes (`sameRoster`). The weekly roster check's commit therefore changes those pages; its gate is the suite,
+which renders every team page's roster (`tests/ui/club-team-roster.test.ts`). A team whose club has no record still has
+no page, so its roster is shown nowhere.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
@@ -3412,7 +3424,9 @@ Girls soccer's kept copy of its leagues' club rosters ("Girls soccer: club roste
 other three recruiting builds since 2026-11-27, in the same file shape (`ClubRostersFileSchema`,
 `lib/players/club-rosters.ts`) under each sport's data directory, compared with the high school rosters by the same
 script and the same league-roster rule. Each is a kept copy for comparison only: **never rendered, imported by nothing
-in the site**, since it names players on no tracked roster. A source probe of the same day looked for a league- or
+in the site**, since it names players on no tracked roster. The one exception, since 2026-12-13 (the owner's decision,
+DESIGN §43): the volleyball build's club team pages list each team's roster from volleyball's copy, read at build time
+by `lib/players/league-rosters.ts` alone (never imported, so it is in no bundle), a player's two names and nothing else. A source probe of the same day looked for a league- or
 event-wide public source of club rosters in each sport (DATA-SOURCES §1.17).
 
 ```bash

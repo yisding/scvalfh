@@ -1,8 +1,9 @@
 #!/usr/bin/env tsx
 /**
  * Keep a copy of the public team rosters of the NCVA's Girls Power League, the Northern California region's
- * girls club volleyball league, so the high school volleyball rosters can be compared with them
- * (`pnpm compare-club-rosters:volleyball`; README, "Club rosters in the other sports"):
+ * girls club volleyball league: the high school volleyball rosters are compared with them
+ * (`pnpm compare-club-rosters:volleyball`; README, "Club rosters in the other sports"), and since 2026-12-13 (owner
+ * decision, DESIGN §43) a team's season page lists its roster from the copy (lib/players/league-rosters.ts):
  *
  *   2026 NCVA Girls Power League (the 2025-26 club season, Jan-May 2026)   TM2Sign event 2136
  *   2027 NCVA Girls Power League (the 2026-27 club season, from Jan 2027)  TM2Sign event 2585
@@ -27,7 +28,9 @@
  * page and held to its count.
  *
  * Read: the girls teams of the NCVA region (region NC, or a team with no region of a club that has NC teams),
- * in the age groups that can hold a player in high school in 2026-27 (below). A team listed twice is read once,
+ * in the age groups that can hold a player in high school in 2026-27 (below), and in any other age group the
+ * league's event file keeps (lib/ncva/events.ts `ages`, by the event's id: the 2026 league's 18s, whose teams have
+ * pages), kept with no class (`classYears: []`) for the pages alone and never compared. A team listed twice is read once,
  * within one event (`readOnce` below; DATA-SOURCES §1.18, "What identifies a team"):
  *   - a USAV code (`alternate_identifier`) is read in one division: that of its first row by id that has a
  *     `club_team_id`, else of its first row. A row of the code in another division is not read: a 17s or 18s
@@ -38,7 +41,9 @@
  *     no `club_team_id` and later with one (2026-12-12; the 2026 18s are not read, the 2027 ones are);
  *   - a row whose `club_team_id` was read already is not read, the rule the kept copy was first read by (a team
  *     entered twice in its own age group under two codes, as Danville 13 Mikey is, one roster; or under one code
- *     with two names, as Vibe 12's is, which was not looked into: the 12s are not read).
+ *     with two names, as Vibe 12's is, which was not looked into: the 12s are not read). The row that was read
+ *     names each such row (`sameRoster`: their row ids), so the page of a team entered under the other code finds
+ *     the one roster.
  * Two rows of one code in one division with two `club_team_id`s are two teams, both read (TuoCo Elite 13/14 and
  * 14s: one code, two rosters with no name in common). A row with no code is not read. Kept
  * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
@@ -51,14 +56,15 @@
  * California's school-entry cutoff is September 1, so those players are in the classes of Y-A+17 (born July
  * or August of Y-A-1) and Y-A+18: a 16s team of the 2026 league is the classes of 2027 and 2028. A player
  * playing up (a younger player on an older team) is in a later class, which the comparison never admits.
- * The 2026 league's 18s (classes 2025 and 2026) and the 2027 league's 13s (2031 and 2032) are not read.
+ * The 2026 league's 18s (classes 2025 and 2026) hold no such class: they are read for their pages and kept with
+ * `classYears: []`. The 2027 league's 13s (2031 and 2032) are not read: its event file keeps the 14s to the 18s.
  *
  * `clubSlugs` (a TM2Sign club name → the club's slug in data/volleyball/clubs.json) is hand-kept in the file
  * and carried over, all but a name no team of the written copy has (carried teams count): when the source renames a
  * club, its old name's entry is dropped and printed, so the copy never maps a club it holds no team of (a test
  * refuses that), and the club names that are new and unmapped are printed. A person adds the new name to `clubSlugs` in
- * the committed copy by hand; the next fetch keeps it. A club with no entry is compared but never linked. The file is
- * never rendered.
+ * the committed copy by hand; the next fetch keeps it. A club with no entry is compared but never linked. The pages
+ * print a kept player's two names on her team's season page and nothing else of the file (DESIGN §43).
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -66,6 +72,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
+import { NCVA_EVENTS } from '../lib/ncva/events';
 import { clubKey } from '../lib/players/club-rosters';
 import { HttpClient } from '../lib/sources/http';
 import {
@@ -113,6 +120,41 @@ const LEAGUES = [
   { id: 'ncva-power-2026', eventId: 2136, seasonEnd: 2026, clubSeason: '2025-26', name: '2026 NCVA Girls Power League (the 2025-26 club season)' },
   { id: 'ncva-power-2027', eventId: 2585, seasonEnd: 2027, clubSeason: '2026-27', name: '2027 NCVA Girls Power League (the 2026-27 club season)' },
 ];
+
+/**
+ * Whether the league's event file keeps a team of this age, by the event's id (lib/ncva/events.ts): such a team has
+ * a season page, which lists its roster, whether or not the age group holds a class in high school this season.
+ * @param {number} eventId
+ * @param {number} age
+ */
+export function eventKeepsAge(eventId, age) {
+  return NCVA_EVENTS.some((e) => e.eventId === eventId && age >= e.ages.min && age <= e.ages.max);
+}
+
+/**
+ * The rows the read-once rule leaves unread because a row that is read has their registered team (`club_team_id`)
+ * under another code: read row id → those rows' ids, in id order. A row of the read row's own code (a 17s team's
+ * second row) is the same team wherever a team is found by its code, and is not named; a row with no `club_team_id`
+ * is in neither side.
+ * @template {{ id: number, alternate_identifier: string, club_team_id: number | null }} T
+ * @param {readonly T[]} eligible
+ * @param {ReadonlySet<number>} read the ids `readOnce` kept
+ * @returns {Map<number, number[]>}
+ */
+export function sameRosterRows(eligible, read) {
+  /** @type {Map<number, T>} */
+  const readOf = new Map();
+  for (const t of eligible) if (read.has(t.id) && t.club_team_id != null) readOf.set(t.club_team_id, t);
+  /** @type {Map<number, number[]>} */
+  const out = new Map();
+  for (const t of [...eligible].sort((a, b) => a.id - b.id)) {
+    if (read.has(t.id) || t.club_team_id == null) continue;
+    const of = readOf.get(t.club_team_id);
+    if (of === undefined || of.alternate_identifier === t.alternate_identifier) continue;
+    out.set(of.id, [...(out.get(of.id) ?? []), t.id]);
+  }
+  return out;
+}
 
 /** The classes an age group admits in the season ending in `seasonEnd` (see the header). */
 export function ageGroupClassYears(age, seasonEnd) {
@@ -231,12 +273,15 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       if (age === null) continue;
       if (!(t.region === 'NC' || ((t.region === null || t.region === '') && ncClubs.has(t.club_name)))) continue;
       const [first, last] = ageGroupClassYears(age, league.seasonEnd);
-      if (last < SEASON_CLASSES.first || first > SEASON_CLASSES.last) continue;
+      // No class in high school this season: read only where the league's event file keeps the age (its teams have
+      // pages), with no class to be compared on.
+      if ((last < SEASON_CLASSES.first || first > SEASON_CLASSES.last) && !eventKeepsAge(league.eventId, age)) continue;
       eligible.push({ t, age, classYears: [first, last].filter((y) => y >= SEASON_CLASSES.first && y <= SEASON_CLASSES.last) });
     }
     const once = new Set(readOnce(eligible.map(({ t }) => t)).map((t) => t.id));
     const wanted = eligible.filter(({ t }) => once.has(t.id)).sort((a, b) => a.t.id - b.t.id);
     for (const { t } of eligible) if (!once.has(t.id)) unread.add(`${league.id}#${t.id}`);
+    const sameRoster = sameRosterRows(eligible.map(({ t }) => t), once);
     let read = 0;
     let filled = 0;
     for (const { t, age, classYears } of wanted) {
@@ -262,6 +307,7 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
         clubName: t.club_name,
         url,
         classYears,
+        ...(sameRoster.has(t.id) ? { sameRoster: sameRoster.get(t.id) } : {}),
         hidden: 0,
         tooYoung: 0,
         players,
@@ -299,9 +345,9 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     fetchedAt: stamp(),
     season: SEASON,
     notes: [
-      'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Never rendered: it names players who are on no tracked roster.',
+      'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names kept here, and nothing else of the file is shown.',
       'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is never matched.',
-      'Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league\'s 18s and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).',
+      'Kept per player: first and last name. Not kept: jerseys, staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s hold no such player either: they are kept for their teams\' pages with no class (classYears []), and are never compared.',
       ...withCarryNote(notes, carried.note),
     ],
     leagues: carried.leagues,

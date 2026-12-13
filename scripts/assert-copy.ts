@@ -289,7 +289,7 @@ const EVENT_NAMES: string[] = [
   ]),
   // The NCVA league's team, club and team slug names (DESIGN §41), on the same footing: none holds "eliminat" today.
   ...ncvaEvents().flatMap(({ file }) => file.teams.flatMap((t) => [t.slug, t.name, t.club ?? '', ...t.rows.flatMap((r) => [r.name, r.club ?? ''])])).filter((n) => n !== ''),
-  // Last season's club results (DESIGN §43): the same tournaments' earlier editions print "SOMD Eliminators" and the
+  // Last season's club results (DESIGN §44): the same tournaments' earlier editions print "SOMD Eliminators" and the
   // NIT's "SoMd Eliminators" teams; each team's name, its source label on a game and its key (an anchor's and a row's).
   ...(HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
     e.divisions.flatMap((d) => [...d.teams.flatMap((t) => [t.name, t.key]), ...d.games.flatMap((g) => g.sides.map((x) => x.label))]),

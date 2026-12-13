@@ -1,5 +1,5 @@
 /**
- * The views of /club-results (DESIGN §43): last season's results of the club tournaments and national events Northern
+ * The views of /club-results (DESIGN §44): last season's results of the club tournaments and national events Northern
  * California club teams play in, from lib/past-results/past-results.ts. Pure: every builder takes the editions it
  * reads, so tests feed files built in memory; the pages call them with the bundled ones.
  *

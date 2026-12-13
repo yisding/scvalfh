@@ -585,6 +585,8 @@ high school team to her club team and back. The join already exists in the data 
 - *What stays as it is.* Only players on a tracked roster are named, by `/clubs/<slug>`'s rule for varsity and JV
   rows; the list is never called the team's roster, and a page's title and description name no player. The pages
   read the ties in `clubs.json`, never `club-rosters.json`, which stays unrendered and outside the bundle.
+  (Reversed for a club team's season page by the owner on 2026-12-13: the page lists the team's whole league roster by
+  name, read from `club-rosters.json` at build time, still outside the bundle; DESIGN §43. Everything else here stands.)
 - *Checks.* A test holds every cited team id to a team of the right club in the event file (today: 510 of 511
   citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
   behind a past tie, which links nothing; on 2026-12-12 the same count, by the kept copy, is 511 citations, and what the event
@@ -827,7 +829,8 @@ decisions stand. What this review changed or pinned down:
   `fetch-festival` does, so a quiet run commits nothing. "Scores as of" is then the time of the last read that
   changed something, which can only understate how fresh the page is.
 - *Where a team's club comes from.* The feed names a club by its name; the tie between that name and a club's
-  record is `clubSlugs` in `club-rosters.json`, which the pages must never read ("What stays as it is"). So the
+  record is `clubSlugs` in `club-rosters.json`, which the pages must never read ("What stays as it is"; since
+  2026-12-13 one reader takes the players' names from it for the team pages' rosters, DESIGN §43, and still not the club map). So the
   fetch, which is build-only, writes each team's club slug into the event file, and a test holds every slug in
   an event file to a record in `clubs.json`. A club that gains a record later gets its teams' pages at the next
   refresh; for a finished event, by running the fetch's re-join on the committed file, which reads nothing from

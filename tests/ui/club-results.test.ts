@@ -1,5 +1,5 @@
 /**
- * Last season's club results (app/club-results, DESIGN §43): the hub lists every edition by region with its champions
+ * Last season's club results (app/club-results, DESIGN §44): the hub lists every edition by region with its champions
  * and the local clubs' teams, says which events published nothing; an edition page lists its divisions and sources; a
  * division page prints the pool tables and every game; and the archive is reached from the club pages, the club
  * calendar, last year's event pages, the More sheet and the sitemap. The view helpers rank pools and word finishes.

@@ -9,25 +9,27 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
-import { buildTeamView, type TeamEventView, type TeamView } from '../league-view';
+import { buildTeamView, type TeamEventView, type TeamPlayerView, type TeamView } from '../league-view';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41): its standing in each age group
  * it is entered in, its matches day by day (the pool or bracket, the opponent, the sets and points from its side, the
- * court and site, the start in Pacific time), and the players from this site's tracked high school rosters whose club
- * link cites the team. One page per team with a club record in the event file; a team without one has no page and is
- * plain text wherever it is named.
+ * court and site, the start in Pacific time), and its roster: every player the NCVA's league roster of the team names,
+ * each with her high school where a club link on this site's tracked rosters cites the team. One page per team with a
+ * club record in the event file; a team without one has no page and is plain text wherever it is named.
  *
- * Privacy (DESIGN §17.2, §41.4): the players are roster rows of this site, by their own spelling, with what the team
- * page already shows (school, grade); never called the team's roster; the title and description name no player. No
- * coach, official or staff member and no work assignment is shown.
+ * Privacy (DESIGN §43, which replaces §17.2's "only tracked rows are named" and §41.4's "never called the team's
+ * roster" on this page; owner decision, 2026-12-13): a player of the league roster is her two names as the NCVA
+ * publishes them and nothing else (no jersey, no birth date, no class; the kept copy holds none); a tracked player is
+ * her row of this site, by its own spelling, with what the school's team page already shows (school, grade). The
+ * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
  * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
  * read), and each day of its matches links that day's page.
  *
- * Heading outline: h1 (the team) → h2 Standing → h2 Matches (→ h3 per day) → h2 Players from tracked high school
- * rosters. A team in two events of one season (one team: one code, one page) has an h2 per event instead, each with
- * its h3 Standing and h3 Matches (→ h4 per day); the players are the union over the events. Takes the root OG card.
+ * Heading outline: h1 (the team) → h2 Standing → h2 Matches (→ h3 per day) → h2 Roster. A team in two events of one
+ * season (one team: one code, one page) has an h2 per event instead, each with its h3 Standing and h3 Matches (→ h4
+ * per day); the roster is the union over the events. Takes the root OG card.
  * Volleyball's alone (HAS_CLUB_LEAGUE).
  */
 export function teamSeasonMetadata(slug: string, season: string, team: string): Metadata {
@@ -53,39 +55,61 @@ export function teamSeasonMetadata(slug: string, season: string, team: string): 
   };
 }
 
-function Players({ view }: { view: TeamView }) {
-  if (view.players.length === 0) {
+/** A roster row of a player this site tracks: her name, school, grade, status and sources, as the page always gave them. */
+function TrackedPlayer({ row }: { row: TeamPlayerView }) {
+  return (
+    <li className="min-w-0 border-b border-hairline py-1.5">
+      <span className="block text-body font-semibold text-ink">{row.name}</span>{' '}
+      <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
+        <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
+          <SchoolFace school={row.school} />
+        </Link>
+        {row.facts.map((fact, i) => (
+          <Fragment key={i}>
+            {' '}
+            <span>{fact}</span>
+          </Fragment>
+        ))}
+      </span>{' '}
+      <span className="block text-cell text-ink-2">{row.status}</span> <SourcesLine name={row.name} sources={row.sources} />
+    </li>
+  );
+}
+
+/**
+ * The team's roster (DESIGN §43): every player the NCVA's league roster names, and each tracked player whose club link
+ * cites the team in place of the roster row that is hers. A player with no school is a name and nothing more.
+ */
+function Roster({ view }: { view: TeamView }) {
+  const { roster } = view;
+  if (roster.rows.length === 0) {
     return (
       <p className="sx-empty max-w-prose">
-        No player on this site’s {view.rosters} is linked to this team. Only a public league roster page that names a
-        tracked player links her here; that does not mean none of them plays on it.
+        {roster.kept
+          ? 'The NCVA’s roster of this team lists no player.'
+          : 'This site has no copy of the NCVA’s roster of this team, so its players are not listed.'}
       </p>
     );
   }
   return (
     <>
       <p className="sx-note mt-0 mb-2 max-w-prose">
-        Only players on the {view.rosters} this site tracks whose club listing cites this team’s NCVA league roster, each
-        with the public pages behind it. Not the team’s full list of players.
+        {roster.stamp ? `${roster.stamp} ` : 'This site has no copy of the NCVA’s roster of this team: only players linked to it are listed. '}
+        {roster.withSchool > 0
+          ? `A high school is shown for a player on the ${view.rosters} this site tracks whose club listing cites this roster, with the public pages behind it.`
+          : `No player on the ${view.rosters} this site tracks is linked to this team.`}{' '}
+        A player with no school listed may still play for one, here or elsewhere.
       </p>
       <ul className="sx-auto m-0 list-none p-0">
-        {view.players.map((row) => (
-          <li key={row.key} className="min-w-0 border-b border-hairline py-1.5">
-            <span className="block text-body font-semibold text-ink">{row.name}</span>{' '}
-            <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
-              <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
-                <SchoolFace school={row.school} />
-              </Link>
-              {row.facts.map((fact, i) => (
-                <Fragment key={i}>
-                  {' '}
-                  <span>{fact}</span>
-                </Fragment>
-              ))}
-            </span>{' '}
-            <span className="block text-cell text-ink-2">{row.status}</span> <SourcesLine name={row.name} sources={row.sources} />
-          </li>
-        ))}
+        {roster.rows.map((row) =>
+          row.player ? (
+            <TrackedPlayer key={row.key} row={row.player} />
+          ) : (
+            <li key={row.key} className="min-w-0 border-b border-hairline py-1.5">
+              <span className="block text-body font-semibold text-ink">{row.name}</span>
+            </li>
+          ),
+        )}
       </ul>
     </>
   );
@@ -180,7 +204,7 @@ export async function TeamSeasonPage({ slug, season, team }: { slug: string; sea
   const head = (
     <LeagueHead
       title={view.name}
-      meta={<FactLine facts={[view.club.name, view.event]} />}
+      meta={<span><FactLine facts={[view.club.name, view.event]} /></span>}
       crumbs={[
         { label: view.club.name, href: view.club.href },
         ...view.ageGroups.map((a) => ({ label: `${a.name} standings and rounds`, href: a.href })),
@@ -200,10 +224,15 @@ export async function TeamSeasonPage({ slug, season, team }: { slug: string; sea
             ...eventSections(ev, `${ev.key}-`, 3),
           ),
         );
+  const count = view.roster.rows.length;
   const players = (
     <section aria-labelledby="players" className="sx-section">
-      <SectionHeader id="players" kicker="Players from tracked high school rosters" meta={view.players.length > 0 ? plural(view.players.length, 'player') : undefined} />
-      <Players view={view} />
+      <SectionHeader
+        id="players"
+        kicker="Roster"
+        meta={count > 0 ? [plural(count, 'player'), view.roster.withSchool > 0 ? `${view.roster.withSchool} with a high school listed` : null].filter(Boolean).join(' · ') : undefined}
+      />
+      <Roster view={view} />
     </section>
   );
   // The page's sections as the div's own children, one level, as the one-event page always had them.

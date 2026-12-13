@@ -12,7 +12,7 @@ import type { CalendarEventRow } from './calendar-view';
  * An entry, in reading order: the name (its `id` is the anchor a club page links), the kind and the
  * dates (a `<time>` when there is a first day), the date note, the league days, where, who plays
  * and who runs it, the host club and the clubs whose own pages list the event ("On the schedules
- * of", internal links to their club pages), the one-sentence summary, then its results on this site (DESIGN §43: this
+ * of", internal links to their club pages), the one-sentence summary, then its results on this site (DESIGN §44: this
  * edition's, or last year's), the links out (the event page, its fixtures and results, registration) and the other
  * pages it was read from.
  *

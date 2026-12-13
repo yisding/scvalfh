@@ -52,7 +52,7 @@ function Side({ side, at }: { side: MatchSideView; at: 'away' | 'home' }) {
 /** One site's matches in the order played: the time and court, the two seats with sets won, the points and the round under. */
 export function DayMatchList({ matches }: { matches: readonly DayMatchRow[] }) {
   return (
-    <div className="sx-gamelist sx-fest-games mt-2">
+    <div className="sx-gamelist sx-fest-games sx-club-games mt-2">
       <ul className="sx-games">
         {matches.map((m) => (
           <li key={m.key} id={m.anchor ?? undefined} className="sx-game">

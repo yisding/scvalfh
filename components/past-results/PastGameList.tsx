@@ -1,7 +1,7 @@
 import type { GameView, GameSideView } from './past-results-view';
 
 /**
- * A day's games on a /club-results division page (DESIGN §43), on the site's game-row grid (`.sx-games`,
+ * A day's games on a /club-results division page (DESIGN §44), on the site's game-row grid (`.sx-games`,
  * `.sx-game-grid`; one column on a phone, columns of 21rem from 44rem), as the festival's game list
  * (components/festival/FestivalGameList.tsx): the time and field in the status slot, both sides in the source's order
  * with their scores, the winner bold and the loser grey, and a note line (the pool or stage, the game number, a

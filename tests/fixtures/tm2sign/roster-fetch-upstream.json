@@ -255,6 +255,28 @@
     }
    ]
   },
+  "https://tm2sign.com/api/public/scheduler-teams/9005/roster": {
+   "players": [
+    {
+     "first_name": "Cy",
+     "last_name": "Model",
+     "uniform_number": 7
+    },
+    {
+     "first_name": "Dee",
+     "last_name": "Proxy",
+     "uniform_number": 8
+    }
+   ],
+   "staff": [
+    {
+     "first_name": "Head",
+     "last_name": "Coach",
+     "position": "Head Coach",
+     "staff_position_sort": 1
+    }
+   ]
+  },
   "https://tm2sign.com/api/public/scheduler-teams/9009/roster": {
    "players": [
     {

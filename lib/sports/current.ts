@@ -101,7 +101,7 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  *   (data/field-hockey/festival.json, DESIGN §35). USA Field Hockey's event is field hockey's alone; every other
  *   build renders the pages as a 404, lists none of them in the sitemap and links to none.
  * - `clubResults`: /club-results and its pages, last season's results of the club tournaments and national events
- *   Northern California club teams play in (data/field-hockey/past-results/, DESIGN §43), and the links to them from
+ *   Northern California club teams play in (data/field-hockey/past-results/, DESIGN §44), and the links to them from
  *   the club pages, the club calendar and the event pages. Field hockey's alone; every other build renders them as
  *   404s and links to none.
  * - `clubHub`: /club-season, the club season's hub (DESIGN §40): volleyball's. It is also what `/` renders while

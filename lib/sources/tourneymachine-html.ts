@@ -1,5 +1,5 @@
 /**
- * TourneyMachine's public HTML results pages, for a tournament that is over (DESIGN §43, DATA-SOURCES §1.16c).
+ * TourneyMachine's public HTML results pages, for a tournament that is over (DESIGN §44, DATA-SOURCES §1.16c).
  *
  * The JSON feed lib/sources/tourneymachine.ts reads goes dark when an event ends (`TournamentResults.aspx` answers a
  * 302 to an error page for every finished tournament tried, DATA-SOURCES §1.16b), but the pages a reader opens keep

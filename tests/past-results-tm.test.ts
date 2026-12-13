@@ -1,6 +1,6 @@
 /**
  * TourneyMachine's public results pages for a finished event (lib/sources/tourneymachine-html.ts) and their assembly
- * into an archived edition (scripts/lib/past-results-tm.ts; DESIGN §43, DATA-SOURCES §1.16c), on the 2026 Sunshine
+ * into an archived edition (scripts/lib/past-results-tm.ts; DESIGN §44, DATA-SOURCES §1.16c), on the 2026 Sunshine
  * Showcase's tournament page and its U-14 Co-Ed division page as read on 2026-12-13 (tests/fixtures/past-results/,
  * trimmed of scripts, styles, the team picker and the empty game-detail rows; the parse of each is the same as of the
  * page whole).

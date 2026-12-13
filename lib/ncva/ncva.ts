@@ -22,8 +22,9 @@
  *   - Anywhere else (the build's prerender, `next start`, a script, a test) a file that cannot be read throws.
  *   - Never `import` an event file: tests/ncva-file.test.ts fails on any static or dynamic import of
  *     `data/<sport>/ncva-*.json` anywhere under app/, components/, lib/ and proxy.ts.
- *   - Read nothing else through it: data/volleyball/club-rosters.json in particular stays unread by the pages; a
- *     team's club slug is already in the file (scripts/fetch-ncva.ts writes it).
+ *   - Read nothing else through it. A team's club slug is already in the file (scripts/fetch-ncva.ts writes it);
+ *     data/volleyball/club-rosters.json has its own reader, lib/players/league-rosters.ts, which takes the
+ *     players' names of a team's roster for the team's page and nothing else (DESIGN §43).
  *
  * The build chooses the files by the literal `process.env.SCVAL_SPORT`, which both build configs replace with the
  * sport's name, so another sport's build folds the branch away and never reads (tests/build-watch-paths.test.ts

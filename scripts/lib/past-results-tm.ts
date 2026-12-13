@@ -1,6 +1,6 @@
 /**
  * A finished TourneyMachine tournament, as its public pages print it (lib/sources/tourneymachine-html.ts), assembled
- * into one archived edition (lib/past-results/schema.ts; DESIGN §43). Pure: scripts/fetch-past-results.ts reads the
+ * into one archived edition (lib/past-results/schema.ts; DESIGN §44). Pure: scripts/fetch-past-results.ts reads the
  * pages and hands them here, and tests/past-results-tm.test.ts hands it captured ones.
  *
  * What is decided here, and nowhere else:

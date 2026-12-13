@@ -52,7 +52,7 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
  * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
  * programs (when the club lists any) → h2 Last season’s results (when /club-results has a team of the club, DESIGN
- * §43; each team links its row on the division page) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
+ * §44; each team links its row on the division page) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
  * event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
  * root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe to spread here.
@@ -140,7 +140,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     })),
   ];
 
-  // Last season's results (DESIGN §43): the club's teams at the archived editions, newest first.
+  // Last season's results (DESIGN §44): the club's teams at the archived editions, newest first.
   const results = HAS_CLUB_RESULTS ? buildClubResults(pastTeamsForClub(slug)) : [];
 
   return (

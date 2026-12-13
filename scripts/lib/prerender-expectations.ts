@@ -127,7 +127,7 @@ export const SKIPPED_ROUTES: readonly string[] = [
       ]),
   // The January 2027 events' pre-event pages (DESIGN §38).
   ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
-  // Last season's club results (DESIGN §43): field hockey's; any other build renders the hub as a 404 and has no params.
+  // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
   ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
@@ -170,7 +170,7 @@ export interface ExpectedFamilies {
   starDivisions: readonly string[];
   starClubs: readonly string[];
   starTeams: readonly string[];
-  /** /club-results (DESIGN §43): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
+  /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
   pastEditions: readonly string[];
   pastDivisions: readonly string[];
   /**
@@ -495,7 +495,7 @@ export function makeFamilyChecker(
     family('shootingstar', expected.starDivisions, { og: false });
     family('shootingstar/clubs', expected.starClubs, { og: false });
     family('shootingstar/teams', expected.starTeams, { og: false });
-    // Last season's club results (DESIGN §43), on the root OG card: one page per edition, then each edition's divisions.
+    // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
     family('club-results', expected.pastEditions, { og: false });
     nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.

@@ -104,7 +104,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   const e = UPCOMING_EVENTS[event];
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
   const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
-  // Last year's edition on this site (DESIGN §43), when /club-results has it.
+  // Last year's edition on this site (DESIGN §44), when /club-results has it.
   const archived = HAS_CLUB_RESULTS ? pastEditionForPage(e.base) : null;
 
   return (

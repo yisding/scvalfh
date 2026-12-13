@@ -17,7 +17,7 @@ import { HAS_CLUB_RESULTS } from '../../lib/sports/current';
 const PAGE_TITLE = 'Last season’s club results';
 
 /**
- * /club-results — "How did last year's edition go, and how did our club do?" (DESIGN §43).
+ * /club-results — "How did last year's edition go, and how did our club do?" (DESIGN §44).
  *
  * The hub of last season's results: every archived edition of data/field-hockey/past-results/, grouped by where it
  * is played (Northern California, Southern California, the national events), newest first in each, each with its

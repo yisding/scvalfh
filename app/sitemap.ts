@@ -315,7 +315,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
-  // Last season's club results (DESIGN §43): the hub, each edition and each division, stamped with the day its results
+  // Last season's club results (DESIGN §44): the hub, each edition and each division, stamped with the day its results
   // were read (the hub the latest). Finished events do not change: monthly.
   const pastEditions = HAS_CLUB_RESULTS ? getPastEditions() : [];
   const pastRoutes: MetadataRoute.Sitemap =

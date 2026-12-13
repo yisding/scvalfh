@@ -1,5 +1,5 @@
 /**
- * The read API for last season's club results (DESIGN §43): every file in data/field-hockey/past-results/, one per
+ * The read API for last season's club results (DESIGN §44): every file in data/field-hockey/past-results/, one per
  * finished edition (lib/past-results/schema.ts), and data/field-hockey/past-results-missing.json, the events whose
  * last edition published no results we could find.
  *

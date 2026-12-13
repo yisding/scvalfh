@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { LocalTeamRow } from './past-results-view';
 
 /**
- * The teams of clubs on this site at one edition (DESIGN §43): each team's name linked to its row on the division page,
+ * The teams of clubs on this site at one edition (DESIGN §44): each team's name linked to its row on the division page,
  * its club linked to the club page, then the division, record and finish. A list, not a table: each entry wraps
  * whole at 320px, as the club calendar's entries do. Every link carries `prefetch={false}` (a list).
  */

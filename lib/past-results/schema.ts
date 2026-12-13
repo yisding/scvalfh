@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/field-hockey/past-results/<edition>.json: one finished edition of a club tournament,
- * league or national event, its results as its organizer published them (DESIGN §43, DATA-SOURCES §1.16c).
+ * league or national event, its results as its organizer published them (DESIGN §44, DATA-SOURCES §1.16c).
  *
  * One shape for every source, because last season's results were published every way there is: TourneyMachine's
  * pages for the national events (captured by scripts/fetch-past-results.ts), and for the Northern California
@@ -20,7 +20,7 @@
  * - **Placements** are only places a source states (TourneyMachine's "Champion", a write-up's "runner-up").
  * - **No players.** A source that prints a team's players is still read for its teams alone: the teams are youth
  *   club teams, mostly children's, and the site names only players already on the tracked high school rosters
- *   (DESIGN §17.2, §43.5). There is no field for a player, so none can be added by accident.
+ *   (DESIGN §17.2, §44.1). There is no field for a player, so none can be added by accident.
  *
  * Invariants (file-level `superRefine`): division slugs unique; team keys unique in a division; every team a pool
  * row, game side or placement names is one of the division's teams; a pool row's team appears once in the
@@ -204,7 +204,7 @@ export type PastEdition = z.infer<typeof PastEditionSchema>;
 
 /**
  * data/field-hockey/past-results-missing.json: the events whose last edition we looked for and found no public
- * results of, each with the pages read, so the hub can say so instead of leaving the event out (DESIGN §8, §43).
+ * results of, each with the pages read, so the hub can say so instead of leaving the event out (DESIGN §8, §44).
  */
 export const PastMissingEventSchema = z.object({
   /** The event across years, as an edition's `series` would be. */

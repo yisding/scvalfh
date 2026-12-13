@@ -95,7 +95,7 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
         { href: '/sunshine', label: 'Sunshine Showcase' },
       ]
     : []),
-  // Last season's club results (DESIGN §43).
+  // Last season's club results (DESIGN §44).
   ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
