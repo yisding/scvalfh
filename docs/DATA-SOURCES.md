@@ -4224,8 +4224,8 @@ assembler per sport built the files from them with a second read, and they are k
   football and basketball rankings, Prep Baseball Report's California commitments (338). *College releases:* 904
   Sidearm hosts (27,662 stories of Nov 25 to Dec 13) and 43 WMT and sitemap hosts (2,727), about 1,370 signing stories
   opened, plus 211 hosts read for football's early signing period. *News:* 86 local, regional and student WordPress
-  hosts since Nov 25 or 28 (about 17,000 posts) and about 30 schools' news pages. Found the four commitments, three
-  signings and one new source the README lists. *Not read:* 75 college hosts that refuse automated reads (USC's and
+  hosts since Nov 25 or 28 (about 17,000 posts) and about 30 schools' news pages. Found the four commitments, two
+  signings and one new source the README lists, and Jace Cannon's USC signing, not written (roster drift). *Not read:* 75 college hosts that refuse automated reads (USC's and
   Harvard's sitemaps among them; USC's football release was read), the NCAA directory (403), 247Sports (a client
   challenge), the Mercury News' Dec 2 signee list past its paywall (not cited), Palo Alto Online, the Almanac, the
   Mountain View Voice, the San Mateo Daily Journal's site, Mission Local and other papers that answered 403 or 429,

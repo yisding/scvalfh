@@ -1789,8 +1789,9 @@ signed with UC Irvine in water polo (UC Irvine's release of Nov 23 and Menlo Sch
 Cortese (Thomas More, volleyball) to Denver in lacrosse (Prep Girls Lacrosse's page and list, both naming Thomas
 More, and her own SportsRecruits page). Now signed: Claire Johnson (Redwood) with Cal in lacrosse (Cal's release of
 Dec 4), Delaney Kumer (Carlmont) with UC Davis in soccer (UC Davis' release of Dec 11 lists her among its signees
-with Carlmont, so hers is high now too) and Jace Cannon (Serra) with USC in football (USC's release of Dec 2; Serra's
-basketball roster no longer lists him, so he is shown nowhere for now). Shyla Paredes (Valley Christian) is high:
+with Carlmont, so hers is high now too). USC's release of Dec 2 says Jace Cannon (Serra) has signed in football, but
+Serra's basketball roster no longer lists him, so his record is roster drift and stays as it was (`pnpm roster-drift`
+holds a change to it). Shyla Paredes (Valley Christian) is high:
 Stick Together's NCFH.net awards post of Dec 8 names her school with her Cal Baptist softball commitment.
 Cincinnati, Bentley and Denver are new colleges, and UC Irvine has a water polo program. Not added: Zuri Brandt's
 Washington commitment, removed on 2026-11-25, as MaxPreps' Mitty roster still does not list her; Wyatt Vonblanco
