@@ -50,7 +50,7 @@ under `data/volleyball/`, with a match's score read as its sets won, tables orde
 player stats per set. Its /playoffs draws one bracket per division, read whole from MaxPreps' tournament pages
 (`playoffs.brackets`): every CIF State division (its NorCal regional, then the state final), then every CCS
 division, the Open Division and Divisions 1-5 (see "Every CCS division and NorCal regional"). It has field hockey's recruiting pages too (/clubs,
-/commits, /recruiting), from research of 2026-11-13 and 2026-11-14 (commitments again on 2026-11-22). See "Girls volleyball" and "Girls volleyball: recruiting"
+/commits, /recruiting), from research of 2026-11-13 and 2026-11-14 (commitments again on 2026-11-22; the 100 teams added on 2026-12-13 the same day). See "Girls volleyball" and "Girls volleyball: recruiting"
 under "Local development" and docs/MULTI-SPORT.md.
 
 **Middle school girls soccer: the Valley Athletic League (VAL, 2026-27).** The same code builds a fifth site, VAL Middle
@@ -2571,6 +2571,21 @@ What the research did not reach, so that an absence here says little:
   programs; student papers were found for 15 of the 41 SCVAL and BVAL schools and 7 of the 19 WCAL and WBAL schools (none for
   Riordan, SHC, Valley Christian, Presentation, Notre Dame Belmont, Notre Dame San Jose, Pinewood, Priory, Mercy,
   King's Academy or Eastside).
+- **The 100 teams added on 2026-12-13** (the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents;
+  995 varsity and 502 JV rows) were swept the same day, by the same rules (DATA-SOURCES §1.11, round of 2026-12-13):
+  **592 recruiting pages for 452 players at 65 of the schools** (Hudl 315, claimed MaxPreps career pages 163, NCSA 59,
+  SportsRecruits 55; 400 of the players varsity, 52 JV), and four soccer Hudl pages that also show the school's
+  volleyball team now count for it. **441 club ties for 395 players at 54 schools**: 244 on an NCVA Power League roster
+  alone (medium, each roster re-read live), the rest on the players' own pages (most: Academy 68, Sand City 53, Red
+  Rock 38, Encore 37, Main Beach 32, IMUA 30); 21 of the 67 club records still have no tied player. **Six
+  commitments**: Ella Dueck (Aptos) signed with Cal Poly in beach volleyball; Sophie Marks (Menlo-Atherton) to Colorado
+  College, Maddie Willoughby (Carmel) to Bates, Cambria Lyon (Pacific Grove) to Cal Poly Pomona and Charlotte Searle
+  (Carlmont) to Saint Michael's in volleyball; and Amelie Pan (Pacific Collegiate) to Claremont-Mudd-Scripps in soccer.
+  Four college records are new (Colorado College, Cal Poly Pomona, Claremont-Mudd-Scripps, Saint Michael's), and
+  Bates and Cal Poly gained a program. 43 of the schools are not on Hudl and 20 more have no girls volleyball team
+  there, so most PSAL, AAA and independent rows have no page. Not linked: Aly Peterson's and Lea Padilla's pages (St.
+  Francis, Watsonville), which sit on the soccer registry records of the same girls (MaxPreps gives each sport its own
+  career, so the registry keeps two records each until someone joins them).
 - **Not searched at all:** school athletics sites for roster values, NCSA's beach volleyball pages, FieldLevel
   beyond 140 addresses, the JV rows' MaxPreps career pages, and a second reader for the SportsRecruits pages.
 
@@ -4500,7 +4515,7 @@ otherwise the CCS's League Placement and Classification by Sport 2026-27 ("Updat
 - **Hudl** (`data/volleyball/hudl-teams.json`): 35 of the 100 new teams have a varsity girls volleyball page on Hudl's
   fan site, found the same way as the first 60's and opened in a browser on 2026-12-13, so 80 of the 160 teams link
   one. The other 65 are in `unmatched` with the reason.
-- **Not added**: the recruiting sweep covers the first four leagues only.
+- **Recruiting** (since the same day): the 100 teams were swept for recruiting pages, clubs and commitments; see "Girls volleyball: recruiting".
 
 ### Last season's standings in the soccer and basketball builds
 

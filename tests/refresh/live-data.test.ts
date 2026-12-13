@@ -350,6 +350,11 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
       m.recruitingView.buildRecruitingView().lede,
       ...m.recruitingView.buildRecruitingView().regions.map((r) => r.summary),
     ].join(' ');
-    expect(m.copyRules.noTiesSportClaims(words)).toEqual([]);
+    // A player's commitment in another sport ("1 in soccer" in the /commits lede) is a fact about the player, not this
+    // site naming another build's program: scripts/assert-copy.ts takes those sports' words out the same way.
+    const otherSports = [
+      ...new Set(m.commits.getCommitsFile().commitments.filter((c) => c.sport !== m.current.SPORT.id).map((c) => m.commitView.SPORT_WORDS[c.sport])),
+    ];
+    expect(m.copyRules.noTiesSportClaims(words, otherSports)).toEqual([]);
   });
 });
