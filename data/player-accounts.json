@@ -2,7 +2,7 @@
   "builtBy": "Moved here on 2026-11-26 from each sport's rosters-enrichment.json (the varsity rows' profiles and the listed players'), and jv-profiles.json, by person (data/players.json id); every page was linked by the research rounds those files describe, and is kept as they linked it. A page two files linked is one account, with the sports both gave.",
   "notes": [
     "Each person's own recruiting pages, across every sport, under the person's registry id (data/players.json). A page is the person's, not a roster's: it follows her from season to season, school to school and squad to squad, and a page that shows her in two sports is one account.",
-    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03). Social media is never a profile.",
+    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03), as is a Prep Hoops player page, its basketball sister site's (owner decision, 2026-12-13). Social media is never a profile.",
     "A page shows a person's accounts on a roster row through data/<sport>/player-index.json, and checks each against the row: a class year the page states must agree with the row's grade, and a MaxPreps page must be the row's own career's.",
     "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script."
   ],
@@ -59862,6 +59862,21 @@
           ],
           "classOf": 2029,
           "note": "On Archbishop Mitty High School's own boys basketball team on Hudl (Varsity Boys Basketball, 2025 - Present); the page states class of 2029, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly."
+        },
+        {
+          "platform": "prephoops",
+          "url": "https://prephoops.com/player/damien-arellano/",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Prep Hoops player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Damian Arellano, a 6'2\" combo guard/shooting guard \"in the 2029 class\", who \"attends Archbishop Mitty in Northern California\" (its school link leads to the team page titled \"Archbishop Mitty High School Basketball | San Jose, CA | Prep Hoops\", which links this page); class of 2029 agrees with the roster. The address spells him 'damien', so the name-based probes (damian-arellano, a 404) never reached it. Pointed out by the site owner and read twice, 2026-12-13."
         }
       ]
     },

@@ -19,7 +19,9 @@
     "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:basketball listed 34, from the high school rosters posted since 2026-12-03 (Branham, Gilroy, Monterey, Priory, Stratford, Los Gatos' JV among them). Every roster was read again live and each player's own Passport record and team history, under the rules of 2026-11-27 and 2026-12-03. Tied, 33 (23 varsity, 10 JV). High, 13, the record naming the row's school (rule (a)): Owen Ikeda-Lee and Daven Stetson (Branham; Bay Area Hurricanes 16U), Mark and Michael Cisneros (Gilroy; MBA Triple Threat 16U), Andrew Sayson (Overfelt; Shark City Hoops 15U), Elijah Eoff and Jamaal Jones (Monterey; Cali Legends), Petr Vedishchev and Aryan Kohly (Stratford; HoopRight 15U Colin), Noah Jafroodi (Los Gatos JV; Hurricanes 15U), Faris Bashiti and Kyler Malinowski (Los Gatos JV; HoopRight 15U Colin) and Andrew Okada (King's Academy JV; Team Esface 14U 8th Blazers). Medium, 17, a record with no high school and a hometown in the Bay Area or on the Central Coast (rule (b)): Senai Mussie (Pioneer; South Bay H2G), Jackson Short (Branham; Hurricanes), Alejandro Covarrubias (Live Oak; South Bay Reapers, the team of three Live Oak teammates), Noel Perez (Gilroy; MBA Triple Threat), Marcus Guo (Priory; DM's Mavericks), Ranveer Singh (South San Francisco; Bay Area Rebels), Nolan Alexander, Elijah Salto and Logan Faatuai (Monterey; Cali Legends), Riley De Jesus (Mountain View Academy; Ballerz United), Sean Zhang (Stratford; HoopRight), Emerson Friberg and Gavin Zeng (Los Gatos JV; Hurricanes), Lucas Hansen (King's Academy JV; Ballerz United), Kai Yee (Half Moon Bay JV; Flight Academy), Caleb Martin (Sequoia JV; Team Esface) and Azariah Girma (Hollister JV; MBA Triple Threat). Medium, 3, a record with no school and no hometown (rule (c): a schoolmate on the club team, and the club in the school's own town): Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks (Portola Valley). Left, 1: Salinas' JV Brandon Medrano. The roster's Brandon Medrano is the Soledad player (his record names Soledad; tied 2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class (2029) is on Salinas' JV; his Hudl page still ends at Soledad in 2025-26. One player who changed schools or two players: nothing read says, so nothing was tied, joined or ruled out. Searched further the same day, at the owner's request, and still open. For one player who changed schools: no Soledad team lists a Brandon Medrano in 2026-27 (MaxPreps' varsity roster, 10 players, and its empty JV roster; Hudl's varsity roster, 13, and JV roster, 5), Soledad's 2026-27 MaxPreps roster, carried over from last season, still listed him on 2026-11-25 (grade 9, #20) and no longer did on 2026-11-28; Salinas' JV row was made on MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster; both are the class of 2029. Against calling it: the two MaxPreps careers are separate (Soledad's: 2025-26 varsity, #20, F, 6'0\"; Salinas': 2026-27 JV, #10, no height or position), which is also what a coach typing in a transferred player leaves; Hudl's 2026-27 Salinas JV roster (9 players) has no Brandon Medrano and the Soledad player's Hudl page shows no 2026-27 team; his Passport record (6'0\", Soledad, CA; last changed 2026-08-15) still names Soledad; two web searches found no article or page naming him at either school this season. No page names both schools or gives the Salinas row a height, position or number to compare, so nothing was tied on the pages alone. The owner then decided it (2026-12-06): one player who changed schools. The two registry records are joined in data/player-identity.json (sameAs, Soledad's name to the Salinas career; the registry build now lets such a join reach a record whose row the old school has dropped), so his Salinas Valley Kings tie and his Hudl page are on Salinas' JV row, and the comparison lists no uncited match.",
     "Clubs left out, 2026-12-07 (the owner asked to find and link as many of the clubs with no record as can be, giving SVBC's site). Fourteen records were added (two more, for the schools added the same day, below), each from the club's own site where one was found and otherwise from The Passport's public program record (owner decision of 2026-11-27) or, for Team California, a player's Passport team history: Silicon Valley Basketball Club (SVBC, Los Altos, founded 1987; ProPublica gives the city), Santa Cruz Premier, F.I.E.R.C.E Basketball (San Jose, from its ACTIVEkids organizer page), Runtime Basketball Academy (RBA, Menlo Park: the Waves and the Falcons), EMA L.E.A.D.E.R.S. (San Francisco), Wolfpack Zeta (Sunnyvale), Bay Area Lakers and Team Undeniable (San Jose), Team Just Respect (San Ramon), BAAS Dragons (San Francisco), Team California and Sacramento Fury (Sacramento), No Limit Basketball (Washington state; region elsewhere) and All-In-Elite (region elsewhere, city none: The Passport gives Rocklin, Prep Hoops' program page Orange, and NCSA pages 'All in Elite NorCal'; it plays the UAA circuit in both halves of the state). clubSlugs maps their eleven Passport programs. Ties made, 104, besides 9 ties that gained a source: 64 from The Passport's rosters and each player's own record and team history (13 high on a record naming the school, 51 medium under rules (b) and (c); Noam Hermelin and Damon Akhbari under rule (c), schoolmates on the team), five of them a player on two clubs' rosters tied to both (Itay Kesar, Micah Custodio, Aarav Pai, Walker Fogarty, Ari Cacanindin); 20 high from the player's own pages: 13 NCSA 'Club Information' lines (SVBC, RBA, Santa Cruz Premier, BAAS Dragons, Bay Area Impact, SF Work Hard Play Hard, Top Flight Elite, All-In-Elite, and Flight Academy, where Brayden Beliso's MaxPreps entry agrees), 5 MaxPreps club-teams blocks (Vaughn West at Bay Area Impact, Paxton McMinn at Team Esface, Tristan Robare at Cali Legends, Braxton Hanson at RBA, Carter Keith at Santa Cruz Premier, past) and 2 Prep Hoops program-page entries (Ryan Grilli, Ashton Marshall at All-In-Elite); and 20 from the San Francisco AAA's rows, which joined the build the same day (19 medium on a San Francisco or Pacifica hometown; Washington's Will Peterson high, his record naming the school, the roster's 'Will Rockett Peterson'). Eight ties made from a roster alone are high now that a page naming the school cites them (NCSA: Paxton Pardo de Zela, Bryson Melgar, Levi Yee, Cole Cherry, Nathan Aung; MaxPreps: Jackson Ortiz; Prep Hoops: Micah Custodio, Colin Wicks); Dylan Miranda's gains his NCSA line. Ruled out (notSame): Milpitas' Deren Cayabyab is not Bay Area Lakers' (an Elk Grove hometown), and Finn Mullen is not All-In-Elite's Finn Miller. Left out: South San Francisco's Tyler Chang and BAAS Dragons' Tyler Chan (a record with no hometown, and a Skyler J Chan on the same roster); three records with no hometown (Belal Ali, Ethan J Liu, Trey Colmon); Jayvee Mangoba's 2023 NBC Bulls line (its team label is a person's name); clubs with no city or record found (Bay Area Kidlat, Bay Area Kraken, San Jose Ninjas, Team Elite of Menlo Park, KOPA, Level up Hoopz, Hand Down Man Down, Bay Area Tarheels, Genesis, Evolution, NorCal United, SF Cyclones, AAU Bulldawgs, HoopSphere, West Coast Elite, whose site does not resolve) and clubs away from the schools (707premier, 209 Ballerz, Delta Heat, Leverage, Prodigy of Massachusetts). King Academy is a school. Every page was read live on 2026-12-07.",
     "The schools added the same day, 2026-12-07 (the owner asked for club ties for them too): the San Francisco AAA's 17 teams and the CCS independents joined the build that day, 212 players. Besides the 20 Passport matches the comparison listed (in the note above), each row's other outcome was looked at and two records were added from the club's own site, each on The Passport too: Eden Athletic Club (San Lorenzo, a nonprofit since 1972 in the East Bay's Japanese American community, EBYAL league teams and a 16U travel team) and SFBA Sports Performance (its site gives San Francisco; its Passport record, Oakley). Tied: Washington's Justin Chiu to NorCal Rush and Eden Athletic Club, high, his Passport record naming 'George Washington Highschool' and listing both programs in the 2025-26 club season; Lowell JV's Dylan Bernardo to SFBA (medium, a San Francisco hometown); Lowell's Dylan Wong to Bay City Basketball, high, on his own MaxPreps career page (a reading of every new row's MaxPreps page found only his club block), the Passport's Dylan Wong of the class of 2029 with a Danville hometown on Bay City's 16U Select not cited; and Galileo's Eamon Connor to Bay City Basketball, high, on his claimed Prep Hoops page ('plays club basketball for Bay City Warriors'; a probe of every new row's Prep Hoops address found no other page of theirs that names a club). Left out: South San Francisco's Tyler Chang (above); Sterne's Andrew Jones (JavStep, a record with neither school nor hometown, a common name); Apostles Lutheran's Eric Shen (TM Basketball's 14U roster gives the class of 2030, three years off); Galileo JV's Matthew Zhang (Top Flight of Eugene, Oregon); Lowell JV's Preston Wang (the roster's Preston Yang, of Santa Clara).",
-    "The round of 2026-12-12 (the owner asked for another club and recruiting page search). pnpm compare-club-rosters:basketball over the copy re-read that day (The Passport and Circuit Stats; emptied teams carried forward, owner decision of 2026-12-12), every cited roster and each player's own Passport record and team history read again live the same day. Ties that gained a roster, 30: ties other pages or rosters had made, whose player the re-read copy lists on a further team of the same club (mostly the 3Stripes Gold West sessions of May and July 2026: San Jose Spartans' 15U, 16U and 17U 300 Elite, South Bay H2G's 15U and 16U, Bay City Basketball's 15U 3SGB); the roster is added as a source and the basis says so. New ties, 23 (16 of the 17 matches the comparison listed as new, Tyler Chang's being left out below; two for Arush Pal, whom it listed on two clubs' rosters; and 5 matches earlier rounds had left out). High, 5, the record naming the row's school (rule (a)): Hollister's Rudy Lopez (South Bay H2G), Hillsdale JV's Dominic Mack (Bay Area Impact), El Camino JV's Jayden Peterson, Noah Cabato and Eddie Ornelas (NorCal Rush 15U, four El Camino JV players on one team). Medium, 18, on a hometown in the Bay Area or on the Central Coast (rule (b)) or the owner's decision below: Balboa's Sterling Sanders (Evolve Performance), Silicon Valley International's Rowan Chao (Team Esface), Wilcox JV's Jonah Dupre, Arjan Grewal and Arush Pal (HoopRight 14U matt; Arush Pal also Ballerz United, both on his record), Gilroy JV's Keanu Antonio and Jayden Hall-Perez (MBA Triple Threat) and Eli Mojica (SBB Rebels), Hillsdale JV's Henry Kelly (Bay Area Impact), El Camino JV's Jamir Francisco (NorCal Rush) and Austin Ngo (Flight Academy), Summit Shasta JV's Dylan Lee (Top Flight Elite), and the five below. The owner's decision of 2026-12-12 ('Go ahead and link club ties using your best judgment'), applied to matches earlier rounds left out: linked, medium, each basis saying what was weighed: MacDonald's Belal Ali and Monta Vista's Ethan Liu ('Ethan J Liu') to All-In-Elite (left out on 2026-12-07 as records with no hometown; All-In-Elite 16U and 16U Premier are Bay Area teams, their other players tied South Bay players, and the class years agree); Gilroy's Caleb Bolanos Lopez to MBA Triple Threat ('Calebnoel Bolaños Lopez', Gilroy hometown, Gilroy teammates; the comparison had listed it as a name at two schools because Branham JV has a Caleb Lopez, who is not tied); Oakwood JV's Chase Hall to SBB Rebels ('Chase R Hall', class of 2030, Gilroy hometown, the team of his Oakwood teammates; Monte Vista Christian's JV Chase Hall is of the class of 2028 and is not tied); BASIS Silicon Valley's Matthew Chen to HoopRight ('MATTHEW L CHEN', class of 2029, Cupertino hometown; Team Just Respect's Matthew Cheng, class of 2030, is another player). Still not linked, the evidence pointing to another person: South San Francisco's Tyler Chang (BAAS Dragons' 'Tyler Chan', another surname, a record with no hometown and a Skyler J Chan on the same roster); Valley Christian's Trey Coleman (All-In-Elite's 'Trey Colmon', another surname); Lowell JV's Preston Wang (the roster's Preston Yang, of Santa Clara); Harker's Tyler Wang (Bay Area Impact's Tyler Dang, a Mills player); the rows whose class year disagrees with the roster's (pnpm compare-club-rosters lists them). Not linked for want of a club record: Sterne's Andrew Jones (JavStep), Serra's Cayden Carlos and Rylan Cruz (Bay Area Kidlat), St. Ignatius' Jack Loevner (All In Elite UAA 16U, a team of the club's other circuit, already tied to Peninsula Gold), Palo Alto JV's Ben Wang (Leverage Bulldogs), Cupertino JV's Nevan Molina (209 Ballerz), Hollister JV's Raymond Montoya (Elev8 16u, 2025, on his NCSA page's Club Information line) and Pinewood JV's Enzo Shimada (King Academy, a school); and the clubs away from the schools as before. Hillsdale JV's Estevao Freitas' MaxPreps page lists a volleyball club (Tyrants VBC), not a basketball one, and nothing is tied for it here. Three more, high (rule (a), the player's own Passport record naming the row's school and class year), found after the rest at assembly the same day: Monte Vista Christian's Jerry Arceo Jr. and Soledad's Pedro Morales Jr. at Salinas Valley Kings 17U (the roster's 'Jerry Arceo' and 'Pedro Morales'; the comparison now reads a trailing Jr., Sr., II, III or IV as no part of the surname, which Hollister's Rudy Lopez Jr. first called for), and Everett Alvarez's Jared Gil at F.O.A 17U (a player the school's own roster page first gave the registry this round)."
+    "The round of 2026-12-12 (the owner asked for another club and recruiting page search). pnpm compare-club-rosters:basketball over the copy re-read that day (The Passport and Circuit Stats; emptied teams carried forward, owner decision of 2026-12-12), every cited roster and each player's own Passport record and team history read again live the same day. Ties that gained a roster, 30: ties other pages or rosters had made, whose player the re-read copy lists on a further team of the same club (mostly the 3Stripes Gold West sessions of May and July 2026: San Jose Spartans' 15U, 16U and 17U 300 Elite, South Bay H2G's 15U and 16U, Bay City Basketball's 15U 3SGB); the roster is added as a source and the basis says so. New ties, 23 (16 of the 17 matches the comparison listed as new, Tyler Chang's being left out below; two for Arush Pal, whom it listed on two clubs' rosters; and 5 matches earlier rounds had left out). High, 5, the record naming the row's school (rule (a)): Hollister's Rudy Lopez (South Bay H2G), Hillsdale JV's Dominic Mack (Bay Area Impact), El Camino JV's Jayden Peterson, Noah Cabato and Eddie Ornelas (NorCal Rush 15U, four El Camino JV players on one team). Medium, 18, on a hometown in the Bay Area or on the Central Coast (rule (b)) or the owner's decision below: Balboa's Sterling Sanders (Evolve Performance), Silicon Valley International's Rowan Chao (Team Esface), Wilcox JV's Jonah Dupre, Arjan Grewal and Arush Pal (HoopRight 14U matt; Arush Pal also Ballerz United, both on his record), Gilroy JV's Keanu Antonio and Jayden Hall-Perez (MBA Triple Threat) and Eli Mojica (SBB Rebels), Hillsdale JV's Henry Kelly (Bay Area Impact), El Camino JV's Jamir Francisco (NorCal Rush) and Austin Ngo (Flight Academy), Summit Shasta JV's Dylan Lee (Top Flight Elite), and the five below. The owner's decision of 2026-12-12 ('Go ahead and link club ties using your best judgment'), applied to matches earlier rounds left out: linked, medium, each basis saying what was weighed: MacDonald's Belal Ali and Monta Vista's Ethan Liu ('Ethan J Liu') to All-In-Elite (left out on 2026-12-07 as records with no hometown; All-In-Elite 16U and 16U Premier are Bay Area teams, their other players tied South Bay players, and the class years agree); Gilroy's Caleb Bolanos Lopez to MBA Triple Threat ('Calebnoel Bolaños Lopez', Gilroy hometown, Gilroy teammates; the comparison had listed it as a name at two schools because Branham JV has a Caleb Lopez, who is not tied); Oakwood JV's Chase Hall to SBB Rebels ('Chase R Hall', class of 2030, Gilroy hometown, the team of his Oakwood teammates; Monte Vista Christian's JV Chase Hall is of the class of 2028 and is not tied); BASIS Silicon Valley's Matthew Chen to HoopRight ('MATTHEW L CHEN', class of 2029, Cupertino hometown; Team Just Respect's Matthew Cheng, class of 2030, is another player). Still not linked, the evidence pointing to another person: South San Francisco's Tyler Chang (BAAS Dragons' 'Tyler Chan', another surname, a record with no hometown and a Skyler J Chan on the same roster); Valley Christian's Trey Coleman (All-In-Elite's 'Trey Colmon', another surname); Lowell JV's Preston Wang (the roster's Preston Yang, of Santa Clara); Harker's Tyler Wang (Bay Area Impact's Tyler Dang, a Mills player); the rows whose class year disagrees with the roster's (pnpm compare-club-rosters lists them). Not linked for want of a club record: Sterne's Andrew Jones (JavStep), Serra's Cayden Carlos and Rylan Cruz (Bay Area Kidlat), St. Ignatius' Jack Loevner (All In Elite UAA 16U, a team of the club's other circuit, already tied to Peninsula Gold), Palo Alto JV's Ben Wang (Leverage Bulldogs), Cupertino JV's Nevan Molina (209 Ballerz), Hollister JV's Raymond Montoya (Elev8 16u, 2025, on his NCSA page's Club Information line) and Pinewood JV's Enzo Shimada (King Academy, a school); and the clubs away from the schools as before. Hillsdale JV's Estevao Freitas' MaxPreps page lists a volleyball club (Tyrants VBC), not a basketball one, and nothing is tied for it here. Three more, high (rule (a), the player's own Passport record naming the row's school and class year), found after the rest at assembly the same day: Monte Vista Christian's Jerry Arceo Jr. and Soledad's Pedro Morales Jr. at Salinas Valley Kings 17U (the roster's 'Jerry Arceo' and 'Pedro Morales'; the comparison now reads a trailing Jr., Sr., II, III or IV as no part of the surname, which Hollister's Rudy Lopez Jr. first called for), and Everett Alvarez's Jared Gil at F.O.A 17U (a player the school's own roster page first gave the registry this round).",
+    "Damian Arellano (Archbishop Mitty), 2026-12-13 (the owner pointed out that he played for the Silicon Valley Soldiers, and asked why no round found it): tied, medium, to Silicon Valley Soldiers 17U Elite from BallerTV's pages for Hi-Top Hoops' Buzzer Beater (2026), July 9-12, 2026, his name on a roster of a San Jose club and no other tracked school's (the rule of 2026-12-08). No earlier round could have found it: the event is not on The Passport and BallerTV is no source of the kept club rosters (this club's only kept Passport team is 13U, too young to list), and his own pages name no club (his Prep Hoops page, at the address damien-arellano where the probes tried damian-arellano, says only that he attends Archbishop Mitty; his Hudl page lists only Mitty's teams, and his unclaimed MaxPreps page an empty club-teams block). The same BallerTV roster lists Mountain View's Nico O'Sullivan and Homestead's Ashton Tam (tied to TM Basketball from The Passport); neither is tied to the Soldiers here.",
+    "Silicon Valley Soldiers' 15U, 16U and 17U rosters, 2026-12-13 (the owner asked to fill them out in any way, and pointed to EHA Connect). Neither The Passport (one 13U team kept) nor Circuit Stats carries the club's older teams; two sources do. EHA Connect (ehaconnect.com), the Elite Hoops Association's league site, whose team pages are server-rendered and give each player's class year and school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects (at /teams/silicon-valley-soldiers-soldiers-camo-17u), 17U Select and an Oakland Soldiers Camo 16U (initials only), each read twice. BallerTV, whose public API (api/ballertv_web/v1: autocomplete, event_team_profiles/<id>/roster) gives the event rosters it streamed, names only: Hi-Top Hoops' Buzzer Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select rosters; its other Soldiers teams of 15U to 17U are of 2021 and 2022 or list no names. Tied: 13 new, high, on an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez, Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan, Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio); 2 new, medium (King's Academy JV's Victor Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster alone). Damian Arellano's tie is high on EHA's 17U Prospects roster; Daren Frei's and Colton Dirks' ties gain EHA's rosters and are now current. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele; and players of schools outside the build (Washington of Fremont, GSP Prep, Mission College Prep, Fresno)."
   ],
   "clubs": [
     {
@@ -2497,9 +2499,9 @@
       "playerId": "p558a2bc50e",
       "name": "Daren Frei",
       "club": "silicon-valley-soldiers",
-      "clubTeam": "Soldiers",
-      "status": "unknown",
-      "asOf": "2025-11-15",
+      "clubTeam": "Silicon Valley Soldiers 15U Prospects",
+      "status": "current",
+      "asOf": "2026-07",
       "confidence": "high",
       "sources": [
         {
@@ -2509,9 +2511,33 @@
           "statedSchool": "Los Altos (CA)",
           "statedClassYear": 2029,
           "sourceDate": "2025-11-15"
+        },
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-15u-prospects",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects roster | Daren Frei | Class of 2029 | Los Altos High School",
+          "statedSchool": "Los Altos High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-05-16 to 2026-07-19"
+        },
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Daren Frei | Class of 2029 | Los Altos High School",
+          "statedSchool": "Los Altos High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-04-11 to 2026-04-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Daren Frei",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
         }
       ],
-      "basis": "The club-teams block (careerClubTeamsData) of the player's own MaxPreps career bio page, the page his Los Altos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page, read twice on 2026-11-21 (two separate runs, entries identical). Status unknown: the entry was last modified in 2025 and the page gives no later date."
+      "basis": "The club-teams block (careerClubTeamsData) of the player's own MaxPreps career bio page, the page his Los Altos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page, read twice on 2026-11-21 (two separate runs, entries identical). Status unknown: the entry was last modified in 2025 and the page gives no later date. 2026-12-13 (the owner asked to fill out the Soldiers' 15U, 16U and 17U rosters): EHA Connect's rosters of Silicon Valley Soldiers 15U Prospects (its games 2026-05-16 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater)) and Silicon Valley Soldiers 17U Prospects (its games 2026-04-11 to 2026-04-12 (West Thriller)) list Daren Frei, class of 2029, Los Altos High School, and BallerTV's event roster of Silicon Valley Soldiers 17U Select at the Buzzer Beater (July 2026) lists him: dated 2026, so the tie is now current. Read twice the same day."
     },
     {
       "playerId": "p8f882bd7eb",
@@ -2593,9 +2619,9 @@
       "playerId": "p0363167df7",
       "name": "Colton Dirks",
       "club": "silicon-valley-soldiers",
-      "clubTeam": null,
-      "status": "unknown",
-      "asOf": null,
+      "clubTeam": "Silicon Valley Soldiers 17U Prospects",
+      "status": "current",
+      "asOf": "2026-04",
       "confidence": "high",
       "sources": [
         {
@@ -2605,9 +2631,17 @@
           "statedSchool": "Christopher",
           "statedClassYear": 2029,
           "sourceDate": null
+        },
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Colton Dirks | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-04-11 to 2026-04-12"
         }
       ],
-      "basis": "Prep Hoops player page (server HTML) names Colton Dirks, class of 2029, who attends Christopher (linked to the Prep Hoops team page titled \"Christopher High School Basketball | Gilroy, CA | Prep Hoops\", the right city) and \"plays club basketball for Silicon Valley Soldiers\". The class year agrees with the roster (2029). The page gives no date for the club line (only the profile's creation date), so the status is unknown. Prep Hoops (prephoops.com) player page says he 'attends Christopher … and plays club basketball for Silicon Valley Soldiers'; the school is confirmed by the page's team link (Gilroy, CA). Undated, so status unknown. The club name is as Prep Hoops writes it; no club record was checked."
+      "basis": "Prep Hoops player page (server HTML) names Colton Dirks, class of 2029, who attends Christopher (linked to the Prep Hoops team page titled \"Christopher High School Basketball | Gilroy, CA | Prep Hoops\", the right city) and \"plays club basketball for Silicon Valley Soldiers\". The class year agrees with the roster (2029). The page gives no date for the club line (only the profile's creation date), so the status is unknown. Prep Hoops (prephoops.com) player page says he 'attends Christopher … and plays club basketball for Silicon Valley Soldiers'; the school is confirmed by the page's team link (Gilroy, CA). Undated, so status unknown. The club name is as Prep Hoops writes it; no club record was checked. 2026-12-13 (the owner asked to fill out the Soldiers' 15U, 16U and 17U rosters): EHA Connect's roster of Silicon Valley Soldiers 17U Prospects (its games 2026-04-11 to 2026-04-12 (West Thriller)) lists Colton Dirks, class of 2029 (no school), which agrees with the row's grade: dated April 2026, so the tie is now current. Read twice the same day."
     },
     {
       "playerId": "pe850549b6c",
@@ -14866,6 +14900,422 @@
         }
       ],
       "basis": "Found 2026-12-12 by pnpm compare-club-rosters:basketball over the copy re-read that day (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): HoopRight 15U (15U, class of 2029, as 'MATTHEW L CHEN'); G365 King of the Town 2026 (2026-09-12, Oakland): HoopRight 16U Kipiani (16U, class of 2029, as 'MATTHEW L CHEN'). The player's own Passport record (players/by-player-number/55389) and its team history list the team. The record names no high school; it gives the class of 2029, which the roster's grade agrees with, and a hometown of Cupertino, CA, next to San Jose, where BASIS Silicon Valley is; the roster's 'MATTHEW L CHEN' is the row's name with a middle initial (the owner's rule of 2026-11-28 on other forms of a name). Linked on the owner's decision of 2026-12-12 (link club ties by best judgment, a name on a page that names no school included, where the class year agrees and the club is in or near the school's area). The comparison listed the row as a name at two schools only for Team Just Respect's Matthew Cheng (class of 2030, Danville), another player, who is not tied; no other tracked school has a Matthew Chen. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "pac7653ef77",
+      "name": "Damian Arellano",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Elite",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Damian Arellano | Class of 2029 | Archbishop Mitty HS",
+          "statedSchool": "Archbishop Mitty HS",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-04-11 to 2026-04-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-elite-17u/players/25-damian-arellano/games",
+          "kind": "event",
+          "quote": "Games for #25 Damian Arellano on Silicon Valley Soldiers 17U Elite at Buzzer Beater (2026).",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Pointed out by the site owner on 2026-12-13. EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Prospects, its games 2026-04-11 to 2026-04-12 (West Thriller), lists Damian Arellano, class of 2029, Archbishop Mitty HS: the row's school, and a class year that agrees with its grade 10, so high. BallerTV, which streamed Hi-Top Hoops' Buzzer Beater (2026), July 9-12, 2026, gives #25 Damian Arellano a page as a player of Silicon Valley Soldiers 17U Elite (17u division), and the team's event roster there lists him (a name only), so clubTeam is that later team. His claimed Prep Hoops page (linked as his profile the same day) names Mitty and the class of 2029 but no club. Dated April to July 2026, the 2025-26 club season, so current. Every page cited was read twice the same day."
+    },
+    {
+      "playerId": "p2349d27303",
+      "name": "Lucas Berry",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 15U Prospects",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-15u-prospects",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects roster | Lucas Berry | Class of 2029 | Los Altos High School",
+          "statedSchool": "Los Altos High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-05-16 to 2026-07-19"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 15U Prospects, its games 2026-05-16 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Lucas Berry, class of 2029, Los Altos High School. The school is the row's (Los Altos JV) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p0da7bdcf8c",
+      "name": "Hank Cherry",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Select",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-select",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select roster | Hank Cherry | Class of 2028 | Menlo-Atherton High School",
+          "statedSchool": "Menlo-Atherton High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-12 to 2026-07-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Hank Cherry",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Select, its games 2026-04-12 to 2026-07-12 (Cali Live Spring Showcase, Las Vegas Buzzer Beater, West Thriller), lists Hank Cherry, class of 2028, Menlo-Atherton High School. The school is the row's (Menlo-Atherton) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Hank Cherry' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "pa077febe14",
+      "name": "Kai Corricello",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Prospects",
+      "status": "current",
+      "asOf": "2026-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Kai Corricello | Class of 2028 | The Kehillah School",
+          "statedSchool": "The Kehillah School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-11 to 2026-04-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Kai Corricello",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Prospects, its games 2026-04-11 to 2026-04-12 (West Thriller), lists Kai Corricello, class of 2028, The Kehillah School. The school is the row's (Kehillah) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Kai Corricello' too (a name only). EHA Connect addresses this team's page as soldiers-camo-17u; the page is titled 17U Prospects. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p8149f4f367",
+      "name": "Wataro Dan",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Prospects",
+      "status": "current",
+      "asOf": "2026-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Wataro Dan | Class of 2028 | Los Altos High School",
+          "statedSchool": "Los Altos High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-11 to 2026-04-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Wataro Dan",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Prospects, its games 2026-04-11 to 2026-04-12 (West Thriller), lists Wataro Dan, class of 2028, Los Altos High School. The school is the row's (Los Altos) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Wataro Dan' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p9119b3bdd4",
+      "name": "Alex Ganev",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Elite",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-elite",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite roster | Alexander Ganev | Class of 2027 | Pinewood School",
+          "statedSchool": "Pinewood School",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-05-17 to 2026-07-19"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-elite-entry-3491836?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite (17u) at Buzzer Beater (2026), event roster: Alexander Ganev",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Elite, its games 2026-05-17 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Alexander Ganev, class of 2027, Pinewood School. The school is the row's (Pinewood) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Elite at Buzzer Beater (2026) (July 9-12, 2026) lists 'Alexander Ganev' too (a name only). The roster's 'Alexander' is the row's 'Alex' in full (a short form, the owner's rule of 2026-11-28); no other tracked school has an Alex or Alexander Ganev. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p067401e98c",
+      "name": "Angel Gonzalez",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Prospects",
+      "status": "current",
+      "asOf": "2026-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-soldiers-camo-17u",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Prospects roster | Angel Gonzalez | Class of 2029 | Palma HS",
+          "statedSchool": "Palma HS",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-04-11 to 2026-04-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Prospects, its games 2026-04-11 to 2026-04-12 (West Thriller), lists Angel Gonzalez, class of 2029, Palma HS. The school is the row's (Palma) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. Greenfield's Angel Gonzalez, of the same class, is not tied: the page names Palma. BallerTV's 'Angel Gonzalez Ii' on the 17U Elite roster at the Buzzer Beater is not cited, a name only that could be either. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p6004204aba",
+      "name": "Tanner Henderson",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Select",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-select",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select roster | Tanner Henderson | Class of 2028 | Carmel High School",
+          "statedSchool": "Carmel High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-12 to 2026-07-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Tanner Henderson",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Select, its games 2026-04-12 to 2026-07-12 (Cali Live Spring Showcase, Las Vegas Buzzer Beater, West Thriller), lists Tanner Henderson, class of 2028, Carmel High School. The school is the row's (Carmel) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Tanner Henderson' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p1cbb6b0787",
+      "name": "Ryan Jamieson",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Select",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-select",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select roster | Ryan Jamieson | Class of 2028 | Los Gatos High School",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-12 to 2026-07-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Ryan Jamieson",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Select, its games 2026-04-12 to 2026-07-12 (Cali Live Spring Showcase, Las Vegas Buzzer Beater, West Thriller), lists Ryan Jamieson, class of 2028, Los Gatos High School. The school is the row's (Los Gatos) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Ryan Jamieson' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "pc7491bef00",
+      "name": "Bryce Secviar",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 15U Prospects",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-15u-prospects",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects roster | Bryce Secviar | Class of 2029 | Los Gatos High School",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-05-16 to 2026-07-19"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 15U Prospects, its games 2026-05-16 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Bryce Secviar, class of 2029, Los Gatos High School. The school is the row's (Los Gatos JV) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "pb0fea0bd4e",
+      "name": "Nico O'Sullivan",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Elite",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-elite",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite roster | Nico O'sullivan | Class of 2028 | Mountain View High School",
+          "statedSchool": "Mountain View High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-05-17 to 2026-07-19"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-elite-entry-3491836?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite (17u) at Buzzer Beater (2026), event roster: Nico O'sullivan",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Elite, its games 2026-05-17 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Nico O'sullivan, class of 2028, Mountain View High School. The school is the row's (Mountain View) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Elite at Buzzer Beater (2026) (July 9-12, 2026) lists 'Nico O'sullivan' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p01b564bf51",
+      "name": "Marco Ortega",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Elite",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-elite",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite roster | Marco Ortega | Class of 2028 | Archbishop Mitty High School",
+          "statedSchool": "Archbishop Mitty High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-05-17 to 2026-07-19"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Marco Ortega",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Elite, its games 2026-05-17 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Marco Ortega, class of 2028, Archbishop Mitty High School. The school is the row's (Archbishop Mitty) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Marco Ortega' too (a name only). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p9b95ec162e",
+      "name": "Ashton Tam",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Elite",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-elite",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite roster | Ashton Tam | Class of 2027 | Homestead Highschool",
+          "statedSchool": "Homestead Highschool",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-05-17 to 2026-07-19"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-elite-entry-3491836?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Elite (17u) at Buzzer Beater (2026), event roster: Ashton Tam",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Elite, its games 2026-05-17 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Ashton Tam, class of 2027, Homestead Highschool. The school is the row's (Homestead) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Elite at Buzzer Beater (2026) (July 9-12, 2026) lists 'Ashton Tam' too (a name only). He is tied to TM Basketball too, from The Passport's March 2026 roster: two clubs in one season, each tie kept, as for the five such players of 2026-12-07. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p94af8f0a57",
+      "name": "Lucas Zamudio",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 17U Select",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-17u-select",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select roster | Lucas Zamudio | Class of 2028 | Milpitas High School",
+          "statedSchool": "Milpitas High School",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-04-12 to 2026-07-12"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-17u-select-entry-3494680?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 17U Select (17u) at Buzzer Beater (2026), event roster: Lucas Zamudio",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 17U Select, its games 2026-04-12 to 2026-07-12 (Cali Live Spring Showcase, Las Vegas Buzzer Beater, West Thriller), lists Lucas Zamudio, class of 2028, Milpitas High School. The school is the row's (Milpitas) and the class year agrees with the row's grade, so one page names player, club and school: high. Dated spring and summer 2026, the 2025-26 club season, so current. BallerTV's event roster for Silicon Valley Soldiers 17U Select at Buzzer Beater (2026) (July 9-12, 2026) lists 'Lucas Zamudio' too (a name only). The class of 2028 agrees with the row's grade 11 (MaxPreps' list still shows last season's 10: the row's grade conflict). Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "pe2637a0625",
+      "name": "Victor Lapustea",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 15U Prospects",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://ehaconnect.com/teams/silicon-valley-soldiers-15u-prospects",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects roster | Victor Lapustea | Class of 2029 | Live Oak Academy",
+          "statedSchool": "Live Oak Academy",
+          "statedClassYear": 2029,
+          "sourceDate": "2026-05-16 to 2026-07-19"
+        },
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-15u-prospects-entry-3491854?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects (15u) at Buzzer Beater (2026), event roster: Victor Lapustea",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). EHA Connect (ehaconnect.com, the Elite Hoops Association's own league site; the program page /programs/silicon-valley-soldiers lists the team) gives the team's roster with each player's class year and school, as the player's record there holds them: Silicon Valley Soldiers 15U Prospects, its games 2026-05-16 to 2026-07-19 (Cali Live Spring Showcase, Cali Live Summer Finale, Las Vegas Buzzer Beater), lists Victor Lapustea, class of 2029, Live Oak Academy; BallerTV's event roster for the team at the Buzzer Beater (July 9-12, 2026) lists him too. The row is King's Academy's JV, grade 10, so the class year agrees. Live Oak Academy is a school of 2025-26 (the record dates from that season's spring), on whose rosters he is not: a school he left, not a contradiction (the owner's rule of 2026-12-03). No other tracked school has a Victor Lapustea. Medium: no page names the row's school. Dated 2026, so current. Every roster cited was read twice the same day."
+    },
+    {
+      "playerId": "p5fd4350c2b",
+      "name": "Zachary Fan",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "Silicon Valley Soldiers 15U Prospects",
+      "status": "current",
+      "asOf": "2026-07",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.ballertv.com/events/hi-top-hoops-buzzer-beater-2026/teams/silicon-valley-soldiers-15u-prospects-entry-3491854?section=roster",
+          "kind": "event",
+          "quote": "Silicon Valley Soldiers 15U Prospects (15u) at Buzzer Beater (2026), event roster: Zachary Fan",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-07-09 to 2026-07-12"
+        }
+      ],
+      "basis": "Found 2026-12-13 (the owner asked to fill out the Silicon Valley Soldiers' 15U, 16U and 17U rosters). BallerTV's event roster for Silicon Valley Soldiers 15U Prospects at Hi-Top Hoops' Buzzer Beater (2026), July 9-12, 2026, lists Zachary Fan: a name only, with no class year or school (EHA Connect's roster of the team, which gives both, does not list him). Hillbrook is in Los Gatos, next to San Jose, where the club is based, in the same county; no other tracked school has a Zachary Fan; a 15U team of 2025-26 is of the class his grade 10 gives (2029) or the one after. Linked, medium, on the owner's decision of 2026-12-12 (link by best judgment, a name on a page that names no school included, where the club is in or near the school's area). Dated July 2026, so current. Read twice the same day."
     }
   ],
   "notSame": [

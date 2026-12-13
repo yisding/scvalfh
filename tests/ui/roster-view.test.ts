@@ -105,6 +105,7 @@ describe('roster-view', () => {
     expect(profileLabel({ platform: 'sportsrecruits', sport: 'lacrosse' })).toBe('SportsRecruits lacrosse profile');
     expect(profileLabel({ platform: 'hudl', sport: 'softball' })).toBe('Hudl softball profile');
     expect(profileLabel({ platform: 'prepsoccer', sport: 'soccer' })).toBe('PrepSoccer soccer profile');
+    expect(profileLabel({ platform: 'prephoops', sport: 'basketball' })).toBe('Prep Hoops basketball profile');
     expect(profileLabel({ platform: 'personal' })).toBe('Recruiting site');
     expect(profileLabel({ platform: 'personal', sport: 'water-polo' })).toBe('Water polo recruiting site');
   });

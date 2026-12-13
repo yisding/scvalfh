@@ -2829,6 +2829,40 @@ recruiting page search for all four sports; DATA-SOURCES §1.15, last entry), ov
   careers, and BVAL's box scores were read again so the #12 line is Naol Benti's; Hollister's Rudy Lopez Jr. and
   Santa Cruz's Zachary Kelly are each one person across two MaxPreps rows (`player-identity.json`).
 
+**2026-12-13 (owner's requests): claimed Prep Hoops pages, and the Silicon Valley Soldiers' rosters.** The owner
+pointed out that Mitty's Damian Arellano played for the Silicon Valley Soldiers and that his Prep Hoops page is
+claimed, and asked why no round had found either; then for the Soldiers' 15U, 16U and 17U rosters to be filled out
+and for any claimed Prep Hoops page to be linked.
+
+- **Why the tie was missed.** The Soldiers' high school teams play the EHA's and Hi-Top Hoops' events, which are
+  not on The Passport (the club's only kept Passport team is a 13U one) nor on Circuit Stats, the two sources of
+  `data/basketball/club-rosters.json`; and none of his own pages names a club (Hudl lists only Mitty's teams, his
+  MaxPreps club-teams block is empty, his Prep Hoops page says only that he attends Archbishop Mitty). His Prep Hoops
+  page is at `damien-arellano` while it and the roster say "Damian", so the name probes (`damian-arellano`, a 404)
+  never reached it.
+- **Claimed Prep Hoops pages are profiles (owner decision, 2026-12-13)**, as claimed PrepSoccer pages are since
+  2026-12-03: `platform: "prephoops"`, "Prep Hoops profile", always a basketball page at
+  `https://prephoops.com/player/<slug>/` (both checked by the schema), linked only where the page's own block reads
+  "Player Claimed: This player is currently claimed" and the page passes the profile rule (its school link leads to
+  the team page of the row's school, titled with its city, and its class year agrees with the row's grade).
+  Linked so far: Damian Arellano's (Archbishop Mitty); the sweep of every school's Prep Hoops team page and every row's name is under way.
+- **The Soldiers' rosters.** Two sources carry them. EHA Connect (`ehaconnect.com`, the Elite Hoops Association's
+  league site; the owner pointed to it) serves each team page with its roster and each player's class year and
+  school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects, 17U Select and an
+  Oakland Soldiers Camo 16U (initials only). BallerTV's public API (`/api/ballertv_web/v1/autocomplete`,
+  `event_team_profiles/<id>/roster`) gives the rosters of the events it streamed, names only: Hi-Top Hoops' Buzzer
+  Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select; its other Soldiers teams of 15U to 17U are of
+  2021 and 2022 or list nobody. Both are `event` sources in `clubs.json`, each read twice. **15 new ties**: 13
+  high, an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas
+  Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez,
+  Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan,
+  Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio), and 2 medium (King's Academy JV's Victor
+  Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster
+  alone). Damian Arellano's tie is high (EHA's 17U Prospects roster names Mitty and the class of 2029); Daren
+  Frei's and Colton Dirks' ties gain EHA's rosters and are now current. No 16U roster names anyone this build
+  tracks. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng
+  Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**

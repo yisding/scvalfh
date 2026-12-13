@@ -94,10 +94,23 @@ describe('data/player-accounts.json', () => {
     expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/player/jane-doe/' })).success).toBe(false);
   });
 
-  it('links a PrepSoccer page only where the page says the player has claimed it', () => {
+  it('takes a Prep Hoops page as a basketball page at the site\'s own player address (2026-12-13)', () => {
+    const prep = (over: object = {}) => page({ platform: 'prephoops', url: 'https://prephoops.com/player/damien-arellano/', sports: ['basketball'], ...over });
+    expect(AccountSchema.safeParse(prep()).success).toBe(true);
+    expect(AccountSchema.safeParse(prep({ sports: ['soccer'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ sports: ['basketball', 'football'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/team/ca/archbishop-mitty/' })).success).toBe(false); // a school's page
+    expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/player/damien-arellano' })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ url: 'https://prepsoccer.com/player/damien-arellano/' })).success).toBe(false);
+  });
+
+  it('links a PrepSoccer or Prep Hoops page only where the page says the player has claimed it', () => {
     // The file's own record of it: PrepSoccer writes a page for any player it covers, so the note must say the
     // page was read as claimed ("Player Claimed: This player is currently claimed"), and when.
-    const pages = file.players.flatMap((p) => p.accounts.filter((a) => a.platform === 'prepsoccer').map((a) => ({ p, a })));
+    const pages = file.players.flatMap((p) =>
+      p.accounts.filter((a) => a.platform === 'prepsoccer' || a.platform === 'prephoops').map((a) => ({ p, a })),
+    );
+    expect(pages.some(({ a }) => a.platform === 'prephoops')).toBe(true);
     for (const { p, a } of pages) {
       expect(a.note, `${p.name}: ${a.url}`).toMatch(/Player Claimed: This player is currently claimed/);
       expect(a.note, `${p.name}: ${a.url}`).toMatch(/read .*20\d\d-\d\d-\d\d/);
