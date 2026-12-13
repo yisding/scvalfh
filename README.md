@@ -2853,11 +2853,28 @@ and for any claimed Prep Hoops page to be linked.
   under another form of the name: Alex Moore (St. Ignatius' Alexander), Mikhail Azarov (Valley Christian's Misha),
   Scotty Cornelius (Burlingame's Scott), Judah Van Ewijk (Riordan's 'Van Ewjik'); Friedrich Fuentes' page names
   "Lincoln High School (San Jose)" in plain text. Benjamin Vo (Bellarmine) has two claimed pages; the newer,
-  `benjamin-vo`, is linked. Left out: a school named with no city
-  or link (Eamon Connor's "Galileo highschool", Devin Gates' "St. Francis", Ryan Prakash's "BHS"); a class year
-  that disagrees (Jordan Conrad, Valley Christian; Tai Suich, Palma); a page naming another school (Hezekiah
-  Sires', Willow Glen, on King's Academy's roster); pages of players on no tracked roster (four at Riordan, Mitty's
-  Scottie Beamish and others). No JV row's page passed.
+  `benjamin-vo`, is linked. Left out: a class year that disagrees
+  (Jordan Conrad, Valley Christian, 2029; Tai Suich, Palma, 2027; MaxPreps gives both the roster's 2028); pages of
+  players on no tracked roster (four at Riordan, Mitty's Scottie Beamish and others).
+- **The pages first left out (owner, 2026-12-13: link a school named without its city; best judgment on the
+  rest).** Linked: Galileo's Eamon Connor ("Galileo highschool") and Saint Francis' Devin Gates ("St. Francis", the
+  one Devin Gates on the two tracked St. Francis rosters), both in plain text with no city; Burlingame JV's Ryan
+  Prakash ("BHS", the school's initials; the only Ryan Prakash); King's Academy's Hezekiah Sires, whose claimed page
+  names Willow Glen while his unclaimed one (same height, class and club) names The King's Academy and his MaxPreps
+  career lists King's Academy alone. **65 pages for 65 players**, 64 varsity and 1 JV.
+- **Club ties from the claimed pages.** Ten pages name a club the row was not yet tied to; all ten tied, high:
+  Oakland Soldiers (Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute,
+  Lincoln's Friedrich Fuentes), San Jose Spartans (Valley Christian's Misha Azarov), Peninsula Gold (Burlingame's
+  Scott Cornelius), All In Elite (Hezekiah Sires, on his unclaimed King's Academy page as well), and three clubs
+  that had no record (no club-owned site was found in 2026-11; there still is none): Roadrunners Sports Club of
+  East Palo Alto (the city lists it among its youth programs; Valley Christian's Isaac Devlin), Seattle Rotary
+  Style (Nike EYBL; its Prep Hoops program page lists Boss Mhoon of The King's Academy) and Vegas Elite (Nike EYBL;
+  St. Ignatius' Alexander Moore), the last two `region: "elsewhere"`. Left out: Aragon's Ishan Mookerjee's
+  "Evolution Basketball", whose program link leads to a Wisconsin club; the Evolution Basketball Club of Belmont,
+  near Aragon, has only directory listings.
+- **Five MaxPreps class years re-read.** Deniz Dikici, Cameron Steinhauer, Jadon Shabaglian, Jojo Tejuco and Nate
+  Hunt kept last season's class on their MaxPreps career pages; each page, read twice, now gives the roster's, and
+  the accounts say so (the roster-drift gate counts drift on an account this change touched as its own).
 - **The Soldiers' rosters.** Two sources carry them. EHA Connect (`ehaconnect.com`, the Elite Hoops Association's
   league site; the owner pointed to it) serves each team page with its roster and each player's class year and
   school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects, 17U Select and an

@@ -3819,7 +3819,10 @@ assembler per sport built the files from them with a second read, and they are k
   rows' names. Team addresses were made from the school's names, aliases and city (`<name>`, `<name>-<city>`), at most
   12 a school, one kept only where its title gives the school's own city: 141 of 158 schools. Name probes were HEAD
   requests, a suffix tried only after the one before answered (2,394 names, 498 live); three workers, 0.35 s apart,
-  no 429 or 403. 562 pages read, 293 claimed; 61 linked, each read twice (README, the 2026-12-13 entry).
+  no 429 or 403. 562 pages read, 293 claimed; 61 linked, each read twice, then 4 more on the owner's word (a school
+  named without its city, "BHS", and a claimed page naming the player's other school), 65 in all; and the club each
+  claimed page names became a club tie (`kind: "other"`) where the row had none, 10 ties, three to clubs given a
+  record that day (README, the 2026-12-13 entry).
 - **EHA Connect and BallerTV** (basketball club rosters, 2026-12-13). EHA Connect (`ehaconnect.com/teams/<slug>`,
   `/programs/<slug>`), the Elite Hoops Association's league site: server-rendered Next.js pages whose payload holds
   each roster entry's first and last name, class year (`graduationYear`) and school as the player's record there
