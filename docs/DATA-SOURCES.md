@@ -4389,12 +4389,24 @@ themselves, and its `notes` say what the source left out.
   names San Jose Khalsa "this season's BAFHA champions" in its Cal Cup report.
 - **Nothing published** (the missing file, each with the pages read): UC Davis 11v11 (Feb 14–15, 2026; the organizer's
   shop now lists only 2027), UC Davis 7s, Cal 6s, Bay Area Hawks Cup, Queens of the Turf, Thunderstruck, the SSA Games
-  (one Stick Together line of medals), USA Gold Cup, Khalsa Cup (its site: "No results posted yet") and the February
+  (one Stick Together line of medals), USA Gold Cup (an edition since DESIGN §45), Khalsa Cup (its site: "No results posted yet") and the February
   2026 4Goals Challenge. U8–U10 play days (Tiny Tourney, Rippers) are not tournaments with results and are not listed.
 - **Roseville FHC's fall 2026 league** is not kept: its page prints game numbers twice, times of "5:30 AM" and tables
   that do not add up to its games.
-- **Rosters.** Roseville's, the Cal Cup Super divisions' and the NCFHA sheet's player lists exist and are not read
-  (DESIGN §44.1).
+- **Rosters** (DESIGN §45, from 2026-12-13): read for divisions of high school age and older only, a name and a shirt
+  number each. The Cal Cup's Super divisions from Altius's team pages (`calcup.altiusrt.com/teams/<n>`: the table
+  under "Shirt # Player Goals Games Played Current Caps", players only; the staff table below it is not read; a row
+  with no shirt number is a player with none, the last row is the goals total); the NCFHA sheet's three team tabs,
+  names only (never the "SignUp" tab); Roseville FHC's Gold Cup page, its Open, U-14 and Women lists (its "#" is the
+  list's count, not a shirt number; the U-12 list is not read); the Gilroy Dispatch's report of Infinity's 2025 U19
+  title, its lineup.
+- **Cal Cup 2025** (added with §45): Altius competitions 18 (Super Division (M)) and 19 (Super Division (W)), their
+  `/matches`, `/teams` and `/pools` pages, and the team pages 130–146; a match lists its teams by code ("KIN"), which
+  the `/teams` page maps to names. Playbook's site lists only the 2026 seasons and the web archive is not reachable
+  from here, so the 2025 youth divisions' results were not found; the Gilroy Dispatch (July 18, 2025) gives the U19
+  women's: Infinity's four pool games, its semi-final over HTC CA Burritos and the final over VCRD.
+- **USA Gold Cup 2026** (an edition since §45): Roseville FHC's page alone, its own teams' scheduled games and rosters;
+  no scores, tables or winners were published.
 
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 

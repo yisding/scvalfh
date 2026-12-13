@@ -20,7 +20,8 @@ import { HAS_CLUB_RESULTS } from '../../../../lib/sports/current';
  * of a club page's link), the teams in no table, and every game by day.
  *
  * Heading outline: h1 → h2 the clubs' teams (when any) → h2 Pools (→ h3 per pool) → h2 Teams (teams in no pool table,
- * when any) → h2 Games (→ h3 per day). Every division is prerendered (`dynamicParams = false`); field hockey's alone.
+ * when any) → h2 Games (→ h3 per day) → h2 Rosters (when any were published, DESIGN §45; → h3 per team, its anchor the
+ * target of a club page's "Roster" link). Every division is prerendered (`dynamicParams = false`); field hockey's alone.
  * Takes the root OG card. No client component: the game rows' names are in-page links.
  */
 export const dynamicParams = false;
@@ -93,6 +94,13 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
             </ExternalLink>
           </li>
         ) : null}
+        {view.rosters.length > 0 ? (
+          <li>
+            <a href="#rosters" className="sx-action">
+              Rosters
+            </a>
+          </li>
+        ) : null}
       </ul>
 
       {view.local.length > 0 ? (
@@ -159,6 +167,51 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
               <PastGameList games={view.undated} />
             </div>
           ) : null}
+        </section>
+      ) : null}
+
+      {view.rosters.length > 0 ? (
+        <section aria-labelledby="rosters" className="sx-section">
+          <SectionHeader id="rosters" kicker="Rosters" meta={plural(view.rosters.length, 'team')} />
+          <p className="mt-0 max-w-prose text-cell text-ink-2">
+            As each team’s page, club or a report published them: the players’ names, with a shirt number where one is printed.
+          </p>
+          {view.rosters.map((r) => (
+            <div key={r.key} id={r.anchor} className="mt-4 scroll-mt-24">
+              <h3 className="m-0 text-body font-semibold text-ink">
+                <a href={r.teamHref} className="inline-flex min-h-6 items-center">
+                  {r.name}
+                </a>
+              </h3>
+              <p className="m-0 text-cell text-ink-2">
+                {plural(r.players.length, 'player')}
+                {r.club ? (
+                  <>
+                    {' · '}
+                    <Link href={r.club.href} prefetch={false}>
+                      {r.club.name}
+                    </Link>
+                  </>
+                ) : null}
+                {' · '}
+                <ExternalLink href={r.url}>
+                  <span>
+                    <span className="sr-only">{r.name}: </span>
+                    the roster as published
+                  </span>
+                </ExternalLink>
+              </p>
+              <ol className="m-0 mt-1 list-none columns-2 gap-x-6 p-0 text-cell text-ink sm:columns-3">
+                {r.players.map((p) => (
+                  <li key={p.key} className="break-inside-avoid flex gap-2 py-0.5">
+                    {r.numbered ? <span className="w-7 shrink-0 text-ink-2 tabular-nums">{p.number ?? ''}</span> : null}
+                    {r.numbered ? ' ' : null}
+                    <span className="min-w-0">{p.name}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
         </section>
       ) : null}
     </div>

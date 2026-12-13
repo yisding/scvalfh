@@ -59,8 +59,9 @@ describe('the hub', () => {
     expect(hub).toContain('href="/clubs/sf-hawks#last-season"');
   });
 
-  it('says why no player is listed', () => {
-    expect(stripTags(hub)).toContain('Players are not listed');
+  it('says which players are listed, and that no U12 or younger player is', () => {
+    expect(stripTags(hub)).toContain('only in divisions of high school age and older');
+    expect(stripTags(hub)).toContain('No U12 or younger player is listed.');
   });
 });
 
@@ -87,6 +88,29 @@ describe('an edition and a division', () => {
     expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
   });
 
+  it('a division with published rosters lists each team’s players, numbered where the source numbers them', async () => {
+    const cal = editions.find((e) => e.id === 'cal-cup-2026')!;
+    const d = cal.divisions.find((x) => x.slug === 'super-mens')!;
+    const html = render(await DivisionPage(params({ edition: cal.id, division: d.slug })));
+    expect(html).toContain('href="#rosters"');
+    expect(html).toContain('id="rosters"');
+    for (const r of d.rosters!) {
+      expect(html).toContain(`id="roster-${r.team}"`);
+      expect(html).toContain(`href="${r.url}"`);
+    }
+    const text = stripTags(html);
+    const first = d.rosters![0].players[0];
+    expect(text).toContain(first.name);
+    expect(html.match(/<li class="break-inside-avoid/g)?.length).toBe(d.rosters!.reduce((n, r) => n + r.players.length, 0));
+  });
+
+  it('a division without rosters, U12’s among them, has no roster section', async () => {
+    const gold = editions.find((e) => e.id === 'usa-gold-cup-2026')!;
+    const html = render(await DivisionPage(params({ edition: gold.id, division: 'u-12' })));
+    expect(html).not.toContain('id="rosters"');
+    expect(html).not.toContain('break-inside-avoid');
+  });
+
   it('a division with only champions says so rather than print empty tables', async () => {
     const stanford = editions.find((e) => e.id === 'stanford-6s-2026')!;
     const html = render(await DivisionPage(params({ edition: stanford.id, division: stanford.divisions[0].slug })));
@@ -96,10 +120,13 @@ describe('an edition and a division', () => {
 });
 
 describe('surfacing', () => {
-  it('a club page has a last-season section', async () => {
+  it('a club page has a recent-results section, each team with a published roster linked to it', async () => {
     const html = render(await ClubPage(params({ slug: 'sf-hawks' })));
     expect(html).toContain('id="last-season"');
     expect(html).toContain(`href="/club-results/${sunshine.id}/u16-girls#t-`);
+    expect(html).not.toContain('#roster-');
+    const infinity = render(await ClubPage(params({ slug: 'infinity' })));
+    expect(infinity).toContain('href="/club-results/cal-cup-2025/u19-women#roster-infinity"');
   });
 
   it('the club calendar links an entry to its own results or last year’s', () => {

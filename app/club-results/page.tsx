@@ -221,8 +221,9 @@ export default function ClubResultsPage() {
             filled in: a table or score the source did not print is not here.
           </p>
           <p className="mt-0">
-            A team is shown as a club’s only when a source ties it to the club. Players are not listed: the teams are youth
-            club teams, and this site names only players on the high school rosters it tracks.
+            A team is shown as a club’s only when a source ties it to the club. A team’s players are listed only where an
+            organizer, a club or a report published its roster, and only in divisions of high school age and older (U14
+            and up): a name and a shirt number, nothing else. No U12 or younger player is listed.
           </p>
           <p className="mb-0">
             Spot a mistake, or know where a missing event’s results are?{' '}

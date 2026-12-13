@@ -164,24 +164,6 @@
       "series": "ssa-games"
     },
     {
-      "calendarId": "usa-gold-cup-2027",
-      "lastHeld": "2026-09-05",
-      "looked": [
-        {
-          "url": "https://rosevillefhc.org/usa_gold_cup_2026",
-          "what": "Roseville FHC’s page for the event"
-        },
-        {
-          "url": "https://www.sticktogetherfh.com/fall-hockey-is-here-norcal-is-ready/",
-          "what": "Stick Together’s fall 2026 newsletter"
-        }
-      ],
-      "name": "USA Gold Cup, September 2026",
-      "note": "No scores, tables or winners were posted; Roseville FHC’s page lists only its own teams’ games, and Stick Together’s report names no winners.",
-      "region": "norcal",
-      "series": "usa-gold-cup"
-    },
-    {
       "calendarId": "khalsa-cup-2027",
       "lastHeld": "2026-09-05",
       "looked": [

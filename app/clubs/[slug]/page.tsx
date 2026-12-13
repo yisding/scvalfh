@@ -51,7 +51,7 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  *
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
  * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
- * programs (when the club lists any) → h2 Last season’s results (when /club-results has a team of the club, DESIGN
+ * programs (when the club lists any) → h2 Recent results (when /club-results has a team of the club, DESIGN
  * §44; each team links its row on the division page) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
  * event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
@@ -213,7 +213,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
 
       {results.length > 0 ? (
         <section aria-labelledby="last-season" className="sx-section">
-          <SectionHeader id="last-season" kicker="Last season’s results" action={{ href: '/club-results', label: 'Club results' }} />
+          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/club-results', label: 'Club results' }} />
           <ul className="m-0 list-none p-0">
             {results.map((r) => (
               <li key={r.key} className="min-w-0 border-b border-hairline py-2">
@@ -225,7 +225,15 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
                     {r.edition}
                   </Link>{' '}
                   <span>{r.division}</span> {r.record ? <span>{r.record}</span> : null}{' '}
-                  {r.finish ? <span className="font-semibold text-ink">{r.finish}</span> : null}
+                  {r.finish ? <span className="font-semibold text-ink">{r.finish}</span> : null}{' '}
+                  {r.rosterHref ? (
+                    <Link href={r.rosterHref} prefetch={false} className="inline-flex min-h-6 items-center">
+                      <span>
+                        <span className="sr-only">{r.team}: </span>
+                        Roster
+                      </span>
+                    </Link>
+                  ) : null}
                 </span>
               </li>
             ))}

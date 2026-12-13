@@ -18,13 +18,16 @@
  *   its words for it ("3rd place"). `winner` is the side the source marks as winning, so a level game decided by a
  *   shoot-out still says who went through.
  * - **Placements** are only places a source states (TourneyMachine's "Champion", a write-up's "runner-up").
- * - **No players.** A source that prints a team's players is still read for its teams alone: the teams are youth
- *   club teams, mostly children's, and the site names only players already on the tracked high school rosters
- *   (DESIGN §17.2, §44.1). There is no field for a player, so none can be added by accident.
+ * - **Rosters** (DESIGN §45): a team's players, only as an organizer, a club or a report published them, and only
+ *   in a division of high school age or older. A division with a roster states its `age`; the check below refuses
+ *   a roster in any other (U12 and younger, or no age given). A player is a name and the shirt number the source
+ *   prints, nothing else (`.strict()`): no grade, class, school, position or contact. Each roster links the page it
+ *   is printed on.
  *
  * Invariants (file-level `superRefine`): division slugs unique; team keys unique in a division; every team a pool
  * row, game side or placement names is one of the division's teams; a pool row's team appears once in the
- * division's pools; a winner index points at a side with a team; `end` is not before `start`.
+ * division's pools; a winner index points at a side with a team; `end` is not before `start`; a roster names a
+ * team of its division once and is in a division whose `age` is in `ROSTER_AGES`.
  */
 
 import { z } from 'zod';
@@ -36,6 +39,19 @@ export type PastRegion = (typeof PAST_REGIONS)[number];
 
 export const PAST_STAGES = ['pool', 'crossover', 'bracket', 'final', 'placement', 'league', 'other'] as const;
 export type PastStage = (typeof PAST_STAGES)[number];
+
+/**
+ * A division's age group, as its name gives it: `open` (any age, adults' teams and youth teams' alike), `adult`
+ * (a men's, women's, masters' or super division), or the USA Field Hockey youth groups.
+ */
+export const PAST_AGES = ['open', 'adult', 'u19', 'u18', 'u16', 'u14', 'u12', 'u10', 'u8'] as const;
+export type PastAge = (typeof PAST_AGES)[number];
+
+/**
+ * The age groups whose rosters the site may name (DESIGN §45): high school age and older. U14 is the youngest: its
+ * players are in the eighth and ninth grades. U12 and younger never.
+ */
+export const ROSTER_AGES: readonly PastAge[] = ['open', 'adult', 'u19', 'u18', 'u16', 'u14'];
 
 const count = z.number().int().min(0);
 const signed = z.number().int();
@@ -107,6 +123,32 @@ export const PastPlacementSchema = z.object({
   team: slugId,
 });
 
+export const PastRosterPlayerSchema = z
+  .object({
+    /**
+     * As the source prints it; a "SURNAME Given" listing is put in "Given SURNAME" order, its letters unchanged. No
+     * parenthesis: a source's "(GK)" or "(C)" is a position or a role, which a roster does not carry.
+     */
+    name: z
+      .string()
+      .min(1)
+      .regex(/^[^()]+$/, 'a roster name carries no "(GK)", "(C)" or other parenthesis'),
+    /** The shirt number, when the source prints one (a list's running count is not). */
+    number: z.number().int().min(0).max(999).nullable(),
+  })
+  .strict();
+
+export const PastRosterSchema = z
+  .object({
+    /** The team's key in the division. */
+    team: slugId,
+    /** The page the roster is printed on: a team's page, a club's page, a sheet or a report. */
+    url: httpsUrl,
+    /** In the source's order. */
+    players: z.array(PastRosterPlayerSchema).min(1),
+  })
+  .strict();
+
 export const PastDivisionSchema = z.object({
   slug: slugId,
   /** As the source names it. */
@@ -119,6 +161,10 @@ export const PastDivisionSchema = z.object({
   placements: z.array(PastPlacementSchema),
   /** A sentence the division page prints about how it was decided, from the source. */
   note: z.string().min(1).nullable(),
+  /** The age group, as the division's name gives it; required for `rosters`. */
+  age: z.enum(PAST_AGES).nullable().optional(),
+  /** Teams' published rosters (DESIGN §45), only in a division of `ROSTER_AGES`. */
+  rosters: z.array(PastRosterSchema).optional(),
 });
 
 export const PastEditionSchema = z
@@ -189,6 +235,14 @@ export const PastEditionSchema = z
         }
       });
       d.placements.forEach((p, pi) => known(p.team, [...at, 'placements', pi]));
+      const rostered = new Set<string>();
+      (d.rosters ?? []).forEach((r, ri) => {
+        const path = [...at, 'rosters', ri];
+        known(r.team, path);
+        if (rostered.has(r.team)) issue(`${r.team} has two rosters`, path);
+        rostered.add(r.team);
+        if (!d.age || !ROSTER_AGES.includes(d.age)) issue(`a roster in a division of age ${d.age ?? 'not given'}: only ${ROSTER_AGES.join(', ')}`, path);
+      });
     });
   });
 
@@ -199,6 +253,8 @@ export type PastPool = z.infer<typeof PastPoolSchema>;
 export type PastSide = z.infer<typeof PastSideSchema>;
 export type PastGame = z.infer<typeof PastGameSchema>;
 export type PastPlacement = z.infer<typeof PastPlacementSchema>;
+export type PastRosterPlayer = z.infer<typeof PastRosterPlayerSchema>;
+export type PastRoster = z.infer<typeof PastRosterSchema>;
 export type PastDivision = z.infer<typeof PastDivisionSchema>;
 export type PastEdition = z.infer<typeof PastEditionSchema>;
 

@@ -32,6 +32,11 @@ export function teamAnchor(t: Pick<PastTeam, 'key'>): string {
   return `t-${t.key}`;
 }
 
+/** A team's roster on its division page (DESIGN §45). */
+export function rosterAnchor(t: Pick<PastTeam, 'key'>): string {
+  return `roster-${t.key}`;
+}
+
 export function teamHref(e: Pick<PastEdition, 'id'>, d: Pick<PastDivision, 'slug'>, t: Pick<PastTeam, 'key'>): string {
   return `${divisionHref(e, d)}#${teamAnchor(t)}`;
 }
@@ -314,6 +319,8 @@ export function buildEditionView(e: PastEdition): EditionView {
       if (d.format) parts.push(d.format);
       if (teams > 0) parts.push(`${teams} ${teams === 1 ? 'team' : 'teams'}`);
       if (games > 0) parts.push(`${games} ${games === 1 ? 'game' : 'games'}`);
+      const rosters = d.rosters?.length ?? 0;
+      if (rosters > 0) parts.push(`${rosters} ${rosters === 1 ? 'roster' : 'rosters'}`);
       return {
         slug: d.slug,
         name: d.name,
@@ -377,6 +384,21 @@ export interface DivisionView {
   /** Games no source dates. */
   undated: GameView[];
   local: LocalTeamRow[];
+  /** The teams' published rosters (DESIGN §45), in team-name order. */
+  rosters: RosterView[];
+}
+
+export interface RosterView {
+  key: string;
+  anchor: string;
+  name: string;
+  /** The team's row on the page. */
+  teamHref: string;
+  club: ClubLink | null;
+  url: string;
+  /** Any player has a shirt number: the list keeps a number column, blank for a player without one. */
+  numbered: boolean;
+  players: Array<{ key: string; name: string; number: number | null }>;
 }
 
 /** '14:30' → '2:30 PM'. */
@@ -483,6 +505,21 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
     days: [...dated.entries()].map(([date, games]) => ({ id: `day-${date}`, heading: shortDate(date), games })),
     undated,
     local: ev.local.filter((t) => t.division === d.name),
+    rosters: (d.rosters ?? [])
+      .map((r) => {
+        const t = team.get(r.team)!;
+        return {
+          key: t.key,
+          anchor: rosterAnchor(t),
+          name: t.name,
+          teamHref: `#${teamAnchor(t)}`,
+          club: t.club ? clubLink(t.club) : null,
+          url: r.url,
+          numbered: r.players.some((p) => p.number !== null),
+          players: r.players.map((p, i) => ({ key: `${i}`, name: p.name, number: p.number })),
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name)),
   };
 }
 
@@ -496,6 +533,8 @@ export interface ClubResultRow {
   division: string;
   team: string;
   teamHref: string;
+  /** The team's roster on its division page, when one was published (DESIGN §45). */
+  rosterHref: string | null;
   record: string | null;
   finish: string | null;
 }
@@ -514,6 +553,7 @@ export function buildClubResults(teams: ReadonlyArray<{ edition: PastEdition; di
         division: division.name,
         team: team.name,
         teamHref: teamHref(edition, division, team),
+        rosterHref: division.rosters?.some((x) => x.team === team.key) ? `${divisionHref(edition, division)}#${rosterAnchor(team)}` : null,
         record: r.games > 0 ? recordWords(r) : null,
         finish: finishWords(division, team.key),
       };

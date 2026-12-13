@@ -4,6 +4,7 @@
   "clubNote": null,
   "divisions": [
     {
+      "age": "adult",
       "format": null,
       "games": [
         {
@@ -281,6 +282,218 @@
           ]
         }
       ],
+      "rosters": [
+        {
+          "players": [
+            {
+              "name": "Anna Haley",
+              "number": null
+            },
+            {
+              "name": "Antonella Pardo",
+              "number": null
+            },
+            {
+              "name": "Ashley Ogle",
+              "number": null
+            },
+            {
+              "name": "Casey McIntyre",
+              "number": null
+            },
+            {
+              "name": "Delfina Druetta",
+              "number": null
+            },
+            {
+              "name": "Erin Geiger",
+              "number": null
+            },
+            {
+              "name": "Franziska Treffert",
+              "number": null
+            },
+            {
+              "name": "Lauren Ianni",
+              "number": null
+            },
+            {
+              "name": "Lena Benwood",
+              "number": null
+            },
+            {
+              "name": "Maria Jose Castilla Sastre",
+              "number": null
+            },
+            {
+              "name": "Sarah Taliaferro",
+              "number": null
+            },
+            {
+              "name": "Shannon Rose",
+              "number": null
+            },
+            {
+              "name": "Sonia Virdi",
+              "number": null
+            },
+            {
+              "name": "Tiffany Vu",
+              "number": null
+            },
+            {
+              "name": "Vanessa Stuckey",
+              "number": null
+            }
+          ],
+          "team": "bart",
+          "url": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview"
+        },
+        {
+          "players": [
+            {
+              "name": "Tara Natesan",
+              "number": null
+            },
+            {
+              "name": "Agustina Castillo",
+              "number": null
+            },
+            {
+              "name": "Amanda Gerenza",
+              "number": null
+            },
+            {
+              "name": "Erin Armstrong",
+              "number": null
+            },
+            {
+              "name": "Genny Jawor",
+              "number": null
+            },
+            {
+              "name": "Hazel Buckingham",
+              "number": null
+            },
+            {
+              "name": "Juliana Yglesias",
+              "number": null
+            },
+            {
+              "name": "Kat Thomas",
+              "number": null
+            },
+            {
+              "name": "Katie Shiver",
+              "number": null
+            },
+            {
+              "name": "Luciana Bossio",
+              "number": null
+            },
+            {
+              "name": "Margie Tsai Shen",
+              "number": null
+            },
+            {
+              "name": "Natalie Mohn",
+              "number": null
+            },
+            {
+              "name": "Nihchal Suri",
+              "number": null
+            },
+            {
+              "name": "Sanaya Robinson-Shah",
+              "number": null
+            },
+            {
+              "name": "Valentina Bossio",
+              "number": null
+            },
+            {
+              "name": "Mehvish Ali",
+              "number": null
+            }
+          ],
+          "team": "caltrain",
+          "url": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview"
+        },
+        {
+          "players": [
+            {
+              "name": "Alexandra Red",
+              "number": null
+            },
+            {
+              "name": "Amelia de Leon",
+              "number": null
+            },
+            {
+              "name": "Avalon Moore",
+              "number": null
+            },
+            {
+              "name": "Bonnie Pang",
+              "number": null
+            },
+            {
+              "name": "Dani Yau",
+              "number": null
+            },
+            {
+              "name": "Emily Novakovich",
+              "number": null
+            },
+            {
+              "name": "Erin Norris",
+              "number": null
+            },
+            {
+              "name": "Flavi Garcia",
+              "number": null
+            },
+            {
+              "name": "Karishma Dasgaonkar",
+              "number": null
+            },
+            {
+              "name": "Katiza Mitrovic",
+              "number": null
+            },
+            {
+              "name": "Lauren Moody",
+              "number": null
+            },
+            {
+              "name": "Lindsey Olander",
+              "number": null
+            },
+            {
+              "name": "Quinn Basewitz",
+              "number": null
+            },
+            {
+              "name": "Shea Gavin",
+              "number": null
+            },
+            {
+              "name": "Simran Bhatia",
+              "number": null
+            },
+            {
+              "name": "Stacey Myers",
+              "number": null
+            },
+            {
+              "name": "Priscila Kim",
+              "number": null
+            }
+          ],
+          "team": "muni",
+          "url": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview"
+        }
+      ],
       "slug": "women",
       "teams": [
         {
@@ -312,7 +525,8 @@
   "notes": [
     "Players sign up one by one and are placed on three teams. The three round-robin evenings’ games and the table after them are on the league’s sheet.",
     "The May 10 semi-finals and championship were never filled in on the sheet, and no champion was published.",
-    "The table is the sheet’s “Team Records + Goals For”: it prints no goals against."
+    "The table is the sheet’s “Team Records + Goals For”: it prints no goals against.",
+    "The rosters are the sheet’s team tabs, names alone: the league places players who sign up one by one."
   ],
   "organizer": "Northern California Field Hockey Association",
   "place": "Stanford, Calif.",
