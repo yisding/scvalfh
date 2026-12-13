@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T08:10:23.955Z",
+  "fetchedAt": "2026-12-13T20:15:44.797Z",
   "fixtures": [
     {
       "claims": {
@@ -1295,7 +1295,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:31:21",
+              "maxprepsModifiedOn": "2026-12-13T18:29:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -2153,7 +2153,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:30:50",
+              "maxprepsModifiedOn": "2026-12-13T18:30:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -3143,7 +3143,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T20:27:57",
+              "maxprepsModifiedOn": "2026-12-13T17:26:47",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -3935,7 +3935,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T06:40:18",
+              "maxprepsModifiedOn": "2026-12-13T18:30:11",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4199,7 +4199,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:30:46",
+              "maxprepsModifiedOn": "2026-12-13T18:29:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5109,7 +5109,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:29:16",
+              "maxprepsModifiedOn": "2026-12-13T18:59:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -7049,7 +7049,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T00:13:04",
+              "maxprepsModifiedOn": "2026-12-13T18:29:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -7300,6 +7300,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "homestead",
+            "dateKey": "2026-12-04",
+            "home": "hamilton",
+            "neutral": {
+              "source": "A tournament game at Costa Mesa High School, as MaxPreps’ own location note says (“At Costa Mesa High School”); MaxPreps lists Hamilton (Chandler, Ariz.) as host",
+              "url": "https://www.maxpreps.com/inter-state/soccer/girls/match/hamilton-chandler-az-vs-homestead-cupertino-ca/12-4-2026/?c=b3f621e3-1fee-400e-bb9f-5d8005c6096b"
+            },
+            "sources": {
+              "maxpreps": "b3f621e3-1fee-400e-bb9f-5d8005c6096b"
+            }
+          },
+          "ref": "2026-12-04-homestead-at-hamilton"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -8481,6 +8496,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "homestead",
+            "dateKey": "2026-12-05",
+            "home": "kamehameha-kapalama",
+            "neutral": {
+              "source": "A tournament game at Newport Harbor High School, as MaxPreps’ own location note says (“At Newport Harbor High School”); MaxPreps lists Kamehameha Kapalama (Honolulu) as host",
+              "url": "https://www.maxpreps.com/inter-state/soccer/girls/match/homestead-cupertino-ca-vs-kamehameha-kapalama-honolulu-hi/12-5-2026/?c=b67324ea-ae7b-451c-bef6-14197b70af24"
+            },
+            "sources": {
+              "maxpreps": "b67324ea-ae7b-451c-bef6-14197b70af24"
+            }
+          },
+          "ref": "2026-12-05-homestead-at-kamehameha-kapalama"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -8547,6 +8577,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "leigh",
+            "dateKey": "2026-12-05",
+            "home": "st-ignatius",
+            "neutral": {
+              "source": "A tournament game at Saratoga High School, as MaxPreps’ own location note says (“Saratoga High School”); MaxPreps lists St. Ignatius as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/leigh-san-jose-vs-st-ignatius-college-preparatory-san-francisco/12-5-2026/?c=c3e79870-cbf8-4bc6-8d4c-638488e6d5bb"
+            },
+            "sources": {
+              "maxpreps": "c3e79870-cbf8-4bc6-8d4c-638488e6d5bb"
+            }
+          },
+          "ref": "2026-12-05-leigh-at-st-ignatius"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -8745,6 +8790,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "lynbrook",
+            "dateKey": "2026-12-05",
+            "home": "notre-dame-san-jose",
+            "neutral": {
+              "source": "A tournament game at Milpitas High School, as MaxPreps’ own location note says (“@ Milpitas High”); MaxPreps lists Notre Dame San Jose as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/lynbrook-san-jose-vs-notre-dame-san-jose/12-5-2026/?c=d353983e-01c4-46a3-901c-ef8a91d55090"
+            },
+            "sources": {
+              "maxpreps": "d353983e-01c4-46a3-901c-ef8a91d55090"
+            }
+          },
+          "ref": "2026-12-05-lynbrook-at-notre-dame-san-jose"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -10051,6 +10111,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "silver-creek",
+            "dateKey": "2026-12-05",
+            "home": "harker",
+            "neutral": {
+              "source": "A tournament game at Milpitas High School, as MaxPreps’ own location note says (“@ Milpitas High School”); MaxPreps lists Harker as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/harker-san-jose-vs-silver-creek-san-jose/12-5-2026/?c=5645a084-73cf-4d7b-a408-0c8328e64b78"
+            },
+            "sources": {
+              "maxpreps": "5645a084-73cf-4d7b-a408-0c8328e64b78"
+            }
+          },
+          "ref": "2026-12-05-silver-creek-at-harker"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -11145,7 +11220,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:43",
+              "maxprepsModifiedOn": "2026-12-13T18:59:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -12259,7 +12334,7 @@
             "away": {
               "city": "San Jose",
               "name": "Archbishop Mitty",
-              "result": "W",
+              "result": "T",
               "score": 0,
               "slug": "mitty",
               "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969"
@@ -12278,7 +12353,7 @@
             "home": {
               "city": "Los Gatos",
               "name": "Los Gatos",
-              "result": "L",
+              "result": "T",
               "score": 0,
               "slug": "los-gatos",
               "teamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7"
@@ -12292,8 +12367,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T03:18:33",
-              "resultConflict": "MaxPreps marks Los Gatos L and Archbishop Mitty W on a 0-0 score.",
+              "maxprepsModifiedOn": "2026-12-13T19:01:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13804,7 +13878,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:28",
+              "maxprepsModifiedOn": "2026-12-13T18:59:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14952,7 +15026,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:49",
+              "maxprepsModifiedOn": "2026-12-13T18:59:52",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -15597,7 +15671,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:20",
+              "maxprepsModifiedOn": "2026-12-13T18:59:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16653,7 +16727,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:41",
+              "maxprepsModifiedOn": "2026-12-13T18:59:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16719,7 +16793,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:13",
+              "maxprepsModifiedOn": "2026-12-13T18:59:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16851,7 +16925,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T17:29:36",
+              "maxprepsModifiedOn": "2026-12-13T18:59:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16969,8 +17043,8 @@
             "away": {
               "city": "Salinas",
               "name": "Everett Alvarez",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 3,
               "slug": "everett-alvarez",
               "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
             },
@@ -16983,13 +17057,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T17:45:00",
             "dateUtc": "2026-12-12T01:45:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Gonzales",
               "name": "Gonzales",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 1,
               "slug": "gonzales",
               "teamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2"
             },
@@ -17002,13 +17076,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T08:38:29",
+              "maxprepsModifiedOn": "2026-12-13T19:05:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/everett-alvarez-salinas-vs-gonzales/12-11-2026/?c=641def73-751c-4770-8907-ebb38bec63ab",
@@ -17019,66 +17093,7 @@
             }
           },
           "ref": "641def73-751c-4770-8907-ebb38bec63ab"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "641def73-751c-4770-8907-ebb38bec63ab",
-              "published": {
-                "away": {
-                  "result": "W",
-                  "score": 3
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "7062400"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "L",
-                  "score": 1
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/7062400-everett-alvarez-vs-gonzales"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "7062400",
-            "row": {
-              "dateIso": "2026-12-11T17:45:00.000-08:00",
-              "dateKey": "2026-12-11",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "7062400",
-              "sides": [
-                {
-                  "name": "Everett Alvarez",
-                  "sbliveSchoolId": "12867",
-                  "sbliveTeamId": null,
-                  "score": 3,
-                  "slug": "everett-alvarez",
-                  "via": "school-id"
-                },
-                {
-                  "name": "Gonzales",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "364916",
-                  "score": 1,
-                  "slug": "gonzales",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/7062400-everett-alvarez-vs-gonzales"
-            }
-          }
-        ]
+        }
       },
       "id": "2026-12-11-everett-alvarez-at-gonzales",
       "published": [
@@ -18078,6 +18093,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "soledad",
+            "dateKey": "2026-12-11",
+            "home": "selma",
+            "neutral": {
+              "source": "A tournament game at Clovis South High School, as MaxPreps’ own location note says (“Clovis South High School”); MaxPreps lists Selma as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/selma-vs-soledad/12-11-2026/?c=13004279-6d6a-4c80-87be-15afbe2cb173"
+            },
+            "sources": {
+              "maxpreps": "13004279-6d6a-4c80-87be-15afbe2cb173"
+            }
+          },
+          "ref": "2026-12-11-soledad-at-selma"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -18182,7 +18212,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T02:00:39",
+              "maxprepsModifiedOn": "2026-12-13T10:03:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18540,6 +18570,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "leland",
+            "dateKey": "2026-12-12",
+            "home": "mitty",
+            "neutral": {
+              "source": "A Silicon Valley Classic game at Monta Vista High School, as MaxPreps’ own location note says (“SVC Match #4 (@ Monta Vista High School)”); MaxPreps lists Archbishop Mitty as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/archbishop-mitty-san-jose-vs-leland-san-jose/12-12-2026/?c=32ab0437-baf6-4479-8972-5995c8cbe041"
+            },
+            "sources": {
+              "maxpreps": "32ab0437-baf6-4479-8972-5995c8cbe041"
+            }
+          },
+          "ref": "2026-12-12-leland-at-mitty"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -18804,6 +18849,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "soledad",
+            "dateKey": "2026-12-12",
+            "home": "central-valley-christian",
+            "neutral": {
+              "source": "A tournament game at Clovis South High School, as MaxPreps’ own location note says (“Clovis South High School”); MaxPreps lists Central Valley Christian as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/central-valley-christian-visalia-vs-soledad/12-12-2026/?c=2553d31c-4a77-471e-a409-ae517fc23ac3"
+            },
+            "sources": {
+              "maxpreps": "2553d31c-4a77-471e-a409-ae517fc23ac3"
+            }
+          },
+          "ref": "2026-12-12-soledad-at-central-valley-christian"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -19200,6 +19260,21 @@
     },
     {
       "claims": {
+        "editor": {
+          "fixture": {
+            "away": "pacific-collegiate",
+            "dateKey": "2026-12-12",
+            "home": "redwood",
+            "neutral": {
+              "source": "A tournament game at Saratoga High School, as MaxPreps’ own location note says (“Saratoga HS-Field 2”); MaxPreps lists Redwood (Larkspur) as host",
+              "url": "https://www.maxpreps.com/ca/soccer/girls/match/pacific-collegiate-santa-cruz-vs-redwood-larkspur/12-12-2026/?c=8a3deef9-9e04-4344-9a50-4190f8f2379e"
+            },
+            "sources": {
+              "maxpreps": "8a3deef9-9e04-4344-9a50-4190f8f2379e"
+            }
+          },
+          "ref": "2026-12-12-pacific-collegiate-at-redwood"
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -20512,7 +20587,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T02:58:39",
+              "maxprepsModifiedOn": "2026-12-13T15:58:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -22357,7 +22432,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/greenfield-vs-marina/12-17-2026/?c=79b6e2f0-0357-4b52-af62-e293968a695d",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/marina-high-school-marina-ca/gam9fe2ca5fbf?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": "Marina High School"
@@ -55049,7 +55124,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T04:29:17",
+              "maxprepsModifiedOn": "2026-12-13T19:59:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -64161,7 +64236,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T19:03:50",
+              "maxprepsModifiedOn": "2026-12-13T08:30:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -64260,7 +64335,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T19:03:50",
+              "maxprepsModifiedOn": "2026-12-13T08:30:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -66778,7 +66853,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T19:03:49",
+              "maxprepsModifiedOn": "2026-12-13T18:29:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -80112,8 +80187,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-11",
-            "dateLocal": "2027-02-11T16:30:00",
-            "dateUtc": "2027-02-12T00:30:00Z",
+            "dateLocal": "2027-02-11T18:00:00",
+            "dateUtc": "2027-02-12T02:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -80133,7 +80208,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T01:31:43",
+              "maxprepsModifiedOn": "2026-12-13T19:59:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
