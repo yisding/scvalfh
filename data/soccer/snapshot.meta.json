@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "3a99e0e2dc8b99bf74a35f4c5c28302b750ea5abbf22ee67ee62d73cd981f015",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +1 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
+  "contentHash": "80adc9e48044f9d4aa16b30178801490d5281677f5b293a63d86fb06135eb899",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -25,8 +25,8 @@
         "teams": 26
       },
       "pal": {
-        "backfilled": 1,
-        "finals": 55,
+        "backfilled": 2,
+        "finals": 56,
         "games": 169,
         "leagueGames": 111,
         "teams": 16
@@ -74,21 +74,21 @@
         "teams": 6
       }
     },
-    "finals": 273,
+    "finals": 274,
     "games": 1076,
     "leagueGames": 722,
-    "mismatches": 18,
-    "pending": 14,
+    "mismatches": 20,
+    "pending": 13,
     "teams": 136
   },
   "crossCheck": {
-    "agreements": 39,
-    "backfilled": 8,
-    "compared": 107,
+    "agreements": 38,
+    "backfilled": 9,
+    "compared": 105,
     "conflicts": 3,
-    "sbliveOnlyScored": 7
+    "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-13T07:43:07.062Z",
+  "fetchedAt": "2026-12-13T08:10:23.955Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -127,9 +127,9 @@
       "state": "fresh"
     },
     {
-      "backfilled": 0,
-      "countedFinals": 17,
-      "finalsDelta": 0,
+      "backfilled": 1,
+      "countedFinals": 18,
+      "finalsDelta": 1,
       "id": "pal",
       "missingPast": 0,
       "reasons": [],
@@ -177,7 +177,7 @@
   "requests": {
     "maxpreps": 173,
     "official": 11,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -1286,11 +1286,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-11-28",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-11-30",
       "rowCount": 24,
       "status": "ok"
@@ -1431,7 +1426,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-12",
+  "today": "2026-12-13",
   "warnings": 66,
   "window": {
     "firstGame": "2026-11-17T15:15:00",

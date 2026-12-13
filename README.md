@@ -4269,7 +4269,7 @@ league's own schedule, which is not copied.
   Since 2026-12-13 the girls soccer PCAL's league games are the fixtures of its four schedules (`classification:
   'official-fixtures'`), bundled in `data/soccer/official/pcal-2026.json` by `pnpm build-pcal-soccer-fixtures` from
   the PDFs' text (`tests/fixtures/official/source/pcal-soccer-girls-*-2026.txt`): 156 fixtures, each with its JV game at
-  4:00 before the 5:45 varsity ("Back to Back", every school). MaxPreps lacked 26 of them and had 8 on other dates
+  4:00 before the 5:45 varsity ("Back to Back"), except at Watsonville (JV 5:00, varsity 6:45) and Pajaro Valley (varsity 3:00, JV "to follow", no time). MaxPreps lacked 26 of them and had 8 on other dates
   that day; the missing ones are listed from the schedule. `rules.notFixtures` keeps MaxPreps' Dec 12 King City at
   North Salinas, a preseason game, from being taken for the Jan 22 fixture 41 days away. Santa Catalina (`CAT`) and
   York (`YOR`) are two Santa Lucia members with 12 games each; York's JV-only pairing with Santa Catalina is field

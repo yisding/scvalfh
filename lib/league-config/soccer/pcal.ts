@@ -13,8 +13,9 @@
  *    Schedule", each marked Final, one PDF a division): every division a double round robin. Gabilan (seven teams)
  *    and Mission (seven) play Tue Jan 5 to Fri Feb 12, 2027, twelve games a team; Cypress (six) Mon Jan 4 to Thu Feb
  *    11, ten games; Santa Lucia (seven) Mon Jan 4 to Thu Feb 11, twelve games. The Mission and Santa Lucia
- *    schedules add "Tues Feb 16 — Mission #2 at Santa Lucia #1 for CCS Play-in Game". Every game is "Back to Back:
- *    4:00 JV/5:45 V for all". Santa Catalina (CAT) and York (YOR) are both Santa Lucia members, each with its own
+ *    schedules add "Tues Feb 16 — Mission #2 at Santa Lucia #1 for CCS Play-in Game". Games are "Back to Back:
+ *    4:00 JV/5:45 V for all", except Watsonville's home games (JV 5:00; V 6:45) and Pajaro Valley's (3:00 V; JV to
+ *    follow). Santa Catalina (CAT) and York (YOR) are both Santa Lucia members, each with its own
  *    varsity and JV games: York plays Santa Catalina's JV games in field hockey only (lib/jv/jv-teams.ts).
  *  - Since 2026-12-13 the four PDFs are bundled (data/soccer/official/pcal-2026.json, written by
  *    scripts/build-pcal-soccer-fixtures.ts from their text, all four read that day): a league game is a fixture of

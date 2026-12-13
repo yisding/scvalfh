@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T07:43:07.062Z",
+  "fetchedAt": "2026-12-13T08:10:23.955Z",
   "fixtures": [
     {
       "claims": {
@@ -19456,21 +19456,61 @@
         },
         "sblive": [
           {
-            "conflict": {
+            "fill": {
               "contestId": "0e9afd24-b9b4-41bf-8541-7453f7fd7cec",
               "published": {
-                "away": null,
-                "home": null
+                "away": {
+                  "result": "L",
+                  "score": 0
+                },
+                "backfill": {
+                  "maxpreps": null,
+                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
+                  "rule": "score-pending",
+                  "sbliveGameId": "6986708"
+                },
+                "decider": "REG",
+                "forfeitBy": null,
+                "home": {
+                  "result": "W",
+                  "score": 1
+                },
+                "isForfeit": false,
+                "isOt": false,
+                "otPeriods": 0,
+                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6986708-san-mateo-vs-el-camino"
               },
-              "scoreConflict": {
-                "note": "si.com reports El Camino 1, San Mateo 0; MaxPreps has not published a score, so this game stays unreported. The game is dated today; si.com scores are used only for past games.",
-                "sblive": {
-                  "away": 0,
-                  "home": 1
-                }
-              }
+              "rule": "score-pending"
             },
-            "ref": "contest:0e9afd24-b9b4-41bf-8541-7453f7fd7cec"
+            "ref": "6986708",
+            "row": {
+              "dateIso": "2026-12-12T10:00:00.000-08:00",
+              "dateKey": "2026-12-12",
+              "gameTypeLabel": null,
+              "isFinal": true,
+              "isScored": true,
+              "origin": "scoreboard",
+              "sbliveGameId": "6986708",
+              "sides": [
+                {
+                  "name": "El Camino",
+                  "sbliveSchoolId": "13315",
+                  "sbliveTeamId": null,
+                  "score": 1,
+                  "slug": "el-camino-ssf",
+                  "via": "school-id"
+                },
+                {
+                  "name": "San Mateo",
+                  "sbliveSchoolId": "13038",
+                  "sbliveTeamId": null,
+                  "score": 0,
+                  "slug": "san-mateo",
+                  "via": "school-id"
+                }
+              ],
+              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6986708-san-mateo-vs-el-camino"
+            }
           }
         ]
       },
@@ -38514,11 +38554,11 @@
             "id": "gabilan:2027-01-13:hollister@watsonville",
             "jv": {
               "dateKey": "2027-01-13",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "8eb7826d-c27e-4513-8119-000ce48bea6b",
@@ -38527,7 +38567,7 @@
               "fixtureId": "gabilan:2027-01-13:hollister@watsonville",
               "jv": {
                 "dateKey": "2027-01-13",
-                "time": "16:00"
+                "time": "17:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-13",
@@ -39382,11 +39422,11 @@
             "id": "mission:2027-01-13:stevenson@pajaro-valley",
             "jv": {
               "dateKey": "2027-01-13",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "lastMatch": {
             "contestId": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874",
@@ -39395,7 +39435,7 @@
               "fixtureId": "mission:2027-01-13:stevenson@pajaro-valley",
               "jv": {
                 "dateKey": "2027-01-13",
-                "time": "16:00"
+                "time": null
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-13",
@@ -43726,11 +43766,11 @@
             "id": "gabilan:2027-01-15:salinas@watsonville",
             "jv": {
               "dateKey": "2027-01-15",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "40d15b79-40e6-48e6-b33d-3eee60ebf862",
@@ -43739,7 +43779,7 @@
               "fixtureId": "gabilan:2027-01-15:salinas@watsonville",
               "jv": {
                 "dateKey": "2027-01-15",
-                "time": "16:00"
+                "time": "17:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-15",
@@ -45657,11 +45697,11 @@
             "id": "mission:2027-01-19:gonzales@pajaro-valley",
             "jv": {
               "dateKey": "2027-01-19",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "lastMatch": {
             "contestId": "e088a29d-60c2-4d84-b4ad-4f83671527f2",
@@ -45670,7 +45710,7 @@
               "fixtureId": "mission:2027-01-19:gonzales@pajaro-valley",
               "jv": {
                 "dateKey": "2027-01-19",
-                "time": "16:00"
+                "time": null
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-19",
@@ -49564,11 +49604,11 @@
             "id": "gabilan:2027-01-21:everett-alvarez@watsonville",
             "jv": {
               "dateKey": "2027-01-21",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "11448c60-0d97-439b-8717-cb50915c2508",
@@ -49577,7 +49617,7 @@
               "fixtureId": "gabilan:2027-01-21:everett-alvarez@watsonville",
               "jv": {
                 "dateKey": "2027-01-21",
-                "time": "16:00"
+                "time": "17:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-21",
@@ -58125,11 +58165,11 @@
             "id": "gabilan:2027-01-27:pacific-collegiate@watsonville",
             "jv": {
               "dateKey": "2027-01-27",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "ref": "gabilan:2027-01-27:pacific-collegiate@watsonville"
         }
@@ -61648,11 +61688,11 @@
             "id": "mission:2027-01-29:alisal@pajaro-valley",
             "jv": {
               "dateKey": "2027-01-29",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "lastMatch": {
             "contestId": "ba625d00-7603-4484-852c-3e98c386c1fb",
@@ -61661,7 +61701,7 @@
               "fixtureId": "mission:2027-01-29:alisal@pajaro-valley",
               "jv": {
                 "dateKey": "2027-01-29",
-                "time": "16:00"
+                "time": null
               },
               "pass": "same-date",
               "scheduledDate": "2027-01-29",
@@ -66272,11 +66312,11 @@
             "id": "mission:2027-02-02:monte-vista-christian@pajaro-valley",
             "jv": {
               "dateKey": "2027-02-02",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "lastMatch": {
             "contestId": "a6334986-1164-4b6d-ac76-fa6cb879e31c",
@@ -66285,7 +66325,7 @@
               "fixtureId": "mission:2027-02-02:monte-vista-christian@pajaro-valley",
               "jv": {
                 "dateKey": "2027-02-02",
-                "time": "16:00"
+                "time": null
               },
               "pass": "same-date",
               "scheduledDate": "2027-02-02",
@@ -66371,11 +66411,11 @@
             "id": "gabilan:2027-02-02:monterey@watsonville",
             "jv": {
               "dateKey": "2027-02-02",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "d4ad7df6-bde3-40e2-9466-36656a4e013a",
@@ -66384,7 +66424,7 @@
               "fixtureId": "gabilan:2027-02-02:monterey@watsonville",
               "jv": {
                 "dateKey": "2027-02-02",
-                "time": "16:00"
+                "time": "17:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-02-02",
@@ -73935,11 +73975,11 @@
             "id": "mission:2027-02-08:carmel@pajaro-valley",
             "jv": {
               "dateKey": "2027-02-08",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "ref": "mission:2027-02-08:carmel@pajaro-valley"
         }
@@ -78592,11 +78632,11 @@
             "id": "gabilan:2027-02-10:rancho-san-juan@watsonville",
             "jv": {
               "dateKey": "2027-02-10",
-              "time": "16:00"
+              "time": "17:00"
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "a245c63f-a487-4bce-bdfb-ac26f76a3ee5",
@@ -78605,7 +78645,7 @@
               "fixtureId": "gabilan:2027-02-10:rancho-san-juan@watsonville",
               "jv": {
                 "dateKey": "2027-02-10",
-                "time": "16:00"
+                "time": "17:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-02-10",
@@ -82763,11 +82803,11 @@
             "id": "mission:2027-02-12:soledad@pajaro-valley",
             "jv": {
               "dateKey": "2027-02-12",
-              "time": "16:00"
+              "time": null
             },
             "league": "pcal",
             "source": "pcal-pdf",
-            "time": "17:45"
+            "time": "15:00"
           },
           "lastMatch": {
             "contestId": "67b4d864-0cb6-4ae7-b199-de5bafec5b85",
@@ -82776,7 +82816,7 @@
               "fixtureId": "mission:2027-02-12:soledad@pajaro-valley",
               "jv": {
                 "dateKey": "2027-02-12",
-                "time": "16:00"
+                "time": null
               },
               "pass": "same-date",
               "scheduledDate": "2027-02-12",

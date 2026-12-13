@@ -10,8 +10,10 @@
  * Each document is a grid: a row of up to three date headings ("Tue Jan 5", "Thur Jan 7"), then that date's games
  * under each heading, one "<away> @ <home>" pair of the document's school codes a line, a BYE pairing marking the team
  * that sits out. The codes are the document's "Schools" list (`Santa Catalina(CAT)`), which is the division's
- * membership; they resolve through the league's own `officialCodes` only. Every game is played "Back to Back: 4:00
- * JV/5:45 V for all", so each fixture carries a JV game at 4 PM the same day. The Mission and Santa Lucia sheets add
+ * membership; they resolve through the league's own `officialCodes` only. Games are played "Back to Back: 4:00
+ * JV/5:45 V for all", so each fixture carries a JV game at 4 PM the same day, except at the two hosts the line names:
+ * Watsonville's home games are JV 5:00 and varsity 6:45 (Gabilan), and Pajaro Valley's are varsity 3:00 with the JV
+ * game "to follow", its time not given (Mission). The Mission and Santa Lucia sheets add
  * the CCS play-in game (Mission #2 at Santa Lucia #1, Tue Feb 16), which is no league fixture.
  *
  * Deterministic and offline. Every division is checked with assertDoubleRoundRobin before anything is written, and
@@ -76,6 +78,11 @@ export interface ParsedPcalSoccer {
   schools: ReadonlyArray<{ code: string; name: string }>;
   games: ReadonlyArray<{ date: string; away: string; home: string }>;
   times: { varsity: string; jv: string };
+  /**
+   * The "for all except <School> (<times>)" clauses of the game-times line: a host whose home games start at other
+   * times. `jv` is null where the document gives no JV start ("JV to follow").
+   */
+  hostTimes: ReadonlyArray<{ school: string; varsity: string; jv: string | null }>;
 }
 
 const clock = (h: string, m: string, pm: boolean): string => `${String(Number(h) + (pm && Number(h) < 12 ? 12 : 0)).padStart(2, '0')}:${m}`;
@@ -96,6 +103,7 @@ export function parsePcalSoccerText(division: DivisionId, text: string): ParsedP
   const t = timesLine ? /Back to Back:\s*(\d{1,2}):(\d{2})\s*JV\s*\/\s*(\d{1,2}):(\d{2})\s*V for all/.exec(timesLine) : null;
   if (!t) throw new Error(`${division}: no "Back to Back: <JV>/<V> for all" game times`);
   const times = { jv: clock(t[1], t[2], true), varsity: clock(t[3], t[4], true) };
+  const hostTimes = readHostTimes(division, (timesLine as string).slice(t.index + t[0].length));
 
   let columns: Array<{ at: number; date: string }> = [];
   const games: Array<{ date: string; away: string; home: string }> = [];
@@ -122,7 +130,43 @@ export function parsePcalSoccerText(division: DivisionId, text: string): ParsedP
       });
     }
   }
-  return { division, schools, games, times };
+  return { division, schools, games, times, hostTimes };
+}
+
+/**
+ * What follows "V for all" on the game-times line: nothing, or " except <School> (<clause>)" (Gabilan: "except
+ * Watsonville (JV 5:00; V 6:45)"; Mission: "except Pajaro Valley (3:00 V; JV to follow)"). Each clause part is
+ * "JV h:mm", "V h:mm", "h:mm JV", "h:mm V" or "JV to follow"; every start is an afternoon or evening one.
+ */
+export function readHostTimes(division: DivisionId, rest: string): ParsedPcalSoccer['hostTimes'] {
+  const tail = rest.trim();
+  if (tail === '') return [];
+  const out: Array<{ school: string; varsity: string; jv: string | null }> = [];
+  const re = /([A-Z][A-Za-z .'-]*?)\s*\(([^)]*)\)/g;
+  const body = /^except\s+/.exec(tail);
+  if (!body) throw new Error(`${division}: unreadable game times after "V for all": "${tail}"`);
+  const clauses = tail.slice(body[0].length);
+  for (const m of clauses.matchAll(re)) {
+    let varsity: string | null = null;
+    let jv: string | null = null;
+    let jvFollows = false;
+    for (const part of m[2].split(';').map((x) => x.trim())) {
+      const a = /^(JV|V)\s+(\d{1,2}):(\d{2})$/.exec(part) ?? null;
+      const b = /^(\d{1,2}):(\d{2})\s+(JV|V)$/.exec(part) ?? null;
+      const start = a ? { level: a[1], at: clock(a[2], a[3], true) } : b ? { level: b[3], at: clock(b[1], b[2], true) } : null;
+      if (start?.level === 'V') varsity = start.at;
+      else if (start) jv = start.at;
+      else if (/^JV to follow$/i.test(part)) jvFollows = true;
+      else throw new Error(`${division}: unreadable game-time exception "${part}" for ${m[1]}`);
+    }
+    if (varsity === null || (jv === null && !jvFollows)) throw new Error(`${division}: incomplete game times for ${m[1]}: "${m[2]}"`);
+    out.push({ school: m[1].trim(), varsity, jv });
+  }
+  const leftover = clauses.replace(re, ' ').replace(/\band\b|[\s,]/g, '');
+  if (out.length === 0 || leftover !== '') {
+    throw new Error(`${division}: unreadable game-time exceptions: "${clauses}"`);
+  }
+  return out;
 }
 
 /** A parsed division's fixtures, each side resolved through the PCAL's own codes and named as the document names it. */
@@ -137,20 +181,30 @@ export function fixturesOf(parsed: ParsedPcalSoccer): BundleFixture[] {
   const listed = parsed.schools.map((s) => resolve(s.code).slug).sort();
   const playing = [...new Set(parsed.games.flatMap((g) => [resolve(g.away).slug, resolve(g.home).slug]))].sort();
   if (listed.join() !== playing.join()) throw new Error(`${parsed.division}: the schools list ${listed.join(', ')}, the games ${playing.join(', ')}`);
+  // A host's own times: the exception names the school, which the PCAL's names resolve (its codes are the grid's).
+  const hostTimes = new Map(
+    parsed.hostTimes.map((h) => {
+      const t = resolveOfficialName('pcal', h.school);
+      if (!t) throw new Error(`${parsed.division}: cannot resolve the game-time exception's "${h.school}"`);
+      if (!listed.includes(t.slug)) throw new Error(`${parsed.division}: the game-time exception's "${h.school}" is not in the division`);
+      return [t.slug, h] as const;
+    }),
+  );
   return parsed.games.map((g) => {
     const away = resolve(g.away);
     const home = resolve(g.home);
+    const times = hostTimes.get(home.slug) ?? parsed.times;
     return {
       id: officialFixtureId(parsed.division, g.date, { slug: away.slug, name: away.name }, { slug: home.slug, name: home.name }),
       division: parsed.division,
       date: g.date,
       originalDate: null,
-      time: parsed.times.varsity,
+      time: times.varsity,
       away: g.away,
       home: g.home,
       awayName: nameOf.get(g.away) ?? g.away,
       homeName: nameOf.get(g.home) ?? g.home,
-      jv: { date: g.date, time: parsed.times.jv },
+      jv: { date: g.date, time: times.jv },
     };
   });
 }
