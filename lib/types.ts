@@ -643,9 +643,10 @@ export interface Game {
     /**
      * Set when the fixture ledger’s host (lib/fixtures/, lib/results/host-correction.ts) swapped the sides because the game was
      * played at the school MaxPreps lists as the visitor: MaxPreps' host's slug and the override's citation, which the
-     * game page prints.
+     * game page prints. With `neutral`, the ledger cites a neutral site instead: the sides are MaxPreps' own and only
+     * `site` changed.
      */
-    hostCorrection?: { maxprepsHome: TeamSlug; source: string; url: string | null };
+    hostCorrection?: { maxprepsHome: TeamSlug; neutral?: true; source: string; url: string | null };
     /** NEW. D2 rule 4a evidence: result flags contradict the score, or the two rows disagree. */
     resultConflict?: string;
     /** NEW. Why a same-division game does NOT count (e.g. "Not on the official BVAL schedule; not counted"). */

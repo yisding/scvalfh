@@ -13,7 +13,8 @@
  *   dates      the day of a fixture whose MaxPreps contest is dated otherwise, by contest
  *              pipeline: lib/claims/resolve.ts resolveMaxprepsClaim (applyDateCorrection)
  *              default:  lib/pipeline/normalize.ts normalizeGames (scripts/fetch-jv.ts, tests)
- *   hosts      the host of a fixture whose MaxPreps contest lists the other school, by contest
+ *   hosts      the host of a fixture whose MaxPreps contest lists the other school, or a neutral site where it
+ *              lists either, by contest
  *              pipeline: lib/claims/resolve.ts resolveMaxprepsClaim (applyHostCorrection)
  *              default:  lib/results/host-correction.ts applyHostCorrection (lib/snapshot/snapshot-migrate.ts)
  *   results    the result of a fixture a better source records, by contest
@@ -34,6 +35,7 @@
  * whose linked contest is another pair, another day or another host than it states is reported, never applied.
  */
 
+import { sideSlug } from '../game-slug';
 import { DATA_QUALITY } from '../league-config/data-quality';
 import { findDivision, getSection, leagueOfDivision } from '../leagues';
 import { SECTIONS } from '../league-config/sections';
@@ -43,15 +45,16 @@ import { getTeamBySlug } from '../teams';
 import type { AddedGame, ContestId, Game, ResultCorrection, TeamSlug } from '../types';
 import { BASKETBALL_LEDGER } from './basketball';
 import { FIELD_HOCKEY_LEDGER } from './field-hockey';
+import { SOCCER_LEDGER } from './soccer';
 import type { CanonicalFixture, FixtureCitation, FixtureLedger } from './shape';
 
-/** A ledger with nothing in it: soccer's and volleyball's, so far, and what a test passes to read a source as it is. */
+/** A ledger with nothing in it: volleyball's, so far, and what a test passes to read a source as it is. */
 export const EMPTY_LEDGER: FixtureLedger = { fixtures: [], rejected: {} };
 
 /** This build's sport's ledger (lib/sports/current.ts). */
 export const LEDGER: FixtureLedger = bySport<FixtureLedger>({
   'field-hockey': FIELD_HOCKEY_LEDGER,
-  soccer: EMPTY_LEDGER,
+  soccer: SOCCER_LEDGER,
   basketball: BASKETBALL_LEDGER,
   volleyball: EMPTY_LEDGER,
   'val-soccer': EMPTY_LEDGER,
@@ -59,8 +62,11 @@ export const LEDGER: FixtureLedger = bySport<FixtureLedger>({
 
 /** A fixture's day where its MaxPreps contest is dated otherwise, and the citation. */
 export interface DateCorrection { dateKey: string; source: string }
-/** A fixture's host where its MaxPreps contest lists the other school, and the citation. */
-export interface HostCorrection extends FixtureCitation { home: TeamSlug }
+/**
+ * A fixture's host where its MaxPreps contest lists the other school, and the citation; with `neutral`, the game
+ * was played at neither school and `home` is the side MaxPreps lists as host.
+ */
+export interface HostCorrection extends FixtureCitation { home: TeamSlug; neutral?: true }
 /** The day and host of a fixture linked to a league fixture that the league's document dates or places otherwise. */
 export interface FixtureMove { dateKey: string; home: TeamSlug; source: string }
 
@@ -100,6 +106,7 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
       byContest.set(id, f);
       if (f.date) dates[id] = { dateKey: f.dateKey, source: f.date.source };
       if (f.host) hosts[id] = { home: f.home, source: f.host.source, url: f.host.url };
+      if (f.neutral) hosts[id] = { home: f.home, neutral: true, source: f.neutral.source, url: f.neutral.url };
       if (f.result) results[id] = f.result;
     }
     Object.assign(rejected, f.sources.maxprepsDuplicates ?? {});
@@ -109,6 +116,7 @@ export function ledgerView(ledger: FixtureLedger): LedgerView {
   return { byContest, rejected, dates, hosts, results, listed, moves };
 }
 
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const OFFICIAL_FIXTURE_RE = /^([a-z0-9-]+):(\d{4}-\d{2}-\d{2}):([a-z0-9-]+)@([a-z0-9-]+)$/;
 
@@ -144,7 +152,11 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (keys.has(pair)) fail(`${key}: the pair has two fixtures on ${f.dateKey}`);
     keys.add(pair);
     if (f.home === f.away) fail(`${key}: a fixture has two sides`);
-    for (const slug of [f.home, f.away]) if (!getTeamBySlug(slug)) fail(`${key}: ${slug} is not a team of the registry`);
+    // A neutral site changes nothing of either side, so one of its sides may be a school outside the registry, named
+    // as the game's slug names it (lib/game-slug.ts sideSlug).
+    const outside = [f.home, f.away].filter((slug) => !getTeamBySlug(slug));
+    for (const slug of outside.slice(f.neutral ? 1 : 0)) fail(`${key}: ${slug} is not a team of the registry`);
+    if (outside.length === 1 && f.neutral && !SLUG_RE.test(outside[0])) fail(`${key}: ${outside[0]} is not a slug`);
     if (!isCalendarDate(f.dateKey)) fail(`${key}: dateKey ${f.dateKey} is not a valid YYYY-MM-DD date`);
     else if (!SECTIONS.some((s) => f.dateKey >= s.seasonWindow.start && f.dateKey <= s.seasonWindow.end)) {
       fail(`${key}: ${f.dateKey} is outside every section's season window`);
@@ -161,6 +173,9 @@ export function assertLedger(ledger: FixtureLedger): void {
     if (f.date && maxpreps === undefined && official === undefined) fail(`${key}: a date is cited against a linked source's`);
     if (f.host && !isCitation(f.host.source)) fail(`${key}: the host needs a source, one sentence without a final period`);
     if (f.host && maxpreps === undefined) fail(`${key}: a host is cited against a MaxPreps contest's`);
+    if (f.neutral && !isCitation(f.neutral.source)) fail(`${key}: the neutral site needs a source, one sentence without a final period`);
+    if (f.neutral && maxpreps === undefined) fail(`${key}: a neutral site is cited against a MaxPreps contest's host`);
+    if (f.neutral && f.host) fail(`${key}: a game at a neutral site has no host to cite`);
     if (f.result && maxpreps === undefined) fail(`${key}: a result is recorded against a MaxPreps contest's; a game no feed lists carries its own in the listing`);
     if (f.listing && maxpreps !== undefined) fail(`${key}: a game MaxPreps lists needs no listing`);
     if (f.listing && !isCitation(f.listing.source)) fail(`${key}: the listing needs a source, one sentence without a final period`);
@@ -234,13 +249,14 @@ export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'b
     const f = view.byContest.get(g.contestId);
     if (!f) continue;
     const key = fixtureKey(f);
-    const sides = [g.home.slug, g.away.slug];
+    const sides = [sideSlug(g.home), sideSlug(g.away)];
     if (!sides.includes(f.home) || !sides.includes(f.away)) {
       out.push(`fixture ${key}: contest ${g.contestId} is ${g.away.name} at ${g.home.name}`);
       continue;
     }
     if (g.dateKey !== f.dateKey) out.push(`fixture ${key}: contest ${g.contestId} is dated ${g.dateKey}, and the fixture cites no source for its own day`);
-    if (g.site === 'home' && g.home.slug !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
+    if (f.neutral && g.site !== 'neutral') out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites a neutral site`);
+    else if (g.site === 'home' && g.home.slug !== f.home) out.push(`fixture ${key}: contest ${g.contestId} is at ${g.home.name}, and the fixture cites no source for its own host`);
   }
   return out;
 }

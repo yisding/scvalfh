@@ -209,7 +209,8 @@ export function maxprepsClaimFromGame(stored: Game, snapshotFetchedAt: string): 
   }
 
   // 06 the ledger's host and day.
-  const hostCorrected = g.provenance.hostCorrection !== undefined;
+  // A neutral site swapped no sides, so its flags read as MaxPreps wrote them.
+  const hostCorrected = g.provenance.hostCorrection !== undefined && !g.provenance.hostCorrection.neutral;
   g = unswapHost(g);
   if (wasSettled && hostCorrected && isLevelWithWinner(g.home, g.away)) g = withFlagSentenceFirst(g);
   const moved = g.provenance.dateCorrection;

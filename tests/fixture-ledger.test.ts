@@ -57,6 +57,9 @@ describe('the ledger: one fixture per game', () => {
     );
     expect(view.dates).toEqual({ [FALLBROOK]: { dateKey: '2026-09-29', source: 'the Section lists it on 09/29' } });
     expect(view.hosts).toEqual({ [TIE]: { home: 'redwood', source: 'Moved to Redwood', url: null } });
+    expect(ledgerView(ledgerOf({ ...base, neutral: { source: 'Played at Poway', url: null } })).hosts).toEqual({
+      [FALLBROOK]: { home: 'fallbrook', neutral: true, source: 'Played at Poway', url: null },
+    });
     expect(view.moves).toEqual({ 'de-anza:2026-09-09:homestead@cupertino': { dateKey: '2026-10-13', home: 'homestead', source: 'si.com has it on Oct 13' } });
     expect(view.listed).toEqual([
       { dateKey: '2026-10-30', home: 'poway', away: 'valley-center', time: '18:00', goals: null, forfeitBy: null, from: 'cifss', otPeriods: 0, source: 'the Section’s listing', url: null },
@@ -78,6 +81,13 @@ describe('assertLedger: what a fixture has to say', () => {
     expect(violation(ledgerOf({ ...base, sources: { maxpreps: 'fc8be1f8' } }))).toMatch(/fc8be1f8 is not a contest GUID/);
   });
 
+  it('a neutral site may name one school outside the registry, as the game’s slug names it', () => {
+    const neutral = { source: 'Played at Poway', url: null };
+    expect(violation(ledgerOf({ ...base, away: 'nowhere-high', neutral }))).toBe('');
+    expect(violation(ledgerOf({ ...base, home: 'elsewhere', away: 'nowhere-high', neutral }))).toMatch(/nowhere-high is not a team of the registry/);
+    expect(violation(ledgerOf({ ...base, away: 'Nowhere High', neutral }))).toMatch(/Nowhere High is not a slug/);
+  });
+
   it('a contest, and a pair on a day, is in the ledger once', () => {
     expect(violation(ledgerOf(base, { ...base, dateKey: '2026-10-01' }))).toMatch(/contest fc8be1f8-e3e6-48dc-8b7a-eebc0f1f2ce0 is named twice/);
     expect(violation({ fixtures: [base], rejected: { [FALLBROOK]: 'a stray row' } })).toMatch(/named twice/);
@@ -87,6 +97,8 @@ describe('assertLedger: what a fixture has to say', () => {
   it('every fact is cited, and a result names the fixture’s own two teams', () => {
     expect(violation(ledgerOf({ ...base, date: { source: ' ' } }))).toMatch(/the date needs a source/);
     expect(violation(ledgerOf({ ...base, host: { source: 'Moved.', url: null } }))).toMatch(/the host needs a source, one sentence without a final period/);
+    expect(violation(ledgerOf({ ...base, neutral: { source: 'Played at Poway.', url: null } }))).toMatch(/the neutral site needs a source, one sentence without a final period/);
+    expect(violation(ledgerOf({ ...base, neutral: { source: 'Played at Poway', url: null }, host: { source: 'Moved', url: null } }))).toMatch(/a game at a neutral site has no host to cite/);
     const result = { goals: { fallbrook: 1, poway: 1 }, otPeriods: 0, shootout: null, source: 'a report', url: null };
     expect(violation(ledgerOf({ ...base, result }))).toMatch(/the result's goals name the fixture's two teams by slug/);
     expect(violation(ledgerOf({ ...base, result: { ...result, goals: { fallbrook: 1, 'valley-center': 0 }, shootout: { fallbrook: 3, 'valley-center': 2 } } }))).toMatch(/a shootout follows a level score/);
@@ -120,6 +132,15 @@ describe('ledgerProblems: the ledger against what the sources gave', () => {
     expect(ledgerProblems([listed({ away: 'poway' })], view)).toEqual([`fixture 2026-09-29-valley-center-at-fallbrook: contest ${FALLBROOK} is Poway at Fallbrook`]);
     expect(ledgerProblems([listed({ date: '2026-09-25' })], view)[0]).toMatch(/is dated 2026-09-25, and the fixture cites no source for its own day/);
     expect(ledgerProblems([listed({ home: 'valley-center', away: 'fallbrook' })], view)[0]).toMatch(/is at Valley Center, and the fixture cites no source for its own host/);
+  });
+
+  it('reports a neutral fixture whose contest is still at a host, and reads a side outside the registry by its name', () => {
+    const neutralView = ledgerView(ledgerOf({ ...base, neutral: { source: 'Played at Poway', url: null } }));
+    expect(ledgerProblems([listed()], neutralView)[0]).toMatch(/is at Fallbrook, and the fixture cites a neutral site/);
+    expect(ledgerProblems([{ ...listed(), site: 'neutral' }], neutralView)).toEqual([]);
+    const outside = ledgerView(ledgerOf({ ...base, away: 'nowhere-high', neutral: { source: 'Played at Poway', url: null } }));
+    const g = listed();
+    expect(ledgerProblems([{ ...g, site: 'neutral', away: { ...g.away, slug: null, name: 'Nowhere High' } }], outside)).toEqual([]);
   });
 
   it('finds every 2026 fixture’s contest in the season’s final snapshot as the game the fixture states', () => {

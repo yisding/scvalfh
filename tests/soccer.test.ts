@@ -266,3 +266,18 @@ describe('the SCVAL girls soccer official schedule', () => {
     }
   });
 });
+
+describe('the soccer fixture ledger', () => {
+  it('is this build’s ledger, and every fixture is a cited neutral site whose host MaxPreps lists', async () => {
+    // Importing the ledger asserts it (lib/fixtures/ledger.ts assertLedger), against the soccer registry.
+    const ledger = await import('../lib/fixtures/ledger');
+    const { SOCCER_LEDGER } = await import('../lib/fixtures/soccer');
+    expect(ledger.LEDGER).toBe(SOCCER_LEDGER);
+    expect(() => ledger.assertLedger(SOCCER_LEDGER)).not.toThrow();
+    for (const f of SOCCER_LEDGER.fixtures) {
+      const id = f.sources.maxpreps!;
+      expect(ledger.LEDGER_VIEW.hosts[id], ledger.fixtureKey(f)).toEqual({ home: f.home, neutral: true, source: f.neutral!.source, url: f.neutral!.url });
+      expect(f.neutral!.url, ledger.fixtureKey(f)).toContain(`?c=${id}`);
+    }
+  });
+});
