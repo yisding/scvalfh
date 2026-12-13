@@ -2577,7 +2577,9 @@ What the research did not reach, so that an absence here says little:
   SportsRecruits 55; 400 of the players varsity, 52 JV), and four soccer Hudl pages that also show the school's
   volleyball team now count for it. **441 club ties for 395 players at 54 schools**: 244 on an NCVA Power League roster
   alone (medium, each roster re-read live), the rest on the players' own pages (most: Academy 68, Sand City 53, Red
-  Rock 38, Encore 37, Main Beach 32, IMUA 30); 21 of the 67 club records still have no tied player. **Six
+  Rock 38, Encore 37, Main Beach 32, IMUA 30). Where a page gives a later season than the roster, the tie shows the
+  page's team and season, and five earlier-season ties read past because a later season's tie at another club is
+  current (the 2026-11-28 rule). 21 of the 67 club records still have no tied player. **Six
   commitments**: Ella Dueck (Aptos) signed with Cal Poly in beach volleyball; Sophie Marks (Menlo-Atherton) to Colorado
   College, Maddie Willoughby (Carmel) to Bates, Cambria Lyon (Pacific Grove) to Cal Poly Pomona and Charlotte Searle
   (Carlmont) to Saint Michael's in volleyball; and Amelie Pan (Pacific Collegiate) to Claremont-Mudd-Scripps in soccer.

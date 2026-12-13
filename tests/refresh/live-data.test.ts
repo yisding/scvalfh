@@ -350,11 +350,13 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
       m.recruitingView.buildRecruitingView().lede,
       ...m.recruitingView.buildRecruitingView().regions.map((r) => r.summary),
     ].join(' ');
-    // A player's commitment in another sport ("1 in soccer" in the /commits lede) is a fact about the player, not this
-    // site naming another build's program: scripts/assert-copy.ts takes those sports' words out the same way.
-    const otherSports = [
+    // A player's commitment in another sport ("1 in soccer" in the /commits lede's by-sport count) is a fact about the
+    // player, not this site naming another build's program. Only that count's wording is taken out, so any other use of
+    // the word in these ledes ("this soccer site") is still found.
+    const sportWords = [
       ...new Set(m.commits.getCommitsFile().commitments.filter((c) => c.sport !== m.current.SPORT.id).map((c) => m.commitView.SPORT_WORDS[c.sport])),
     ];
+    const otherSports = sportWords.flatMap((w) => [...words.matchAll(new RegExp(`\\b\\d+ in ${w}\\b`, 'g'))].map((x) => x[0]));
     expect(m.copyRules.noTiesSportClaims(words, otherSports)).toEqual([]);
   });
 });
