@@ -12,7 +12,7 @@
     "2026-11-14, NCSA, all 60 schools: read through a headless browser (one page every few seconds, no login). The school pages list each athlete's exact address, but not every athlete, and an athlete address is global, so every named varsity and JV row was also looked up by name (the plain address, suffixes 1 and 2, and 3 to 6 where an earlier one was someone else's): 3,377 page loads. Kept when the page names the school and the roster's class year (two ungraded rows on the school alone); four pages spell the name differently (Olivia for Olive, Genevieve for Vivi, Sophia Rin for Rin, Thornton for Thorton) and their notes say so. Each kept page read in two runs that agree. 15 pages naming another school, or a class year that disagrees, are not linked.",
     "Every Hudl and NCSA page linked was re-read by a second reader. The SportsRecruits and MaxPreps pages were read more than once by the pass that found them; the 2026-11-14 ones were also re-read at assembly by a separate script, which found each as the pass did.",
     "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found (22) was read again, twice, and seven of the teams with no page were looked at once more. Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site): 15 grades, Willow Glen’s whole roster, from its 2026-27 Home Campus roster. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (1 grade, 2 positions, 7 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are.",
-    "2026-12-13: the 100 teams of the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the registry with empty lists; none of the sweeps above has been run for them."
+    "2026-12-13: the 100 teams of the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the registry with empty lists, and were swept the same day (995 varsity and 502 JV rows): Hudl's public team rosters for every school's volleyball teams (57 of the 100 schools are on Hudl, 37 with a girls volleyball team), a SportsRecruits address probe over every named row, NCSA in a headless browser (its school lists for every school, and name lookups for the varsity and graded rows; 368 JV rows only through the school lists), and every varsity row's MaxPreps career page for the claimed flag and its club teams. 592 pages linked for 452 players (Hudl 315, claimed MaxPreps 163, NCSA 59, SportsRecruits 55), each read twice in separate runs that agree; four soccer Hudl pages that also show the school's volleyball team count for volleyball too. Two Design Tech rows carry a rosterBehind grade conflict (their own Hudl pages state the class of 2027; MaxPreps' grade 11 is last season's). Not linked: Aly Peterson's and Lea Padilla's pages (St. Francis, Watsonville), already on the soccer registry records of the same players (Alyssandra Peterson, Lea Rose Padilla), which MaxPreps files under other careers; pages naming another school or a class year that disagrees; second accounts."
   ],
   "season": "26-27",
   "teams": [
@@ -1754,7 +1754,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1763,7 +1763,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1772,7 +1772,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1781,7 +1781,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1790,7 +1790,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1799,7 +1799,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1808,7 +1808,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1817,7 +1817,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1826,7 +1826,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1835,7 +1835,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1844,7 +1844,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1853,7 +1853,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1862,7 +1862,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1871,7 +1871,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1880,7 +1880,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1889,7 +1889,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1898,7 +1898,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1907,7 +1907,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1916,7 +1916,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1925,7 +1925,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1934,7 +1934,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1943,7 +1943,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1952,7 +1952,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1961,7 +1961,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1970,7 +1970,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1979,7 +1979,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1988,7 +1988,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -1997,7 +1997,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2006,7 +2006,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2015,7 +2015,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2024,7 +2024,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2033,7 +2033,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2042,7 +2042,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2051,7 +2051,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2060,7 +2060,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2069,7 +2069,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2078,7 +2078,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2087,7 +2087,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2096,7 +2096,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2105,7 +2105,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2114,7 +2114,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2123,7 +2123,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2132,7 +2132,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2141,7 +2141,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2150,7 +2150,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2159,7 +2159,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2168,7 +2168,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2177,7 +2177,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2186,7 +2186,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2195,7 +2195,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2204,7 +2204,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2213,7 +2213,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2222,7 +2222,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2231,7 +2231,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2240,16 +2240,65 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
       "slug": "design-tech",
       "sources": [],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "f0441727-bd82-4aaf-bd9d-ac46f562dea3",
+          "playerId": "p4f65af09a9",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/23534411",
+              "note": "The player's own Hudl profile, on Design Tech High School's volleyball team (Womens Junior Varsity Volleyball ), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read twice 2026-12-13).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Sonia Teismann",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2fc7853d-0cfb-4115-86d9-3b5128c8efff",
+          "playerId": "p6c9cbc6dad",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/23534445",
+              "note": "The player's own Hudl profile, on Design Tech High School's volleyball team (Womens Junior Varsity Volleyball ), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read twice 2026-12-13).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Sonya Koltun",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2258,7 +2307,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2267,7 +2316,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2276,7 +2325,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2285,7 +2334,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2294,7 +2343,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2303,7 +2352,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2312,7 +2361,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2321,7 +2370,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2330,7 +2379,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2339,7 +2388,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2348,7 +2397,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2357,7 +2406,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2366,7 +2415,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2375,7 +2424,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2384,7 +2433,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2393,7 +2442,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2402,7 +2451,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2411,7 +2460,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2420,7 +2469,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2429,7 +2478,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2438,7 +2487,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2447,7 +2496,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2456,7 +2505,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2465,7 +2514,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2474,7 +2523,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2483,7 +2532,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2492,7 +2541,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2501,7 +2550,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2510,7 +2559,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2519,7 +2568,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2528,7 +2577,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2537,7 +2586,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2546,7 +2595,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2555,7 +2604,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2564,7 +2613,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2573,7 +2622,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2582,7 +2631,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2591,7 +2640,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2600,7 +2649,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2609,7 +2658,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2618,7 +2667,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2627,7 +2676,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2636,7 +2685,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     },
     {
@@ -2645,7 +2694,7 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
       ]
     }
   ]

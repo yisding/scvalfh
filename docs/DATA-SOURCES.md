@@ -3633,6 +3633,49 @@ then assembled onto the first round's files (each new tie or profile says it is 
   title and description, quotes piece by piece; NCSA pages re-read by headless Chromium. All agreed, except
   where a page spells the name another way (Chin, Tuipulotu, Thornton, which the notes already say; Dalessandro without its apostrophe).
 
+
+**Round of 2026-12-13, the 100 teams added that day** (the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the nine
+CCS independents; 995 varsity and 502 JV rows on MaxPreps). The same rules and the same sources, in four separate
+passes whose findings were assembled by script; every page kept was read twice, in separate runs that agree.
+
+- **Hudl**, as above (the public GraphQL endpoint; query shapes from the fan.hudl.com bundle): 57 of the 100
+  schools are on Hudl, 37 with a girls volleyball team and 32 with a roster that has members; 240 team-season rosters
+  (2023 to 2026, since Hudl's season labels lag; the class year decides), 3,324 member entries. 437 name matches for
+  389 rows, 363 public pages; 315 linked (one page per player), and 4 soccer pages already linked that also show
+  the school's volleyball team now count for volleyball (Alexa Tajeldin and Payton Dorsey, Capuchino; Sienna Cooper,
+  Pacific Grove; Ella Dewig, St. Francis Watsonville). Two Design Tech rows, Sonia Teismann and Sonya Koltun, carry
+  a `rosterBehind` grade conflict: their pages, on the school's team, state the class of 2027 against MaxPreps' grade
+  11. Refused: 10 class years that disagree (5 seniors whose pages say 2026), second accounts, and Brennecke Daley
+  (Stevenson), whose registry class disagrees with her grade. Look-alike schools refused: Mountain View High for
+  Mountain View Academy, Eastside College Prep for East Palo Alto Academy, International High School for SF
+  International. Not on Hudl: 43 schools, among them every PSAL school but Design Tech and Stratford, Lowell,
+  Westmoor and most independents.
+- **SportsRecruits** probe, as above, for 1,466 named rows (31 have only an initial or no surname): 7,108
+  addresses, 1,399 live, 862 of them volleyball; 55 linked (39 name the school, 16 rest on class year plus
+  hometown; 4 on rows with no grade under the rule of the 2026-12-03 round). 548 live pages state a class year that
+  disagrees with the roster.
+- **MaxPreps career pages** for every varsity row (991), and the bio page of the 184 claimed or listing a club,
+  each read twice: 174 claimed, 163 linked (the rest already were, or are the same career under another address).
+  Abby Bedolla's and Ameryse Thatcher's claimed pages show another person's name and are not linked.
+- **NCSA** in headless Chromium, one page every 2.5 to 3.2 s: 38 city pages, 92 school pages and 1,159 name lookups
+  (191 live); 59 linked. Not done: the 368 JV rows by name (they were reached through the school lists only) and
+  the second suffix. Aby Teferi's second NCSA page (`abysinia-teferi1` is linked) and Bella Clawson's, which names
+  a Monterey Peninsula district school, are not linked.
+- **Clubs** (README, "Girls volleyball: recruiting"): `pnpm compare-club-rosters:volleyball` over the kept NCVA
+  copy, each cited TM2Sign roster re-read live (161 rosters, all 200), and the club lines of the pages above and of
+  Prep Dig player pages. 441 ties.
+- **Commitments**: Prep Dig (its California list, team pages for 73 schools, a player-page probe of 848 juniors,
+  seniors and ungraded rows), PrepVolleyball's California database (classes of 2027 to 2030), about 14 clubs'
+  commitment pages, 21 news sites (student papers, the Santa Cruz Sentinel, the Monterey Herald, Palo Alto Online,
+  the M-A Chronicle), Cal Poly's signing release, and the players' own pages: six commitments. The colleges' records
+  were read on their own athletics sites the same day; the SCAC's site and the NCAA directory answered 403.
+- **Blocked or failing hosts**: aragonoutlook.org (a Cloudflare challenge), smdailyjournal.com and hightidevb.com
+  (403), montereycountyweekly.com and sfexaminer.com (429); imuavbc.com, northcoastvolleyballclub.com,
+  whitestonevolleyball.com and riptidevc831.com did not answer. None was retried another way.
+- **Not covered**: most colleges' signing releases, student papers at most PAL, AAA and PSAL schools, name-by-name
+  web searches for most of the class of 2027, Hudl's athlete search for players at the 63 schools with no Hudl
+  roster, and Prep Dig for grades 9 and 10.
+
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site (`data/field-hockey/hudl-streams.json`)
 
 Links, not a source: no score, time or venue is read from Hudl. MaxPreps' schedule rows carry a game's NFHS

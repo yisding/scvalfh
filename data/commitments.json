@@ -60,15 +60,16 @@
       ]
     },
     "volleyball": {
-      "builtBy": "Research by hand, 2026-11-13 and 2026-11-14, for the girls volleyball build: commitment lists (Prep Dig, PrepVolleyball, Vision Volleyball Club's College Bound page, SportsRecruits' commits feed for program ids 6 to 453), college athletics sites' news feeds from 2026-11-11 on (292 on the first day, about 890 on the second), school and local papers, the clubs' commitment pages, the players' own recruiting pages and name-by-name web searches. Every quote was checked against its page as served that day, twice. A third round on 2026-11-22 re-read the lists, the clubs' pages, the colleges' signing releases, school and local news and SportsRecruits; its coverage is in the notes. A further round on 2026-11-25 over all four builds (README and DATA-SOURCES §1.15).",
-      "capturedAt": "2026-11-25",
+      "builtBy": "Research by hand, 2026-11-13 and 2026-11-14, for the girls volleyball build: commitment lists (Prep Dig, PrepVolleyball, Vision Volleyball Club's College Bound page, SportsRecruits' commits feed for program ids 6 to 453), college athletics sites' news feeds from 2026-11-11 on (292 on the first day, about 890 on the second), school and local papers, the clubs' commitment pages, the players' own recruiting pages and name-by-name web searches. Every quote was checked against its page as served that day, twice. A third round on 2026-11-22 re-read the lists, the clubs' pages, the colleges' signing releases, school and local news and SportsRecruits; its coverage is in the notes. A further round on 2026-11-25 over all four builds (README and DATA-SOURCES §1.15). A round on 2026-12-13 covered the 100 teams added that day (README and DATA-SOURCES §1.11).",
+      "capturedAt": "2026-12-13",
       "notes": [
         "Players on the 60 tracked varsity rosters a public page says have committed to, or signed with, a college team, in volleyball or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area; offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "Ten commitments: nine in volleyball and one in beach volleyball. Maura Hambly's is signed: Cal's own release of 2026-11-11 names her with Palo Alto High School. Aanya Hotha's (Penn), Kylee Mark's (Cal Poly) and Katie Hamburger's (Tulane, beach) rest on their schools' student papers, with Prep Dig or PrepVolleyball agreeing for the first two; neither Penn nor Cal Poly had posted a signing release by 2026-11-14, and Tulane's beach release of 2026-11-12 names five other signees, so those three stay committed. Emi Yu-Yang's (Hamilton) is medium: her own SportsRecruits page gives the class year, Palo Alto and the commitment but no school. The 2026-11-14 round added five: Chayse Courtney (Mitty, Stanford) and Abby Cardenas (Saint Francis, UC Irvine), both class of 2028, Eileen Pfeffer (St. Ignatius, Nevada) and Whitney Fleming (Valley Christian, UC Riverside), from Prep Dig's player pages with its California list (and PrepVolleyball or Vision's College Bound page agreeing for Courtney and Fleming), and Orli Jones (Notre Dame San Jose, Portland) from her own SportsRecruits page. Nevada's and UC Riverside's sites refused automated reads on 2026-11-14, so a signing release naming Pfeffer or Fleming was not checked; both stay committed.",
         "Recall is partial. The fall signing period opened three days before the second round and many colleges had posted nothing; 72 college sites refused automated reads (among them Cal, UC Irvine, UC Riverside, Nevada and Tulane). SportsRecruits' commits feed was read for 434 of about 3,700 programs. Name-by-name web searches covered every senior at the 60 schools and 40 of the 271 juniors; every named junior, senior and ungraded row was looked up on Prep Dig and PrepVolleyball, and on NCSA, where no commitment turned up.",
         "Tulane's beach volleyball conference is left blank: the schedule page read on 2026-11-13 was an earlier season's.",
         "On 2026-11-22 another round over the 876 varsity rows and 473 JV players, by the same rules. It added one commitment, Stella Broshear (Mitty, class of 2028) to Loyola Marymount in beach volleyball, medium: Vision Volleyball Club's College Bound page lists her under its class of 2028 with 'LMU (Beach)' and names no school, and Prep Dig's player page ties her name, class and Vision to Archbishop Mitty; Vision's line was on its page on 2026-11-14 and was not matched then. Eileen Pfeffer's is now signed: Nevada's own signing-day release of 2026-11-11 names her with Saint Ignatius College Preparatory (Nevada's site answered this round). New sources: the Mercury News' story of 2026-11-07, whose deck calls Mitty's Chayse Courtney, named in its headline and a photo caption, 'Stanford-bound' (only parts shown without a subscription are quoted), and Vision's College Bound lines for Maura Hambly and Aanya Hotha. So the file holds eleven commitments, two of them signed. College releases: 1,070 college athletics sites' news feeds (950 answered), 13,739 stories of Nov 10 to 22 opened and matched against every varsity and JV name, 139 of the 141 women's and beach volleyball signing releases among them; Penn, Cal Poly (whose beach release of Nov 16 names five others; Kylee Mark's commitment is indoor), Hamilton, UC Riverside and Portland had posted no volleyball signing release, so Hotha, Mark, Yu-Yang, Fleming and Jones stay committed, and no posted release omits a player listed here. 76 sites refused and were not read; Santa Clara's began answering with a bot check, so its volleyball signing story of Nov 11 (read on 2026-11-13 against varsity names only), its beach volleyball story of Nov 16 and its other sports' signing stories were not read. Lists: Prep Dig's California list (163 rows), its team pages for 58 of the 60 schools and a player-page probe for all 589 class-of-2027, class-of-2028 and ungraded varsity rows; PrepVolleyball's master list (836 rows) and California player database (1,050 players); the sites of 36 of the 37 clubs in clubs.json; the Prep Network's other-sport lists, TopDrawerSoccer, MileSplit and ADVNC; the 83 linked NCSA pages of seniors, juniors and ungraded rows (none shows a commitment). All 17 Prep Dig, PrepVolleyball and Vision quotes already here were found on their pages. News: 2,838 posts on 29 student-paper sites (The Catalyst at Notre Dame Belmont and The Halo Tribune at Santa Teresa are new this round), 3,887 posts of Nov 1 to 22 on 12 local news sites, the WCAL and WBAL schools' own news and athletics pages, and the 41 public schools' home pages; the signing posts found (Saint Francis' of Nov 12, Menlo's, King's Academy's page, St. Ignatius' list of 19 seniors, on which no volleyball player appears) name no rostered player. Web searches: one each for 60 class-of-2028 varsity players at 17 schools, and eight more by the list pass; none found a commitment, and the other 208 juniors not in the file were covered through the lists and the papers, not one by one. SportsRecruits: all 94 linked profiles re-read twice (two show a commitment, both in this file); an address probe for all 512 class-of-2027 and class-of-2028 rows with no linked profile (2,673 addresses, 619 live pages, no commitment by a rostered player); its commits feed for program ids 1 to 112, 454 to 474 and 1,045 to 3,700 (ids 475 to 1,044 have never been read for this build). Not read: the Mercury News' and San Francisco Chronicle's subscriber-only article text, Saint Francis' school site, STEPS Lacrosse, SwimCloud and a beach club's site (a bot check in the browser too), The Bear Witness at Branham (no answer), 31 NCSA pages of freshmen and sophomores, Instagram; no student paper was found for 32 schools.",
-        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. For volleyball it added one: Sophia Giles (The King's Academy) signed with Santa Clara in softball, from Santa Clara's own release of 2026-11-11, which names 'Sophie Giles' with The King's Academy and her First Team All-WBAL volleyball season (high; the nickname is backed by the school, the sport and the class). The 2026-11-22 round's exact-name match missed it. Nothing new on Prep Dig, PrepVolleyball or the 36 clubs' sites. On 2026-11-26 SportsRecruits' commits feed, read whole, added her own softball page as a second source."
+        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. For volleyball it added one: Sophia Giles (The King's Academy) signed with Santa Clara in softball, from Santa Clara's own release of 2026-11-11, which names 'Sophie Giles' with The King's Academy and her First Team All-WBAL volleyball season (high; the nickname is backed by the school, the sport and the class). The 2026-11-22 round's exact-name match missed it. Nothing new on Prep Dig, PrepVolleyball or the 36 clubs' sites. On 2026-11-26 SportsRecruits' commits feed, read whole, added her own softball page as a second source.",
+        "Round of 2026-12-13, the 100 teams added that day: six commitments. Ella Dueck (Aptos) signed with Cal Poly in beach volleyball (Cal Poly's release of 2026-11-16; the Santa Cruz Sentinel had her committed on 2026-09-09); Sophie Marks (Menlo-Atherton) to Colorado College (the M-A Chronicle); Maddie Willoughby (Carmel) to Bates and Cambria Lyon (Pacific Grove) to Cal Poly Pomona (the Monterey Herald's public summaries; the stories are subscribers' text and are not quoted); Amelie Pan (Pacific Collegiate) to Claremont-Mudd-Scripps in soccer (the Sentinel); Charlotte Searle (Carlmont) to Saint Michael's (her own NCSA page). Read: Prep Dig's California list, team pages and a player-page probe of the juniors, seniors and ungraded rows; PrepVolleyball's California database; about 14 clubs' commitment pages; student and local papers; the players' own pages. Not read: most colleges' signing releases, student papers at most PAL, AAA and PSAL schools, and name-by-name web searches for most seniors. Refused: Prep Dig pages that give a class year the roster does not (Chloe Schantz and Irie Butler, Santa Cruz), and a Harbor senior's commitment (Harbor has no roster on MaxPreps)."
       ]
     },
     "val-soccer": {
@@ -164,6 +165,12 @@
           "division": "ncaa-d3",
           "conference": "NESCAC",
           "url": "https://gobatesbobcats.com/sports/field-hockey"
+        },
+        {
+          "sport": "volleyball",
+          "division": "ncaa-d3",
+          "conference": "NESCAC",
+          "url": "https://gobatesbobcats.com/sports/womens-volleyball"
         }
       ],
       "sources": [
@@ -178,9 +185,13 @@
         {
           "url": "https://nescac.com/sports/fhockey",
           "what": "NESCAC's field hockey page, titled 'Field Hockey - New England Small College Athletic Conference'. Its member list includes Bates, so the conference is confirmed from the conference's own site."
+        },
+        {
+          "url": "https://gobatesbobcats.com/sports/womens-volleyball",
+          "what": "Bates athletics women's volleyball page (HTTP 200, read 2026-12-13). Embedded Sidearm metadata reads school_division DIII and school_conference NESCAC."
         }
       ],
-      "checkedOn": "2026-10-04"
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "brandeis",
@@ -422,6 +433,12 @@
           "division": "ncaa-d1",
           "conference": "Big West Conference",
           "url": "https://gopoly.com/sports/womens-volleyball"
+        },
+        {
+          "sport": "beach-volleyball",
+          "division": "ncaa-d1",
+          "conference": "Big West Conference",
+          "url": "https://gopoly.com/sports/beach-volleyball"
         }
       ],
       "sources": [
@@ -432,9 +449,35 @@
         {
           "url": "https://gopoly.com/sports/womens-volleyball",
           "what": "Cal Poly's page: 'Mustang Volleyball Remains Unbeaten After 11 Big West Matches', 'Clinches Big West Championship Berth'."
+        },
+        {
+          "url": "https://gopoly.com/sports/beach-volleyball",
+          "what": "Cal Poly's beach volleyball page (HTTP 200, read 2026-12-13), which lists 'Big West Championships' results and links the 'Big West Conference'. Cal Poly is an NCAA Division I member (its volleyball program's record, above)."
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "slug": "cal-poly-pomona",
+      "name": "California State Polytechnic University, Pomona",
+      "shortName": "Cal Poly Pomona",
+      "city": "Pomona",
+      "state": "CA",
+      "programs": [
+        {
+          "sport": "volleyball",
+          "division": "ncaa-d2",
+          "conference": "California Collegiate Athletic Association",
+          "url": "https://broncoathletics.com/sports/womens-volleyball"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://broncoathletics.com/sports/womens-volleyball",
+          "what": "Cal Poly Pomona Bronco Athletics' women's volleyball page (HTTP 200, read 2026-12-13). Embedded Sidearm metadata reads school_division DII and school_conference CCAA."
+        }
+      ],
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "carleton",
@@ -525,6 +568,28 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "slug": "claremont-mudd-scripps",
+      "name": "Claremont-Mudd-Scripps",
+      "shortName": "CMS",
+      "city": "Claremont",
+      "state": "CA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "Southern California Intercollegiate Athletic Conference",
+          "url": "https://cmsathletics.org/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cmsathletics.org/sports/womens-soccer",
+          "what": "Claremont-Mudd-Scripps Athletics' women's soccer page (HTTP 200, read 2026-12-13). Embedded Sidearm metadata reads school_division DIII and school_conference SCIAC. CMS is the joint program of Claremont McKenna, Harvey Mudd and Scripps colleges."
+        }
+      ],
+      "checkedOn": "2026-12-13"
+    },
+    {
       "slug": "colgate",
       "name": "Colgate University",
       "shortName": "Colgate",
@@ -579,6 +644,32 @@
         }
       ],
       "checkedOn": "2026-12-05"
+    },
+    {
+      "slug": "colorado-college",
+      "name": "Colorado College",
+      "shortName": "Colorado College",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "programs": [
+        {
+          "sport": "volleyball",
+          "division": "ncaa-d3",
+          "conference": "Southern Collegiate Athletic Conference",
+          "url": "https://cctigers.com/sports/womens-volleyball"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cctigers.com/sports/womens-volleyball",
+          "what": "Colorado College athletics' women's volleyball page (HTTP 200, read 2026-12-13): its links include 'Division III Tickets'. The Sidearm metadata reads school_division DI, the school's value (its hockey and women's soccer play in Division I), not the volleyball program's."
+        },
+        {
+          "url": "https://cctigers.com/sports/womens-volleyball/schedule",
+          "what": "The 2026 schedule page (HTTP 200, read 2026-12-13): SCAC matches and 'Tigers Wrap Up Season in SCAC Semifinals' (2026-11-13). The SCAC's own site answered 403 that day."
+        }
+      ],
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "columbia",
@@ -1567,6 +1658,28 @@
         }
       ],
       "checkedOn": "2026-10-06"
+    },
+    {
+      "slug": "saint-michaels",
+      "name": "Saint Michael's College",
+      "shortName": "Saint Michael's",
+      "city": "Colchester",
+      "state": "VT",
+      "programs": [
+        {
+          "sport": "volleyball",
+          "division": "ncaa-d2",
+          "conference": "Northeast-10 Conference",
+          "url": "https://smcathletics.com/sports/womens-volleyball"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://smcathletics.com/sports/womens-volleyball",
+          "what": "Saint Michael's College athletics' women's volleyball page (HTTP 200, read 2026-12-13). Embedded Sidearm metadata reads school_division DII and school_conference Northeast-10; the footer gives Colchester, VT."
+        }
+      ],
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "san-diego-state",
@@ -5723,6 +5836,142 @@
         }
       ],
       "basis": "Her own SportsRecruits soccer profile (linked in data/player-accounts.json the same day) names Lowell High School, San Francisco, the class of 2027, and the commitment to the University of California - Santa Cruz (commitment record created 2026-10-18, so asOf is that date; division NCAA DIII, Coast to Coast Conference per the page's data). The page gives her as Kelilah Coco Spirn; Lowell's row (no grade yet) is Kelilah Spirn, and class 2027 is a high school class this season (no-grade rule of 2026-11-25). Committed, not signed: Division III has no signing period. She is tied to SF Glens in clubs.json. Read through the page's own profile call twice in separate runs on 2026-12-12, agreeing. Found by the 2026-12-12 SportsRecruits address probe."
+    },
+    {
+      "playerId": "p275b1c312f",
+      "name": "Ella Dueck",
+      "college": "cal-poly",
+      "sport": "beach-volleyball",
+      "status": "signed",
+      "asOf": "2026-09-09",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/09/09/harbor-girls-volleyball-knocks-off-aptos-in-sccal-opener-local-roundup/",
+          "kind": "news",
+          "quote": "Senior outside hitter and captain Ella Dueck, who is committed to play beach volleyball at Cal Poly-San Luis Obispo, led the Mariners with 16 kills, six blocks, seven digs and three service aces.",
+          "statedSchool": "Aptos (article on Aptos High girls volleyball; \"the Mariners\")",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-09-09"
+        },
+        {
+          "url": "https://gopoly.com/news/2026/11/16/cal-poly-beach-volleyball-signs-5-to-national-letters-of-intent",
+          "kind": "college",
+          "quote": "The signees include Linnaea Nielsen (Redondo Beach, CA), Sienna Castillo (Redondo Beach, CA), Ella Dueck (Aptos, CA) … Ella Dueck Aptos, California / Aptos HS / MBsand",
+          "statedSchool": "Aptos HS",
+          "statedClassYear": null,
+          "sourceDate": "2026-11-16"
+        }
+      ],
+      "basis": "Cal Poly's own release of 2026-11-16 ('Cal Poly beach volleyball signs 5 to National Letters of Intent') names her with Aptos, California and Aptos HS among the signees; the Santa Cruz Sentinel's roundup of 2026-09-09 already called the Aptos senior committed to play beach volleyball at Cal Poly. Row: Aptos varsity, grade 12. Signed, dated by the earliest source's commitment (2026-09-09 committed; the release dates the signing)."
+    },
+    {
+      "playerId": "p70cf768ae0",
+      "name": "Sophie Marks",
+      "college": "colorado-college",
+      "sport": "volleyball",
+      "status": "committed",
+      "asOf": "2026-05-25",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://machronicle.com/signed-and-sealed-m-as-college-commits-2/",
+          "kind": "news",
+          "quote": "On May 25, senior Sophie Marks committed to play volleyball for Colorado College.",
+          "statedSchool": "M-A (M-A Chronicle, Menlo-Atherton's student paper, \"Signed and Sealed: M-A’s College Commits\")",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-05-25"
+        },
+        {
+          "url": "https://www.norstarvolleyball.com/college.html",
+          "kind": "club-site",
+          "quote": "NorStar athlete Committed · Colorado College Sophie Marks NorStar Volleyball Congratulations to Sophie on her commitment to Colorado College!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The M-A Chronicle, Menlo-Atherton's own student paper ('Signed and Sealed: M-A's College Commits', 2026-11-22), says senior Sophie Marks committed to play volleyball for Colorado College on May 25; NorStar Volleyball's college page lists her commitment too, and Prep Dig ties her, class of 2027, to Menlo-Atherton and NorStar. Row: Menlo-Atherton varsity, grade 12."
+    },
+    {
+      "playerId": "p5c421296de",
+      "name": "Maddie Willoughby",
+      "college": "bates",
+      "sport": "volleyball",
+      "status": "committed",
+      "asOf": "2026-11-12",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.montereyherald.com/2026/11/12/carmels-willoughby-commits-to-bates-college-for-volleyball/",
+          "kind": "news",
+          "quote": "Carmel middle blocker Maddie Willoughby has committed to play volleyball next fall at Bates College",
+          "statedSchool": "Carmel",
+          "statedClassYear": null,
+          "sourceDate": "2026-11-12"
+        }
+      ],
+      "basis": "The Monterey Herald of 2026-11-12 ('Carmel's Willoughby commits to Bates College for volleyball'): its public summary under the headline names Carmel's middle blocker and Bates College. The article body is subscribers' text and is not quoted. Row: Carmel varsity, grade 12."
+    },
+    {
+      "playerId": "p444579d4bb",
+      "name": "Cambria Lyon",
+      "college": "cal-poly-pomona",
+      "sport": "volleyball",
+      "status": "committed",
+      "asOf": "2026-12-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.montereyherald.com/2026/12/04/pacific-groves-lyon-commits-to-cal-poly-pomona/",
+          "kind": "news",
+          "quote": "Two-time all-county volleyball hitter Cambria Lyon of Pacific Grove has committed to Cal Poly, Pomona",
+          "statedSchool": "Pacific Grove",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-04"
+        }
+      ],
+      "basis": "The Monterey Herald of 2026-12-04 ('Pacific Grove's Lyon commits to Cal Poly, Pomona'): its public summary names Cambria Lyon of Pacific Grove and the college; the body is subscribers' text and is not quoted. Row: Pacific Grove varsity, grade 12."
+    },
+    {
+      "playerId": "p25e9a8546d",
+      "name": "Amelie Pan",
+      "college": "claremont-mudd-scripps",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-15",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/09/15/pvs-unbeaten-flag-football-team-hands-watsonville-its-first-loss-local-roundup/",
+          "kind": "news",
+          "quote": "Girls soccer Pan commits: PCS senior Amelie Pan announced on Instagram that she has verbally committed to play soccer for Claremont-Mudd-Scripps, an NCAA Division III Tournament qualifier last season. She plans to attend Harvey Mudd College in Claremont.",
+          "statedSchool": "PCS (Pacific Collegiate School)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-09-15"
+        }
+      ],
+      "basis": "The Santa Cruz Sentinel's local roundup of 2026-09-15 says PCS senior Amelie Pan verbally committed to play soccer for Claremont-Mudd-Scripps and plans to attend Harvey Mudd College. The paper reports her own announcement; the source cited is the paper. Row: Pacific Collegiate varsity volleyball, no grade on MaxPreps; 'senior' gives the class of 2027."
+    },
+    {
+      "playerId": "p6ef2c716d2",
+      "name": "Charlotte Searle",
+      "college": "saint-michaels",
+      "sport": "volleyball",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/belmont/carlmont-high-school1/charlotte-searle",
+          "kind": "ncsa",
+          "quote": "Hi, my name is Charlotte. I'm a 6'3 Senior at Carlmont High School in Belmont, California. I play for Union Volleyball Academy’s 18-National team located in Hayward. I’m committed to Saint Michael’s College.",
+          "statedSchool": "Carlmont High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own NCSA women's volleyball profile, which names Carlmont High School in Belmont and the class of 2027 (the roster's, grade 12), says in her own words that she is committed to Saint Michael's College. Read twice."
     }
   ]
 }
