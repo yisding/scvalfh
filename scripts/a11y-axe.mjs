@@ -122,8 +122,11 @@ const LEAGUES = snapshot
  * prefs script's own map to lib/leagues.ts.
  */
 const SOCAL_LEAGUES = new Set(['sunset', 'city', 'north-county', 'metro', 'independents']);
-/** The region a stored league stamps: 'socal', or null (no data-region: NorCal). */
-const regionStampOf = (league) => (league && SOCAL_LEAGUES.has(league) ? 'socal' : null);
+/**
+ * The region a stored league stamps: 'socal', or null (no data-region: NorCal). Only field hockey has a SoCal region:
+ * another build's `independents` is the CCS independents (volleyball's since 2026-12-13), and stamps none.
+ */
+const regionStampOf = (league) => (FIELD_HOCKEY && league && SOCAL_LEAGUES.has(league) ? 'socal' : null);
 /** The pinned team of the pin run (an MCAL team) and the league the prefs script derives from it. */
 const PIN = 'tamalpais';
 const PIN_LEAGUE = snapshot?.teams.find((t) => t.slug === PIN)?.league ?? 'mcal';
