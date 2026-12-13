@@ -91,7 +91,7 @@
       ],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "Sites to be announced. The NCVA’s listing names San Mateo Event Center, San Jose Convention Center, Santa Clara Convention Center, RallyHouse (Rohnert Park), UC Davis, Cal Expo and SAFE Credit Union Convention Center (Sacramento), The Roebbelen Center (Roseville) and Capital Sports Center (McClellan)",
+      "venue": "San Mateo Event Center (Jan 9–10 qualifier for 17s/18s); see the NCVA schedule for other dates and divisions",
       "place": "Northern California",
       "inNorCal": true,
       "summary": "Each age group plays only some of the listed days: a two-day qualifier, three league days and a two-day Region Championships, which are Mar 20–21 for the 17s, the 18s and the top 36 seeds of the 15s and 16s, May 1–2 for the 11s to 14s and May 22–23 for the other 15s and 16s. The NCVA says the schedule and the sites are subject to change.",
@@ -101,8 +101,8 @@
       "sources": [
         {
           "url": "https://ncva.com/girls/powerleague/",
-          "what": "NCVA Power League page",
-          "quote": "The published 2027 Power League schedule is subject to change and may be adjusted based on facility availability, site allocations, or the schedules of USA Volleyball National Qualifiers and other major events."
+          "what": "NCVA Power League qualifier table",
+          "quote": "17/18s | San Mateo Event Center | Jan 9 – 10"
         },
         {
           "url": "https://ncva.com/events/",
@@ -115,7 +115,7 @@
           "quote": "\"name\":\"2027 NCVA Girls Power League\",\"stripe_description\":\"27GPL\",\"state\":\"CA\",\"event_dates\":[\"2027-01-09\",\"2027-01-10\",\"2027-01-23\",\"2027-01-24\",\"2027-01-30\",\"2027-01-31\",\"2027-02-06\",\"2027-02-07\",\"2027-02-20\",\"2027-02-21\",\"2027-02-27\",\"2027-02-28\""
         }
       ],
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-13"
     },
     {
       "id": "golden-state-challenge-2027",
@@ -132,18 +132,18 @@
       "sessions": [],
       "expectedWhen": null,
       "lastHeld": null,
-      "venue": "San Mateo Event Center and other sites to be announced (the NCVA names Capital Sports Center, RallyHouse and Absolute Facility, Petaluma; its listing adds UC Davis)",
+      "venue": "San Mateo Event Center, Red Rock Shadelands (Walnut Creek), Absolute Facility (Petaluma), Capital Sports Center (McClellan) and Courtside Sports (Manteca)",
       "place": "Northern California",
       "inNorCal": true,
-      "summary": "All divisions play all three days.",
+      "summary": "All divisions play all three days. The NCVA lists 12 Club at Red Rock Shadelands, 13 Club at Absolute Facility, 15 and 16 Club at Capital Sports Center, and 17/18 Club at Courtside Sports. The 11s, all Open divisions and 14 Club are listed at San Mateo Event Center. Check the NCVA event page before traveling; venues may change.",
       "url": "https://ncva.com/golden-state-challenge/",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
         {
           "url": "https://ncva.com/golden-state-challenge/",
-          "what": "NCVA Golden State Challenge page",
-          "quote": "All divisions will play all 3 days. Playing Sites: San Mateo Event Center - Additional Sites TBA"
+          "what": "NCVA Golden State Challenge division and venue table",
+          "quote": "12 Club | Red Rock Shadelands, Walnut Creek"
         },
         {
           "url": "https://ncva.com/events/",
@@ -156,7 +156,7 @@
           "quote": "\"name\":\"2027 NCVA Golden State Challenge\",\"stripe_description\":\"27GOLDENSTATECHALL\",\"state\":\"CA\",\"event_dates\":[\"2027-01-16\",\"2027-01-17\",\"2027-01-18\"]"
         }
       ],
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2026-12-13"
     },
     {
       "id": "ncva-premier-league-2027",
