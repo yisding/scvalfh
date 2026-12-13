@@ -1781,6 +1781,23 @@ Harvard's sites (a bot check in the browser too), Redwood's and Marin Catholic's
 Diego County's signing event of Nov 12 (374 athletes, no names published). `docs/DATA-SOURCES.md` §1.1j3 has the
 rest.
 
+**The round of 2026-12-13, all four sports** (DATA-SOURCES §1.15, last entry) went over every row of the four
+builds, varsity and JV (11,357 rows), in every sport. Four new commitments: Sophia Norton (Piedmont Hills, soccer) to
+Cincinnati (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26); Molly Ogden (Torrey Pines,
+field hockey) to Bentley in lacrosse (her own SportsRecruits page, 12/7/2026); Sabina Sutaria (Menlo School, soccer)
+signed with UC Irvine in water polo (UC Irvine's release of Nov 23 and Menlo School's own story of Nov 11); Apollonia
+Cortese (Thomas More, volleyball) to Denver in lacrosse (Prep Girls Lacrosse's page and list, both naming Thomas
+More, and her own SportsRecruits page). Now signed: Claire Johnson (Redwood) with Cal in lacrosse (Cal's release of
+Dec 4), Delaney Kumer (Carlmont) with UC Davis in soccer (UC Davis' release of Dec 11 lists her among its signees
+with Carlmont, so hers is high now too) and Jace Cannon (Serra) with USC in football (USC's release of Dec 2; Serra's
+basketball roster no longer lists him, so he is shown nowhere for now). Shyla Paredes (Valley Christian) is high:
+Stick Together's NCFH.net awards post of Dec 8 names her school with her Cal Baptist softball commitment.
+Cincinnati, Bentley and Denver are new colleges, and UC Irvine has a water polo program. Not added: Zuri Brandt's
+Washington commitment, removed on 2026-11-25, as MaxPreps' Mitty roster still does not list her; Wyatt Vonblanco
+(Serra), committed in Prep Hoops' class of 2026 and on Cal State San Marcos' 2026-27 roster, a graduate's row.
+SportsRecruits' commits feed was read whole (88,891 records), and its name-and-class matches outside the file were
+all out-of-state namesakes.
+
 **When a roster refetch breaks it.** As for the clubs: a commitment whose player's row `pnpm fetch-rosters`
 drops or respells, or the overlay marks JV, is roster drift, left out of the site and reported as
 `commits: <team> / <player> (<college>): <what>` (`pnpm roster-drift`, a warning on the refresh's run page). A

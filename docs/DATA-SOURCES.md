@@ -4201,6 +4201,38 @@ assembler per sport built the files from them with a second read, and they are k
   *School pages:* each team's `schoolRoster` page re-read (soccer 45, basketball 47, volleyball 29, field hockey 39)
   for grades, positions, numbers and heights MaxPreps lacks.
 
+- **The commitment round of 2026-12-13, all four sports** (README "College commitments", the paragraph before "When
+  a roster refetch breaks it"). Every row of the four builds as they stood that day, varsity and JV (11,357 rows), in
+  any sport; five passes, each on one source family, every kept page read twice and re-read at assembly; each host one
+  request at a time or a few, backing off on 403, 429 and 5xx. *SportsRecruits' commits feed* read whole, program ids
+  1 to 3,800 (88,891 records on 1,464 programs, 14,548 of the class of 2027 or later; no request failed); matched by
+  first and last name against every row and by class year: 53 matches, all already in the file or the new Molly Ogden
+  and Apollonia Cortese, save 11 profiles opened and found to be namesakes in other states. *Linked profiles:* every
+  recruiting page linked to a row re-read (599 SportsRecruits pages with their profile data, 600 NCSA, 65 Prep Hoops,
+  51 PrepSoccer, 53 MAX Field Hockey in Chromium, 17 FieldLevel); two SportsRecruits pages are dead
+  (`jenna_yiseer`, `lauren_bailey10`, as on 2026-11-25). *Girls' lists and clubs:* MAX Field Hockey's table whole (74
+  pages, 1,772 rows), FH College Path 2027 to 2031, Play College Field Hockey's sheet (164), Stick Together since Nov
+  5, the field hockey clubs' pages; Prep Dig's California list (167), PrepVolleyball's California database (236) and
+  national list, Vision's College Bound page and about 65 volleyball clubs' sites; ADVNC, Lacrosse Masters, Prep Girls
+  Lacrosse and ten California lacrosse clubs' SportsRecruits commit lists; Cal Nuggets, Prep Softball and four NorCal
+  softball clubs; Prep Girls Hoops, MileSplit's California signings (75) and the Collegiate Water Polo Association's
+  posts (889). *Soccer:* TopDrawerSoccer's California search (2027: 227, 2028: 129; 2029 and 2030 empty), its national
+  lists and 53 articles of Nov 18 to Dec 12; SoccerWire's October and November lists and search endpoint (its December
+  list still 404); PrepSoccer's California list (174) and posts since Dec 2; all 60 soccer clubs' pages in Chromium.
+  *Boys:* Prep Hoops' NorCal list (29) and Prep Redzone's California list (199), both sites' search for all 1,388
+  grade-11 and grade-12 varsity rows, VerbalCommits' classes 2027 to 2029 in Chromium (1,623), On3/Rivals' California
+  football and basketball rankings, Prep Baseball Report's California commitments (338). *College releases:* 904
+  Sidearm hosts (27,662 stories of Nov 25 to Dec 13) and 43 WMT and sitemap hosts (2,727), about 1,370 signing stories
+  opened, plus 211 hosts read for football's early signing period. *News:* 86 local, regional and student WordPress
+  hosts since Nov 25 or 28 (about 17,000 posts) and about 30 schools' news pages. Found the four commitments, three
+  signings and one new source the README lists. *Not read:* 75 college hosts that refuse automated reads (USC's and
+  Harvard's sitemaps among them; USC's football release was read), the NCAA directory (403), 247Sports (a client
+  challenge), the Mercury News' Dec 2 signee list past its paywall (not cited), Palo Alto Online, the Almanac, the
+  Mountain View Voice, the San Mateo Daily Journal's site, Mission Local and other papers that answered 403 or 429,
+  STEPS California (502), Myto and WC Riptide (403), ClubLax (certificate), SwimSwam (Cloudflare), Serra's and Saint
+  Francis' school news (a challenge, 403). Leads left for when their rosters post: Leah McDowell (Sequoia, LMU soccer,
+  the Raven Report of Nov 30) and a dozen football signees at roster schools who are on no basketball roster.
+
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
 USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,
