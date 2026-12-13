@@ -29,7 +29,7 @@ import {
 } from '../lib/players/club-rosters';
 import type { ClubsView } from '../lib/players/clubs-schema';
 import { circuitClassYears, isPlaceholder, parseTeamList, parseTeamPage, splitName } from '../scripts/fetch-club-rosters-circuitstats.mjs';
-import { ageGroupClassYears } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { ageGroupClassYears, comparedClassYears } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { clubsViewOf } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
@@ -502,6 +502,18 @@ describe('the league-roster rule, as the other sports use it', () => {
     expect(ageGroupClassYears(16, 2026)).toEqual([2027, 2028]);
     expect(ageGroupClassYears(17, 2026)).toEqual([2026, 2027]);
     expect(ageGroupClassYears(14, 2027)).toEqual([2030, 2031]);
+  });
+
+  it('compares an age group on its classes in high school, and one whose classes have all graduated on the two after them', () => {
+    const season = { first: 2027, last: 2030 };
+    expect(comparedClassYears(16, 2026, season)).toEqual([2027, 2028]);
+    // The 2026 league's 17s: the class of 2026 has graduated, the class of 2027 has not; no player playing up.
+    expect(comparedClassYears(17, 2026, season)).toEqual([2027]);
+    // The 2026 league's 18s (2025 and 2026): every row still in high school played up one or two years (2026-12-13).
+    expect(comparedClassYears(18, 2026, season)).toEqual([2027, 2028]);
+    expect(comparedClassYears(18, 2027, season)).toEqual([2027]);
+    // Too young for high school: nothing.
+    expect(comparedClassYears(13, 2027, season)).toEqual([]);
   });
 
   it('compares a TM2Sign row on its age group\'s classes, in the class-year tier, and never a player playing up', () => {

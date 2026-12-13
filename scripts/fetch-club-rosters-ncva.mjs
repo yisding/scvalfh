@@ -30,7 +30,7 @@
  * Read: the girls teams of the NCVA region (region NC, or a team with no region of a club that has NC teams),
  * in the age groups that can hold a player in high school in 2026-27 (below), and in any other age group the
  * league's event file keeps (lib/ncva/events.ts `ages`, by the event's id: the 2026 league's 18s, whose teams have
- * pages), kept with no class (`classYears: []`) for the pages alone and never compared. A team listed twice is read once,
+ * pages), kept for the pages and compared on the classes that can be playing up on it (below). A team listed twice is read once,
  * within one event (`readOnce` below; DATA-SOURCES §1.18, "What identifies a team"):
  *   - a USAV code (`alternate_identifier`) is read in one division: that of its first row by id that has a
  *     `club_team_id`, else of its first row. A row of the code in another division is not read: a 17s or 18s
@@ -56,9 +56,12 @@
  * players born on or after July 1 of Y-A-1, and a player not playing up was born before July 1 of Y-A.
  * California's school-entry cutoff is September 1, so those players are in the classes of Y-A+17 (born July
  * or August of Y-A-1) and Y-A+18: a 16s team of the 2026 league is the classes of 2027 and 2028. A player
- * playing up (a younger player on an older team) is in a later class, which the comparison never admits.
- * The 2026 league's 18s (classes 2025 and 2026) hold no such class: they are read for their pages and kept with
- * `classYears: []`. The 2027 league's 13s (2031 and 2032) are not read: its event file keeps the 14s to the 18s.
+ * playing up (a younger player on an older team) is in a later class, which the comparison does not admit while
+ * the age group's own classes are in high school. The 2026 league's 18s (classes 2025 and 2026) have graduated, so a
+ * player of theirs still in high school is one who played up: they are read for their pages and compared on the two
+ * classes after theirs, 2027 and 2028 (owner's decision, 2026-12-13: 19 such players found on this season's or last
+ * season's high school rosters, the classes of 2027 and 2028; `comparedClassYears`). The 2027 league's 13s (2031 and
+ * 2032) are not read: its event file keeps the 14s to the 18s.
  *
  * `clubSlugs` (a TM2Sign club name → the club's slug in data/volleyball/clubs.json) is hand-kept in the file
  * and carried over, all but a name no team of the written copy has (carried teams count): when the source renames a
@@ -160,6 +163,20 @@ export function sameRosterRows(eligible, read) {
 /** The classes an age group admits in the season ending in `seasonEnd` (see the header). */
 export function ageGroupClassYears(age, seasonEnd) {
   return [seasonEnd - age + 17, seasonEnd - age + 18];
+}
+
+/**
+ * The classes in high school this season a team of the age group is compared on: those its age group admits;
+ * where all of them have graduated (the 2026 league's 18s), the two classes after them, the players playing up one
+ * or two years (see the header). Empty for an age group too young for high school.
+ * @param {number} age
+ * @param {number} seasonEnd
+ * @param {{ first: number; last: number }} season
+ */
+export function comparedClassYears(age, seasonEnd, season) {
+  const [first, last] = ageGroupClassYears(age, seasonEnd);
+  const years = last < season.first ? [last + 1, last + 2] : [first, last];
+  return years.filter((y) => y >= season.first && y <= season.last);
 }
 
 /**
@@ -274,10 +291,10 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       if (age === null) continue;
       if (!(t.region === 'NC' || ((t.region === null || t.region === '') && ncClubs.has(t.club_name)))) continue;
       const [first, last] = ageGroupClassYears(age, league.seasonEnd);
-      // No class in high school this season: read only where the league's event file keeps the age (its teams have
-      // pages), with no class to be compared on.
+      // No class of its own in high school this season: read only where the league's event file keeps the age (its
+      // teams have pages), and compared on the classes playing up on it (`comparedClassYears`).
       if ((last < SEASON_CLASSES.first || first > SEASON_CLASSES.last) && !eventKeepsAge(league.eventId, age)) continue;
-      eligible.push({ t, age, classYears: [first, last].filter((y) => y >= SEASON_CLASSES.first && y <= SEASON_CLASSES.last) });
+      eligible.push({ t, age, classYears: comparedClassYears(age, league.seasonEnd, SEASON_CLASSES) });
     }
     const once = new Set(readOnce(eligible.map(({ t }) => t)).map((t) => t.id));
     const wanted = eligible.filter(({ t }) => once.has(t.id)).sort((a, b) => a.t.id - b.t.id);
@@ -354,8 +371,8 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     season: SEASON,
     notes: [
       'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.',
-      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is never matched.',
-      'Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team\'s page; never compared). Not kept: staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s hold no such player either: they are kept for their teams\' pages with no class (classYears []), and are never compared.',
+      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is not matched, except on a team whose own classes have all graduated, which is compared on the two classes after them (below).',
+      'Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team\'s page; never compared). Not kept: staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams\' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).',
       ...withCarryNote(notes, carried.note),
     ],
     leagues: carried.leagues,

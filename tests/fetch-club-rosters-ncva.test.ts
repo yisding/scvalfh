@@ -297,17 +297,18 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(ClubRostersFileSchema.safeParse(file).success).toBe(true);
   });
 
-  it('keeps an age group with no class in high school where the league\'s event file keeps it, with no class to compare on', async () => {
+  it('keeps an age group with no class of its own in high school where the league\'s event file keeps it, compared on the classes playing up', async () => {
     expect(await run(upstream().fetchImpl)).toBe(0);
     const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ league: string; division: string; teamId: number; classYears: number[]; players: unknown[] }> };
     // The 2026 league's 18s (classes 2025 and 2026): the archive event file keeps the 13s to the 18s, so the team
-    // has a page and its roster is kept, with no class.
+    // has a page and its roster is kept; its own classes have graduated, so it is compared on the classes of 2027
+    // and 2028, the players who played up on it (2026-12-13).
     const eighteens = file.teams.find((t) => t.teamId === 9005)!;
-    expect(eighteens).toMatchObject({ league: 'ncva-power-2026', division: '18s', classYears: [] });
+    expect(eighteens).toMatchObject({ league: 'ncva-power-2026', division: '18s', classYears: [2027, 2028] });
     expect(eighteens.players).toHaveLength(2);
     // The 2027 league's 13s (9103): no class in high school and no page (its event file keeps the 14s up), not read.
     expect(file.teams.some((t) => t.teamId === 9103)).toBe(false);
-    expect(file.teams.filter((t) => t.classYears.length === 0).map((t) => t.teamId)).toEqual([9005]);
+    expect(file.teams.filter((t) => t.classYears.length === 0).map((t) => t.teamId)).toEqual([]);
     expect(eventKeepsAge(2136, 18)).toBe(true);
     expect(eventKeepsAge(2136, 13)).toBe(true);
     expect(eventKeepsAge(2136, 12)).toBe(false);
