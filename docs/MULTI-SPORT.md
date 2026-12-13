@@ -462,8 +462,10 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 "like basketball and soccer", independents included. `lib/league-config/volleyball/{pal,sccal,pcal,psal,aaa,independents}.ts`
 and their registries add 100 teams (160 in all), the `sfs` section joins `VOLLEYBALL_SECTIONS`, and four schools join
 `lib/schools/table/ccs.ts`. The season was over, so the data was fetched once with `--force`. Last season's standings
-for these leagues, their recruiting sweep and the PAL's own volleyball documents (its site refuses scripts) are not
-done (README, "The rest of the CCS and the AAA in the volleyball build").
+come from the AAA's own table; the other new leagues publish none that a script can read. Their recruiting sweep and the
+PAL's own volleyball documents (its site refuses scripts) are not done (README, "The rest of the CCS and the AAA in the
+volleyball build"). The volleyball Worker grew with the data, 2,859,357 B to 3,669,357 B gzip, so its line in
+`scripts/assert-budgets.ts` moved from baseline + 1700 KB to + 2500 KB (92 % used), by the rule of every earlier move.
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the

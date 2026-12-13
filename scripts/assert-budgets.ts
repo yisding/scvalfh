@@ -34,7 +34,7 @@
  * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.2 ×, 0.4 × baseline `schedule` |
  * | `/recruiting` HTML gzip (volleyball, DESIGN §17.4)             | ≤ 1.7 × baseline `schedule`        |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
- * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 1700 KB               |
+ * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 2500 KB               |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
  * build crossed nine lines of this table (the Worker among them) and came within 1 % of a tenth
@@ -491,6 +491,17 @@ if (existsSync(WORKER_BUNDLE)) {
   if (baseline.workerGzip == null) {
     rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no baseline: reported only)`);
   } else {
+    // baseline + 2500 KB for volleyball since 2026-12-13 (it was + 1700 KB). The build took in the rest of the CCS and
+    // the AAA (160 teams, from 60; README, "The rest of the CCS and the AAA in the volleyball build"), and every bundled
+    // data file grew with the registry, none out of proportion. gzip -9, before (origin/main) and after: snapshot.json
+    // 249,166 → 474,441, player-stats.json 264,060 → 469,641, claims.json 203,346 → 394,457, team-rosters.json 155,711 →
+    // 324,074, rosters.json 123,365 → 267,026, jv.json 118,996 → 233,403, jv-rosters.json 60,799 → 135,096,
+    // prior-season.json 22,970 → 78,605, prior-players.json 25,504 → 50,005. `pnpm build:cloudflare` at
+    // SCVAL_BUILD_AT=2026-12-13T00:00:00Z measured 3,669,357 B over 371 files, 502,906 B over the old line. The new
+    // allowance is the measured bytes plus about 10 %, rounded to 100 KB, the rule of every move below: baseline +
+    // 2500 KB = 3,985,651 B (92 % used). Keeping each sport's Worker to its own data and configs would take growth like
+    // this back out; it is not done yet.
+    //
     // The volleyball build's own line (2026-12-12; docs/MULTI-SPORT.md, "Ready to build", item 3): baseline + 1700 KB,
     // checked by the volleyball job in ci after its `build:cloudflare`. Measured on this tree at
     // SCVAL_BUILD_AT=2026-12-12T12:00:00Z: 2,859,357 B over 347 files (13,263,472 B raw; 2,858,328 B before the
@@ -544,7 +555,7 @@ if (existsSync(WORKER_BUNDLE)) {
     // page says there is no compressed size limit (gzip is shown for reference only), so this line is
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
     if (IS_VOLLEYBALL) {
-      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1700 * KB, 'baseline + 1700 KB, volleyball');
+      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 2500 * KB, 'baseline + 2500 KB, volleyball');
     } else {
       check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
     }
