@@ -16,7 +16,8 @@
  * schools field hockey does not have, and the WCAL's Bellarmine and Serra and the PCAL's and PSAL's basketball-only
  * schools, only the basketball registry's) is fetched with
  * `SCVAL_SPORT=soccer pnpm fetch-mascots --only <slug>` (one `--only` per slug; `SCVAL_SPORT=basketball` for a
- * basketball-only school).
+ * basketball-only school, `SCVAL_SPORT=volleyball` for a volleyball-only one: Luis Valdez, Mt. Madonna, St. Abraham's
+ * and Waldorf).
  * One public/mascots/ serves every sport's build.
  *
  * Self-hosted, never hotlinked: the site makes no third-party image request. The files are
@@ -68,6 +69,12 @@ import { SCVAL_SOCCER_SEEDS } from '../lib/registry/soccer/scval';
 import { WBAL_SOCCER_SEEDS } from '../lib/registry/soccer/wbal';
 import { WCAL_SOCCER_SEEDS } from '../lib/registry/soccer/wcal';
 import { VAL_SOCCER_SEEDS } from '../lib/registry/val-soccer/val';
+import { AAA_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/aaa';
+import { CCS_INDEPENDENTS_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/independents';
+import { PAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/pal';
+import { PCAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/pcal';
+import { PSAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/psal';
+import { SCCAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/sccal';
 import { MASCOT_FILE_SIZES } from '../lib/schools/mascots';
 import { CHROME_USER_AGENT, HttpClient } from '../lib/sources/http';
 import { TEAMS } from '../lib/teams';
@@ -267,6 +274,16 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     url: `${FINALSITE}/v1655413514/cusdk8org/myac7k9yffes5dotqzr4/miller_logo_2022.png`,
     why: "the school site's header logo, the Miller mustang roundel (1020×1020)",
   },
+  // Two volleyball-only CCS schools (2026-12-13) MaxPreps has no mascot for (its gif answers 404).
+  'mt-madonna': {
+    url: 'https://www.mountmadonnaschool.org/wp-content/uploads/2024/05/MMS-Main-Logo-Blue-New.svg',
+    crop: { left: 0, top: 0, width: 640, height: 600 },
+    why: "MaxPreps has no mascot (404); the hawk seal of the school site's main logo (an SVG, the seal beside \"Mount Madonna School\")",
+  },
+  'waldorf-peninsula': {
+    url: 'https://images.squarespace-cdn.com/content/v1/686d4aa06d9aee036a7ecdcb/d858299b-2c64-42ce-9921-645856f642d2/favicon.ico',
+    why: "MaxPreps has no mascot (404); the school site's own \"WSP\" square, its site icon (a 1250×1250 PNG; its header logo is a white wordmark)",
+  },
 };
 
 /** Every slug the winter registries and the VAL's hold: an override may name one in a build whose registry does not. */
@@ -277,6 +294,8 @@ const WINTER_SLUGS: ReadonlySet<string> = new Set(
     ...WCAL_SOCCER_SEEDS, ...WBAL_SOCCER_SEEDS, ...PAL_SOCCER_SEEDS, ...SCCAL_SOCCER_SEEDS, ...WCAL_BASKETBALL_SEEDS,
     ...PCAL_SOCCER_SEEDS, ...PSAL_SOCCER_SEEDS, ...PCAL_BASKETBALL_SEEDS, ...PSAL_BASKETBALL_SEEDS,
     ...AAA_SOCCER_SEEDS, ...AAA_BASKETBALL_SEEDS, ...CCS_INDEPENDENTS_BASKETBALL_SEEDS,
+    ...PAL_VOLLEYBALL_SEEDS, ...SCCAL_VOLLEYBALL_SEEDS, ...PCAL_VOLLEYBALL_SEEDS, ...PSAL_VOLLEYBALL_SEEDS,
+    ...AAA_VOLLEYBALL_SEEDS, ...CCS_INDEPENDENTS_VOLLEYBALL_SEEDS,
   ].map((s) => s.slug),
 );
 

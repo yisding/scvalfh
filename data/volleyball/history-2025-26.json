@@ -1,5 +1,209 @@
 {
   "leagues": {
+    "aaa": {
+      "divisions": [
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d1",
+          "label": "Division 1",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 0,
+                "leagueRecord": "12-0",
+                "name": "Lincoln/San Francisco",
+                "overallRecord": "35-5",
+                "place": 1,
+                "slug": "lincoln-sf",
+                "t": 0,
+                "w": 12
+              },
+              {
+                "l": 2,
+                "leagueRecord": "10-2",
+                "name": "Lowell",
+                "overallRecord": "11-3",
+                "place": 2,
+                "slug": "lowell",
+                "t": 0,
+                "w": 10
+              },
+              {
+                "l": 4,
+                "leagueRecord": "8-4",
+                "name": "Washington/SF",
+                "overallRecord": "9-5",
+                "place": 3,
+                "slug": "washington-sf",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 6,
+                "leagueRecord": "6-6",
+                "name": "ICA Cristo Rey Academy",
+                "overallRecord": "13-16",
+                "place": 4,
+                "slug": "ica-sf",
+                "t": 0,
+                "w": 6
+              },
+              {
+                "l": 8,
+                "leagueRecord": "4-8",
+                "name": "Balboa",
+                "overallRecord": "7-9",
+                "place": 5,
+                "slug": "balboa-sf",
+                "t": 0,
+                "w": 4
+              },
+              {
+                "l": 11,
+                "leagueRecord": "1-11",
+                "name": "KIPP San Francisco College Prep",
+                "overallRecord": "1-11",
+                "place": 6,
+                "slug": "kipp-sf",
+                "t": 0,
+                "w": 1
+              },
+              {
+                "l": 11,
+                "leagueRecord": "1-11",
+                "name": "Galileo",
+                "overallRecord": "1-11",
+                "place": 6,
+                "slug": "galileo",
+                "t": 0,
+                "w": 1
+              }
+            ]
+          }
+        },
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d2",
+          "label": "Division 2",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 0,
+                "leagueRecord": "14-0",
+                "name": "Mission",
+                "overallRecord": "14-2",
+                "place": 1,
+                "slug": "mission-sf",
+                "t": 0,
+                "w": 14
+              },
+              {
+                "l": 2,
+                "leagueRecord": "12-2",
+                "name": "Phillip & Sala Burton",
+                "overallRecord": "12-3",
+                "place": 2,
+                "slug": "burton",
+                "t": 0,
+                "w": 12
+              },
+              {
+                "l": 4,
+                "leagueRecord": "10-4",
+                "name": "John O'Connell",
+                "overallRecord": "10-4",
+                "place": 3,
+                "slug": "oconnell",
+                "t": 0,
+                "w": 10
+              },
+              {
+                "l": 7,
+                "leagueRecord": "7-7",
+                "name": "CAL Academy",
+                "overallRecord": "7-7",
+                "place": 4,
+                "slug": null,
+                "t": 0,
+                "w": 7
+              },
+              {
+                "l": 8,
+                "leagueRecord": "6-8",
+                "name": "San Francisco International",
+                "overallRecord": "6-8",
+                "place": 5,
+                "slug": "sf-international",
+                "t": 0,
+                "w": 6
+              },
+              {
+                "l": 9,
+                "leagueRecord": "5-9",
+                "name": "Wallenberg",
+                "overallRecord": "5-9",
+                "place": 6,
+                "slug": "wallenberg",
+                "t": 0,
+                "w": 5
+              },
+              {
+                "l": 12,
+                "leagueRecord": "2-12",
+                "name": "Sterne School",
+                "overallRecord": "2-13",
+                "place": 7,
+                "slug": null,
+                "t": 0,
+                "w": 2
+              },
+              {
+                "l": 14,
+                "leagueRecord": "0-14",
+                "name": "Thurgood Marshall Academic",
+                "overallRecord": "0-14",
+                "place": 8,
+                "slug": "marshall-sf",
+                "t": 0,
+                "w": 0
+              }
+            ]
+          }
+        }
+      ],
+      "league": "Academic Athletic Association",
+      "provenance": {
+        "allLeague": null,
+        "builtBy": "scripts/build-history.ts",
+        "extraction": "Read 2026-12-13 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records.",
+        "notes": [
+          "AAA girls volleyball 2025-26, from cifsf.org: the standings linked from https://www.cifsf.org/standings/. Rows are in the league's own order; nothing is recomputed.",
+          "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Volleyball, Girls), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=13): \"HS Girls Volleyball (Varsity) Division 1\" and \"… Division 2\".",
+          "Each table prints School, League and Overall (W-L-T; volleyball has no ties, so each record here is W-L) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (Division 1: 6, 6).",
+          "Division 1 also lists \"The Academy\" with no record; its row is left out.",
+          "The page's one 2025-26 \"HS Girls Volleyball (JV)\" table repeats varsity records (Lincoln 12-0 in league and 35-5 overall, its Division 1 line), so it is not transcribed and every JV table here is empty.",
+          "Division membership is 2025-26's: Mission won Division 2 then and plays Division 1 in 2026-27; KIPP San Francisco College Prep played Division 1 then and plays Division 2.",
+          "CAL Academy and Sterne School are Division 2 teams now as then, but MaxPreps carries none of their 2026 league matches, so neither is a team of this build (DATA_QUALITY.notCovered): their rows keep no slug (leftBuild).",
+          "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+        ],
+        "publisher": "cifsf.org",
+        "retrievedOn": "2026-12-13",
+        "source": "league-documents",
+        "standings": {
+          "kind": "page",
+          "url": "https://www.cifsf.org/standings/"
+        }
+      },
+      "status": "available"
+    },
     "bval": {
       "divisions": [
         {
@@ -591,6 +795,53 @@
         "pastDivisions": []
       },
       "status": "available"
+    },
+    "independents": {
+      "checked": [
+        "https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: “Associate Members”, placed in no league)"
+      ],
+      "checkedOn": "2026-12-13",
+      "league": "CCS independents",
+      "reason": "The CCS independents are this site’s grouping of CCS associate members in no league, so no 2025-26 table of them was published. This site added the CCS independents’ girls volleyball teams on December 13, 2026.",
+      "status": "unavailable"
+    },
+    "pal": {
+      "checked": [
+        "https://pal.smcoe.org/standings (the league’s standings page: it answered our requests with HTTP 403)"
+      ],
+      "checkedOn": "2026-12-13",
+      "league": "Peninsula Athletic League",
+      "reason": "We could not read the PAL’s 2025-26 girls volleyball standings: they are on the league’s own site, which refused our requests. This site added PAL girls volleyball on December 13, 2026. We do not show standings or awards from third-party sources.",
+      "status": "unavailable"
+    },
+    "pcal": {
+      "checked": [
+        "https://pcalathletics.org/history/ (the league’s History pages: division title holders by season, through 2024-25, and no standings)",
+        "https://pcalathletics.org/girls-volleyball/ (this season’s schedules only)"
+      ],
+      "checkedOn": "2026-11-25",
+      "league": "Pacific Coast Athletic League",
+      "reason": "We found no official 2025-26 final standings for PCAL girls volleyball: pcalathletics.org’s History pages name each season’s division title holders, the last for 2024-25, and publish no standings. This site added PCAL girls volleyball on December 13, 2026. We do not show standings or awards from third-party sources.",
+      "status": "unavailable"
+    },
+    "psal": {
+      "checked": [
+        "https://sites.google.com/almaheights.org/psal (the league’s site: members, schedules, governance and honors, and no standings)",
+        "https://sites.google.com/almaheights.org/psal/schedules (this season’s schedules, which name MaxPreps as the league’s official site)"
+      ],
+      "checkedOn": "2026-11-25",
+      "league": "Private School Athletic League",
+      "reason": "We found no official 2025-26 final standings for PSAL girls volleyball: the league’s site keeps no standings and names MaxPreps as its official site for schedules and stats. This site added PSAL girls volleyball on December 13, 2026. We do not show standings or awards from third-party sources.",
+      "status": "unavailable"
+    },
+    "sccal": {
+      "checked": [
+        "https://sccal.org/ (the league’s site: its menu links schedules, by-laws and policies, and no standings)"
+      ],
+      "checkedOn": "2026-12-13",
+      "league": "Santa Cruz Coast Athletic League",
+      "reason": "We found no official 2025-26 final standings for SCCAL girls volleyball: sccal.org keeps no standings page or archive. This site added SCCAL girls volleyball on December 13, 2026. We do not show standings or awards from third-party sources.",
+      "status": "unavailable"
     },
     "scval": {
       "divisions": [

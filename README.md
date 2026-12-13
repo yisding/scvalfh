@@ -40,10 +40,12 @@ the AAA and the CCS independents on 2026-12-07 (see "AAA and CCS independents in
 recruiting pages too (/clubs, /commits, /recruiting), from research of 2026-11-21. See
 "Boys basketball" and "Girls soccer and boys basketball: recruiting" under "Local development" and docs/MULTI-SPORT.md.
 
-**Girls volleyball (SCVAL, BVAL, WCAL and WBAL, 2026).** The same code builds a fourth site, NorCal High School Girls
+**Girls volleyball (every CCS league, the CCS independents and the AAA, 2026).** The same code builds a fourth site, NorCal High School Girls
 Volleyball, when `SCVAL_SPORT=volleyball` is set: the SCVAL's 15 girls volleyball teams (De Anza 7, El Camino 8),
 the BVAL's 26 (Mt. Hamilton 6, Santa Teresa 6, Almaden Valley 6, West Valley 8), the WCAL's 6 and the WBAL's 13
-(Foothill 7, Skyline 6; both leagues added 2026-11-14, see "WCAL and WBAL in the volleyball build"), 60 teams, fall 2026, from the data
+(Foothill 7, Skyline 6; both leagues added 2026-11-14, see "WCAL and WBAL in the volleyball build"); and since
+2026-12-13 the PAL's 16, the SCCAL's 7, the PCAL's 31, the PSAL's 24, the AAA's 13 and the CCS independents' 9 (see
+"The rest of the CCS and the AAA in the volleyball build"), 160 teams, fall 2026, from the data
 under `data/volleyball/`, with a match's score read as its sets won, tables ordered on the league record and
 player stats per set. Its /playoffs draws one bracket per division, read whole from MaxPreps' tournament pages
 (`playoffs.brackets`): every CIF State division (its NorCal regional, then the state final), then every CCS
@@ -4439,6 +4441,57 @@ rules. The registry holds 60 teams.
   documents (transcribed 2026-11-16; see "WCAL and WBAL last season").
 - **The test corpus** (`tests/fixtures/corpus/volleyball-2026-11-14/`) was recaptured on 2026-11-14 with all four
   leagues.
+
+### The rest of the CCS and the AAA in the volleyball build
+
+The volleyball build covers the same leagues as the winter builds (owner request, 2026-12-13): the PAL, the SCCAL, the
+PCAL and the PSAL, so every CCS league; the CCS independents; and the San Francisco Section's AAA, with the Section's
+block in `lib/league-config/volleyball/sections.ts`. The registry holds 160 teams. The season was over when they were
+added, so the first refresh was run with `--force`. Each league is read by membership, as the winter builds read
+them: a league match is a match between two members of one division inside its league play that MaxPreps does not
+type as a tournament or postseason contest. Membership is the league's own where its schedule could be read, and
+otherwise the CCS's League Placement and Classification by Sport 2026-27 ("Updated: 9/29/2026", girls volleyball page).
+
+- **PAL** (`lib/league-config/volleyball/pal.ts`): Bay and Ocean, eight teams each, a double round robin of 14 matches,
+  Sep 10 to Oct 27. pal.smcoe.org answers scripts with 403, so its volleyball schedule and Volleyball Bylaws were not
+  read. The four automatic berths (Bay 1-3, Ocean 1) are the PAL's rule in its basketball and soccer bylaws, and the
+  config says so. No tiebreak is computed (`no-rule`). MaxPreps lists 53 of the Ocean's 56 league matches.
+- **SCCAL** (`lib/league-config/volleyball/sccal.ts`): seven teams, Mt. Madonna among them (new to the school table),
+  a double round robin of 12 matches, Sep 8 to Oct 22, then the SCCAL tournament (Oct 26-28, the top six). Two
+  berths: the champion and the tournament's winner (Article XLV §E, §K).
+- **PCAL** (`lib/league-config/volleyball/pcal.ts`): Gabilan, Mission and Cypress (eight each, 14 matches) and Santa
+  Lucia (seven, 12 matches). Chartwell, which the CCS placed in Santa Lucia, is dropped from the league's revised
+  schedule and is not here. Seven berths (Sports Rules – Girls Volleyball §1.9). MaxPreps' Cypress table leaves out
+  Everett Alvarez and Greenfield, and its PCAL records are short of the schedules.
+- **PSAL** (`lib/league-config/volleyball/psal.ts`): Bay, Coastal, North and South, six teams each, ten matches.
+  The Bay's top two are automatic qualifiers; the PSAL tournament (Oct 26 and 28) gives the other two berths. MaxPreps'
+  records include the tournament, so they run ahead of ours.
+- **CCS independents** (`lib/league-config/volleyball/independents.ts`): the nine associate members with a girls
+  volleyball team (Apostles Lutheran, Calvary Christian, Granada Islamic, Hillbrook, Khan Lab, Rise University Prep,
+  Silicon Valley International, St. Abraham's and Waldorf School of the Peninsula; the last two are new to the school
+  table). Chesterton fields no team, Stratford plays in the PSAL, and German International and Oxford Day appear on no
+  schedule. Their table is their matches against each other, as in basketball.
+- **AAA** (`lib/league-config/volleyball/aaa.ts`): Division 1 (seven teams, 12 matches, Sep 1 to Oct 23) and Division
+  2 (eight teams, 14 matches, Sep 2 to Oct 21), from the AAA's schedule sheet and Bylaws Part XII §19. The City
+  playoffs take Division 1's top four and Division 2's top two (final Nov 3 at City College of San Francisco). MaxPreps
+  carries none of CAL Academy's or Sterne's league matches, so neither is in the registry: both are in
+  `DATA_QUALITY.notCovered`, and Division 2's records here leave out matches against them. Ruth Asawa SOTA fields only
+  a JV team. Division 1's records match the Section's own final table.
+- **Schools new to the table** (`lib/schools/table/ccs.ts`): Luis Valdez Leadership Academy, Mt. Madonna, St.
+  Abraham's and Waldorf School of the Peninsula, from MaxPreps' team-context. MaxPreps has no mascot for Mt. Madonna or
+  Waldorf, so their tiles come from the schools' own sites (`SOURCE_OVERRIDES` in `scripts/fetch-mascots.ts`).
+  Mid-Peninsula takes the abbreviation PD in this build, since Mercy Burlingame holds MB.
+- **Last season** (`data/volleyball/history-2025-26.json`): the AAA's 2025 standings come from the San Francisco
+  Section's own table (`data/volleyball/official/aaa-2025-26.json`). The PAL's are on pal.smcoe.org, which answers
+  scripts with 403, and the SCCAL, PCAL and PSAL publish none, so those leagues and the independents carry a card saying
+  why. KIPP San Jose's prior-season player stats are not read: its MaxPreps stat sheet contradicts itself.
+- **Renamed JV games**: a JV game's address names both schools, so 45 JV games against schools that are now in the
+  registry changed address. `lib/jv/jv-aliases.ts` lists each old address and `next.config.ts` answers it with a 308
+  to the new one, as `lib/game-urls.ts` already does for varsity games.
+- **Hudl** (`data/volleyball/hudl-teams.json`): 35 of the 100 new teams have a varsity girls volleyball page on Hudl's
+  fan site, found the same way as the first 60's and opened in a browser on 2026-12-13, so 80 of the 160 teams link
+  one. The other 65 are in `unmatched` with the reason.
+- **Not added**: the recruiting sweep covers the first four leagues only.
 
 ### Last season's standings in the soccer and basketball builds
 

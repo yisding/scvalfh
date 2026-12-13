@@ -107,10 +107,11 @@ describe('the volleyball sport switch', () => {
 });
 
 describe('SCVAL and BVAL girls volleyball', () => {
-  it('covers SCVAL, BVAL, the WCAL and the WBAL, in one section and one region', () => {
-    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal']);
-    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs']);
+  it('covers every CCS league, the AAA and the CCS independents, in two sections and one region', () => {
+    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa', 'independents']);
+    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs', 'sfs']);
     expect(m.sections.REGIONS.map((r) => r.id)).toEqual(['norcal']);
+    expect(m.teams.TEAMS).toHaveLength(160);
   });
 
   it('aligns the 41 schools as the six official schedules do', () => {
@@ -191,7 +192,9 @@ describe('SCVAL and BVAL girls volleyball', () => {
       date: '2026-10-28', tag: 'bval-play-in', host: 0, isPlayIn: true,
       seats: [{ division: 'west-valley', place: 1 }, { division: 'santa-teresa', place: 2 }],
     });
-    expect(m.sections.CCS!.autoQualifiers).toEqual({ scval: 4, bval: 6, wcal: 1, wbal: 4, atLarge: null, total: null });
+    expect(m.sections.CCS!.autoQualifiers).toEqual({
+      scval: 4, bval: 6, wcal: 1, wbal: 4, pal: 4, sccal: 2, pcal: 7, psal: 4, atLarge: null, total: null,
+    });
   });
 
   it('opens the CCS bracket with a first round and names all six MaxPreps brackets', () => {
@@ -205,6 +208,39 @@ describe('SCVAL and BVAL girls volleyball', () => {
     expect(page.divisions.map((d) => [d.name, d.published])).toEqual([
       ['Division 1', true], ['Division 2', true], ['Open Division', true], ['Division 3', true], ['Division 4', true], ['Division 5', true],
     ]);
+  });
+});
+
+describe('the rest of the CCS, the AAA and the CCS independents (2026-12-13)', () => {
+  const slugs = (division: string) => m.teams.teamsInDivision(division).map((t) => t.slug).sort();
+
+  it('aligns each league as its own schedule, or the CCS placement, does', () => {
+    expect(slugs('bay')).toEqual(['aragon', 'burlingame', 'capuchino', 'carlmont', 'half-moon-bay', 'hillsdale', 'menlo-atherton', 'sequoia']);
+    expect(slugs('ocean')).toEqual(['el-camino-ssf', 'jefferson', 'mills', 'san-mateo', 'south-san-francisco', 'terra-nova', 'westmoor', 'woodside']);
+    expect(slugs('sccal')).toEqual(['aptos', 'harbor', 'mt-madonna', 'san-lorenzo-valley', 'santa-cruz', 'scotts-valley', 'soquel']);
+    // Chartwell, in the CCS placement, is dropped from the PCAL's revised schedule.
+    expect(slugs('santa-lucia')).not.toContain('chartwell');
+    expect(['gabilan', 'mission', 'cypress', 'santa-lucia'].map((d) => slugs(d).length)).toEqual([8, 8, 8, 7]);
+    expect(['psal-bay', 'psal-coastal', 'psal-north', 'psal-south'].map((d) => slugs(d).length)).toEqual([6, 6, 6, 6]);
+    expect(slugs('aaa-d1')).toEqual(['balboa-sf', 'galileo', 'ica-sf', 'lincoln-sf', 'lowell', 'mission-sf', 'washington-sf']);
+    // CAL Academy and Sterne have no league match on MaxPreps, so they are not covered (DATA_QUALITY.notCovered).
+    expect(slugs('aaa-d2')).toEqual(['burton', 'kipp-sf', 'marshall-sf', 'oconnell', 'sf-international', 'wallenberg']);
+    expect(slugs('ccs-independents')).toEqual([
+      'apostles-lutheran', 'calvary-christian-sj', 'granada-islamic', 'hillbrook', 'khan-lab', 'rise-university-prep',
+      'silicon-valley-international', 'st-abrahams', 'waldorf-peninsula',
+    ]);
+  });
+
+  it('gives each CCS league its automatic berths, and the AAA its City playoffs', () => {
+    const berths = (id: string) => {
+      const ps = m.leagues.getLeague(id as never).postseason;
+      return ps.kind === 'ccs-ladder' ? ps.autoBerths : null;
+    };
+    expect(['pal', 'sccal', 'pcal', 'psal'].map(berths)).toEqual([4, 2, 7, 4]);
+    const aaa = m.leagues.getLeague('aaa');
+    expect(aaa.sectionId).toBe('sfs');
+    expect(aaa.postseason.kind === 'unbracketed-tournament' && aaa.postseason.qualifiersByDivision).toEqual({ 'aaa-d1': 4, 'aaa-d2': 2 });
+    expect(m.leagues.getLeague('independents').postseason.kind).toBe('no-postseason');
   });
 });
 
@@ -246,9 +282,12 @@ describe('the official schedules', () => {
 });
 
 describe('last season’s archive (data/volleyball/history-2025-26.json)', () => {
-  it('holds all four leagues, co-champions where a division had two, and no grade a document does not print', () => {
-    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal']);
-    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual([]);
+  it('holds every league, co-champions where a division had two, and no grade a document does not print', () => {
+    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'aaa']);
+    // The PAL's site refused our requests; the SCCAL, the PCAL and the PSAL publish no standings; the independents had no table.
+    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['pal', 'sccal', 'pcal', 'psal', 'independents']);
+    // The AAA's 2025-26 Division 1 champion, from cifsf.org; CAL Academy and Sterne keep no slug.
+    expect(m.history.getHistoryChampions('aaa').map((c) => c.row.slug)).toEqual(['lincoln-sf', 'mission-sf']);
     // BVAL's 2025-26 Santa Teresa had co-champions, Lincoln and Pioneer at 13-1 (the league's standings sheet).
     expect(m.history.getHistoryChampions('bval').map((c) => c.row.slug)).toEqual(['leland', 'lincoln', 'pioneer', 'santa-teresa']);
     // The El Camino JV document prints one player's year as "7": no grade is stored for her.

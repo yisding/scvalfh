@@ -44,7 +44,13 @@ import { SCCAL_SOCCER_SEEDS } from './registry/soccer/sccal';
 import { SCVAL_SOCCER_SEEDS } from './registry/soccer/scval';
 import { WBAL_SOCCER_SEEDS } from './registry/soccer/wbal';
 import { WCAL_SOCCER_SEEDS } from './registry/soccer/wcal';
+import { AAA_VOLLEYBALL_SEEDS } from './registry/volleyball/aaa';
 import { BVAL_VOLLEYBALL_SEEDS } from './registry/volleyball/bval';
+import { CCS_INDEPENDENTS_VOLLEYBALL_SEEDS } from './registry/volleyball/independents';
+import { PAL_VOLLEYBALL_SEEDS } from './registry/volleyball/pal';
+import { PCAL_VOLLEYBALL_SEEDS } from './registry/volleyball/pcal';
+import { PSAL_VOLLEYBALL_SEEDS } from './registry/volleyball/psal';
+import { SCCAL_VOLLEYBALL_SEEDS } from './registry/volleyball/sccal';
 import { SCVAL_VOLLEYBALL_SEEDS } from './registry/volleyball/scval';
 import { WBAL_VOLLEYBALL_SEEDS } from './registry/volleyball/wbal';
 import { WCAL_VOLLEYBALL_SEEDS } from './registry/volleyball/wcal';
@@ -144,7 +150,11 @@ const SEEDS_BY_LEAGUE = bySport<Readonly<Record<LeagueId, readonly Seed[]>>>({
     pal: PAL_BASKETBALL_SEEDS, sccal: SCCAL_BASKETBALL_SEEDS, pcal: PCAL_BASKETBALL_SEEDS, psal: PSAL_BASKETBALL_SEEDS,
     aaa: AAA_BASKETBALL_SEEDS, independents: CCS_INDEPENDENTS_BASKETBALL_SEEDS,
   },
-  volleyball: { scval: SCVAL_VOLLEYBALL_SEEDS, bval: BVAL_VOLLEYBALL_SEEDS, wcal: WCAL_VOLLEYBALL_SEEDS, wbal: WBAL_VOLLEYBALL_SEEDS },
+  volleyball: {
+    scval: SCVAL_VOLLEYBALL_SEEDS, bval: BVAL_VOLLEYBALL_SEEDS, wcal: WCAL_VOLLEYBALL_SEEDS, wbal: WBAL_VOLLEYBALL_SEEDS,
+    pal: PAL_VOLLEYBALL_SEEDS, sccal: SCCAL_VOLLEYBALL_SEEDS, pcal: PCAL_VOLLEYBALL_SEEDS, psal: PSAL_VOLLEYBALL_SEEDS,
+    aaa: AAA_VOLLEYBALL_SEEDS, independents: CCS_INDEPENDENTS_VOLLEYBALL_SEEDS,
+  },
   'val-soccer': { val: VAL_SOCCER_SEEDS },
 });
 
@@ -334,7 +344,6 @@ export function teamsInLeague(leagueId: LeagueId): readonly Team[] {
 // volleyball registry's WCAL and WBAL schools (and the soccer registry's, before the PAL and the SCCAL) add
 // Castilleja to CHS, Harker to HHS and Presentation, Pinewood and Priory to PHS, and bring MHS (Milpitas, Mercy
 // Burlingame) and NDHS (the two Notre Dames).
-const WITH_WCAL_WBAL_COLLISIONS = ['CHS', 'GHS', 'HHS', 'LHS', 'MHS', 'MVHS', 'NDHS', 'PHS', 'SCHS', 'WHS'];
 // The PAL's and the SCCAL's schools (2026-11-21) bring AHS (Aragon, Aptos), BHS (Branham, Burlingame) and SHS
 // (Sequoia, Soquel), and add Carlmont and Capuchino to CHS, Hillsdale and Harbor to HHS, Mills to MHS, Santa
 // Cruz to SCHS and Woodside and Westmoor to WHS. The basketball registry has the soccer registry's set less NDHS (it
@@ -344,24 +353,27 @@ const WITH_PAL_SCCAL_COLLISIONS = ['AHS', 'BHS', 'CHS', 'GHS', 'HHS', 'LHS', 'MH
 // Francis, St. Francis of Watsonville) and STHS (Santa Teresa, Summit Tahoma), and add Alisal and Anzar to AHS, Carmel to
 // CHS, Gonzales and Greenfield to GHS, Hollister to HHS, Monterey, Marina and Thomas More to MHS, Palma to PHS,
 // Salinas, Soledad, Stevenson and Seaside to SHS and Watsonville to WHS; in soccer Santa Catalina to SCHS; in basketball
-// Chartwell to CHS, Pescadero to PHS, and MPHS (Mt. Pleasant, Mid-Peninsula).
+// Chartwell to CHS, Pescadero to PHS, and MPHS (Mt. Pleasant, Mid-Peninsula). The volleyball registry took in the
+// same leagues on 2026-12-13.
 const WITH_PCAL_PSAL_COLLISIONS = [...WITH_PAL_SCCAL_COLLISIONS, 'OHS', 'SFHS', 'STHS'].sort();
 const EXPECTED_ACRONYM_COLLISIONS = bySport<readonly string[]>({
   'field-hockey': ['BHS', 'BVHS', 'CHS', 'EHS', 'FHS', 'GHS', 'HHS', 'LHS', 'MCHS', 'MHS', 'MVHS', 'PHS', 'SCHS', 'SHS', 'VCHS', 'WHS'],
   soccer: WITH_PCAL_PSAL_COLLISIONS,
   basketball: [...WITH_PCAL_PSAL_COLLISIONS.filter((a) => a !== 'NDHS'), 'MPHS'].sort(),
-  volleyball: WITH_WCAL_WBAL_COLLISIONS,
+  // Volleyball has the soccer set (both Notre Dames, Mercy Burlingame) and, from the PSAL, Mid-Peninsula's MPHS.
+  volleyball: [...WITH_PCAL_PSAL_COLLISIONS, 'MPHS'].sort(),
   // The VAL's Columbia, Crittenden and Cupertino Middle Schools are all CMS.
   'val-soccer': ['CMS'],
 });
 
 /**
- * The registry's size: field hockey's 102 teams; volleyball's 60 (SCVAL's 15, BVAL's 26, the WCAL's 6 and the WBAL's
- * 13); soccer's 136 (those 60, the PAL's 16, the SCCAL's 6, the PCAL's 27, the PSAL's 14 and the AAA's 13); basketball's
+ * The registry's size: field hockey's 102 teams; volleyball's 160 (SCVAL's 15, BVAL's 26, the WCAL's 6, the WBAL's 13,
+ * the PAL's 16, the SCCAL's 7, the PCAL's 31, the PSAL's 24, the AAA's 13 and the CCS independents' 9); soccer's 136
+ * (the volleyball registry's first 60, the PAL's 16, the SCCAL's 6, the PCAL's 27, the PSAL's 14 and the AAA's 13); basketball's
  * 158 (SCVAL's 15, BVAL's 26, the WCAL's 8, the WBAL's 8, the PAL's 16, the SCCAL's 6, the PCAL's 31, the PSAL's 23, the
  * AAA's 17 and the CCS independents' 8); the VAL's 11 middle schools.
  */
-const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 136, basketball: 158, volleyball: 60, 'val-soccer': 11 });
+const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 136, basketball: 158, volleyball: 160, 'val-soccer': 11 });
 
 function assertRegistry(): void {
   const fail = (m: string): never => {

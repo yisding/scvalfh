@@ -53,8 +53,8 @@ concurrency:
 
 jobs:
   refresh:
-    # 60 schedule feeds and nine league tables, the official revision checks, the CCS calendar and bracket
-    # page; then 60 stats rollups (and a box score per new final) and 60 JV feeds.
+    # 160 schedule feeds and 21 league tables, the official revision checks, the CCS calendar and bracket
+    # page; then 160 stats rollups (and a box score per new final) and 160 JV feeds.
     uses: ./.github/workflows/update-data-sport.yml
     with:
       sport: volleyball

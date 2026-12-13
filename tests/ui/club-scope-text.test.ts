@@ -74,14 +74,15 @@ describe('the volleyball build', () => {
 
   it('says in the scope note, the description and /about that the site also follows the club season', async () => {
     const { site, scope } = await load('volleyball');
-    // The schools' part is unchanged and still ends with its opponents sentence; the club season follows it.
+    // The schools' part (since 2026-12-13 the whole CCS, the AAA and the independents) still ends with its opponents
+    // sentence; the club season follows it.
     expect(site.SITE_SCOPE_NOTE).toMatch(
-      /^Covers the CIF Central Coast Section \([^)]*\)\. Other teams appear only as opponents\. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public\.$/,
+      /^Covers the CIF Central Coast Section \(.*\)[^.]*\. Other teams appear only as opponents\. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public\.$/,
     );
     // /about#sources carries the scope note (ScopeProse), so /about says it too.
     expect(scope).toBe(site.SITE_SCOPE_NOTE);
     expect(site.SITE_DESCRIPTION).toMatch(
-      /\(CCS\)\. Also the club season, the NCVA’s Girls Power League\. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial\.$/,
+      /independents\. Also the club season, the NCVA’s Girls Power League\. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial\.$/,
     );
     // True whatever the month (review S6): no cadence (the league is read only in its window), and nothing promised
     // "in full".

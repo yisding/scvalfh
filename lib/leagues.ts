@@ -40,7 +40,13 @@ import { SCCAL_SOCCER_LEAGUE } from './league-config/soccer/sccal';
 import { SCVAL_SOCCER } from './league-config/soccer/scval';
 import { WBAL_SOCCER_LEAGUE } from './league-config/soccer/wbal';
 import { WCAL_SOCCER_LEAGUE } from './league-config/soccer/wcal';
+import { AAA_VOLLEYBALL_LEAGUE } from './league-config/volleyball/aaa';
 import { BVAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/bval';
+import { CCS_INDEPENDENTS_VOLLEYBALL } from './league-config/volleyball/independents';
+import { PAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/pal';
+import { PCAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/pcal';
+import { PSAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/psal';
+import { SCCAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/sccal';
 import { SCVAL_VOLLEYBALL } from './league-config/volleyball/scval';
 import { WBAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/wbal';
 import { WCAL_VOLLEYBALL_LEAGUE } from './league-config/volleyball/wcal';
@@ -71,7 +77,8 @@ export const LEAGUES: readonly LeagueConfig[] = bySport<readonly LeagueConfig[]>
   // schools); the soccer and volleyball builds also cover the WCAL and the WBAL (owner requests, 2026-11-14), and the
   // soccer and basketball builds the WCAL, the WBAL, the PAL and the SCCAL (owner request, 2026-11-21), and the PCAL
   // and the PSAL, every league of the CCS (owner request, 2026-11-25). Both also cover the San Francisco Section's AAA,
-  // and the basketball build the CCS independents, its associate members in no league (owner request, 2026-12-07).
+  // and the basketball build the CCS independents, its associate members in no league (owner request, 2026-12-07). The
+  // volleyball build has covered the same leagues, the CCS independents included, since 2026-12-13 (owner request).
   soccer: [
     SCVAL_SOCCER, BVAL_SOCCER_LEAGUE, WCAL_SOCCER_LEAGUE, WBAL_SOCCER_LEAGUE, PAL_SOCCER_LEAGUE, SCCAL_SOCCER_LEAGUE,
     PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE, AAA_SOCCER_LEAGUE,
@@ -80,7 +87,10 @@ export const LEAGUES: readonly LeagueConfig[] = bySport<readonly LeagueConfig[]>
     SCVAL_BASKETBALL, BVAL_BASKETBALL_LEAGUE, WCAL_BASKETBALL_LEAGUE, WBAL_BASKETBALL_LEAGUE, PAL_BASKETBALL_LEAGUE,
     SCCAL_BASKETBALL_LEAGUE, PCAL_BASKETBALL_LEAGUE, PSAL_BASKETBALL_LEAGUE, AAA_BASKETBALL_LEAGUE, CCS_INDEPENDENTS_BASKETBALL,
   ],
-  volleyball: [SCVAL_VOLLEYBALL, BVAL_VOLLEYBALL_LEAGUE, WCAL_VOLLEYBALL_LEAGUE, WBAL_VOLLEYBALL_LEAGUE],
+  volleyball: [
+    SCVAL_VOLLEYBALL, BVAL_VOLLEYBALL_LEAGUE, WCAL_VOLLEYBALL_LEAGUE, WBAL_VOLLEYBALL_LEAGUE, PAL_VOLLEYBALL_LEAGUE,
+    SCCAL_VOLLEYBALL_LEAGUE, PCAL_VOLLEYBALL_LEAGUE, PSAL_VOLLEYBALL_LEAGUE, AAA_VOLLEYBALL_LEAGUE, CCS_INDEPENDENTS_VOLLEYBALL,
+  ],
   // The Valley Athletic League's middle schools (owner request, 2026-11-21), read from the league's own site.
   'val-soccer': [VAL_SOCCER_LEAGUE],
 });

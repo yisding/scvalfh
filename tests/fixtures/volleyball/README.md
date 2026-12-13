@@ -14,7 +14,11 @@ SCVAL_SPORT=volleyball pnpm exec tsx -e "import sitemap from './app/sitemap'; co
 switch.
 
 Within the 2026-27 season it is not regenerated: an address that leaves it before the rollover is a broken link, so
-the page is fixed, not the fixture.
+the page is fixed, not the fixture. When the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined
+the registry (2026-12-13), 71 `/game/` and 45 `/jv/game/` pages on it were renamed, a side that had been an outside
+school now named as the registry names it. Each old address is a permanent redirect to the same contest's page: the
+varsity ones are the games' `aliases` (lib/game-urls.ts), the JV ones are listed in lib/jv/jv-aliases.ts. The test
+follows those redirects.
 
 It is one season's: its 68 `/scores/<date>`, 1,097 `/game/<slug>` and 644 `/jv/game/<slug>` addresses and
 `/history/2025-26` are the 2026-27 build's, and leave it when the build rolls to 2027-28. This file and

@@ -11,7 +11,8 @@
     "2026-11-14, the 19 WCAL and WBAL schools: Hudl (18 of the 19 schools matched, Notre Dame San Jose not found; 77 team-season rosters at 16 schools, 59 with members; 206 of 208 public pages kept, two ruled out by class year; 52 matched players' profiles are private), a SportsRecruits address probe of the 379 named varsity and JV rows (1,747 addresses, 465 live pages, 45 kept; 133 state a class year that disagrees), every varsity row's MaxPreps career page for the claimed flag, and NCSA. A Hudl page whose name is a nickname or another spelling of the roster's (Momo for Momoko, Chin for Chinn) is kept when its school and class year agree, and its note says so.",
     "2026-11-14, NCSA, all 60 schools: read through a headless browser (one page every few seconds, no login). The school pages list each athlete's exact address, but not every athlete, and an athlete address is global, so every named varsity and JV row was also looked up by name (the plain address, suffixes 1 and 2, and 3 to 6 where an earlier one was someone else's): 3,377 page loads. Kept when the page names the school and the roster's class year (two ungraded rows on the school alone); four pages spell the name differently (Olivia for Olive, Genevieve for Vivi, Sophia Rin for Rin, Thornton for Thorton) and their notes say so. Each kept page read in two runs that agree. 15 pages naming another school, or a class year that disagrees, are not linked.",
     "Every Hudl and NCSA page linked was re-read by a second reader. The SportsRecruits and MaxPreps pages were read more than once by the pass that found them; the 2026-11-14 ones were also re-read at assembly by a separate script, which found each as the pass did.",
-    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found (22) was read again, twice, and seven of the teams with no page were looked at once more. Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site): 15 grades, Willow Glen’s whole roster, from its 2026-27 Home Campus roster. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (1 grade, 2 positions, 7 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are."
+    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found (22) was read again, twice, and seven of the teams with no page were looked at once more. Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site): 15 grades, Willow Glen’s whole roster, from its 2026-27 Home Campus roster. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (1 grade, 2 positions, 7 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are.",
+    "2026-12-13: the 100 teams of the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the registry with empty lists; none of the sweeps above has been run for them."
   ],
   "season": "26-27",
   "teams": [
@@ -1746,6 +1747,906 @@
         "checkedOn": "2026-11-28",
         "note": "prioryca.org/athletics team picker (US Girls Varsity Volleyball, Team=162033, seasons to 2026-2027): static page has no roster content; team details load by script and no player list visible."
       }
+    },
+    {
+      "slug": "aragon",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "burlingame",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "capuchino",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "carlmont",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "half-moon-bay",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "hillsdale",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "menlo-atherton",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "sequoia",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "el-camino-ssf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "jefferson",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "mills",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "san-mateo",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "south-san-francisco",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "terra-nova",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "westmoor",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "woodside",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "aptos",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "harbor",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "mt-madonna",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "san-lorenzo-valley",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "santa-cruz",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "scotts-valley",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "soquel",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "carmel",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "hollister",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "monte-vista-christian",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "monterey",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "pacific-grove",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "palma",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "salinas",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "santa-catalina",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "alisal",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "gonzales",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "king-city",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "north-monterey-county",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "rancho-san-juan",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "soledad",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "stevenson",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "watsonville",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "everett-alvarez",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "greenfield",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "marina-mariners",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "north-salinas",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "pacific-collegiate",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "pajaro-valley",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "seaside",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "st-francis-watsonville",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "anzar",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "ceiba",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kirby",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "monterey-bay-academy",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "oakwood",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "trinity-christian",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "york",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "basis-silicon-valley",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "design-tech",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "nueva",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "summit-shasta",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "thomas-more",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "university-prep",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kehillah",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kipp-navigate",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kipp-san-jose",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "pacific-bay-christian",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "pescadero",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "stratford",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "east-palo-alto-academy",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kipp-esperanza",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "mid-peninsula",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "mountain-view-academy",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "sf-christian",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "summit-prep",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "ace-charter",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "cristo-rey-san-jose",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "latino-college-prep",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "luis-valdez",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "north-valley-baptist",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "summit-tahoma",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "balboa-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "galileo",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "ica-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "lincoln-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "lowell",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "mission-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "washington-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "burton",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "kipp-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "marshall-sf",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "oconnell",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "sf-international",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "wallenberg",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "apostles-lutheran",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "calvary-christian-sj",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "granada-islamic",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "hillbrook",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "khan-lab",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "rise-university-prep",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "silicon-valley-international",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "st-abrahams",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "waldorf-peninsula",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents: no recruiting-page sweep and no school-roster check has been done yet, so every value shown is MaxPreps’ own."
+      ]
     }
   ]
 }

@@ -26,6 +26,12 @@ import { SCVAL_SOCCER_SEEDS } from '../lib/registry/soccer/scval';
 import { WBAL_SOCCER_SEEDS } from '../lib/registry/soccer/wbal';
 import { WCAL_SOCCER_SEEDS } from '../lib/registry/soccer/wcal';
 import { BVAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/bval';
+import { AAA_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/aaa';
+import { CCS_INDEPENDENTS_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/independents';
+import { PAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/pal';
+import { PCAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/pcal';
+import { PSAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/psal';
+import { SCCAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/sccal';
 import { SCVAL_VOLLEYBALL_SEEDS } from '../lib/registry/volleyball/scval';
 import { VAL_SOCCER_SEEDS } from '../lib/registry/val-soccer/val';
 import { MASCOT_FILE_SIZES, MASCOT_TILE_SIZES, mascotFile } from '../lib/schools/mascots';
@@ -57,6 +63,12 @@ const STEMS = [
     ...CCS_INDEPENDENTS_BASKETBALL_SEEDS.map((s) => s.slug),
     ...SCVAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
     ...BVAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...PAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...SCCAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...PCAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...PSAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...AAA_VOLLEYBALL_SEEDS.map((s) => s.slug),
+    ...CCS_INDEPENDENTS_VOLLEYBALL_SEEDS.map((s) => s.slug),
     // The VAL's middle schools: their school sites' logos (SOURCE_OVERRIDES in scripts/fetch-mascots.ts).
     ...VAL_SOCCER_SEEDS.map((s) => s.slug),
     ...Object.values(JV_OUTSIDE_TEAMS).map((t) => t.mascot),

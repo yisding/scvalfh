@@ -6,10 +6,11 @@
  * offline), BVAL from its 2025-26 standings sheet for the sport (scripts/lib/history-bval-sheet.ts;
  * `--bval-from tests/fixtures/<sport>/bval-history --retrieved-on 2026-11-16` offline), the WCAL and the WBAL from their
  * own documents in the soccer, basketball and volleyball builds, and the PAL from its own in the soccer and basketball
- * builds (scripts/lib/history-league-documents.ts); the SCCAL, the PCAL and the PSAL, in the soccer and basketball builds,
- * publish no standings and are 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings). The AAA (soccer and
- * basketball, added 2026-12-07) is built from cifsf.org's standings page like the PAL; the basketball build's CCS
- * independents are 'unavailable' (ccsIndependentsNoTable).
+ * builds (scripts/lib/history-league-documents.ts); the SCCAL, the PCAL and the PSAL publish no standings and are
+ * 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings). The AAA (soccer and basketball, added 2026-12-07;
+ * volleyball, 2026-12-13) is built from cifsf.org's standings page like the PAL; the CCS independents (basketball and
+ * volleyball) are 'unavailable' (ccsIndependentsNoTable). In the volleyball build the PAL is 'unavailable' too
+ * (palVolleyballUnread): its site refused our requests, so its volleyball standings were not read.
  *
  *   SCVAL  the two official scval.com end-of-season PDFs (standings, all-league)
  *   BVAL   the official BVAL standings Google Sheet and the two all-league documents, as linked
@@ -68,7 +69,7 @@ import { HttpClient } from '../lib/sources/http';
 import { HistorySchema } from '../lib/history/history-schema';
 import { divisionsOf, getLeague } from '../lib/leagues';
 import { isCalendarDate } from '../lib/schema-primitives';
-import { DATA_DIR, IS_BASKETBALL, IS_FIELD_HOCKEY, SPORT_ID } from '../lib/sports/current';
+import { bySport, DATA_DIR, IS_BASKETBALL, IS_FIELD_HOCKEY, IS_VOLLEYBALL, SPORT_ID } from '../lib/sports/current';
 import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
 import { buildBvalSheetHistory, bvalJvNote } from './lib/history-bval-sheet';
@@ -160,13 +161,21 @@ async function bvalFromSheet(args: Args): Promise<{ entry: Record<string, unknow
  * so its 2025-26 card says so (checked 2026-11-21). The other leagues added that day (the PAL in both builds, the WCAL
  * and the WBAL in basketball) are built from their own documents (scripts/lib/history-league-documents.ts).
  */
+/** The sport's words and the day this site added the league (the CCS leagues beyond SCVAL, BVAL, the WCAL and the WBAL). */
+const SPORT_WORDS = bySport({
+  'field-hockey': 'girls field hockey', soccer: 'girls soccer', basketball: 'boys basketball', volleyball: 'girls volleyball',
+  'val-soccer': 'girls soccer',
+});
+const SPORT_PATH = SPORT_WORDS.replace(' ', '-');
+const addedOn = (winter: string) => (IS_VOLLEYBALL ? 'December 13, 2026' : winter);
+
 function sccalNoStandings() {
-  const sport = IS_BASKETBALL ? 'boys basketball' : 'girls soccer';
+  const sport = SPORT_WORDS;
   return {
     status: 'unavailable' as const,
     league: getLeague('sccal').name,
-    checkedOn: '2026-11-21',
-    reason: `We found no official 2025-26 final standings for SCCAL ${sport}: sccal.org keeps no standings page or archive. This site added SCCAL ${sport} on November 21, 2026. We do not show standings or awards from third-party sources.`,
+    checkedOn: IS_VOLLEYBALL ? '2026-12-13' : '2026-11-21',
+    reason: `We found no official 2025-26 final standings for SCCAL ${sport}: sccal.org keeps no standings page or archive. This site added SCCAL ${sport} on ${addedOn('November 21, 2026')}. We do not show standings or awards from third-party sources.`,
     checked: ['https://sccal.org/ (the league’s site: its menu links schedules, by-laws and policies, and no standings)'],
   };
 }
@@ -178,26 +187,26 @@ function sccalNoStandings() {
  * checked 2026-11-25). So each 2025-26 card says so.
  */
 function pcalNoStandings() {
-  const sport = IS_BASKETBALL ? 'boys basketball' : 'girls soccer';
+  const sport = SPORT_WORDS;
   return {
     status: 'unavailable' as const,
     league: getLeague('pcal').name,
     checkedOn: '2026-11-25',
-    reason: `We found no official 2025-26 final standings for PCAL ${sport}: pcalathletics.org’s History pages name each season’s division title holders, the last for 2024-25, and publish no standings. This site added PCAL ${sport} on November 25, 2026. We do not show standings or awards from third-party sources.`,
+    reason: `We found no official 2025-26 final standings for PCAL ${sport}: pcalathletics.org’s History pages name each season’s division title holders, the last for 2024-25, and publish no standings. This site added PCAL ${sport} on ${addedOn('November 25, 2026')}. We do not show standings or awards from third-party sources.`,
     checked: [
       'https://pcalathletics.org/history/ (the league’s History pages: division title holders by season, through 2024-25, and no standings)',
-      `https://pcalathletics.org/${IS_BASKETBALL ? 'boys-basketball' : 'girls-soccer'}/ (this season’s schedules only)`,
+      `https://pcalathletics.org/${SPORT_PATH}/ (this season’s schedules only)`,
     ],
   };
 }
 
 function psalNoStandings() {
-  const sport = IS_BASKETBALL ? 'boys basketball' : 'girls soccer';
+  const sport = SPORT_WORDS;
   return {
     status: 'unavailable' as const,
     league: getLeague('psal').name,
     checkedOn: '2026-11-25',
-    reason: `We found no official 2025-26 final standings for PSAL ${sport}: the league’s site keeps no standings and names MaxPreps as its official site for schedules and stats. This site added PSAL ${sport} on November 25, 2026. We do not show standings or awards from third-party sources.`,
+    reason: `We found no official 2025-26 final standings for PSAL ${sport}: the league’s site keeps no standings and names MaxPreps as its official site for schedules and stats. This site added PSAL ${sport} on ${addedOn('November 25, 2026')}. We do not show standings or awards from third-party sources.`,
     checked: [
       'https://sites.google.com/almaheights.org/psal (the league’s site: members, schedules, governance and honors, and no standings)',
       'https://sites.google.com/almaheights.org/psal/schedules (this season’s schedules, which name MaxPreps as the league’s official site)',
@@ -212,6 +221,18 @@ function psalNoStandings() {
  * in none.
  */
 function ccsIndependentsNoTable() {
+  if (IS_VOLLEYBALL) {
+    return {
+      status: 'unavailable' as const,
+      league: getLeague('independents').name,
+      checkedOn: '2026-12-13',
+      reason:
+        'The CCS independents are this site’s grouping of CCS associate members in no league, so no 2025-26 table of them was published. This site added the CCS independents’ girls volleyball teams on December 13, 2026.',
+      checked: [
+        'https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: “Associate Members”, placed in no league)',
+      ],
+    };
+  }
   return {
     status: 'unavailable' as const,
     league: getLeague('independents').name,
@@ -222,6 +243,21 @@ function ccsIndependentsNoTable() {
       'https://www.maxpreps.com/ca/san-jose/hillbrook-bears/basketball/25-26/schedule/ (MaxPreps’ 2025-26 season for one of the eight: “Freelance”, no league table)',
       'https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: “Associate Members”, placed in no league)',
     ],
+  };
+}
+
+/**
+ * The PAL in the volleyball build (added 2026-12-13): pal.smcoe.org, where its standings and its girls volleyball
+ * documents are, answered every request with 403, so its 2025-26 standings were not read and the card says so.
+ */
+function palVolleyballUnread() {
+  return {
+    status: 'unavailable' as const,
+    league: getLeague('pal').name,
+    checkedOn: '2026-12-13',
+    reason:
+      'We could not read the PAL’s 2025-26 girls volleyball standings: they are on the league’s own site, which refused our requests. This site added PAL girls volleyball on December 13, 2026. We do not show standings or awards from third-party sources.',
+    checked: ['https://pal.smcoe.org/standings (the league’s standings page: it answered our requests with HTTP 403)'],
   };
 }
 
@@ -245,7 +281,11 @@ async function mainOtherSport(args: Args): Promise<number> {
     return res.entry;
   };
   const leagues = SPORT_ID === 'volleyball'
-    ? { scval: entry, bval: bval.entry, wcal: documented('wcal'), wbal: documented('wbal') }
+    ? {
+        scval: entry, bval: bval.entry, wcal: documented('wcal'), wbal: documented('wbal'),
+        pal: palVolleyballUnread(), sccal: sccalNoStandings(), pcal: pcalNoStandings(), psal: psalNoStandings(),
+        aaa: documented('aaa'), independents: ccsIndependentsNoTable(),
+      }
     : {
         scval: entry, bval: bval.entry, wcal: documented('wcal'), wbal: documented('wbal'),
         pal: documented('pal'), sccal: sccalNoStandings(), pcal: pcalNoStandings(), psal: psalNoStandings(),

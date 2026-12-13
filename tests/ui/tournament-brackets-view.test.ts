@@ -91,12 +91,15 @@ describe('which brackets are drawn', () => {
   };
   const teamsOf = (v: TournamentBracketsView, id: string) =>
     new Set(v.brackets.find((b) => b.id === id)?.rounds[0].ties.flatMap((t) => t.lines.map((l) => l.name)));
+  // A stranger's schools all print by MaxPreps' name; ours print by the registry's, which for Lincoln (in the
+  // volleyball build with the AAA since 2026-12-13) adds the city.
+  const byMaxPrepsName = (names: Set<string>) => new Set([...names].map((n) => (n === 'Lincoln SF' ? 'Lincoln' : n)));
 
   it('draws a CIF division with none of ours: the half MaxPreps puts first, the NorCal regional', () => {
     const other = view.tournamentBracketsView([stranger(cifIII(), 'Division IV')], [], TODAY);
     expect(other.brackets.map((b) => [b.id, b.meta])).toEqual([['cif-division-iv', 'NorCal regional, 16 teams']]);
     // The same NorCal half as Division III's own, whose first round holds Los Altos.
-    expect(teamsOf(other, 'cif-division-iv')).toEqual(teamsOf(drawn, 'cif-division-iii'));
+    expect(teamsOf(other, 'cif-division-iv')).toEqual(byMaxPrepsName(teamsOf(drawn, 'cif-division-iii')));
   });
 
   it('finds the NorCal half by a school it knows, wherever the page puts it', () => {
@@ -107,7 +110,7 @@ describe('which brackets are drawn', () => {
     const losAltos = swapped.matchups.flatMap((m) => m.sides).find((side) => side.name === 'Los Altos')?.teamId;
     if (!losAltos) throw new Error('Los Altos is in Division III');
     const known = view.tournamentBracketsView([swapped], [], TODAY, 'NorCal', [losAltos]);
-    expect(teamsOf(known, 'cif-division-iv')).toEqual(teamsOf(drawn, 'cif-division-iii'));
+    expect(teamsOf(known, 'cif-division-iv')).toEqual(byMaxPrepsName(teamsOf(drawn, 'cif-division-iii')));
   });
 
   it('draws a NorCal-only division whole: its last game is the regional final, not a state final', () => {
@@ -150,7 +153,7 @@ describe('a CCS division', () => {
       ['Final', 'Sat Nov 7', 1, null],
     ]);
     expect(bracket('ccs-division-1').rounds.map((r) => [r.name, r.dateLabel, r.ties.length, r.byes])).toEqual([
-      ['First round', 'Sat Oct 31', 5, 'Salinas (1), Menlo-Atherton (2), Homestead (3)'],
+      ['First round', 'Sat Oct 31', 5, 'Salinas (1), M-A (2), Homestead (3)'],
       ['Quarterfinals', 'Tue Nov 3', 4, null],
       ['Semifinals', 'Thu Nov 5', 2, null],
       ['Final', 'Sat Nov 7', 1, null],
@@ -161,7 +164,7 @@ describe('a CCS division', () => {
   it('orders each round so two neighbours feed one game of the next', () => {
     const [, quarters, semis, final] = bracket('ccs-division-1').rounds;
     const names = (r: typeof quarters) => r.ties.map((t) => t.lines.map((l) => l.name));
-    expect(names(quarters)).toEqual([['Sequoia', 'Homestead'], ['Mountain View', 'Menlo-Atherton'], ['Carlmont', 'Milpitas'], ['Los Altos', 'Salinas']]);
+    expect(names(quarters)).toEqual([['Sequoia', 'Homestead'], ['Mountain View', 'M-A'], ['Carlmont', 'Milpitas'], ['Los Altos', 'Salinas']]);
     expect(names(semis)).toEqual([['Homestead', 'Mountain View'], ['Milpitas', 'Los Altos']]);
     expect(names(final)).toEqual([['Homestead', 'Milpitas']]);
   });
@@ -178,9 +181,10 @@ describe('a CCS division', () => {
     });
     // The Open Division final was between two WCAL teams, in the registry since 2026-11-14.
     expect(bracket('ccs-open-division').rounds[2].ties[0].lines.map((l) => [l.slug, l.name])).toEqual([['saint-francis', 'Saint Francis'], ['mitty', 'Mitty']]);
-    // A school outside the build's leagues prints by MaxPreps' name, with no slug.
-    const outside = drawn.brackets.flatMap((b) => b.rounds.flatMap((r) => r.ties.flatMap((t) => t.lines))).find((l) => l.name === 'Salinas');
-    expect(outside).toMatchObject({ slug: null, name: 'Salinas' });
+    // A school outside the build's leagues prints by MaxPreps' name, with no slug: since 2026-12-13
+    // the whole CCS is in the volleyball build, so it is a CIF State bracket's Sac-Joaquin school.
+    const outside = drawn.brackets.flatMap((b) => b.rounds.flatMap((r) => r.ties.flatMap((t) => t.lines))).find((l) => l.name === 'Nevada Union');
+    expect(outside).toMatchObject({ slug: null, name: 'Nevada Union' });
   });
 });
 
@@ -202,7 +206,7 @@ describe('a CIF State division', () => {
     expect(semis.ties[0]).toMatchObject({
       state: 'upcoming', time: '6 PM',
       sentence: 'Los Altos (8) plays Burlingame (5), Sat Nov 14, 6 PM PT.',
-      lines: [{ slug: 'los-altos', name: 'Los Altos', seed: 8 }, { slug: null, name: 'Burlingame', seed: 5 }],
+      lines: [{ slug: 'los-altos', name: 'Los Altos', seed: 8 }, { slug: 'burlingame', name: 'Burlingame', seed: 5 }],
     });
     expect(semis.ties[0].lines[0].score).toBeUndefined();
     expect(regional.ties[0]).toMatchObject({
