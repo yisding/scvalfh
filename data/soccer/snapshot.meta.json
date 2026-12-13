@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 44,
+    "agreements": 47,
     "cifssOnlyScored": 0,
-    "compared": 44,
+    "compared": 47,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "5ffb89c1ac350b2fec7834e3757327809779405c601ad6d3c28b20b35ba95c52",
+  "contentHash": "ee4c173252884932307867c4c84392e98e7afb7da7f7d4f767694cd556067ca2",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,76 +19,76 @@
       },
       "bval": {
         "backfilled": 1,
-        "finals": 73,
+        "finals": 76,
         "games": 271,
         "leagueGames": 190,
         "teams": 26
       },
       "pal": {
         "backfilled": 1,
-        "finals": 53,
+        "finals": 55,
         "games": 169,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
         "backfilled": 4,
-        "finals": 77,
-        "games": 236,
+        "finals": 84,
+        "games": 237,
         "leagueGames": 124,
         "teams": 27
       },
       "psal": {
         "backfilled": 1,
-        "finals": 23,
+        "finals": 24,
         "games": 115,
         "leagueGames": 76,
         "teams": 14
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 25,
+        "finals": 28,
         "games": 75,
         "leagueGames": 30,
         "teams": 6
       },
       "scval": {
         "backfilled": 1,
-        "finals": 57,
+        "finals": 62,
         "games": 173,
         "leagueGames": 92,
         "teams": 15
       },
       "wbal": {
         "backfilled": 4,
-        "finals": 51,
+        "finals": 54,
         "games": 132,
         "leagueGames": 54,
         "teams": 13
       },
       "wcal": {
         "backfilled": 1,
-        "finals": 21,
+        "finals": 24,
         "games": 59,
         "leagueGames": 19,
         "teams": 6
       }
     },
-    "finals": 257,
-    "games": 1075,
+    "finals": 273,
+    "games": 1076,
     "leagueGames": 722,
     "mismatches": 18,
-    "pending": 16,
+    "pending": 14,
     "teams": 136
   },
   "crossCheck": {
-    "agreements": 34,
+    "agreements": 37,
     "backfilled": 8,
-    "compared": 108,
+    "compared": 107,
     "conflicts": 1,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-12T20:59:15.553Z",
+  "fetchedAt": "2026-12-13T05:43:19.780Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -867,12 +867,12 @@
     },
     {
       "label": "greenfield schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
       "label": "king-city schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -882,7 +882,7 @@
     },
     {
       "label": "north-salinas schedule",
-      "rowCount": 12,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1392,7 +1392,7 @@
     }
   ],
   "today": "2026-12-12",
-  "warnings": 47,
+  "warnings": 48,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
