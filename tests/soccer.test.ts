@@ -167,7 +167,9 @@ describe('SCVAL girls soccer', () => {
     const pcal = m.leagues.getLeague('pcal');
     expect(pcal.rules.points).toEqual({ win: 3, tie: 1, loss: 0 });
     expect(pcal.rules.leagueOvertime).toBe('none');
-    expect(pcal.rules.classification).toBe('membership');
+    // League games are the fixtures of the PCAL's four schedules (data/soccer/official/pcal-2026.json, since 2026-12-13).
+    expect(pcal.rules.classification).toBe('official-fixtures');
+    expect(pcal.divisions.map((d) => d.official.mode)).toEqual(['bundled', 'bundled', 'bundled', 'bundled']);
     expect(pcal.rules.postseasonFrom).toBe('2027-02-16');
     expect(pcal.divisions.map((d) => [d.id, d.expectedTeams, d.gamesPerTeam, d.leaguePlay])).toEqual([
       ['gabilan', 7, 12, { first: '2027-01-05', last: '2027-02-12' }],

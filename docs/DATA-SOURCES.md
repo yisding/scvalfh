@@ -3009,6 +3009,12 @@ tables of their own are computed (`lib/jv/jv-standings.ts`, last bullet). Read 2
     (`/ca/monterey/york-falcons/field-hockey/jv/schedule/`) and si.com JV page linked, and its PCAL JV table
     row links there. Its MaxPreps JV roster page lists nobody and york.org's field hockey page is a
     schedule only (both read 2026-11-06), so it has no roster here.
+    The pairing is field hockey's alone: the PCAL's girls soccer and volleyball schedules list Santa
+    Catalina (`CAT`) and York (`YOR`) as two Santa Lucia members, soccer with "Back to Back: 4:00 JV/5:45 V
+    for all" (read 2026-12-13), and MaxPreps keeps Santa Catalina's own soccer JV schedule. Soccer filed
+    Santa Catalina's eight JV games as York's until 2026-12-13; those addresses redirect (`lib/jv/jv-aliases.ts`).
+    Rosters read that day: neither school has a JV roster on MaxPreps in any sport; York's soccer and
+    volleyball varsity rosters are empty there (basketball lists 11), Santa Catalina's soccer roster lists 20.
   - **Cancelled Salinas games.** Salinas' si.com JV page marks six league games "Cancelled" (each game
     page read 2026-11-03: Stevenson Sep 11 and Oct 12, Greenfield Sep 18 and Oct 16, Carmel Oct 21,
     Hollister Oct 27); MaxPreps still lists them, unscored. They are left out, as a deleted MaxPreps row

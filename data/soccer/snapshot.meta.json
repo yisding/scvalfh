@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "ee4c173252884932307867c4c84392e98e7afb7da7f7d4f767694cd556067ca2",
+  "contentHash": "3a99e0e2dc8b99bf74a35f4c5c28302b750ea5abbf22ee67ee62d73cd981f015",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -82,13 +82,13 @@
     "teams": 136
   },
   "crossCheck": {
-    "agreements": 37,
+    "agreements": 39,
     "backfilled": 8,
     "compared": 107,
-    "conflicts": 1,
-    "sbliveOnlyScored": 4
+    "conflicts": 3,
+    "sbliveOnlyScored": 7
   },
-  "fetchedAt": "2026-12-13T05:43:19.780Z",
+  "fetchedAt": "2026-12-13T07:43:07.062Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -172,11 +172,11 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 18,
+  "officialFixturesUnmatched": 50,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 173,
-    "official": 7,
+    "official": 11,
     "sblive": 51
   },
   "sources": [
@@ -931,6 +931,46 @@
       "status": "ok"
     },
     {
+      "label": "PCAL · Gabilan official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Gabilan official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Mission official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Mission official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Cypress official schedule (bundled copy)",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Cypress official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Santa Lucia official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Santa Lucia official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
       "label": "psal-bay league metadata",
       "rowCount": null,
       "status": "ok"
@@ -1392,7 +1432,7 @@
     }
   ],
   "today": "2026-12-12",
-  "warnings": 48,
+  "warnings": 66,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",

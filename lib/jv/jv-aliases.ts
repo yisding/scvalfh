@@ -9,9 +9,12 @@
  * Volleyball, 2026-12-13: the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents joined the
  * registry, so a side that was an outside school (MaxPreps' "KIPP San Jose Collegiate", "Washington" of San Francisco,
  * "The Kehillah School") is now a registry team named as the registry names it ("KIPP San Jose", "Washington (San
- * Francisco)", "Kehillah"), and Santa Catalina's JV games are York's, which plays its PCAL JV slot (lib/jv/jv-teams.ts).
- * These are the 45 JV pages of the volleyball sitemap of 2026-12-06 (tests/fixtures/volleyball/sitemap-before-club-home.json)
- * that moved, each to the page of the same contest now.
+ * Francisco)", "Kehillah"). These are the 45 JV pages of the volleyball sitemap of 2026-12-06
+ * (tests/fixtures/volleyball/sitemap-before-club-home.json) that moved, each to the page of the same contest now.
+ *
+ * Soccer, 2026-12-13: York plays Santa Catalina's PCAL JV games in field hockey only (lib/jv/jv-teams.ts
+ * JV_OUTSIDE_TEAMS). Soccer had filed Santa Catalina's eight JV games as York's; they are Santa Catalina's again, at
+ * the addresses that name it.
  */
 
 import type { GameRedirect } from '../game-aliases';
@@ -19,7 +22,16 @@ import { bySport } from '../sports/current';
 
 export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readonly<Record<string, string>>>({
   'field-hockey': {},
-  soccer: {},
+  soccer: {
+    '2026-12-01-york-at-gonzales': '2026-12-01-santa-catalina-at-gonzales',
+    '2026-12-04-seaside-at-york': '2026-12-04-seaside-at-santa-catalina',
+    '2026-12-07-york-at-greenfield': '2026-12-07-santa-catalina-at-greenfield',
+    '2027-01-08-york-at-stevenson': '2027-01-08-santa-catalina-at-stevenson',
+    '2027-01-21-york-at-soledad': '2027-01-21-santa-catalina-at-soledad',
+    '2027-01-29-stevenson-at-york': '2027-01-29-stevenson-at-santa-catalina',
+    '2027-02-06-king-city-at-york': '2027-02-06-king-city-at-santa-catalina',
+    '2027-02-12-soledad-at-york': '2027-02-12-soledad-at-santa-catalina',
+  },
   basketball: {},
   volleyball: {
     '2026-08-27-basis-independent-silicon-valley-at-notre-dame-san-jose': '2026-08-27-basis-silicon-valley-at-notre-dame-san-jose',

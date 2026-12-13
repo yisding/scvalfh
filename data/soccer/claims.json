@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T05:43:19.780Z",
+  "fetchedAt": "2026-12-13T07:43:07.062Z",
   "fixtures": [
     {
       "claims": {
@@ -16934,7 +16934,26 @@
             }
           },
           "ref": "e469e71e-f5c4-424b-b94b-3e4f406b89bf"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "e469e71e-f5c4-424b-b94b-3e4f406b89bf",
+              "published": {
+                "away": 11,
+                "home": 0
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 11-0 (Carmel–Pacific Grove); si.com reports 12-0. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 12,
+                  "home": 0
+                }
+              }
+            },
+            "ref": "contest:e469e71e-f5c4-424b-b94b-3e4f406b89bf"
+          }
+        ]
       },
       "id": "2026-12-11-carmel-at-pacific-grove",
       "published": [
@@ -18691,7 +18710,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T05:04:42",
+              "maxprepsModifiedOn": "2026-12-13T06:33:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19434,7 +19453,26 @@
             }
           },
           "ref": "0e9afd24-b9b4-41bf-8541-7453f7fd7cec"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "0e9afd24-b9b4-41bf-8541-7453f7fd7cec",
+              "published": {
+                "away": null,
+                "home": null
+              },
+              "scoreConflict": {
+                "note": "si.com reports El Camino 1, San Mateo 0; MaxPreps has not published a score, so this game stays unreported. The game is dated today; si.com scores are used only for past games.",
+                "sblive": {
+                  "away": 0,
+                  "home": 1
+                }
+              }
+            },
+            "ref": "contest:0e9afd24-b9b4-41bf-8541-7453f7fd7cec"
+          }
+        ]
       },
       "id": "2026-12-12-san-mateo-at-el-camino-ssf",
       "published": [
@@ -19841,6 +19879,14 @@
     },
     {
       "claims": {
+        "box": {
+          "ref": "be6461ff-fda6-48e3-ad23-b105cba38017",
+          "sides": {
+            "valley-christian": {
+              "goals": 3
+            }
+          }
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -19896,7 +19942,26 @@
             }
           },
           "ref": "be6461ff-fda6-48e3-ad23-b105cba38017"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "be6461ff-fda6-48e3-ad23-b105cba38017",
+              "published": {
+                "away": 0,
+                "home": 3
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 0-3 (Wilcox–Valley Christian); si.com reports 0-2. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 0,
+                  "home": 2
+                }
+              }
+            },
+            "ref": "contest:be6461ff-fda6-48e3-ad23-b105cba38017"
+          }
+        ]
       },
       "id": "2026-12-12-wilcox-at-valley-christian",
       "published": [
@@ -25578,6 +25643,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-01-04",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-01-04:marina-mariners@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-01-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-04:marina-mariners@st-francis-watsonville"
+        }
+      },
+      "id": "2027-01-04-marina-mariners-at-st-francis-watsonville"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -25633,6 +25722,39 @@
             }
           },
           "ref": "a0020932-1c90-48af-a098-dd3c1379569f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-01-04",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-01-04:monterey-bay-academy@santa-catalina",
+            "jv": {
+              "dateKey": "2027-01-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a0020932-1c90-48af-a098-dd3c1379569f",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-04:monterey-bay-academy@santa-catalina",
+              "jv": {
+                "dateKey": "2027-01-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-04:monterey-bay-academy@santa-catalina"
         }
       },
       "id": "2027-01-04-monterey-bay-academy-at-santa-catalina",
@@ -25699,6 +25821,39 @@
             }
           },
           "ref": "d88f66cb-5fff-45e9-93cd-def7efdd2386"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Monterey County",
+            "awaySlug": "north-monterey-county",
+            "dateKey": "2027-01-04",
+            "division": "cypress",
+            "homeName": "Palma",
+            "homeSlug": "palma",
+            "id": "cypress:2027-01-04:north-monterey-county@palma",
+            "jv": {
+              "dateKey": "2027-01-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "d88f66cb-5fff-45e9-93cd-def7efdd2386",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-04:north-monterey-county@palma",
+              "jv": {
+                "dateKey": "2027-01-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-04:north-monterey-county@palma"
         }
       },
       "id": "2027-01-04-north-monterey-county-at-palma",
@@ -25765,6 +25920,39 @@
             }
           },
           "ref": "5e561698-85e3-4d44-b299-8cefa28b3831"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Seaside",
+            "awaySlug": "seaside",
+            "dateKey": "2027-01-04",
+            "division": "cypress",
+            "homeName": "King City",
+            "homeSlug": "king-city",
+            "id": "cypress:2027-01-04:seaside@king-city",
+            "jv": {
+              "dateKey": "2027-01-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5e561698-85e3-4d44-b299-8cefa28b3831",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-04:seaside@king-city",
+              "jv": {
+                "dateKey": "2027-01-04",
+                "time": "16:00"
+              },
+              "pass": "rescheduled",
+              "scheduledDate": "2027-01-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-04:seaside@king-city"
         }
       },
       "id": "2027-01-04-seaside-at-king-city",
@@ -25831,6 +26019,40 @@
             }
           },
           "ref": "13d8f140-41f3-4fea-a769-886d28644510"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-01-04",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-01-04:pacific-grove@york",
+            "jv": {
+              "dateKey": "2027-01-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "hostNote": "the official PCAL schedule has York hosting; MaxPreps has Pacific Grove, and MaxPreps is the only source of the two that states home and away.",
+          "lastMatch": {
+            "contestId": "13d8f140-41f3-4fea-a769-886d28644510",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-04:pacific-grove@york",
+              "jv": {
+                "dateKey": "2027-01-04",
+                "time": "16:00"
+              },
+              "pass": "same-date-swapped",
+              "scheduledDate": "2027-01-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-04:pacific-grove@york"
         }
       },
       "id": "2027-01-04-york-at-pacific-grove",
@@ -25897,6 +26119,39 @@
             }
           },
           "ref": "aa009c4a-a540-4241-ab6a-7db3ccd9b21a"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-01-05",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-01-05:alisal@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "aa009c4a-a540-4241-ab6a-7db3ccd9b21a",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-05:alisal@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-01-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-05:alisal@monte-vista-christian"
         }
       },
       "id": "2027-01-05-alisal-at-monte-vista-christian",
@@ -26392,6 +26647,39 @@
             }
           },
           "ref": "ccbc6142-35f0-4a45-b097-ca51a2cdc78e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-01-05",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-01-05:gonzales@carmel",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "ccbc6142-35f0-4a45-b097-ca51a2cdc78e",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-05:gonzales@carmel",
+              "jv": {
+                "dateKey": "2027-01-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-05:gonzales@carmel"
         }
       },
       "id": "2027-01-05-gonzales-at-carmel",
@@ -27395,6 +27683,39 @@
             }
           },
           "ref": "1bac9fa5-d647-49bb-99c6-b8d17a952678"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-01-05",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-01-05:rancho-san-juan@hollister",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1bac9fa5-d647-49bb-99c6-b8d17a952678",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-05:rancho-san-juan@hollister",
+              "jv": {
+                "dateKey": "2027-01-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-05:rancho-san-juan@hollister"
         }
       },
       "id": "2027-01-05-rancho-san-juan-at-hollister",
@@ -27461,6 +27782,39 @@
             }
           },
           "ref": "1f4acbcf-049a-45a5-8a14-d260ff0ed05b"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-01-05",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-01-05:salinas@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1f4acbcf-049a-45a5-8a14-d260ff0ed05b",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-05:salinas@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-01-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-05:salinas@everett-alvarez"
         }
       },
       "id": "2027-01-05-salinas-at-everett-alvarez",
@@ -28063,6 +28417,39 @@
             }
           },
           "ref": "bf684b38-edcb-4eb9-a999-bbd6817eb2ad"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-01-05",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-01-05:soledad@stevenson",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "bf684b38-edcb-4eb9-a999-bbd6817eb2ad",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-05:soledad@stevenson",
+              "jv": {
+                "dateKey": "2027-01-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-05:soledad@stevenson"
         }
       },
       "id": "2027-01-05-soledad-at-stevenson",
@@ -28071,6 +28458,30 @@
           "contestId": "bf684b38-edcb-4eb9-a999-bbd6817eb2ad"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-01-05",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-01-05:watsonville@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-01-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "gabilan:2027-01-05:watsonville@pacific-collegiate"
+        }
+      },
+      "id": "2027-01-05-watsonville-at-pacific-collegiate"
     },
     {
       "claims": {
@@ -28385,6 +28796,39 @@
             }
           },
           "ref": "8d4ba5bb-b0ae-4b3e-ac50-5e7c08a1f109"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-01-06",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-01-06:anzar@pacific-grove",
+            "jv": {
+              "dateKey": "2027-01-06",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "8d4ba5bb-b0ae-4b3e-ac50-5e7c08a1f109",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-06:anzar@pacific-grove",
+              "jv": {
+                "dateKey": "2027-01-06",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-06",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-06:anzar@pacific-grove"
         }
       },
       "id": "2027-01-06-anzar-at-pacific-grove",
@@ -28988,6 +29432,39 @@
             }
           },
           "ref": "3a8e51c8-5d33-400f-bb29-d3c1177f6380"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Salinas",
+            "awaySlug": "north-salinas",
+            "dateKey": "2027-01-06",
+            "division": "cypress",
+            "homeName": "North Monterey County",
+            "homeSlug": "north-monterey-county",
+            "id": "cypress:2027-01-06:north-salinas@north-monterey-county",
+            "jv": {
+              "dateKey": "2027-01-06",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3a8e51c8-5d33-400f-bb29-d3c1177f6380",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-06:north-salinas@north-monterey-county",
+              "jv": {
+                "dateKey": "2027-01-06",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-06",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-06:north-salinas@north-monterey-county"
         }
       },
       "id": "2027-01-06-north-salinas-at-north-monterey-county",
@@ -29120,6 +29597,39 @@
             }
           },
           "ref": "167462e3-61e3-464d-b97e-f74dfbba670e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-01-06",
+            "division": "cypress",
+            "homeName": "Greenfield",
+            "homeSlug": "greenfield",
+            "id": "cypress:2027-01-06:palma@greenfield",
+            "jv": {
+              "dateKey": "2027-01-06",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "167462e3-61e3-464d-b97e-f74dfbba670e",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-06:palma@greenfield",
+              "jv": {
+                "dateKey": "2027-01-06",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-06",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-06:palma@greenfield"
         }
       },
       "id": "2027-01-06-palma-at-greenfield",
@@ -29318,6 +29828,39 @@
             }
           },
           "ref": "de8a96ef-4ce1-40f3-9d2d-47f8217fb221"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-01-06",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-01-06:santa-catalina@marina-mariners",
+            "jv": {
+              "dateKey": "2027-01-06",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "de8a96ef-4ce1-40f3-9d2d-47f8217fb221",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-06:santa-catalina@marina-mariners",
+              "jv": {
+                "dateKey": "2027-01-06",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-06",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-06:santa-catalina@marina-mariners"
         }
       },
       "id": "2027-01-06-santa-catalina-at-marina-mariners",
@@ -29458,6 +30001,30 @@
           "contestId": "fb15a2ab-23bb-433c-98cc-d771cb79eec6"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-01-06",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-01-06:york@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-01-06",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-06:york@monterey-bay-academy"
+        }
+      },
+      "id": "2027-01-06-york-at-monterey-bay-academy"
     },
     {
       "claims": {
@@ -29767,6 +30334,40 @@
             }
           },
           "ref": "4b55bf26-e329-4566-a23e-eab5b831cabf"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-01-07",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-01-07:carmel@soledad",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "4b55bf26-e329-4566-a23e-eab5b831cabf",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-07:carmel@soledad",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-07; MaxPreps flags it non-league",
+          "ref": "mission:2027-01-07:carmel@soledad"
         }
       },
       "id": "2027-01-07-carmel-at-soledad",
@@ -30189,6 +30790,39 @@
             }
           },
           "ref": "dfb281e4-ac0d-4416-a4a7-f4de32e6dfa4"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-01-07",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-01-07:everett-alvarez@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "dfb281e4-ac0d-4416-a4a7-f4de32e6dfa4",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-07:everett-alvarez@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-07:everett-alvarez@rancho-san-juan"
         }
       },
       "id": "2027-01-07-everett-alvarez-at-rancho-san-juan",
@@ -30446,6 +31080,39 @@
             }
           },
           "ref": "0945f315-1b9e-4037-b853-15c218551bb9"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-01-07",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-01-07:hollister@monterey",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0945f315-1b9e-4037-b853-15c218551bb9",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-07:hollister@monterey",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-07:hollister@monterey"
         }
       },
       "id": "2027-01-07-hollister-at-monterey",
@@ -31151,6 +31818,39 @@
             }
           },
           "ref": "670bd517-8c09-4aec-a948-b795c098460c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-01-07",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-01-07:monte-vista-christian@gonzales",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "670bd517-8c09-4aec-a948-b795c098460c",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-07:monte-vista-christian@gonzales",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-07:monte-vista-christian@gonzales"
         }
       },
       "id": "2027-01-07-monte-vista-christian-at-gonzales",
@@ -31307,6 +32007,40 @@
             }
           },
           "ref": "e7ba705d-64f1-445a-9561-4586fbf98473"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-01-07",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-01-07:pacific-collegiate@salinas",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e7ba705d-64f1-445a-9561-4586fbf98473",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-07:pacific-collegiate@salinas",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-07; MaxPreps flags it non-league",
+          "ref": "gabilan:2027-01-07:pacific-collegiate@salinas"
         }
       },
       "id": "2027-01-07-pacific-collegiate-at-salinas",
@@ -31373,6 +32107,39 @@
             }
           },
           "ref": "3199f421-f4af-4506-a970-3a3b26bd54af"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-01-07",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-01-07:pajaro-valley@alisal",
+            "jv": {
+              "dateKey": "2027-01-07",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3199f421-f4af-4506-a970-3a3b26bd54af",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-07:pajaro-valley@alisal",
+              "jv": {
+                "dateKey": "2027-01-07",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-07",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-07:pajaro-valley@alisal"
         }
       },
       "id": "2027-01-07-pajaro-valley-at-alisal",
@@ -32144,6 +32911,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Greenfield",
+            "awaySlug": "greenfield",
+            "dateKey": "2027-01-08",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-01-08:greenfield@north-salinas",
+            "jv": {
+              "dateKey": "2027-01-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-01-08:greenfield@north-salinas"
+        }
+      },
+      "id": "2027-01-08-greenfield-at-north-salinas"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -32433,6 +33224,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-01-08",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-01-08:marina-mariners@york",
+            "jv": {
+              "dateKey": "2027-01-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-08:marina-mariners@york"
+        }
+      },
+      "id": "2027-01-08-marina-mariners-at-york"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -32554,6 +33369,39 @@
             }
           },
           "ref": "0cb308d6-b462-410b-a0d1-3df44a6d2903"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-01-08",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-01-08:monterey-bay-academy@pacific-grove",
+            "jv": {
+              "dateKey": "2027-01-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0cb308d6-b462-410b-a0d1-3df44a6d2903",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-08:monterey-bay-academy@pacific-grove",
+              "jv": {
+                "dateKey": "2027-01-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-08:monterey-bay-academy@pacific-grove"
         }
       },
       "id": "2027-01-08-monterey-bay-academy-at-pacific-grove",
@@ -33000,6 +33848,39 @@
             }
           },
           "ref": "0ee54e00-b0c5-4da6-b3c8-fea7e768f195"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Seaside",
+            "awaySlug": "seaside",
+            "dateKey": "2027-01-08",
+            "division": "cypress",
+            "homeName": "Palma",
+            "homeSlug": "palma",
+            "id": "cypress:2027-01-08:seaside@palma",
+            "jv": {
+              "dateKey": "2027-01-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0ee54e00-b0c5-4da6-b3c8-fea7e768f195",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-08:seaside@palma",
+              "jv": {
+                "dateKey": "2027-01-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-08:seaside@palma"
         }
       },
       "id": "2027-01-08-seaside-at-palma",
@@ -33008,6 +33889,30 @@
           "contestId": "0ee54e00-b0c5-4da6-b3c8-fea7e768f195"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-01-08",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-01-08:st-francis-watsonville@anzar",
+            "jv": {
+              "dateKey": "2027-01-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-08:st-francis-watsonville@anzar"
+        }
+      },
+      "id": "2027-01-08-st-francis-watsonville-at-anzar"
     },
     {
       "claims": {
@@ -33594,6 +34499,39 @@
             }
           },
           "ref": "24fe411f-fa8c-4b70-8db1-2513beb1f4f4"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-01-11",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-01-11:alisal@stevenson",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "24fe411f-fa8c-4b70-8db1-2513beb1f4f4",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-11:alisal@stevenson",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-11:alisal@stevenson"
         }
       },
       "id": "2027-01-11-alisal-at-stevenson",
@@ -33660,6 +34598,39 @@
             }
           },
           "ref": "92ae06bd-36c3-4378-b346-64482edaf735"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-01-11",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-01-11:everett-alvarez@hollister",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "92ae06bd-36c3-4378-b346-64482edaf735",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-11:everett-alvarez@hollister",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-11:everett-alvarez@hollister"
         }
       },
       "id": "2027-01-11-everett-alvarez-at-hollister",
@@ -33792,6 +34763,39 @@
             }
           },
           "ref": "87c8e09d-365d-429f-9b7e-873fc7e6b864"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-01-11",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-01-11:pajaro-valley@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "87c8e09d-365d-429f-9b7e-873fc7e6b864",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-11:pajaro-valley@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-11:pajaro-valley@monte-vista-christian"
         }
       },
       "id": "2027-01-11-pajaro-valley-at-monte-vista-christian",
@@ -33858,6 +34862,39 @@
             }
           },
           "ref": "f288aab0-7830-4c01-b30d-449aa7ffcb3f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-01-11",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-01-11:rancho-san-juan@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f288aab0-7830-4c01-b30d-449aa7ffcb3f",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-11:rancho-san-juan@pacific-collegiate",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-11:rancho-san-juan@pacific-collegiate"
         }
       },
       "id": "2027-01-11-rancho-san-juan-at-pacific-collegiate",
@@ -33924,6 +34961,40 @@
             }
           },
           "ref": "6ce7edd9-91b9-4da2-847d-feb815c6573f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-01-11",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-01-11:soledad@gonzales",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "6ce7edd9-91b9-4da2-847d-feb815c6573f",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-11:soledad@gonzales",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-11; MaxPreps flags it non-league",
+          "ref": "mission:2027-01-11:soledad@gonzales"
         }
       },
       "id": "2027-01-11-soledad-at-gonzales",
@@ -33990,6 +35061,39 @@
             }
           },
           "ref": "f8cc8674-1943-445a-9476-7a5b6e62c333"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-01-11",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-01-11:watsonville@monterey",
+            "jv": {
+              "dateKey": "2027-01-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f8cc8674-1943-445a-9476-7a5b6e62c333",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-11:watsonville@monterey",
+              "jv": {
+                "dateKey": "2027-01-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-11:watsonville@monterey"
         }
       },
       "id": "2027-01-11-watsonville-at-monterey",
@@ -34064,6 +35168,30 @@
           "contestId": "44acae37-0016-45cc-a864-8817ae7b7dd1"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-01-12",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-01-12:anzar@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-01-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-12:anzar@monterey-bay-academy"
+        }
+      },
+      "id": "2027-01-12-anzar-at-monterey-bay-academy"
     },
     {
       "claims": {
@@ -34708,6 +35836,39 @@
             }
           },
           "ref": "1bda22fc-20a5-4ccf-8a37-52ec4bf6d85e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "King City",
+            "awaySlug": "king-city",
+            "dateKey": "2027-01-12",
+            "division": "cypress",
+            "homeName": "North Monterey County",
+            "homeSlug": "north-monterey-county",
+            "id": "cypress:2027-01-12:king-city@north-monterey-county",
+            "jv": {
+              "dateKey": "2027-01-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1bda22fc-20a5-4ccf-8a37-52ec4bf6d85e",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-12:king-city@north-monterey-county",
+              "jv": {
+                "dateKey": "2027-01-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-12:king-city@north-monterey-county"
         }
       },
       "id": "2027-01-12-king-city-at-north-monterey-county",
@@ -35627,6 +36788,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "North Salinas",
+            "awaySlug": "north-salinas",
+            "dateKey": "2027-01-12",
+            "division": "cypress",
+            "homeName": "Seaside",
+            "homeSlug": "seaside",
+            "id": "cypress:2027-01-12:north-salinas@seaside",
+            "jv": {
+              "dateKey": "2027-01-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-01-12:north-salinas@seaside"
+        }
+      },
+      "id": "2027-01-12-north-salinas-at-seaside"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -35781,6 +36966,39 @@
             }
           },
           "ref": "0868bd0a-cfc9-4de2-b844-1f4e4c8939ec"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-01-12",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-01-12:pacific-grove@marina-mariners",
+            "jv": {
+              "dateKey": "2027-01-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0868bd0a-cfc9-4de2-b844-1f4e4c8939ec",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-12:pacific-grove@marina-mariners",
+              "jv": {
+                "dateKey": "2027-01-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-12:pacific-grove@marina-mariners"
         }
       },
       "id": "2027-01-12-pacific-grove-at-marina-mariners",
@@ -36045,6 +37263,39 @@
             }
           },
           "ref": "e3ba3a6f-8ebe-41c5-86a4-7cae08edd4a9"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-01-12",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-01-12:santa-catalina@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-01-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e3ba3a6f-8ebe-41c5-86a4-7cae08edd4a9",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-12:santa-catalina@st-francis-watsonville",
+              "jv": {
+                "dateKey": "2027-01-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-12:santa-catalina@st-francis-watsonville"
         }
       },
       "id": "2027-01-12-santa-catalina-at-st-francis-watsonville",
@@ -37020,6 +38271,39 @@
             }
           },
           "ref": "bb10d126-33e6-4fe4-abfa-5a3131b7fe3b"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-01-13",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-01-13:carmel@alisal",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "bb10d126-33e6-4fe4-abfa-5a3131b7fe3b",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-13:carmel@alisal",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-13:carmel@alisal"
         }
       },
       "id": "2027-01-13-carmel-at-alisal",
@@ -37218,6 +38502,39 @@
             }
           },
           "ref": "8eb7826d-c27e-4513-8119-000ce48bea6b"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-01-13",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-01-13:hollister@watsonville",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "8eb7826d-c27e-4513-8119-000ce48bea6b",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-13:hollister@watsonville",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-13:hollister@watsonville"
         }
       },
       "id": "2027-01-13-hollister-at-watsonville",
@@ -37598,6 +38915,40 @@
             }
           },
           "ref": "7018b382-3bc0-43d4-a258-727363cfd7e6"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-01-13",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-01-13:monte-vista-christian@soledad",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "7018b382-3bc0-43d4-a258-727363cfd7e6",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-13:monte-vista-christian@soledad",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-13; MaxPreps flags it non-league",
+          "ref": "mission:2027-01-13:monte-vista-christian@soledad"
         }
       },
       "id": "2027-01-13-monte-vista-christian-at-soledad",
@@ -37664,6 +39015,39 @@
             }
           },
           "ref": "356d64d1-1278-429a-af09-ead6b5bce6af"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-01-13",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-01-13:monterey@salinas",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "356d64d1-1278-429a-af09-ead6b5bce6af",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-13:monterey@salinas",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-13:monterey@salinas"
         }
       },
       "id": "2027-01-13-monterey-at-salinas",
@@ -37887,6 +39271,39 @@
             }
           },
           "ref": "69e7870a-a364-4a60-b326-a02b6513cafd"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-01-13",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-01-13:pacific-collegiate@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "69e7870a-a364-4a60-b326-a02b6513cafd",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-13:pacific-collegiate@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-13:pacific-collegiate@everett-alvarez"
         }
       },
       "id": "2027-01-13-pacific-collegiate-at-everett-alvarez",
@@ -37953,6 +39370,39 @@
             }
           },
           "ref": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-01-13",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-01-13:stevenson@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-01-13",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-13:stevenson@pajaro-valley",
+              "jv": {
+                "dateKey": "2027-01-13",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-13",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-13:stevenson@pajaro-valley"
         }
       },
       "id": "2027-01-13-stevenson-at-pajaro-valley",
@@ -38804,6 +40254,39 @@
             }
           },
           "ref": "7d1bdffd-2577-4a6c-bf4d-2e2a671428eb"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Greenfield",
+            "awaySlug": "greenfield",
+            "dateKey": "2027-01-14",
+            "division": "cypress",
+            "homeName": "North Monterey County",
+            "homeSlug": "north-monterey-county",
+            "id": "cypress:2027-01-14:greenfield@north-monterey-county",
+            "jv": {
+              "dateKey": "2027-01-14",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "7d1bdffd-2577-4a6c-bf4d-2e2a671428eb",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-14:greenfield@north-monterey-county",
+              "jv": {
+                "dateKey": "2027-01-14",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-14",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-14:greenfield@north-monterey-county"
         }
       },
       "id": "2027-01-14-greenfield-at-north-monterey-county",
@@ -39567,6 +41050,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-01-14",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-01-14:marina-mariners@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-01-14",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-14:marina-mariners@monterey-bay-academy"
+        }
+      },
+      "id": "2027-01-14-marina-mariners-at-monterey-bay-academy"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -40035,6 +41542,39 @@
             }
           },
           "ref": "f6ec1e5c-012e-4c36-b251-57abb46b495c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-01-14",
+            "division": "cypress",
+            "homeName": "King City",
+            "homeSlug": "king-city",
+            "id": "cypress:2027-01-14:palma@king-city",
+            "jv": {
+              "dateKey": "2027-01-14",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f6ec1e5c-012e-4c36-b251-57abb46b495c",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-14:palma@king-city",
+              "jv": {
+                "dateKey": "2027-01-14",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-14",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-14:palma@king-city"
         }
       },
       "id": "2027-01-14-palma-at-king-city",
@@ -40464,6 +42004,39 @@
             }
           },
           "ref": "b5ece93d-bf38-497f-a1f0-f4d3572cf0fd"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-01-14",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-01-14:santa-catalina@anzar",
+            "jv": {
+              "dateKey": "2027-01-14",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "b5ece93d-bf38-497f-a1f0-f4d3572cf0fd",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-14:santa-catalina@anzar",
+              "jv": {
+                "dateKey": "2027-01-14",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-14",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-14:santa-catalina@anzar"
         }
       },
       "id": "2027-01-14-santa-catalina-at-anzar",
@@ -40728,6 +42301,40 @@
             }
           },
           "ref": "e95cab4d-29a5-4860-8b92-3c3bfd1be20f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-01-14",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-01-14:st-francis-watsonville@york",
+            "jv": {
+              "dateKey": "2027-01-14",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e95cab4d-29a5-4860-8b92-3c3bfd1be20f",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-14:st-francis-watsonville@york",
+              "jv": {
+                "dateKey": "2027-01-14",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-14",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-14; MaxPreps flags it non-league",
+          "ref": "santa-lucia:2027-01-14:st-francis-watsonville@york"
         }
       },
       "id": "2027-01-14-st-francis-watsonville-at-york",
@@ -41117,6 +42724,39 @@
             }
           },
           "ref": "5937be97-7a98-4bf3-8a15-02fef13c0077"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-01-15",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-01-15:alisal@gonzales",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5937be97-7a98-4bf3-8a15-02fef13c0077",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-15:alisal@gonzales",
+              "jv": {
+                "dateKey": "2027-01-15",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-15",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-15:alisal@gonzales"
         }
       },
       "id": "2027-01-15-alisal-at-gonzales",
@@ -41629,6 +43269,39 @@
             }
           },
           "ref": "a9a71a41-cb51-45ca-a5bb-08f9a17282a6"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-01-15",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-01-15:pacific-collegiate@hollister",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a9a71a41-cb51-45ca-a5bb-08f9a17282a6",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-15:pacific-collegiate@hollister",
+              "jv": {
+                "dateKey": "2027-01-15",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-15",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-15:pacific-collegiate@hollister"
         }
       },
       "id": "2027-01-15-pacific-collegiate-at-hollister",
@@ -41637,6 +43310,30 @@
           "contestId": "a9a71a41-cb51-45ca-a5bb-08f9a17282a6"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-01-15",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-01-15:pajaro-valley@carmel",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "mission:2027-01-15:pajaro-valley@carmel"
+        }
+      },
+      "id": "2027-01-15-pajaro-valley-at-carmel"
     },
     {
       "claims": {
@@ -41918,6 +43615,39 @@
             }
           },
           "ref": "e9dfc9ec-378c-4b4a-a0cb-67230005737d"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-01-15",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-01-15:rancho-san-juan@monterey",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e9dfc9ec-378c-4b4a-a0cb-67230005737d",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-15:rancho-san-juan@monterey",
+              "jv": {
+                "dateKey": "2027-01-15",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-15",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-15:rancho-san-juan@monterey"
         }
       },
       "id": "2027-01-15-rancho-san-juan-at-monterey",
@@ -41984,6 +43714,39 @@
             }
           },
           "ref": "40d15b79-40e6-48e6-b33d-3eee60ebf862"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-01-15",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-01-15:salinas@watsonville",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "40d15b79-40e6-48e6-b33d-3eee60ebf862",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-15:salinas@watsonville",
+              "jv": {
+                "dateKey": "2027-01-15",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-15",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-15:salinas@watsonville"
         }
       },
       "id": "2027-01-15-salinas-at-watsonville",
@@ -42141,6 +43904,39 @@
             }
           },
           "ref": "75ad6f3a-3dc1-4303-ad2b-5604043c0372"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-01-15",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-01-15:stevenson@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-01-15",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "75ad6f3a-3dc1-4303-ad2b-5604043c0372",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-15:stevenson@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-01-15",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-15",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-15:stevenson@monte-vista-christian"
         }
       },
       "id": "2027-01-15-stevenson-at-monte-vista-christian",
@@ -42471,6 +44267,39 @@
             }
           },
           "ref": "38183271-3368-486e-b4b0-4de5d58eec28"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-02-09",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-02-09:palma@north-salinas",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "38183271-3368-486e-b4b0-4de5d58eec28",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-09:palma@north-salinas",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "rescheduled",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-09:palma@north-salinas"
         }
       },
       "id": "2027-01-16-palma-at-north-salinas",
@@ -43362,6 +45191,39 @@
             }
           },
           "ref": "9a9c9d8c-0471-41ec-8909-266f3ca2b837"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-01-19",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-01-19:carmel@stevenson",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "9a9c9d8c-0471-41ec-8909-266f3ca2b837",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-19:carmel@stevenson",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-19:carmel@stevenson"
         }
       },
       "id": "2027-01-19-carmel-at-stevenson",
@@ -43783,6 +45645,39 @@
             }
           },
           "ref": "e088a29d-60c2-4d84-b4ad-4f83671527f2"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-01-19",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-01-19:gonzales@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e088a29d-60c2-4d84-b4ad-4f83671527f2",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-19:gonzales@pajaro-valley",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-19:gonzales@pajaro-valley"
         }
       },
       "id": "2027-01-19-gonzales-at-pajaro-valley",
@@ -44570,6 +46465,39 @@
             }
           },
           "ref": "bfef043a-8940-4604-af69-b23b2cd0c1a6"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-01-19",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-01-19:monterey@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "bfef043a-8940-4604-af69-b23b2cd0c1a6",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-19:monterey@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-19:monterey@everett-alvarez"
         }
       },
       "id": "2027-01-19-monterey-at-everett-alvarez",
@@ -44990,6 +46918,39 @@
             }
           },
           "ref": "46dd5d97-2dd5-4596-b25a-404279ee8eef"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-01-19",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-01-19:salinas@hollister",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "46dd5d97-2dd5-4596-b25a-404279ee8eef",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-19:salinas@hollister",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-19:salinas@hollister"
         }
       },
       "id": "2027-01-19-salinas-at-hollister",
@@ -45444,6 +47405,40 @@
             }
           },
           "ref": "d36237d1-a1cd-40be-8645-2c702c4c143b"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-01-19",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-01-19:soledad@alisal",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "d36237d1-a1cd-40be-8645-2c702c4c143b",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-19:soledad@alisal",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-19; MaxPreps flags it non-league",
+          "ref": "mission:2027-01-19:soledad@alisal"
         }
       },
       "id": "2027-01-19-soledad-at-alisal",
@@ -45576,6 +47571,39 @@
             }
           },
           "ref": "0156d3ab-6a4b-486f-ad41-f3567de34821"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-01-19",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-01-19:watsonville@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-01-19",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0156d3ab-6a4b-486f-ad41-f3567de34821",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-19:watsonville@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-01-19",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-19",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-19:watsonville@rancho-san-juan"
         }
       },
       "id": "2027-01-19-watsonville-at-rancho-san-juan",
@@ -45874,6 +47902,39 @@
             }
           },
           "ref": "a20f938e-787b-4e53-8c04-38a5c9d063c2"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Greenfield",
+            "awaySlug": "greenfield",
+            "dateKey": "2027-01-20",
+            "division": "cypress",
+            "homeName": "King City",
+            "homeSlug": "king-city",
+            "id": "cypress:2027-01-20:greenfield@king-city",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a20f938e-787b-4e53-8c04-38a5c9d063c2",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-20:greenfield@king-city",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-20:greenfield@king-city"
         }
       },
       "id": "2027-01-20-greenfield-at-king-city",
@@ -46356,6 +48417,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-01-20",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-01-20:marina-mariners@anzar",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-20:marina-mariners@anzar"
+        }
+      },
+      "id": "2027-01-20-marina-mariners-at-anzar"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -46477,6 +48562,39 @@
             }
           },
           "ref": "b15c3310-ec8a-437b-b949-65e3c031c42d"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Monterey County",
+            "awaySlug": "north-monterey-county",
+            "dateKey": "2027-01-20",
+            "division": "cypress",
+            "homeName": "Seaside",
+            "homeSlug": "seaside",
+            "id": "cypress:2027-01-20:north-monterey-county@seaside",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "b15c3310-ec8a-437b-b949-65e3c031c42d",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-20:north-monterey-county@seaside",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-20:north-monterey-county@seaside"
         }
       },
       "id": "2027-01-20-north-monterey-county-at-seaside",
@@ -46543,6 +48661,39 @@
             }
           },
           "ref": "5fe55bbe-3034-4afc-af9a-c2a45af470e2"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Salinas",
+            "awaySlug": "north-salinas",
+            "dateKey": "2027-01-20",
+            "division": "cypress",
+            "homeName": "Palma",
+            "homeSlug": "palma",
+            "id": "cypress:2027-01-20:north-salinas@palma",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5fe55bbe-3034-4afc-af9a-c2a45af470e2",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-20:north-salinas@palma",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-20:north-salinas@palma"
         }
       },
       "id": "2027-01-20-north-salinas-at-palma",
@@ -46675,6 +48826,39 @@
             }
           },
           "ref": "706887da-98d4-4f2f-9aa6-b5411079d8fe"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-01-20",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-01-20:pacific-grove@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "706887da-98d4-4f2f-9aa6-b5411079d8fe",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-20:pacific-grove@st-francis-watsonville",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-20:pacific-grove@st-francis-watsonville"
         }
       },
       "id": "2027-01-20-pacific-grove-at-st-francis-watsonville",
@@ -46807,6 +48991,39 @@
             }
           },
           "ref": "f1b2f54a-f8be-4f02-966e-fda351d793c5"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-01-20",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-01-20:york@santa-catalina",
+            "jv": {
+              "dateKey": "2027-01-20",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f1b2f54a-f8be-4f02-966e-fda351d793c5",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-20:york@santa-catalina",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-20:york@santa-catalina"
         }
       },
       "id": "2027-01-20-york-at-santa-catalina",
@@ -47335,6 +49552,39 @@
             }
           },
           "ref": "11448c60-0d97-439b-8717-cb50915c2508"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-01-21",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-01-21:everett-alvarez@watsonville",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "11448c60-0d97-439b-8717-cb50915c2508",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-21:everett-alvarez@watsonville",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-21:everett-alvarez@watsonville"
         }
       },
       "id": "2027-01-21-everett-alvarez-at-watsonville",
@@ -48436,6 +50686,39 @@
             }
           },
           "ref": "c647d39b-1193-402f-87f5-d6ea16245e16"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-01-21",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-01-21:monte-vista-christian@carmel",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "c647d39b-1193-402f-87f5-d6ea16245e16",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-21:monte-vista-christian@carmel",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-21:monte-vista-christian@carmel"
         }
       },
       "id": "2027-01-21-monte-vista-christian-at-carmel",
@@ -48692,6 +50975,39 @@
             }
           },
           "ref": "041beb67-4081-48d1-91f8-8ae104c4603f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-01-21",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-01-21:pacific-collegiate@monterey",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "041beb67-4081-48d1-91f8-8ae104c4603f",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-21:pacific-collegiate@monterey",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-21:pacific-collegiate@monterey"
         }
       },
       "id": "2027-01-21-pacific-collegiate-at-monterey",
@@ -48758,6 +51074,39 @@
             }
           },
           "ref": "12a08ab1-b6f6-408c-8e9e-195fbbdc01d0"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-01-21",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-01-21:pajaro-valley@soledad",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "12a08ab1-b6f6-408c-8e9e-195fbbdc01d0",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-21:pajaro-valley@soledad",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-21:pajaro-valley@soledad"
         }
       },
       "id": "2027-01-21-pajaro-valley-at-soledad",
@@ -48923,6 +51272,39 @@
             }
           },
           "ref": "53874a76-7873-4b82-afea-09c84b8f2e4e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-01-21",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-01-21:rancho-san-juan@salinas",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "53874a76-7873-4b82-afea-09c84b8f2e4e",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-21:rancho-san-juan@salinas",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-21:rancho-san-juan@salinas"
         }
       },
       "id": "2027-01-21-rancho-san-juan-at-salinas",
@@ -49244,6 +51626,39 @@
             }
           },
           "ref": "fe1d3c20-0ab0-4319-851a-a963c023e9f8"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-01-21",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-01-21:stevenson@gonzales",
+            "jv": {
+              "dateKey": "2027-01-21",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "fe1d3c20-0ab0-4319-851a-a963c023e9f8",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-21:stevenson@gonzales",
+              "jv": {
+                "dateKey": "2027-01-21",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-21",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-21:stevenson@gonzales"
         }
       },
       "id": "2027-01-21-stevenson-at-gonzales",
@@ -49577,6 +51992,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-01-22",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-01-22:anzar@york",
+            "jv": {
+              "dateKey": "2027-01-22",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-22:anzar@york"
+        }
+      },
+      "id": "2027-01-22-anzar-at-york"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -49863,6 +52302,30 @@
           "contestId": "6e156001-457a-4474-b4c3-bb49813ddb0b"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "King City",
+            "awaySlug": "king-city",
+            "dateKey": "2027-01-22",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-01-22:king-city@north-salinas",
+            "jv": {
+              "dateKey": "2027-01-22",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-01-22:king-city@north-salinas"
+        }
+      },
+      "id": "2027-01-22-king-city-at-north-salinas"
     },
     {
       "claims": {
@@ -50474,6 +52937,39 @@
             }
           },
           "ref": "3e373995-e9b6-49f4-9825-6dc47e95e8b2"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-01-22",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-01-22:santa-catalina@pacific-grove",
+            "jv": {
+              "dateKey": "2027-01-22",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3e373995-e9b6-49f4-9825-6dc47e95e8b2",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-22:santa-catalina@pacific-grove",
+              "jv": {
+                "dateKey": "2027-01-22",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-22",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-22:santa-catalina@pacific-grove"
         }
       },
       "id": "2027-01-22-santa-catalina-at-pacific-grove",
@@ -50573,6 +53069,54 @@
           "contestId": "e7df3163-f41f-479e-8d4f-8a3c5b92c2e1"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Seaside",
+            "awaySlug": "seaside",
+            "dateKey": "2027-01-22",
+            "division": "cypress",
+            "homeName": "Greenfield",
+            "homeSlug": "greenfield",
+            "id": "cypress:2027-01-22:seaside@greenfield",
+            "jv": {
+              "dateKey": "2027-01-22",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-01-22:seaside@greenfield"
+        }
+      },
+      "id": "2027-01-22-seaside-at-greenfield"
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-01-22",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-01-22:st-francis-watsonville@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-01-22",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-22:st-francis-watsonville@monterey-bay-academy"
+        }
+      },
+      "id": "2027-01-22-st-francis-watsonville-at-monterey-bay-academy"
     },
     {
       "claims": {
@@ -52749,6 +55293,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "King City",
+            "awaySlug": "king-city",
+            "dateKey": "2027-01-26",
+            "division": "cypress",
+            "homeName": "Seaside",
+            "homeSlug": "seaside",
+            "id": "cypress:2027-01-26:king-city@seaside",
+            "jv": {
+              "dateKey": "2027-01-26",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-01-26:king-city@seaside"
+        }
+      },
+      "id": "2027-01-26-king-city-at-seaside"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -53315,6 +55883,40 @@
             }
           },
           "ref": "753abccf-e059-463d-b4e4-a17455de91cd"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-01-26",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-01-26:york@pacific-grove",
+            "jv": {
+              "dateKey": "2027-01-26",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "hostNote": "the official PCAL schedule has Pacific Grove hosting; MaxPreps has York, and MaxPreps is the only source of the two that states home and away.",
+          "lastMatch": {
+            "contestId": "753abccf-e059-463d-b4e4-a17455de91cd",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-26:york@pacific-grove",
+              "jv": {
+                "dateKey": "2027-01-26",
+                "time": "16:00"
+              },
+              "pass": "same-date-swapped",
+              "scheduledDate": "2027-01-26",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-26:york@pacific-grove"
         }
       },
       "id": "2027-01-26-pacific-grove-at-york",
@@ -53381,6 +55983,39 @@
             }
           },
           "ref": "f7fe4d58-6cce-4a8f-b54b-981855dc9a1c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-01-26",
+            "division": "cypress",
+            "homeName": "North Monterey County",
+            "homeSlug": "north-monterey-county",
+            "id": "cypress:2027-01-26:palma@north-monterey-county",
+            "jv": {
+              "dateKey": "2027-01-26",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f7fe4d58-6cce-4a8f-b54b-981855dc9a1c",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-26:palma@north-monterey-county",
+              "jv": {
+                "dateKey": "2027-01-26",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-26",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-26:palma@north-monterey-county"
         }
       },
       "id": "2027-01-26-palma-at-north-monterey-county",
@@ -53777,6 +56412,39 @@
             }
           },
           "ref": "1a89e01c-d9d5-43f3-8def-83c7f2eda017"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-01-26",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-01-26:santa-catalina@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-01-26",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1a89e01c-d9d5-43f3-8def-83c7f2eda017",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-26:santa-catalina@monterey-bay-academy",
+              "jv": {
+                "dateKey": "2027-01-26",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-26",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-26:santa-catalina@monterey-bay-academy"
         }
       },
       "id": "2027-01-26-santa-catalina-at-monterey-bay-academy",
@@ -54148,6 +56816,30 @@
           "contestId": "8f0d9bc2-d918-4aa0-b515-24b8e05d6eaa"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-01-26",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-01-26:st-francis-watsonville@marina-mariners",
+            "jv": {
+              "dateKey": "2027-01-26",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-26:st-francis-watsonville@marina-mariners"
+        }
+      },
+      "id": "2027-01-26-st-francis-watsonville-at-marina-mariners"
     },
     {
       "claims": {
@@ -54569,6 +57261,39 @@
             }
           },
           "ref": "3cf15a7a-db0e-4ee3-9112-50980c7da636"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-01-27",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-01-27:carmel@gonzales",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3cf15a7a-db0e-4ee3-9112-50980c7da636",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-27:carmel@gonzales",
+              "jv": {
+                "dateKey": "2027-01-27",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-27",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-27:carmel@gonzales"
         }
       },
       "id": "2027-01-27-carmel-at-gonzales",
@@ -54701,6 +57426,39 @@
             }
           },
           "ref": "95a1e171-c7fa-41df-a18b-611727f95f18"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-01-27",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-01-27:everett-alvarez@salinas",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "95a1e171-c7fa-41df-a18b-611727f95f18",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-27:everett-alvarez@salinas",
+              "jv": {
+                "dateKey": "2027-01-27",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-27",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-27:everett-alvarez@salinas"
         }
       },
       "id": "2027-01-27-everett-alvarez-at-salinas",
@@ -54767,6 +57525,39 @@
             }
           },
           "ref": "4e3351c1-9119-4669-8c69-464df628f207"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-01-27",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-01-27:hollister@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "4e3351c1-9119-4669-8c69-464df628f207",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-27:hollister@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-01-27",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-27",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-27:hollister@rancho-san-juan"
         }
       },
       "id": "2027-01-27-hollister-at-rancho-san-juan",
@@ -55213,6 +58004,39 @@
             }
           },
           "ref": "82424eb0-0e28-4ede-b982-b299401e6ecd"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-01-27",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-01-27:monte-vista-christian@alisal",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "82424eb0-0e28-4ede-b982-b299401e6ecd",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-27:monte-vista-christian@alisal",
+              "jv": {
+                "dateKey": "2027-01-27",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-27",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-27:monte-vista-christian@alisal"
         }
       },
       "id": "2027-01-27-monte-vista-christian-at-alisal",
@@ -55287,6 +58111,30 @@
           "contestId": "98644eba-8aaf-4dec-b565-85d2d9e20856"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-01-27",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-01-27:pacific-collegiate@watsonville",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "gabilan:2027-01-27:pacific-collegiate@watsonville"
+        }
+      },
+      "id": "2027-01-27-pacific-collegiate-at-watsonville"
     },
     {
       "claims": {
@@ -55568,6 +58416,39 @@
             }
           },
           "ref": "6bc60b45-abef-4586-bab3-f075f6a77d6e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-01-27",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-01-27:stevenson@soledad",
+            "jv": {
+              "dateKey": "2027-01-27",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "6bc60b45-abef-4586-bab3-f075f6a77d6e",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-27:stevenson@soledad",
+              "jv": {
+                "dateKey": "2027-01-27",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-27",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-27:stevenson@soledad"
         }
       },
       "id": "2027-01-27-stevenson-at-soledad",
@@ -56492,6 +59373,39 @@
             }
           },
           "ref": "fe8c0cc4-ae84-4d71-ab8c-bb80e5d34a33"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Greenfield",
+            "awaySlug": "greenfield",
+            "dateKey": "2027-01-28",
+            "division": "cypress",
+            "homeName": "Palma",
+            "homeSlug": "palma",
+            "id": "cypress:2027-01-28:greenfield@palma",
+            "jv": {
+              "dateKey": "2027-01-28",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "fe8c0cc4-ae84-4d71-ab8c-bb80e5d34a33",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-28:greenfield@palma",
+              "jv": {
+                "dateKey": "2027-01-28",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-28",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-28:greenfield@palma"
         }
       },
       "id": "2027-01-28-greenfield-at-palma",
@@ -57301,6 +60215,39 @@
             }
           },
           "ref": "749cd562-cf64-4fe1-8eaa-e38e32473a94"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-01-28",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-01-28:marina-mariners@santa-catalina",
+            "jv": {
+              "dateKey": "2027-01-28",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "749cd562-cf64-4fe1-8eaa-e38e32473a94",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-28:marina-mariners@santa-catalina",
+              "jv": {
+                "dateKey": "2027-01-28",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-28",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-28:marina-mariners@santa-catalina"
         }
       },
       "id": "2027-01-28-marina-mariners-at-santa-catalina",
@@ -57470,6 +60417,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-01-28",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-01-28:monterey-bay-academy@york",
+            "jv": {
+              "dateKey": "2027-01-28",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-01-28:monterey-bay-academy@york"
+        }
+      },
+      "id": "2027-01-28-monterey-bay-academy-at-york"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -57624,6 +60595,39 @@
             }
           },
           "ref": "2e19665d-71ed-4b7a-863e-4766563f1454"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Monterey County",
+            "awaySlug": "north-monterey-county",
+            "dateKey": "2027-01-28",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-01-28:north-monterey-county@north-salinas",
+            "jv": {
+              "dateKey": "2027-01-28",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "2e19665d-71ed-4b7a-863e-4766563f1454",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-28:north-monterey-county@north-salinas",
+              "jv": {
+                "dateKey": "2027-01-28",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-28",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-01-28:north-monterey-county@north-salinas"
         }
       },
       "id": "2027-01-28-north-monterey-county-at-north-salinas",
@@ -57789,6 +60793,39 @@
             }
           },
           "ref": "d821418a-5d7d-4ea3-a260-ef56604dba29"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-01-28",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-01-28:pacific-grove@anzar",
+            "jv": {
+              "dateKey": "2027-01-28",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "d821418a-5d7d-4ea3-a260-ef56604dba29",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-28:pacific-grove@anzar",
+              "jv": {
+                "dateKey": "2027-01-28",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-28",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-01-28:pacific-grove@anzar"
         }
       },
       "id": "2027-01-28-pacific-grove-at-anzar",
@@ -58599,6 +61636,39 @@
             }
           },
           "ref": "ba625d00-7603-4484-852c-3e98c386c1fb"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-01-29",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-01-29:alisal@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "ba625d00-7603-4484-852c-3e98c386c1fb",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-29:alisal@pajaro-valley",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-29:alisal@pajaro-valley"
         }
       },
       "id": "2027-01-29-alisal-at-pajaro-valley",
@@ -58731,6 +61801,39 @@
             }
           },
           "ref": "47328ee0-4678-430d-9a57-b755dcdca541"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-01-29",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-01-29:gonzales@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "47328ee0-4678-430d-9a57-b755dcdca541",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-29:gonzales@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-01-29:gonzales@monte-vista-christian"
         }
       },
       "id": "2027-01-29-gonzales-at-monte-vista-christian",
@@ -59177,6 +62280,39 @@
             }
           },
           "ref": "5d98168e-6bbe-4398-82d0-1ad0f6dcce16"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-01-29",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-01-29:monterey@hollister",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5d98168e-6bbe-4398-82d0-1ad0f6dcce16",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-29:monterey@hollister",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-29:monterey@hollister"
         }
       },
       "id": "2027-01-29-monterey-at-hollister",
@@ -59532,6 +62668,39 @@
             }
           },
           "ref": "65d371d8-3c3a-4396-bc82-2c6c42fdf730"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-01-29",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-01-29:rancho-san-juan@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "65d371d8-3c3a-4396-bc82-2c6c42fdf730",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-29:rancho-san-juan@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-29:rancho-san-juan@everett-alvarez"
         }
       },
       "id": "2027-01-29-rancho-san-juan-at-everett-alvarez",
@@ -59664,6 +62833,39 @@
             }
           },
           "ref": "cb72095c-86de-4787-88e1-27395b797cd3"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-01-29",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-01-29:salinas@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "cb72095c-86de-4787-88e1-27395b797cd3",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-01-29:salinas@pacific-collegiate",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-01-29:salinas@pacific-collegiate"
         }
       },
       "id": "2027-01-29-salinas-at-pacific-collegiate",
@@ -59730,6 +62932,40 @@
             }
           },
           "ref": "b300ef10-7053-45be-a2a2-656b6e3cca4f"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-01-29",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-01-29:soledad@carmel",
+            "jv": {
+              "dateKey": "2027-01-29",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "b300ef10-7053-45be-a2a2-656b6e3cca4f",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-01-29:soledad@carmel",
+              "jv": {
+                "dateKey": "2027-01-29",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-29",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-29; MaxPreps flags it non-league",
+          "ref": "mission:2027-01-29:soledad@carmel"
         }
       },
       "id": "2027-01-29-soledad-at-carmel",
@@ -60823,6 +64059,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-02-01",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-02-01:anzar@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-02-01",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-01:anzar@st-francis-watsonville"
+        }
+      },
+      "id": "2027-02-01-anzar-at-st-francis-watsonville"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -61054,6 +64314,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "North Salinas",
+            "awaySlug": "north-salinas",
+            "dateKey": "2027-02-01",
+            "division": "cypress",
+            "homeName": "Greenfield",
+            "homeSlug": "greenfield",
+            "id": "cypress:2027-02-01:north-salinas@greenfield",
+            "jv": {
+              "dateKey": "2027-02-01",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-02-01:north-salinas@greenfield"
+        }
+      },
+      "id": "2027-02-01-north-salinas-at-greenfield"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -61109,6 +64393,39 @@
             }
           },
           "ref": "f713c01c-3c3d-472d-a00a-8fb8f00fe254"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-02-01",
+            "division": "santa-lucia",
+            "homeName": "Monterey Bay Academy",
+            "homeSlug": "monterey-bay-academy",
+            "id": "santa-lucia:2027-02-01:pacific-grove@monterey-bay-academy",
+            "jv": {
+              "dateKey": "2027-02-01",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f713c01c-3c3d-472d-a00a-8fb8f00fe254",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-01:pacific-grove@monterey-bay-academy",
+              "jv": {
+                "dateKey": "2027-02-01",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-01",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-01:pacific-grove@monterey-bay-academy"
         }
       },
       "id": "2027-02-01-pacific-grove-at-monterey-bay-academy",
@@ -61175,6 +64492,39 @@
             }
           },
           "ref": "94e9b1e5-75d9-4c93-a348-fc556efde942"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-02-01",
+            "division": "cypress",
+            "homeName": "Seaside",
+            "homeSlug": "seaside",
+            "id": "cypress:2027-02-01:palma@seaside",
+            "jv": {
+              "dateKey": "2027-02-01",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "94e9b1e5-75d9-4c93-a348-fc556efde942",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-01:palma@seaside",
+              "jv": {
+                "dateKey": "2027-02-01",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-01",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-01:palma@seaside"
         }
       },
       "id": "2027-02-01-palma-at-seaside",
@@ -61183,6 +64533,30 @@
           "contestId": "94e9b1e5-75d9-4c93-a348-fc556efde942"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-02-01",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-02-01:york@marina-mariners",
+            "jv": {
+              "dateKey": "2027-02-01",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-01:york@marina-mariners"
+        }
+      },
+      "id": "2027-02-01-york-at-marina-mariners"
     },
     {
       "claims": {
@@ -62051,6 +65425,40 @@
             }
           },
           "ref": "c3b4f98c-e58d-4abc-bc30-f408744f2163"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-02-02",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-02-02:gonzales@soledad",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "c3b4f98c-e58d-4abc-bc30-f408744f2163",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-02:gonzales@soledad",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-02; MaxPreps flags it non-league",
+          "ref": "mission:2027-02-02:gonzales@soledad"
         }
       },
       "id": "2027-02-02-gonzales-at-soledad",
@@ -62340,6 +65748,39 @@
             }
           },
           "ref": "fc5cd872-2d65-4f68-9e49-42a2ad3911ac"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-02-02",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-02-02:hollister@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "fc5cd872-2d65-4f68-9e49-42a2ad3911ac",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-02:hollister@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-02:hollister@everett-alvarez"
         }
       },
       "id": "2027-02-02-hollister-at-everett-alvarez",
@@ -62819,6 +66260,39 @@
             }
           },
           "ref": "a6334986-1164-4b6d-ac76-fa6cb879e31c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-02-02",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-02-02:monte-vista-christian@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a6334986-1164-4b6d-ac76-fa6cb879e31c",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-02:monte-vista-christian@pajaro-valley",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-02:monte-vista-christian@pajaro-valley"
         }
       },
       "id": "2027-02-02-monte-vista-christian-at-pajaro-valley",
@@ -62885,6 +66359,39 @@
             }
           },
           "ref": "d4ad7df6-bde3-40e2-9466-36656a4e013a"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-02-02",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-02-02:monterey@watsonville",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "d4ad7df6-bde3-40e2-9466-36656a4e013a",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-02:monterey@watsonville",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-02:monterey@watsonville"
         }
       },
       "id": "2027-02-02-monterey-at-watsonville",
@@ -63347,6 +66854,39 @@
             }
           },
           "ref": "68d6123a-7b9b-4dda-b119-9649c439109c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Collegiate",
+            "awaySlug": "pacific-collegiate",
+            "dateKey": "2027-02-02",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-02-02:pacific-collegiate@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "68d6123a-7b9b-4dda-b119-9649c439109c",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-02:pacific-collegiate@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-02:pacific-collegiate@rancho-san-juan"
         }
       },
       "id": "2027-02-02-pacific-collegiate-at-rancho-san-juan",
@@ -64205,6 +67745,39 @@
             }
           },
           "ref": "04e89b5b-3bf1-456b-baf0-59f33fa145c5"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-02-02",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-02-02:stevenson@alisal",
+            "jv": {
+              "dateKey": "2027-02-02",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "04e89b5b-3bf1-456b-baf0-59f33fa145c5",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-02:stevenson@alisal",
+              "jv": {
+                "dateKey": "2027-02-02",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-02",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-02:stevenson@alisal"
         }
       },
       "id": "2027-02-02-stevenson-at-alisal",
@@ -64824,6 +68397,39 @@
             }
           },
           "ref": "178da1ff-54b7-4ef7-88fb-7aa8cb704f4c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Monterey County",
+            "awaySlug": "north-monterey-county",
+            "dateKey": "2027-02-03",
+            "division": "cypress",
+            "homeName": "King City",
+            "homeSlug": "king-city",
+            "id": "cypress:2027-02-03:north-monterey-county@king-city",
+            "jv": {
+              "dateKey": "2027-02-03",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "178da1ff-54b7-4ef7-88fb-7aa8cb704f4c",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-03:north-monterey-county@king-city",
+              "jv": {
+                "dateKey": "2027-02-03",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-03",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-03:north-monterey-county@king-city"
         }
       },
       "id": "2027-02-03-king-city-at-north-monterey-county",
@@ -64956,6 +68562,39 @@
             }
           },
           "ref": "22034900-e89a-4f42-9199-7e28205da641"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Marina",
+            "awaySlug": "marina-mariners",
+            "dateKey": "2027-02-03",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-02-03:marina-mariners@pacific-grove",
+            "jv": {
+              "dateKey": "2027-02-03",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "22034900-e89a-4f42-9199-7e28205da641",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-03:marina-mariners@pacific-grove",
+              "jv": {
+                "dateKey": "2027-02-03",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-03",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-03:marina-mariners@pacific-grove"
         }
       },
       "id": "2027-02-03-marina-mariners-at-pacific-grove",
@@ -65030,6 +68669,30 @@
           "contestId": "4ccd5f4b-f31a-4518-9c46-5e75a9bf1e0d"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-02-03",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-02-03:monterey-bay-academy@anzar",
+            "jv": {
+              "dateKey": "2027-02-03",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-03:monterey-bay-academy@anzar"
+        }
+      },
+      "id": "2027-02-03-monterey-bay-academy-at-anzar"
     },
     {
       "claims": {
@@ -65215,6 +68878,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Seaside",
+            "awaySlug": "seaside",
+            "dateKey": "2027-02-03",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-02-03:seaside@north-salinas",
+            "jv": {
+              "dateKey": "2027-02-03",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-02-03:seaside@north-salinas"
+        }
+      },
+      "id": "2027-02-03-seaside-at-north-salinas"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -65270,6 +68957,39 @@
             }
           },
           "ref": "47b01bfc-16d2-496d-ac04-6319e3906509"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-02-03",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-02-03:st-francis-watsonville@santa-catalina",
+            "jv": {
+              "dateKey": "2027-02-03",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "47b01bfc-16d2-496d-ac04-6319e3906509",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-03:st-francis-watsonville@santa-catalina",
+              "jv": {
+                "dateKey": "2027-02-03",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-03",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-03:st-francis-watsonville@santa-catalina"
         }
       },
       "id": "2027-02-03-st-francis-watsonville-at-santa-catalina",
@@ -65336,6 +69056,39 @@
             }
           },
           "ref": "52654cd3-3e10-4629-8054-a32ed81e4c79"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-02-04",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-02-04:alisal@carmel",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "52654cd3-3e10-4629-8054-a32ed81e4c79",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-04:alisal@carmel",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-04:alisal@carmel"
         }
       },
       "id": "2027-02-04-alisal-at-carmel",
@@ -65885,6 +69638,39 @@
             }
           },
           "ref": "4e7d7427-124c-4925-8d0e-979834597f46"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-02-04",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-02-04:everett-alvarez@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "4e7d7427-124c-4925-8d0e-979834597f46",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-04:everett-alvarez@pacific-collegiate",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-04:everett-alvarez@pacific-collegiate"
         }
       },
       "id": "2027-02-04-everett-alvarez-at-pacific-collegiate",
@@ -67049,6 +70835,39 @@
             }
           },
           "ref": "e048bb7b-d04c-44d3-a47f-0186f57c6fbe"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-02-04",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-02-04:pajaro-valley@stevenson",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e048bb7b-d04c-44d3-a47f-0186f57c6fbe",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-04:pajaro-valley@stevenson",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-04:pajaro-valley@stevenson"
         }
       },
       "id": "2027-02-04-pajaro-valley-at-stevenson",
@@ -67379,6 +71198,39 @@
             }
           },
           "ref": "ca946e1d-20f2-49cd-a4f6-9f82da7058d5"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-02-04",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-02-04:salinas@monterey",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "ca946e1d-20f2-49cd-a4f6-9f82da7058d5",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-04:salinas@monterey",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-04:salinas@monterey"
         }
       },
       "id": "2027-02-04-salinas-at-monterey",
@@ -67965,6 +71817,40 @@
             }
           },
           "ref": "30054e4a-0c7b-443b-8250-8475b004ba32"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-02-04",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-02-04:soledad@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "30054e4a-0c7b-443b-8250-8475b004ba32",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-04:soledad@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-04; MaxPreps flags it non-league",
+          "ref": "mission:2027-02-04:soledad@monte-vista-christian"
         }
       },
       "id": "2027-02-04-soledad-at-monte-vista-christian",
@@ -68163,6 +72049,39 @@
             }
           },
           "ref": "85237acf-7aa9-4921-b988-6b67e5ae5f47"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-02-04",
+            "division": "gabilan",
+            "homeName": "Hollister",
+            "homeSlug": "hollister",
+            "id": "gabilan:2027-02-04:watsonville@hollister",
+            "jv": {
+              "dateKey": "2027-02-04",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "85237acf-7aa9-4921-b988-6b67e5ae5f47",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-04:watsonville@hollister",
+              "jv": {
+                "dateKey": "2027-02-04",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-04",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-04:watsonville@hollister"
         }
       },
       "id": "2027-02-04-watsonville-at-hollister",
@@ -68493,6 +72412,39 @@
             }
           },
           "ref": "d3d0ca55-758d-45a9-8234-898855097056"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-02-05",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-02-05:anzar@santa-catalina",
+            "jv": {
+              "dateKey": "2027-02-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "d3d0ca55-758d-45a9-8234-898855097056",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-05:anzar@santa-catalina",
+              "jv": {
+                "dateKey": "2027-02-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-05:anzar@santa-catalina"
         }
       },
       "id": "2027-02-05-anzar-at-santa-catalina",
@@ -68691,6 +72643,39 @@
             }
           },
           "ref": "e77ea108-3e22-49b2-9350-6daf6e0764ca"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "King City",
+            "awaySlug": "king-city",
+            "dateKey": "2027-02-05",
+            "division": "cypress",
+            "homeName": "Palma",
+            "homeSlug": "palma",
+            "id": "cypress:2027-02-05:king-city@palma",
+            "jv": {
+              "dateKey": "2027-02-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e77ea108-3e22-49b2-9350-6daf6e0764ca",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-05:king-city@palma",
+              "jv": {
+                "dateKey": "2027-02-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-05:king-city@palma"
         }
       },
       "id": "2027-02-05-king-city-at-palma",
@@ -68975,6 +72960,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-02-05",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-02-05:monterey-bay-academy@marina-mariners",
+            "jv": {
+              "dateKey": "2027-02-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-05:monterey-bay-academy@marina-mariners"
+        }
+      },
+      "id": "2027-02-05-monterey-bay-academy-at-marina-mariners"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -69121,6 +73130,39 @@
             }
           },
           "ref": "c611c5ef-59a6-4e14-9c96-79d6ff6ae72d"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "North Monterey County",
+            "awaySlug": "north-monterey-county",
+            "dateKey": "2027-02-05",
+            "division": "cypress",
+            "homeName": "Greenfield",
+            "homeSlug": "greenfield",
+            "id": "cypress:2027-02-05:north-monterey-county@greenfield",
+            "jv": {
+              "dateKey": "2027-02-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "c611c5ef-59a6-4e14-9c96-79d6ff6ae72d",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-05:north-monterey-county@greenfield",
+              "jv": {
+                "dateKey": "2027-02-05",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-05",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-05:north-monterey-county@greenfield"
         }
       },
       "id": "2027-02-05-north-monterey-county-at-greenfield",
@@ -69261,6 +73303,30 @@
           "contestId": "dfaef371-def2-40d7-ba65-0ea55183c5dd"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-02-05",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-02-05:york@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-02-05",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-05:york@st-francis-watsonville"
+        }
+      },
+      "id": "2027-02-05-york-at-st-francis-watsonville"
     },
     {
       "claims": {
@@ -69858,6 +73924,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-02-08",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-02-08:carmel@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "mission:2027-02-08:carmel@pajaro-valley"
+        }
+      },
+      "id": "2027-02-08-carmel-at-pajaro-valley"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -69979,6 +74069,39 @@
             }
           },
           "ref": "481dedb8-3ea9-4bda-9861-f382e47f9aa8"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-02-08",
+            "division": "mission",
+            "homeName": "Alisal",
+            "homeSlug": "alisal",
+            "id": "mission:2027-02-08:gonzales@alisal",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "481dedb8-3ea9-4bda-9861-f382e47f9aa8",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-08:gonzales@alisal",
+              "jv": {
+                "dateKey": "2027-02-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-08:gonzales@alisal"
         }
       },
       "id": "2027-02-08-gonzales-at-alisal",
@@ -70045,6 +74168,39 @@
             }
           },
           "ref": "3a81be22-dc91-468b-83fc-c0caf32829d9"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-02-08",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-02-08:hollister@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3a81be22-dc91-468b-83fc-c0caf32829d9",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-08:hollister@pacific-collegiate",
+              "jv": {
+                "dateKey": "2027-02-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-08:hollister@pacific-collegiate"
         }
       },
       "id": "2027-02-08-hollister-at-pacific-collegiate",
@@ -70177,6 +74333,39 @@
             }
           },
           "ref": "4a8ac55c-65ae-4a42-ad17-9a58965430a6"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monte Vista Christian",
+            "awaySlug": "monte-vista-christian",
+            "dateKey": "2027-02-08",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-02-08:monte-vista-christian@stevenson",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "4a8ac55c-65ae-4a42-ad17-9a58965430a6",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-08:monte-vista-christian@stevenson",
+              "jv": {
+                "dateKey": "2027-02-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-08:monte-vista-christian@stevenson"
         }
       },
       "id": "2027-02-08-monte-vista-christian-at-stevenson",
@@ -70243,6 +74432,39 @@
             }
           },
           "ref": "473e3b8c-78ab-4301-b1ab-82ec3d8cc3eb"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-02-08",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-02-08:monterey@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "473e3b8c-78ab-4301-b1ab-82ec3d8cc3eb",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-08:monterey@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-02-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-08:monterey@rancho-san-juan"
         }
       },
       "id": "2027-02-08-monterey-at-rancho-san-juan",
@@ -70441,6 +74663,40 @@
             }
           },
           "ref": "b2ff48be-88af-4e2f-a913-fd318fe38b59"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-02-08",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-02-08:watsonville@salinas",
+            "jv": {
+              "dateKey": "2027-02-08",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "b2ff48be-88af-4e2f-a913-fd318fe38b59",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-08:watsonville@salinas",
+              "jv": {
+                "dateKey": "2027-02-08",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-08",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-08; MaxPreps flags it non-league",
+          "ref": "gabilan:2027-02-08:watsonville@salinas"
         }
       },
       "id": "2027-02-08-watsonville-at-salinas",
@@ -70449,6 +74705,30 @@
           "contestId": "b2ff48be-88af-4e2f-a913-fd318fe38b59"
         }
       ]
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Anzar",
+            "awaySlug": "anzar",
+            "dateKey": "2027-02-09",
+            "division": "santa-lucia",
+            "homeName": "Marina",
+            "homeSlug": "marina-mariners",
+            "id": "santa-lucia:2027-02-09:anzar@marina-mariners",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-09:anzar@marina-mariners"
+        }
+      },
+      "id": "2027-02-09-anzar-at-marina-mariners"
     },
     {
       "claims": {
@@ -71237,6 +75517,39 @@
             }
           },
           "ref": "f0f21130-70b6-4cb1-8fcb-5c3c9a800f8d"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "King City",
+            "awaySlug": "king-city",
+            "dateKey": "2027-02-09",
+            "division": "cypress",
+            "homeName": "Greenfield",
+            "homeSlug": "greenfield",
+            "id": "cypress:2027-02-09:king-city@greenfield",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "f0f21130-70b6-4cb1-8fcb-5c3c9a800f8d",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-09:king-city@greenfield",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-09:king-city@greenfield"
         }
       },
       "id": "2027-02-09-king-city-at-greenfield",
@@ -72211,6 +76524,39 @@
             }
           },
           "ref": "03fb59dc-7796-4ea2-ab17-b71b5141878e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Santa Catalina",
+            "awaySlug": "santa-catalina",
+            "dateKey": "2027-02-09",
+            "division": "santa-lucia",
+            "homeName": "York",
+            "homeSlug": "york",
+            "id": "santa-lucia:2027-02-09:santa-catalina@york",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "03fb59dc-7796-4ea2-ab17-b71b5141878e",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-09:santa-catalina@york",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-09:santa-catalina@york"
         }
       },
       "id": "2027-02-09-santa-catalina-at-york",
@@ -72508,6 +76854,39 @@
             }
           },
           "ref": "b71b538c-a6df-47f2-a1ca-b6bfb5928e28"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Seaside",
+            "awaySlug": "seaside",
+            "dateKey": "2027-02-09",
+            "division": "cypress",
+            "homeName": "North Monterey County",
+            "homeSlug": "north-monterey-county",
+            "id": "cypress:2027-02-09:seaside@north-monterey-county",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "b71b538c-a6df-47f2-a1ca-b6bfb5928e28",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-09:seaside@north-monterey-county",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-09:seaside@north-monterey-county"
         }
       },
       "id": "2027-02-09-seaside-at-north-monterey-county",
@@ -72838,6 +77217,39 @@
             }
           },
           "ref": "e06ae756-af56-42d5-94ef-90cda823c1cc"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Saint Francis",
+            "awaySlug": "st-francis-watsonville",
+            "dateKey": "2027-02-09",
+            "division": "santa-lucia",
+            "homeName": "Pacific Grove",
+            "homeSlug": "pacific-grove",
+            "id": "santa-lucia:2027-02-09:st-francis-watsonville@pacific-grove",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "e06ae756-af56-42d5-94ef-90cda823c1cc",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-09:st-francis-watsonville@pacific-grove",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-09:st-francis-watsonville@pacific-grove"
         }
       },
       "id": "2027-02-09-st-francis-watsonville-at-pacific-grove",
@@ -73325,6 +77737,40 @@
             }
           },
           "ref": "3dd10819-4778-4d98-bbc2-271885ade6a6"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Alisal",
+            "awaySlug": "alisal",
+            "dateKey": "2027-02-10",
+            "division": "mission",
+            "homeName": "Soledad",
+            "homeSlug": "soledad",
+            "id": "mission:2027-02-10:alisal@soledad",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "3dd10819-4778-4d98-bbc2-271885ade6a6",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-10:alisal@soledad",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-10; MaxPreps flags it non-league",
+          "ref": "mission:2027-02-10:alisal@soledad"
         }
       },
       "id": "2027-02-10-alisal-at-soledad",
@@ -73457,6 +77903,39 @@
             }
           },
           "ref": "1be0df15-a638-4ebe-ba2e-dd36915dc8fa"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Everett Alvarez",
+            "awaySlug": "everett-alvarez",
+            "dateKey": "2027-02-10",
+            "division": "gabilan",
+            "homeName": "Monterey",
+            "homeSlug": "monterey",
+            "id": "gabilan:2027-02-10:everett-alvarez@monterey",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1be0df15-a638-4ebe-ba2e-dd36915dc8fa",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-10:everett-alvarez@monterey",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-10:everett-alvarez@monterey"
         }
       },
       "id": "2027-02-10-everett-alvarez-at-monterey",
@@ -73614,6 +78093,39 @@
             }
           },
           "ref": "0a2b5f03-da53-4dc5-ab47-e35f72164abf"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Hollister",
+            "awaySlug": "hollister",
+            "dateKey": "2027-02-10",
+            "division": "gabilan",
+            "homeName": "Salinas",
+            "homeSlug": "salinas",
+            "id": "gabilan:2027-02-10:hollister@salinas",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "0a2b5f03-da53-4dc5-ab47-e35f72164abf",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-10:hollister@salinas",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-10:hollister@salinas"
         }
       },
       "id": "2027-02-10-hollister-at-salinas",
@@ -73878,6 +78390,39 @@
             }
           },
           "ref": "1a192043-c80e-408b-b000-257dc20fd3ca"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pajaro Valley",
+            "awaySlug": "pajaro-valley",
+            "dateKey": "2027-02-10",
+            "division": "mission",
+            "homeName": "Gonzales",
+            "homeSlug": "gonzales",
+            "id": "mission:2027-02-10:pajaro-valley@gonzales",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "1a192043-c80e-408b-b000-257dc20fd3ca",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-10:pajaro-valley@gonzales",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-10:pajaro-valley@gonzales"
         }
       },
       "id": "2027-02-10-pajaro-valley-at-gonzales",
@@ -74035,6 +78580,39 @@
             }
           },
           "ref": "a245c63f-a487-4bce-bdfb-ac26f76a3ee5"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Rancho San Juan",
+            "awaySlug": "rancho-san-juan",
+            "dateKey": "2027-02-10",
+            "division": "gabilan",
+            "homeName": "Watsoville",
+            "homeSlug": "watsonville",
+            "id": "gabilan:2027-02-10:rancho-san-juan@watsonville",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a245c63f-a487-4bce-bdfb-ac26f76a3ee5",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-10:rancho-san-juan@watsonville",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-10:rancho-san-juan@watsonville"
         }
       },
       "id": "2027-02-10-rancho-san-juan-at-watsonville~2",
@@ -74258,6 +78836,39 @@
             }
           },
           "ref": "5d906f83-7903-473f-8005-ff161840130e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Stevenson",
+            "awaySlug": "stevenson",
+            "dateKey": "2027-02-10",
+            "division": "mission",
+            "homeName": "Carmel",
+            "homeSlug": "carmel",
+            "id": "mission:2027-02-10:stevenson@carmel",
+            "jv": {
+              "dateKey": "2027-02-10",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5d906f83-7903-473f-8005-ff161840130e",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-10:stevenson@carmel",
+              "jv": {
+                "dateKey": "2027-02-10",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-10",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-10:stevenson@carmel"
         }
       },
       "id": "2027-02-10-stevenson-at-carmel",
@@ -74739,6 +79350,30 @@
         }
       },
       "id": "2027-02-11-cupertino-at-milpitas"
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Greenfield",
+            "awaySlug": "greenfield",
+            "dateKey": "2027-02-11",
+            "division": "cypress",
+            "homeName": "Seaside",
+            "homeSlug": "seaside",
+            "id": "cypress:2027-02-11:greenfield@seaside",
+            "jv": {
+              "dateKey": "2027-02-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-02-11:greenfield@seaside"
+        }
+      },
+      "id": "2027-02-11-greenfield-at-seaside"
     },
     {
       "claims": {
@@ -75577,6 +80212,54 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "Monterey Bay Academy",
+            "awaySlug": "monterey-bay-academy",
+            "dateKey": "2027-02-11",
+            "division": "santa-lucia",
+            "homeName": "Saint Francis",
+            "homeSlug": "st-francis-watsonville",
+            "id": "santa-lucia:2027-02-11:monterey-bay-academy@st-francis-watsonville",
+            "jv": {
+              "dateKey": "2027-02-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-11:monterey-bay-academy@st-francis-watsonville"
+        }
+      },
+      "id": "2027-02-11-monterey-bay-academy-at-st-francis-watsonville"
+    },
+    {
+      "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "North Salinas",
+            "awaySlug": "north-salinas",
+            "dateKey": "2027-02-11",
+            "division": "cypress",
+            "homeName": "King City",
+            "homeSlug": "king-city",
+            "id": "cypress:2027-02-11:north-salinas@king-city",
+            "jv": {
+              "dateKey": "2027-02-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "cypress:2027-02-11:north-salinas@king-city"
+        }
+      },
+      "id": "2027-02-11-north-salinas-at-king-city"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -75831,6 +80514,39 @@
             }
           },
           "ref": "c16505ec-55d3-4736-8a60-e371fdae03c3"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Pacific Grove",
+            "awaySlug": "pacific-grove",
+            "dateKey": "2027-02-11",
+            "division": "santa-lucia",
+            "homeName": "Santa Catalina",
+            "homeSlug": "santa-catalina",
+            "id": "santa-lucia:2027-02-11:pacific-grove@santa-catalina",
+            "jv": {
+              "dateKey": "2027-02-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "c16505ec-55d3-4736-8a60-e371fdae03c3",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-11:pacific-grove@santa-catalina",
+              "jv": {
+                "dateKey": "2027-02-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "santa-lucia:2027-02-11:pacific-grove@santa-catalina"
         }
       },
       "id": "2027-02-11-pacific-grove-at-santa-catalina",
@@ -76825,6 +81541,30 @@
     },
     {
       "claims": {
+        "official": {
+          "fixture": {
+            "awayName": "York",
+            "awaySlug": "york",
+            "dateKey": "2027-02-11",
+            "division": "santa-lucia",
+            "homeName": "Anzar",
+            "homeSlug": "anzar",
+            "id": "santa-lucia:2027-02-11:york@anzar",
+            "jv": {
+              "dateKey": "2027-02-11",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "ref": "santa-lucia:2027-02-11:york@anzar"
+        }
+      },
+      "id": "2027-02-11-york-at-anzar"
+    },
+    {
+      "claims": {
         "maxpreps": {
           "game": {
             "away": {
@@ -76946,6 +81686,39 @@
             }
           },
           "ref": "51631adb-2ce5-4f8e-b670-6a6034a4431c"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Carmel",
+            "awaySlug": "carmel",
+            "dateKey": "2027-02-12",
+            "division": "mission",
+            "homeName": "Monte Vista Christian",
+            "homeSlug": "monte-vista-christian",
+            "id": "mission:2027-02-12:carmel@monte-vista-christian",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "51631adb-2ce5-4f8e-b670-6a6034a4431c",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-12:carmel@monte-vista-christian",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-12:carmel@monte-vista-christian"
         }
       },
       "id": "2027-02-12-carmel-at-monte-vista-christian",
@@ -77210,6 +81983,39 @@
             }
           },
           "ref": "5c9a6432-c6df-4c9a-b984-6a9b4fab64c4"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Gonzales",
+            "awaySlug": "gonzales",
+            "dateKey": "2027-02-12",
+            "division": "mission",
+            "homeName": "Stevenson",
+            "homeSlug": "stevenson",
+            "id": "mission:2027-02-12:gonzales@stevenson",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "5c9a6432-c6df-4c9a-b984-6a9b4fab64c4",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-12:gonzales@stevenson",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-12:gonzales@stevenson"
         }
       },
       "id": "2027-02-12-gonzales-at-stevenson",
@@ -77615,6 +82421,39 @@
             }
           },
           "ref": "76e51784-eaba-4f1c-bcac-be11d4ca0a46"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Monterey",
+            "awaySlug": "monterey",
+            "dateKey": "2027-02-12",
+            "division": "gabilan",
+            "homeName": "Pacific Collegiate",
+            "homeSlug": "pacific-collegiate",
+            "id": "gabilan:2027-02-12:monterey@pacific-collegiate",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "76e51784-eaba-4f1c-bcac-be11d4ca0a46",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-12:monterey@pacific-collegiate",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-12:monterey@pacific-collegiate"
         }
       },
       "id": "2027-02-12-monterey-at-pacific-collegiate",
@@ -77813,6 +82652,39 @@
             }
           },
           "ref": "a6bb56f3-ba38-4857-9f7d-f7e8811dbbd0"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Salinas",
+            "awaySlug": "salinas",
+            "dateKey": "2027-02-12",
+            "division": "gabilan",
+            "homeName": "Rancho San Juan",
+            "homeSlug": "rancho-san-juan",
+            "id": "gabilan:2027-02-12:salinas@rancho-san-juan",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "a6bb56f3-ba38-4857-9f7d-f7e8811dbbd0",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-12:salinas@rancho-san-juan",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-12:salinas@rancho-san-juan"
         }
       },
       "id": "2027-02-12-salinas-at-rancho-san-juan",
@@ -77879,6 +82751,39 @@
             }
           },
           "ref": "67b4d864-0cb6-4ae7-b199-de5bafec5b85"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Soledad",
+            "awaySlug": "soledad",
+            "dateKey": "2027-02-12",
+            "division": "mission",
+            "homeName": "Pajaro Valley",
+            "homeSlug": "pajaro-valley",
+            "id": "mission:2027-02-12:soledad@pajaro-valley",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "67b4d864-0cb6-4ae7-b199-de5bafec5b85",
+            "stamp": {
+              "division": "mission",
+              "fixtureId": "mission:2027-02-12:soledad@pajaro-valley",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "mission:2027-02-12:soledad@pajaro-valley"
         }
       },
       "id": "2027-02-12-soledad-at-pajaro-valley",
@@ -78011,6 +82916,39 @@
             }
           },
           "ref": "71280168-eab6-4eb8-99a2-65ea9c5d17ad"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Watsoville",
+            "awaySlug": "watsonville",
+            "dateKey": "2027-02-12",
+            "division": "gabilan",
+            "homeName": "Everett Alvarez",
+            "homeSlug": "everett-alvarez",
+            "id": "gabilan:2027-02-12:watsonville@everett-alvarez",
+            "jv": {
+              "dateKey": "2027-02-12",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "71280168-eab6-4eb8-99a2-65ea9c5d17ad",
+            "stamp": {
+              "division": "gabilan",
+              "fixtureId": "gabilan:2027-02-12:watsonville@everett-alvarez",
+              "jv": {
+                "dateKey": "2027-02-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-12",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "gabilan:2027-02-12:watsonville@everett-alvarez"
         }
       },
       "id": "2027-02-12-watsonville-at-everett-alvarez",

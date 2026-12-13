@@ -720,6 +720,9 @@ export function assertLeagues(): void {
     if (!rules.excludeContestTypes.includes(2)) fail(`${l.id}: excludeContestTypes must contain 2 (a tournament game never counts toward a league record)`);
     // 'shootout' is built only where no official fixtures decide what counts (none to match level games against):
     // MaxPreps' league flag (EAL) or division membership (the San Diego leagues).
+    if (rules.notFixtures && Object.keys(rules.notFixtures).length > 0 && rules.classification !== 'official-fixtures') {
+      fail(`${l.id}: rules.notFixtures needs classification 'official-fixtures'`);
+    }
     if (rules.leagueOvertime === 'shootout' && rules.classification === 'official-fixtures') {
       fail(`${l.id}: leagueOvertime 'shootout' needs classification 'contest-type' or 'membership'`);
     }

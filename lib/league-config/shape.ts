@@ -309,6 +309,13 @@ export interface LeagueRules {
    * round robin, and seven pairs also met in an earlier non-league game (lib/league-config/sunset.ts).
    */
   nonLeagueGames?: Readonly<Record<ContestId, string>>;
+  /**
+   * 'official-fixtures' only: contests the matcher must never assign to a fixture, each with the reason. For a game
+   * between two division-mates that MaxPreps flags non-league and that pass 3 would otherwise take for a league
+   * fixture weeks away (the PCAL's soccer King City @ North Salinas preseason game of Dec 12, 2026, 41 days before
+   * the Jan 22 fixture). Such a contest is a non-league game; the fixture it would have taken stays listed.
+   */
+  notFixtures?: Readonly<Record<ContestId, string>>;
   /** 'legacy' = the original SCVAL matcher, byte-for-byte; 'two-phase' = §7.8. */
   matcher: 'legacy' | 'two-phase';
   tiebreaks: {
