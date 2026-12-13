@@ -26,11 +26,12 @@
 
 import { z } from 'zod';
 
-import { calendarDateKey, httpsUrl, slugId } from '../schema-primitives';
+import { calendarDateKey, httpUrl, httpsUrl, slugId } from '../schema-primitives';
 
 const text = z.string().min(1);
 
-export const FestivalClubEvidenceSchema = z.object({ url: httpsUrl, quote: text });
+/** http is allowed alongside https: a few clubs' own sites serve no https (UPRISE FHC, owner ask, 2026-12-13). */
+export const FestivalClubEvidenceSchema = z.object({ url: httpUrl, quote: text });
 
 export const FestivalCuratedClubSchema = z.object({
   slug: slugId,
@@ -44,8 +45,11 @@ export const FestivalCuratedClubSchema = z.object({
   norCal: z.boolean(),
   /** The club's slug in data/field-hockey/clubs.json, when this site has a page for it (/clubs/<slug>). */
   siteClub: slugId.nullable(),
-  /** The club's own website (owner ask, 2026-11-26: each club page links it), only with evidence. */
-  website: httpsUrl.nullable().optional(),
+  /**
+   * The club's own website (owner ask, 2026-11-26: each club page links it), only with evidence. https where the site
+   * serves it; http only for a site that serves no https (owner ask, 2026-12-13).
+   */
+  website: httpUrl.nullable().optional(),
   /**
    * One plain sentence on the club, at most 25 words, paraphrased from its own site: who it serves and what it runs.
    * No superlatives or rankings, no people's names. Only with evidence.

@@ -338,6 +338,16 @@ describe('a bad clubs file is refused', () => {
     expect(bad((f) => (bare(f).description = 'A youth field hockey club.'))).toThrow(claim);
   });
 
+  it('takes an http website and evidence page, for a club whose site serves no https, but not another scheme', () => {
+    const http = (f: FestivalClubsFile) => {
+      const c = at('agh')(f);
+      c.website = 'http://example.org/';
+      c.evidence.push({ url: 'http://example.org/teams.html', quote: 'A youth field hockey club.' });
+    };
+    expect(bad(http)).not.toThrow();
+    expect(bad((f) => (at('agh')(f).website = 'ftp://example.org/'))).toThrow('expected an http(s) URL');
+  });
+
   it('refuses a club description longer than 25 words', () => {
     const long = Array.from({ length: 26 }, () => 'word').join(' ');
     expect(bad((f) => (at('agh')(f).description = long))).toThrow('a club description is one sentence of at most 25 words');
