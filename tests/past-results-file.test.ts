@@ -85,7 +85,7 @@ describe('the files', () => {
     }
   });
 
-  it('refuse a roster in a U12 division, in one with no age, or with more than a name and a number', () => {
+  it('refuse a roster in a U12 division, in one with no age, or with more than a name and a number (a position in the name included)', () => {
     const file = structuredClone(editions.find((x) => x.id === 'usa-gold-cup-2026')!);
     const u12 = file.divisions.find((d) => d.age === 'u12')!;
     expect(u12.rosters).toBeUndefined();
@@ -97,6 +97,10 @@ describe('the files', () => {
     const open = extra.divisions.find((d) => d.age === 'open')!;
     (open.rosters![0].players[0] as Record<string, unknown>).gradYear = 2030;
     expect(() => loadPastEdition(extra)).toThrow();
+    const marked = structuredClone(editions.find((x) => x.id === 'usa-gold-cup-2026')!);
+    const first = marked.divisions.find((d) => d.age === 'open')!.rosters![0].players[0];
+    first.name = `${first.name} (GK)`;
+    expect(() => loadPastEdition(marked)).toThrow(/parenthesis/);
   });
 });
 

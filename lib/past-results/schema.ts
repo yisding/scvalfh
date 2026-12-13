@@ -125,8 +125,14 @@ export const PastPlacementSchema = z.object({
 
 export const PastRosterPlayerSchema = z
   .object({
-    /** As the source prints it; a "SURNAME Given" listing is put in "Given SURNAME" order, its letters unchanged. */
-    name: z.string().min(1),
+    /**
+     * As the source prints it; a "SURNAME Given" listing is put in "Given SURNAME" order, its letters unchanged. No
+     * parenthesis: a source's "(GK)" or "(C)" is a position or a role, which a roster does not carry.
+     */
+    name: z
+      .string()
+      .min(1)
+      .regex(/^[^()]+$/, 'a roster name carries no "(GK)", "(C)" or other parenthesis'),
     /** The shirt number, when the source prints one (a list's running count is not). */
     number: z.number().int().min(0).max(999).nullable(),
   })
