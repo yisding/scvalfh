@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 
 import { buildEditionView, CLUB_RESULTS_BASE, editionHref } from '../../../components/past-results/past-results-view';
@@ -38,7 +39,13 @@ export async function generateMetadata({ params }: PageProps<'/club-results/[edi
     title,
     description,
     alternates: { canonical: editionHref(e) },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: editionHref(e) },
+    openGraph: {
+      ...OG_BASE,
+      ...ROOT_OG_IMAGE,
+      title,
+      description,
+      url: editionHref(e),
+    },
   };
 }
 
@@ -61,8 +68,8 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
         }
       />
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
-        {e.venue ? `Played at ${e.venue}${e.place ? ` in ${e.place}` : ''}` : `Played${e.place ? ` in ${e.place}` : ''}`} and
-        run by {e.organizer}. {plural(e.divisions.length, 'division')}; open one for its pool tables and every score.
+        {e.venue ? `Played at ${e.venue}${e.place ? ` in ${e.place}` : ''}` : `Played${e.place ? ` in ${e.place}` : ''}`} and run by {e.organizer}.{' '}
+        {plural(e.divisions.length, 'division')}; open one for its pool tables and every score.
       </p>
       <ul className="sx-linkrow">
         <li>
@@ -103,9 +110,12 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
               </Link>{' '}
               {d.counts ? <span className="block text-cell text-ink-2">{d.counts}</span> : null}
               {d.placements.map((p) => (
-                <span key={p.place} className="block text-cell text-ink">
-                  <span className="font-semibold">{p.place}:</span> {p.team}
-                </span>
+                <Fragment key={p.place}>
+                  {' '}
+                  <span className="block text-cell text-ink">
+                    <span className="font-semibold">{p.place}:</span> {p.team}
+                  </span>
+                </Fragment>
               ))}
             </li>
           ))}

@@ -26,28 +26,21 @@
  * No lib/data or lib/sources import (tests/data-boundary.test.ts, tests/build-only-boundary.test.ts).
  */
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 
-import missingRaw from "../../data/field-hockey/past-results-missing.json";
-import { validateData } from "../data-file";
-import { onWorker } from "../on-worker";
-import { getClub } from "../players/clubs";
-import { getClubEvents } from "../players/club-events";
-import {
-  PastEditionSchema,
-  PastMissingFileSchema,
-  type PastDivision,
-  type PastEdition,
-  type PastMissingFile,
-  type PastTeam,
-} from "./schema";
+import missingRaw from '../../data/field-hockey/past-results-missing.json';
+import { validateData } from '../data-file';
+import { onWorker } from '../on-worker';
+import { getClub } from '../players/clubs';
+import { getClubEvents } from '../players/club-events';
+import { PastEditionSchema, PastMissingFileSchema, type PastDivision, type PastEdition, type PastMissingFile, type PastTeam } from './schema';
 
-export type * from "./schema";
+export type * from './schema';
 
 /** One file, validated against the schema. Tests call it on files built in memory. */
 export function loadPastEdition(raw: unknown): PastEdition {
-  return validateData("past-results", PastEditionSchema, raw);
+  return validateData('past-results', PastEditionSchema, raw);
 }
 
 export interface PastJoins {
@@ -61,45 +54,32 @@ const SITE_JOINS: PastJoins = {
 };
 
 /** The editions, checked against each other and the site's clubs and calendar, oldest first. Throws on a failure. */
-export function checkPastEditions(
-  editions: readonly PastEdition[],
-  joins: PastJoins = SITE_JOINS,
-): PastEdition[] {
+export function checkPastEditions(editions: readonly PastEdition[], joins: PastJoins = SITE_JOINS): PastEdition[] {
   const ids = new Set<string>();
   for (const e of editions) {
-    if (ids.has(e.id))
-      throw new Error(`past-results: two editions are ${e.id}`);
+    if (ids.has(e.id)) throw new Error(`past-results: two editions are ${e.id}`);
     ids.add(e.id);
     for (const id of [e.calendarId, e.next.calendarId]) {
       if (id !== null && !joins.hasCalendarEvent(id)) {
-        throw new Error(
-          `past-results: ${e.id} names calendar event ${id}, which is not in data/field-hockey/club-events.json`,
-        );
+        throw new Error(`past-results: ${e.id} names calendar event ${id}, which is not in data/field-hockey/club-events.json`);
       }
     }
     for (const d of e.divisions) {
       for (const t of d.teams) {
         if (t.club !== null && !joins.hasClub(t.club)) {
-          throw new Error(
-            `past-results: ${e.id} ${d.slug} ${t.key} names club ${t.club}, which is not in data/field-hockey/clubs.json`,
-          );
+          throw new Error(`past-results: ${e.id} ${d.slug} ${t.key} names club ${t.club}, which is not in data/field-hockey/clubs.json`);
         }
       }
     }
   }
-  return [...editions].sort(
-    (a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name),
-  );
+  return [...editions].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
 }
 
 /** The folder of edition files, relative to the project root. */
-export const PAST_RESULTS_DIR = "data/field-hockey/past-results";
+export const PAST_RESULTS_DIR = 'data/field-hockey/past-results';
 
 /** Every edition file under `root`, validated and checked, oldest first. Throws when one cannot be read. */
-export function readPastEditions(
-  root: string,
-  joins: PastJoins = SITE_JOINS,
-): PastEdition[] {
+export function readPastEditions(root: string, joins: PastJoins = SITE_JOINS): PastEdition[] {
   const dir = path.join(root, PAST_RESULTS_DIR);
   if (!existsSync(dir)) {
     throw new Error(
@@ -107,17 +87,12 @@ export function readPastEditions(
     );
   }
   const files = readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
+    .filter((f) => f.endsWith('.json'))
     .sort();
   return checkPastEditions(
     files.map((f) => {
-      const edition = loadPastEdition(
-        JSON.parse(readFileSync(path.join(dir, f), "utf8")) as unknown,
-      );
-      if (`${edition.id}.json` !== f)
-        throw new Error(
-          `past-results: ${PAST_RESULTS_DIR}/${f} holds edition ${edition.id}`,
-        );
+      const edition = loadPastEdition(JSON.parse(readFileSync(path.join(dir, f), 'utf8')) as unknown);
+      if (`${edition.id}.json` !== f) throw new Error(`past-results: ${PAST_RESULTS_DIR}/${f} holds edition ${edition.id}`);
       return edition;
     }),
     joins,
@@ -127,7 +102,7 @@ export function readPastEditions(
 let cached: readonly PastEdition[] | null = null;
 
 function editions(): readonly PastEdition[] {
-  if ((process.env.SCVAL_SPORT || "field-hockey") === "field-hockey") {
+  if ((process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey') {
     if (onWorker()) return [];
     cached ??= readPastEditions(process.cwd());
     return cached;
@@ -135,11 +110,11 @@ function editions(): readonly PastEdition[] {
   return [];
 }
 
-const EMPTY_MISSING: PastMissingFile = { checkedOn: "1970-01-01", events: [] };
+const EMPTY_MISSING: PastMissingFile = { checkedOn: '1970-01-01', events: [] };
 
 const MISSING: PastMissingFile =
-  (process.env.SCVAL_SPORT || "field-hockey") === "field-hockey"
-    ? validateData("past-results-missing", PastMissingFileSchema, missingRaw)
+  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
+    ? validateData('past-results-missing', PastMissingFileSchema, missingRaw)
     : EMPTY_MISSING;
 
 /** Every edition, oldest first: read on the first call (the header), [] in another sport's build and on the Worker. */
@@ -151,10 +126,7 @@ export function getPastEdition(id: string): PastEdition | undefined {
   return editions().find((e) => e.id === id);
 }
 
-export function getPastDivision(
-  editionId: string,
-  slug: string,
-): { edition: PastEdition; division: PastDivision } | undefined {
+export function getPastDivision(editionId: string, slug: string): { edition: PastEdition; division: PastDivision } | undefined {
   const edition = getPastEdition(editionId);
   const division = edition?.divisions.find((d) => d.slug === slug);
   return edition && division ? { edition, division } : undefined;
@@ -169,15 +141,13 @@ export function getPastMissing(): PastMissingFile {
  * The archived edition a club-calendar entry leads to: the entry's own results (`this`, an entry among the
  * calendar's earlier events) or the last edition of the event the entry is the next one of (`previous`).
  */
-export function pastEditionForCalendarEvent(
-  calendarId: string,
-): { edition: PastEdition; relation: "this" | "previous" } | null {
+export function pastEditionForCalendarEvent(calendarId: string): { edition: PastEdition; relation: 'this' | 'previous' } | null {
   const own = editions().find((e) => e.calendarId === calendarId);
-  if (own) return { edition: own, relation: "this" };
+  if (own) return { edition: own, relation: 'this' };
   const previous = editions()
     .filter((e) => e.next.calendarId === calendarId)
     .at(-1);
-  return previous ? { edition: previous, relation: "previous" } : null;
+  return previous ? { edition: previous, relation: 'previous' } : null;
 }
 
 /** The last archived edition of the event whose page on this site is `href` ('/sunshine', '/festival'). */
@@ -200,8 +170,7 @@ export function pastTeamsForClub(club: string): PastClubTeam[] {
   const out: PastClubTeam[] = [];
   for (const edition of editions()) {
     for (const division of edition.divisions) {
-      for (const team of division.teams)
-        if (team.club === club) out.push({ edition, division, team });
+      for (const team of division.teams) if (team.club === club) out.push({ edition, division, team });
     }
   }
   return out;
@@ -209,13 +178,5 @@ export function pastTeamsForClub(club: string): PastClubTeam[] {
 
 /** Every club with an archived team, by slug. */
 export function pastClubSlugs(): string[] {
-  return [
-    ...new Set(
-      editions().flatMap((e) =>
-        e.divisions.flatMap((d) =>
-          d.teams.flatMap((t) => (t.club ? [t.club] : [])),
-        ),
-      ),
-    ),
-  ].sort();
+  return [...new Set(editions().flatMap((e) => e.divisions.flatMap((d) => d.teams.flatMap((t) => (t.club ? [t.club] : [])))))].sort();
 }

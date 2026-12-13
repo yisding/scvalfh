@@ -15,33 +15,24 @@
  *   - **The champion** is TourneyMachine's own "Champion" line, matched to the division's team by name.
  */
 
-import type {
-  PastDivision,
-  PastEdition,
-  PastGame,
-  PastSource,
-  PastTeam,
-} from "../../lib/past-results/schema";
-import { slugify, uniqueSlug } from "../../lib/festival/festival-names";
-import type {
-  TmPageDivision,
-  TmPageTournament,
-} from "../../lib/sources/tourneymachine-html";
+import type { PastDivision, PastEdition, PastGame, PastSource, PastTeam } from '../../lib/past-results/schema';
+import { slugify, uniqueSlug } from '../../lib/festival/festival-names';
+import type { TmPageDivision, TmPageTournament } from '../../lib/sources/tourneymachine-html';
 
 export interface TmEditionConfig {
   id: string;
   series: string;
   tournamentId: string;
   organizer: string;
-  kind: PastEdition["kind"];
-  region: PastEdition["region"];
+  kind: PastEdition['kind'];
+  region: PastEdition['region'];
   /** The first and last game days, as the organizer states them; checked against the page's printed dates. */
   start: string;
   end: string;
   venue: string | null;
   place: string | null;
   calendarId?: string;
-  next: PastEdition["next"];
+  next: PastEdition['next'];
   /** The name the pages use for the edition when TourneyMachine's needs restyling; TourneyMachine's otherwise. */
   name?: string;
   /** Pages beyond TourneyMachine's own, each with its quote; TourneyMachine's page is added first. */
@@ -65,26 +56,20 @@ export interface TmEditionConfig {
 }
 
 /** The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. */
-export function keptTmDivisions<T extends { name: string }>(
-  config: Pick<TmEditionConfig, "id" | "skipDivisions">,
-  divisions: readonly T[],
-): T[] {
+export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions'>, divisions: readonly T[]): T[] {
   const skip = new Set(config.skipDivisions ?? []);
   const missing = [...skip].filter((n) => !divisions.some((d) => d.name === n));
-  if (missing.length > 0)
-    throw new Error(
-      `${config.id}: skipDivisions names divisions the page does not print: ${missing.join(", ")}`,
-    );
+  if (missing.length > 0) throw new Error(`${config.id}: skipDivisions names divisions the page does not print: ${missing.join(', ')}`);
   return divisions.filter((d) => !skip.has(d.name));
 }
 
 /** "U-14 Girls 11v11" → "u14-girls-11v11". */
 export function pastDivisionSlug(name: string): string {
-  return slugify(name.replace(/\bU-(\d+)/gi, "U$1"));
+  return slugify(name.replace(/\bU-(\d+)/gi, 'U$1'));
 }
 
 function ageOf(name: string): number {
-  const m = /(\d+)/.exec(name.replace(/\d+v\d+/gi, ""));
+  const m = /(\d+)/.exec(name.replace(/\d+v\d+/gi, ''));
   return m ? Number(m[1]) : Number.POSITIVE_INFINITY;
 }
 
@@ -94,18 +79,18 @@ export function formatFromName(name: string): string | null {
 }
 
 const MONTHS: Record<string, string> = {
-  jan: "01",
-  feb: "02",
-  mar: "03",
-  apr: "04",
-  may: "05",
-  jun: "06",
-  jul: "07",
-  aug: "08",
-  sep: "09",
-  oct: "10",
-  nov: "11",
-  dec: "12",
+  jan: '01',
+  feb: '02',
+  mar: '03',
+  apr: '04',
+  may: '05',
+  jun: '06',
+  jul: '07',
+  aug: '08',
+  sep: '09',
+  oct: '10',
+  nov: '11',
+  dec: '12',
 };
 
 /**
@@ -113,10 +98,7 @@ const MONTHS: Record<string, string> = {
  * "Jan 30 - Feb 1, 2026", "Dec 31, 2025 - Jan 2, 2026", "Apr 4, 2026".
  */
 export function parseTmDates(text: string): { start: string; end: string } {
-  const m =
-    /^([A-Za-z]{3})\w*\s+(\d{1,2})(?:,\s*(\d{4}))?(?:\s*-\s*(?:([A-Za-z]{3})\w*\s+)?(\d{1,2}))?,\s*(\d{4})$/.exec(
-      text.trim(),
-    );
+  const m = /^([A-Za-z]{3})\w*\s+(\d{1,2})(?:,\s*(\d{4}))?(?:\s*-\s*(?:([A-Za-z]{3})\w*\s+)?(\d{1,2}))?,\s*(\d{4})$/.exec(text.trim());
   if (!m) throw new Error(`TourneyMachine dates not read: ${text}`);
   const [, m1, d1, y1, m2, d2, y2] = m;
   const month = (s: string) => {
@@ -124,7 +106,7 @@ export function parseTmDates(text: string): { start: string; end: string } {
     if (!v) throw new Error(`TourneyMachine dates: month ${s}`);
     return v;
   };
-  const day = (s: string) => s.padStart(2, "0");
+  const day = (s: string) => s.padStart(2, '0');
   const start = `${y1 ?? y2}-${month(m1)}-${day(d1)}`;
   const end = d2 ? `${y2}-${month(m2 ?? m1)}-${day(d2)}` : start;
   return { start, end };
@@ -139,15 +121,11 @@ export function assembleTmEdition(
 ): PastEdition {
   const printed = parseTmDates(tournament.dates);
   if (printed.start !== config.start || printed.end !== config.end) {
-    throw new Error(
-      `${config.id}: TourneyMachine prints ${tournament.dates}, the config says ${config.start} to ${config.end}`,
-    );
+    throw new Error(`${config.id}: TourneyMachine prints ${tournament.dates}, the config says ${config.start} to ${config.end}`);
   }
   const usedClubNames = new Set<string>();
   const usedPlacements = new Set<string>();
-  const ordered = keptTmDivisions(config, tournament.divisions).sort(
-    (a, b) => ageOf(a.name) - ageOf(b.name) || a.name.localeCompare(b.name),
-  );
+  const ordered = keptTmDivisions(config, tournament.divisions).sort((a, b) => ageOf(a.name) - ageOf(b.name) || a.name.localeCompare(b.name));
   const divisionSlugs = new Set<string>();
 
   const out: PastDivision[] = ordered.map((td) => {
@@ -160,7 +138,7 @@ export function assembleTmEdition(
       if (!team) {
         const club = config.clubs[name] ?? null;
         if (club) usedClubNames.add(name);
-        team = { key: uniqueSlug(slugify(name) || "team", keys), name, club };
+        team = { key: uniqueSlug(slugify(name) || 'team', keys), name, club };
         byId.set(id, team);
       }
       return team;
@@ -187,29 +165,26 @@ export function assembleTmEdition(
         team: s.teamId ? teamFor(s.teamId, s.name).key : null,
         label: s.name,
         seed: s.seed,
-      })) as PastGame["sides"];
+      })) as PastGame['sides'];
       const [a, b] = g.sides;
       const pa = a.teamId ? poolOf.get(a.teamId) : undefined;
       const pb = b.teamId ? poolOf.get(b.teamId) : undefined;
-      let stage: PastGame["stage"] = "other";
+      let stage: PastGame['stage'] = 'other';
       let pool: string | null = null;
       let label: string | null = null;
-      if (a.seed !== null || b.seed !== null || /^B/i.test(g.number))
-        stage = "bracket";
+      if (a.seed !== null || b.seed !== null || /^B/i.test(g.number)) stage = 'bracket';
       else if (pa && pb && pa === pb) {
-        stage = "pool";
+        stage = 'pool';
         pool = pa;
       } else if (pa && pb) {
-        stage = "crossover";
+        stage = 'crossover';
         label = `${pa} v ${pb}`;
       }
       const winners = g.sides.flatMap((s, i) => (s.winner ? [i as 0 | 1] : []));
       let winner: 0 | 1 | null = winners.length === 1 ? winners[0] : null;
       // A marked winner who scored fewer is a page error, not a result: keep the score, drop the mark.
-      if (winner !== null && g.score && g.score[winner] < g.score[1 - winner])
-        winner = null;
-      if (winner === null && g.score && g.score[0] !== g.score[1])
-        winner = g.score[0] > g.score[1] ? 0 : 1;
+      if (winner !== null && g.score && g.score[winner] < g.score[1 - winner]) winner = null;
+      if (winner === null && g.score && g.score[0] !== g.score[1]) winner = g.score[0] > g.score[1] ? 0 : 1;
       if (g.score === null) winner = null;
       return {
         number: g.number,
@@ -227,33 +202,26 @@ export function assembleTmEdition(
     const champion = page.champion ?? td.champion;
     const named = (name: string, what: string) => {
       const team = [...byId.values()].find((t) => t.name === name);
-      if (!team)
-        throw new Error(
-          `${config.id}: ${what} ${name} of ${td.name} is not one of its teams`,
-        );
+      if (!team) throw new Error(`${config.id}: ${what} ${name} of ${td.name} is not one of its teams`);
       return team;
     };
-    const placements: PastDivision["placements"] = [];
+    const placements: PastDivision['placements'] = [];
     const listed = config.placements?.[td.name];
     if (listed) {
       usedPlacements.add(td.name);
       if (champion && listed[0] !== champion)
-        throw new Error(
-          `${config.id}: ${td.name} places ${listed[0]} first, TourneyMachine's champion is ${champion}`,
-        );
+        throw new Error(`${config.id}: ${td.name} places ${listed[0]} first, TourneyMachine's champion is ${champion}`);
       listed.forEach((name, i) => {
         if (name !== null)
           placements.push({
             place: i + 1,
-            team: named(name, "placed team").key,
+            team: named(name, 'placed team').key,
           });
       });
     } else if (champion) {
-      placements.push({ place: 1, team: named(champion, "champion").key });
+      placements.push({ place: 1, team: named(champion, 'champion').key });
     }
-    const teams = [...byId.values()].sort((x, y) =>
-      x.name.localeCompare(y.name, "en", { sensitivity: "base" }),
-    );
+    const teams = [...byId.values()].sort((x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' }));
     return {
       slug: uniqueSlug(pastDivisionSlug(td.name), divisionSlugs),
       name: td.name,
@@ -266,18 +234,10 @@ export function assembleTmEdition(
     };
   });
 
-  const unplaced = Object.keys(config.placements ?? {}).filter(
-    (n) => !usedPlacements.has(n),
-  );
-  if (unplaced.length > 0)
-    throw new Error(
-      `${config.id}: placements name divisions the edition does not keep: ${unplaced.join(", ")}`,
-    );
+  const unplaced = Object.keys(config.placements ?? {}).filter((n) => !usedPlacements.has(n));
+  if (unplaced.length > 0) throw new Error(`${config.id}: placements name divisions the edition does not keep: ${unplaced.join(', ')}`);
   const unused = Object.keys(config.clubs).filter((n) => !usedClubNames.has(n));
-  if (unused.length > 0)
-    throw new Error(
-      `${config.id}: club map names teams the pages do not print: ${unused.join(", ")}`,
-    );
+  if (unused.length > 0) throw new Error(`${config.id}: club map names teams the pages do not print: ${unused.join(', ')}`);
 
   return {
     id: config.id,

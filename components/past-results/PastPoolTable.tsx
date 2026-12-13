@@ -65,6 +65,7 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
               </td>
               <th scope="row" className="sx-col-team">
                 <span className="block min-w-0 overflow-hidden text-ellipsis">{r.name}</span>
+                {r.club ? ' ' : null}
                 {r.club ? (
                   <span className="block overflow-hidden text-micro font-normal text-ellipsis">
                     <Link href={r.club.href} prefetch={false}>
