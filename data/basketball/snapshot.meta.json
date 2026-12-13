@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 64,
+    "agreements": 66,
     "cifssOnlyScored": 0,
-    "compared": 65,
+    "compared": 67,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "7bf261b348e474ffb91df85513798ad0ff8bd1146f0b59c97d3fd5652f1d221c",
+  "contentHash": "b56e248f661a75e539c9b26105ad97588d2d627d9eb3c8a3a95d9af4ed2b172a",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,8 +19,8 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 127,
-        "games": 356,
+        "finals": 129,
+        "games": 357,
         "leagueGames": 138,
         "teams": 26
       },
@@ -33,7 +33,7 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 76,
+        "finals": 79,
         "games": 245,
         "leagueGames": 110,
         "teams": 16
@@ -41,7 +41,7 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 330,
+        "games": 331,
         "leagueGames": 155,
         "teams": 31
       },
@@ -54,15 +54,15 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 37,
+        "finals": 39,
         "games": 98,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 72,
-        "games": 229,
+        "finals": 75,
+        "games": 230,
         "leagueGames": 98,
         "teams": 15
       },
@@ -75,27 +75,27 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 40,
+        "finals": 41,
         "games": 119,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 472,
-    "games": 1681,
+    "finals": 479,
+    "games": 1683,
     "leagueGames": 838,
     "mismatches": 8,
-    "pending": 27,
+    "pending": 21,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 119,
+    "agreements": 125,
     "backfilled": 0,
-    "compared": 207,
+    "compared": 208,
     "conflicts": 0,
-    "sbliveOnlyScored": 5
+    "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-13T05:56:59.547Z",
+  "fetchedAt": "2026-12-13T21:19:01.851Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -278,7 +278,7 @@
     },
     {
       "label": "monta-vista schedule",
-      "rowCount": 33,
+      "rowCount": 34,
       "status": "ok"
     },
     {
@@ -383,7 +383,7 @@
     },
     {
       "label": "westmont schedule",
-      "rowCount": 36,
+      "rowCount": 37,
       "status": "ok"
     },
     {
@@ -913,7 +913,7 @@
     },
     {
       "label": "seaside schedule",
-      "rowCount": 36,
+      "rowCount": 37,
       "status": "ok"
     },
     {
@@ -958,7 +958,7 @@
     },
     {
       "label": "trinity-christian schedule",
-      "rowCount": 8,
+      "rowCount": 9,
       "status": "ok"
     },
     {
@@ -1278,7 +1278,7 @@
     },
     {
       "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-12-12",
-      "rowCount": 3,
+      "rowCount": 4,
       "status": "ok"
     },
     {
@@ -1348,7 +1348,7 @@
     },
     {
       "label": "sblive 2282-scval-de-anza scoreboard 2026-12-12",
-      "rowCount": 3,
+      "rowCount": 4,
       "status": "ok"
     },
     {
@@ -1358,7 +1358,7 @@
     },
     {
       "label": "sblive 2283-scval-el-camino scoreboard 2026-12-12",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
@@ -1409,11 +1409,6 @@
     {
       "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-12",
       "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-11-28",
-      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1488,7 +1483,7 @@
     },
     {
       "label": "sblive cindy-avitia games",
-      "rowCount": 4,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1523,7 +1518,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 360,
+      "rowCount": 363,
       "status": "ok"
     },
     {
@@ -1538,7 +1533,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1145,
+      "rowCount": 1146,
       "status": "ok"
     },
     {
@@ -1557,8 +1552,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-12",
-  "warnings": 26,
+  "today": "2026-12-13",
+  "warnings": 25,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
