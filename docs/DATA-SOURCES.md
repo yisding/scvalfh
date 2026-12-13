@@ -3837,6 +3837,27 @@ assembler per sport built the files from them with a second read, and they are k
   commitments list (`state=Northern+California`, 29 rows) and Prep Redzone's California list (the latest 200). On3's
   California class rankings, 2027 and 2028, basketball (38 and 25) and football (251 and 125). Prep Baseball
   Report's California commitments (319 rows, none ours). Article bodies on Prep Hoops and On3 are paywalled.
+  *Claimed Prep Hoops pages, 2026-12-13* (owner decision): a Prep Hoops player page is linked as the player's
+  profile (`platform: "prephoops"`) on PrepSoccer's terms: its `verify-player` block reads "Player Claimed: This
+  player is currently claimed", its school link leads to a team page titled with the row's own school and city, and
+  its class year agrees with the row's grade. A page's address is the site's own slug, not always the name it shows
+  (Damian Arellano's is `damien-arellano`, Silas Brizard's `silas-brizzard`), so the round read each school's team
+  page (`prephoops.com/team/ca/<slug>/`, which links the player pages that name the school) as well as probing the
+  rows' names. Team addresses were made from the school's names, aliases and city (`<name>`, `<name>-<city>`), at most
+  12 a school, one kept only where its title gives the school's own city: 141 of 158 schools. Name probes were HEAD
+  requests, a suffix tried only after the one before answered (2,394 names, 498 live); three workers, 0.35 s apart,
+  no 429 or 403. 562 pages read, 293 claimed; 61 linked, each read twice, then 4 more on the owner's word (a school
+  named without its city, "BHS", and a claimed page naming the player's other school), 65 in all; and the club each
+  claimed page names became a club tie (`kind: "other"`) where the row had none, 10 ties, three to clubs given a
+  record that day (README, the 2026-12-13 entry).
+- **EHA Connect and BallerTV** (basketball club rosters, 2026-12-13). EHA Connect (`ehaconnect.com/teams/<slug>`,
+  `/programs/<slug>`), the Elite Hoops Association's league site: server-rendered Next.js pages whose payload holds
+  each roster entry's first and last name, class year (`graduationYear`) and school as the player's record there
+  holds them, with the team's game dates and events; plain GETs, 1.5 s apart, no block. BallerTV
+  (`www.ballertv.com/api/ballertv_web/v1/`): `autocomplete?q=` finds teams and games by name, a team address
+  redirects to its latest event entry, `event_team_profiles/resolve?event_slug=&team_slug=` gives the entry's id and
+  `event_team_profiles/<id>` and `/roster` its event, division and roster (names and numbers only); plain GETs with
+  `Accept: application/json`, no key. Read for the Silicon Valley Soldiers only (README, the 2026-12-13 entry).
 - **Club registries.** Soccer: the candidates were NorCal Premier's club directory (302 clubs, 73 in San Francisco,
   San Mateo, Santa Clara and Santa Cruz counties), Girls Academy's member lists and the Aspire directory, and Cal North
   District 2's list; about 270 club pages read, each record from the club's own site. Cal North District 1's list and

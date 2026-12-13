@@ -29,7 +29,8 @@ interface RecruitingWords {
   unsearched: string | null;
   /**
    * A sentence on a scouting site's page that counts as a profile once the player claims it (soccer's PrepSoccer
-   * pages, owner decision 2026-12-03; field hockey's rosters show one for a player who also plays soccer), or null.
+   * pages, owner decision 2026-12-03; basketball's Prep Hoops pages, 2026-12-13; field hockey's rosters show a
+   * PrepSoccer page for a player who also plays soccer), or null.
    */
   claimedPage: string | null;
 }
@@ -108,7 +109,8 @@ const WORDS = bySport<RecruitingWords>({
     // 58 of the 79 teams had a roster on MaxPreps on 2026-11-21; only rostered players can be searched.
     unsearched:
       'Only the teams whose 2026-27 roster MaxPreps had posted by November 21, 2026 were searched, 58 of the 79; the others’ players are not listed yet.',
-    claimedPage: null,
+    // Owner decision 2026-12-13, soccer's PrepSoccer rule carried over to its basketball sister site.
+    claimedPage: 'A Prep Hoops profile is the scouting site Prep Hoops’ page for the player, linked only where the page says the player has claimed it.',
   },
   // No recruiting pages (lib/sports/current.ts SPORT_FEATURES): the section renders nothing.
   'val-soccer': {

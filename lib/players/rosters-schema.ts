@@ -301,8 +301,8 @@ export const EnrichedHeightSchema = z
 
 /**
  * A player's own recruiting page: a profile the athlete (or their family) published for college
- * coaches — NCSA, SportsRecruits, FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer page, or a
- * personal recruiting site.
+ * coaches — NCSA, SportsRecruits, FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer or Prep Hoops
+ * page, or a personal recruiting site.
  * Social media, news stories and team rosters are not profiles.
  *
  * Linked only when the page (or, for NCSA, whose pages are behind a bot wall, the search result
@@ -333,6 +333,12 @@ export const EnrichedHeightSchema = z
  * claimed"). PrepSoccer is a scouting site and writes a page for any player it covers, so an unclaimed page is the
  * site's and stays a club-tie and commitment source only; a claimed one is the player's to keep up, as a claimed
  * MaxPreps page is. It is a soccer page: in the soccer build it names no sport, in any other it names `soccer`.
+ *
+ * `prephoops` (since 2026-12-13, owner decision) is the same for Prep Hoops, PrepSoccer's basketball sister site: a
+ * player page (`prephoops.com/player/<slug>/`) linked only where it reads "Player Claimed: This player is currently
+ * claimed". The slug is the site's own and not always the name the page shows (Damian Arellano's page is at
+ * `damien-arellano`), so the URL is kept as the site serves it. It is a basketball page: in the basketball build it
+ * names no sport, in any other it names `basketball`.
  */
 export const PROFILE_PLATFORMS = [
   'ncsa',
@@ -344,6 +350,8 @@ export const PROFILE_PLATFORMS = [
   'maxfh',
   /** a PrepSoccer player page (prepsoccer.com) the player has claimed */
   'prepsoccer',
+  /** a Prep Hoops player page (prephoops.com) the player has claimed */
+  'prephoops',
   /** the row's own MaxPreps career page, once the player or a parent has claimed it */
   'maxpreps',
   /** a site built for this one athlete, on any host */
@@ -360,11 +368,14 @@ export const PROFILE_HOSTS: Record<Exclude<ProfilePlatform, 'personal'>, string>
   captainu: 'captainu.com',
   maxfh: 'maxfh.longstreth.com',
   prepsoccer: 'prepsoccer.com',
+  prephoops: 'prephoops.com',
   maxpreps: 'maxpreps.com',
 };
 
 /** A PrepSoccer player page, as the site addresses it: one slug, a trailing slash, nothing after. */
 export const PREPSOCCER_PLAYER_PAGE = /^https:\/\/prepsoccer\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+/** A Prep Hoops player page, addressed the same way. */
+export const PREPHOOPS_PLAYER_PAGE = /^https:\/\/prephoops\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 
 function hostOf(url: string): string | null {
   try {
@@ -398,7 +409,9 @@ export const PlayerProfileSchema = z
   .refine((p) => p.platform !== 'maxpreps' || p.sport === undefined, 'a maxpreps profile covers every sport and names none')
   .refine((p) => p.platform !== 'maxfh' || (p.sport ?? SPORT_ID) === 'field-hockey', 'a maxfh profile is a field hockey page')
   .refine((p) => p.platform !== 'prepsoccer' || (p.sport ?? SPORT_ID) === 'soccer', 'a prepsoccer profile is a soccer page')
-  .refine((p) => p.platform !== 'prepsoccer' || PREPSOCCER_PLAYER_PAGE.test(p.url), 'a prepsoccer profile is a player page: https://prepsoccer.com/player/<slug>/');
+  .refine((p) => p.platform !== 'prepsoccer' || PREPSOCCER_PLAYER_PAGE.test(p.url), 'a prepsoccer profile is a player page: https://prepsoccer.com/player/<slug>/')
+  .refine((p) => p.platform !== 'prephoops' || (p.sport ?? SPORT_ID) === 'basketball', 'a prephoops profile is a basketball page')
+  .refine((p) => p.platform !== 'prephoops' || PREPHOOPS_PLAYER_PAGE.test(p.url), 'a prephoops profile is a player page: https://prephoops.com/player/<slug>/');
 
 
 /** A grade as a conflict records it: "9" to "12". */

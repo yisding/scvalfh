@@ -139,6 +139,7 @@ const PROFILE_WORDS: Record<ProfilePlatform, { link: string; footnote: string }>
   captainu: { link: 'Captain U profile', footnote: 'Captain U' },
   maxfh: { link: 'MAX Field Hockey profile', footnote: 'MAX Field Hockey' },
   prepsoccer: { link: 'PrepSoccer profile', footnote: 'PrepSoccer' },
+  prephoops: { link: 'Prep Hoops profile', footnote: 'Prep Hoops' },
   maxpreps: { link: 'MaxPreps profile', footnote: 'MaxPreps' },
   personal: { link: 'Recruiting site', footnote: 'personal sites' },
 };
