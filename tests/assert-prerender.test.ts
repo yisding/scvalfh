@@ -64,6 +64,8 @@ beforeAll(async () => {
     ['shootingstar', expected.starDivisions, false],
     ['shootingstar/clubs', expected.starClubs, false],
     ['shootingstar/teams', expected.starTeams, false],
+    ['club-results', expected.pastEditions, false],
+    ['club-results', expected.pastDivisions, false],
   ];
   for (const [family, params, card] of families) {
     for (const p of params) {

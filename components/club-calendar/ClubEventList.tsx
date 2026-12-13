@@ -12,8 +12,9 @@ import type { CalendarEventRow } from './calendar-view';
  * An entry, in reading order: the name (its `id` is the anchor a club page links), the kind and the
  * dates (a `<time>` when there is a first day), the date note, the league days, where, who plays
  * and who runs it, the host club and the clubs whose own pages list the event ("On the schedules
- * of", internal links to their club pages), the one-sentence summary, then the links out (the event page, its fixtures and
- * results, registration) and the other pages it was read from.
+ * of", internal links to their club pages), the one-sentence summary, then its results on this site (DESIGN §43: this
+ * edition's, or last year's), the links out (the event page, its fixtures and results, registration) and the other
+ * pages it was read from.
  *
  * Every link written in the `.map()` carries `prefetch={false}` (tests/ui/prefetch-policy.test.ts).
  * Each external link's accessible name leads with the event, so a screen reader's link list never
@@ -69,6 +70,16 @@ export function ClubEventList({ events, as: Heading = 'h3' }: ClubEventListProps
           ) : null}
           {e.summary ? <p className="mt-1 mb-0 max-w-prose text-cell text-ink">{e.summary}</p> : null}
           <ul className="sx-linkrow">
+            {e.results ? (
+              <li>
+                <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">
+                  <span>
+                    <span className="sr-only">{e.name}: </span>
+                    {e.results.label}
+                  </span>
+                </Link>
+              </li>
+            ) : null}
             {e.links.map((l) => (
               <li key={l.href}>
                 <ExternalLink href={l.href} className="sx-action whitespace-normal">

@@ -212,6 +212,8 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   // The January 2027 events' pre-event pages (DESIGN §38).
   '/winterescape',
   '/sunshine',
+  // Last season's club results (DESIGN §43): the hub; an edition and a division page come from the sitemap.
+  '/club-results',
 ]);
 
 function load() {
@@ -299,6 +301,8 @@ async function sampleDynamicRoutes() {
     locs.find((p) => /^\/shootingstar\/[^/]+$/.test(p) && p !== '/shootingstar/schedule' && p !== '/shootingstar/clubs'),
     first('/shootingstar/clubs/'),
     first('/shootingstar/teams/'),
+    locs.find((p) => /^\/club-results\/[^/]+$/.test(p)),
+    locs.find((p) => /^\/club-results\/[^/]+\/[^/]+$/.test(p)),
   ];
   // Another build: its fixed pages as its sitemap lists them, and the first per-league page of each family.
   const fixed = ROUTES ?? OTHER_BUILD_ROUTES.filter((p) => p === '/' || locs.includes(p));

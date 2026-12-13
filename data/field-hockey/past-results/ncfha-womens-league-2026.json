@@ -1,0 +1,341 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-13",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-04-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            },
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            }
+          ],
+          "stage": "league",
+          "time": "16:40",
+          "winner": null
+        },
+        {
+          "date": "2026-04-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            },
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            }
+          ],
+          "stage": "league",
+          "time": "17:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-12",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            },
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            }
+          ],
+          "stage": "league",
+          "time": "18:40",
+          "winner": null
+        },
+        {
+          "date": "2026-04-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            },
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            }
+          ],
+          "stage": "league",
+          "time": "17:10",
+          "winner": null
+        },
+        {
+          "date": "2026-04-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            },
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-19",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            },
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            }
+          ],
+          "stage": "league",
+          "time": "19:10",
+          "winner": null
+        },
+        {
+          "date": "2026-04-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            },
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            }
+          ],
+          "stage": "league",
+          "time": "16:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Muni",
+              "seed": null,
+              "team": "muni"
+            },
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            }
+          ],
+          "stage": "league",
+          "time": "17:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-26",
+          "field": null,
+          "label": null,
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BART",
+              "seed": null,
+              "team": "bart"
+            },
+            {
+              "label": "CalTrain",
+              "seed": null,
+              "team": "caltrain"
+            }
+          ],
+          "stage": "league",
+          "time": "18:10",
+          "winner": null
+        }
+      ],
+      "name": "Women",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Table after April 26",
+          "rows": [
+            {
+              "ga": null,
+              "gd": null,
+              "gf": 3,
+              "l": 1,
+              "pts": 7,
+              "t": 3,
+              "team": "bart",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 4,
+              "team": "caltrain",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": null,
+              "gf": 6,
+              "l": 2,
+              "pts": 5,
+              "t": 3,
+              "team": "muni",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "women",
+      "teams": [
+        {
+          "club": null,
+          "key": "bart",
+          "name": "BART"
+        },
+        {
+          "club": null,
+          "key": "caltrain",
+          "name": "CalTrain"
+        },
+        {
+          "club": null,
+          "key": "muni",
+          "name": "Muni"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-10",
+  "id": "ncfha-womens-league-2026",
+  "kind": "league",
+  "name": "NCFHA women’s spring league, 2026",
+  "next": {
+    "calendarId": "ncfha-womens-league",
+    "href": null
+  },
+  "notes": [
+    "Players sign up one by one and are placed on three teams. The three round-robin evenings’ games and the table after them are on the league’s sheet.",
+    "The May 10 semi-finals and championship were never filled in on the sheet, and no champion was published.",
+    "The table is the sheet’s “Team Records + Goals For”: it prints no goals against."
+  ],
+  "organizer": "Northern California Field Hockey Association",
+  "place": "Stanford, Calif.",
+  "region": "norcal",
+  "resultsUrl": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview",
+  "series": "ncfha-womens-league",
+  "sources": [
+    {
+      "quote": "APRIL 12TH ... Game 1: 4:40 pm ... 0 BART CalTrain 0 ... Team Records + Goals For ... W 2 1 1 L 1 1 2 T 3 4 3 pts 7 6 5 GF 3 6 6",
+      "url": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview",
+      "what": "The league’s sheet, its schedule and results"
+    },
+    {
+      "quote": "MAY 10TH Two games, 15 min quarters. Standings after Apr 26 will determine schedule. Semifinals: 4:15pm ... Championship: 5:45pm",
+      "url": "https://docs.google.com/spreadsheets/d/1H8hUaKzj_QGm8DOF9A80Jk8--A73DzGooWug6N-WvBU/htmlview",
+      "what": "The league’s sheet, the May 10 finale"
+    },
+    {
+      "quote": "Confirmed dates and times:April 12th, 4:30 - 8:00 pmApril 19th, 5:00 - 8:30 pmApril 26th, 4:00 - 7:30 pmMay 10th, 4:00 - 7:30 pm",
+      "url": "https://www.ncfha.org/events/ncfha-spring-league",
+      "what": "NCFHA’s announcement of the league"
+    }
+  ],
+  "start": "2026-04-12",
+  "venue": "Stanford Varsity Field Hockey Turf"
+}

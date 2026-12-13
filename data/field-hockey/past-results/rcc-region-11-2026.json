@@ -1,0 +1,835 @@
+{
+  "calendarId": "rcc-region-11-2026",
+  "capturedOn": "2026-12-13",
+  "clubNote": "Region 11’s teams are its clubs’: SF Hawks, NorCal Impact, HTC’s California team (HTC CA) and Infinity. Rush Devils is not tied to a club: it is a joint squad of RUSH and VCRD players (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages).",
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-01",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-01",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-01",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "A round robin; Rush Devils and SF Hawks qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "rush-devils"
+        },
+        {
+          "place": 2,
+          "team": "sf-hawks"
+        },
+        {
+          "place": 3,
+          "team": "norcal-impact"
+        },
+        {
+          "place": 4,
+          "team": "colorado-bears"
+        },
+        {
+          "place": 5,
+          "team": "htc-ca"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "rush-devils",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "sf-hawks",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "norcal-impact",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "colorado-bears",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "htc-ca",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "colorado-bears",
+          "name": "Colorado Bears"
+        },
+        {
+          "club": "htc",
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": "norcal-impact",
+          "key": "norcal-impact",
+          "name": "Norcal Impact"
+        },
+        {
+          "club": null,
+          "key": "rush-devils",
+          "name": "Rush Devils"
+        },
+        {
+          "club": "sf-hawks",
+          "key": "sf-hawks",
+          "name": "SF Hawks"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            },
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "Infinity",
+              "seed": null,
+              "team": "infinity"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": 1,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Norcal Impact",
+              "seed": 2,
+              "team": "norcal-impact"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils",
+              "seed": 1,
+              "team": "rush-devils"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": 2,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Norcal Impact",
+              "seed": null,
+              "team": "norcal-impact"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Rush Devils",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Varsity Field Hockey Stadium",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": 3,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "Infinity",
+              "seed": 3,
+              "team": "infinity"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Two pools, then crossovers; Rush Devils and HTC CA qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "rush-devils"
+        },
+        {
+          "place": 2,
+          "team": "htc-ca"
+        },
+        {
+          "place": 3,
+          "team": "norcal-impact"
+        },
+        {
+          "place": 4,
+          "team": "sf-hawks"
+        },
+        {
+          "place": 5,
+          "team": "colorado-bears"
+        },
+        {
+          "place": 6,
+          "team": "infinity"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "htc-ca",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "sf-hawks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "colorado-bears",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "rush-devils",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "norcal-impact",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "infinity",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "colorado-bears",
+          "name": "Colorado Bears"
+        },
+        {
+          "club": "htc",
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": "infinity",
+          "key": "infinity",
+          "name": "Infinity"
+        },
+        {
+          "club": "norcal-impact",
+          "key": "norcal-impact",
+          "name": "Norcal Impact"
+        },
+        {
+          "club": null,
+          "key": "rush-devils",
+          "name": "Rush Devils"
+        },
+        {
+          "club": "sf-hawks",
+          "key": "sf-hawks",
+          "name": "SF Hawks"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-03",
+  "id": "rcc-region-11-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 11",
+  "next": {
+    "calendarId": "rcc-region-11-2027",
+    "href": null
+  },
+  "notes": [
+    "The region’s top two in each division qualified for the National Club Championship. The U-14 division was scheduled at Stanford too, but USA Field Hockey’s results page lists no U-14 team and TourneyMachine holds only the U-16 and U-19 games."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Stanford, Calif.",
+  "region": "norcal",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260413180622454b337ed1588a948",
+  "series": "rcc-region-11",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 11 U16 and U19 RCC May 1 - 3, 2026 Stanford, CA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260413180622454b337ed1588a948",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 11 U16 and U19 RCC"
+    },
+    {
+      "quote": "U-16 Qualified Rush Devils SF Hawks Final Standings Rush Devils SF Hawks Norcal Impact Colorado Bears HTC CA U-19 Qualified Rush Devils HTC CA Final Standings Rush Devils HTC CA Norcal Impact SF Hawks Colorado Bears Infinity",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r11",
+      "what": "USA Field Hockey’s Region 11 results page (final standings, and the teams that qualified for the NCC)"
+    }
+  ],
+  "start": "2026-05-01",
+  "venue": "Stanford University"
+}

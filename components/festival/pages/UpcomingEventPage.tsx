@@ -12,7 +12,9 @@ import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '.
 import { getClubEvents } from '../../../lib/players/club-events';
 import { getClub } from '../../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../lib/players/clubs-schema';
-import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
+import { pastEditionForPage } from '../../../lib/past-results/past-results';
+import { editionHref } from '../../past-results/past-results-view';
 import type { RegionId } from '../../../lib/types';
 
 /**
@@ -102,6 +104,8 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   const e = UPCOMING_EVENTS[event];
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
   const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
+  // Last year's edition on this site (DESIGN §43), when /club-results has it.
+  const archived = HAS_CLUB_RESULTS ? pastEditionForPage(e.base) : null;
 
   return (
     <div className="pb-section-lg">
@@ -130,7 +134,21 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
             Played at the {e.venue} in {e.place}, and run by {e.organizer}; the event is on{' '}
             <ExternalLink href={e.infoUrl}>{e.infoLabel}</ExternalLink>.
           </p>
-          {e.lastEdition ? (
+          {archived ? (
+            <p className="m-0">
+              Last year’s results, every division’s pool tables and scores:{' '}
+              <Link href={editionHref(archived)} prefetch={false} className="sx-action">
+                {archived.name}
+              </Link>
+              {e.lastEdition ? (
+                <>
+                  {' '}
+                  (also on <ExternalLink href={e.lastEdition.url}>TourneyMachine</ExternalLink>)
+                </>
+              ) : null}
+              .
+            </p>
+          ) : e.lastEdition ? (
             <p className="m-0">
               Last year’s games: <ExternalLink href={e.lastEdition.url}>{e.lastEdition.label}</ExternalLink>, on
               TourneyMachine.

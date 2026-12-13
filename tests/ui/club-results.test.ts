@@ -1,0 +1,252 @@
+/**
+ * Last season's club results (app/club-results, DESIGN §43): the hub lists every edition by region with its champions
+ * and the local clubs' teams, says which events published nothing; an edition page lists its divisions and sources; a
+ * division page prints the pool tables and every game; and the archive is reached from the club pages, the club
+ * calendar, last year's event pages, the More sheet and the sitemap. The view helpers rank pools and word finishes.
+ */
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import DivisionPage, {
+  generateStaticParams as divisionParams,
+} from "../../app/club-results/[edition]/[division]/page";
+import EditionPage, {
+  generateStaticParams as editionParams,
+} from "../../app/club-results/[edition]/page";
+import ClubResultsPage from "../../app/club-results/page";
+import ClubPage from "../../app/clubs/[slug]/page";
+import sitemap from "../../app/sitemap";
+import FestivalPage from "../../app/festival/page";
+import ShootingStarPage from "../../app/shootingstar/page";
+import SunshinePage from "../../app/sunshine/page";
+import { eventRow } from "../../components/club-calendar/calendar-view";
+import { MORE_LINKS } from "../../components/layout/BottomTabBar";
+import {
+  buildHubView,
+  finishWords,
+  nextLink,
+  poolRanks,
+  teamRecord,
+} from "../../components/past-results/past-results-view";
+import {
+  getPastEditions,
+  getPastMissing,
+} from "../../lib/past-results/past-results";
+import type { PastDivision, PastPoolRow } from "../../lib/past-results/schema";
+import { getClubEvents } from "../../lib/players/club-events";
+import { FIXED_PAGES } from "../../scripts/lib/prerender-expectations";
+import { stripTags } from "./html-text";
+
+const params = <T extends Record<string, string>>(p: T) =>
+  ({ params: Promise.resolve(p) }) as never;
+const render = (node: React.ReactElement) => renderToStaticMarkup(node);
+
+const hub = render(createElement(ClubResultsPage));
+const editions = getPastEditions();
+const sunshine = editions.find((e) => e.id === "sunshine-showcase-2026")!;
+
+describe("the hub", () => {
+  it("lists every edition under its region, with its champions", () => {
+    for (const e of editions)
+      expect(hub).toContain(`href="/club-results/${e.id}"`);
+    const text = stripTags(hub);
+    expect(text).toContain("Northern California");
+    for (const d of sunshine.divisions) {
+      const champ = d.teams.find(
+        (t) => t.key === d.placements.find((p) => p.place === 1)!.team,
+      )!;
+      expect(text).toContain(champ.name);
+    }
+  });
+
+  it("says which events published no results, with the pages read", () => {
+    const text = stripTags(hub);
+    for (const m of getPastMissing().events) {
+      expect(text).toContain(m.name);
+      for (const l of m.looked)
+        expect(hub).toContain(`href="${l.url.replace(/&/g, "&amp;")}"`);
+    }
+    expect(text).toContain("UC Davis");
+  });
+
+  it("links each club with teams to its own page", () => {
+    const view = buildHubView(editions, getPastMissing().events);
+    expect(view.clubs.map((c) => c.slug)).toContain("sf-hawks");
+    expect(hub).toContain('href="/clubs/sf-hawks#last-season"');
+  });
+
+  it("says why no player is listed", () => {
+    expect(stripTags(hub)).toContain("Players are not listed");
+  });
+});
+
+describe("an edition and a division", () => {
+  it("build a page for every edition and division, and only those", () => {
+    expect(editionParams()).toEqual(editions.map((e) => ({ edition: e.id })));
+    expect(divisionParams()).toEqual(
+      editions.flatMap((e) =>
+        e.divisions.map((d) => ({ edition: e.id, division: d.slug })),
+      ),
+    );
+  });
+
+  it("an edition lists its divisions and quotes its sources", async () => {
+    const html = render(await EditionPage(params({ edition: sunshine.id })));
+    for (const d of sunshine.divisions)
+      expect(html).toContain(`href="/club-results/${sunshine.id}/${d.slug}"`);
+    for (const s of sunshine.sources)
+      expect(html).toContain(s.url.replace(/&/g, "&amp;"));
+    expect(stripTags(html)).toContain("SF Hawks U16");
+  });
+
+  it("a division prints its pool tables and every game, the local teams marked", async () => {
+    const d = sunshine.divisions.find((x) => x.slug === "u16-girls")!;
+    const html = render(
+      await DivisionPage(params({ edition: sunshine.id, division: d.slug })),
+    );
+    for (const p of d.pools) expect(stripTags(html)).toContain(p.name);
+    const hawks = d.teams.find((t) => t.club === "sf-hawks")!;
+    expect(html).toContain(`id="t-${hawks.key}"`);
+    expect(html).toContain("sx-self");
+    expect(html.match(/class="sx-game[ "]/g)?.length ?? 0).toBe(d.games.length);
+  });
+
+  it("a division with only champions says so rather than print empty tables", async () => {
+    const stanford = editions.find((e) => e.id === "stanford-6s-2026")!;
+    const html = render(
+      await DivisionPage(
+        params({ edition: stanford.id, division: stanford.divisions[0].slug }),
+      ),
+    );
+    expect(stripTags(html)).toContain("Champion");
+    expect(html).not.toContain("<table");
+  });
+});
+
+describe("surfacing", () => {
+  it("a club page has a last-season section", async () => {
+    const html = render(await ClubPage(params({ slug: "sf-hawks" })));
+    expect(html).toContain('id="last-season"');
+    expect(html).toContain(`href="/club-results/${sunshine.id}/u16-girls#t-`);
+  });
+
+  it("the club calendar links an entry to its own results or last year’s", () => {
+    const events = getClubEvents();
+    const sunshine2027 = events.find((e) => e.id === "sunshine-showcase-2027");
+    if (sunshine2027)
+      expect(eventRow(sunshine2027).results).toEqual({
+        href: `/club-results/${sunshine.id}`,
+        label: "Last year’s results",
+      });
+    for (const e of editions.filter((x) => x.calendarId)) {
+      expect(
+        eventRow(events.find((x) => x.id === e.calendarId)!).results,
+      ).toEqual({ href: `/club-results/${e.id}`, label: "Results" });
+    }
+  });
+
+  it("this year’s Sunshine page leads to last year’s results", () => {
+    expect(render(createElement(SunshinePage))).toContain(
+      `href="/club-results/${sunshine.id}"`,
+    );
+    expect(nextLink(sunshine)).toEqual({
+      href: "/sunshine",
+      label: "This year’s event page",
+    });
+  });
+
+  it("the Festival and Shooting Star pages lead to last year’s editions", () => {
+    const festival = render(createElement(FestivalPage));
+    const shootingstar = render(createElement(ShootingStarPage));
+    expect(festival).toContain(
+      'href="/club-results/national-hockey-festival-2025"',
+    );
+    expect(shootingstar).toContain('href="/club-results/shootingstar-2025"');
+  });
+
+  it("the More sheet, the sitemap and the prerender gate list the pages", () => {
+    expect(MORE_LINKS).toContainEqual({
+      href: "/club-results",
+      label: "Club results",
+    });
+    expect(FIXED_PAGES).toContain("club-results");
+    const urls = sitemap().map((u) => new URL(u.url).pathname);
+    expect(urls).toContain("/club-results");
+    for (const e of editions) {
+      expect(urls).toContain(`/club-results/${e.id}`);
+      for (const d of e.divisions)
+        expect(urls).toContain(`/club-results/${e.id}/${d.slug}`);
+    }
+  });
+});
+
+describe("the view helpers", () => {
+  const row = (
+    team: string,
+    w: number,
+    l: number,
+    t: number,
+    pts: number,
+  ): PastPoolRow => ({ team, w, l, t, pts, gd: 0, gf: 1, ga: 1 });
+
+  it("rank a pool as printed, rows level on every figure sharing a place", () => {
+    expect(
+      poolRanks([
+        row("a", 3, 0, 0, 9),
+        row("b", 1, 1, 1, 4),
+        row("c", 1, 1, 1, 4),
+        row("d", 0, 3, 0, 0),
+      ]),
+    ).toEqual([
+      { rank: 1, tied: false },
+      { rank: 2, tied: true },
+      { rank: 2, tied: true },
+      { rank: 4, tied: false },
+    ]);
+  });
+
+  it("word a finish: a placement first, else the pool place", () => {
+    const d = {
+      placements: [
+        { place: 1, team: "a" },
+        { place: 3, team: "d" },
+      ],
+      pools: [
+        {
+          name: "Pool A",
+          rows: [
+            row("a", 3, 0, 0, 9),
+            row("b", 1, 1, 1, 4),
+            row("c", 1, 1, 1, 4),
+            row("d", 0, 3, 0, 0),
+          ],
+        },
+      ],
+    } as Pick<PastDivision, "placements" | "pools">;
+    expect(finishWords(d, "a")).toBe("Champion");
+    expect(finishWords(d, "d")).toBe("3rd place");
+    expect(finishWords(d, "b")).toBe("tied 2nd in Pool A");
+    expect(finishWords(d, "z")).toBeNull();
+  });
+
+  it("count a record over scored games, a shoot-out winner as a win", () => {
+    const game = (a: number, b: number, winner: 0 | 1 | null, score = true) =>
+      ({
+        sides: [{ team: "x" }, { team: "y" }],
+        score: score ? [a, b] : null,
+        winner,
+      }) as unknown as PastDivision["games"][number];
+    const d = {
+      games: [
+        game(2, 0, 0),
+        game(1, 1, 1),
+        game(0, 0, null),
+        game(0, 3, 1),
+        game(0, 0, null, false),
+      ],
+    };
+    expect(teamRecord(d, "x")).toEqual({ w: 1, l: 2, t: 1, games: 4 });
+  });
+});

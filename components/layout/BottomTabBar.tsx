@@ -2,7 +2,7 @@ import { getFetchedAt, getScoresLandingDate } from '../../lib/data';
 import { formatStamp } from '../../lib/format';
 import { HOME_IS_CLUB_SEASON, homeExact } from '../../lib/home';
 import { LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_FESTIVAL } from '../../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../lib/sports/current';
 import type { LeagueId, TeamSlug } from '../../lib/types';
 
 import MoreMenu, { type MoreMenuLink } from './MoreMenu';
@@ -95,6 +95,8 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
         { href: '/sunshine', label: 'Sunshine Showcase' },
       ]
     : []),
+  // Last season's club results (DESIGN §43).
+  ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
 ];

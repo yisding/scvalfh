@@ -17,7 +17,9 @@ import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../../components/ui/SectionHeader';
 import { FESTIVAL_EVENTS, festivalClubs } from '../../../lib/festival/festival';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
-import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
+import { buildClubResults } from '../../../components/past-results/past-results-view';
+import { pastTeamsForClub } from '../../../lib/past-results/past-results';
 import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
 
 /**
@@ -49,7 +51,8 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  *
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
  * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
- * programs (when the club lists any) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
+ * programs (when the club lists any) → h2 Last season’s results (when /club-results has a team of the club, DESIGN
+ * §43; each team links its row on the division page) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
  * event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
  * root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe to spread here.
@@ -137,6 +140,9 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     })),
   ];
 
+  // Last season's results (DESIGN §43): the club's teams at the archived editions, newest first.
+  const results = HAS_CLUB_RESULTS ? buildClubResults(pastTeamsForClub(slug)) : [];
+
   return (
     <div className="pb-section-lg">
       <PageHeader
@@ -202,6 +208,28 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
         <section aria-labelledby="programs" className="sx-section">
           <SectionHeader id="programs" kicker="Teams and programs" meta={`As listed ${view.checkedOn}`} />
           <ClubPrograms programs={view.programs} shared={view.programsSource} />
+        </section>
+      ) : null}
+
+      {results.length > 0 ? (
+        <section aria-labelledby="last-season" className="sx-section">
+          <SectionHeader id="last-season" kicker="Last season’s results" action={{ href: '/club-results', label: 'Club results' }} />
+          <ul className="m-0 list-none p-0">
+            {results.map((r) => (
+              <li key={r.key} className="min-w-0 border-b border-hairline py-2">
+                <Link href={r.teamHref} prefetch={false} className="text-body font-semibold">
+                  {r.team}
+                </Link>{' '}
+                <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
+                  <Link href={r.editionHref} prefetch={false}>
+                    {r.edition}
+                  </Link>{' '}
+                  <span>{r.division}</span> {r.record ? <span>{r.record}</span> : null}{' '}
+                  {r.finish ? <span className="font-semibold text-ink">{r.finish}</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

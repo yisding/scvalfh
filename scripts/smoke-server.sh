@@ -287,6 +287,12 @@ if [ "$n_fest_divisions" != 0 ]; then
 elif grep -qE '^/(winterescape|sunshine)$' <<< "$paths"; then
   fail /sitemap.xml "lists a pre-event page in a build without the festival"
 fi
+# Last season's club results (DESIGN §43): the hub with the festival's build.
+if [ "$n_fest_divisions" != 0 ]; then
+  grep -qxF /club-results <<< "$paths" || fail /sitemap.xml "does not list /club-results"
+elif grep -qE '^/club-results(/|$)' <<< "$paths"; then
+  fail /sitemap.xml "lists a /club-results page in a build without it"
+fi
 families=''
 for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_leagues" "schedule:$n_leagues" \
   "playoffs:$n_tournaments" "clubs:$n_clubs"; do

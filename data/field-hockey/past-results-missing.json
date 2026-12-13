@@ -1,0 +1,221 @@
+{
+  "checkedOn": "2026-12-13",
+  "events": [
+    {
+      "calendarId": "uc-davis-11v11-2027",
+      "lastHeld": "2026-02-14",
+      "looked": [
+        {
+          "url": "https://ucdavisfieldhockeycamps.totalcamps.com/shop/EVENT",
+          "what": "UC Davis Field Hockey Camps’ shop"
+        },
+        {
+          "url": "https://www.ncfha.org/events",
+          "what": "NCFHA’s events"
+        },
+        {
+          "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+          "what": "Stick Together’s community calendar"
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/tournaments/",
+          "what": "SF Hawks’ tournaments page"
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/events/ucdavis11v112027/",
+          "what": "HTC’s UC Davis 11v11 page"
+        }
+      ],
+      "name": "UC Davis 11v11 Tournament, February 2026",
+      "note": "No results, schedule, team list or champions of the February 14–15, 2026 edition were posted anywhere we looked; the organizer’s shop now lists only the 2027 edition.",
+      "region": "norcal",
+      "series": "uc-davis-11v11"
+    },
+    {
+      "calendarId": "uc-davis-7s-2027",
+      "lastHeld": "2026-04-25",
+      "looked": [
+        {
+          "url": "https://www.sticktogetherfh.com/tournaments-wrap-up-summer-season-begins/",
+          "what": "Stick Together’s newsletter of May 7, 2026"
+        },
+        {
+          "url": "https://rosevillefhc.org/ucd_2026",
+          "what": "Roseville FHC’s page for the event (its teams’ schedule, no scores)"
+        },
+        {
+          "url": "https://www.ncfha.org/events/uc-davis-7s",
+          "what": "NCFHA’s event page"
+        },
+        {
+          "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+          "what": "Stick Together’s community calendar"
+        }
+      ],
+      "name": "UC Davis 7s, April 2026",
+      "note": "No scores, tables or champions were posted; Stick Together wrote only that “Hayward Hawks, Infinity, and SF Hawks brought home hardware from Davis”.",
+      "region": "norcal",
+      "series": "uc-davis-7s"
+    },
+    {
+      "calendarId": "cal-6s-2027",
+      "lastHeld": "2026-03-06",
+      "looked": [
+        {
+          "url": "https://www.ncfha.org/events/uc-berkeley-6s",
+          "what": "NCFHA’s event page"
+        },
+        {
+          "url": "https://www.sticktogetherfh.com/tournament-season-begins-opportunities-expand/",
+          "what": "Stick Together’s newsletter of April 8, 2026"
+        },
+        {
+          "url": "https://leagues.teamlinkt.com/chicohotshotsfieldhockey/Schedule",
+          "what": "Chico Hotshots’ schedule"
+        },
+        {
+          "url": "https://www.californiafieldhockeycamp.com/cal-6v6-clinic.html",
+          "what": "Cal Field Hockey’s 6v6 page"
+        }
+      ],
+      "name": "Cal 6s Tournament, March 2026",
+      "note": "No scores, tables or champions by division were posted; Stick Together congratulated “multiple U19 teams from DCity, Hayward Hawks, NorCal Impact, and SF Hawks” as champions of Cal and Stanford together, without saying which won where.",
+      "region": "norcal",
+      "series": "cal-6s"
+    },
+    {
+      "calendarId": "bay-area-hawks-cup",
+      "lastHeld": "2026-04-18",
+      "looked": [
+        {
+          "url": "https://www.sticktogetherfh.com/tournaments-wrap-up-summer-season-begins/",
+          "what": "Stick Together’s newsletter of May 7, 2026"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/585643351",
+          "what": "Lightning’s calendar entry"
+        },
+        {
+          "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+          "what": "Stick Together’s community calendar"
+        }
+      ],
+      "name": "Bay Area Hawks Cup, April 2026",
+      "note": "The first edition, a youth tournament for U8 to U14 co-ed teams; Stick Together named the clubs that came but no results were posted.",
+      "region": "norcal",
+      "series": "bay-area-hawks-cup"
+    },
+    {
+      "calendarId": "chico-queens-of-the-turf",
+      "lastHeld": "2026-05-09",
+      "looked": [
+        {
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdmibV72cwTlA6iTWXLXcISY5KNptGnf6WIitu4jQNt3wrURQ/viewform",
+          "what": "Chico Hotshots’ registration form"
+        },
+        {
+          "url": "https://leagues.teamlinkt.com/chicohotshotsfieldhockey/Schedule",
+          "what": "Chico Hotshots’ schedule"
+        },
+        {
+          "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+          "what": "Stick Together’s community calendar"
+        }
+      ],
+      "name": "Queens of the Turf, May 2026",
+      "note": "The registration form gives the divisions and format; no team list, results or report of the day was posted.",
+      "region": "norcal",
+      "series": "chico-queens-of-the-turf"
+    },
+    {
+      "calendarId": "thunderstruck",
+      "lastHeld": null,
+      "looked": [
+        {
+          "url": "https://flyfhc.com/programs/",
+          "what": "Fly FHC’s programs page"
+        },
+        {
+          "url": "https://www.goldengaterippers.com/content/field-hockey/fall-season",
+          "what": "Golden Gate Rippers’ fall page"
+        }
+      ],
+      "name": "Thunderstruck Tournament",
+      "note": "No page gives the date of a past edition, and none posts results.",
+      "region": "norcal",
+      "series": "thunderstruck"
+    },
+    {
+      "calendarId": "ssa-games",
+      "lastHeld": "2026-07-25",
+      "looked": [
+        {
+          "url": "https://sikhsports.leagueapps.com/events?state=COMPLETED",
+          "what": "The Sikh Sports Association’s LeagueApps programs"
+        },
+        {
+          "url": "https://www.sticktogetherfh.com/celebrating-a-summer-of-wins-as-fall-season-begins/",
+          "what": "Stick Together’s summer 2026 newsletter"
+        }
+      ],
+      "name": "Sikh Sports Association Annual Games, July 2026",
+      "note": "No schedule, scores or tables were posted; Stick Together wrote only that “Hayward Hawks claimed U14 gold, U10 and U8 gold and silver, and U12 silver”.",
+      "region": "norcal",
+      "series": "ssa-games"
+    },
+    {
+      "calendarId": "usa-gold-cup-2027",
+      "lastHeld": "2026-09-05",
+      "looked": [
+        {
+          "url": "https://rosevillefhc.org/usa_gold_cup_2026",
+          "what": "Roseville FHC’s page for the event"
+        },
+        {
+          "url": "https://www.sticktogetherfh.com/fall-hockey-is-here-norcal-is-ready/",
+          "what": "Stick Together’s fall 2026 newsletter"
+        }
+      ],
+      "name": "USA Gold Cup, September 2026",
+      "note": "No scores, tables or winners were posted; Roseville FHC’s page lists only its own teams’ games, and Stick Together’s report names no winners.",
+      "region": "norcal",
+      "series": "usa-gold-cup"
+    },
+    {
+      "calendarId": "khalsa-cup-2027",
+      "lastHeld": "2026-09-05",
+      "looked": [
+        {
+          "url": "https://tournament.sjkfieldhockey.com/t/khalsa-cup-2026/results",
+          "what": "The Khalsa Cup’s results page"
+        },
+        {
+          "url": "https://sjkfieldhockey.com/events/khalsa-cup-2026",
+          "what": "San Jose Khalsa’s event page"
+        }
+      ],
+      "name": "Khalsa Cup, September 2026",
+      "note": "The tournament’s site says “No results posted yet”, and its schedule, standings and bracket are empty.",
+      "region": "norcal",
+      "series": "khalsa-cup"
+    },
+    {
+      "calendarId": "4goals-san-diego-2027",
+      "lastHeld": "2026-02-07",
+      "looked": [
+        {
+          "url": "https://4goals.leagueapps.com/tournaments/4784120-2026-4goals-challenge-tournament",
+          "what": "4Goals’ LeagueApps page for 2026"
+        },
+        {
+          "url": "https://4goals.leagueapps.com/tournaments/4784120/standings",
+          "what": "Its standings page"
+        }
+      ],
+      "name": "4Goals Challenge, February 2026",
+      "note": "The February 7–8, 2026 edition’s schedule and standings pages say they “have not yet been posted”; no team list or winners were published.",
+      "region": "socal",
+      "series": "4goals-san-diego"
+    }
+  ]
+}

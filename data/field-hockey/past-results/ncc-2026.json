@@ -1,0 +1,6878 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-13",
+  "clubNote": "SF Hawks qualified from Region 11 for the U-16 division and HTC CA for the U-19 (USA Field Hockey’s Region 11 results). Rush Devils is not tied to a club: it is a joint squad of RUSH and VCRD players (data/field-hockey/clubs.json’s notes, from the SoCal Field Hockey Federation’s NCC 2026 pages).",
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Bravery",
+          "score": [
+            18,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Charlotte Ambush (Bravery)",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Justice",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Gateway (Justice)",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Liberty",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier (Liberty)",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Dream",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT (Dream)",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Justice",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Justice)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Bravery",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush (Bravery)",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "H2O (Bravery)",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Dream",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "NJ GRIT (Dream)",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Liberty",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Pine Tree Premier (Liberty)",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Bravery",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "H2O (Bravery)",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Justice",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Justice)",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "CT Elite (Justice)",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Liberty",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Dream",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Independence",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne (Independence)",
+              "seed": null,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "Focus (Independence)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Honor",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH (Honor)",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "PA United (Honor)",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Loyalty",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Loyalty )",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Unity",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Independence",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus (Independence)",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "FDL (Independence)",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Honor",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United (Honor)",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Warhawks (Honor)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE (Unity)",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Loyalty",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": null,
+              "team": "northeast-elite"
+            },
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Honor",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Honor)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "AGH (Honor)",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Independence",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL (Independence)",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Key Biscayne (Independence)",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Loyalty",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "Windy City (Loyalty )",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-22",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Unity",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "UPRISE (Unity)",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": 2,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": 1,
+              "team": "ifhck"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": 2,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O (Bravery)",
+              "seed": 2,
+              "team": "h2o"
+            },
+            {
+              "label": "Gateway (Justice)",
+              "seed": 1,
+              "team": "gateway"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": 2,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": 1,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus (Independence)",
+              "seed": 1,
+              "team": "focus"
+            },
+            {
+              "label": "Warhawks (Honor)",
+              "seed": 2,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": 2,
+              "team": "mayhem"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": 1,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL (Independence)",
+              "seed": 2,
+              "team": "fdl"
+            },
+            {
+              "label": "AGH (Honor)",
+              "seed": 1,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": 1,
+              "team": "northeast-elite"
+            },
+            {
+              "label": "UPRISE (Unity)",
+              "seed": 2,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O (Bravery)",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Justice)",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush (Bravery)",
+              "seed": 3,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "CT Elite (Justice)",
+              "seed": 3,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-23",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier (Liberty)",
+              "seed": 3,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "NJ GRIT (Dream)",
+              "seed": 3,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Loyalty )",
+              "seed": 3,
+              "team": "windy-city"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": 3,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "06:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne (Independence)",
+              "seed": 3,
+              "team": "key-biscayne"
+            },
+            {
+              "label": "PA United (Honor)",
+              "seed": 3,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "06:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Honor)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH (Honor)",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "UPRISE (Unity)",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL (Independence)",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus (Independence)",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Justice)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "NJ GRIT (Dream)",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "Key Biscayne (Independence)",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush (Bravery)",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Pine Tree Premier (Liberty)",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Loyalty )",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "PA United (Honor)",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Justice)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Key Biscayne (Independence)",
+              "seed": null,
+              "team": "key-biscayne"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT (Dream)",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush (Bravery)",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "PA United (Honor)",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier (Liberty)",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Windy City (Loyalty )",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "AGH (Honor)",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Honor)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Gateway (Justice)",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE (Unity)",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "FDL (Independence)",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Focus (Independence)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O (Bravery)",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Honor)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "UPRISE (Unity)",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Bravery)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Texas Pride (Dream)",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Justice)",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "IFHCK (Liberty)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH (Honor)",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Mayhem (Loyalty )",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Justice)",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Focus (Independence)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL (Independence)",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Freedom HKY (Liberty)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B37",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-24",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O (Bravery)",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "NorthEast Elite (Loyalty )",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        },
+        {
+          "place": 2,
+          "team": "texas-pride"
+        },
+        {
+          "place": 3,
+          "team": "agh"
+        },
+        {
+          "place": 4,
+          "team": "mayhem"
+        },
+        {
+          "place": 5,
+          "team": "warhawks"
+        },
+        {
+          "place": 6,
+          "team": "uprise"
+        },
+        {
+          "place": 7,
+          "team": "gateway"
+        },
+        {
+          "place": 8,
+          "team": "ifhck"
+        },
+        {
+          "place": 9,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 10,
+          "team": "fdl"
+        },
+        {
+          "place": 11,
+          "team": "spirit-of-usa"
+        },
+        {
+          "place": 12,
+          "team": "focus"
+        },
+        {
+          "place": 13,
+          "team": "bull-city"
+        },
+        {
+          "place": 14,
+          "team": "relentless"
+        },
+        {
+          "place": 15,
+          "team": "northeast-elite"
+        },
+        {
+          "place": 16,
+          "team": "h2o"
+        },
+        {
+          "place": 17,
+          "team": "nj-grit"
+        },
+        {
+          "place": 18,
+          "team": "pinnacle"
+        },
+        {
+          "place": 19,
+          "team": "key-biscayne"
+        },
+        {
+          "place": 20,
+          "team": "ct-elite"
+        },
+        {
+          "place": 21,
+          "team": "windy-city"
+        },
+        {
+          "place": 22,
+          "team": "pine-tree-premier"
+        },
+        {
+          "place": 23,
+          "team": "pa-united"
+        },
+        {
+          "place": 24,
+          "team": "charlotte-ambush"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 28,
+              "gf": 28,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 11,
+              "gd": -8,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "h2o",
+              "w": 1
+            },
+            {
+              "ga": 21,
+              "gd": -20,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "charlotte-ambush",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 7,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "bull-city",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 5,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "agh",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "warhawks",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -8,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fdl",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "key-biscayne",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 5,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "gateway",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "spirit-of-usa",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -8,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "ct-elite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 0,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pine-tree-premier",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Loyalty",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "northeast-elite",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "mayhem",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -3,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "windy-city",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "relentless",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "uprise",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pinnacle",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne",
+          "name": "Key Biscayne"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ GRIT"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite",
+          "name": "NorthEast Elite"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier",
+          "name": "Pine Tree Premier"
+        },
+        {
+          "club": null,
+          "key": "pinnacle",
+          "name": "Pinnacle"
+        },
+        {
+          "club": null,
+          "key": "relentless",
+          "name": "Relentless"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "uprise",
+          "name": "UPRISE"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Justice",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Florida United (Justice)",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Bravery",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Windy City (Bravery)",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Dream",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Liberty",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints (Liberty)",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Bravery",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Justice",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Warhawks (Justice)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Dream",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Liberty",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "Saints (Liberty)",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Bravery",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Bravery)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Justice",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Justice)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Florida United (Justice)",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Dream",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Liberty",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Independence",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Independence)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Honor",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Honor)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Patriot (Honor)",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Loyalty",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks (Loyalty )",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "AGH (Loyalty )",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Unity",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Unity)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Mayhem (Unity)",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Honor",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Patriot (Honor)",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Independence",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim (Independence)",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Relentless (Independence)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Loyalty",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "SF Hawks (Loyalty )",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Unity",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem (Unity)",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "IFHCK (Unity)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Independence",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Aim (Independence)",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Honor",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "New Heights (Honor)",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Unity",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Unity)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Wizards (Unity)",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-25",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Loyalty",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH (Loyalty )",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": 1,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Warhawks (Justice)",
+              "seed": 2,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": 1,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": 2,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": 2,
+              "team": "pinnacle"
+            },
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": 1,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Saints (Liberty)",
+              "seed": 2,
+              "team": "saints"
+            },
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": 1,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": 2,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": 2,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Mayhem (Unity)",
+              "seed": 1,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Independence)",
+              "seed": 2,
+              "team": "relentless"
+            },
+            {
+              "label": "New Heights (Honor)",
+              "seed": 1,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH (Loyalty )",
+              "seed": 1,
+              "team": "agh"
+            },
+            {
+              "label": "IFHCK (Unity)",
+              "seed": 2,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Justice)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "Saints (Liberty)",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Bravery)",
+              "seed": 3,
+              "team": "windy-city"
+            },
+            {
+              "label": "Florida United (Justice)",
+              "seed": 3,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": 3,
+              "team": "rush-devils"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": 3,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks (Loyalty )",
+              "seed": 3,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Wizards (Unity)",
+              "seed": 3,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim (Independence)",
+              "seed": 3,
+              "team": "aim"
+            },
+            {
+              "label": "Patriot (Honor)",
+              "seed": 3,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Mayhem (Unity)",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Independence)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "IFHCK (Unity)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Honor)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "AGH (Loyalty )",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Bravery)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Unity)",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Aim (Independence)",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Florida United (Justice)",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-26",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks (Loyalty )",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "Patriot (Honor)",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United (Justice)",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "SF Hawks (Loyalty )",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Dream)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Patriot (Honor)",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "Wizards (Unity)",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Bravery)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Aim (Independence)",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "AGH (Loyalty )",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem (Unity)",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Honor)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Warhawks (Justice)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "IFHCK (Unity)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Saints (Liberty)",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Relentless (Independence)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge (Justice)",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Warhawks (Justice)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH (Loyalty )",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "WC Eagles (Independence)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem (Unity)",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "New Heights (Honor)",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Liberty)",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Next Level PA (Dream)",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Unity)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Pinnacle (Bravery)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Dream)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Next Level MD (Honor)",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B37",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Independence)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Spirit of USA (Loyalty )",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-27",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints (Liberty)",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "CT Elite (Bravery)",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Girls",
+      "note": "USA Field Hockey’s list names Aim at both 18th and 20th and leaves Wizards out, so those two places are not given.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        },
+        {
+          "place": 2,
+          "team": "agh"
+        },
+        {
+          "place": 3,
+          "team": "next-level-pa"
+        },
+        {
+          "place": 4,
+          "team": "texas-pride"
+        },
+        {
+          "place": 5,
+          "team": "south-jersey-edge"
+        },
+        {
+          "place": 6,
+          "team": "warhawks"
+        },
+        {
+          "place": 7,
+          "team": "mayhem"
+        },
+        {
+          "place": 8,
+          "team": "new-heights"
+        },
+        {
+          "place": 9,
+          "team": "next-level-md"
+        },
+        {
+          "place": 10,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 11,
+          "team": "ifhck"
+        },
+        {
+          "place": 12,
+          "team": "pinnacle"
+        },
+        {
+          "place": 13,
+          "team": "relentless"
+        },
+        {
+          "place": 14,
+          "team": "spirit-of-usa"
+        },
+        {
+          "place": 15,
+          "team": "ct-elite"
+        },
+        {
+          "place": 16,
+          "team": "saints"
+        },
+        {
+          "place": 17,
+          "team": "windy-city"
+        },
+        {
+          "place": 19,
+          "team": "rush-devils"
+        },
+        {
+          "place": 21,
+          "team": "bull-city"
+        },
+        {
+          "place": 22,
+          "team": "patriot"
+        },
+        {
+          "place": 23,
+          "team": "florida-united"
+        },
+        {
+          "place": 24,
+          "team": "sf-hawks"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 3,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "ct-elite",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "windy-city",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "next-level-pa",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -3,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bull-city",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "new-heights",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-md",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -4,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "patriot",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "relentless",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "aim",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks",
+              "w": 0
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "florida-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 7,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "saints",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "rush-devils",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Loyalty",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "agh",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "spirit-of-usa",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "sf-hawks",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "wizards",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "next-level-md",
+          "name": "Next Level MD"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa",
+          "name": "Next Level PA"
+        },
+        {
+          "club": null,
+          "key": "patriot",
+          "name": "Patriot"
+        },
+        {
+          "club": null,
+          "key": "pinnacle",
+          "name": "Pinnacle"
+        },
+        {
+          "club": null,
+          "key": "relentless",
+          "name": "Relentless"
+        },
+        {
+          "club": null,
+          "key": "rush-devils",
+          "name": "Rush Devils"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": "sf-hawks",
+          "key": "sf-hawks",
+          "name": "SF Hawks"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Bravery",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "X-Calibur (Bravery)",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Justice",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Justice)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Jersey Intensity (Justice)",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Liberty",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Dream",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Dream)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Justice",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity (Justice)",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Bravery",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur (Bravery)",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "AGH (Bravery)",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Liberty",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "Gateway (Liberty)",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Dream",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "FHL (Dream)",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Bravery",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH (Bravery)",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Justice",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Windy City (Justice)",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Liberty",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Liberty)",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Dream",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FHL (Dream)",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "New Heights (Dream)",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Independence",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Independence)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Honor",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH (Honor)",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Focus (Honor)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Loyalty",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "HTC CA (Loyalty )",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Honor",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Florida United (Honor)",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "CPFH (Honor)",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Independence",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": null,
+              "team": "northeast-elite"
+            },
+            {
+              "label": "Centercourt (Independence)",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Warhawks (Unity)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Loyalty",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC CA (Loyalty )",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Independence",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Centercourt (Independence)",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "IFHCK (Independence)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Honor",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus (Honor)",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Florida United (Honor)",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Loyalty",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-28",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Unity",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Unity)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH (Bravery)",
+              "seed": 1,
+              "team": "agh"
+            },
+            {
+              "label": "Windy City (Justice)",
+              "seed": 2,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": 2,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B17",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": 2,
+              "team": "bull-city"
+            },
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": 1,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B18",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Liberty)",
+              "seed": 2,
+              "team": "gateway"
+            },
+            {
+              "label": "New Heights (Dream)",
+              "seed": 1,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": 1,
+              "team": "northeast-elite"
+            },
+            {
+              "label": "Focus (Honor)",
+              "seed": 2,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": 2,
+              "team": "wizards"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": 1,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B15",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Independence)",
+              "seed": 2,
+              "team": "ifhck"
+            },
+            {
+              "label": "CPFH (Honor)",
+              "seed": 1,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": 1,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Warhawks (Unity)",
+              "seed": 2,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Justice)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "AGH (Bravery)",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "New Heights (Dream)",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Gateway (Liberty)",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur (Bravery)",
+              "seed": 3,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Jersey Intensity (Justice)",
+              "seed": 3,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": 3,
+              "team": "rush-devils"
+            },
+            {
+              "label": "FHL (Dream)",
+              "seed": 3,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC CA (Loyalty )",
+              "seed": 3,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": 3,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt (Independence)",
+              "seed": 3,
+              "team": "centercourt"
+            },
+            {
+              "label": "Florida United (Honor)",
+              "seed": 3,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": null,
+              "team": "northeast-elite"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus (Honor)",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Independence)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Warhawks (Unity)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH (Honor)",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur (Bravery)",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC CA (Loyalty )",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Centercourt (Independence)",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity (Justice)",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "FHL (Dream)",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-29",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Florida United (Honor)",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:55",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rush Devils (Liberty)",
+              "seed": null,
+              "team": "rush-devils"
+            },
+            {
+              "label": "HTC CA (Loyalty )",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur (Bravery)",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Centercourt (Independence)",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL (Dream)",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Florida United (Honor)",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity (Justice)",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Relentless (Unity)",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:05",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Focus (Honor)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Gateway (Liberty)",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH (Honor)",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "AGH (Bravery)",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Justice)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "IFHCK (Independence)",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Dream)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "Warhawks (Unity)",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:25",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards (Loyalty )",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "AGH (Bravery)",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B43",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles (Liberty)",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Focus (Honor)",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B39",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway (Liberty)",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "CPFH (Honor)",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B42",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride (Loyalty )",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Freedom HKY (Justice)",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK (Independence)",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "BULL CITY (Bravery)",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City (Justice)",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "NorthEast Elite (Independence)",
+              "seed": null,
+              "team": "northeast-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 1",
+          "label": null,
+          "number": "B37",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks (Unity)",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Pinnacle (Unity)",
+              "seed": null,
+              "team": "pinnacle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-30",
+          "field": "Virginia Beach Regional Training Cente - Field 2",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New Heights (Dream)",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Rye FHA (Dream)",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        },
+        {
+          "place": 2,
+          "team": "focus"
+        },
+        {
+          "place": 3,
+          "team": "texas-pride"
+        },
+        {
+          "place": 4,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 5,
+          "team": "agh"
+        },
+        {
+          "place": 6,
+          "team": "wizards"
+        },
+        {
+          "place": 7,
+          "team": "cpfh"
+        },
+        {
+          "place": 8,
+          "team": "gateway"
+        },
+        {
+          "place": 9,
+          "team": "windy-city"
+        },
+        {
+          "place": 10,
+          "team": "northeast-elite"
+        },
+        {
+          "place": 11,
+          "team": "bull-city"
+        },
+        {
+          "place": 12,
+          "team": "ifhck"
+        },
+        {
+          "place": 13,
+          "team": "warhawks"
+        },
+        {
+          "place": 14,
+          "team": "pinnacle"
+        },
+        {
+          "place": 15,
+          "team": "new-heights"
+        },
+        {
+          "place": 16,
+          "team": "rye-fha"
+        },
+        {
+          "place": 17,
+          "team": "x-calibur"
+        },
+        {
+          "place": 18,
+          "team": "centercourt"
+        },
+        {
+          "place": 19,
+          "team": "htc-ca"
+        },
+        {
+          "place": 20,
+          "team": "rush-devils"
+        },
+        {
+          "place": 21,
+          "team": "jersey-intensity"
+        },
+        {
+          "place": 22,
+          "team": "relentless"
+        },
+        {
+          "place": 23,
+          "team": "fhl"
+        },
+        {
+          "place": 24,
+          "team": "florida-united"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Bravery",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "agh",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "bull-city",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "x-calibur",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Dream",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "new-heights",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "rye-fha",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Honor",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 3,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "cpfh",
+              "w": 2
+            },
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "focus",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "florida-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Independence",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 2,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "northeast-elite",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": -1,
+              "gf": 7,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "ifhck",
+              "w": 0
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "centercourt",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Justice",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 2,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 1,
+              "gd": 1,
+              "gf": 2,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "windy-city",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -3,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jersey-intensity",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Liberty",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 13,
+              "gf": 13,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "gateway",
+              "w": 1
+            },
+            {
+              "ga": 10,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "rush-devils",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Loyalty",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards",
+              "w": 1
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-ca",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Unity",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "pinnacle",
+              "w": 0
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "warhawks",
+              "w": 0
+            },
+            {
+              "ga": 2,
+              "gd": 0,
+              "gf": 2,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "relentless",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": "htc",
+          "key": "htc-ca",
+          "name": "HTC CA"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite",
+          "name": "NorthEast Elite"
+        },
+        {
+          "club": null,
+          "key": "pinnacle",
+          "name": "Pinnacle"
+        },
+        {
+          "club": null,
+          "key": "relentless",
+          "name": "Relentless"
+        },
+        {
+          "club": null,
+          "key": "rush-devils",
+          "name": "Rush Devils"
+        },
+        {
+          "club": null,
+          "key": "rye-fha",
+          "name": "Rye FHA"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        },
+        {
+          "club": null,
+          "key": "x-calibur",
+          "name": "X-Calibur"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-30",
+  "id": "ncc-2026",
+  "kind": "national-event",
+  "name": "2026 National Club Championship",
+  "next": {
+    "calendarId": "ncc-2027",
+    "href": null
+  },
+  "notes": [
+    "Twenty-four teams per division, qualified at the Regional Club Championships: pools on the first day, then crossovers and the bracket. The final places are USA Field Hockey’s."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260304162001089ec7f46b431e341",
+  "series": "ncc",
+  "sources": [
+    {
+      "quote": "2026 National Club Championship Jun 22 - 30, 2026 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260304162001089ec7f46b431e341",
+      "what": "TourneyMachine’s results for the 2026 National Club Championship"
+    },
+    {
+      "quote": "The 2026 NCC will take place at the Virginia Beach Regional Training Center in Virginia Beach, Va.",
+      "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc",
+      "what": "USA Field Hockey’s 2026 NCC page"
+    },
+    {
+      "quote": "First Place: WC Eagles Second Place: Texas Pride Third Place: AGH",
+      "url": "https://www.usafieldhockey.com/news/2026/june/25/WC-Eagles-Win-U-14-Gold-to-Kick-Off-2026-NCC",
+      "what": "USA Field Hockey’s report of the U-14 division, with its final places"
+    },
+    {
+      "quote": "First Place: WC Eagles Second Place: AGH Third Place: Next Level (PA) … 19. RUSH Devils 20. Aim … 24. SF Hawks",
+      "url": "https://www.usafieldhockey.com/news/2026/june/28/2026-NCC-Continues-WC-Eagles-are-U-16-Champions",
+      "what": "USA Field Hockey’s report of the U-16 division, with its final places"
+    },
+    {
+      "quote": "First Place: WC Eagles Second Place: Focus Third Place: Texas Pride … 19. HTC (CA) 20. Rush Devils",
+      "url": "https://www.usafieldhockey.com/news/2026/july/01/WC-Eagles-Claim-U-19-Gold-2026-NCC-Concludes",
+      "what": "USA Field Hockey’s report of the U-19 division, with its final places"
+    }
+  ],
+  "start": "2026-06-22",
+  "venue": "Virginia Beach Regional Training Center"
+}

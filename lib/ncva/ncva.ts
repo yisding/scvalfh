@@ -34,12 +34,18 @@
  * built in memory. No lib/data import (tests/data-boundary.test.ts) and no lib/sources import (build-only).
  */
 
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 
-import { validateData } from '../data-file';
-import { archiveSeason, seasonSpan } from '../sports/seasons';
-import { NCVA_EVENTS, ncvaFileMayBeAbsent, ncvaFileName, type NcvaEventInfo } from './events';
+import { validateData } from "../data-file";
+import { onWorker } from "../on-worker";
+import { archiveSeason, seasonSpan } from "../sports/seasons";
+import {
+  NCVA_EVENTS,
+  ncvaFileMayBeAbsent,
+  ncvaFileName,
+  type NcvaEventInfo,
+} from "./events";
 import {
   NcvaEventFileSchema,
   type NcvaAgeGroup,
@@ -52,11 +58,16 @@ import {
   type NcvaSite,
   type NcvaTeam,
   type NcvaTeamRow,
-} from './schema';
+} from "./schema";
 
-export type * from './schema';
-export { isScored, pacificDay } from './schema';
-export { NCVA_EVENTS, type NcvaEventInfo, type NcvaEventKey, type NcvaSeasonSlot } from './events';
+export type * from "./schema";
+export { isScored, pacificDay } from "./schema";
+export {
+  NCVA_EVENTS,
+  type NcvaEventInfo,
+  type NcvaEventKey,
+  type NcvaSeasonSlot,
+} from "./events";
 
 /** One registered event and its file, as the build reads it. */
 export interface NcvaEventEntry {
@@ -74,12 +85,16 @@ export function loadNcvaEvent(label: string, raw: unknown): NcvaEventFile {
 }
 
 /** The season's years of a registry entry, in the volleyball build. */
-export function ncvaSeasonOf(info: Pick<NcvaEventInfo, 'season'>): string {
-  return info.season === 'current' ? seasonSpan('volleyball') : archiveSeason('volleyball');
+export function ncvaSeasonOf(info: Pick<NcvaEventInfo, "season">): string {
+  return info.season === "current"
+    ? seasonSpan("volleyball")
+    : archiveSeason("volleyball");
 }
 
 /** The repo-relative path of a registry entry's file. */
-export function ncvaFilePath(info: Pick<NcvaEventInfo, 'key' | 'season'>): string {
+export function ncvaFilePath(
+  info: Pick<NcvaEventInfo, "key" | "season">,
+): string {
   return `data/volleyball/${ncvaFileName(info.key, ncvaSeasonOf(info))}`;
 }
 
@@ -96,20 +111,28 @@ export function readNcvaEvents(root: string): NcvaEventEntry[] {
     new Error(
       `lib/ncva/ncva.ts: cannot read ${rel} (${why}). An NCVA event file is read at build time only, from the project folder: a page must not be rendered on a request (lib/ncva/ncva.ts).`,
     );
-  if (!existsSync(path.join(root, 'data', 'volleyball'))) throw unreadable('data/volleyball/', `no such folder under ${root}`);
+  if (!existsSync(path.join(root, "data", "volleyball")))
+    throw unreadable("data/volleyball/", `no such folder under ${root}`);
   return NCVA_EVENTS.flatMap((info) => {
     const season = ncvaSeasonOf(info);
     const rel = ncvaFilePath(info);
-    if (ncvaFileMayBeAbsent(info) && !existsSync(path.join(root, rel))) return [];
+    if (ncvaFileMayBeAbsent(info) && !existsSync(path.join(root, rel)))
+      return [];
     let text: string;
     try {
-      text = readFileSync(path.join(root, rel), 'utf8');
+      text = readFileSync(path.join(root, rel), "utf8");
     } catch (err) {
       throw unreadable(rel, (err as Error).message);
     }
     const file = loadNcvaEvent(rel, JSON.parse(text) as unknown);
-    if (file.key !== info.key || file.season !== season || file.event.id !== info.eventId) {
-      throw new Error(`lib/ncva/ncva.ts: ${rel} is ${file.key} ${file.season} (event ${file.event.id}), the registry says ${info.key} ${season} (event ${info.eventId})`);
+    if (
+      file.key !== info.key ||
+      file.season !== season ||
+      file.event.id !== info.eventId
+    ) {
+      throw new Error(
+        `lib/ncva/ncva.ts: ${rel} is ${file.key} ${file.season} (event ${file.event.id}), the registry says ${info.key} ${season} (event ${info.eventId})`,
+      );
     }
     return [{ info, season, fileName: path.basename(rel), file }];
   });
@@ -123,7 +146,7 @@ let cached: readonly NcvaEventEntry[] | null = null;
  * `generateStaticParams`, never at a module's top level).
  */
 export function ncvaEvents(): readonly NcvaEventEntry[] {
-  if (process.env.SCVAL_SPORT === 'volleyball') {
+  if (process.env.SCVAL_SPORT === "volleyball") {
     if (onWorker()) return [];
     cached ??= readNcvaEvents(process.cwd());
     return cached;
@@ -131,16 +154,11 @@ export function ncvaEvents(): readonly NcvaEventEntry[] {
   return [];
 }
 
-/**
- * Whether this is the Cloudflare Worker, which has no project folder and renders no event page (the header): workerd
- * gives `navigator.userAgent` 'Cloudflare-Workers'; Node, where the build prerenders, gives 'Node.js/…'.
- */
-export function onWorker(): boolean {
-  return typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
-}
-
 /** One event's file for a key and a season's years, or undefined. */
-export function ncvaEventFile(key: string, season: string): NcvaEventEntry | undefined {
+export function ncvaEventFile(
+  key: string,
+  season: string,
+): NcvaEventEntry | undefined {
   return ncvaEvents().find((e) => e.info.key === key && e.season === season);
 }
 
@@ -157,17 +175,27 @@ export interface NcvaEventIndex {
   /** A team, and the row, by a row id (as a match names it). */
   teamOfRow: ReadonlyMap<number, { team: NcvaTeam; row: NcvaTeamRow }>;
   /** A match's round, group and age group: its pool's (the schema holds the chain whole). */
-  chainOf(match: Pick<NcvaMatch, 'poolId'>): { pool: NcvaPool; group: NcvaGroup; round: NcvaRound; ageGroup: NcvaAgeGroup };
+  chainOf(match: Pick<NcvaMatch, "poolId">): {
+    pool: NcvaPool;
+    group: NcvaGroup;
+    round: NcvaRound;
+    ageGroup: NcvaAgeGroup;
+  };
 }
 
 /** Index a file (validated: every lookup the chain makes exists). */
 export function indexNcvaEvent(file: NcvaEventFile): NcvaEventIndex {
-  const byId = <T extends { id: number }>(rows: readonly T[]) => new Map(rows.map((r) => [r.id, r]));
+  const byId = <T extends { id: number }>(rows: readonly T[]) =>
+    new Map(rows.map((r) => [r.id, r]));
   const ageGroup = byId(file.ageGroups);
   const round = byId(file.rounds);
   const group = byId(file.groups);
   const pool = byId(file.pools);
-  const teamOfRow = new Map(file.teams.flatMap((team) => team.rows.map((row) => [row.id, { team, row }] as const)));
+  const teamOfRow = new Map(
+    file.teams.flatMap((team) =>
+      team.rows.map((row) => [row.id, { team, row }] as const),
+    ),
+  );
   return {
     ageGroup,
     round,
@@ -181,7 +209,14 @@ export function indexNcvaEvent(file: NcvaEventFile): NcvaEventIndex {
       const p = pool.get(match.poolId)!;
       const g = group.get(p.groupId)!;
       const r = round.get(g.roundId)!;
-      return { pool: p, group: g, round: r, ageGroup: ageGroup.get(r.ageGroupId)! };
+      return {
+        pool: p,
+        group: g,
+        round: r,
+        ageGroup: ageGroup.get(r.ageGroupId)!,
+      };
     },
   };
 }
+
+export { onWorker };
