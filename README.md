@@ -2390,7 +2390,7 @@ so none is shown for a player with no school. The names come from the kept copy,
 `lib/players/league-rosters.ts` reads at build time (as the event files are read: never imported, nothing of it in the
 Worker) and finds by the team's row ids; a high school comes only from a tie, never from a name matched on the page.
 For that the roster fetch now also keeps the age groups an event file keeps that hold no high school player (the 2026
-league's 18s, with `classYears: []`, never compared) and names, on the row it reads, the other row of a team entered
+league's 18s, compared since the same day on the classes of 2027 and 2028, the players who played up on them) and names, on the row it reads, the other row of a team entered
 under two codes (`sameRoster`). The weekly roster check's commit therefore changes those pages; its gate is the suite,
 which renders every team page's roster (`tests/ui/club-team-roster.test.ts`). A team whose club has no record still has
 no page, so its roster is shown nowhere.
@@ -3498,7 +3498,10 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   by 2026-12-12, up from 42 of 594 on 2026-11-27, and three more are carried forward, above). A roster gives a name and a jersey only (the jersey is kept since 2026-12-13, for the team's page; never compared), so a team carries the classes its age group admits
   (`classYears`: USA Volleyball's July 1 age definition and California's September 1 school cutoff make a 16s team of
   the 2026 league the classes of 2027 and 2028), and a row is compared on those; a player playing up on an older team
-  is never matched. Where both leagues list a player at different clubs, the 2027 league's club is the one compared
+  is not matched, except on the 2026 league's 18s: their own classes (2025 and 2026) have graduated, so a player of
+  theirs still in high school played up, and they are compared on the classes of 2027 and 2028 (owner's decision,
+  2026-12-13: 17 varsity rows newly match, at Panda 18-1, ENCORE 18 Navy, Academy West 18 HP-1, Tropical Touch's 18s
+  and others, and 2 more under another form of the name). Where both leagues list a player at different clubs, the 2027 league's club is the one compared
   (`clubSeason`). 63 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
   NCVC (Grass Valley) is not Morgan Hill's North Coast. AES (Advanced Event Systems), which also holds NorCal teams'
   rosters at national events, disallows this crawler by name in its robots.txt and was not read.

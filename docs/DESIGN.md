@@ -6682,8 +6682,10 @@ league's rosters, which was "never rendered", is now read by the build.
   club season the copy's league is for (`leagues[].clubSeason`). A team in two events of a season has the union.
 - **What the fetch keeps for the pages** (changed with this decision). It kept only the age groups that can hold a
   player in high school this season; it now also keeps any age group the league's event file keeps
-  (`lib/ncva/events.ts` `ages`, by the event's id), with no class (`classYears: []`), so no row of it is ever
-  compared with a high school row: the 2026 league's 18s, 53 teams, 52 listing players, 618 players. And the row that
+  (`lib/ncva/events.ts` `ages`, by the event's id): the 2026 league's 18s, 53 teams, 52 listing players, 618
+  players. They were kept with no class (`classYears: []`), never compared; later the same day (owner's decision)
+  they took the classes of 2027 and 2028, the players who played up on them, since their own classes have
+  graduated (README, "Club rosters in the other sports"). And the row that
   is read for a team entered under two codes names the other row (`sameRoster`), so the second code's page finds the
   one roster (Danville 13 Mikey, row 258110). The 53 rosters were read on 2026-12-13 and added to the read of
   2026-12-12; nothing else of the copy changed.

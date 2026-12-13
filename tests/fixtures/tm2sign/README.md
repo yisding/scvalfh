@@ -82,14 +82,15 @@ in each, DATA-SOURCES §1.18), so sets four and five are tested on an edited cop
 `roster-fetch-upstream.json` and `roster-fetch-expected.json` are not captures: no team, club or person in them
 is real. `tests/fetch-club-rosters-ncva.test.ts` drives `scripts/fetch-club-rosters-ncva.mjs` with them and
 holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `HttpClient` (2026-12-06), as changed
-on 2026-12-13, when the fetch began to keep the 2026 league's 18s for their teams' pages (below).
+on 2026-12-13, when the fetch began to keep the 2026 league's 18s for their teams' pages (below), and again that
+day, when those 18s began to be compared on the classes of 2027 and 2028, the players who played up on them.
 
 - `roster-fetch-upstream.json`: `clock` (the time the run is stamped with), `previous` (the file the run starts
   from: its `clubSlugs`, which are carried over) and `responses` (an address → the body TM2Sign would answer).
   Nine addresses, in the source's shapes: the unpaged team list of 2136, ten rows in the real key set and out of
   id order (three kept NC teams, 9001, 9003 and 9009; 9002 with no region, of a club that has NC teams, kept;
   9007, a second row of 9001's `club_team_id`, read once; 9004 of another region; 9005 an 18s of the 2026
-  league, kept with no class since 2026-12-13; 9006 with no code; 9008 with an empty region, of a club with no NC
+  league, kept since 2026-12-13, on the classes of 2027 and 2028; 9006 with no code; 9008 with an empty region, of a club with no NC
   team; 9010 a boys' code); those five teams' rosters (a name with spaces to trim, a blank row, a null first name, a `staff` entry, an empty
   roster and one of staff only, its `players` an empty list; the old script was run while that answer had no
   `players` key, which it read as an empty team, and the moved fetch refuses such an answer as not a roster); the

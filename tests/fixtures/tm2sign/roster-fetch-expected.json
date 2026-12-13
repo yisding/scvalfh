@@ -4,8 +4,8 @@
  "season": "26-27",
  "notes": [
   "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Rendered since 2026-12-13 (owner decision): a team's season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.",
-  "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is never matched.",
-  "Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team's page; never compared). Not kept: staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s hold no such player either: they are kept for their teams' pages with no class (classYears []), and are never compared.",
+  "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is not matched, except on a team whose own classes have all graduated, which is compared on the two classes after them (below).",
+  "Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team's page; never compared). Not kept: staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).",
   "2026 NCVA Girls Power League (the 2025-26 club season): 5 teams read on 2026-12-06, 3 listing players.",
   "2027 NCVA Girls Power League (the 2026-27 club season): 2 teams read on 2026-12-06, 1 listing players."
  ],
@@ -116,7 +116,10 @@
    "clubId": "Near Club",
    "clubName": "Near Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/9005/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [

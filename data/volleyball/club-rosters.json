@@ -4,8 +4,8 @@
  "season": "26-27",
  "notes": [
   "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Rendered since 2026-12-13 (owner decision): a team's season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.",
-  "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is never matched.",
-  "Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team's page; never compared). Not kept: staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s hold no such player either: they are kept for their teams' pages with no class (classYears []), and are never compared.",
+  "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is not matched, except on a team whose own classes have all graduated, which is compared on the two classes after them (below).",
+  "Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team's page; never compared). Not kept: staff, and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league's 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).",
   "2026 NCVA Girls Power League (the 2025-26 club season): 591 teams read on 2026-12-12, 579 listing players; 588 kept (three second rows in the 18/17 League division, which read empty, are left out as the fetch's rule now leaves them unread). Its 18s, 53 teams, were read on 2026-12-13 for their teams' pages (52 listing players), when the fetch began to keep them, and added to the read of 2026-12-12; the next read writes this line again. Each player's jersey number was added on 2026-12-13 from the rosters as they stood that day, by name, to the players of this file's two leagues; the next read writes this line again.",
   "2027 NCVA Girls Power League (the 2026-27 club season): 600 teams read on 2026-12-12, 81 listing players.",
   "Carried forward (owner decision, 2026-12-12: keep what we know while clubs empty their rosters for a new season): 3 teams whose source no longer lists the players an earlier read did keep those players, marked carriedForward (3 whose page now lists nobody, 0 no longer in the league's team list); a later read that lists players replaces them."
@@ -62057,7 +62057,10 @@
    "clubId": "Absolute Volleyball Club",
    "clubName": "Absolute Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254582/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62167,7 +62170,10 @@
    "clubId": "NorCal Volleyball Club",
    "clubName": "NorCal Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254583/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62285,7 +62291,10 @@
    "clubId": "OMNI",
    "clubName": "OMNI",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254585/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62387,7 +62396,10 @@
    "clubId": "UNION VOLLEYBALL ACADEMY",
    "clubName": "UNION VOLLEYBALL ACADEMY",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254589/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62497,7 +62509,10 @@
    "clubId": "Mountain View Volleyball Club",
    "clubName": "Mountain View Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254593/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62607,7 +62622,10 @@
    "clubId": "Absolute Volleyball Club",
    "clubName": "Absolute Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254597/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62733,7 +62751,10 @@
    "clubId": "Academy of Volleyball",
    "clubName": "Academy of Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254598/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62843,7 +62864,10 @@
    "clubId": "Red Rock Volleyball Club",
    "clubName": "Red Rock Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254599/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -62961,7 +62985,10 @@
    "clubId": "SF Elite VBC",
    "clubName": "SF Elite VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254602/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63071,7 +63098,10 @@
    "clubId": "RAGE VBC",
    "clubName": "RAGE VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254603/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63205,7 +63235,10 @@
    "clubId": "City Beach Volleyball Club",
    "clubName": "City Beach Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254605/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63323,7 +63356,10 @@
    "clubId": "Red Rock Volleyball Club",
    "clubName": "Red Rock Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254608/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63449,7 +63485,10 @@
    "clubId": "Mountain View Volleyball Club",
    "clubName": "Mountain View Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254611/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63567,7 +63606,10 @@
    "clubId": "Vision",
    "clubName": "Vision",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254614/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63677,7 +63719,10 @@
    "clubId": "Sac Performance Volleyball Club",
    "clubName": "Sac Performance Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254615/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63787,7 +63832,10 @@
    "clubId": "Panda Volleyball Club",
    "clubName": "Panda Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254617/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -63913,7 +63961,10 @@
    "clubId": "UNION VOLLEYBALL ACADEMY",
    "clubName": "UNION VOLLEYBALL ACADEMY",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254618/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64031,7 +64082,10 @@
    "clubId": "Slainte VBC",
    "clubName": "Slainte VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254623/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64133,7 +64187,10 @@
    "clubId": "Sand City Volleyball Club",
    "clubName": "Sand City Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254624/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64251,7 +64308,10 @@
    "clubId": "Pulse Volleyball Club",
    "clubName": "Pulse Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254627/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64345,7 +64405,10 @@
    "clubId": "OMNI",
    "clubName": "OMNI",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254630/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64463,7 +64526,10 @@
    "clubId": "Tstreet Sierra Nevada",
    "clubName": "Tstreet Sierra Nevada",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254632/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64565,7 +64631,10 @@
    "clubId": "Delta Valley VBC",
    "clubName": "Delta Valley VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254634/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64667,7 +64736,10 @@
    "clubId": "Academy of Volleyball",
    "clubName": "Academy of Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254635/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64889,7 +64961,10 @@
    "clubId": "SF TREMORS",
    "clubName": "SF TREMORS",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254638/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -64991,7 +65066,10 @@
    "clubId": "Infinite Training Volleyball Club",
    "clubName": "Infinite Training Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254641/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65093,7 +65171,10 @@
    "clubId": "Core VBC",
    "clubName": "Core VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254644/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65203,7 +65284,10 @@
    "clubId": "ENCORE Volleyball Club",
    "clubName": "ENCORE Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254648/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65305,7 +65389,10 @@
    "clubId": "NorCal Volleyball Club",
    "clubName": "NorCal Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254651/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65431,7 +65518,10 @@
    "clubId": "MARIN",
    "clubName": "MARIN",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254654/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65541,7 +65631,10 @@
    "clubId": "Tropical Touch VBC",
    "clubName": "Tropical Touch VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254658/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65643,7 +65736,10 @@
    "clubId": "Aftershock Volleyball",
    "clubName": "Aftershock Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254660/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65753,7 +65849,10 @@
    "clubId": "Golden State Volleyball Club",
    "clubName": "Golden State Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254661/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -65855,7 +65954,10 @@
    "clubId": "Lakas Volleyball Club",
    "clubName": "Lakas Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254668/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66101,7 +66203,10 @@
    "clubId": "Diablo Valley Volleyball Club",
    "clubName": "Diablo Valley Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254678/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66235,7 +66340,10 @@
    "clubId": "IMUA Volleyball Club",
    "clubName": "IMUA Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254681/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66337,7 +66445,10 @@
    "clubId": "Above The Net VBC",
    "clubName": "Above The Net VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254682/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66439,7 +66550,10 @@
    "clubId": "Tstreet Sierra Nevada",
    "clubName": "Tstreet Sierra Nevada",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254683/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66549,7 +66663,10 @@
    "clubId": "Sand City Volleyball Club",
    "clubName": "Sand City Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254691/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66659,7 +66776,10 @@
    "clubId": "Never Say Die Volleyball Club",
    "clubName": "Never Say Die Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254692/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66753,7 +66873,10 @@
    "clubId": "Core VBC",
    "clubName": "Core VBC",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254695/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": []
@@ -66766,7 +66889,10 @@
    "clubId": "Manteca Flight",
    "clubName": "Manteca Flight",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254696/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66852,7 +66978,10 @@
    "clubId": "Bay Area Eagles",
    "clubName": "Bay Area Eagles",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254698/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -66922,7 +67051,10 @@
    "clubId": "MARIN",
    "clubName": "MARIN",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254701/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -67032,7 +67164,10 @@
    "clubId": "Northern Nevada Juniors Volleyball Club",
    "clubName": "Northern Nevada Juniors Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254702/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -67134,7 +67269,10 @@
    "clubId": "Kalani Volleyball",
    "clubName": "Kalani Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254704/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -67244,7 +67382,10 @@
    "clubId": "COV Team FB",
    "clubName": "COV Team FB",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254705/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -67354,7 +67495,10 @@
    "clubId": "East Bay Strike",
    "clubName": "East Bay Strike",
    "url": "https://tm2sign.com/api/public/scheduler-teams/254706/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -70443,7 +70587,10 @@
    "clubId": "Sand Santa Cruz Volleyball",
    "clubName": "Sand Santa Cruz Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/265226/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -70553,7 +70700,10 @@
    "clubId": "SF Juniors Volleyball",
    "clubName": "SF Juniors Volleyball",
    "url": "https://tm2sign.com/api/public/scheduler-teams/265227/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -70671,7 +70821,10 @@
    "clubId": "Enspire Volleyball Club",
    "clubName": "Enspire Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/265228/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -70757,7 +70910,10 @@
    "clubId": "MANGO TIDE",
    "clubName": "MANGO TIDE",
    "url": "https://tm2sign.com/api/public/scheduler-teams/265229/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [
@@ -70867,7 +71023,10 @@
    "clubId": "Spark Volleyball Club",
    "clubName": "Spark Volleyball Club",
    "url": "https://tm2sign.com/api/public/scheduler-teams/265230/roster",
-   "classYears": [],
+   "classYears": [
+    2027,
+    2028
+   ],
    "hidden": 0,
    "tooYoung": 0,
    "players": [

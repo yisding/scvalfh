@@ -4433,7 +4433,9 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   7,872 players. Since 2026-12-13 the copy is also what a club team's season page lists its roster from (DESIGN §43,
   the owner's decision), so the fetch keeps every age group an event file keeps: the 2026 league's 18s were read that
   day under a generic client name (one team list and 53 rosters, 1.2 s apart, no 403 or 429; 52 list players, 618
-  players) and added with no class (`classYears: []`, never compared): 1,241 teams, 8,490 players. The twelve rows of
+  players) and added with no class (`classYears: []`, never compared): 1,241 teams, 8,490 players. Later that day
+  (owner's decision) those 18s took the classes of 2027 and 2028: their own classes have graduated, and 19 of their
+  players were found on this season's or last season's high school rosters in those classes, playing up. The twelve rows of
   the 2026 league with no USAV code are still not read: three probed that day answered an empty roster. The same
   day the copy began to keep each player's jersey number (`uniform_number`, kept as `number`; DESIGN §43.5): the
   712 rosters that list players were read again under a generic client name (1.2 s apart, no 403 or 429) and
