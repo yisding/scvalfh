@@ -7127,7 +7127,9 @@ and replaces README's "Players on club rosters alone are not people here" for vo
 - **What the pages read**: `data/volleyball/club-player-index.json`, written by `pnpm build-players`
   (`lib/players/club-player-index-build.ts`), read at build time by `lib/players/club-player-index.ts` (never imported,
   nothing of it on the Worker): a roster's address and a name key → the person; per person with something to show,
-  her school as a tuple, her commitment and her pages.
+  her school as a tuple, her commitment, her class as her pages give it and her pages. The roster's "High school:"
+  line ends with her class ("Class of 2028") where her pages give one: no school roster of this site lists her to
+  give her grade (the owner's ask of 2026-12-14).
 
 ### 47.3 The research (2026-12-14)
 

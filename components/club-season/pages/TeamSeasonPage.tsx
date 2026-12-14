@@ -100,6 +100,12 @@ function PageSchoolLine({ school }: { school: TeamRowSchoolView }) {
           {school.place ? <span className="text-ink-3"> ({school.place})</span> : null}
         </span>
       )}
+      {school.classOf !== null ? (
+        <>
+          {' '}
+          <span className="text-ink-3">Class of {school.classOf}</span>
+        </>
+      ) : null}
     </span>
   );
 }

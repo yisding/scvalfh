@@ -15,7 +15,7 @@ import type { SportId } from '../sports/current';
 export { CLUB_PLAYER_INDEX_PATH };
 
 export const CLUB_PLAYER_INDEX_NOTES = [
-  'What a club team\'s season page shows of a club person (a player of a club\'s league roster on no school\'s list of this site; lib/players/club-people.ts): her high school as her own pages give it (data/volleyball/club-people.json), the college her own page says she has committed to, and her own recruiting pages (data/player-accounts.json). Written by pnpm build-players from the registry; never edited by hand.',
+  'What a club team\'s season page shows of a club person (a player of a club\'s league roster on no school\'s list of this site; lib/players/club-people.ts): her high school as her own pages give it (data/volleyball/club-people.json), the college her own page says she has committed to, her class as her pages give it (data/players.json `classOf`), and her own recruiting pages (data/player-accounts.json). Written by pnpm build-players from the registry; never edited by hand.',
   '`rows` finds her by a league roster\'s address and her name\'s nameKey on it. A person with nothing to show is not listed.',
 ];
 
@@ -41,6 +41,7 @@ export function buildClubPlayerIndex(
     shown[p.id] = {
       school: school === null ? null : [school.name, school.city, school.state, school.team],
       commitment,
+      classOf: p.classOf ?? null,
       accounts: pages.map((a) => [a.platform, a.url]),
     };
     for (const s of p.stints) {
