@@ -11,11 +11,17 @@
  *               site covers. A covered school's player who is on its varsity roster or JV list is no club person: her
  *               club tie is filed in data/volleyball/clubs.json instead, and her row shows the club. So a `team` here is
  *               a school she attends whose lists this season do not name her (a freshman team, a school she has just
- *               joined). null when her pages name no high school (a middle school is none).
+ *               joined), or one she has just graduated from (a senior of last season whose roster this site does not
+ *               keep). null when her pages name no high school (a middle school is none).
  *   commitment  the college her own page says she has committed to, in its words, and the page; null for none.
  *   alsoOn      league-roster rows of another club that are hers too: a page of hers names both clubs.
  *   sources     the pages the school (and the commitment) rest on, each with what it states, as a club tie's sources
- *               are kept (lib/players/clubs-schema.ts). Never rendered.
+ *               are kept (lib/players/clubs-schema.ts). Never rendered. Her recruiting pages, or her career page on her
+ *               school's MaxPreps roster (`maxpreps`): a senior who has graduated is on no list of this season, and the
+ *               roster she was on says her school and her class (owner decision, 2026-12-14: Lowell's Isabel Qiu, a
+ *               2026 senior on SF Tremors' 2025-26 17s). A MaxPreps page's class is a class year of hers as her
+ *               recruiting pages' are (lib/players/registry-file.ts `readClubPeople`); it is no account of hers unless
+ *               it is claimed (data/player-accounts.json).
  *   confidence  high: a page that names her club or her club team names the school; medium: the school rests on a
  *               page of her name and her roster's class that names no club, in the club's area (README, "Club players'
  *               high schools").
@@ -32,8 +38,11 @@ import { calendarDateKey, httpsUrl, playerId, slugId } from '../schema-primitive
 
 const text = z.string().trim().min(1);
 
-/** Where a fact about a club person was read: her own recruiting page on one of these. */
-export const CLUB_PLAYER_SOURCE_KINDS = ['sportsrecruits', 'hudl', 'prepdig'] as const;
+/** Where a fact about a club person was read: her own recruiting page on one of these, or her MaxPreps career page. */
+export const CLUB_PLAYER_SOURCE_KINDS = ['sportsrecruits', 'hudl', 'prepdig', 'maxpreps'] as const;
+
+/** A MaxPreps career page: a school's roster names the player there, with her class. */
+const MAXPREPS_CAREER_PAGE = /^https:\/\/www\.maxpreps\.com\/[a-z]{2}\/[^?#]+\/athletes\/[^/?#]+\/\?careerid=[a-z0-9]+$/;
 
 export const ClubPlayerSourceSchema = z.strictObject({
   url: httpsUrl,
@@ -46,7 +55,7 @@ export const ClubPlayerSourceSchema = z.strictObject({
   statedClassYear: z.number().int().min(2020).max(2040).nullable(),
   /** The club the page names, as it names it; null when it names none. */
   statedClub: text.nullable(),
-});
+}).refine((s) => s.kind !== 'maxpreps' || MAXPREPS_CAREER_PAGE.test(s.url), { message: 'a maxpreps source is a MaxPreps career page', path: ['url'] });
 export type ClubPlayerSource = z.infer<typeof ClubPlayerSourceSchema>;
 
 export const ClubPlayerSchoolSchema = z.strictObject({

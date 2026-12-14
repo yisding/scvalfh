@@ -90,6 +90,7 @@ import { z } from 'zod';
 import { slugId } from '../schema-primitives';
 import { LOCAL_REGIONS, pageBeneath, type ClubRegion, type ClubsView } from './clubs-schema';
 import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
+import { classesOfDivision } from './club-people';
 import { givenForms } from './nicknames';
 import { rosterTeamId } from './tm2-roster-address';
 
@@ -522,6 +523,15 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // Saint Francis (Mountain View), class of 2028; Red Rock's 2025-26 roster as Genevieve: her NCSA and Hudl pages, filed
   // under her on the school's list, spell her Genevieve Casamento, and the Hudl page lists her Red Rock team.
   ['Vivi Casamento', 'Genevieve Casamento'],
+  // San Mateo, class of 2028; UVA 16 Matt (2025-26) as Luella LaRochelle, the first half of her surname: her Hudl profile
+  // names that team and San Mateo's varsity, and her claimed Prep Dig page San Mateo (the owner's word, 2026-12-14).
+  ['Luella Larochelle-Tran', 'Luella LaRochelle'],
+  // Burlingame, class of 2028; Academy North 16 National (2025-26) as Catarina Brione de Oliveira, her surname whole:
+  // her own pages name Burlingame and the class of 2028 (2026-12-14, after Luella Larochelle-Tran).
+  ['Catarina Brione', 'Catarina Brione de Oliveira'],
+  // Westmont, class of 2027; Red Rock 17 Eric (2025-26) as Kai Oberhofer: her MaxPreps career (2u1npetfc0t) names her
+  // Kai on the 2025-26 stat sheet and Lena on the 2026-27 roster (2026-12-14, the past rosters' read).
+  ['Lena Oberhofer', 'Kai Oberhofer'],
 ];
 
 /** "Delaney Kumer": the roster's two fields as one name. */
@@ -757,7 +767,16 @@ export function compareClubRosters(
         : null;
   const agrees = (h: RosterHit, classYear: number): boolean => {
     if (teamTier(h.team) === 'class-year' && h.player.gradYear !== null) return h.player.gradYear === classYear;
-    if (h.team.classYears !== undefined) return h.team.classYears.includes(classYear);
+    if (h.team.classYears !== undefined) {
+      if (h.team.classYears.includes(classYear)) return true;
+      // A TM2Sign team's age group also admits a player playing up on it, as USA Volleyball allows: up to two classes
+      // younger than the age group's own (lib/players/club-people.ts `classesOfDivision`, the rule club people and
+      // the club lists are read by). Never an older one: a player may not play down. The owner's decision of
+      // 2026-12-14 (Washington's Samira Zamora Espinoza, class of 2028, on SF Tremors' 2025-26 17s).
+      const season = clubSeasonOf(file, h.team);
+      const admits = season === null ? null : classesOfDivision(season, h.team.division);
+      return admits !== null && h.team.classYears.length > 0 && classYear > Math.max(...h.team.classYears) && classYear <= admits.last;
+    }
     const years = birthYearsOf(h);
     return years !== null && birthYearsAdmit(years, classYear);
   };
