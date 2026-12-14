@@ -21,9 +21,10 @@ export function clientAssetsDir(): string | null {
 /** The `/_next/static/….js` URLs a page loads first, in the order it names them. */
 export function pageScripts(html: string): string[] {
   const urls = new Set<string>();
-  for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
-    if (tag.startsWith('<link') && !/\brel="modulepreload"/.test(tag)) continue;
-    const url = /\b(?:src|href)="(\/_next\/static\/[^"?#]+\.js)"/.exec(tag)?.[1];
+  // Tag and attribute names in any case, as HTML reads them.
+  for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+    if (/^<link/i.test(tag) && !/\brel="modulepreload"/i.test(tag)) continue;
+    const url = /\b(?:src|href)="(\/_next\/static\/[^"?#]+\.js)"/i.exec(tag)?.[1];
     if (url) urls.add(url);
   }
   return [...urls];

@@ -18,15 +18,21 @@ const write = (rel: string, text: string) => {
 };
 
 describe('pageScripts', () => {
-  it('reads module scripts and modulepreload links, each once, and nothing else', () => {
+  it('reads module scripts and modulepreload links in any case, each once, and nothing else', () => {
     const html =
       '<link rel="modulepreload" fetchPriority="low" href="/_next/static/chunks/A.js" crossorigin=""/>' +
       '<link rel="stylesheet" href="/_next/static/css/x.css"/>' +
       '<link rel="preload" as="script" href="/_next/static/chunks/Lazy.js"/>' +
       '<script src="/_next/static/chunks/B.js" type="module" async=""></script>' +
       '<script type="module" src="/_next/static/chunks/A.js" id="_R_" async=""></script>' +
-      '<script>self.x=1</script><script src="https://example.com/x.js"></script>';
-    expect(pageScripts(html)).toEqual(['/_next/static/chunks/A.js', '/_next/static/chunks/B.js']);
+      '<script>self.x=1</script><script src="https://example.com/x.js"></script>' +
+      '<SCRIPT SRC="/_next/static/chunks/Upper.js" type="module"></SCRIPT><LINK REL="modulepreload" HREF="/_next/static/chunks/UpperLink.js"/>';
+    expect(pageScripts(html)).toEqual([
+      '/_next/static/chunks/A.js',
+      '/_next/static/chunks/B.js',
+      '/_next/static/chunks/Upper.js',
+      '/_next/static/chunks/UpperLink.js',
+    ]);
   });
 });
 
