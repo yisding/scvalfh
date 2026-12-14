@@ -1733,7 +1733,7 @@ tests and green on its own:
      owner to confirm. Decision (mine, as reviewer of the plan): a pushed commit is the deploy and starts no ci run, so
      the build ci would have run is run before the push. Still not gated: the Worker build, the smoke test and axe; a
      failed deploy shows as the Workers Builds check on the commit (README).
-   - One bound, `SUITE_TIMEOUT` (25 minutes; ci's gates job has 20), for both suite runs, and `BUILD_TIMEOUT` (20
+   - One bound, `SUITE_TIMEOUT` (25 minutes; ci's test job has 20), for both suite runs, and `BUILD_TIMEOUT` (20
      minutes) for the build, each set once in the workflow; the step and job timeouts fit two gates, and a test ties
      them together. Item 2b's `update-data-sport.yml` keeps its own 10-minute bound (not touched here).
    - Every log printed to the run's log is between `::stop-commands::<token>` and `::<token>::` (a random token each
