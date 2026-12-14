@@ -89,7 +89,7 @@ function SchoolLine({ row }: { row: TeamPlayerView }) {
 function PageSchoolLine({ school }: { school: TeamRowSchoolView }) {
   return (
     <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
-      <span className="text-ink-3">High school:</span>
+      <span className="text-ink-3">High school:</span>{' '}
       {school.href !== null && school.slug !== null ? (
         <Link href={school.href} prefetch={false} className={SCHOOL_LINK}>
           <TeamMonogram team={{ name: school.name, slug: school.slug }} size={24} /> <span>{school.name}</span>
