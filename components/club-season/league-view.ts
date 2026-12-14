@@ -28,6 +28,7 @@ import { leagueRosters, rosterOfRows, type LeagueRosters } from '../../lib/playe
 import { clubPlayerIndex, type ClubPlayerIndex, type ClubPersonView } from '../../lib/players/club-player-index';
 import type { ProfilePlatform } from '../../lib/players/rosters-schema';
 import { nameKey } from '../../lib/players/name-compare';
+import { nicknameInQuotes } from '../../lib/players/name-display';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { dateWithYear, gradeWord, longDate, monthDay, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
 import {
@@ -650,7 +651,10 @@ export interface TeamCommitView {
 /** One line of a team's roster: a player the league roster names, or a tracked player whose club link cites the team. */
 export interface TeamRosterRowView {
   key: string;
-  /** A tracked player's name as her high school roster spells it; any other player's as the league roster does. */
+  /**
+   * A tracked player's name as the site shows it everywhere (her high school roster's, with the nickname most
+   * sources use: MergedPlayer.shownName); any other player's as the league roster spells it, a nickname in quotes.
+   */
   name: string;
   /**
    * Her jersey number on the league roster ('7'); null where the copy has none for her, and for a tracked player the
@@ -858,7 +862,7 @@ function trackedPlayers(
         commitment: commitView(playerCommitLine(t.a.teamSlug, t.a.playerId)),
         row: {
           key: `${t.jv ? 'jv-' : ''}${t.a.teamSlug}-${t.a.playerId}`,
-          name: p.fullName,
+          name: p.shownName,
           school: { name: schoolName(t.a.teamSlug), href: `/teams/${t.a.teamSlug}#${anchor}`, slug: t.a.teamSlug },
           facts: [
             t.jv ? 'JV' : null,
@@ -944,7 +948,8 @@ export function seasonRoster(
           number: p.number,
           row: {
             key: `roster-${i}`,
-            name: p.name,
+            // A nickname the roster types in quotes, in the site's parentheses (lib/players/name-display.ts).
+            name: nicknameInQuotes(p.name),
             player: null,
             commitment: college === null ? null : { label: 'Committed', srLabel: 'college commitment', college: { name: college, href: null }, sport: null },
             profiles: profileLinks(pages.map((a) => ({ platform: a.platform as ProfilePlatform, url: a.url, classOf: null, note: null }))),

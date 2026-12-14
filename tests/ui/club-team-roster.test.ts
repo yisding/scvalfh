@@ -29,6 +29,7 @@
  * Structural: no count of the files is pinned.
  */
 import { createElement } from 'react';
+import { nicknameInQuotes } from '../../lib/players/name-display';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../home-build';
@@ -135,10 +136,10 @@ describe('a club team’s roster in the volleyball build', () => {
       const tracked = roster.rows.filter((r) => r.player !== null);
       expect(tracked.map((r) => r.player!.key).sort(), p.path).toEqual(players.map((x) => x.key).sort());
       expect(roster.withSchool, p.path).toBe(players.length);
-      // The plain rows are roster rows, each a name the roster has, in no more copies than the roster has it.
+      // The plain rows are roster rows, each a name the roster has (a nickname in quotes), in no more copies than the roster has it.
       const plain = roster.rows.filter((r) => r.player === null).map((r) => r.name);
       const have = new Map<string, number>();
-      for (const k of kept.players) have.set(k.name, (have.get(k.name) ?? 0) + 1);
+      for (const k of kept.players) have.set(nicknameInQuotes(k.name), (have.get(nicknameInQuotes(k.name)) ?? 0) + 1);
       for (const name of plain) {
         expect(have.get(name) ?? 0, `${p.path} ${name}`).toBeGreaterThan(0);
         have.set(name, have.get(name)! - 1);
@@ -294,7 +295,7 @@ describe('a club team’s roster in the volleyball build', () => {
           // Hers is the number of a roster row of her name.
           expect(kept.players.some((k) => String(k.number) === row.number), `${p.path} ${row.name}`).toBe(true);
         } else {
-          expect(kept.players.some((k) => k.name === row.name && String(k.number) === row.number), `${p.path} ${row.name}`).toBe(true);
+          expect(kept.players.some((k) => nicknameInQuotes(k.name) === row.name && String(k.number) === row.number), `${p.path} ${row.name}`).toBe(true);
         }
       }
       // Every number of the roster is on the page.

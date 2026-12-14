@@ -105,6 +105,12 @@ export const RosterLineSchema = z
      * fullest spelling); for a row that is nobody the registry knows, as the list of record spells it.
      */
     name: text,
+    /**
+     * The name the roster shows: the official name with the player's nickname in quotes before her last name,
+     * 'Samantha "Sam" Alvarado-Castillo' (lib/players/nickname.ts; the owner's format, 2026-12-14). Null when she has
+     * no nickname, and on a line that shows another name than the official one.
+     */
+    shownName: text.nullable(),
     firstName: text.nullable(),
     lastName: text.nullable(),
     /** Another source's spelling of the name, when a person recorded one. */

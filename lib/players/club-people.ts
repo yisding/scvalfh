@@ -31,6 +31,7 @@ import { createHash } from 'node:crypto';
 
 import { nameKey } from './name-compare';
 import { chooseNames } from './official-name';
+import { namesWithParts, settleNameParts } from './name-parts';
 import {
   identifierKey,
   type ClassOfConflict,
@@ -113,6 +114,8 @@ interface Row {
   season: string;
   url: string;
   name: string;
+  /** The roster's last name, where the name has a first name before it (lib/players/name-parts.ts rule 3). */
+  lastName: string | null;
   key: string;
   number: number | null;
   classes: { first: number; last: number } | null;
@@ -135,7 +138,9 @@ function rowsOf(copy: ClubPeopleCopy): Row[] {
       const name = `${p.firstName} ${p.lastName}`.replace(/\s+/g, ' ').trim();
       const key = nameKey(name);
       if (key === '') return [];
-      return [{ club, clubSeason, season, url: t.url, name, key, number: p.number ?? null, classes }];
+      const last = p.lastName.replace(/\s+/g, ' ').trim();
+      const lastName = last !== '' && p.firstName.trim() !== '' ? last : null;
+      return [{ club, clubSeason, season, url: t.url, name, lastName, key, number: p.number ?? null, classes }];
     });
   });
 }
@@ -287,7 +292,13 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
     for (const r of [...rows].sort((a, b) => byText(a.season, b.season) || byText(a.url, b.url))) {
       const k = `${r.season}\n${r.club}`;
       const e = bySeason.get(k) ?? bySeason.set(k, { season: r.season, club: r.club, obs: [] }).get(k)!;
-      e.obs.push({ src: 'club-roster', url: r.url, name: r.name, ...(r.number !== null ? { jersey: String(r.number) } : {}) });
+      e.obs.push({
+        src: 'club-roster',
+        url: r.url,
+        name: r.name,
+        ...(r.lastName !== null ? { lastName: r.lastName } : {}),
+        ...(r.number !== null ? { jersey: String(r.number) } : {}),
+      });
     }
     const stints = [...bySeason.values()].map((e) => stintOf(sport, e.season, e.club, e.obs));
     // Her pages (data/player-accounts.json, filed under any of her ids): each a statement on her latest stint.
@@ -328,15 +339,21 @@ function personOf(id: string, formerIds: string[], identifiers: PlayerIdentifier
   const ordered = [...stints].sort((a, b) => byText(b.season, a.season));
   const spelled: string[] = [];
   for (const s of ordered) for (const o of s.observations) if (o.name && !spelled.includes(o.name)) spelled.push(o.name);
-  const seen = stints.flatMap((s) => s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season }] : [])));
+  const seen = stints.flatMap((s) =>
+    s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season, ...(o.lastName !== undefined ? { lastName: o.lastName } : {}) }] : [])),
+  );
   const choice = chooseNames(spelled, seen);
+  // The site's own name, part by part (lib/players/name-parts.ts).
+  const nameParts = settleNameParts(choice.name, seen, choice.aliases);
+  const { name, names, aliases } = namesWithParts(choice.name, choice.aliases, nameParts);
   const { classOf, conflicts } = classOfPages(stints);
   return {
     id,
     formerIds,
-    name: choice.name,
-    names: [choice.name, ...choice.aliases.map((a) => a.name)],
-    aliases: choice.aliases,
+    name,
+    nameParts,
+    names,
+    aliases,
     classOf,
     classOfConflicts: conflicts,
     identifiers,

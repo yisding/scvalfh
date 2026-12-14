@@ -26,6 +26,7 @@ import {
 } from '../../components/teams/player-stats-view';
 import { buildTeamPageView } from '../../components/teams/team-view';
 import { getAllPlayerStatsWithNotes } from '../../lib/players/player-stats';
+import { shownNameOf } from '../../lib/players/rosters';
 import { LEAGUE_IDS } from '../../lib/leagues';
 import type {
   GoalieStatKey,
@@ -118,7 +119,7 @@ describe('buildPlayerStatsView — rules, over the committed file', () => {
     for (const { slug, data, view } of live) {
       const both = data.tracked.goalkeeping.includes('saves') && data.tracked.goalkeeping.includes('goalsAgainst');
       for (const card of view.goalies) {
-        const goalie = data.players.find((p) => p.fullName === card.name && p.goalkeeping)!.goalkeeping!;
+        const goalie = data.players.find((p) => shownNameOf(p.fullName, slug) === card.name && p.goalkeeping)!.goalkeeping!;
         const expected = both && goalie.saves !== null && goalie.goalsAgainst !== null && !goalieFiguresDisagree(goalie)
           ? savePercent(goalie.saves, goalie.goalsAgainst)
           : null;

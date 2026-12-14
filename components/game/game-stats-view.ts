@@ -40,6 +40,7 @@
 import { getGameStatsEntry, type GameStatsEntry } from '../../lib/players/player-stats';
 import type { NoteCredit } from '../../lib/players/note-stats';
 import type { BoxScore, BoxScoreLine, FieldStatKey, GoalieStatKey } from '../../lib/players/player-stats-schema';
+import { shownNameOf } from '../../lib/players/rosters';
 import { SHOOTOUT_NOTE } from '../../lib/postseason/postseason';
 import { SPORT } from '../../lib/sports/current';
 import type { TeamSlug } from '../../lib/types';
@@ -184,6 +185,14 @@ function withCredits(box: BoxScore | undefined, credits: readonly NoteCredit[]):
     }
   }
   return { tracked: { field: [...field], goalkeeping: [...goalie] }, players };
+}
+
+/**
+ * `box` with each line named as the site shows the player (shownNameOf: the roster's name with its
+ * nickname, never another spelling). Done after the credits are joined, which match on the roster's name.
+ */
+function shownNames(box: Entries | null, slug: TeamSlug): Entries | null {
+  return box && { ...box, players: box.players.map((p) => ({ ...p, name: shownNameOf(p.name, slug) })) };
 }
 
 function scoringTable(box: Entries): StatTable | null {
@@ -340,7 +349,7 @@ function sideView(
 ): GameStatsSide | null {
   if (!side.team) return null;
   const { box: entered, unread, credits } = lookup(model.game.contestId, side.team.slug);
-  const box = withCredits(entered, credits);
+  const box = shownNames(withCredits(entered, credits), side.team.slug);
   const base = { key: side.team.slug, name: side.name };
   if (!box) {
     return {

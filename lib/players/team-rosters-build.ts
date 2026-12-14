@@ -46,6 +46,7 @@
 import { z } from 'zod';
 
 import { nameKey } from './name-compare';
+import { shownName } from './name-parts';
 import { joinOverlay, overlayPeople } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
@@ -330,6 +331,12 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     ({ firstName, lastName } = splitName(official, lastName));
     name = official;
   }
+  // The person's name is the site's own, part by part (lib/players/name-parts.ts): its first and last names are hers.
+  if (placed && name === placed.player.name && placed.player.nameParts.last !== null) {
+    const parts = placed.player.nameParts;
+    firstName = [parts.first, parts.middle].filter((w) => w !== null).join(' ');
+    lastName = parts.last;
+  }
   if (lastName === null && record.source === 'school') lastName = lastWord(name);
   // Another source's spelling, as a person recorded it (the overlay's sourceName: a statement of a name and nothing else).
   const alsoSpelled = observations.find((o) => o.src === 'enrichment' && o.kind === undefined && o.name !== undefined && o.name !== name)?.name ?? null;
@@ -441,6 +448,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     key: playerId ?? `row:${first.rowKey}`,
     playerId,
     name,
+    shownName: placed !== null && name === placed.player.name && shownName(placed.player.nameParts) !== name ? shownName(placed.player.nameParts) : null,
     firstName,
     lastName,
     alsoSpelled,

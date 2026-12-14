@@ -74,6 +74,7 @@ import type { SportId } from '../sports/current';
 import { isPlaceholderName } from './placeholder-name';
 import { editDistance, fold, nameKey, nameTokens, slipApart } from './name-compare';
 import { chooseNames } from './official-name';
+import { namesWithParts, settleNameParts } from './name-parts';
 import type { RosterDrift } from './roster-drift';
 
 export { nameKey, nameTokens };
@@ -216,10 +217,31 @@ export interface BuildInput {
 }
 
 const pairKey = (sport: string, season: string) => `${sport} ${season}`;
+/**
+ * What an observation says, as one string: the same statement in two builds is the same string. A source's last name
+ * (`lastName`) is left out: it only splits the name the observation already gives, and the registries before it
+ * did not record it.
+ */
+const said = (o: Observation) => JSON.stringify(o, Object.keys(o).filter((k) => k !== 'lastName').sort());
 const teamKey = (s: { sport: string; team: string }) => `${s.sport} ${s.team}`;
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 /** Varsity before JV before the freshman team. */
 const byLevel = (a: PlayerLevel, b: PlayerLevel) => PLAYER_LEVELS.indexOf(a) - PLAYER_LEVELS.indexOf(b);
+
+/**
+ * `s` with its row's last name on each observation that spells the name it ends in (lib/players/name-parts.ts rule
+ * 3): a row's `lastName` is the source's, and an overlay's correction of the name may no longer end in it.
+ */
+function withLastNames(s: Sighting): Sighting {
+  const last = s.lastName?.trim().replace(/\s+/g, ' ');
+  if (!last) return s;
+  const n = last.split(' ').length;
+  const endsIn = (name: string) => {
+    const words = name.trim().split(/\s+/);
+    return words.length > n && nameKey(words.slice(-n).join(' ')) === nameKey(last);
+  };
+  return { ...s, observations: s.observations.map((o) => (o.name !== undefined && o.lastName === undefined && endsIn(o.name) ? { ...o, lastName: last } : o)) };
+}
 
 // ---------------------------------------------------------------- stints from observations
 
@@ -521,7 +543,7 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
   }
 
   // ---- 1. curation, then one fixed order: nothing below depends on the order rows arrived in
-  const rows: Row[] = [...carried, ...input.sightings.map((s): Row => ({ ...s, formerKeys: [] }))]
+  const rows: Row[] = [...carried, ...input.sightings.map((s): Row => ({ ...withLastNames(s), formerKeys: [] }))]
     .map((s): Row => ({ ...s, nameKeys: [...new Set(s.nameKeys.filter((k) => k !== ''))].sort(), careerIds: [...new Set(s.careerIds)].sort() }))
     // A row with neither an id nor a usable name (a name with no Latin letter) names nobody.
     .filter((s) => s.careerIds.length > 0 || s.nameKeys.length > 0);
@@ -949,7 +971,7 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
   // A player split back out of a merged record takes back the id she was founded under. She was part
   // of that record if it held one of her rows (the same statement in the same stint) or one of her
   // identifiers; a namesake who merely hashes to the same id was not, and gets a new one.
-  const sayKey = (st: Stint, o: Observation) => `${st.season} ${st.sport} ${st.team} ${st.level} ${JSON.stringify(o, Object.keys(o).sort())}`;
+  const sayKey = (st: Stint, o: Observation) => `${st.season} ${st.sport} ${st.team} ${st.level} ${said(o)}`;
   const heldBy = new Map<string, Set<string>>();
   for (const p of prevPlayers) {
     for (const st of p.stints) for (const o of st.observations) heldBy.set(sayKey(st, o), (heldBy.get(sayKey(st, o)) ?? new Set()).add(p.id));
@@ -989,7 +1011,6 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
   // A stint whose rows are still in the sources, on whichever record, is not lost: when a join is
   // undone the stint goes back to the other player, it does not vanish.
   // (Keys in one order: the previous file's are sorted, a fresh row's are not.)
-  const said = (o: Observation) => JSON.stringify(o, Object.keys(o).sort());
   const stillListed = new Set(drafts.flatMap((d) => d.stints.flatMap((s) => s.observations.map((o) => `${stintKey(s)} ${said(o)}`))));
   for (const p of prevPlayers) {
     // MaxPreps' "Player #4" (lib/players/placeholder-name.ts; "null Player #4" before the roster read
@@ -1097,10 +1118,13 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
       throw new Error(`registry: data/player-identity.json names gives ${decided.length} entries for one player (${decided.map((e) => e.name).join(', ')}): give one`);
     }
     for (const e of decided) namesUsedBy.set(e, [...(namesUsedBy.get(e) ?? []), spelled[0]]);
-    const seenAs = d.stints.flatMap((s) => s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season }] : [])));
+    const seenAs = d.stints.flatMap((s) =>
+      s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season, ...(o.lastName !== undefined ? { lastName: o.lastName } : {}) }] : [])),
+    );
     const choice = chooseNames(spelled, seenAs, decided[0]);
-    const name = choice.name;
-    const names = [name, ...choice.aliases.map((a) => a.name)];
+    // The site's own name, part by part (lib/players/name-parts.ts): `name` is its plain spelling.
+    const nameParts = settleNameParts(choice.name, seenAs, choice.aliases, decided[0]?.parts);
+    const { name, names, aliases } = namesWithParts(choice.name, choice.aliases, nameParts);
 
     const claims = classClaims(d.stints);
     const classOf = resolveClassOf(claims);
@@ -1127,8 +1151,9 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
       id: idOf.get(d) as string,
       formerIds: [...(formerOf.get(d) ?? [])].sort(),
       name,
+      nameParts,
       names,
-      aliases: choice.aliases,
+      aliases,
       classOf,
       classOfConflicts,
       identifiers: d.identifiers,

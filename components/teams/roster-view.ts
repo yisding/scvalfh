@@ -350,7 +350,7 @@ function conflictValue(field: RowConflict['field'], value: string): string {
  * what it means now, so it never prints a grade the page does not show.
  */
 export function conflictLine(
-  p: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'>,
+  p: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> & Partial<Pick<MergedPlayer, 'shownName'>>,
   c: RowConflict,
   i: number,
   record: MergedTeamRoster['record'] = 'maxpreps',
@@ -358,7 +358,8 @@ export function conflictLine(
   const page = c.source === null ? null : seasonPage(c.source);
   const base = {
     key: `${p.key}-${c.field}-${i}`,
-    name: p.fullName,
+    // The name the roster above shows for the player.
+    name: p.shownName ?? p.fullName,
     field: FIELD_WORDS[c.field],
     shown: c.kept === null ? null : conflictValue(c.field, c.kept),
     sourceUrl: c.source,
@@ -445,7 +446,8 @@ function rowFor(team: TeamSlug, p: MergedPlayer, anchor: string | null): RosterR
   return {
     key: p.key,
     anchor,
-    name: p.fullName,
+    // Her nickname in it, as every roster shows it (lib/players/nickname.ts).
+    name: p.shownName,
     nameElsewhere: elsewhereSource(p.provenance.name) !== null,
     jersey:
       p.jersey === null

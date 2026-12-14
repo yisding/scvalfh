@@ -51,6 +51,7 @@ import {
 } from './rosters-schema';
 import { maxPrepsCareerId } from './accounts-schema';
 import { accountsOfPerson, assertPlayerIndexSeason, isCareerPage } from './player-index';
+import { nicknameInQuotes } from './name-display';
 import { reportDrift, type RosterDrift } from './roster-drift';
 import {
   ROSTER_LIST_SOURCES,
@@ -302,6 +303,12 @@ export interface MergedPlayer {
   firstName: string | null;
   lastName: string | null;
   fullName: string;
+  /**
+   * The name the site shows: `fullName` with her nickname in quotes before her last name ('Samantha "Sam"
+   * Alvarado-Castillo', lib/players/nickname.ts), else `fullName` with any nickname it carries in quotes
+   * (lib/players/name-display.ts). For display only: every join goes by `fullName`.
+   */
+  shownName: string;
   /** A string on purpose: "00" and "21/88" occur. */
   jersey: string | null;
   grade: number | null;
@@ -507,6 +514,7 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
     firstName: l.firstName,
     lastName: l.lastName,
     fullName: l.name,
+    shownName: l.shownName ?? nicknameInQuotes(l.name),
     jersey: l.jersey,
     grade: l.grade,
     gradeClass: l.grade === null ? null : GRADE_CLASSES[l.grade - 9],
@@ -661,6 +669,29 @@ export function placeholderNames(slug: TeamSlug): ReadonlyMap<string, string> {
   for (const p of SQUADS.get(slug)?.varsity.players ?? []) if (p.listedAs !== null) names.set(p.listedAs, p.fullName);
   return names;
 }
+
+/**
+ * The name the site shows for a player it names by her official name: with her nickname in quotes before her
+ * last name, 'Samantha "Sam" Alvarado-Castillo' (lib/players/nickname.ts; the owner's format and decision of
+ * 2026-12-14 that names show up the same everywhere), else the name itself. Read off the team's varsity and JV
+ * rows, so one call serves every page that names a player of the team (a roster, a stat table, a box score, a
+ * leaderboard, a commitment, a club's list). With no team, any team's row of that name, when every such row shows
+ * one name. Her other spellings are never shown: they stay in data/players.json (`aliases`).
+ */
+export function shownNameOf(name: string, slug?: string | null): string {
+  if (slug) return SHOWN_BY_TEAM.get(slug)?.get(name) ?? name;
+  return SHOWN_ANYWHERE.get(name) ?? name;
+}
+
+const SHOWN_BY_TEAM: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
+  [...SQUADS].map(([slug, l]) => [slug, new Map([...l.varsity.players, ...l.jv.players].filter((p) => p.shownName !== p.fullName).map((p) => [p.fullName, p.shownName]))]),
+);
+
+const SHOWN_ANYWHERE: ReadonlyMap<string, string> = (() => {
+  const seen = new Map<string, Set<string>>();
+  for (const l of SQUADS.values()) for (const p of [...l.varsity.players, ...l.jv.players]) seen.set(p.fullName, (seen.get(p.fullName) ?? new Set()).add(p.shownName));
+  return new Map([...seen].flatMap(([name, shown]) => (shown.size === 1 && !shown.has(name) ? [[name, [...shown][0]] as const] : [])));
+})();
 
 export function getAllEnrichedRosters(): MergedTeamRoster[] {
   return file.teams.map((t) => getEnrichedTeamRoster(t.slug as TeamSlug)!);

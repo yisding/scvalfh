@@ -33,7 +33,7 @@ import {
   type HistoryAwards,
   type HistoryPlayer,
 } from '../../lib/history/history';
-import { getEnrichedTeamRoster, getRosters } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster, getRosters, shownNameOf } from '../../lib/players/rosters';
 import { teamsInLeague } from '../../lib/teams';
 import type { LeagueId, TeamSlug } from '../../lib/types';
 import { positionFromText } from '../words/position-words';
@@ -101,7 +101,9 @@ export function rosterYear(slug: TeamSlug | null, player: string): number | null
 /** A team-list line in the site's words. */
 export function awardLine(p: HistoryPlayer): AwardLine {
   return {
-    player: p.player,
+    // As the site shows the player now (shownNameOf), when this season's roster at the school has the name;
+    // a line of no tracked school keeps the list's spelling.
+    player: p.slug === null ? p.player : shownNameOf(p.player, p.slug),
     position: positionFromText(p.position),
     year: p.year,
     school: historySchoolName(p.slug, p.school),

@@ -41,6 +41,7 @@ import { z } from 'zod';
 import { playerId } from '../schema-primitives';
 import { SPORT_IDS } from '../sports/current';
 import { OBSERVATION_SOURCES, type ObservationSource } from './observation-sources';
+import { plainName } from './name-parts';
 
 /** A MaxPreps season year: "26-27". */
 export const seasonYear = z.string().regex(/^\d{2}-\d{2}$/, 'expected a season year like 26-27');
@@ -78,6 +79,12 @@ export const ObservationSchema = z
     url: text.optional(),
     /** The name as this source spells it. */
     name: text.optional(),
+    /**
+     * The last name, where the source gives the name in parts and `name` ends with it (MaxPreps' rosters, a school's
+     * list, a club league's roster): how the site tells a last name of two words from a middle name
+     * (lib/players/name-parts.ts).
+     */
+    lastName: text.optional(),
     /** 9–12 in this stint's season. */
     grade: z.number().int().min(9).max(12).optional(),
     /** A graduation year the source states outright. */
@@ -223,16 +230,29 @@ export const ClassOfConflictSchema = z
   })
   .strict();
 
+/** The site's own name for a player, part by part (lib/players/name-parts.ts). */
+export const NamePartsSchema = z
+  .object({
+    first: text,
+    middle: text.nullable(),
+    last: text.nullable(),
+    nickname: text.nullable(),
+  })
+  .strict();
+
 export const PlayerSchema = z
   .object({
     id: playerId,
     /** Ids this player was once filed under, after two records were found to be one person. */
     formerIds: z.array(playerId),
     /**
-     * The official name: what data/player-identity.json `names` decides, else the fullest spelling
-     * from the most official source (lib/players/official-name.ts).
+     * The official name: `nameParts` without the nickname, what every join goes by. The parts are what
+     * data/player-identity.json `names` decides, else read off the fullest spelling from the most official source
+     * (lib/players/official-name.ts, lib/players/name-parts.ts).
      */
     name: text,
+    /** The site's own name for the player, part by part, nickname included: what every page shows. */
+    nameParts: NamePartsSchema,
     /** Every spelling any source uses, and any name a person has recorded, `name` first. */
     names: z.array(text).min(1),
     /** `names` after the first, each with what it is beside the official name. */
@@ -246,6 +266,7 @@ export const PlayerSchema = z
   })
   .strict()
   .refine((p) => p.names[0] === p.name, 'names must start with name')
+  .refine((p) => plainName(p.nameParts) === p.name, 'name must be nameParts without the nickname')
   .refine((p) => new Set(p.names).size === p.names.length, 'names has a repeat')
   .refine((p) => p.aliases.map((a) => a.name).join('\u0001') === p.names.slice(1).join('\u0001'), 'aliases must list names after the first')
   .refine(
@@ -482,10 +503,18 @@ export const PlayerIdentitySchema = z
           name: text,
           official: text.optional(),
           previous: z.array(text).min(1).optional(),
+          /**
+           * The player's name part by part, where no rule reads it right (a first name of two words, a last name of
+           * two no source gives apart, a nickname no source gives): lib/players/name-parts.ts rule 1.
+           */
+          parts: z
+            .object({ first: text, middle: text.optional(), last: text.optional(), nickname: text.optional() })
+            .strict()
+            .optional(),
           basis,
         })
         .strict()
-        .refine((e) => e.official !== undefined || e.previous !== undefined, 'give official, previous or both')
+        .refine((e) => e.official !== undefined || e.previous !== undefined || e.parts !== undefined, 'give official, previous, parts or more than one')
         .refine((e) => !(e.previous ?? []).includes(e.official ?? '\u0000'), 'a previous name cannot be the official one'),
     ),
   })

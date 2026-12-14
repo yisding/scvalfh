@@ -28,7 +28,7 @@
 import { listWords, numberWord, plural, shortDate } from '../../lib/format';
 import type { NoteCredit, NoteStatKind } from '../../lib/players/note-stats';
 import { getTeamPlayerStatsWithNotes } from '../../lib/players/player-stats';
-import { getEnrichedTeamRoster } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster, shownNameOf } from '../../lib/players/rosters';
 import type {
   FieldStatKey,
   GoalieStatKey,
@@ -210,7 +210,7 @@ const KIND_WORDS: Record<NoteStatKind, [string, string]> = {
 function addedWords(credits: readonly NoteCredit[], kind: NoteStatKind): string | null {
   const [one, many] = KIND_WORDS[kind];
   const byCount = new Map<number, string[]>();
-  for (const c of credits) if (c[kind] > 0) byCount.set(c[kind], [...(byCount.get(c[kind]) ?? []), c.fullName]);
+  for (const c of credits) if (c[kind] > 0) byCount.set(c[kind], [...(byCount.get(c[kind]) ?? []), shownNameOf(c.fullName)]);
   const parts = [...byCount].map(([n, names]) =>
     names.length > 1 ? `${count(n, one, many)} each for ${listWords(names)}` : `${count(n, one, many)} for ${names[0]}`,
   );
@@ -270,7 +270,7 @@ function table(
   const rows = players
     .map((p, i) => ({
       key: p.careerId ?? `${p.shortName}-${i}`,
-      name: p.fullName,
+      name: shownNameOf(p.fullName, team.slug),
       ...link(p),
       jersey: p.jersey,
       values: columns.map((c) => p.field?.[c.key] ?? null),
@@ -339,7 +339,7 @@ function goalieCard(team: TeamPlayerStats, p: PlayerStatLine, i: number, noted: 
   }
   return {
     key: p.careerId ?? `${p.shortName}-${i}`,
-    name: p.fullName,
+    name: shownNameOf(p.fullName, team.slug),
     ...link(p),
     jersey: p.jersey,
     stats,
@@ -583,7 +583,7 @@ function byPoints(a: PlayerStatLine, b: PlayerStatLine): number {
  * the team tracks is left out.
  */
 export function basketballTables(
-  team: Pick<TeamPlayerStats, 'name' | 'tracked' | 'players'>,
+  team: Pick<TeamPlayerStats, 'name' | 'tracked' | 'players'> & { slug?: string },
   link: PlayerLink = NO_LINK,
 ): NamedStatTable[] {
   const tracked = new Set<string>(team.tracked.field);
@@ -596,7 +596,7 @@ export function basketballTables(
       const values = columns.map((c) => c.value(p.field as Line));
       return {
         key: p.careerId ?? `${p.shortName}-${i}`,
-        name: p.fullName,
+        name: shownNameOf(p.fullName, team.slug),
         ...link(p),
         jersey: p.jersey,
         values,
