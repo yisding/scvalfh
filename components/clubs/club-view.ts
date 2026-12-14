@@ -667,7 +667,7 @@ function playerRow(a: ClubAffiliation, club: Club, jv: boolean): ClubPlayerRow {
   const sources = a.sources.filter((s) => (seen.has(s.url) ? false : (seen.add(s.url), true)));
   return {
     key: `${jv ? 'jv-' : ''}${a.teamSlug}-${a.playerId}`,
-    name: row.fullName,
+    name: row.shownName,
     school: { name: schoolName(a.teamSlug), href: `/teams/${a.teamSlug}#${jv ? 'jv-roster' : 'roster'}`, slug: a.teamSlug },
     facts: [jv ? 'JV' : null, row.grade !== null ? gradeWord(row.grade) : null, clubTeamWords(a)].filter((f): f is string => f !== null),
     status: statusWords(a, club),

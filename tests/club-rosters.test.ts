@@ -51,6 +51,7 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Yaozeng Huang')).toBe(true); // a second given name in parentheses
     expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palattao')).toBe(true); // a surname respelled, the first name the same
     expect(isAnotherFormOf('Yaozeng Huang', 'Aaron (Yaozeng) Huang')).toBe(true);
+    expect(isAnotherFormOf('Aaron "Yaozeng" Huang', 'Yaozeng Huang')).toBe(true); // the site's own quotes (lib/players/name-parts.ts)
     expect(isAnotherFormOf('Rudy Lopez Jr.', 'Rudy Lopez')).toBe(true); // a generational suffix is not the surname
     expect(isAnotherFormOf('Marquez Gray Jr', 'Marquez Gray')).toBe(true);
     expect(isAnotherFormOf('John Smith III', 'John Smith')).toBe(true);
@@ -69,6 +70,12 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
   it('refuses another last name, and first names that are only alike', () => {
     // A hyphenated surname is one word: no second surname left out, no middle name gone by.
     expect(isAnotherFormOf('Sam Smith-Jones', 'Sam Smith')).toBe(false);
+    // ... save a pair judged one player by name (ONE_PLAYER_NAMES, 2026-12-14), either way round.
+    expect(isAnotherFormOf('Della Daniels', 'Della Daniels-Rienecker')).toBe(true);
+    expect(isAnotherFormOf('Kamille Young', 'Millie Young')).toBe(true);
+    expect(isAnotherFormOf('Genevieve Casamento', 'Vivi Casamento')).toBe(true);
+    expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
+    expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (lib/players/nicknames.ts)
     expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
     expect(isAnotherFormOf('Gigi Richert', 'Giuliana Rickert')).toBe(false);
     expect(isAnotherFormOf('Gigi Richert', 'Gina Richert')).toBe(false);

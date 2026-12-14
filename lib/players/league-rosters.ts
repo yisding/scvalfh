@@ -122,12 +122,21 @@ export function indexLeagueRosters(copy: LeagueRostersCopy): LeagueRosters {
   return { fetchedAt: copy.fetchedAt, ofRow: (season, rowId) => rows.get(key(season, rowId)) };
 }
 
+/** A player of a team's roster over its rows, and the kept rosters that list her. */
+export interface RowsRosterPlayer extends LeagueRosterPlayer {
+  urls: string[];
+}
+
 /** A team's roster over the rows it is entered under. */
 export interface RowsRoster {
   /** Whether the copy has a roster for any of the rows. */
   kept: boolean;
-  /** The players of those rosters, in order, each name once (two spellings of one `nameKey` are one player, the first's, with the first number given for her). */
-  players: LeagueRosterPlayer[];
+  /**
+   * The players of those rosters, in order, each name once (two spellings of one `nameKey` are one player, the first's,
+   * with the first number given for her), with the addresses of the rosters that list her (`urls`): what a club
+   * person's rows are filed by (lib/players/club-player-index.ts).
+   */
+  players: RowsRosterPlayer[];
   /** The latest day the source last listed carried players, when every kept roster with players is carried; else null. */
   lastListed: string | null;
 }
@@ -139,16 +148,21 @@ export interface RowsRoster {
 export function rosterOfRows(rosters: LeagueRosters, season: string, rowIds: readonly number[]): RowsRoster {
   const teams = [...new Set(rowIds.flatMap((id) => rosters.ofRow(season, id) ?? []))];
   const seen = new Map<string, number>();
-  const players: LeagueRosterPlayer[] = [];
+  const players: RowsRosterPlayer[] = [];
   for (const t of teams) {
     for (const p of t.players) {
       const k = nameKey(p.name) || p.name;
       const at = seen.get(k);
       if (at === undefined) {
         seen.set(k, players.length);
-        players.push(p);
-      } else if (players[at].number === null && p.number !== null) {
-        players[at] = { ...players[at], number: p.number };
+        players.push({ ...p, urls: [t.url] });
+      } else {
+        const had = players[at];
+        players[at] = {
+          ...had,
+          number: had.number === null && p.number !== null ? p.number : had.number,
+          urls: had.urls.includes(t.url) ? had.urls : [...had.urls, t.url],
+        };
       }
     }
   }

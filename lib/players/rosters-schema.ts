@@ -339,6 +339,11 @@ export const EnrichedHeightSchema = z
  * claimed". The slug is the site's own and not always the name the page shows (Damian Arellano's page is at
  * `damien-arellano`), so the URL is kept as the site serves it. It is a basketball page: in the basketball build it
  * names no sport, in any other it names `basketball`.
+ *
+ * `prepdig` (since 2026-12-14, owner decision: "Link all the recruiting pages you can find for the players") is the same
+ * for Prep Dig, the network's volleyball site: a player page (`prepdig.com/player/<slug>/`) linked only where it reads
+ * "Player Claimed: This player is currently claimed". It is a volleyball page: in the volleyball build it names no
+ * sport, in any other it names `volleyball`.
  */
 export const PROFILE_PLATFORMS = [
   'ncsa',
@@ -352,6 +357,8 @@ export const PROFILE_PLATFORMS = [
   'prepsoccer',
   /** a Prep Hoops player page (prephoops.com) the player has claimed */
   'prephoops',
+  /** a Prep Dig player page (prepdig.com) the player has claimed */
+  'prepdig',
   /** the row's own MaxPreps career page, once the player or a parent has claimed it */
   'maxpreps',
   /** a site built for this one athlete, on any host */
@@ -369,6 +376,7 @@ export const PROFILE_HOSTS: Record<Exclude<ProfilePlatform, 'personal'>, string>
   maxfh: 'maxfh.longstreth.com',
   prepsoccer: 'prepsoccer.com',
   prephoops: 'prephoops.com',
+  prepdig: 'prepdig.com',
   maxpreps: 'maxpreps.com',
 };
 
@@ -376,6 +384,8 @@ export const PROFILE_HOSTS: Record<Exclude<ProfilePlatform, 'personal'>, string>
 export const PREPSOCCER_PLAYER_PAGE = /^https:\/\/prepsoccer\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 /** A Prep Hoops player page, addressed the same way. */
 export const PREPHOOPS_PLAYER_PAGE = /^https:\/\/prephoops\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+/** A Prep Dig player page, addressed the same way. */
+export const PREPDIG_PLAYER_PAGE = /^https:\/\/prepdig\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 
 function hostOf(url: string): string | null {
   try {
@@ -411,7 +421,9 @@ export const PlayerProfileSchema = z
   .refine((p) => p.platform !== 'prepsoccer' || (p.sport ?? SPORT_ID) === 'soccer', 'a prepsoccer profile is a soccer page')
   .refine((p) => p.platform !== 'prepsoccer' || PREPSOCCER_PLAYER_PAGE.test(p.url), 'a prepsoccer profile is a player page: https://prepsoccer.com/player/<slug>/')
   .refine((p) => p.platform !== 'prephoops' || (p.sport ?? SPORT_ID) === 'basketball', 'a prephoops profile is a basketball page')
-  .refine((p) => p.platform !== 'prephoops' || PREPHOOPS_PLAYER_PAGE.test(p.url), 'a prephoops profile is a player page: https://prephoops.com/player/<slug>/');
+  .refine((p) => p.platform !== 'prephoops' || PREPHOOPS_PLAYER_PAGE.test(p.url), 'a prephoops profile is a player page: https://prephoops.com/player/<slug>/')
+  .refine((p) => p.platform !== 'prepdig' || (p.sport ?? SPORT_ID) === 'volleyball', 'a prepdig profile is a volleyball page')
+  .refine((p) => p.platform !== 'prepdig' || PREPDIG_PLAYER_PAGE.test(p.url), 'a prepdig profile is a player page: https://prepdig.com/player/<slug>/');
 
 
 /** A grade as a conflict records it: "9" to "12". */

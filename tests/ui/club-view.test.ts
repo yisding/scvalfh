@@ -313,7 +313,7 @@ describe('buildClubPageView (/clubs/[slug])', () => {
     }
   });
 
-  it('names exactly the club’s tied players, a varsity row of that team or a JV row marked JV, by the roster’s spelling', () => {
+  it('names exactly the club’s tied players, a varsity row of that team or a JV row marked JV, by the name the roster shows (its spelling, with any nickname)', () => {
     for (const { slug, view } of views) {
       const rows = view.groups.flatMap((g) => g.rows);
       const ties = getClubAffiliations(slug);
@@ -327,7 +327,7 @@ describe('buildClubPageView (/clubs/[slug])', () => {
         const merged = getEnrichedTeamRoster(a.teamSlug)!.players.find((p) => p.playerId === a.playerId)!;
         expect(merged, `${slug} / ${a.fullName}`).toBe(getAffiliatedPlayer(a));
         expect(merged.level, `${slug} / ${a.fullName}`).toBe('varsity');
-        expect(row.name, slug).toBe(merged.fullName);
+        expect(row.name, slug).toBe(merged.shownName);
         expect(row.school.href, slug).toBe(`/teams/${a.teamSlug}#roster`);
         expect(row.school.name, slug).toBe(getTeamBySlug(a.teamSlug)!.name);
         expect(row.facts[0], slug).not.toBe('JV');

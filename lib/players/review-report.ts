@@ -60,6 +60,7 @@ const SOURCE_LABEL: Record<ObservationSource, string> = {
   'school-jv-roster': 'school JV list',
   'maxpreps-stats': 'MaxPreps stat sheet',
   'all-league': 'all-league list',
+  'club-roster': 'club league roster',
   profile: 'recruiting profile',
 };
 

@@ -385,6 +385,11 @@ export interface SchoolRow {
   /** The row's person (data/players.json `id`); null on a row that is nobody the registry knows (such a row is never tied in clubs.json). */
   playerId: string | null;
   fullName: string;
+  /**
+   * The name the site shows for the row's person, nickname in quotes ('Aaron "Yaozeng" Huang', lib/players/name-parts.ts),
+   * where it is not `fullName`: a roster that lists her by the nickname lists another form of it.
+   */
+  shownName?: string;
   /** The class year the row's grade gives; null for a row with no grade. */
   classYear: number | null;
   /**
@@ -501,6 +506,24 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
   return second === first + 1 ? [first, second] : null;
 }
 
+/**
+ * Pairs of names judged one player each, one by one, where the rules of `isAnotherFormOf` read two (the owner's word of
+ * 2026-12-14: "use your best judgment to figure out if it's the same person"). Each pair rests on the player's own
+ * recruiting page, which names her school, her class year as the school's roster gives it and the club's team, and
+ * which an earlier round had already linked to the school's player (data/player-accounts.json): a name the page and
+ * the club roster give and the school's roster shortens. Never a rule: a hyphenated surname stays whole elsewhere
+ * ("Sam Smith-Jones" is not "Sam Smith"), and "Millie" is no short form of any name in lib/players/nicknames.ts.
+ */
+const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
+  // Monterey; Sand City's SAND 17-Gold (2025-26); her Hudl profile names Monterey High School and the class of 2027.
+  ['Della Daniels', 'Della Daniels-Rienecker'],
+  // Saint Francis (Mountain View); MVVC G 15 Red (2025-26); her Hudl profile names Saint Francis and the class of 2029.
+  ['Millie Young', 'Kamille Young'],
+  // Saint Francis (Mountain View), class of 2028; Red Rock's 2025-26 roster as Genevieve: her NCSA and Hudl pages, filed
+  // under her on the school's list, spell her Genevieve Casamento, and the Hudl page lists her Red Rock team.
+  ['Vivi Casamento', 'Genevieve Casamento'],
+];
+
 /** "Delaney Kumer": the roster's two fields as one name. */
 /**
  * Whether a club roster's `rosterName` is another form of a high school row's name (lib/players/clubs-schema.ts
@@ -512,8 +535,10 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
  * school roster that corrects a surname's spelling must not leave a tie its club roster backs unbacked (2026-12-01).
  * Or a middle name gone by (`byMiddleName`: "Regina Stella Broshear", "Stella Broshear"; 2026-12-13).
  * Or a second surname left out (`bySecondSurname`: "Marlenne Monge Caceres", "Marlenne Monge"; 2026-12-13).
+ * Or a pair a person has judged one player by name (`ONE_PLAYER_NAMES`), which no rule here reads as one.
  */
 export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
+  if (ONE_PLAYER_NAMES.some(([a, b]) => (nameKey(a) === nameKey(rowName) && nameKey(b) === nameKey(rosterName)) || (nameKey(a) === nameKey(rosterName) && nameKey(b) === nameKey(rowName)))) return true;
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
@@ -591,8 +616,8 @@ function sameGivenName(a: string, b: string): boolean {
  * there: "(GK)" or a parenthesised note anywhere else is not a name.
  */
 function givenNames(name: string, first: string): string[] {
-  const m = /^\s*\S+\s+\(\s*([^()\s]+)\s*\)\s+\S/.exec(name);
-  const other = m ? nameTokens(m[1]) : [];
+  const m = /^\s*\S+\s+(?:\(\s*([^()\s]+)\s*\)|"([^"\s]+)"|“([^“”\s]+)”)\s+\S/u.exec(name);
+  const other = m ? nameTokens(m[1] ?? m[2] ?? m[3]) : [];
   return other.length === 1 && other[0] !== first ? [first, other[0]] : [first];
 }
 
@@ -768,7 +793,7 @@ export function compareClubRosters(
       ...(index.last.get(k.surname) ?? []),
       ...(index.surname.get(k.last) ?? []),
     ]);
-    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && isAnotherFormOf(row.fullName, rosterName(h.player)));
+    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && (isAnotherFormOf(row.fullName, rosterName(h.player)) || (row.shownName !== undefined && isAnotherFormOf(row.shownName, rosterName(h.player)))));
   };
   // Who a roster row is another form of. A row that shares its surname (a nickname, a spelling of the first
   // name, a middle name) comes before one that shares only the first name and has a surname a slip apart: where

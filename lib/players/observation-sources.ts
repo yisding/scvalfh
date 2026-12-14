@@ -24,6 +24,12 @@ export const OBSERVATION_SOURCES = [
   'maxpreps-stats',
   /** a league's all-league list (data/history-<season>.json) */
   'all-league',
+  /**
+   * a club's league roster in the kept copy (data/volleyball/club-rosters.json): a name and a jersey number on one
+   * club team, for a person on no school's list (lib/players/club-people.ts). It lists no school squad, so it decides
+   * nothing on a school stint and is never one of the roster sources a school's lists are read from.
+   */
+  'club-roster',
   /** the player's own recruiting page: states a class year, nothing else */
   'profile',
 ] as const;

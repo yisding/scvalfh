@@ -6,8 +6,8 @@
  * Every record must join to a row of its team at the level the caller gives rows for, and, when the row has a
  * grade, every class year a source states must be that grade's (or, where the row shows a corrected grade because
  * its list of record is a season behind, the class that list's own grade would mean: lib/players/rosters.ts
- * classYearAgrees). A club source marked `classYearDiffers` may be one year off that class year
- * (lib/players/clubs-schema.ts).
+ * classYearAgrees). A club source marked `classYearDiffers` may be one year off that class year, and a league roster
+ * that gives its team's birth years (`teamBirthYears`) any class those years admit (lib/players/clubs-schema.ts).
  *
  * Each of those rules reads the roster row, which every roster refresh rewrites, so a record that fails one
  * is roster drift (lib/players/roster-drift.ts), not a load failure: it is left out of the join, and of the
@@ -38,8 +38,11 @@ export interface RosterJoinRecord {
   /** The person's registry id: her row's, and what a drift report names the record by. */
   playerId: string;
   fullName: string;
-  /** `classYearDiffers`: a source whose class year may be one off the grade's (lib/players/clubs-schema.ts). */
-  sources: readonly { kind: string; statedClassYear: number | null; classYearDiffers?: true }[];
+  /**
+   * `classYearDiffers`: a source whose class year may be one off the grade's; `teamBirthYears`: a roster whose class
+   * year gives way to its team's birth years (lib/players/clubs-schema.ts).
+   */
+  sources: readonly { kind: string; statedClassYear: number | null; classYearDiffers?: true; teamBirthYears?: readonly number[] }[];
 }
 
 export interface RosterJoinOptions<R> {
@@ -96,6 +99,8 @@ function mismatch(
     if (s.statedClassYear === null) continue;
     // A source marked by hand as one year off the grade's class year (owner decision, 2026-11-25).
     if (s.classYearDiffers && (classYearAgrees(season, row, s.statedClassYear + 1) || classYearAgrees(season, row, s.statedClassYear - 1))) continue;
+    // A roster whose class year its own team's birth years overrule (owner decision, 2026-12-14): born y, the class of y + 18 or y + 19.
+    if (s.teamBirthYears?.some((y) => classYearAgrees(season, row, y + 18) || classYearAgrees(season, row, y + 19))) continue;
     if (!classYearAgrees(season, row, s.statedClassYear)) {
       return `${s.kind} source says class of ${s.statedClassYear}, the roster shows grade ${row.grade}`;
     }

@@ -10,14 +10,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import type { ZodType } from 'zod';
+import { z, type ZodType } from 'zod';
 
 import { AccountsFileSchema, type AccountsFile } from './accounts-schema';
+import { buildClubPeople, type ClubPeople } from './club-people';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPeopleFile } from './club-people-schema';
 import { overlayPeople } from './overlay-join';
-import { buildRegistry, type BuildInput, type Sighting } from './registry-build';
+import { buildRegistry, withoutClubPeople, type BuildInput, type Sighting } from './registry-build';
 import {
   PlayerIdentitySchema,
   PlayersFileSchema,
+  countPlayers,
   type ObservationSource,
   type PlayerIdentity,
   type PlayersFile,
@@ -233,9 +236,111 @@ export function buildSettledRegistry(
     const now = overlayJoins(root, registry, overrides);
     if (now === joins) break;
     joins = now;
-    registry = buildRegistry(readBuildInput(root, builtBy, overrides, registry), options);
+    registry = buildRegistry(readBuildInput(root, builtBy, overrides, withPreviousClubPeople(registry, input.previous)), options);
   }
-  return { registry, input };
+  let club = readClubPeople(root, input.previous, registry, overrides);
+  // A club person a school player's new tie took is a former id of his only once the club people are built, after
+  // the school build filed (or rather skipped) her pages as a club person's. Built once more on that registry, her
+  // pages are his in this run, and the next run finds nothing to change.
+  const filed = new Set((input.accounts ?? []).map((a) => a.playerId));
+  if ([...club.absorbed.keys()].some((id) => filed.has(id))) {
+    registry = buildRegistry(readBuildInput(root, builtBy, overrides, withClubPeople(registry, club)), options);
+    club = readClubPeople(root, input.previous, registry, overrides);
+  }
+  return { registry: withClubPeople(registry, club), input };
+}
+
+/**
+ * A school registry just built, with the people `previous` knew only by a club's league roster put back: what a
+ * settling pass reads as the registry it builds on. The school build leaves the club people out (`withoutClubPeople`)
+ * and files none of their pages (data/player-accounts.json) under a school row; it knows them by their being in the
+ * registry it builds on, so a pass built on the school registry alone would read their pages as filed under nobody.
+ */
+export function withPreviousClubPeople(registry: PlayersFile, previous: PlayersFile | null): PlayersFile {
+  if (previous === null) return registry;
+  const { clubIds } = withoutClubPeople(previous);
+  if (clubIds.size === 0) return registry;
+  return { ...registry, players: [...registry.players, ...previous.players.filter((p) => clubIds.has(p.id))] };
+}
+
+// ---------------------------------------------------------------- the club people
+
+/** data/volleyball/club-rosters.json, the kept copy of the club league rosters, as far as the club people are built from it. */
+export const CLUB_ROSTERS_COPY = 'data/volleyball/club-rosters.json';
+
+const ClubRostersInput = z.looseObject({
+  leagues: z.array(z.looseObject({ id: z.string(), clubSeason: z.string().optional() })),
+  clubSlugs: z.record(z.string(), z.string()),
+  teams: z.array(
+    z.looseObject({
+      league: z.string(),
+      division: z.string(),
+      url: z.string(),
+      clubId: z.union([z.string(), z.number()]),
+      players: z.array(z.looseObject({ firstName: z.string(), lastName: z.string(), number: z.number().int().optional() })),
+    }),
+  ),
+});
+
+const MembershipsInput = z.looseObject({
+  memberships: z.array(
+    z.looseObject({
+      playerId: z.string(),
+      name: z.string(),
+      sources: z.array(z.looseObject({ kind: z.string(), url: z.string(), rosterName: z.string().optional() })),
+    }),
+  ),
+});
+
+/** data/volleyball/club-people.json, held to its whole contract; null when there is none. */
+export function readClubPeopleFile(root: string, overrides: FileOverrides = {}): ClubPeopleFile | null {
+  return readJson(root, CLUB_PEOPLE_FILE, ClubPeopleFileSchema, overrides);
+}
+
+/**
+ * The volleyball club people (lib/players/club-people.ts) beside a school registry just built: from the kept copy of
+ * the league rosters, the club ties that cite its rows, the files filed under the people, and the registry they were
+ * built beside last time (`previous`, whole). None without a kept copy.
+ */
+export function readClubPeople(root: string, previous: PlayersFile | null, registry: PlayersFile, overrides: FileOverrides = {}): ClubPeople {
+  const copy = readJson(root, CLUB_ROSTERS_COPY, ClubRostersInput, overrides);
+  if (!copy) return { people: [], absorbed: new Map() };
+  const ties = readJson(root, `${sportDataDir('volleyball')}/clubs.json`, MembershipsInput, overrides)?.memberships ?? [];
+  const people = readClubPeopleFile(root, overrides);
+  const accounts = (readJson(root, PLAYER_ACCOUNTS_FILE, AccountsFileSchema, overrides)?.players ?? []).map((p) => ({ playerId: p.playerId, accounts: p.accounts }));
+  return buildClubPeople({
+    sport: 'volleyball',
+    copy,
+    ties,
+    joins: (people?.players ?? []).flatMap((p) => (p.alsoOn?.length ? [{ playerId: p.playerId, rows: p.alsoOn }] : [])),
+    accounts,
+    previous,
+    taken: new Set(registry.players.flatMap((p) => [p.id, ...p.formerIds])),
+  });
+}
+
+/**
+ * The school registry with the club people added: each previous club person a club tie now cites is a former id of that
+ * school player, and the club people follow, the file sorted, counted and checked as the school build's is.
+ */
+export function withClubPeople(registry: PlayersFile, club: ClubPeople): PlayersFile {
+  if (club.people.length === 0 && club.absorbed.size === 0) return registry;
+  // A tie may still name a school player by an id the school build has since retired: she is the player that holds it.
+  const holder = new Map(registry.players.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p.id] as const)));
+  const into = new Map<string, string[]>();
+  for (const [id, named] of club.absorbed) {
+    const owner = holder.get(named);
+    if (owner === undefined) throw new Error(`registry: a club tie files club person ${id}'s row under ${named}, which is no player of the registry`);
+    into.set(owner, [...(into.get(owner) ?? []), id]);
+  }
+  const school = registry.players.map((p) => (into.has(p.id) ? { ...p, formerIds: [...new Set([...p.formerIds, ...into.get(p.id)!])].sort() } : p));
+  const players = [...school, ...club.people].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const file = { ...registry, counts: countPlayers(players, registry.review.length), players };
+  const checked = PlayersFileSchema.safeParse(file);
+  if (!checked.success) {
+    throw new Error(`registry: with the club people, the file does not validate:\n${checked.error.issues.slice(0, 12).map((i) => `  ${i.path.join('.') || '(root)'}: ${i.message}`).join('\n')}`);
+  }
+  return checked.data;
 }
 
 /**

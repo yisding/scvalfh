@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/player-accounts.json: each person's own recruiting pages (NCSA, SportsRecruits,
- * FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer or Prep Hoops page, a claimed MaxPreps career
+ * FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer, Prep Hoops or Prep Dig page, a claimed MaxPreps career
  * page, a personal site), across
  * every sport, filed under the person's registry id (data/players.json).
  *
@@ -26,7 +26,8 @@
  *   3. a person has at most one account per platform in each sport, and one MaxPreps page
  *   4. an account names its sports, at least one (the sports the page shows the player in), except a MaxPreps
  *      career page, which covers every sport and names none; a MAX Field Hockey page is a field hockey page,
- *      a PrepSoccer page a soccer page and a Prep Hoops page a basketball page, each at the site's own player address
+ *      a PrepSoccer page a soccer page, a Prep Hoops page a basketball page and a Prep Dig page a volleyball page, each
+ *      at the site's own player address
  *   5. a URL is on the platform's own host (PROFILE_HOSTS), except a personal site's
  * That every id is a registry player's, `name` one of hers and a MaxPreps page one of her careers' is
  * tests/player-accounts.test.ts's to check: the registry is never bundled.
@@ -35,7 +36,7 @@
 import { z } from 'zod';
 
 import { COMMIT_SPORTS } from './commits-schema';
-import { PREPHOOPS_PLAYER_PAGE, PREPSOCCER_PLAYER_PAGE, PROFILE_HOSTS, PROFILE_PLATFORMS } from './rosters-schema';
+import { PREPDIG_PLAYER_PAGE, PREPHOOPS_PLAYER_PAGE, PREPSOCCER_PLAYER_PAGE, PROFILE_HOSTS, PROFILE_PLATFORMS } from './rosters-schema';
 import { calendarDateKey, httpsUrl, playerId } from '../schema-primitives';
 import { SPORT_IDS } from '../sports/current';
 
@@ -67,9 +68,11 @@ export const AccountSchema = z
     /**
      * The research rounds that linked the page, as the build and the list they were looking at: a varsity round's
      * rule and date are in that build's rosters-enrichment.json notes (a listed player's too), a JV round's in this
-     * file's `jvResearch`. Provenance, never rendered. A page a later round links names that round.
+     * file's `jvResearch`, a club round's (`club`: a player of a club's league roster on no school's list,
+     * lib/players/club-people.ts) in data/<build>/club-people.json's notes. Provenance, never rendered. A page a later
+     * round links names that round.
      */
-    linkedBy: z.array(z.object({ build: z.enum(SPORT_IDS), list: z.enum(['varsity', 'jv']) }).strict()).min(1),
+    linkedBy: z.array(z.object({ build: z.enum(SPORT_IDS), list: z.enum(['varsity', 'jv', 'club']) }).strict()).min(1),
     /** The graduation year the page states, when it states one. */
     classOf: z.number().int().min(2020).max(2040).nullable(),
     /** What the link rests on, for maintainers. Never rendered. */
@@ -100,6 +103,14 @@ export const AccountSchema = z
   })
   .refine((a) => a.platform !== 'prephoops' || PREPHOOPS_PLAYER_PAGE.test(a.url), {
     message: 'a Prep Hoops page is a player page: https://prephoops.com/player/<slug>/',
+    path: ['url'],
+  })
+  .refine((a) => a.platform !== 'prepdig' || (a.sports?.length === 1 && a.sports[0] === 'volleyball'), {
+    message: 'a Prep Dig page is a volleyball page',
+    path: ['sports'],
+  })
+  .refine((a) => a.platform !== 'prepdig' || PREPDIG_PLAYER_PAGE.test(a.url), {
+    message: 'a Prep Dig page is a player page: https://prepdig.com/player/<slug>/',
     path: ['url'],
   })
   .refine((a) => a.platform !== 'maxpreps' || maxPrepsCareerId(a.url) !== null, { message: 'a MaxPreps career page names its careerid', path: ['url'] })

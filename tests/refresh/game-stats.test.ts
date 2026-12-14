@@ -19,6 +19,7 @@ type StatsView = typeof import('../../components/game/game-stats-view');
 type GameView = typeof import('../../components/game/game-view');
 type Data = typeof import('../../lib/data');
 type PlayerStats = typeof import('../../lib/players/player-stats');
+type Rosters = typeof import('../../lib/players/rosters');
 
 // The loaders read the build SCVAL_SPORT picks (field hockey when unset); the rules below are field hockey's tables.
 describe.skipIf(!buildIs('field-hockey'))('field-hockey: the committed box scores on the game pages', () => {
@@ -26,10 +27,12 @@ describe.skipIf(!buildIs('field-hockey'))('field-hockey: the committed box score
   let games: GameView;
   let data: Data;
   let stats: PlayerStats;
+  let rosters: Rosters;
 
   beforeAll(async () => {
     data = await import('../../lib/data');
     stats = await import('../../lib/players/player-stats');
+    rosters = await import('../../lib/players/rosters');
     games = await import('../../components/game/game-view');
     view = await import('../../components/game/game-stats-view');
   }, 600_000);
@@ -73,7 +76,7 @@ describe.skipIf(!buildIs('field-hockey'))('field-hockey: the committed box score
         // added only where the coach entered none of it for the game, so the cell is the note's alone.
         const cell = (table: typeof side.scoring, label: string) => {
           const at = table?.columns.findIndex((col) => col.label === label) ?? -1;
-          const row = table?.rows.find((r) => r.name === c.fullName || (c.jersey !== null && r.jersey === c.jersey));
+          const row = table?.rows.find((r) => r.name === rosters.shownNameOf(c.fullName, team.slug) || (c.jersey !== null && r.jersey === c.jersey));
           expect(row?.noted, `${where}: ${label} row marked`).toBe(true);
           return at >= 0 ? row?.values[at] : undefined;
         };

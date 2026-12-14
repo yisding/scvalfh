@@ -41,6 +41,7 @@ import { z } from 'zod';
 import { playerId } from '../schema-primitives';
 import { SPORT_IDS } from '../sports/current';
 import { OBSERVATION_SOURCES, type ObservationSource } from './observation-sources';
+import { plainName } from './name-parts';
 
 /** A MaxPreps season year: "26-27". */
 export const seasonYear = z.string().regex(/^\d{2}-\d{2}$/, 'expected a season year like 26-27');
@@ -52,8 +53,13 @@ export { playerId };
  * basketball programs also field a freshman team. No file in the repository lists a freshman team's
  * players yet, so nothing is filed under 'freshman' today: the level exists so that the first source
  * that does (a MaxPreps freshman roster page, a school's own list) has somewhere to go.
+ *
+ * 'club' is not a school's squad: a stint on a club (its `team` is the club's record in
+ * data/<sport>/clubs.json, not a school), from the club's league roster, for a person on no school's
+ * list (lib/players/club-people.ts, since 2026-12-14). Only that stage writes one; the school
+ * resolver (lib/players/registry-build.ts) never reads one.
  */
-export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman'] as const;
+export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman', 'club'] as const;
 export type PlayerLevel = (typeof PLAYER_LEVELS)[number];
 
 export { OBSERVATION_SOURCES, type ObservationSource };
@@ -73,6 +79,12 @@ export const ObservationSchema = z
     url: text.optional(),
     /** The name as this source spells it. */
     name: text.optional(),
+    /**
+     * The last name, where the source gives the name in parts and `name` ends with it (MaxPreps' rosters, a school's
+     * list, a club league's roster): how the site tells a last name of two words from a middle name
+     * (lib/players/name-parts.ts).
+     */
+    lastName: text.optional(),
     /** 9–12 in this stint's season. */
     grade: z.number().int().min(9).max(12).optional(),
     /** A graduation year the source states outright. */
@@ -173,16 +185,23 @@ export const StintSchema = z
  *   name             a name on one team's lists in one sport, for a player no MaxPreps career has
  *                    been tied to. `name` is the comparison key (lib/players/registry-build.ts
  *                    nameKey), not a spelling.
+ *   club-roster      a name on one club's league rosters in one sport, for a person on no school's
+ *                    list (lib/players/club-people.ts): `club` is the club's record, `name` the
+ *                    comparison key. `roster` is the one league roster the name is on, given only
+ *                    when the club has two players of that name (two teams list it in one season).
  */
 export const PlayerIdentifierSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('maxpreps-career'), careerId: text, careerProfileId: text.nullable() }).strict(),
   z.object({ kind: z.literal('name'), sport: z.enum(SPORT_IDS), team: text, name: text }).strict(),
+  z.object({ kind: z.literal('club-roster'), sport: z.enum(SPORT_IDS), club: text, name: text, roster: text.optional() }).strict(),
 ]);
 export type PlayerIdentifier = z.infer<typeof PlayerIdentifierSchema>;
 
 /** One string per identifier: what "belongs to one player" is checked on, and what curation names. */
 export function identifierKey(i: PlayerIdentifier): string {
-  return i.kind === 'maxpreps-career' ? `mp:${i.careerId}` : `name:${i.sport}:${i.team}:${i.name}`;
+  if (i.kind === 'maxpreps-career') return `mp:${i.careerId}`;
+  if (i.kind === 'club-roster') return `club:${i.sport}:${i.club}:${i.name}${i.roster ? `:${i.roster}` : ''}`;
+  return `name:${i.sport}:${i.team}:${i.name}`;
 }
 
 /**
@@ -211,16 +230,29 @@ export const ClassOfConflictSchema = z
   })
   .strict();
 
+/** The site's own name for a player, part by part (lib/players/name-parts.ts). */
+export const NamePartsSchema = z
+  .object({
+    first: text,
+    middle: text.nullable(),
+    last: text.nullable(),
+    nickname: text.nullable(),
+  })
+  .strict();
+
 export const PlayerSchema = z
   .object({
     id: playerId,
     /** Ids this player was once filed under, after two records were found to be one person. */
     formerIds: z.array(playerId),
     /**
-     * The official name: what data/player-identity.json `names` decides, else the fullest spelling
-     * from the most official source (lib/players/official-name.ts).
+     * The official name: `nameParts` without the nickname, what every join goes by. The parts are what
+     * data/player-identity.json `names` decides, else read off the fullest spelling from the most official source
+     * (lib/players/official-name.ts, lib/players/name-parts.ts).
      */
     name: text,
+    /** The site's own name for the player, part by part, nickname included: what every page shows. */
+    nameParts: NamePartsSchema,
     /** Every spelling any source uses, and any name a person has recorded, `name` first. */
     names: z.array(text).min(1),
     /** `names` after the first, each with what it is beside the official name. */
@@ -234,6 +266,7 @@ export const PlayerSchema = z
   })
   .strict()
   .refine((p) => p.names[0] === p.name, 'names must start with name')
+  .refine((p) => plainName(p.nameParts) === p.name, 'name must be nameParts without the nickname')
   .refine((p) => new Set(p.names).size === p.names.length, 'names has a repeat')
   .refine((p) => p.aliases.map((a) => a.name).join('\u0001') === p.names.slice(1).join('\u0001'), 'aliases must list names after the first')
   .refine(
@@ -295,6 +328,8 @@ export const PlayerCountsSchema = z
     withCareer: z.number().int(),
     /** Players known by a name alone. */
     nameOnly: z.number().int(),
+    /** Players known by a club's league roster alone: on no school's list (lib/players/club-people.ts). */
+    clubOnly: z.number().int(),
     stints: z.number().int(),
     observations: z.number().int(),
     /** Players with stints in more than one season. */
@@ -376,6 +411,7 @@ export function countPlayers(players: readonly Player[], review: number): Player
     players: players.length,
     withCareer: players.filter((p) => p.identifiers.some((i) => i.kind === 'maxpreps-career')).length,
     nameOnly: players.filter((p) => p.identifiers.every((i) => i.kind === 'name')).length,
+    clubOnly: players.filter((p) => p.identifiers.every((i) => i.kind === 'club-roster')).length,
     stints: stints.length,
     observations: stints.reduce((n, s) => n + s.observations.length, 0),
     multiSeason: players.filter((p) => new Set(p.stints.map((s) => s.season)).size > 1).length,
@@ -467,10 +503,18 @@ export const PlayerIdentitySchema = z
           name: text,
           official: text.optional(),
           previous: z.array(text).min(1).optional(),
+          /**
+           * The player's name part by part, where no rule reads it right (a first name of two words, a last name of
+           * two no source gives apart, a nickname no source gives): lib/players/name-parts.ts rule 1.
+           */
+          parts: z
+            .object({ first: text, middle: text.optional(), last: text.optional(), nickname: text.optional() })
+            .strict()
+            .optional(),
           basis,
         })
         .strict()
-        .refine((e) => e.official !== undefined || e.previous !== undefined, 'give official, previous or both')
+        .refine((e) => e.official !== undefined || e.previous !== undefined || e.parts !== undefined, 'give official, previous, parts or more than one')
         .refine((e) => !(e.previous ?? []).includes(e.official ?? '\u0000'), 'a previous name cannot be the official one'),
     ),
   })

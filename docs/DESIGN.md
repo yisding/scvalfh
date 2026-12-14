@@ -7072,3 +7072,157 @@ from 10,925. The other builds' lists are as they were.
   them.
 - **"Add to calendar" and map links.** An event's sites are prose in the calendar file ("San Mateo Event Center,
   Capital Sports Center (McClellan) …"), not places a link could be made from.
+
+## 47. Club players as people, with their own pages and schools (volleyball, 2026-12-14)
+
+The owner's decision of 2026-12-14: "For club players in volleyball without a high school link see if you can find
+evidence of a high school link through recruiting pages. Link all the recruiting pages you can find for the players.
+Let's give volleyball club players a full player record in our data jsons like high school players. If you find links
+to schools outside of our covered high schools display them also." It extends §43.6's "any other player's recruiting"
+and replaces README's "Players on club rosters alone are not people here" for volleyball.
+
+### 47.1 Club people in the registry
+
+- **Who.** Every player a club team's league roster in the kept copy names (`data/volleyball/club-rosters.json`, both
+  leagues: the 2025-26 and 2026-27 club seasons), of a club with a record, whose row no club tie of a school player
+  cites (`data/volleyball/clubs.json`, a `league-roster` source of that roster naming her as the roster does). A cited
+  row is that school player's, as before, and never anyone else's. 4,303 people on the committed copy.
+- **One person, several rows.** The rows of one club under one name (`nameKey`) are one person across the club seasons
+  (a 15s player of 2025-26 on the club's 16s of 2026-27), unless one season lists the name on two teams, or two rows'
+  age groups admit no class in common: then each team's row is a person of its own (her identifier names the roster).
+  Rows of two clubs are joined only by hand (`alsoOn` in `data/volleyball/club-people.json`, from a page naming both).
+- **The record** is the registry's (`lib/players/registry-schema.ts`): a level `club` (`PLAYER_LEVELS`), a stint a
+  club season on a club (its `team` is the club's slug, its season the registry's "25-26"), observations of the new
+  source `club-roster` (the roster's address, the name as it gives it, the jersey number), an identifier of kind
+  `club-roster` (sport, club, name key, and the roster when the name was split), and a class year only where her own
+  pages give one (a league roster gives none). `counts.clubOnly` counts them.
+- **Built after the school registry and appended to it** (`lib/players/club-people.ts`,
+  `lib/players/registry-file.ts` `buildSettledRegistry`): the school resolver never reads a club stint or a club
+  identifier (`withoutClubPeople` in `lib/players/registry-build.ts` strips them from the previous file), so nothing
+  about the school players changed. Ids are kept from build to build by identifier, minted as the resolver mints them
+  otherwise (never a school player's), and a club person whose every row a new club tie cites hands her id to that
+  school player as a former id (her pages follow her). One no roster lists any more keeps her record, its stints
+  `gone`; a namesake who appears later on a team whose age group has no place for the class her pages give is
+  somebody else, with an id of her own (her pages stay with the first).
+- **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball roster refresh runs it): the weekly
+  club roster check commits the copy alone, so the club people follow a refreshed copy at the next rebuild.
+
+### 47.2 Files filed under a club person
+
+- **Her recruiting pages**: `data/player-accounts.json`, as a school player's, with `linkedBy` naming the round
+  `{ build: 'volleyball', list: 'club' }`. A new platform, **Prep Dig** (`prepdig`, the volleyball site of PrepSoccer's
+  and Prep Hoops' network), linked only where the page reads "Player Claimed: This player is currently claimed", at
+  the site's own player address, as a volleyball page (`lib/players/rosters-schema.ts`, `accounts-schema.ts`). Its
+  label is "Prep Dig profile".
+- **What her pages say of her**: `data/volleyball/club-people.json` (`lib/players/club-people-schema.ts`): her high
+  school as her pages name it (name, city, state, and `team` when it is a school of the volleyball build), the college
+  her page says she has committed to, the rows of another club that are hers (`alsoOn`), each with the pages it rests
+  on, what each states (school, class, club), a confidence and a basis. Research, kept keyed by the build. A middle
+  school is refused. When a school player's tie takes her, `pnpm build-players` stops until a person has moved the
+  record's research to him (its commitment, its sources) and removed it: research is never dropped on its own.
+- **What the pages read**: `data/volleyball/club-player-index.json`, written by `pnpm build-players`
+  (`lib/players/club-player-index-build.ts`), read at build time by `lib/players/club-player-index.ts` (never imported,
+  nothing of it on the Worker): a roster's address and a name key → the person; per person with something to show,
+  her school as a tuple, her commitment and her pages.
+
+### 47.3 The research (2026-12-14)
+
+- **The targets.** The 4,371 club roster names (club and name) of the kept copy no tie cites, over both club
+  seasons.
+- **SportsRecruits**: an address probe of each name (about 22,700 addresses: first_last bare and with suffixes, and the
+  usual variants), a page counted only when it carries a user id (a missing profile answers 200), then each live
+  volleyball page's public data call for its clubs, teams, high schools, class and commitment. **Hudl**: the public
+  athlete search by name (volleyball, California), then each profile's own data (its teams with their organizations
+  and years, class, location). **Prep Dig**: an address probe of each name, its "About" line (class, school, club).
+  NCSA's pages answer only a browser challenge now and were not read.
+- **The rule.** A page is hers when it names her exactly as the roster does (by `nameKey`), states no class her rows'
+  age groups exclude, and either names her club or one of its teams (by the club's name, short name, aliases or the
+  league's club name), or, naming no club, gives a class her team's age group admits and places her in the area this
+  site covers (a hometown or school town among the covered schools' and clubs' towns, or a covered school), as the
+  only page of her name found on that platform. A page naming only other clubs is not hers. At most one page a
+  platform: the one that names her club, then the one that says most (a club often makes her a new Hudl account each
+  season; the others are left out). A Prep Dig page she has not claimed is a source for her school only.
+- **The school** is the one her linked pages name (a Hudl team marked varsity, JV or freshman, or an organization that
+  is a school; a SportsRecruits high school affiliation; Prep Dig's "attends"); two pages naming two schools are left
+  for a person. It is a covered school when its name (or an alias) is one school of the volleyball build's and its
+  town agrees; "Monte Vista" in Danville is not Monte Vista Christian, and a "Saint Francis" with no town is decided
+  by hand. Any other school is shown by the fullest name its pages give, with its town.
+- **Read twice.** Every page linked or cited was read again the same day, and kept only where the second read agreed
+  (live, the same name, class and school; a Prep Dig page's claim).
+- **The clubs' own lists.** A SportsRecruits profile §43.6's rule finds on a club's public player list is filed under
+  the club person too (176 of the lists' 235 pages; 20 more are school players' pages), so the row's link no longer rests on the list alone.
+- **Found.** 2,152 pages linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig); the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments in `data/volleyball/club-people.json`; 70 roster rows whose pages named a covered school's player became club ties of that player (49 new, 21 grown), with 83 of their pages filed under them. Two girls who changed clubs between the seasons, each with a Hudl page naming both, are one person each (`alsoOn`). Decided by hand: 15 schools (two pages naming two schools: the later, or the one more pages name; a "Saint Francis" or "Foothill" with no town, by the club's area: Mountain View, Pleasanton), one roster row judged a school player's (Vivi Casamento of Saint Francis, Genevieve on Red Rock's roster, `ONE_PLAYER_NAMES`), and two pages left out that matched two club people of one name with no club on the page.
+
+### 47.4 Pages
+
+- **A club team's roster** (§43): a club person's row shows, under her name, "High school:" and her school, linking
+  the school's team page when this site covers it (with its logo) and otherwise its name and town in brackets; then
+  her commitment and her own recruiting pages in the school rosters' order and words. A tracked player's row is as
+  before. The section's count "with a high school listed" counts both; the note says where a club person's school is
+  from ("For any other player, a high school is the one her own public recruiting pages name, when they do; a school
+  this site covers links its page.").
+- **/about** says how a club person's pages are found and what is shown of them.
+- **Not done.** A club person on a covered school's page: her school's lists do not name her, and a school page lists
+  only its lists. A club person's pages on the club's page. Club persons of the other sports' club rosters.
+
+### 47.5 Tests
+
+`tests/club-people.test.ts` (the rules, the build of people and ids, the file's contract, the index),
+`tests/players-registry.test.ts` (every club-people record is a club person's under her official name; the index is
+what the build writes), `tests/ui/club-team-roster.test.ts` (each row's school, pages and commitment are the index's,
+then the club list's; the school line's markup; the merge in memory), `tests/player-accounts.test.ts` (Prep Dig).
+
+## 48. One name for each player, part by part, shown the same everywhere (2026-12-14)
+
+The owner, over one afternoon: "let's display nicknames on all of our rosters. Use the format First MiddleIfAny
+(Nickname) Last"; "If there are multiple nicknames for someone display the one that is used by the most sources";
+"Let's unify the logic across the board so that names show up consistently everywhere"; "don't show misspellings in
+the roster but make sure they're tracked"; "Actually use quotes not parentheses across the board for nicknames"; and
+"we are supposed to have our own authoritative name for each player independent from any source. Ideally we break it
+down into each part of the name including any nicknames."
+
+### 48.1 The name is the site's own, in parts
+
+Every player of `data/players.json` has `nameParts` — `first`, `middle` (or null), `last` (one word or more, or null
+for a one-word name) and `nickname` (or null) — and her `name` is the parts without the nickname. Neither is any
+source's spelling: the sources' spellings are what the parts are read from, and every one stays in `names` /
+`aliases` with its kind (a misspelling is kind `spelling`), so nothing a source said is lost and nothing it got wrong
+is shown. The rule, in `lib/players/name-parts.ts`:
+
+1. A person's decision (`data/player-identity.json` `names[].parts`) is the name, part for part: for a first name of
+   two words ("Mary Kate"), a last name of two no source gives apart, a nickname no source gives.
+   The first are Pacific Grove's sisters Audrey and Eden Pin Gamecho: MaxPreps writes "Audrey Pin (Gamecho)" and
+   "Eden Pin Gamecho", their Hudl pages "Audrey Gamecho" and "Eden Gamecho". Pin and Gamecho are both family names,
+   and which one is legal is not something the site records or guesses (they are minors, and a surname change is
+   their family's business). Of three ways weighed — one last name of two words, Gamecho with Pin kept as another
+   surname, Pin as a middle name — the owner chose the first (2026-12-14): last name `Pin Gamecho` for both, which
+   shows both names, claims neither is the legal one, and reads the sisters alike. Matching is the same whichever:
+   every spelling stays one of their names, and a last name with one of two surnames left out is another form of it.
+2. Otherwise the parts are read off the official spelling (`lib/players/official-name.ts`, unchanged: the fullest
+   spelling of the most sources). A nickname the spelling carries in parentheses or quotes is taken out into
+   `nickname` ("Elizabeth (Ellie) Suarez" is `Elizabeth` / `Suarez` / `Ellie`, and her name is "Elizabeth Suarez");
+   an aside that is no nickname is no part of the name ("Ava Bella (ah-Va) Spencer", a pronunciation). 44 players'
+   names lost such an aside in the first build; the typed spelling is the first of their aliases.
+3. The last name is the one a source gives as a last name — MaxPreps' rosters, a school's list and a club league's
+   roster give names in parts, and each observation now keeps the source's `lastName` — the most observations' where
+   two differ; else the last word with any particle before it ("De La Rosa", "van Eeden"); else the last word.
+   The first word is the first name and the words between are the middle name. 453 last names are of two words or
+   more, nearly all as a source gives them ("Mejia Palacios", "Sanchez Trillas").
+4. The nickname is the one the most sources use: the official spelling's own, and what each spelling the registry
+   files as a nickname adds to the first and middle names ("Sam" in "Sam Alvarado-Castillo"). A source counts once a
+   season; on a tie the official spelling's, then the first. A short form beside a first name that is itself a short
+   form ("Maddy" beside "Maddie") is a spelling, not a nickname.
+
+An observation's `lastName` is left out of what makes two builds' statements the same (`said` in
+`lib/players/registry-build.ts`), so the first build that recorded it moved no player to a new id.
+
+### 48.2 Shown the same everywhere
+
+Every page shows 'First Middle "Nickname" Last' — straight double quotes, never parentheses — and every join still
+goes by `name`. The build writes the shown name onto each roster line (`data/<sport>/team-rosters.json` `shownName`,
+with `firstName` / `lastName` from the parts), and the pages read it from there: the team roster and JV roster
+(`MergedPlayer.shownName`), and through `shownNameOf` (`lib/players/rosters.ts`) the team stat tables, the game box
+scores, the leaderboards, the commitments, a club's player list, a club team's roster and the all-league history
+lines of a tracked school. A name no registry row stands behind (a club league roster's row of no tracked player)
+has any nickname it carries written in quotes (`lib/players/name-display.ts`); parentheses that hold no nickname
+stay as typed.

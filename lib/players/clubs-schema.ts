@@ -155,6 +155,9 @@ export const CLUB_SOURCE_KINDS = [
 ] as const;
 export type ClubSourceKind = (typeof CLUB_SOURCE_KINDS)[number];
 
+/** The sources whose class year may be marked one off the roster grade's (`classYearDiffers`): a club's league roster, and a player's own recruiting page. */
+export const ONE_YEAR_OFF_KINDS = ['league-roster', 'sportsrecruits', 'ncsa', 'hudl', 'fieldlevel'] as const satisfies readonly ClubSourceKind[];
+
 /**
  * Social media is never a source, nor a club's website. A host is banned when it IS one of these or
  * a subdomain of one (`www.instagram.com`, `m.facebook.com`) — never by substring, so `notx.com`
@@ -339,12 +342,23 @@ export const AffiliationSourceSchema = z.object({
   /** The page's own date, as it gives it: free text ("2025-26", "2025 Fall Season"). */
   sourceDate: text.nullable(),
   /**
-   * Set by hand, on a `league-roster` source only: the roster's class year is one off the class year
-   * the row's grade gives, and the tie was made anyway on the owner's decision (2026-11-25: a club's
-   * class year is often entered by the family, or the player plays up or down). lib/players/roster-join.ts
-   * then accepts that one year's difference for this source and no other.
+   * Set by hand, on a `league-roster` source or the player's own recruiting page (`ONE_YEAR_OFF_KINDS`): the
+   * source's class year is one off the class year the row's grade gives, and the tie was made anyway on the owner's
+   * decision (2026-11-25: a club's class year is often entered by the family, or the player plays up or down; and
+   * 2026-12-14 for her own page, which the family keeps too: "one year off class year can still be linked").
+   * lib/players/roster-join.ts then accepts that one year's difference for this source and no other.
    */
   classYearDiffers: z.literal(true).optional(),
+  /**
+   * Set by hand, on a `league-roster` source only: the team's birth years as its name gives them ("Stanford Strikers
+   * ECNL RL G2011/12" is [2011, 2012]), where the roster's class year is more than one off the class year the row's
+   * grade gives and the team's own birth years admit the grade's (an 18- or 19-year gap, as the league-roster rule
+   * reads them). The roster's class year is then the club's entry, wrong by its own team's ages, and the tie was made
+   * on the owner's decision (2026-12-14: five Menlo-Atherton JV players, the class of 2030 by their grades, on a
+   * G2011/12 roster that gives each the class of 2028). lib/players/roster-join.ts then accepts a row whose class those
+   * birth years admit, for this source; tests/club-rosters-file.test.ts holds the years to the kept team's name.
+   */
+  teamBirthYears: z.array(z.number().int().min(2000).max(2030)).min(1).max(2).optional(),
   /**
    * Set by hand, on a `league-roster` source only: the name the roster lists the player under, when it is not the
    * row's, and the tie was made on the owner's decision that they are one player (2026-11-28): the same last name,
@@ -356,12 +370,15 @@ export const AffiliationSourceSchema = z.object({
    * asks for the same name).
    */
   rosterName: text.optional(),
-}).refine((s) => s.classYearDiffers === undefined || s.kind === 'league-roster', {
-  message: 'only a league-roster source may differ from the roster grade',
+}).refine((s) => s.classYearDiffers === undefined || (ONE_YEAR_OFF_KINDS as readonly string[]).includes(s.kind), {
+  message: 'only a league-roster source or the player\'s own recruiting page may differ from the roster grade',
   path: ['classYearDiffers'],
 }).refine((s) => s.kind !== 'league-roster' || s.sourceDate === null || isClubSeason(s.sourceDate), {
   message: 'a league-roster source\'s sourceDate is the club season (YYYY-YY, the second year the first plus one) or null: the season picks the event file a cited row id is looked up in',
   path: ['sourceDate'],
+}).refine((s) => s.teamBirthYears === undefined || (s.kind === 'league-roster' && s.statedClassYear !== null && s.classYearDiffers === undefined), {
+  message: 'only a league-roster source that states a class year may give its team\'s birth years, and not with classYearDiffers',
+  path: ['teamBirthYears'],
 }).refine((s) => s.rosterName === undefined || s.kind === 'league-roster', {
   message: 'only a league-roster source may name the player otherwise',
   path: ['rosterName'],

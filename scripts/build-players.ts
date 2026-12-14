@@ -48,6 +48,8 @@ import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-s
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
+import { CLUB_PLAYER_INDEX_PATH, buildClubPlayerIndex, formatClubPlayerIndex } from '../lib/players/club-player-index-build';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPlayerRecord } from '../lib/players/club-people-schema';
 import {
   COMMITMENTS_FILE,
   PLAYER_ACCOUNTS_FILE,
@@ -129,6 +131,7 @@ export function rekeyRecords<R extends PersonRecord & { sources: ReadonlyArray<{
   file: PlayersFile,
   label: string,
   same: (r: R) => string,
+  merge: (had: R, rec: R) => R = (had, rec) => ({ ...had, sources: [...had.sources, ...rec.sources.filter((x) => !had.sources.some((y) => y.url === x.url))] }),
 ): R[] {
   const now = currentPlayers(file);
   const out = new Map<string, R>();
@@ -142,9 +145,33 @@ export function rekeyRecords<R extends PersonRecord & { sources: ReadonlyArray<{
       out.set(key, rec);
       continue;
     }
-    out.set(key, { ...had, sources: [...had.sources, ...rec.sources.filter((x) => !had.sources.some((y) => y.url === x.url))] });
+    out.set(key, merge(had, rec));
   }
   return [...out.values()];
+}
+
+/**
+ * Two records of data/volleyball/club-people.json that became one person's (an `alsoOn` join of two people already
+ * researched): one, with what each says. A school or a commitment only one of them gives is kept; two that differ
+ * cannot be one person's, and the build refuses them. Their rows, sources and bases are put together.
+ */
+export function mergeClubPersonRecords(had: ClubPlayerRecord, rec: ClubPlayerRecord): ClubPlayerRecord {
+  const one = <T>(what: string, a: T | null, b: T | null): T | null => {
+    if (a !== null && b !== null && JSON.stringify(a) !== JSON.stringify(b)) {
+      throw new Error(`${CLUB_PEOPLE_FILE}: ${had.playerId} (${had.name}) is one person with two records that give two ${what}s: ${JSON.stringify(a)} and ${JSON.stringify(b)}`);
+    }
+    return a ?? b;
+  };
+  const alsoOn = [...(had.alsoOn ?? []), ...(rec.alsoOn ?? []).filter((x) => !(had.alsoOn ?? []).some((y) => y.url === x.url && y.name === x.name))];
+  return {
+    ...had,
+    school: one('school', had.school, rec.school),
+    commitment: one('commitment', had.commitment, rec.commitment),
+    ...(alsoOn.length > 0 ? { alsoOn } : {}),
+    confidence: had.confidence === 'high' && rec.confidence === 'high' ? 'high' : 'medium',
+    sources: [...had.sources, ...rec.sources.filter((x) => !had.sources.some((y) => y.url === x.url))],
+    basis: had.basis === rec.basis ? had.basis : `${had.basis} ${rec.basis}`,
+  };
 }
 
 /** Records that only name a person (a clubs file's `notSame`): each under her current id and official name. Throws on an id the registry never gave. */
@@ -321,13 +348,19 @@ export function main(argv: readonly string[]): number {
   }
   // Each sport's club memberships and the commitments, the same way (lib/players/clubs-schema.ts, commits-schema.ts).
   /** Rekeys one file's list; returns the ids its records name now. */
-  const rekeyFile = <R extends PersonRecord & { sources: ReadonlyArray<{ url: string }> }>(rel: string, list: string, same: (r: R) => string, check?: (records: R[]) => void): string[] => {
+  const rekeyFile = <R extends PersonRecord & { sources: ReadonlyArray<{ url: string }> }>(
+    rel: string,
+    list: string,
+    same: (r: R) => string,
+    check?: (records: R[]) => R[] | void,
+    merge?: (had: R, rec: R) => R,
+  ): string[] => {
     const at = path.join(root, rel);
     if (!existsSync(at)) return [];
     const raw = readFileSync(at, 'utf8');
     const json = JSON.parse(raw) as Json;
-    const records = rekeyRecords(json[list] as R[], file, rel, same);
-    check?.(records);
+    const rekeyed = rekeyRecords(json[list] as R[], file, rel, same, merge);
+    const records = check?.(rekeyed) ?? rekeyed;
     const next = { ...json, [list]: records };
     // A clubs file's roster rows ruled out for a player (`notSame`) follow her id and name the same way.
     if (Array.isArray(json.notSame)) next.notSame = rekeyPeople(json.notSame as PersonRecord[], file, rel);
@@ -336,6 +369,34 @@ export function main(argv: readonly string[]): number {
   };
   const clubPeople = new Map(
     SPORT_IDS.map((sport) => [sport, rekeyFile<PersonRecord & { club: string; sources: { url: string }[] }>(`${sportDataDir(sport)}/clubs.json`, 'memberships', (r) => r.club)] as const),
+  );
+  // What is known of a club person beyond her rows (lib/players/club-people-schema.ts): one record a person.
+  // A record whose person a school player's club tie has since taken (her rows are his now) is no club person's: it
+  // leaves the file, said here, so that what it found (a commitment, say) can be carried to the school player's files.
+  rekeyFile<ClubPlayerRecord>(
+    CLUB_PEOPLE_FILE,
+    'players',
+    () => 'person',
+    (records) => {
+      const clubOnly = new Set(file.players.filter((p) => p.stints.length > 0 && p.stints.every((s) => s.level === 'club')).map((p) => p.id));
+      // A record of a person a school player's tie took is research the build will not drop on its own: the curator
+      // moves what it holds (its commitment to data/commitments.json, its sources to the tie's in clubs.json) and
+      // then removes the record.
+      const theirs = records.filter((r) => !clubOnly.has(r.playerId));
+      if (theirs.length > 0) {
+        throw new Error(
+          theirs
+            .map(
+              (r) =>
+                `${CLUB_PEOPLE_FILE}: ${r.playerId} (${r.name}) is a school player's now. Move its research by hand, then remove the record: ` +
+                `school ${r.school?.name ?? 'none'}, commitment ${r.commitment?.college ?? 'none'}, sources ${r.sources.map((x) => x.url).join(' ') || 'none'}.`,
+            )
+            .join('\n'),
+        );
+      }
+      return [...records].sort((a, b) => (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0));
+    },
+    mergeClubPersonRecords,
   );
   // Keyed by what the commitment is, so two records that became one person's are only folded together when they agree;
   // two that do not reach the check below as two, and the build refuses them.
@@ -371,6 +432,16 @@ export function main(argv: readonly string[]): number {
     const body = formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed, careerOfAnotherSport(builtRosters, sport)));
     const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
     if (body !== had) writes.set(rel, body);
+  }
+  // The volleyball club people's index (lib/players/club-player-index.ts): what a club team's page shows of each.
+  {
+    const raw = writes.get(CLUB_PEOPLE_FILE) ?? (existsSync(path.join(root, CLUB_PEOPLE_FILE)) ? readFileSync(path.join(root, CLUB_PEOPLE_FILE), 'utf8') : null);
+    const people = raw === null ? null : ClubPeopleFileSchema.parse(JSON.parse(raw));
+    if (people !== null || file.players.some((p) => p.stints.some((s) => s.level === 'club'))) {
+      const body = formatClubPlayerIndex(buildClubPlayerIndex(file, 'volleyball', 'scripts/build-players.ts', accounts, people));
+      const had = existsSync(path.join(root, CLUB_PLAYER_INDEX_PATH)) ? readFileSync(path.join(root, CLUB_PLAYER_INDEX_PATH), 'utf8') : null;
+      if (body !== had) writes.set(CLUB_PLAYER_INDEX_PATH, body);
+    }
   }
   if (args.stamp) {
     for (const sport of SPORT_IDS) {

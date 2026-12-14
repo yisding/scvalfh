@@ -132,7 +132,8 @@ export function buildPlayerIndex(
   if (season !== null) {
     for (const p of file.players) {
       for (const s of p.stints) {
-        if (s.sport !== sport || s.season !== season || s.level === 'freshman') continue;
+        // A club stint (a club person's, lib/players/club-people.ts) is no school's row: the club index is hers.
+        if (s.sport !== sport || s.season !== season || s.level === 'freshman' || s.level === 'club') continue;
         if (s.gone) {
           if (!goneAt.has(p.id)) goneAt.set(p.id, s.team);
           continue;

@@ -70,7 +70,7 @@ export function buildTeamJvRosterView(slug: TeamSlug): TeamJvRosterView | null {
   // By number when most players have one (the varsity roster's rule), else by last name.
   const rows = sortedPlayers(roster).map((p): JvRosterRow => ({
     key: p.key,
-    name: p.fullName,
+    name: p.shownName,
     jersey: p.jersey,
     captain: p.isCaptain,
     facts: [p.grade === null ? null : gradeWord(p.grade), rowPositionWords(p), p.height].filter((f): f is string => f !== null),

@@ -18,14 +18,17 @@
 #
 # The registry a refresh commits is data/players.json, each sport's data/<sport>/team-rosters.json (the rosters as the
 # pages show them, built from the registry and the lists: lib/players/team-rosters-schema.ts) and
-# data/<sport>/player-index.json, plus the files filed by person the rebuild may re-key (below). The pages read
+# data/<sport>/player-index.json (and volleyball's club people's index, data/volleyball/club-player-index.json: the club
+# people are rebuilt from the kept club roster copy with the registry), plus the files filed by person the rebuild may
+# re-key (below). The pages read
 # team-rosters.json and never the roster files themselves, so rosters held back here stay off the site whole: the
 # committed team-rosters.json still matches the committed rosters. `--files` prints them
 # all, for the workflows that restore and commit them with the rosters; it exits 1 rather than print nothing.
 #
 #   scripts/refresh-player-registry.sh --files
 #
-# The files filed by person (data/player-accounts.json, data/commitments.json, each sport's clubs.json) are hand-curated
+# The files filed by person (data/player-accounts.json, data/commitments.json, each sport's clubs.json and
+# data/volleyball/club-people.json) are hand-curated
 # research, but a rebuild rewrites them mechanically: an id the registry retired (two records found to be one person)
 # becomes the id that stayed, and a record's `name` follows the person's official spelling (lib/players rekeyRecords,
 # rekeyAccounts). That used to fail this step and hold back every roster of the sport until a person committed it by
@@ -38,11 +41,11 @@ set -uo pipefail
 
 # The registry's files the repository holds, one per line.
 registry_files() {
-  git ls-files -- data/players.json 'data/*/player-index.json' 'data/*/team-rosters.json'
+  git ls-files -- data/players.json 'data/*/player-index.json' 'data/*/club-player-index.json' 'data/*/team-rosters.json'
 }
 # The files filed by person the repository holds: committed with the registry when a rebuild re-keys them.
 person_files() {
-  git ls-files -- data/player-accounts.json data/commitments.json 'data/*/clubs.json'
+  git ls-files -- data/player-accounts.json data/commitments.json 'data/*/clubs.json' 'data/*/club-people.json'
 }
 
 if [ "${1:-}" = "--files" ]; then

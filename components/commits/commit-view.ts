@@ -372,7 +372,7 @@ function commitRow(c: Commitment): CommitRow {
   return {
     key: commitAnchor(c),
     anchor: commitAnchor(c),
-    name: row.fullName,
+    name: row.shownName,
     school: { name: schoolName(c.teamSlug), href: `/teams/${c.teamSlug}#roster`, slug: c.teamSlug },
     // The grade the class heading is read from (commitClassOf): a stale MaxPreps grade corrected.
     facts: grade !== null ? [gradeWord(grade)] : [],

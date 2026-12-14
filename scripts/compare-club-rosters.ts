@@ -75,7 +75,7 @@ function schoolRows(): SchoolRow[] {
   const rows: SchoolRow[] = [];
   const add = (level: SchoolRow['level'], teamSlug: string, players: readonly MergedPlayer[]) => {
     for (const p of players) {
-      rows.push({ level, teamSlug, playerId: p.playerId, fullName: p.fullName, classYear: effectiveClassOf(season, p), statedClassYears: statedYears(p.profiles) });
+      rows.push({ level, teamSlug, playerId: p.playerId, fullName: p.fullName, ...(p.shownName !== p.fullName ? { shownName: p.shownName } : {}), classYear: effectiveClassOf(season, p), statedClassYears: statedYears(p.profiles) });
     }
   };
   for (const team of getAllEnrichedRosters()) add('varsity', team.slug, team.players);

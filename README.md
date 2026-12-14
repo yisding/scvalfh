@@ -2438,6 +2438,25 @@ club's public player list names her once under the roster's name with a class he
 time by `lib/players/club-recruiting.ts`. Five clubs publish such a list (Academy, City Beach, Lakas, Marin, SF Elite);
 NCSA and Hudl publish none, so a page there is known only for a tracked player. Roster names typed in capitals or
 with none are recased by the rule a MaxPreps roster's are (`lib/sources/person-name.ts`), at the read.
+
+**Club players as people, with their own pages and schools** (2026-12-14; DESIGN §47; the owner's decision: "For club
+players in volleyball without a high school link see if you can find evidence of a high school link through
+recruiting pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a
+full player record in our data jsons like high school players. If you find links to schools outside of our covered
+high schools display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites
+is a *club person* of `data/players.json` (`lib/players/club-people.ts`; 4,303 on the committed copy, both club
+seasons), with an id that never changes, a stint a club season on her club (level `club`) and the class year her own
+pages give. Her recruiting pages are filed under her in `data/player-accounts.json` (round `club`), and what her pages
+say of her (her high school, her commitment) in `data/volleyball/club-people.json`; `pnpm build-players` rebuilds the
+club people with the registry and writes `data/volleyball/club-player-index.json`, which the team pages read at build
+time (`lib/players/club-player-index.ts`). A club person's row on a club team's page shows "High school:" and the
+school her pages name: a school this site covers links its page, any other is its name and town. Then her commitment
+and her pages, as a school roster's. The pages were found by name on SportsRecruits, Hudl and Prep Dig (a Prep Dig page
+only when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming
+no club, gives a class her team admits and places her in the area this site covers as the only page of her name; each
+read twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster row to a player on a covered school's lists, the row became a
+club tie of that player in `data/volleyball/clubs.json` instead (70 ties). NCSA answers only a browser challenge
+now and was not read.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
@@ -3962,6 +3981,19 @@ rollover**: a season the registry has seen stays in it once `rosters.json` is ov
 gone with the files. It also writes each player's `playerId` into `data/<sport>/rosters-enrichment.json`, beside the
 MaxPreps `athleteId` the record was written against.
 
+**Each player's name is the site's own, part by part (since 2026-12-14).** Every record has `nameParts` — `first`,
+`middle`, `last` and `nickname` — and its `name` is the parts without the nickname. No source's spelling is the
+name: the parts are read off the fullest spelling the most sources agree on, with the last name a source gives
+apart (MaxPreps' rosters, a school's list and a club league's roster give names in parts, kept on each observation
+as `lastName`) and the nickname the most sources use, and every spelling a source used stays in `names`
+(misspellings included, as kind `spelling`). Where the rule reads a name wrong, give the parts in
+`data/player-identity.json` `names` (`"parts": { "first", "middle", "last", "nickname" }`, each but `first`
+optional) and run `pnpm build-players`; the first are Pacific Grove's Audrey and Eden Pin Gamecho, last name
+`Pin Gamecho` for both (MaxPreps writes "Audrey Pin (Gamecho)"). Every page shows the name as 'First Middle "Nickname" Last', in straight quotes:
+the roster lines carry it (`data/<sport>/team-rosters.json` `shownName`), and every page that names a player
+reads it from there (`lib/players/rosters.ts` `shownNameOf`). Joins still go by `name`. The rules are
+`lib/players/name-parts.ts` and `docs/DESIGN.md` §48.
+
 **An overlay record is about a person, not a MaxPreps row (since 2026-12-05).** A record of
 `data/<sport>/rosters-enrichment.json` joins the row its `athleteId` names while MaxPreps still has that row under
 the record's `fullName`. When it does not (the coach re-entered the roster under new ids, MaxPreps corrected a
@@ -3991,6 +4023,7 @@ registry id, so it follows her from season to season, school to school, squad to
 | `data/player-accounts.json` | her own recruiting pages, every sport's, each with the sports it shows her in and the research rounds that linked it (`linkedBy`) | her home row, in every build she is on |
 | `data/<sport>/clubs.json` `memberships` | her ties to that sport's clubs (current, earlier, or not known to be current) | her home row |
 | `data/commitments.json` | her college commitment, in any sport (each build's research round in `rounds`) | her home row when it is a varsity one, in every build she is on |
+| `data/volleyball/club-people.json` | a volleyball club person's high school and commitment as her own pages give them, and rows of another club that are hers (`alsoOn`) | her rows on the club team pages, through `data/volleyball/club-player-index.json` |
 
 Her *home row* in a build is her row on her team's varsity squad, else her row on its JV squad
 (`data/<sport>/team-rosters.json`, "The rosters the pages read" above): a player a list names twice is one row, and a
@@ -4021,7 +4054,13 @@ again (since 2026-12-01; before, a green run with a warning annotation held the 
 
 **Every high school player is a person.** Since 2026-11-26 a school's own varsity list (otherRosters `listed`:
 Marina, Newport Harbor) is read into the registry too, so a listed player has an id like any other. Players on
-club rosters alone (`data/soccer/club-rosters.json`) are not people here.
+club rosters alone (`data/soccer/club-rosters.json`) are not people here, except volleyball's: since 2026-12-14 every
+player of an NCVA league roster whose row no club tie cites is a *club person* (level `club`, identifiers of kind
+`club-roster`, `counts.clubOnly`; DESIGN §47), built after the school players and appended to them, so the school
+resolver never reads a club row. The rows of one club under one name are one person across the club seasons unless a
+season lists the name twice or two age groups admit no class in common; two clubs' rows are joined only by hand
+(`alsoOn`). A club person whose rows a new club tie cites hands her id to that school player as a former id. The
+weekly club roster check commits the kept copy alone: the club people follow it at the next `pnpm build-players`.
 
 **Changing schools.** A name is never joined across schools by rule. `review` lists a `possible-transfer` (one
 name at two schools, never in the same season, with class years each school's seasons can hold); a person answers

@@ -24,6 +24,7 @@ import type {
 } from '../../lib/players/player-stats-schema';
 import { SPORT } from '../../lib/sports/current';
 import type { Game, Team, TeamId } from '../../lib/types';
+import { shownNameOf } from '../../lib/players/rosters';
 import { playerAnchors, playerFacts } from '../teams/player-anchors';
 import { gamesSinceUpdate, hittingPercent, oneDecimal, perGameRate, savePercent, shootingPercent, threeDecimals } from '../teams/player-stats-view';
 import { plural } from '../words/plural';
@@ -404,7 +405,7 @@ function playerBoard(
     key: `${e.team.slug}:${e.player.careerId ?? `${e.player.shortName}-${i}`}`,
     rank,
     tied,
-    name: e.player.fullName,
+    name: shownNameOf(e.player.fullName, e.team.slug),
     facts: e.facts,
     team: teamRef(e.team, e.anchor),
     cells: spec.columns.map((c) => c.cell(e)),

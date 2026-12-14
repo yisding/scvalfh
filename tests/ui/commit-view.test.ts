@@ -273,11 +273,11 @@ describe('buildCommitsView (/commits)', () => {
     }
   });
 
-  it('shows each player under the roster’s spelling, with the college, the status and every source once', () => {
+  it('shows each player under the name the roster shows, with the college, the status and every source once', () => {
     for (const c of getCommitments()) {
       const row = allRows.find((r) => r.anchor === commitAnchor(c))!;
       const { college, program } = commitProgram(c);
-      expect(row.name).toBe(getCommittedPlayer(c).fullName);
+      expect(row.name).toBe(getCommittedPlayer(c).shownName);
       expect(row.school.href).toBe(`/teams/${c.teamSlug}#roster`);
       expect(row.college.name).toBe(collegeDisplayName(college));
       expect(row.college.sport).toBe(sportLabel(c.sport));

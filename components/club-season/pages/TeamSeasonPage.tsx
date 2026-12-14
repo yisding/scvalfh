@@ -7,11 +7,12 @@ import { SCHOOL_LINK, SchoolFace } from '../../clubs/ClubPlayers';
 import { rostersWords } from '../../clubs/club-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import { JerseyNumber } from '../../ui/JerseyNumber';
+import TeamMonogram from '../../ui/TeamMonogram';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
 import { Profiles } from '../../teams/TeamRoster';
-import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayerView, type TeamView } from '../league-view';
+import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayerView, type TeamRowSchoolView, type TeamView } from '../league-view';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41): its standing in each age group
@@ -27,7 +28,10 @@ import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayer
  * her school roster's, §43.5; her recruiting pages and commitment, §43.6). Since §43.6 (the owner's third decision
  * of the day) a player of no tracked roster also shows her own public SportsRecruits profile and the college it says
  * she has committed to, where her club's public player list names her (lib/players/club-recruiting.ts), and the
- * evidence of a school link (its status and sources) is left to the club's page. The
+ * evidence of a school link (its status and sources) is left to the club's page. Since §47 (owner decision,
+ * 2026-12-14) such a player is a person of the registry (a club person, lib/players/club-people.ts) and her row also
+ * shows the high school her own recruiting pages name, a school this site covers linking its page and any other by
+ * name and town, with every recruiting page of hers found (lib/players/club-player-index.ts). The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
  * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
@@ -78,6 +82,28 @@ function SchoolLine({ row }: { row: TeamPlayerView }) {
   );
 }
 
+/**
+ * A club person's high school as her own recruiting pages name it (DESIGN §47): a school this site covers links its
+ * page, with its logo; any other is its name, then its city and state where her pages give them.
+ */
+function PageSchoolLine({ school }: { school: TeamRowSchoolView }) {
+  return (
+    <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
+      <span className="text-ink-3">High school:</span>{' '}
+      {school.href !== null && school.slug !== null ? (
+        <Link href={school.href} prefetch={false} className={SCHOOL_LINK}>
+          <TeamMonogram team={{ name: school.name, slug: school.slug }} size={24} /> <span>{school.name}</span>
+        </Link>
+      ) : (
+        <span>
+          {school.name}
+          {school.place ? <span className="text-ink-3"> ({school.place})</span> : null}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /** A commitment line, worded and drawn as a school roster's (components/teams/TeamRoster.tsx `Commitment`). */
 function CommitLine({ name, line }: { name: string; line: TeamCommitView }) {
   return (
@@ -110,9 +136,9 @@ function CommitLine({ name, line }: { name: string; line: TeamCommitView }) {
 }
 
 /**
- * The team's roster (DESIGN §43, §43.6), laid out as a school's (components/teams/TeamRoster.tsx): by jersey number,
- * each player her number and name, then, where this site has them, her high school with her grade and position there,
- * her college commitment and her own recruiting pages. What ties a player to her school is not shown here: the
+ * The team's roster (DESIGN §43, §43.6, §47), laid out as a school's (components/teams/TeamRoster.tsx): by jersey number,
+ * each player her number and name, then, where this site has them, her high school with her grade and position there
+ * (a club person's as her own pages name it), her college commitment and her own recruiting pages. What ties a player to her school is not shown here: the
  * club's page lists the pages behind each link.
  */
 function Roster({ view }: { view: TeamView }) {
@@ -145,6 +171,9 @@ function Roster({ view }: { view: TeamView }) {
         ) : (
           `No player on the ${view.rosters} this site tracks is linked to this team.`
         )}{' '}
+        {roster.withPageSchool > 0
+          ? ' For any other player, a high school is the one her own public recruiting pages name, when they do; a school this site covers links its page.'
+          : ''}{' '}
         A player with no school listed may still play for one, here or elsewhere.
         {roster.recruiting ? ' A recruiting page is the player’s own public profile, and a commitment is one a public page reports.' : ''}
       </p>
@@ -162,6 +191,11 @@ function Roster({ view }: { view: TeamView }) {
                 <>
                   {' '}
                   <SchoolLine row={row.player} />
+                </>
+              ) : row.school ? (
+                <>
+                  {' '}
+                  <PageSchoolLine school={row.school} />
                 </>
               ) : null}
               {row.commitment ? (
@@ -325,7 +359,13 @@ export async function TeamSeasonPage({ slug, season, team }: { slug: string; sea
       <SectionHeader
         id="players"
         kicker="Roster"
-        meta={count > 0 ? [plural(count, 'player'), view.roster.withSchool > 0 ? `${view.roster.withSchool} with a high school listed` : null].filter(Boolean).join(' · ') : undefined}
+        meta={
+          count > 0
+            ? [plural(count, 'player'), view.roster.withSchool + view.roster.withPageSchool > 0 ? `${view.roster.withSchool + view.roster.withPageSchool} with a high school listed` : null]
+                .filter(Boolean)
+                .join(' · ')
+            : undefined
+        }
       />
       <Roster view={view} />
     </section>

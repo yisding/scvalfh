@@ -3675,6 +3675,20 @@ passes whose findings were assembled by script; every page kept was read twice, 
 - **Not covered**: most colleges' signing releases, student papers at most PAL, AAA and PSAL schools, name-by-name
   web searches for most of the class of 2027, Hudl's athlete search for players at the 63 schools with no Hudl
   roster, and Prep Dig for grades 9 and 10.
+- **The club round (2026-12-14; DESIGN §47; README, "Club players as people").** The players of the kept NCVA copy
+  whose rows no club tie cites, by club and name (4,371 over the 2025-26 and 2026-27 club seasons), looked for by
+  name on their own recruiting pages:
+  - **SportsRecruits**: an address probe (about 22,700 addresses, one at a time with a pause, waiting out 429s; a live page
+    is one that carries a user id, since a missing profile answers 200), then each live volleyball page's own public data
+    call (clubs, teams, high schools, class, commitment). 5,357 live volleyball pages.
+  - **Hudl**: the public athlete search by name (the fan site's GraphQL endpoint), volleyball athletes in California, then
+    each profile's own data (its teams with organization and years, class, location): 2,732 profiles read.
+  - **Prep Dig**: an address probe (`prepdig.com/player/<first-last>/`, then `-2` and on), the page's "About" line
+    (class, school, club) and its claim block: 755 pages.
+  - **NCSA** answered every request, a headless browser's too, with a Cloudflare challenge: not read.
+  - **Kept** by the rule of DESIGN §47.3, each page read a second time the same day and kept only where the reads agree:
+    2,152 pages linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig); the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments in `data/volleyball/club-people.json`; 70 roster rows whose pages named a covered school's player became club ties of that player (49 new, 21 grown), with 83 of their pages filed under them. Two girls who changed clubs between the seasons, each with a Hudl page naming both, are one person each (`alsoOn`). Decided by hand: 15 schools (two pages naming two schools: the later, or the one more pages name; a "Saint Francis" or "Foothill" with no town, by the club's area: Mountain View, Pleasanton), one roster row judged a school player's (Vivi Casamento of Saint Francis, Genevieve on Red Rock's roster, `ONE_PLAYER_NAMES`), and two pages left out that matched two club people of one name with no club on the page.
+  - **Left for a person**: nothing: the schools two pages disagree on and the ambiguous "Saint Francis" and "Foothill" were decided by hand (above). Not linked: 258 further pages of one platform for a player who has one there (a club often makes her a Hudl account a season), and 15 pages already filed under another person.
 
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site (`data/field-hockey/hudl-streams.json`)
 

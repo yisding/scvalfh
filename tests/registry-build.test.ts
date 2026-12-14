@@ -16,7 +16,7 @@ import {
   type PlayersFile,
 } from '../lib/players/registry-schema';
 import { currentSeasonSightings, pastSeasonSightings } from '../lib/players/registry-sources';
-import { rekeyPeople, rekeyRecords } from '../scripts/build-players';
+import { mergeClubPersonRecords, rekeyPeople, rekeyRecords } from '../scripts/build-players';
 import type { RosterDrift } from '../lib/players/roster-drift';
 
 const NO_IDENTITY: PlayerIdentity = { notes: [], sameAs: [], rowSplits: [], distinct: [], notSame: [], names: [] };
@@ -1049,6 +1049,19 @@ describe('what is filed by person', () => {
       ['p00000000a1', 'ithaca'],
       ['p00000000a1', 'vassar'],
     ]);
+  });
+
+  it('two club-person records that become one person\'s keep what each says, and refuse two schools', () => {
+    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
+    const src = (url: string, statedSchool: string | null) => ({ url, kind: 'hudl' as const, quote: 'q', statedSchool, statedClassYear: 2028, statedClub: 'Alpha VBC' });
+    const school = { name: 'Lincoln High School', city: 'San Jose', state: 'CA', team: null };
+    const joinOnly = { playerId: 'p00000000a1', name: 'x', school: null, commitment: null, alsoOn: [{ url: 'https://a.test/roster', name: 'Ada Ng' }], confidence: 'high' as const, sources: [src('https://a.test', null)], basis: 'A page names both clubs.' };
+    const facts = { playerId: 'p00000000b2', name: 'x', school, commitment: { college: 'UC Davis', url: 'https://b.test' }, confidence: 'high' as const, sources: [src('https://b.test', 'Lincoln High School')], basis: 'Her page names her school.' };
+    const [one, ...rest] = rekeyRecords([joinOnly, facts], file, 'test', () => 'person', mergeClubPersonRecords);
+    expect(rest).toEqual([]);
+    expect(one).toMatchObject({ playerId: 'p00000000a1', name: 'Ada Ng', school, commitment: facts.commitment, alsoOn: joinOnly.alsoOn });
+    expect(one.sources.map((x) => x.url)).toEqual(['https://a.test', 'https://b.test']);
+    expect(() => rekeyRecords([{ ...facts, playerId: 'p00000000a1' }, { ...facts, school: { ...school, name: 'Gunn High School' } }], file, 'test', () => 'person', mergeClubPersonRecords)).toThrow(/two schools/);
   });
 
   it('when a join is undone, the pages filed under the id it gave back go with that person', () => {
