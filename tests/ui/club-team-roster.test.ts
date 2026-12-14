@@ -271,6 +271,8 @@ describe('a club team’s roster in the volleyball build', () => {
     // The committed files: the clubs with a public list do reach their teams' pages.
     expect(withPages).toBeGreaterThan(100);
     expect(committed).toBeGreaterThan(0);
+    // ... and the club people's own pages name a high school for some of their players.
+    expect(withSchool).toBeGreaterThan(0);
   });
 
   it('gives each player the number the league roster gives her, a tracked player her roster row’s', () => {

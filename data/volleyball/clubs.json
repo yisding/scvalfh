@@ -23344,9 +23344,25 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247053/roster",
+          "kind": "league-roster",
+          "quote": "Apex 17 (17s) | Rhyasen, Eva",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/eva_rhyasen3",
+          "kind": "sportsrecruits",
+          "quote": "Apex / Pioneer High School / 2027",
+          "statedSchool": "Pioneer High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), the day the club got its record: 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Set aside for the later season: Apex 17's roster in the 2026 NCVA Girls Power League, which lists the name too."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), the day the club got its record: 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Set aside for the later season: Apex 17's roster in the 2026 NCVA Girls Power League, which lists the name too. Her own SportsRecruits volleyball profile names the club and Pioneer High School, and the club's league roster lists her (2025-26 Apex 17). her page is already filed under her; same name on pioneer. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     },
     {
       "playerId": "pb930ecda0e",
@@ -23364,9 +23380,25 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247053/roster",
+          "kind": "league-roster",
+          "quote": "Apex 17 (17s) | Rhyasen, Ella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/ella_rhyasen2",
+          "kind": "sportsrecruits",
+          "quote": "Apex Volleyball Club / Pioneer High School / 2027",
+          "statedSchool": "Pioneer High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), the day the club got its record: 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Set aside for the later season: Apex 17's roster in the 2026 NCVA Girls Power League, which lists the name too."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), the day the club got its record: 2027 NCVA Girls Power League (the 2026-27 club season): Apex 18 (18s; the classes of 2027 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Set aside for the later season: Apex 17's roster in the 2026 NCVA Girls Power League, which lists the name too. Her own SportsRecruits volleyball profile names the club and Pioneer High School, and the club's league roster lists her (2025-26 Apex 17). her page is already filed under her; same name on pioneer. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     },
     {
       "playerId": "p2e2d9fd050",
@@ -28083,9 +28115,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246777/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 16 Elite (16s) | Reyes, Gemma",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 17 Elite (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her MaxPreps career page, linked from the school's roster row, lists the club in its club teams. Each page was read twice and the entries agree; the page gives the club season, so the status is current. Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2027 NCVA Girls Power League (the 2026-27 club season): Main Beach 17 Elite (17s; the classes of 2027 and 2028 its age group admits) lists a player of this name, which agrees with the roster's class of 2027; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. Her own Hudl profile names the club and Soquel High School, and the club's league roster lists her (2025-26 Main Beach 16 Elite). her page is already filed under her; same name on soquel. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     },
     {
       "playerId": "peb35d8022b",
@@ -28635,9 +28675,9 @@
       "playerId": "p360180d77c",
       "name": "Elora Shester",
       "club": "sand-city-volleyball-club",
-      "clubTeam": "Monterey Girls 17 Black",
-      "status": "unknown",
-      "asOf": "2025",
+      "clubTeam": "SAND 17-Black",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -28647,9 +28687,17 @@
           "statedSchool": "Monterey High School",
           "statedClassYear": 2028,
           "sourceDate": "2025"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246350/roster",
+          "kind": "league-roster",
+          "quote": "SAND 17-Black (17s) | Shester, Elora",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. Her own Hudl profile names the club and Monterey High School, and the club's league roster lists her (2025-26 SAND 17-Black). her page is already filed under her; same name on monterey. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     },
     {
       "playerId": "p444579d4bb",
@@ -35638,6 +35686,227 @@
         }
       ],
       "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): Tyrants 14 Blue (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+    },
+    {
+      "playerId": "p8ddad1b343",
+      "name": "Naya Sherick",
+      "club": "red-rock-volleyball",
+      "clubTeam": "Red Rock 15 Joey - Redwood City",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepdig.com/player/nayarit-sherick/",
+          "kind": "other",
+          "quote": "Nayarit Sherick is a 5'10\" Right-Side Hitter/Middle Blocker in the 2029 class. Sherick attends Aragon in California and plays club volleyball for Red Rock Volleyball Club . Sherick's Player Profile was created on June 16, 2026.",
+          "statedSchool": "Aragon",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/29558270",
+          "kind": "hudl",
+          "quote": "Red Rock Girls RWC 15-2, Red Rock Volleyball (2025); class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/245930/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 15 Joey - Redwood City (15s) | Sherick, Nayarit",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Nayarit Sherick"
+        }
+      ],
+      "basis": "Her own Hudl profile, Prep Dig player page names the club and Aragon, and the club's league roster lists her (2025-26 Red Rock 15 Joey - Redwood City) as Nayarit Sherick, another form of her name. another form on aragon. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p85c32b62b7",
+      "name": "Chloe Hansbury",
+      "club": "sf-elite-volleyball-club",
+      "clubTeam": "SF Elite 17 Rachael",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27576985",
+          "kind": "hudl",
+          "quote": "Girls Varsity Volleyball, Sacred Heart Cathedral High School (2025 - Present); 17 Rachael, SF Elite Volleyball Club (2025); class of 2027",
+          "statedSchool": "Sacred Heart Cathedral High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246145/roster",
+          "kind": "league-roster",
+          "quote": "SF Elite 17 Rachael (17s) | Hansbury, Chloe",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Her own Hudl profile names the club and Sacred Heart Cathedral High School, and the club's league roster lists her (2025-26 SF Elite 17 Rachael). same name on sacred-heart-cathedral. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p5295dba401",
+      "name": "Chloe Nielson",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 17 Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23507004",
+          "kind": "hudl",
+          "quote": "Girls 17 Black, Mountain View Volleyball Club (2025); Leland Girls Varsity Volleyball, Leland High School (2024 - Present); class of 2026",
+          "statedSchool": "Leland High School",
+          "statedClassYear": 2026,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246375/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 17 Black (17s) | Nielson, Chloe",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Her own Hudl profile names the club and Leland High School, and the club's league roster lists her (2025-26 MVVC G 17 Black). same name on leland. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p67d7d071bc",
+      "name": "Elina Yin",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 17 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/24304728",
+          "kind": "hudl",
+          "quote": "Girls 17 Red, Mountain View Volleyball Club (2025); Girls Varsity Volleyball, Valley Christian High School (2023 - Present); G16 Red, Mountain View Volleyball Club (2024); Vision 14 Blue, Vision Volleyball Club (2022 - 2024); class of 2027",
+          "statedSchool": "Valley Christian High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246376/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 17 Red (17s) | Yin, Elina",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Her own Hudl profile names the club and Valley Christian High School, and the club's league roster lists her (2025-26 MVVC G 17 Red). same name on valley-christian. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p63c560a873",
+      "name": "Nylah Dorsey",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 17 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/nylah_dorsey2",
+          "kind": "sportsrecruits",
+          "quote": "MVVC / Leland High School / 2026",
+          "statedSchool": "Leland High School",
+          "statedClassYear": 2026,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/17246909",
+          "kind": "hudl",
+          "quote": "G15 Red, Mountain View Volleyball Club (2023 - 2024); Leland Girls Varsity Volleyball, Leland High School (2023 - Present); Girls 17 Red, Mountain View Volleyball Club (2025); G16 Red, Mountain View Volleyball Club (2024); class of 2026",
+          "statedSchool": "Leland High School",
+          "statedClassYear": 2026,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246376/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 17 Red (17s) | Dorsey, Nylah",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Her own Hudl profile, SportsRecruits volleyball profile names the club and Leland High School, and the club's league roster lists her (2025-26 MVVC G 17 Red). same name on leland. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p8c883865f4",
+      "name": "Chloe Zeng",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 17 White",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22276537",
+          "kind": "hudl",
+          "quote": "Girls 17 White, Mountain View Volleyball Club (2025); Womens Varsity Volleyball, Saratoga High School (2024 - Present); class of 2028",
+          "statedSchool": "Saratoga High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246377/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 17 White (17s) | Zeng, Chloe",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Her own Hudl profile names the club and Saratoga High School, and the club's league roster lists her (2025-26 MVVC G 17 White). same name on saratoga. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
+    },
+    {
+      "playerId": "p5ca0b9a8af",
+      "name": "Sadie Rhyasen",
+      "club": "apex-volleyball-club",
+      "clubTeam": "Apex 18",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/sadie_rhyasen2",
+          "kind": "sportsrecruits",
+          "quote": "Apex Volleyball Club / Pioneer / 2028",
+          "statedSchool": "Pioneer",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247053/roster",
+          "kind": "league-roster",
+          "quote": "Apex 17 (17s) | Rhyasen, Sadie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/276211/roster",
+          "kind": "league-roster",
+          "quote": "Apex 18 (18s) | Rhyasen, Sadie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her own SportsRecruits volleyball profile names the club and Pioneer, and the club's league roster lists her (2025-26 Apex 17; 2026-27 Apex 18). her page is already filed under her; same name on pioneer. Found by the 2026-12-14 club round (README, \"Club players as people\") and read twice."
     }
   ],
   "notSame": [
