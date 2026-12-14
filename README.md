@@ -545,8 +545,9 @@ branch. After that date every run reads nothing, prints a warning ("NCVA league 
 summary, until a person turns the registry and the date over (below). Then `scripts/ncva-refresh.sh` runs the fetch (no
 `--event`: the registry's current entries, never the archive) and decides from the fetch's `--status` file and git, never
 from its log, which holds the source's names. On a file that changed it runs **the gate** (`scripts/ncva-gate.sh`): the
-whole suite (`pnpm test`), then the volleyball build and its four checks with ci's commands and env (`SCVAL_SPORT=volleyball
-SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`, `assert:prerender`, `assert:budgets`, `assert:copy`, `assert:text-runs`). It
+whole suite (`pnpm test`), then the volleyball `next build` and the four checks ci runs on the volleyball build (ci runs them
+on its Worker), with ci's env (`SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`, `assert:prerender`,
+`assert:budgets`, `assert:copy`, `assert:text-runs`). It
 puts back whatever it does not commit. The gate is the suite and the volleyball build with those four checks, and nothing
 else: it does not run the typecheck, the lint, the Worker build, the smoke test or the axe pass, so it does not stand in
 for everything ci would have caught (below). The workflow commits the event file (`data: refresh NCVA <day> · a fact of
@@ -2115,11 +2116,17 @@ that `_headers` is there, and that nothing else ships: no precompressed copy, an
 top level of the upload but `_headers`, `_next/` and `_vinext/` unless `.assetsignore` keeps it
 out. Then each starts its server (`vinext start`, or the Worker in workerd through `vite preview`)
 and runs the same `scripts/smoke-server.sh` and axe passes against it (the Worker's axe pass outside a pull
-request only). The other sports' jobs build each sport with Next and as its Worker, whose prerender is
-vinext's, so they make no separate `pnpm build:vinext`. Volleyball's, the longest, is three jobs side by side:
-its Next build with the build assertions, and its Worker built twice, once for the smoke and once for the axe pass
-(the Worker's output is over a gigabyte, too big to hand between jobs). Uploading the Worker is Cloudflare Workers
-Builds' job (see "Cloudflare Workers").
+request only). The other sports ship only as Workers, so their jobs build each sport as its Worker alone, whose
+prerender is vinext's, and run the build assertions on it: `assert-vinext-prerender.ts --cloudflare` (which also checks
+every team page's Roster and Player stats sections, as `assert:prerender` does on the Next build), then
+`assert:budgets --vinext`, `assert:copy --vinext` and `assert:text-runs --vinext`, which read the vinext prerender
+(`dist/server/prerendered-routes`, `scripts/lib/built-pages.ts`) instead of `.next`. There is no `next build` of a sport
+but field hockey. With `--vinext` the budgets measure first-load JS from the page itself (the scripts it loads and their
+static imports, `scripts/lib/vinext-first-load.ts`), against the Next line plus what vinext's client runtime weighs over
+Next's, and `assert:copy` also reads each page's whole RSC payload (its `.rsc` file), since vinext cuts the payload it
+inlines wherever its stream flushed. Volleyball's, the longest, is two jobs side by side, each building the Worker: one
+runs the assertions and the smoke, the other the axe pass (the Worker's output is over a gigabyte, too big to hand
+between jobs). Uploading the Worker is Cloudflare Workers Builds' job (see "Cloudflare Workers").
 
 ### Girls soccer
 

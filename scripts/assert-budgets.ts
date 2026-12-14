@@ -6,6 +6,14 @@
  *
  *   pnpm build && pnpm assert:budgets                 # every Next budget, + the Worker when built
  *   pnpm build:cloudflare && pnpm exec tsx scripts/assert-budgets.ts --worker-only
+ *   pnpm build:cloudflare && pnpm assert:budgets --vinext   # every budget on the Worker's prerender, + the Worker
+ *
+ * `--vinext` reads the pages of the vinext prerender instead of the `next build` (scripts/lib/built-pages.ts): CI
+ * checks the sport builds other than field hockey that way, since they ship only as Workers. The HTML and RSC lines
+ * are measured the same way on those pages. vinext writes no route-bundle-stats.json, so first-load JS is measured
+ * from the page (scripts/lib/vinext-first-load.ts: the scripts it loads and their static imports, uncompressed), on
+ * the largest page of each route, against the same line plus VINEXT_RUNTIME, the bytes vinext's client runtime weighs
+ * over Next's (see its comment).
  *
  * | Measure                                                        | Limit                              |
  * |----------------------------------------------------------------|------------------------------------|
@@ -35,6 +43,7 @@
  * | `/recruiting` HTML gzip (volleyball, DESIGN §17.4)             | ≤ 1.7 × baseline `schedule`        |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
  * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 2500 KB               |
+ * | Worker gzip, the other sports' builds                          | reported only, no line yet         |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
  * build crossed nine lines of this table (the Worker among them) and came within 1 % of a tenth
@@ -136,14 +145,26 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
+import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
+import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_FIELD_HOCKEY, IS_VOLLEYBALL } from '../lib/sports/current';
 
-const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
+const VINEXT_PRERENDER = 'dist/server/vinext-prerender.json';
 const WORKER_BUNDLE = '.cloudflare/output/v0/workers/default/bundle';
 // An empty SCVAL_SNAPSHOT means the bundled file, as lib/data.ts load() (the canonical rule) reads it.
 const SNAPSHOT = process.env.SCVAL_SNAPSHOT || `${DATA_DIR}/snapshot.json`;
 const KB = 1024;
+/**
+ * What vinext's client runtime weighs over Next's, on every route alike (`--vinext`, header). Measured on 2026-12-14
+ * (next 16.4.6, vinext 1.4.5) by building each of the five sports both ways at one instant and taking, route by route,
+ * the page's first-load JS (scripts/lib/vinext-first-load.ts) less Next's firstLoadUncompressedJsBytes for the route:
+ * from 32,339 B (volleyball's /teams/[slug]) to 33,074 B (field hockey's /festival/clubs/[club]), 32.9 KB on most
+ * routes. So the Next lines are kept, each raised by 33 KB, and a route has about the headroom here it has on Next.
+ * A vinext upgrade that grows its runtime moves this number, measured the same way, as the dependency update of
+ * 2026-11-10 moved the Next lines' allowance.
+ */
+const VINEXT_RUNTIME = 33 * KB;
 
 interface Weights { html: number; htmlGzip: number; rsc: number; rscGzip: number; firstLoadJs: number }
 type BaselineName = 'index' | 'standings' | 'schedule' | 'playoffs' | 'teams';
@@ -176,7 +197,7 @@ function check(label: string, actual: number, limit: number, rule: string): void
 function file(name: string): Buffer {
   const p = path.join(APP, name);
   if (!existsSync(p)) {
-    failures.push(`${p} missing — run \`pnpm build\` first`);
+    failures.push(`${p} missing — run ${BUILD_COMMAND} first`);
     return Buffer.alloc(0);
   }
   return readFileSync(p);
@@ -268,7 +289,7 @@ if (!workerOnly) {
   // on the five-league tree); the SoCal pages run from 27,900 (Southwest) to 45,382 B (Canyon Hills).
   const teamDir = path.join(APP, 'teams');
   const teamPages = existsSync(teamDir) ? readdirSync(teamDir).filter((f) => f.endsWith('.html')).sort() : [];
-  if (teamPages.length === 0) failures.push(`${teamDir} has no prerendered team pages — run \`pnpm build\` first`);
+  if (teamPages.length === 0) failures.push(`${teamDir} has no prerendered team pages — run ${BUILD_COMMAND} first`);
   const teamGz = teamPages.map((f) => ({ f, bytes: gz(file(`teams/${f}`)) }));
   const biggest = teamGz.reduce((m, x) => (x.bytes > m.bytes ? x : m), { f: '', bytes: 0 });
   if (teamGz.length) {
@@ -309,7 +330,7 @@ if (!workerOnly) {
         ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar') && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
-        failures.push(`${dir} has no prerendered ${what} pages — run \`pnpm build\` first`);
+        failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
         continue;
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(`${family}/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
@@ -332,7 +353,7 @@ if (!workerOnly) {
       ['edition>/<division', all.filter((f) => f.includes('/')), 0.7],
     ] as const) {
       if (pages.length === 0) {
-        failures.push(`${dir} has no prerendered ${what} pages — run \`pnpm build\` first`);
+        failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
         continue;
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(`club-results/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
@@ -369,7 +390,7 @@ if (!workerOnly) {
     ] as const) {
       const pages = all.filter((f) => pattern.test(f));
       if (pages.length === 0) {
-        failures.push(`no prerendered ${what} pages — run \`pnpm build\` first`);
+        failures.push(`no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
         continue;
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
@@ -394,7 +415,7 @@ if (!workerOnly) {
     check('/recruiting HTML gzip', gz(file('recruiting.html')), 1.7 * sched, '1.7 × schedule');
     const dir = path.join(APP, 'clubs');
     const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
-    if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run \`pnpm build\` first`);
+    if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run ${BUILD_COMMAND} first`);
     else {
       const largest = pages.map((f) => ({ f, bytes: gz(file(`clubs/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
       check(`/clubs/<club> HTML gzip, largest of ${pages.length}`, largest.bytes, 0.4 * sched, `0.4 × schedule: ${largest.f}`);
@@ -402,8 +423,11 @@ if (!workerOnly) {
   }
 
   // ------------------------------------------------------------ first-load client JS
-  if (!existsSync(STATS)) {
-    failures.push(`${STATS} missing — run \`pnpm build\` first`);
+  const assets = VINEXT ? clientAssetsDir() : null;
+  if (VINEXT && !assets) {
+    failures.push(`no vinext client output (.cloudflare/output/v0/workers/default/assets or dist/client) — run ${BUILD_COMMAND} first`);
+  } else if (!VINEXT && !existsSync(STATS)) {
+    failures.push(`${STATS} missing — run ${BUILD_COMMAND} first`);
   } else {
     // The EAL moved these by at most 49 B on 2026-10-04 (no config reached a client bundle).
     // The Southern California amendment (2026-10-06, DESIGN §24.6), against the five-league tree
@@ -423,7 +447,7 @@ if (!workerOnly) {
     // left before it, so the allowance went from 20 KB to 24 KB on every line: /teams is now
     // 491,581 of 494,463 B (2,882 B left). A config, registry or zod leak is tens of KB, so the
     // line still catches what it is for.
-    const stats = JSON.parse(readFileSync(STATS, 'utf8')) as Array<{ route: string; firstLoadUncompressedJsBytes: number }>;
+    const stats = VINEXT ? [] : (JSON.parse(readFileSync(STATS, 'utf8')) as Array<{ route: string; firstLoadUncompressedJsBytes: number }>);
     const js: Array<[route: string, base: BaselineName]> = [
       ['/', 'index'],
       // Today's score view wherever it lives (DESIGN §40). In a build whose home is Scores it is `/`'s page without
@@ -466,7 +490,26 @@ if (!workerOnly) {
           )
         : []),
     ];
+    const meter = assets ? firstLoadMeter(assets) : null;
+    // Which route made each page (scripts/lib/vinext-first-load.ts routePages).
+    const prerendered: PrerenderedRoute[] =
+      VINEXT && existsSync(VINEXT_PRERENDER) ? (JSON.parse(readFileSync(VINEXT_PRERENDER, 'utf8')) as { routes: PrerenderedRoute[] }).routes : [];
     for (const [route, base] of js) {
+      if (VINEXT) {
+        const pages = routePages(route, prerendered).filter((f) => existsSync(path.join(APP, f)));
+        if (pages.length === 0) {
+          failures.push(`no prerendered page of ${route} in ${APP} — run ${BUILD_COMMAND} first`);
+          continue;
+        }
+        const largest = pages.map((f) => ({ f, bytes: meter!.bytes(readFileSync(path.join(APP, f), 'utf8')) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+        check(
+          `first-load JS ${route}`,
+          largest.bytes,
+          baseline[base].firstLoadJs + VINEXT_RUNTIME + 24 * KB,
+          `${base} + vinext runtime + 24 KB${pages.length > 1 ? `: ${largest.f}` : ''}`,
+        );
+        continue;
+      }
       const row = stats.find((r) => r.route === route);
       if (!row) {
         failures.push(`${STATS} has no row for ${route}`);
@@ -474,6 +517,7 @@ if (!workerOnly) {
       }
       check(`first-load JS ${route}`, row.firstLoadUncompressedJsBytes, baseline[base].firstLoadJs + 24 * KB, `${base} + 24 KB`);
     }
+    if (meter?.missing.size) failures.push(`pages load scripts that are not in ${assets}: ${[...meter.missing].slice(0, 5).join(', ')}`);
   }
 }
 
@@ -556,8 +600,13 @@ if (existsSync(WORKER_BUNDLE)) {
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
     if (IS_VOLLEYBALL) {
       check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 2500 * KB, 'baseline + 2500 KB, volleyball');
-    } else {
+    } else if (IS_FIELD_HOCKEY) {
       check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
+    } else {
+      // The other sports' Workers have no line of their own: ci weighed only field hockey's (the cloudflare job) and
+      // volleyball's, and these are reported so a line can be set from them. Basketball's was 3,271.9 KB on 2026-12-14,
+      // 99.4 % of field hockey's line, so that line would not fit it.
+      rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no line for this sport: reported only)`);
     }
   }
 } else if (workerOnly) {

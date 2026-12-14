@@ -26,7 +26,9 @@
  * date and `teams/<slug>` for the registry's teams; data/field-hockey/clubs.json (DESIGN §17, SPEC §1.1j2,
  * through lib/players/clubs.ts) gives `clubs/<slug>` for exactly its slugs, with no OG card (they take the
  * root one); `clubs` and `commits` (DESIGN §21) are fixed pages with the root card.
- * No prerendered path may contain ':'. Every family with an image has
+ * Every team page has its Roster and Player stats sections (`id="roster"`, `id="player-stats"`), or neither in a
+ * build that lists no players, as scripts/assert-prerender.ts checks the `next build`. No prerendered path may
+ * contain ':'. Every family with an image has
  * OG/page parity BY NAME (`game/X.html` ⇔ `game/X/opengraph-image.route`, and the same for
  * standings, schedule, playoffs, teams, scores), never by count. The prerendered sitemap must list
  * exactly the prerendered pages, and never a redirected alias (SPEC §8.1, §12.3); the clubs pages are in it, so that check covers them too.
@@ -51,7 +53,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../lib/data';
-import { HAS_CLUB_LEAGUE } from '../lib/sports/current';
+import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../lib/sports/current';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { LABEL_SHAPE } from '../lib/ncva/club-season';
 import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
@@ -112,6 +114,19 @@ const leagueChecked = checkLeaguePages(
   fail,
 );
 if (HAS_CLUB_LEAGUE) console.log(`league pages holding their data: ${leagueChecked}`);
+// Roster and Player stats on every team page, as scripts/assert-prerender.ts holds the `next build` to (the sport
+// builds other than field hockey are checked only here, on their Worker): or neither, in a build that lists no players.
+const noSections: string[] = [];
+for (const slug of expected.slugs) {
+  if (!fileSet.has(`teams/${slug}.html`)) continue; // already reported by the teams family
+  const html = fs.readFileSync(path.join(dir, `teams/${slug}.html`), 'utf8');
+  for (const id of ['roster', 'player-stats']) {
+    if (html.includes(`id="${id}"`) !== LISTS_PLAYERS) noSections.push(`${slug} (#${id})`);
+  }
+}
+if (noSections.length) {
+  fail(`teams/: ${noSections.length} team page section(s) ${LISTS_PLAYERS ? 'missing' : 'present in a build that lists no players'}: ${sample(noSections)}`);
+}
 console.log(`prerendered: ${routes.length} routes; ${counts.join('; ')} ` +
   `(game = ${gameParams.length} games; ${redirectParams.length} aliases redirected)`);
 

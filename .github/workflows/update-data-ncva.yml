@@ -40,9 +40,9 @@
 #      read that changes only the read's time leaves the file byte for byte as committed and commits nothing.
 #   2. Decide: failed, refused, private, no-age-groups, unchanged, written, flag-off, withdrawn or held. A file that
 #      changed passes the gate (scripts/ncva-gate.sh) on exactly the tree to be committed: the WHOLE suite (`pnpm test`:
-#      the schema test, the registry's, the join check of item 4, every page test that reads it), then the Next half of
-#      ci's volleyball job (`pnpm build` and its four checks); not the typecheck, the lint, the Worker build, smoke or
-#      axe. A failed gate holds the file. Only a withdrawal is exempt (a flag that was on turned off, per event file from
+#      the schema test, the registry's, the join check of item 4, every page test that reads it), then the volleyball
+#      `pnpm build` and the four checks ci runs on the volleyball build (ci runs them on its Worker); not the typecheck,
+#      the lint, the Worker build, smoke or axe. A failed gate holds the file. Only a withdrawal is exempt (a flag that was on turned off, per event file from
 #      the fetch's status): the withdrawal ALONE (the committed file with just those results taken out) is gated,
 #      reported and committed whatever that says (withdrawn), and the rest of the read waits. Anything not committed is
 #      put back. Every log is printed with workflow commands stopped (a random token), so no name from the source is

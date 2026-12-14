@@ -4,11 +4,13 @@
 # workflow's token starts no CI run, and Workers Builds deploys the volleyball Worker from that push, so what CI would
 # have caught must be caught here (item 8's review, S4):
 #
-#   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's gates job runs it in a 20-minute job, with the
-#      typecheck and lint);
-#   2. the Next half of ci's volleyball job, its exact commands and env (SCVAL_SPORT=volleyball,
-#      SCVAL_SKIP_BUILD_TYPECHECK=1, SCVAL_BUILD_AT): `pnpm build`, `pnpm assert:prerender`, `pnpm assert:budgets`,
-#      `pnpm assert:copy`, `pnpm assert:text-runs`, together bounded by BUILD_TIMEOUT. SCVAL_BUILD_AT is the run's own
+#   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's test job runs it in two halves, each a 20-minute
+#      job; its gates job runs the typecheck and lint);
+#   2. the volleyball `next build` and the four checks ci runs on the volleyball build, with ci's env
+#      (SCVAL_SPORT=volleyball, SCVAL_SKIP_BUILD_TYPECHECK=1, SCVAL_BUILD_AT): `pnpm build`, `pnpm assert:prerender`,
+#      `pnpm assert:budgets`, `pnpm assert:copy`, `pnpm assert:text-runs`, together bounded by BUILD_TIMEOUT. (Since
+#      2026-12-14 ci runs those checks on the volleyball Worker's prerender instead, `--vinext`, and makes no `next build`
+#      of the sport; the Next build here renders the same app.) SCVAL_BUILD_AT is the run's own
 #      start when the caller gives none (ci pins the repository's last update; the deploy builds at its own time).
 #   Not gated: the Worker build (`pnpm build:cloudflare`), its packaging checks, the smoke and axe passes (README, "The
 #   NCVA league refresh", says where a failed deploy shows).
