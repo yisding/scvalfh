@@ -175,7 +175,8 @@ export function mergeClubPersonRecords(had: ClubPlayerRecord, rec: ClubPlayerRec
  * data/volleyball/club-people.json's records keyed to the registry as it now is, never failing the build (a refresh
  * runs it: scripts/refresh-player-registry.sh). One record a club person: two that became one person's are merged
  * (`mergeClubPersonRecords`). A record is set aside in `toMove`, with a line in `moved` saying why, when its person
- * is a school player's now (a club tie took her rows), or when it is the second of two of one person's that disagree.
+ * is a school player's now (a club tie took her rows), or when it is the second of two of one person's that disagree;
+ * that second one's `alsoOn` joins stay on the kept record as well, so the next build still joins her rows.
  * Records already set aside stay, re-keyed, until a person moves what they hold and deletes them.
  */
 export function settleClubPersonRecords(
@@ -202,6 +203,10 @@ export function settleClubPersonRecords(
     const merged = had === undefined ? r : mergeClubPersonRecords(had, r);
     if (merged === null) {
       aside.push(r);
+      // Her joins are who she is, not a disputed fact: they stay on the kept record, which the next build reads
+      // (lib/players/registry-file.ts readClubPeople reads no set-aside record), so she is not split in two.
+      const joins = [...(had!.alsoOn ?? []), ...(r.alsoOn ?? []).filter((x) => !(had!.alsoOn ?? []).some((y) => y.url === x.url && y.name === x.name))];
+      if (joins.length > 0) kept.set(r.playerId, { ...had!, alsoOn: joins });
       moved.push(`${CLUB_PEOPLE_FILE}: ${r.playerId} (${r.name}) has two records that disagree on her school or commitment: the second is set aside in toMove (${what(r)}). Settle which is right, then delete it.`);
       continue;
     }

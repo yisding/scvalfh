@@ -1076,6 +1076,12 @@ describe('what is filed by person', () => {
     expect(two.players.map((r) => r.school?.name)).toEqual(['Lincoln High School']);
     expect(two.toMove.map((r) => [r.playerId, r.school?.name])).toEqual([['p00000000a1', 'Gunn High School']]);
     expect(two.moved.join('\n')).toMatch(/disagree/);
+    // The second's joins are her identity, not a disputed fact: they stay on the kept record the next build reads.
+    const joined = settleClubPersonRecords([{ ...facts, playerId: 'p00000000a1' }, { ...gunn, alsoOn: joinOnly.alsoOn }], [], file);
+    expect(joined.players).toHaveLength(1);
+    expect(joined.players[0]).toMatchObject({ school, alsoOn: joinOnly.alsoOn });
+    expect(joined.toMove.map((r) => r.school?.name)).toEqual(['Gunn High School']);
+    expect(settleClubPersonRecords(joined.players, joined.toMove, file)).toEqual({ ...joined, moved: [] });
     // A school player's now (a club tie took her rows): set aside under his id, with all it holds; kept there on the next build.
     const taken = settleClubPersonRecords([joinOnly, { ...facts, playerId: 'p00000000e5' }], [], file);
     expect(taken.players.map((r) => r.playerId)).toEqual(['p00000000a1']);
