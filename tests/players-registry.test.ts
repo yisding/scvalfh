@@ -23,11 +23,13 @@ import {
   playerIndexFile,
   readAccountsFile,
   readBuildInput,
+  readClubPeople,
   readPlayerIdentity,
   readPlayersFile,
   readTeamRostersInput,
   sportDataDir,
   teamRostersFile,
+  withClubPeople,
 } from '../lib/players/registry-file';
 import { buildTeamRosters } from '../lib/players/team-rosters-build';
 import { TeamRostersFileSchema, formatTeamRosters } from '../lib/players/team-rosters-schema';
@@ -57,11 +59,13 @@ describe('data/players.json', () => {
   // minute on a slow machine, and each check building its own ran past the default timeout.
   const REBUILD_TIMEOUT = 300_000;
   let shared: { input: BuildInput; rebuilt: PlayersFile; drift: RosterDrift[] } | null = null;
+  // Settled as pnpm build-players settles it: the school registry, then the volleyball club people beside it.
+  const settle = (input: BuildInput, school: PlayersFile) => withClubPeople(school, readClubPeople(ROOT, input.previous, school));
   const rebuild = () => {
     if (!shared) {
       const input = readBuildInput(ROOT, file.builtBy);
       const drift: RosterDrift[] = [];
-      shared = { input, rebuilt: buildRegistry(input, { onDrift: (d) => drift.push(d) }), drift };
+      shared = { input, rebuilt: settle(input, buildRegistry(input, { onDrift: (d) => drift.push(d) })), drift };
     }
     return shared;
   };
@@ -81,7 +85,8 @@ describe('data/players.json', () => {
 
   it('a rebuild of what has not changed changes nothing', () => {
     const { input, rebuilt: once } = rebuild();
-    expect(buildRegistry({ ...input, previous: once })).toEqual(once);
+    const again = { ...input, previous: once };
+    expect(settle(again, buildRegistry(again))).toEqual(once);
   }, REBUILD_TIMEOUT);
 
   it('every review item names players the file holds', () => {
