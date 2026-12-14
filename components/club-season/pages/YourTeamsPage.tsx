@@ -111,7 +111,7 @@ export async function YourTeamsPage() {
           <Link href="/clubs" prefetch={false} className="sx-link">
             Clubs
           </Link>
-          , and on its age group’s page.
+          .
         </p>
       </section>
     </div>
