@@ -2,12 +2,12 @@
   "counts": {
     "errors": 0,
     "finals": 14,
-    "games": 47,
+    "games": 56,
     "sbliveRows": 0,
     "teams": 136,
-    "teamsWithGames": 23
+    "teamsWithGames": 24
   },
-  "fetchedAt": "2026-12-13T20:27:44.909Z",
+  "fetchedAt": "2026-12-14T23:26:11.638Z",
   "games": [
     {
       "away": {
@@ -45,7 +45,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-20T11:21:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -99,7 +99,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-03T01:24:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -153,7 +153,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-02T02:19:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -207,7 +207,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-08T17:26:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -261,7 +261,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-04T01:22:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -315,7 +315,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-04T02:10:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -369,7 +369,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-08T17:27:35",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -423,7 +423,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-08T01:29:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -477,7 +477,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T21:10:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -531,7 +531,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-12T16:05:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -585,7 +585,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-09T01:29:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -639,7 +639,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-16T22:09:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -693,7 +693,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-11T03:54:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -747,7 +747,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-12T16:05:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -801,7 +801,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-12T21:52:47",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -855,7 +855,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-02T03:45:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -909,7 +909,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T11:31:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -963,7 +963,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T13:24:19",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1017,7 +1017,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-24T22:12:16",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1032,6 +1032,60 @@
       },
       "venue": {
         "text": "vs Menlo JV"
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "contestId": "b55ccc62-a871-44af-8ffe-678178859532",
+      "contestTypes": {
+        "away": 1,
+        "home": 1
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-06",
+      "dateLocal": "2027-01-06T15:15:00",
+      "dateUtc": "2027-01-06T23:15:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "Larkspur",
+        "name": "Redwood",
+        "result": null,
+        "score": null,
+        "slug": null,
+        "teamId": "12616b84-157c-48d3-b353-434576d9df8d"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": false,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": null,
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:22:15",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/redwood-larkspur-vs-sacred-heart-cathedral-preparatory-san-francisco/freshman/1-6-2027/?c=b55ccc62-a871-44af-8ffe-678178859532",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
       }
     },
     {
@@ -1071,7 +1125,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-10-22T15:50:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1125,7 +1179,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-10-07T14:08:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1179,7 +1233,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-08-27T09:58:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1190,6 +1244,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/archbishop-mitty-san-jose-vs-menlo-atherton/freshman/1-9-2027/?c=0cbd8c50-2450-4cc2-b0c2-83053f9781c1",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "contestId": "fe93fa21-8a61-41cc-ad36-dc7cbb5cdbea",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-09",
+      "dateLocal": "2027-01-09T11:00:00",
+      "dateUtc": "2027-01-09T19:00:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "Mountain View",
+        "name": "Saint Francis",
+        "result": null,
+        "score": null,
+        "slug": "saint-francis",
+        "teamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:23:27",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-saint-francis-mountain-view/freshman/1-9-2027/?c=fe93fa21-8a61-41cc-ad36-dc7cbb5cdbea",
         "nfhsStream": null
       },
       "venue": {
@@ -1233,7 +1341,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-19T11:25:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1248,6 +1356,60 @@
       },
       "venue": {
         "text": "California HS - San Ramon"
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "St. Ignatius",
+        "result": null,
+        "score": null,
+        "slug": "st-ignatius",
+        "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366"
+      },
+      "contestId": "64b36fcf-aaf4-49d0-9587-77aa25669aa8",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-11",
+      "dateLocal": "2027-01-11T16:00:00",
+      "dateUtc": "2027-01-12T00:00:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:23:58",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-st-ignatius-college-preparatory-san-francisco/freshman/1-11-2027/?c=64b36fcf-aaf4-49d0-9587-77aa25669aa8",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
       }
     },
     {
@@ -1287,7 +1449,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-01T10:19:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1341,7 +1503,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-09-18T13:33:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1395,7 +1557,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-16T14:07:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1449,7 +1611,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T21:21:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1460,6 +1622,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burlingame-vs-sequoia-redwood-city/freshman/1-12-2027/?c=c3d52017-eb07-4e10-9fd5-70721f311e95",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "contestId": "ed265697-5a39-4424-b02c-7dfc58f0cb43",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-14",
+      "dateLocal": "2027-01-14T15:15:00",
+      "dateUtc": "2027-01-14T23:15:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Jose",
+        "name": "Valley Christian",
+        "result": null,
+        "score": null,
+        "slug": "valley-christian",
+        "teamId": "8a8c04d2-5606-44cf-9993-34db55474240"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:24:41",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-valley-christian-san-jose/freshman/1-14-2027/?c=ed265697-5a39-4424-b02c-7dfc58f0cb43",
         "nfhsStream": null
       },
       "venue": {
@@ -1503,7 +1719,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-19T12:43:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1557,7 +1773,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-10T05:40:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1611,7 +1827,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-10-13T22:44:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1665,7 +1881,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-19T02:04:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1719,7 +1935,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-24T22:12:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1734,6 +1950,60 @@
       },
       "venue": {
         "text": "vs NDSJ JV"
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "contestId": "e11817ae-d8c8-4c17-bf97-bbe2594d3982",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-20",
+      "dateLocal": "2027-01-20T16:30:00",
+      "dateUtc": "2027-01-21T00:30:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Jose",
+        "name": "Archbishop Mitty",
+        "result": null,
+        "score": null,
+        "slug": "mitty",
+        "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:25:16",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/archbishop-mitty-san-jose-vs-sacred-heart-cathedral-preparatory-san-francisco/freshman/1-20-2027/?c=e11817ae-d8c8-4c17-bf97-bbe2594d3982",
+        "nfhsStream": "https://www.nfhsnetwork.com/events/archbishop-mitty-high-school-san-jose-ca/gam3c40bf63cc?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+      },
+      "venue": {
+        "text": null
       }
     },
     {
@@ -1773,7 +2043,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-08-27T09:59:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1827,7 +2097,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-02T03:33:35",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1846,11 +2116,12 @@
     },
     {
       "away": {
-        "name": "Non Freshman Opponent",
+        "city": "San Francisco",
+        "name": "Lincoln (San Francisco)",
         "result": null,
         "score": null,
-        "slug": null,
-        "teamId": "505c1a99-e49f-4daa-8ec8-355baf311697"
+        "slug": "lincoln-sf",
+        "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
       },
       "contestId": "a89b8b22-6517-4e44-8593-1fb924eab5da",
       "contestTypes": {
@@ -1880,8 +2151,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "maxprepsModifiedOn": "2026-11-22T03:28:10",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T22:21:19",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -1890,7 +2161,7 @@
       "status": "scheduled",
       "urls": {
         "goFan": null,
-        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/non-freshman-opponent-intl-vs-sacred-heart-cathedral-preparatory-san-francisco-ca/freshman/1-23-2027/?c=a89b8b22-6517-4e44-8593-1fb924eab5da",
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-sacred-heart-cathedral-preparatory-san-francisco/freshman/1-23-2027/?c=a89b8b22-6517-4e44-8593-1fb924eab5da",
         "nfhsStream": null
       },
       "venue": {
@@ -1934,7 +2205,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-08-03T09:27:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1988,7 +2259,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-16T14:08:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2042,7 +2313,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-24T22:12:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2096,7 +2367,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-10-08T09:59:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2150,7 +2421,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-16T14:09:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2161,6 +2432,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burlingame-vs-woodside/freshman/1-26-2027/?c=dd85689e-885e-4dff-8663-e61025dc83ca",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "Larkspur",
+        "name": "Redwood",
+        "result": null,
+        "score": null,
+        "slug": null,
+        "teamId": "12616b84-157c-48d3-b353-434576d9df8d"
+      },
+      "contestId": "3520b605-74c8-4f42-85fa-2e369867eab7",
+      "contestTypes": {
+        "away": 1,
+        "home": 1
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-27",
+      "dateLocal": "2027-01-27T15:30:00",
+      "dateUtc": "2027-01-27T23:30:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": false,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": null,
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:26:04",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/redwood-larkspur-vs-sacred-heart-cathedral-preparatory-san-francisco/freshman/1-27-2027/?c=3520b605-74c8-4f42-85fa-2e369867eab7",
         "nfhsStream": null
       },
       "venue": {
@@ -2204,7 +2529,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-11-19T12:44:04",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2215,6 +2540,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burlingame-vs-carlmont-belmont/freshman/1-28-2027/?c=5eb61ce6-b356-4031-9a8b-631ff6430bbd",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "Mountain View",
+        "name": "Saint Francis",
+        "result": null,
+        "score": null,
+        "slug": "saint-francis",
+        "teamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0"
+      },
+      "contestId": "315d84dc-890f-4f15-bd07-e24e7edc85a7",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-01-30",
+      "dateLocal": "2027-01-30T12:45:00",
+      "dateUtc": "2027-01-30T20:45:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:26:40",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-saint-francis-mountain-view/freshman/1-30-2027/?c=315d84dc-890f-4f15-bd07-e24e7edc85a7",
         "nfhsStream": null
       },
       "venue": {
@@ -2258,7 +2637,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T13:23:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2269,6 +2648,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burlingame-vs-mills-millbrae/freshman/2-2-2027/?c=182a9569-ec00-4550-a12c-0288f49d4857",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "contestId": "5fe1b021-b451-49e9-a487-13051a843ff4",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-02-03",
+      "dateLocal": "2027-02-03T16:00:00",
+      "dateUtc": "2027-02-04T00:00:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Francisco",
+        "name": "St. Ignatius",
+        "result": null,
+        "score": null,
+        "slug": "st-ignatius",
+        "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:27:15",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-st-ignatius-college-preparatory-san-francisco/freshman/2-3-2027/?c=5fe1b021-b451-49e9-a487-13051a843ff4",
         "nfhsStream": null
       },
       "venue": {
@@ -2312,7 +2745,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T13:22:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2366,7 +2799,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-06T13:22:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2392,7 +2825,7 @@
         "slug": "valley-christian",
         "teamId": "8a8c04d2-5606-44cf-9993-34db55474240"
       },
-      "contestId": "9225e60a-96c8-4a75-9576-52e71ebbe54e",
+      "contestId": "4be55ace-2106-4d29-8fd0-88c9e67d54cb",
       "contestTypes": {
         "away": 0,
         "home": 0
@@ -2420,8 +2853,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "maxprepsModifiedOn": "2026-11-22T03:20:52",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:27:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -2430,11 +2863,11 @@
       "status": "scheduled",
       "urls": {
         "goFan": null,
-        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-valley-christian-san-jose/freshman/2-6-2027/?c=9225e60a-96c8-4a75-9576-52e71ebbe54e",
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-cathedral-preparatory-san-francisco-vs-valley-christian-san-jose/freshman/2-6-2027/?c=4be55ace-2106-4d29-8fd0-88c9e67d54cb",
         "nfhsStream": null
       },
       "venue": {
-        "text": "Margaret Hayward Playground"
+        "text": null
       }
     },
     {
@@ -2474,7 +2907,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-02T03:25:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2528,7 +2961,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "maxprepsModifiedOn": "2026-12-05T19:17:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2539,6 +2972,60 @@
       "urls": {
         "goFan": null,
         "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/menlo-atherton-vs-woodside/freshman/2-11-2027/?c=a600b7b7-57c4-4670-80fa-2ae3321b0027",
+        "nfhsStream": null
+      },
+      "venue": {
+        "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "San Jose",
+        "name": "Archbishop Mitty",
+        "result": null,
+        "score": null,
+        "slug": "mitty",
+        "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969"
+      },
+      "contestId": "ca49bfed-9763-460d-b147-12ea47f3d98f",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2027-02-13",
+      "dateLocal": "2027-02-13T12:45:00",
+      "dateUtc": "2027-02-13T20:45:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "San Francisco",
+        "name": "Sacred Heart Cathedral",
+        "result": null,
+        "score": null,
+        "slug": "sacred-heart-cathedral",
+        "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": "wcal",
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "maxprepsModifiedOn": "2026-12-14T14:28:33",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/archbishop-mitty-san-jose-vs-sacred-heart-cathedral-preparatory-san-francisco/freshman/2-13-2027/?c=ca49bfed-9763-460d-b147-12ea47f3d98f",
         "nfhsStream": null
       },
       "venue": {
@@ -2562,7 +3049,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -2581,7 +3068,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2600,7 +3087,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2619,7 +3106,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2638,7 +3125,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2657,7 +3144,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2676,7 +3163,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -2695,7 +3182,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2714,7 +3201,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2733,7 +3220,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2752,7 +3239,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2771,7 +3258,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -2790,7 +3277,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2809,7 +3296,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2828,7 +3315,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2847,7 +3334,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2866,7 +3353,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2885,7 +3372,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2904,7 +3391,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2923,7 +3410,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2942,7 +3429,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2961,7 +3448,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2980,7 +3467,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -2999,7 +3486,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3018,7 +3505,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3037,7 +3524,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3056,7 +3543,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3075,7 +3562,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3094,7 +3581,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3113,7 +3600,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3132,7 +3619,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3151,7 +3638,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3170,7 +3657,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3189,7 +3676,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3208,7 +3695,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3227,7 +3714,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3246,7 +3733,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3265,7 +3752,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3284,7 +3771,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3303,7 +3790,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3322,7 +3809,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3341,8 +3828,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 7,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 9,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/soccer/girls/freshman/winter/schedule/",
@@ -3360,7 +3847,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3379,8 +3866,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 2,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 11,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/sacred-heart-cathedral-preparatory-fighting-irish/soccer/girls/freshman/winter/schedule/",
@@ -3398,8 +3885,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 4,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 6,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/mountain-view/saint-francis-lancers/soccer/girls/freshman/winter/schedule/",
@@ -3417,8 +3904,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 1,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 3,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/st-ignatius-college-preparatory-wildcats/soccer/girls/freshman/winter/schedule/",
@@ -3436,8 +3923,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 2,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 3,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/soccer/girls/freshman/winter/schedule/",
@@ -3455,7 +3942,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3474,7 +3961,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3493,7 +3980,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3512,7 +3999,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -3531,7 +4018,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -3550,7 +4037,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3569,7 +4056,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -3588,7 +4075,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3607,7 +4094,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3626,7 +4113,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3645,7 +4132,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -3664,7 +4151,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3683,7 +4170,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3702,7 +4189,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -3721,7 +4208,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -3740,7 +4227,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 12,
         "status": "ok"
       },
@@ -3759,7 +4246,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3778,7 +4265,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 13,
         "status": "ok"
       },
@@ -3797,7 +4284,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -3816,7 +4303,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -3835,7 +4322,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3854,7 +4341,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3873,7 +4360,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 3,
         "status": "ok"
       },
@@ -3892,7 +4379,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3911,7 +4398,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -3930,7 +4417,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -3949,7 +4436,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -3968,7 +4455,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -3987,7 +4474,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4006,7 +4493,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4025,7 +4512,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4044,7 +4531,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4063,7 +4550,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4082,7 +4569,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4101,7 +4588,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4120,7 +4607,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4139,7 +4626,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4158,7 +4645,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4177,7 +4664,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4196,7 +4683,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4215,7 +4702,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4234,7 +4721,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4253,7 +4740,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4272,7 +4759,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4291,7 +4778,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4310,7 +4797,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4329,7 +4816,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4348,7 +4835,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4367,7 +4854,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4386,7 +4873,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4405,7 +4892,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4424,7 +4911,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4443,7 +4930,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4462,7 +4949,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4481,7 +4968,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4500,7 +4987,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4519,7 +5006,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4538,7 +5025,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4557,7 +5044,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4576,7 +5063,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4595,7 +5082,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4614,7 +5101,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4633,7 +5120,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4652,7 +5139,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4671,7 +5158,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4690,7 +5177,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4709,7 +5196,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4728,7 +5215,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4747,7 +5234,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -4766,7 +5253,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4785,7 +5272,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4804,7 +5291,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4823,7 +5310,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4842,7 +5329,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4861,7 +5348,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4880,7 +5367,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4899,7 +5386,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4918,7 +5405,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4937,7 +5424,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4956,8 +5443,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
-        "rowCount": 0,
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
+        "rowCount": 1,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/soccer/girls/freshman/winter/schedule/",
@@ -4975,7 +5462,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -4994,7 +5481,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5013,7 +5500,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5032,7 +5519,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5051,7 +5538,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5070,7 +5557,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5089,7 +5576,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5108,7 +5595,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5127,7 +5614,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-13T20:27:44.909Z",
+        "fetchedAt": "2026-12-14T23:26:11.638Z",
         "rowCount": 0,
         "status": "ok"
       },
