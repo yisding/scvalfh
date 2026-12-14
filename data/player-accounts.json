@@ -8036,6 +8036,24 @@
       ]
     },
     {
+      "playerId": "p1238f5ad5f",
+      "name": "Samantha Alvarado-Castillo",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/samantha-alvarado-castillo/?careerid=1fosa1ranuuk4",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2028 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        }
+      ]
+    },
+    {
       "playerId": "p123ef3267b",
       "name": "Darsy Morales",
       "accounts": [
@@ -100392,24 +100410,6 @@
           ],
           "classOf": 2027,
           "note": "On ICA Cristo Rey Academy's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pdf36e4e953",
-      "name": "Samantha Alvarado-Castillo",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/samantha-alvarado-castillo/?careerid=1fosa1ranuuk4",
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2028 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
         }
       ]
     },

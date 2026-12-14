@@ -41,11 +41,11 @@
     "multiSport": 175,
     "nameOnly": 713,
     "observations": 29632,
-    "players": 15788,
+    "players": 15787,
     "review": 150,
     "stintConflicts": 218,
-    "stints": 18693,
-    "withCareer": 10711
+    "stints": 18692,
+    "withCareer": 10710
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -58023,20 +58023,33 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Sam Alvarado-Castillo"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pdf36e4e953"
+      ],
       "id": "p1238f5ad5f",
       "identifiers": [
+        {
+          "careerId": "1fosa1ranuuk4",
+          "careerProfileId": "2568d8eb-b099-4156-9141-21c4daeae489",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "nqs4036ctjuff",
           "careerProfileId": "58f2d566-ec16-47c1-a716-6d2737a9d015",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Sam Alvarado-Castillo",
+      "name": "Samantha Alvarado-Castillo",
       "names": [
+        "Samantha Alvarado-Castillo",
         "Sam Alvarado-Castillo"
       ],
       "stints": [
@@ -58045,10 +58058,17 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "33",
           "level": "varsity",
-          "name": "Sam Alvarado-Castillo",
+          "name": "Samantha Alvarado-Castillo",
           "observations": [
+            {
+              "athleteId": "9bcf46a8-0d24-4fa7-a395-af680a7a9b50",
+              "grade": 11,
+              "jersey": "33",
+              "name": "Samantha Alvarado-Castillo",
+              "src": "maxpreps-roster"
+            },
             {
               "athleteId": "af88c91f-79ae-4e99-896f-39f2faee7ef7",
               "grade": 11,
@@ -58058,6 +58078,12 @@
             {
               "name": "S. Alvarado-Castillo",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/samantha-alvarado-castillo/?careerid=1fosa1ranuuk4"
             }
           ],
           "positions": [],
@@ -720735,54 +720761,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "mt-pleasant"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pdf36e4e953",
-      "identifiers": [
-        {
-          "careerId": "1fosa1ranuuk4",
-          "careerProfileId": "2568d8eb-b099-4156-9141-21c4daeae489",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Samantha Alvarado-Castillo",
-      "names": [
-        "Samantha Alvarado-Castillo"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "33",
-          "level": "varsity",
-          "name": "Samantha Alvarado-Castillo",
-          "observations": [
-            {
-              "athleteId": "9bcf46a8-0d24-4fa7-a395-af680a7a9b50",
-              "grade": 11,
-              "jersey": "33",
-              "name": "Samantha Alvarado-Castillo",
-              "src": "maxpreps-roster"
-            },
-            {
-              "classOf": 2028,
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/samantha-alvarado-castillo/?careerid=1fosa1ranuuk4"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "hollister"
         }
       ]
     },

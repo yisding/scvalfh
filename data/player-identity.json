@@ -1270,6 +1270,13 @@
       "name": "Naol Benti",
       "careerId": "eqnmbc7qkcbj3",
       "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12."
+    },
+    {
+      "sport": "soccer",
+      "team": "hollister",
+      "name": "Sam Alvarado-Castillo",
+      "careerId": "1fosa1ranuuk4",
+      "basis": "One player. Hollister's 2026-27 MaxPreps varsity roster lists her twice: \"Samantha Alvarado-Castillo\" (#33, grade 11, career 1fosa1ranuuk4, whose career page gives the class of 2028) and \"Sam Alvarado-Castillo\" (no number, grade 11, career nqs4036ctjuff, the career MaxPreps' stat sheet files \"S. Alvarado-Castillo\" under). 'Sam' is a short form of 'Samantha' (lib/players/nicknames.ts), the surname is a hyphenated pair no other player of the school has, and the class year is one: the two are one player entered twice, as Santa Cruz's Zach Kelly was. Her club's roster (PVYSC N1 G2009/10 PV United, data/soccer/clubs.json) names her Samantha. Decided 2026-12-14 on the owner's word (\"Merge the Hollister player also\")."
     }
   ],
   "rowSplits": [

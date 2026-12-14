@@ -25,6 +25,7 @@ import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
   birthYearsAdmit,
+  birthYearsFromTeamName,
   clubKey,
   compareClubRosters,
   isAnotherFormOf,
@@ -131,6 +132,8 @@ describe('data/soccer/club-rosters.json: the leagues\' own shapes', () => {
       const listedAs = s.rosterName ?? a.fullName;
       const listed = team!.players.some((p) => nameKey(rosterName(p)) === nameKey(listedAs) && p.gradYear === s.statedClassYear);
       expect(listed, `${label}: the kept roster of ${team!.teamName} does not list her with class year ${s.statedClassYear}`).toBe(true);
+      // A roster whose class year its team's birth years overrule gives those years as the team's name does.
+      if (s.teamBirthYears !== undefined) expect(s.teamBirthYears, label).toEqual(birthYearsFromTeamName(team!.teamName));
       expect(s.statedSchool).toBeNull();
       if (rosterSource(team!) === 'hudl') {
         // The season's roster: its quote names the team and the season, and a row with no class year is one the team's birth years admit.

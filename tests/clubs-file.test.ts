@@ -351,6 +351,18 @@ describe('a bad file is refused at load', () => {
     expect(withSource(1, 'event')).toMatch(/only a league-roster source or the player's own recruiting page may differ from the roster grade/);
   });
 
+  it('lets a league roster that gives its team\'s birth years be any class those years admit, and no other (owner decision, 2026-12-14)', () => {
+    const rows = rowsWith({ grade: 9 });
+    const born = classOf(season, 9) - 18;
+    const withYears = (teamBirthYears: number[], kind = 'league-roster', over: object = {}) =>
+      loadError(onlyTie(classOf(season, 9) - 2, { kind, teamBirthYears, sourceDate: null, ...over }), rows);
+    expect(withYears([born, born + 1])).toBe('');
+    expect(withYears([born - 1, born])).toBe('');
+    expect(withYears([born - 3, born - 2])).toContain('source says class of');
+    expect(withYears([born], 'event')).toMatch(/only a league-roster source that states a class year may give its team's birth years/);
+    expect(withYears([born], 'league-roster', { classYearDiffers: true })).toMatch(/only a league-roster source that states a class year may give its team's birth years/);
+  });
+
   it('holds a league-roster source\'s sourceDate to the club season (YYYY-YY) or null, as it picks the event file a row id is looked up in', () => {
     const rows = rowsWith({ grade: 11 });
     const withDate = (sourceDate: string | null, kind = 'league-roster') => loadError(onlyTie(classOf(season, 11), { kind, sourceDate }), rows);
