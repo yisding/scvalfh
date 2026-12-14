@@ -13,8 +13,8 @@ import path from 'node:path';
 import { z, type ZodType } from 'zod';
 
 import { AccountsFileSchema, type AccountsFile } from './accounts-schema';
-import { buildClubPeople, type ClubPeople, type ClubPersonAccounts } from './club-people';
-import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPeopleFile } from './club-people-schema';
+import { buildClubPeople, type ClubPeople, type ClubPeopleInput, type ClubPersonAccounts } from './club-people';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPeopleFile, type ClubPlayerRecord } from './club-people-schema';
 import { overlayPeople } from './overlay-join';
 import { buildRegistry, withoutClubPeople, type BuildInput, type Sighting } from './registry-build';
 import {
@@ -298,6 +298,14 @@ export function readClubPeopleFile(root: string, overrides: FileOverrides = {}):
 }
 
 /**
+ * The joins data/volleyball/club-people.json says (`alsoOn`): only its kept records', never those set aside in
+ * `toMove`, whose joins scripts/build-players.ts settleClubPersonRecords keeps on the kept record.
+ */
+export function clubPersonJoins(players: readonly ClubPlayerRecord[]): ClubPeopleInput['joins'] {
+  return players.flatMap((p) => (p.alsoOn?.length ? [{ playerId: p.playerId, rows: p.alsoOn }] : []));
+}
+
+/**
  * The volleyball club people (lib/players/club-people.ts) beside a school registry just built: from the kept copy of
  * the league rosters, the club ties that cite its rows, the files filed under the people, and the registry they were
  * built beside last time (`previous`, whole). None without a kept copy.
@@ -323,7 +331,7 @@ export function readClubPeople(root: string, previous: PlayersFile | null, regis
     sport: 'volleyball',
     copy,
     ties,
-    joins: (people?.players ?? []).flatMap((p) => (p.alsoOn?.length ? [{ playerId: p.playerId, rows: p.alsoOn }] : [])),
+    joins: clubPersonJoins(people?.players ?? []),
     accounts: [...accounts].map(([playerId, list]) => ({ playerId, accounts: list })),
     previous,
     taken: new Set(registry.players.flatMap((p) => [p.id, ...p.formerIds])),
