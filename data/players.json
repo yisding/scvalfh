@@ -41,11 +41,11 @@
     "multiSport": 175,
     "nameOnly": 713,
     "observations": 31056,
-    "players": 15736,
+    "players": 15735,
     "review": 150,
-    "stintConflicts": 218,
-    "stints": 18644,
-    "withCareer": 10721
+    "stintConflicts": 219,
+    "stints": 18643,
+    "withCareer": 10720
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -678231,15 +678231,27 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": null,
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Yingting \"Daisy\" Yu"
+        }
+      ],
+      "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pcc4534e2a5"
+      ],
       "id": "pb688bf4fcc",
       "identifiers": [
         {
           "careerId": "5snrecejvl6l5",
           "careerProfileId": "4536d81b-06fe-403a-a14f-7c76112a4717",
+          "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "kro79p01hoj55",
+          "careerProfileId": "ecf00b50-149d-455b-bf0e-056132a97476",
           "kind": "maxpreps-career"
         }
       ],
@@ -678248,17 +678260,25 @@
         "first": "Yingting",
         "last": "Yu",
         "middle": null,
-        "nickname": null
+        "nickname": "Daisy"
       },
       "names": [
-        "Yingting Yu"
+        "Yingting Yu",
+        "Yingting \"Daisy\" Yu"
       ],
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
+          "conflicts": [
+            {
+              "field": "positions",
+              "kept": "L",
+              "other": "DS",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "grade": 10,
+          "height": "5'2\"",
           "jersey": "28",
           "level": "varsity",
           "name": "Yingting Yu",
@@ -678270,6 +678290,18 @@
               "name": "Yingting Yu",
               "positions": [
                 "L"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "athleteId": "b7fbea86-4727-4073-a30e-b8a411005072",
+              "grade": 10,
+              "height": "5'2\"",
+              "jersey": "28",
+              "lastName": "Yu",
+              "name": "Yingting \"Daisy\" Yu",
+              "positions": [
+                "DS"
               ],
               "src": "maxpreps-roster"
             }
@@ -754331,67 +754363,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "seaside"
-        }
-      ]
-    },
-    {
-      "aliases": [
-        {
-          "kind": "nickname",
-          "name": "Yingting \"Daisy\" Yu"
-        }
-      ],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pcc4534e2a5",
-      "identifiers": [
-        {
-          "careerId": "kro79p01hoj55",
-          "careerProfileId": "ecf00b50-149d-455b-bf0e-056132a97476",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Yingting Yu",
-      "nameParts": {
-        "first": "Yingting",
-        "last": "Yu",
-        "middle": null,
-        "nickname": "Daisy"
-      },
-      "names": [
-        "Yingting Yu",
-        "Yingting \"Daisy\" Yu"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": "5'2\"",
-          "jersey": "28",
-          "level": "varsity",
-          "name": "Yingting \"Daisy\" Yu",
-          "observations": [
-            {
-              "athleteId": "b7fbea86-4727-4073-a30e-b8a411005072",
-              "grade": 10,
-              "height": "5'2\"",
-              "jersey": "28",
-              "lastName": "Yu",
-              "name": "Yingting \"Daisy\" Yu",
-              "positions": [
-                "DS"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "DS"
-          ],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "washington-sf"
         }
       ]
     },

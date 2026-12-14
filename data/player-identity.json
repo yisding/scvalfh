@@ -1277,6 +1277,13 @@
       "name": "Sam Alvarado-Castillo",
       "careerId": "1fosa1ranuuk4",
       "basis": "One player. Hollister's 2026-27 MaxPreps varsity roster lists her twice: \"Samantha Alvarado-Castillo\" (#33, grade 11, career 1fosa1ranuuk4, whose career page gives the class of 2028) and \"Sam Alvarado-Castillo\" (no number, grade 11, career nqs4036ctjuff, the career MaxPreps' stat sheet files \"S. Alvarado-Castillo\" under). 'Sam' is a short form of 'Samantha' (lib/players/nicknames.ts), the surname is a hyphenated pair no other player of the school has, and the class year is one: the two are one player entered twice, as Santa Cruz's Zach Kelly was. Her club's roster (PVYSC N1 G2009/10 PV United, data/soccer/clubs.json) names her Samantha. Decided 2026-12-14 on the owner's word (\"Merge the Hollister player also\")."
+    },
+    {
+      "sport": "volleyball",
+      "team": "washington-sf",
+      "name": "Yingting Yu",
+      "careerId": "kro79p01hoj55",
+      "basis": "One player. \"Yingting Yu\": volleyball 26-27 varsity #28 libero, no grade (MaxPreps roster, row added 2026-11-19); volleyball 26-27 jv #9 libero, no grade (MaxPreps JV roster, added 2026-11-02), both under career 5snrecejvl6l5. \"Yingting \"Daisy\" Yu\": volleyball 26-27 varsity #28 defensive specialist grade 10 (MaxPreps roster, added 2026-11-03) under career kro79p01hoj55. Same school and season and the same varsity number: two players never wear one number on one roster. On 2026-11-19 MaxPreps added Washington's JV players to the varsity roster under their varsity numbers, as it did Karen Quintero-Murakoshi (#17 twice, one career); Yingting's rows have two careers only because the earlier one was typed with her nickname. Libero and defensive specialist are the same back-row role. Read from the repository's copies of the lists (data/), not the live pages. Decided 2026-12-14."
     }
   ],
   "rowSplits": [

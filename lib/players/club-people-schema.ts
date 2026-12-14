@@ -92,6 +92,15 @@ export const ClubPeopleFileSchema = z
     capturedAt: calendarDateKey,
     notes: z.array(text),
     players: z.array(ClubPlayerRecordSchema),
+    /**
+     * Records `pnpm build-players` set aside rather than drop, for a person to move by hand and then delete: one whose
+     * person a school player's club tie has since taken (her rows are his: its commitment belongs in
+     * data/commitments.json, its sources with the tie in clubs.json), or one of two records that became one person's
+     * and disagree on her school or commitment. Never read by the pages, and never a reason to fail a build: a refresh
+     * commits the file with them (scripts/refresh-player-registry.sh, the owner's 2026-12-01 rule that refreshes are
+     * never blocked). Ordered by player id; a person may have more than one.
+     */
+    toMove: z.array(ClubPlayerRecordSchema).optional(),
   })
   .superRefine((f, ctx) => {
     f.players.forEach((p, i) => {

@@ -133,6 +133,8 @@ describe('data/players.json', () => {
       ),
       ...(((read(COMMITMENTS_FILE)?.commitments ?? []) as Array<{ playerId: string; name: string }>).map((c) => ({ where: `${COMMITMENTS_FILE} ${c.name}`, playerId: c.playerId, name: c.name }))),
       ...(((read(CLUB_PEOPLE_FILE)?.players ?? []) as Array<{ playerId: string; name: string }>).map((c) => ({ where: `${CLUB_PEOPLE_FILE} ${c.name}`, playerId: c.playerId, name: c.name }))),
+      // Records set aside for a person to move (lib/players/club-people-schema.ts `toMove`) follow their people too.
+      ...(((read(CLUB_PEOPLE_FILE)?.toMove ?? []) as Array<{ playerId: string; name: string }>).map((c) => ({ where: `${CLUB_PEOPLE_FILE} toMove ${c.name}`, playerId: c.playerId, name: c.name }))),
     ];
 
     it('every record names a player by her current id and her official name (pnpm build-players keeps them so)', () => {

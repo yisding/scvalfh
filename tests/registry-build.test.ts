@@ -16,7 +16,7 @@ import {
   type PlayersFile,
 } from '../lib/players/registry-schema';
 import { currentSeasonSightings, pastSeasonSightings } from '../lib/players/registry-sources';
-import { mergeClubPersonRecords, rekeyPeople, rekeyRecords } from '../scripts/build-players';
+import { mergeClubPersonRecords, rekeyPeople, rekeyRecords, settleClubPersonRecords } from '../scripts/build-players';
 import type { RosterDrift } from '../lib/players/roster-drift';
 
 const NO_IDENTITY: PlayerIdentity = { notes: [], sameAs: [], rowSplits: [], distinct: [], notSame: [], names: [] };
@@ -1051,17 +1051,39 @@ describe('what is filed by person', () => {
     ]);
   });
 
-  it('two club-person records that become one person\'s keep what each says, and refuse two schools', () => {
-    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
+  it('two club-person records that become one person\'s keep what each says; what cannot be kept is set aside, never a failed build', () => {
+    const club = [{ level: 'club' }];
+    const file = {
+      players: [
+        { id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng', stints: club },
+        { id: 'p00000000d4', formerIds: ['p00000000e5'], name: 'Bea Ruiz', stints: [{ level: 'varsity' }, { level: 'club' }] },
+      ],
+    } as unknown as PlayersFile;
     const src = (url: string, statedSchool: string | null) => ({ url, kind: 'hudl' as const, quote: 'q', statedSchool, statedClassYear: 2028, statedClub: 'Alpha VBC' });
     const school = { name: 'Lincoln High School', city: 'San Jose', state: 'CA', team: null };
     const joinOnly = { playerId: 'p00000000a1', name: 'x', school: null, commitment: null, alsoOn: [{ url: 'https://a.test/roster', name: 'Ada Ng' }], confidence: 'high' as const, sources: [src('https://a.test', null)], basis: 'A page names both clubs.' };
     const facts = { playerId: 'p00000000b2', name: 'x', school, commitment: { college: 'UC Davis', url: 'https://b.test' }, confidence: 'high' as const, sources: [src('https://b.test', 'Lincoln High School')], basis: 'Her page names her school.' };
-    const [one, ...rest] = rekeyRecords([joinOnly, facts], file, 'test', () => 'person', mergeClubPersonRecords);
-    expect(rest).toEqual([]);
-    expect(one).toMatchObject({ playerId: 'p00000000a1', name: 'Ada Ng', school, commitment: facts.commitment, alsoOn: joinOnly.alsoOn });
-    expect(one.sources.map((x) => x.url)).toEqual(['https://a.test', 'https://b.test']);
-    expect(() => rekeyRecords([{ ...facts, playerId: 'p00000000a1' }, { ...facts, school: { ...school, name: 'Gunn High School' } }], file, 'test', () => 'person', mergeClubPersonRecords)).toThrow(/two schools/);
+    // Two of one person's: one record with what each says.
+    const one = settleClubPersonRecords([joinOnly, facts], [], file);
+    expect(one.toMove).toEqual([]);
+    expect(one.moved).toEqual([]);
+    expect(one.players).toHaveLength(1);
+    expect(one.players[0]).toMatchObject({ playerId: 'p00000000a1', name: 'Ada Ng', school, commitment: facts.commitment, alsoOn: joinOnly.alsoOn });
+    expect(one.players[0].sources.map((x) => x.url)).toEqual(['https://a.test', 'https://b.test']);
+    // Two schools: the first kept, the second set aside.
+    const gunn = { ...facts, school: { ...school, name: 'Gunn High School' } };
+    const two = settleClubPersonRecords([{ ...facts, playerId: 'p00000000a1' }, gunn], [], file);
+    expect(two.players.map((r) => r.school?.name)).toEqual(['Lincoln High School']);
+    expect(two.toMove.map((r) => [r.playerId, r.school?.name])).toEqual([['p00000000a1', 'Gunn High School']]);
+    expect(two.moved.join('\n')).toMatch(/disagree/);
+    // A school player's now (a club tie took her rows): set aside under his id, with all it holds; kept there on the next build.
+    const taken = settleClubPersonRecords([joinOnly, { ...facts, playerId: 'p00000000e5' }], [], file);
+    expect(taken.players.map((r) => r.playerId)).toEqual(['p00000000a1']);
+    expect(taken.toMove).toEqual([{ ...facts, playerId: 'p00000000d4', name: 'Bea Ruiz' }]);
+    expect(taken.moved.join('\n')).toMatch(/school player's now.*UC Davis.*https:\/\/b\.test/);
+    expect(settleClubPersonRecords(taken.players, taken.toMove, file)).toEqual({ ...taken, moved: [] });
+    // The merge itself: null for two that disagree.
+    expect(mergeClubPersonRecords({ ...facts, playerId: 'p00000000a1' }, gunn)).toBeNull();
   });
 
   it('when a join is undone, the pages filed under the id it gave back go with that person', () => {
