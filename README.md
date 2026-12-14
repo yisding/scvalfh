@@ -557,7 +557,7 @@ rebase, three tries, never a force; the gate again, once, after a rebase that mo
 --frozen-lockfile` first when the rebase changed `package.json` or `pnpm-lock.yaml`; a base that moves again after that
 gate holds the push), writes the run's summary and keeps one issue,
 "NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). Its own concurrency group is `update-data-ncva`; its permissions
-`contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's gates job has 20), holds
+`contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's test job has 20), holds
 the suite in every gate, and `BUILD_TIMEOUT` (20 minutes) the build. The refresh step's timeout (120 minutes) fits the
 fetch and two gates (the whole read, then the withdrawal alone, below); the push step's (65) fits one install and one
 gate; a test ties them together.
@@ -2081,8 +2081,9 @@ tests import pages, view builders and route modules directly (tests/ui/schedule-
 `app/schedule/page.tsx` with `react-dom/server`), so a module that resolves only through `@/` fails the
 moment a test reaches it.
 
-`.github/workflows/ci.yml` runs on every push to `main` and every PR. The `gates` job runs typecheck, lint,
-test and the roster-drift check; the `a11y` job, beside it, makes the one field hockey `next build` (skipping
+`.github/workflows/ci.yml` runs on every push to `main` and every PR. The `gates` job runs typecheck, lint
+and the roster-drift and stale-citation checks, and the `test` job the test suite in two halves side by side
+(`pnpm test --shard=1/2` and `2/2`); the `a11y` job, beside them, makes the one field hockey `next build` (skipping
 Next's own type check, which `gates` runs: `SCVAL_SKIP_BUILD_TYPECHECK`, `next.config.ts`) and asserts that every
 route family actually prerendered (no route should ever fall back to
 dynamic rendering — `generateStaticParams` covers every `/game/[id]`, `/scores/[date]` and
@@ -2115,7 +2116,9 @@ top level of the upload but `_headers`, `_next/` and `_vinext/` unless `.assetsi
 out. Then each starts its server (`vinext start`, or the Worker in workerd through `vite preview`)
 and runs the same `scripts/smoke-server.sh` and axe passes against it (the Worker's axe pass outside a pull
 request only). The other sports' jobs build each sport with Next and as its Worker, whose prerender is
-vinext's, so they make no separate `pnpm build:vinext`. Uploading the Worker is Cloudflare Workers
+vinext's, so they make no separate `pnpm build:vinext`. Volleyball's, the longest, is three jobs side by side:
+its Next build with the build assertions, and its Worker built twice, once for the smoke and once for the axe pass
+(the Worker's output is over a gigabyte, too big to hand between jobs). Uploading the Worker is Cloudflare Workers
 Builds' job (see "Cloudflare Workers").
 
 ### Girls soccer
