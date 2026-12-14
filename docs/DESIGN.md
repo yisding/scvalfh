@@ -6552,19 +6552,17 @@ operator's page.
   the file says when its facts last changed. Every page that words something relative to the file's time ("as of", a
   round "in progress", a day "today") must stay true for as long as no fact changes: it may say what was so at that time,
   never what a reader should take to be so now.
-- **The gate** (`scripts/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball build with ci's four
-  checks, under ci's commands and env (`SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`,
-  `assert:prerender`, `assert:budgets`, `assert:copy`, `assert:text-runs`), on exactly the tree to be committed, and
-  nothing more: it does not run the typecheck, the lint, the Worker build, smoke or axe, so it is not all that ci would
-  have caught. A failure or a timeout holds the file. After a rebase that moved the base, the push runs the same gate
+- **The gate** (`scripts/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball Worker with ci's four
+  checks, under ci's commands and env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
+  `assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`), on exactly the tree to be committed,
+  and nothing more: it does not run the typecheck, the lint, smoke or axe, so it is not all that ci would have caught (the gate's build was `next build` until 2026-12-14). A failure or a timeout holds the file. After a rebase that moved the base, the push runs the same gate
   again, once a run (decided in the second review: at most one re-gate), after `pnpm install --frozen-lockfile` when the
   rebase changed `package.json` or `pnpm-lock.yaml` (a failed install holds like a failed gate); a failure, or a base
   that moves again after that gate, pushes nothing (`held`) but a withdrawal (below). One bound each, set once in the
   workflow: `SUITE_TIMEOUT` 25 minutes (ci's test job has 20) and `BUILD_TIMEOUT` 25 minutes. The refresh step's
   timeout (130 minutes) fits the fetch and two gates, the push step's (70) one install of 10 minutes and one gate, each
   bound with its 30-second kill window; a test ties them together and holds the push script to one gate call. Not
-  gated: the typecheck, the lint, the smoke test and axe, which only ci runs and a pushed commit does not start (since
-  2026-12-14 the gate's build is the volleyball Worker, `pnpm build:cloudflare`, with ci's four checks on its prerender); a failed deploy shows as the Workers Builds check on the commit. The gate's build is a departure from the plan, which named the suite alone
+  gated: the typecheck, the lint, the smoke test and axe, which only ci runs and a pushed commit does not start; a failed deploy shows as the Workers Builds check on the commit. The gate's build is a departure from the plan, which named the suite alone
   (docs/MULTI-SPORT.md item 8, for the owner to confirm).
 - **What the NCVA withdraws leaves the site on the next build, and only the withdrawal skips the gate** (narrowed in the
   second review). An event file `written` with a flag turned off is a withdrawal; the fetch also writes its withdrawal

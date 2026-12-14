@@ -10,8 +10,13 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-/** The Worker's Static Assets (`pnpm build:cloudflare`), then the Node target's client output (`pnpm build:vinext`). */
-const CANDIDATES = ['.cloudflare/output/v0/workers/default/assets', 'dist/client'];
+/**
+ * The Node target's client output (`pnpm build:vinext`), then the Worker's Static Assets (`pnpm build:cloudflare`). Both
+ * builds empty `dist/` first and the Worker build moves its client output out of it, so `dist/client` exists only when
+ * the last build was the Node target's, the build that wrote the prerendered pages; `.cloudflare/output` is then a
+ * leftover of an earlier Worker build, whose chunk names may differ, and is read only when `dist/client` is absent.
+ */
+const CANDIDATES = ['dist/client', '.cloudflare/output/v0/workers/default/assets'];
 
 /** The directory the page's `/_next/static/…` URLs are served from, or null when no build has one. */
 export function clientAssetsDir(): string | null {

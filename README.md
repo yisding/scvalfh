@@ -617,8 +617,9 @@ check one, from the repository's root on an up-to-date `main`:
 pnpm fetch-ncva --dry-run --capture /tmp/ncva-2585.json   # what the read would write; nothing written (about 5 minutes)
 pnpm fetch-ncva                                          # writes data/volleyball/ncva-power-league-2026-27.json
 pnpm test                                                # the gate's first half
-SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1 pnpm build   # its second, then pnpm assert:prerender, assert:budgets,
-                                                         # assert:copy and assert:text-runs; look at /club-season
+SCVAL_SPORT=volleyball pnpm build:cloudflare             # its second, the Worker, then each of these with SCVAL_SPORT=volleyball:
+                                                         # pnpm assert:vinext --cloudflare, assert:budgets --vinext,
+                                                         # assert:copy --vinext, assert:text-runs --vinext; look at /club-season
 ```
 
 What to check on that first file, by hand or in the first run's summary and commit:

@@ -438,7 +438,7 @@ if (!workerOnly) {
   // ------------------------------------------------------------ first-load client JS
   const assets = VINEXT ? clientAssetsDir() : null;
   if (VINEXT && !assets) {
-    failures.push(`no vinext client output (.cloudflare/output/v0/workers/default/assets or dist/client) — run ${BUILD_COMMAND} first`);
+    failures.push(`no vinext client output (dist/client or .cloudflare/output/v0/workers/default/assets) — run ${BUILD_COMMAND} first`);
   } else if (!VINEXT && !existsSync(STATS)) {
     failures.push(`${STATS} missing — run ${BUILD_COMMAND} first`);
   } else {
