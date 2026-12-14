@@ -21,7 +21,8 @@
 # those pages), and the axe pass is the longest step of the workflow, so running it three times on
 # every push to a pull request mostly re-checked the same markup. A push to main and a manual run still put
 # all three servers through it, so an accessibility failure specific to `next start` or workerd is still
-# reported on main.
+# reported on main. That pull request run, and the volleyball Worker's (the build's only axe pass), check a sample
+# (SCVAL_A11Y_SAMPLE): every route in both themes and at both widths but not in all four pairs, about half the loads.
 # Everything else runs on every event.
 #
 # The vinext job builds the same app with vinext (Vite) instead of Next and serves it with
@@ -361,10 +362,14 @@ jobs:
       - name: Smoke the vinext server
         run: bash scripts/smoke-server.sh http://127.0.0.1:3118 node
 
+      # On a pull request a sample (SCVAL_A11Y_SAMPLE, scripts/a11y-axe.mjs): every route in both themes and at both
+      # widths, but not in all four pairs, and each league's score view in one, about half the page loads. A push to
+      # main and a manual run check every pair, here and on the other two servers.
       - name: axe (serious and critical only)
         run: node scripts/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3118
+          SCVAL_A11Y_SAMPLE: ${{ github.event_name == 'pull_request' && '1' || '' }}
 
   cloudflare:
     runs-on: ubuntu-latest
@@ -598,3 +603,5 @@ jobs:
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3119
           SCVAL_A11Y_SCORE_VIEW: /schedule
+          # The vinext job's sample on a pull request; every pair on main.
+          SCVAL_A11Y_SAMPLE: ${{ github.event_name == 'pull_request' && '1' || '' }}

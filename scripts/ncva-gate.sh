@@ -6,14 +6,13 @@
 #
 #   1. the whole suite, `pnpm test`, bounded by SUITE_TIMEOUT (ci's test job runs it in two halves, each a 20-minute
 #      job; its gates job runs the typecheck and lint);
-#   2. the volleyball `next build` and the four checks ci runs on the volleyball build, with ci's env
-#      (SCVAL_SPORT=volleyball, SCVAL_SKIP_BUILD_TYPECHECK=1, SCVAL_BUILD_AT): `pnpm build`, `pnpm assert:prerender`,
-#      `pnpm assert:budgets`, `pnpm assert:copy`, `pnpm assert:text-runs`, together bounded by BUILD_TIMEOUT. (Since
-#      2026-12-14 ci runs those checks on the volleyball Worker's prerender instead, `--vinext`, and makes no `next build`
-#      of the sport; the Next build here renders the same app.) SCVAL_BUILD_AT is the run's own
-#      start when the caller gives none (ci pins the repository's last update; the deploy builds at its own time).
-#   Not gated: the Worker build (`pnpm build:cloudflare`), its packaging checks, the smoke and axe passes (README, "The
-#   NCVA league refresh", says where a failed deploy shows).
+#   2. the volleyball Worker, the build Workers Builds deploys, and the four checks ci's volleyball job runs on it, with
+#      ci's env (SCVAL_SPORT=volleyball, SCVAL_BUILD_AT): `pnpm build:cloudflare`, `pnpm assert:vinext --cloudflare`
+#      (every route prerendered and packaged), then `pnpm assert:budgets --vinext`, `pnpm assert:copy --vinext` and
+#      `pnpm assert:text-runs --vinext` on the Worker's prerender, together bounded by BUILD_TIMEOUT. SCVAL_BUILD_AT is
+#      the run's own start when the caller gives none (ci pins the repository's last update; the deploy builds at its
+#      own time).
+#   Not gated: the smoke and axe passes (README, "The NCVA league refresh", says where a failed deploy shows).
 #
 #   scripts/ncva-gate.sh <failure-file>
 #
@@ -26,7 +25,7 @@ set -uo pipefail
 failure="${1:?usage: scripts/ncva-gate.sh <failure-file>}"
 tmp="${RUNNER_TEMP:?RUNNER_TEMP is required}"
 suite_timeout="${SUITE_TIMEOUT:-25m}"
-build_timeout="${BUILD_TIMEOUT:-20m}"
+build_timeout="${BUILD_TIMEOUT:-25m}"
 build_at="${SCVAL_BUILD_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
 : > "$failure"
 
@@ -55,14 +54,15 @@ if [ "$status" != 0 ]; then
   exit 1
 fi
 
-# The volleyball build and its four checks, each command announced in the log so a failure names its step.
+# The volleyball Worker and its four checks, each command announced in the log so a failure names its step.
 status=0
 # shellcheck disable=SC2016 # the chain is expanded by the inner bash, step by step
-SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1 SCVAL_BUILD_AT="$build_at" timeout -k 30s "$build_timeout" bash -c '
+SCVAL_SPORT=volleyball SCVAL_BUILD_AT="$build_at" timeout -k 30s "$build_timeout" bash -c '
   set -euo pipefail
-  for step in build assert:prerender assert:budgets assert:copy assert:text-runs; do
+  for step in build:cloudflare "assert:vinext --cloudflare" "assert:budgets --vinext" "assert:copy --vinext" "assert:text-runs --vinext"; do
     echo "== pnpm ${step}"
-    pnpm "$step"
+    # shellcheck disable=SC2086 # a step is a script and its flag, split on the space
+    pnpm $step
   done
 ' > "$tmp/ncva-build.log" 2>&1 || status=$?
 show "$tmp/ncva-build.log"
@@ -70,9 +70,9 @@ if [ "$status" != 0 ]; then
   step="$(grep -E '^== pnpm ' "$tmp/ncva-build.log" | tail -n 1 | sed 's/^== //')"
   {
     if [ "$status" = 124 ] || [ "$status" = 137 ]; then
-      echo "The volleyball build and its checks did not finish within ${build_timeout} (at: ${step:-the start})."
+      echo "The volleyball Worker and its checks did not finish within ${build_timeout} (at: ${step:-the start})."
     else
-      echo "The volleyball build or one of its checks failed: ${step:-the build} (SCVAL_SPORT=volleyball, as ci's volleyball job). Its last lines:"
+      echo "The volleyball Worker or one of its checks failed: ${step:-the build} (SCVAL_SPORT=volleyball, as ci's volleyball job). Its last lines:"
       sed 's/\x1b\[[0-9;]*m//g' "$tmp/ncva-build.log" | tail -n 30
     fi
   } > "$failure"

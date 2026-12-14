@@ -1781,6 +1781,11 @@ tests and green on its own:
      its four checks and not the typecheck, lint, Worker build, smoke or axe, and says that every 2026-27 file, the first
      included, waits until every 2026-27 citation in `clubs.json` resolves to a team at the tie's club.
    - The issue step sets `GH_REPO`, and a test holds every step that runs `gh` to it.
+   - 2026-12-14: the gate's build is the volleyball Worker (`pnpm build:cloudflare`, the build Workers Builds deploys),
+     with ci's four checks run on its prerender (`assert:vinext --cloudflare`, `assert:budgets --vinext`,
+     `assert:copy --vinext`, `assert:text-runs --vinext`), as ci's volleyball job now runs them; the Worker build is no
+     longer ungated. `BUILD_TIMEOUT` is 25 minutes, the refresh step's timeout 130 and the push step's 70. This replaces
+     the lines above that name `next build`, `assert:prerender`, 20, 120 and 65.
    - Known and not changed: the refresh job holds `issues: write` and the persisted `contents: write` token through the
      install, the suite and the build, as the repository's other data workflows do, which pin actions the same way.
    - Known and not changed: past the season window every scheduled run is green with a warning and no issue, and there is

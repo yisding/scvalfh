@@ -545,11 +545,11 @@ branch. After that date every run reads nothing, prints a warning ("NCVA league 
 summary, until a person turns the registry and the date over (below). Then `scripts/ncva-refresh.sh` runs the fetch (no
 `--event`: the registry's current entries, never the archive) and decides from the fetch's `--status` file and git, never
 from its log, which holds the source's names. On a file that changed it runs **the gate** (`scripts/ncva-gate.sh`): the
-whole suite (`pnpm test`), then the volleyball `next build` and the four checks ci runs on the volleyball build (ci runs them
-on its Worker), with ci's env (`SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`, `assert:prerender`,
-`assert:budgets`, `assert:copy`, `assert:text-runs`). It
-puts back whatever it does not commit. The gate is the suite and the volleyball build with those four checks, and nothing
-else: it does not run the typecheck, the lint, the Worker build, the smoke test or the axe pass, so it does not stand in
+whole suite (`pnpm test`), then the volleyball Worker, the build Workers Builds deploys, and the four checks ci's
+volleyball job runs on it, with ci's env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
+`assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`). It
+puts back whatever it does not commit. The gate is the suite and the volleyball Worker with those four checks, and nothing
+else: it does not run the typecheck, the lint, the smoke test or the axe pass, so it does not stand in
 for everything ci would have caught (below). The workflow commits the event file (`data: refresh NCVA <day> · a fact of
 the file changed · power-league 2026-27: <scored> of <matches> matches scored`; `<day>` is the Pacific date five hours
 before the run's start as the window job read it, so the night read, 00:20 PDT from Mar 14, is dated the league day it
@@ -559,8 +559,8 @@ rebase, three tries, never a force; the gate again, once, after a rebase that mo
 gate holds the push), writes the run's summary and keeps one issue,
 "NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). Its own concurrency group is `update-data-ncva`; its permissions
 `contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's test job has 20), holds
-the suite in every gate, and `BUILD_TIMEOUT` (20 minutes) the build. The refresh step's timeout (120 minutes) fits the
-fetch and two gates (the whole read, then the withdrawal alone, below); the push step's (65) fits one install and one
+the suite in every gate, and `BUILD_TIMEOUT` (25 minutes) the Worker and its checks. The refresh step's timeout (130 minutes) fits the
+fetch and two gates (the whole read, then the withdrawal alone, below); the push step's (70) fits one install and one
 gate; a test ties them together.
 
 **What the NCVA withdraws leaves the site on the next build, and only that skips the gate.** A read that finds a public
@@ -579,8 +579,7 @@ the branch may be red until a person fixes it. A failed, empty or cut answer, a 
 (the flag is read as a strict boolean), so it is never taken for a withdrawal. If the volleyball build itself fails, the
 deploy fails and the site keeps the old pages until that is fixed.
 
-**What is not gated.** The typecheck and the lint (ci's gates job), the Worker build (`pnpm build:cloudflare`), the smoke
-test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
+**What is not gated.** The typecheck and the lint (ci's gates job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
 the Workers Builds check on the commit (the commit's checks on GitHub, and the Cloudflare dashboard's build log); nothing
 else reports it.
 
@@ -2101,8 +2100,10 @@ violation. Before it measures a page, the script lays out every date group (`.sx
 runner that once read as two links overlapping on `/schedule/scval`, which no reader sees (2026-12-12).
 Two more jobs, one per vinext target, run beside them (not after `gates`, so a vinext
 regression shows even when Next is red). On a pull request the axe pass runs once, against the
-`vinext start` server, which serves the same vinext prerender the Worker ships; a push to `main` (what
-the deploy waits for) and a manual run put all three servers through it.
+`vinext start` server, which serves the same vinext prerender the Worker ships, and checks a sample
+(`SCVAL_A11Y_SAMPLE=1`, as does the volleyball Worker's pass on a pull request): every route in both themes and at
+both widths but not in all four pairs, and each league's score view in one pair, about half the page loads. A push to
+`main` (what the deploy waits for) and a manual run put all three servers through every pair.
 `vinext` builds with `pnpm build:vinext`; `cloudflare` first validates the deploy setup with
 `vinext-cloudflare deploy --env cloudflare --dry-run`, which needs no credentials, then builds with
 `pnpm build:cloudflare` and a non-localhost `SITE_URL`. Each asserts with

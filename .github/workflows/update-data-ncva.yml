@@ -41,8 +41,8 @@
 #   2. Decide: failed, refused, private, no-age-groups, unchanged, written, flag-off, withdrawn or held. A file that
 #      changed passes the gate (scripts/ncva-gate.sh) on exactly the tree to be committed: the WHOLE suite (`pnpm test`:
 #      the schema test, the registry's, the join check of item 4, every page test that reads it), then the volleyball
-#      `pnpm build` and the four checks ci runs on the volleyball build (ci runs them on its Worker); not the typecheck,
-#      the lint, the Worker build, smoke or axe. A failed gate holds the file. Only a withdrawal is exempt (a flag that was on turned off, per event file from
+#      Worker (`pnpm build:cloudflare`, the build Workers Builds deploys) and the four checks ci's volleyball job runs on
+#      it; not the typecheck, the lint, smoke or axe. A failed gate holds the file. Only a withdrawal is exempt (a flag that was on turned off, per event file from
 #      the fetch's status): the withdrawal ALONE (the committed file with just those results taken out) is gated,
 #      reported and committed whatever that says (withdrawn), and the rest of the read waits. Anything not committed is
 #      put back. Every log is printed with workflow commands stopped (a random token), so no name from the source is
@@ -65,7 +65,7 @@
 # A failed fetch, a refusal or a held file ends the run GREEN, as the held-back refreshes do: the issue is the signal.
 # The run ends red only when nobody would otherwise hear of it: the decision step did not finish, the commit or the push
 # failed, or the issue could not be written. Past the window, the window job warns on every run (green).
-# Not gated: the Worker build, its packaging checks, smoke and axe. A failed deploy shows as the Workers Builds check on
+# Not gated: smoke and axe. A failed deploy shows as the Workers Builds check on
 # the commit (README, "The NCVA league refresh").
 #
 # Its own concurrency group, `update-data-ncva`, never cancelled: GitHub keeps one pending run per group and a newer one
@@ -136,16 +136,17 @@ jobs:
     needs: window
     if: needs.window.outputs.in_window == 'true'
     runs-on: ubuntu-latest
-    # The install; the fetch (20 minutes at most) and the gate (the suite, 25, then the volleyball build and its checks,
-    # 20), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a rebase that
+    # The install; the fetch (20 minutes at most) and the gate (the suite, 25, then the volleyball Worker and its checks,
+    # 25), twice when a withdrawal goes out alone, in "Refresh the league"; one install and one gate after a rebase that
     # moved the base, in "Push"; the reports.
-    timeout-minutes: 200
+    timeout-minutes: 210
     # ONE bound for every run of the gate (scripts/ncva-gate.sh), before the commit and after a rebase (review S2). ci's
     # gates job gives the suite, the typecheck and the lint 20 minutes together, and the suite took 11 to 13 minutes on a
-    # shared machine (2026-12-12); its sport job gives a build, the four checks and the Worker 30.
+    # shared machine (2026-12-12); its sport job gives the Worker build and
+    # the four checks 30.
     env:
       SUITE_TIMEOUT: 25m
-      BUILD_TIMEOUT: 20m
+      BUILD_TIMEOUT: 25m
 
     steps:
       - name: Check out
@@ -172,7 +173,7 @@ jobs:
       # the fetch and two gates (the whole read, then the withdrawal alone), each with its 30-second kill window.
       - name: Refresh the league
         id: refresh
-        timeout-minutes: 120
+        timeout-minutes: 130
         env:
           FETCH_TIMEOUT: 20m
         run: bash scripts/ncva-refresh.sh
@@ -212,7 +213,7 @@ jobs:
       - name: Push
         id: push
         if: steps.refresh.outputs.commit == 'true'
-        timeout-minutes: 65
+        timeout-minutes: 70
         env:
           STATE: ${{ steps.refresh.outputs.state }}
           WITHDRAWALS: ${{ steps.refresh.outputs.withdrawals }}

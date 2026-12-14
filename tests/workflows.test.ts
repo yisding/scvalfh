@@ -2001,7 +2001,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     const suite = jobBound('SUITE_TIMEOUT');
     const build = jobBound('BUILD_TIMEOUT');
     expect(suite).toBe(25);
-    expect(build).toBe(20);
+    expect(build).toBe(25);
     expect([...code.matchAll(/SUITE_TIMEOUT: /g)], 'SUITE_TIMEOUT set once').toHaveLength(1);
     expect([...code.matchAll(/BUILD_TIMEOUT: /g)], 'BUILD_TIMEOUT set once').toHaveLength(1);
     const gateScript = readFileSync(path.join(REPO, 'scripts', 'ncva-gate.sh'), 'utf8');
@@ -2201,10 +2201,10 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
             // SUITE_FAIL_ON: the suite fails on a tree whose event files hold that text (one read, not its withdrawal alone).
             '  if [ -n "$SUITE_FAIL_ON" ] && cat data/volleyball/ncva-*.json | grep -qF "$SUITE_FAIL_ON"; then printf " FAIL  tests/club-teams.test.ts > the join\\n"; exit 1; fi',
             '  exit "$SUITE_STATUS"; fi',
-            // The gate's second part: the volleyball build and its checks, under ci's env.
-            'case "$1" in build | assert:prerender | assert:budgets | assert:copy | assert:text-runs)',
-            '  echo "env $1: SCVAL_SPORT=${SCVAL_SPORT:-} SCVAL_SKIP_BUILD_TYPECHECK=${SCVAL_SKIP_BUILD_TYPECHECK:-} SCVAL_BUILD_AT=${SCVAL_BUILD_AT:+set}" >> "$CALLS"',
-            '  [ "$1" = build ] && for f in data/volleyball/ncva-*.json; do echo "build saw $f: $(cat "$f")" >> "$CALLS"; done',
+            // The gate's second part: the volleyball Worker and its checks, under ci's env.
+            'case "$1" in build:cloudflare | assert:vinext | assert:budgets | assert:copy | assert:text-runs)',
+            '  echo "env $*: SCVAL_SPORT=${SCVAL_SPORT:-} SCVAL_BUILD_AT=${SCVAL_BUILD_AT:+set}" >> "$CALLS"',
+            '  [ "$1" = build:cloudflare ] && for f in data/volleyball/ncva-*.json; do echo "build saw $f: $(cat "$f")" >> "$CALLS"; done',
             '  printf "%s\\n" "$BUILD_LOG"',
             '  if [ "$1" = "$BUILD_FAIL_AT" ]; then exit 1; fi',
             '  exit 0 ;;',
@@ -2337,7 +2337,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(r.reason).toContain('waits for the next run\'s gate');
       expect(r.reason).not.toContain('red until');
       // The gate fails on the withdrawal alone too, in the suite, the build or the time: committed anyway, and said.
-      for (const failing of [{ suite: 1 }, { buildFailAt: 'assert:prerender' }, { suiteSleep: 5, suiteTimeout: '1s' }]) {
+      for (const failing of [{ suite: 1 }, { buildFailAt: 'assert:vinext' }, { suiteSleep: 5, suiteTimeout: '1s' }]) {
         const red = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off()), ...failing });
         expect(red.outputs, JSON.stringify(failing)).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, restored: 'true' });
         expect(red.outputs.gate).not.toBe('passed');
@@ -2348,7 +2348,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         expect(red.reason).toContain('red until a person fixes it');
       }
       // The same failure on a file that withdraws nothing holds it.
-      const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: 'assert:prerender' });
+      const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: 'assert:vinext' });
       expect(held.outputs).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', wgate: 'not run' });
     });
 
@@ -2434,21 +2434,21 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) }).stdout).not.toContain('::warning');
     });
 
-    it('gates a changed file on the whole suite AND the volleyball build with its four checks, under ci\'s env (review S4)', () => {
+    it('gates a changed file on the whole suite AND the volleyball Worker with its four checks, under ci\'s env (review S4)', () => {
       const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) });
       expect(r.outputs).toMatchObject({ state: 'written', commit: 'true', gate: 'passed' });
-      expect(buildSteps(r)).toEqual(['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs']);
-      for (const step of buildSteps(r)) expect(r.calls, step).toContain(`env ${step}: SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1 SCVAL_BUILD_AT=set`);
+      expect(buildSteps(r)).toEqual(['build:cloudflare', 'assert:vinext --cloudflare', 'assert:budgets --vinext', 'assert:copy --vinext', 'assert:text-runs --vinext']);
+      for (const step of buildSteps(r)) expect(r.calls, step).toContain(`env ${step}: SCVAL_SPORT=volleyball SCVAL_BUILD_AT=set`);
       expect(r.calls).toContain(`build saw ${CURRENT}: second read`);
       // The suite runs first, under no sport (the suite's own default); a red suite builds nothing.
-      expect(r.calls.indexOf('pnpm test')).toBeLessThan(r.calls.indexOf('pnpm build'));
+      expect(r.calls.indexOf('pnpm test')).toBeLessThan(r.calls.indexOf('pnpm build:cloudflare'));
       expect(buildSteps(refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1 }))).toEqual([]);
       // Each failing step holds the file and is named in the reason, with the build's last lines.
-      for (const step of ['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs']) {
-        const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: step, buildLog: `the ${step} log` });
+      for (const step of ['build:cloudflare', 'assert:vinext --cloudflare', 'assert:budgets --vinext', 'assert:copy --vinext', 'assert:text-runs --vinext']) {
+        const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: step.split(' ')[0], buildLog: `the ${step} log` });
         expect(held.outputs, step).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', restored: 'true' });
         expect(held.current, step).toBe('committed\n');
-        expect(held.reason, step).toContain(`The volleyball build or one of its checks failed: pnpm ${step}`);
+        expect(held.reason, step).toContain(`The volleyball Worker or one of its checks failed: pnpm ${step}`);
         expect(held.reason, step).toContain(`the ${step} log`);
       }
       // Nothing is gated when nothing changed.
@@ -2640,7 +2640,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
             // MOVE_AGAIN: a commit lands on the branch while the gate runs (once).
             'if [ "$1" = test ] && [ -n "$MOVE_AGAIN" ] && [ ! -e "$MOVE_AGAIN/../moved" ]; then touch "$MOVE_AGAIN/../moved"; (cd "$MOVE_AGAIN" && echo "ties 3" > clubs.txt && git commit -qam "another tie" && git push -q "$MOVE_ORIGIN" main) > /dev/null 2>&1; fi',
             'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/ncva-power-league-2026-27.json)" >> "$CALLS"; echo " FAIL  tests/club-teams.test.ts"; exit "$SUITE_STATUS"; fi',
-            'case "$1" in build | assert:*) echo "$1 (${SCVAL_SPORT:-}) on $(cat clubs.txt)" >> "$CALLS"; [ "$1" != "$BUILD_FAIL_AT" ] || { echo "the $1 broke"; exit 1; }; exit 0 ;; esac',
+            'case "$1" in build:cloudflare | assert:*) echo "$1 (${SCVAL_SPORT:-}) on $(cat clubs.txt)" >> "$CALLS"; [ "$1" != "$BUILD_FAIL_AT" ] || { echo "the $1 broke"; exit 1; }; exit 0 ;; esac',
             'exit 9',
             '',
           ].join('\n'),
@@ -2692,7 +2692,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       }
     }
 
-    const BUILT = ['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs'].map((s) => `${s} (volleyball) on ties 2`);
+    const BUILT = ['build:cloudflare', 'assert:vinext', 'assert:budgets', 'assert:copy', 'assert:text-runs'].map((s) => `${s} (volleyball) on ties 2`);
 
     it('pushes the tested commit as it is when nothing moved under it, with no second gate', () => {
       const r = push({});
@@ -2700,7 +2700,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(r.log).toEqual(['data: refresh NCVA', 'base']);
     });
 
-    it('after a rebase onto a commit pushed during the run, runs the gate (the suite, then the volleyball build and its checks) on the rebased tree, then pushes it', () => {
+    it('after a rebase onto a commit pushed during the run, runs the gate (the suite, then the volleyball Worker and its checks) on the rebased tree, then pushes it', () => {
       const r = push({ moved: true });
       expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=passed', calls: ['suite on ties 2 / read 2', ...BUILT], pushed: 'read 2' });
       expect(r.log).toEqual(['data: refresh NCVA', 'a tie added', 'base']);
