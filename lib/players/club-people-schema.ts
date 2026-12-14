@@ -63,6 +63,9 @@ export type ClubPlayerSchool = z.infer<typeof ClubPlayerSchoolSchema>;
 /** A school a page names that is no high school: a middle school, a junior high, an elementary or K-8 school. */
 export const MIDDLE_SCHOOL = /\b(middle|junior high|intermediate|elementary|k-8)\b|\bM\.?S\.?$/i;
 
+/** What a page puts where a school goes when it names none: "TBD", "N/A", "Unknown", "None". */
+export const NO_SCHOOL = /^\s*(tbd|tba|n\/?a|unknown|none|undecided|-+)\s*$/i;
+
 export const ClubPlayerRecordSchema = z
   .strictObject({
     playerId,
@@ -78,6 +81,8 @@ export const ClubPlayerRecordSchema = z
   })
   .refine((r) => r.school !== null || r.commitment !== null || (r.alsoOn?.length ?? 0) > 0, { message: 'a record says something: a school, a commitment or a row', path: ['school'] })
   .refine((r) => r.school === null || !MIDDLE_SCHOOL.test(r.school.name), { message: 'a middle school is no high school', path: ['school', 'name'] })
+  .refine((r) => r.school === null || !NO_SCHOOL.test(r.school.name), { message: 'a placeholder ("TBD") names no school', path: ['school', 'name'] })
+  .refine((r) => r.school === null || r.sources.some((s) => s.statedSchool !== null), { message: 'a school is one a source names', path: ['school'] })
   .refine((r) => r.commitment === null || r.sources.some((s) => s.url === r.commitment!.url), { message: 'a commitment\'s page is one of the sources', path: ['commitment'] });
 export type ClubPlayerRecord = z.infer<typeof ClubPlayerRecordSchema>;
 

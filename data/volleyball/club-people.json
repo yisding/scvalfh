@@ -2374,7 +2374,7 @@
       "name": "Tessa Green",
       "school": {
         "name": "Convent",
-        "city": "San Fancisco",
+        "city": "San Francisco",
         "state": "CA",
         "team": null
       },
@@ -2758,14 +2758,6 @@
       "confidence": "high",
       "sources": [
         {
-          "url": "https://www.hudl.com/profile/20491798",
-          "kind": "hudl",
-          "quote": "NorCal 16-1 Black, NorCal Volleyball Club (2025); Miramonte Girls Volleyball, Miramonte High School (2023 - Present); NorCal 15-1 Black, NorCal Volleyball Club (2024); class of 2028",
-          "statedSchool": "Miramonte High School",
-          "statedClassYear": 2028,
-          "statedClub": "NorCal 15-1 Black; NorCal 16-1 Black; NorCal Volleyball Club"
-        },
-        {
           "url": "https://www.hudl.com/profile/25711700",
           "kind": "hudl",
           "quote": "26-27 18 Black, Diablo Valley Volleyball Club (2026 - Present); Miramonte Girls Volleyball, Miramonte High School (2025 - Present); NorCal 16-1 Black, NorCal Volleyball Club (2025); class of 2028",
@@ -2774,7 +2766,13 @@
           "statedClub": "26-27 18 Black; Diablo Valley Volleyball Club; NorCal 16-1 Black; NorCal Volleyball Club"
         }
       ],
-      "basis": "Her own pages (Hudl profile) name Miramonte High School as her high school; a page that names her club or club team gives it. Matched to her row of NorCal Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+      "basis": "Her own pages (Hudl profile) name Miramonte High School as her high school; a page that names her club or club team gives it. Matched to her row of Diablo Valley Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. Her Hudl profile (https://www.hudl.com/profile/25711700) names both Diablo Valley Volleyball Club and NorCal Volleyball Club (NorCal 16-1 Black): her row of NorCal Volleyball Club's roster (2025-26) is hers too (review of 2026-12-14). Her other Hudl profile, which names NorCal alone, is not linked: one page a platform.",
+      "alsoOn": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247301/roster",
+          "name": "Chelsea Dao"
+        }
+      ]
     },
     {
       "playerId": "p31e72da121",
@@ -4414,7 +4412,7 @@
         "name": "St. Ignatius College Prepatory",
         "city": "San Francisco",
         "state": "CA",
-        "team": null
+        "team": "st-ignatius"
       },
       "commitment": null,
       "confidence": "medium",
@@ -4428,7 +4426,7 @@
           "statedClub": null
         }
       ],
-      "basis": "Her own pages (SportsRecruits volleyball profile) name St. Ignatius College Prepatory as her high school; the page names no club: its class year fits the roster's age group, it places her in California, and it is the only page of her name found. Matched to her row of Academy Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+      "basis": "Her own pages (SportsRecruits volleyball profile) name St. Ignatius College Prepatory as her high school; the page names no club: its class year fits the roster's age group, it places her in California, and it is the only page of her name found. Matched to her row of Academy Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. St. Ignatius College Preparatory is the school this site covers in San Francisco (the page spells it \"Prepatory\")."
     },
     {
       "playerId": "p4d20ff39b2",
@@ -6981,29 +6979,6 @@
       "basis": "Her own pages (Prep Dig player page, SportsRecruits volleyball profile) name Archbishop Riordan High School as her high school; a page that names her club or club team gives it. Matched to her row of SF Elite Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
-      "playerId": "p747ed6f623",
-      "name": "Chelsea Dao",
-      "school": {
-        "name": "Miramonte High School",
-        "city": "Orinda",
-        "state": "CA",
-        "team": null
-      },
-      "commitment": null,
-      "confidence": "high",
-      "sources": [
-        {
-          "url": "https://www.hudl.com/profile/25711700",
-          "kind": "hudl",
-          "quote": "26-27 18 Black, Diablo Valley Volleyball Club (2026 - Present); Miramonte Girls Volleyball, Miramonte High School (2025 - Present); NorCal 16-1 Black, NorCal Volleyball Club (2025); class of 2028",
-          "statedSchool": "Miramonte High School",
-          "statedClassYear": 2028,
-          "statedClub": "26-27 18 Black; Diablo Valley Volleyball Club; NorCal 16-1 Black; NorCal Volleyball Club"
-        }
-      ],
-      "basis": "Her own pages (Hudl profile) name Miramonte High School as her high school; a page that names her club or club team gives it. Matched to her row of Diablo Valley Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
-    },
-    {
       "playerId": "p74bd5bd883",
       "name": "Maxine Wong",
       "school": {
@@ -8333,29 +8308,6 @@
       "basis": "Her own pages (Hudl profile, Prep Dig player page, SportsRecruits volleyball profile) name Berkeley High School as her high school; a page that names her club or club team gives it. Matched to her row of Marin Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
-      "playerId": "p89e76a9ff6",
-      "name": "Annabelle Kang",
-      "school": {
-        "name": "TBD",
-        "city": null,
-        "state": "CA",
-        "team": null
-      },
-      "commitment": null,
-      "confidence": "high",
-      "sources": [
-        {
-          "url": "https://prepdig.com/player/annabelle-kang/",
-          "kind": "prepdig",
-          "quote": "Annabelle Kang is a 5'2\" DS/L/Setter in the 2031 class. Kang attends TBD in California and plays club volleyball for Vision Volleyball Club . Kang's Player Profile was created on June 5, 2025.",
-          "statedSchool": "TBD",
-          "statedClassYear": 2031,
-          "statedClub": "Vision Volleyball Club"
-        }
-      ],
-      "basis": "Her own pages (Prep Dig player page) name TBD as her high school; a page that names her club or club team gives it. Matched to her row of Vision Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
-    },
-    {
       "playerId": "p8a10d4a93a",
       "name": "Miriam Leeds",
       "school": {
@@ -9351,7 +9303,7 @@
         "name": "Carmel High School",
         "city": "Carmel by the sea",
         "state": "CA",
-        "team": null
+        "team": "carmel"
       },
       "commitment": {
         "college": "Bates College",
@@ -9376,7 +9328,7 @@
           "statedClub": null
         }
       ],
-      "basis": "Her own pages (Prep Dig player page, SportsRecruits volleyball profile) name Carmel High School as her high school and say she has committed to Bates College; a page that names her club or club team gives it. Matched to her row of Academy Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+      "basis": "Her own pages (Prep Dig player page, SportsRecruits volleyball profile) name Carmel High School as her high school and say she has committed to Bates College; a page that names her club or club team gives it. Matched to her row of Academy Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. Carmel High School in Carmel-by-the-Sea is the school this site covers."
     },
     {
       "playerId": "p997fd91379",

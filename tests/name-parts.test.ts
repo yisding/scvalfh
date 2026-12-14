@@ -83,6 +83,9 @@ describe('settleNameParts', () => {
     expect(settleNameParts('Margaret Brown', more, aliases).nickname).toBe('Maisy');
     const tie = [...seen('Maggie Brown', 'school-site'), ...seen('Maisy Brown', 'maxpreps-roster')];
     expect(settleNameParts('Margaret Brown', tie, aliases).nickname).toBe('Maggie');
+    // MaxPreps' roster and its stats are one source, as the official name's rule counts them: still a tie.
+    const maxpreps = [...seen('Maggie Brown', 'school-site'), ...seen('Maisy Brown', 'maxpreps-roster', 'maxpreps-stats')];
+    expect(settleNameParts('Margaret Brown', maxpreps, aliases).nickname).toBe('Maggie');
   });
 
   it('never takes a misspelling, a short form or a note for a nickname', () => {
@@ -141,6 +144,8 @@ describe('the committed registry and rosters', () => {
 
   it('name a player whose source typed her nickname in by her parts', () => {
     expect(shownNameOf('Nobody Atall', 'valley-christian')).toBe('Nobody Atall');
+    // An award's spelling is one a source listed her row under (listedAs): her shown name, on her team.
+    expect(shownNameOf('Gigi Colant', 'st-ignatius')).toBe('Gabriella "Gigi" Colant');
     const ellie = getEnrichedTeamRoster('chaminade')?.players.find((p) => p.fullName === 'Elizabeth Suarez');
     expect(ellie?.shownName).toBe('Elizabeth "Ellie" Suarez');
     expect(ellie?.lastName).toBe('Suarez');

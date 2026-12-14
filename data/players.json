@@ -36,12 +36,12 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 226,
-    "clubOnly": 4303,
-    "multiSeason": 1693,
+    "clubOnly": 4302,
+    "multiSeason": 1694,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 31057,
-    "players": 15737,
+    "observations": 31056,
+    "players": 15736,
     "review": 150,
     "stintConflicts": 218,
     "stints": 18644,
@@ -187203,9 +187203,17 @@
       "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p747ed6f623"
+      ],
       "id": "p31e4b23843",
       "identifiers": [
+        {
+          "club": "diablo-valley-volleyball-club",
+          "kind": "club-roster",
+          "name": "chelseadao",
+          "sport": "volleyball"
+        },
         {
           "club": "norcal-volleyball-club",
           "kind": "club-roster",
@@ -187239,18 +187247,40 @@
               "name": "Chelsea Dao",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247301/roster"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/20491798"
             }
           ],
           "positions": [],
           "season": "25-26",
           "sport": "volleyball",
           "team": "norcal-volleyball-club"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "club",
+          "name": "Chelsea Dao",
+          "observations": [
+            {
+              "jersey": "22",
+              "lastName": "Dao",
+              "name": "Chelsea Dao",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/273729/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25711700"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "diablo-valley-volleyball-club"
         }
       ]
     },
@@ -437686,61 +437716,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "absolute-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p747ed6f623",
-      "identifiers": [
-        {
-          "club": "diablo-valley-volleyball-club",
-          "kind": "club-roster",
-          "name": "chelseadao",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Chelsea Dao",
-      "nameParts": {
-        "first": "Chelsea",
-        "last": "Dao",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Chelsea Dao"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "22",
-          "level": "club",
-          "name": "Chelsea Dao",
-          "observations": [
-            {
-              "jersey": "22",
-              "lastName": "Dao",
-              "name": "Chelsea Dao",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/273729/roster"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/25711700"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "diablo-valley-volleyball-club"
         }
       ]
     },

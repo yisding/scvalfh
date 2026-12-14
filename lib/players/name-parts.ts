@@ -36,6 +36,7 @@
  */
 
 import { nameKey } from './name-compare';
+import { sourceFamily } from './official-name';
 import { NICKNAMES } from './nicknames';
 
 export interface NameParts {
@@ -140,7 +141,7 @@ export function settleNameParts(
   const given = n === 0 ? words : words.slice(0, -n);
   const last = n === 0 ? [] : words.slice(-n);
 
-  const sourcesOf = (name: string) => new Set(spellings.filter((s) => s.name === name).map((s) => `${s.season} ${s.src}`));
+  const sourcesOf = (name: string) => new Set(spellings.filter((s) => s.name === name).map((s) => `${s.season} ${sourceFamily(s.src)}`));
   const candidates = new Map<string, { nickname: string; sources: Set<string>; order: number }>();
   const offer = (nickname: string, sources: Set<string>, order: number) => {
     const key = nameKey(nickname);

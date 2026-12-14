@@ -165,7 +165,7 @@ function parse(raw: string): Parsed {
 const marks = (raw: string) => (raw.normalize('NFD').match(/[\u0300-\u036f'’-]/g) ?? []).length;
 
 /** Where a spelling was read, as rule 4 counts sources: MaxPreps' pages are one. */
-const family = (src: ObservationSource) => (src === 'maxpreps-roster' || src === 'maxpreps-jv-roster' || src === 'maxpreps-stats' ? 'maxpreps' : src);
+export const sourceFamily = (src: ObservationSource | string): string => (src === 'maxpreps-roster' || src === 'maxpreps-jv-roster' || src === 'maxpreps-stats' ? 'maxpreps' : src);
 
 const same = (x: readonly string[], y: readonly string[]) => x.length === y.length && x.every((w, i) => w === y[i]);
 /** Every word of `x` is in `y`, in order. */
@@ -248,7 +248,7 @@ export function chooseNames(order: readonly string[], spellings: readonly Spelli
       rank: Math.min(was?.rank ?? Infinity, rank === -1 ? OFFICIAL_SOURCES.length : rank),
       season: was && was.season > s.season ? was.season : s.season,
       listed: (was?.listed ?? false) || s.src !== 'maxpreps-stats',
-      support: (was?.support ?? new Set<string>()).add(`${family(s.src)} ${s.season}`),
+      support: (was?.support ?? new Set<string>()).add(`${sourceFamily(s.src)} ${s.season}`),
     });
   }
   const parsed = new Map(order.map((n) => [n, parse(n)]));

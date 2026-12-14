@@ -238,7 +238,16 @@ export function buildSettledRegistry(
     joins = now;
     registry = buildRegistry(readBuildInput(root, builtBy, overrides, withPreviousClubPeople(registry, input.previous)), options);
   }
-  return { registry: withClubPeople(registry, readClubPeople(root, input.previous, registry, overrides)), input };
+  let club = readClubPeople(root, input.previous, registry, overrides);
+  // A club person a school player's new tie took is a former id of his only once the club people are built, after
+  // the school build filed (or rather skipped) her pages as a club person's. Built once more on that registry, her
+  // pages are his in this run, and the next run finds nothing to change.
+  const filed = new Set((input.accounts ?? []).map((a) => a.playerId));
+  if ([...club.absorbed.keys()].some((id) => filed.has(id))) {
+    registry = buildRegistry(readBuildInput(root, builtBy, overrides, withClubPeople(registry, club)), options);
+    club = readClubPeople(root, input.previous, registry, overrides);
+  }
+  return { registry: withClubPeople(registry, club), input };
 }
 
 /**
@@ -316,8 +325,14 @@ export function readClubPeople(root: string, previous: PlayersFile | null, regis
  */
 export function withClubPeople(registry: PlayersFile, club: ClubPeople): PlayersFile {
   if (club.people.length === 0 && club.absorbed.size === 0) return registry;
+  // A tie may still name a school player by an id the school build has since retired: she is the player that holds it.
+  const holder = new Map(registry.players.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p.id] as const)));
   const into = new Map<string, string[]>();
-  for (const [id, owner] of club.absorbed) into.set(owner, [...(into.get(owner) ?? []), id]);
+  for (const [id, named] of club.absorbed) {
+    const owner = holder.get(named);
+    if (owner === undefined) throw new Error(`registry: a club tie files club person ${id}'s row under ${named}, which is no player of the registry`);
+    into.set(owner, [...(into.get(owner) ?? []), id]);
+  }
   const school = registry.players.map((p) => (into.has(p.id) ? { ...p, formerIds: [...new Set([...p.formerIds, ...into.get(p.id)!])].sort() } : p));
   const players = [...school, ...club.people].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const file = { ...registry, counts: countPlayers(players, registry.review.length), players };

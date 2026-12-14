@@ -145,14 +145,19 @@ function rowsOf(copy: ClubPeopleCopy): Row[] {
   });
 }
 
-/** The rows a club tie cites, each → the school player whose tie it is. */
-export function citedRows(ties: readonly CitingTie[]): Map<string, string> {
-  const out = new Map<string, string>();
+/**
+ * The rows a club tie cites, each → the school player whose tie it is, or null when ties of two players cite it: the
+ * row is no club person's either way, and nobody's to take a club person's id from.
+ */
+export function citedRows(ties: readonly CitingTie[]): Map<string, string | null> {
+  const out = new Map<string, string | null>();
   for (const t of ties) {
     for (const s of t.sources) {
       if (s.kind !== 'league-roster') continue;
       const key = nameKey(s.rosterName ?? t.name);
-      if (key !== '') out.set(rowKey(s.url, key), t.playerId);
+      if (key === '') continue;
+      const k = rowKey(s.url, key);
+      out.set(k, out.has(k) && out.get(k) !== t.playerId ? null : t.playerId);
     }
   }
   return out;
@@ -171,6 +176,11 @@ function splitGroup(rows: readonly Row[]): { rows: Row[]; identifier: PlayerIden
   const byUrl = new Map<string, Row[]>();
   for (const r of rows) (byUrl.get(r.url) ?? byUrl.set(r.url, []).get(r.url)!).push(r);
   return [...byUrl].map(([url, list]) => ({ rows: list, identifier: { kind: 'club-roster', sport: 'volleyball', club, name: key, roster: url } }));
+}
+
+/** The rows a registry person was on, as `rowKey`s. */
+function rowKeysOf(p: Player, stints: readonly Stint[] = p.stints): string[] {
+  return stints.flatMap((s) => s.observations.filter((o) => o.src === 'club-roster' && o.url && o.name).map((o) => rowKey(o.url!, nameKey(o.name!))));
 }
 
 /** Union-find over people, for the joins a person made. */
@@ -233,6 +243,7 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   const cited = citedRows(input.ties);
   const all = rowsOf(input.copy);
   const free = all.filter((r) => !cited.has(rowKey(r.url, r.key)));
+  const listed = new Set(all.map((r) => rowKey(r.url, r.key)));
 
   // ---- the people, by club and name
   const groups = new Map<string, Row[]>();
@@ -250,15 +261,23 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   // Her rows, too: a second player of her name on another team of the club that season splits her identifier
   // (club and name, then club, name and roster), and the rows she was on are what is still hers.
   const prevByRow = new Map<string, Player>();
-  for (const p of prevClub) {
-    for (const s of p.stints) for (const o of s.observations) if (o.src === 'club-roster' && o.url && o.name) prevByRow.set(rowKey(o.url, nameKey(o.name)), p);
-  }
+  for (const p of prevClub) for (const k of rowKeysOf(p)) prevByRow.set(k, p);
   const draftOfRow = new Map<string, number>();
   drafts.forEach((d, i) => d.rows.forEach((r) => draftOfRow.set(rowKey(r.url, r.key), i)));
   const pairs: Array<[number, number]> = [];
   for (const j of input.joins) {
     const owner = prevById.get(j.playerId);
-    const mine = owner?.identifiers.map((i) => drafts.findIndex((d) => identifierKey(d.identifier) === identifierKey(i))).find((i) => i !== undefined && i >= 0);
+    if (!owner) continue;
+    // Her draft: the one of her identifier, else (a second player of her name split it) the one holding a row she
+    // was on that is not one the join names, so a joined row never stands in for her.
+    const joined = new Set(j.rows.map((r) => rowKey(r.url, nameKey(r.name))));
+    const own = (i: number) => i >= 0 && drafts[i].rows.some((r) => !joined.has(rowKey(r.url, r.key)));
+    const byIdentifier = owner.identifiers.map((i) => drafts.findIndex((d) => identifierKey(d.identifier) === identifierKey(i))).find(own);
+    const byRow = rowKeysOf(owner)
+      .filter((k) => !joined.has(k))
+      .map((k) => draftOfRow.get(k))
+      .find((i) => i !== undefined);
+    const mine = byIdentifier ?? byRow;
     if (mine === undefined) continue;
     for (const r of j.rows) {
       const other = draftOfRow.get(rowKey(r.url, nameKey(r.name)));
@@ -315,6 +334,17 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
       const said = pages.map((a): Observation => ({ src: 'profile', kind: a.platform, url: a.url, ...(a.classOf !== null && a.classOf >= 2020 && a.classOf <= 2040 ? { classOf: a.classOf } : {}) }));
       stints[latest] = stintOf(sport, st.season, st.team, [...st.observations, ...said]);
     }
+    // A club season of hers no row of the kept copy lists any more, while another row still makes her: kept, gone,
+    // as the school registry keeps a stint whose rows are gone. A season whose row a school player's tie now cites is
+    // his, and not carried.
+    for (const p of before) {
+      for (const st of p.stints) {
+        if (stints.some((x) => x.season === st.season && x.team === st.team)) continue;
+        const rows = rowKeysOf(p, [st]);
+        if (rows.length === 0 || rows.some((k) => listed.has(k))) continue;
+        stints.push({ ...st, gone: true });
+      }
+    }
     stints.sort((a, b) => byText(a.season, b.season) || byText(a.team, b.team));
     out.push(personOf(id, formerIds, identifiers, stints));
   }
@@ -324,10 +354,10 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   for (const p of prevClub) {
     if (claimed.has(p.id) || used.has(p.id) || taken.has(p.id)) continue;
     // Each of her rows is now a school player's, by a club tie that cites it: she is that player.
-    const rowsWere = p.stints.flatMap((s) => s.observations.filter((o) => o.src === 'club-roster' && o.url && o.name).map((o) => rowKey(o.url!, nameKey(o.name!))));
+    const rowsWere = rowKeysOf(p);
     const owners = new Set(rowsWere.map((k) => cited.get(k)));
     const owner = owners.size === 1 ? [...owners][0] : undefined;
-    if (owner !== undefined && rowsWere.length > 0) {
+    if (owner !== undefined && owner !== null && rowsWere.length > 0) {
       for (const x of [p.id, ...p.formerIds]) absorbed.set(x, owner);
       continue;
     }

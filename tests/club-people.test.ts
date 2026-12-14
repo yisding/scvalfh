@@ -15,7 +15,7 @@ import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, ClubPlayerRecordSchema } from '
 import { buildClubPlayerIndex } from '../lib/players/club-player-index-build';
 import { CLUB_PLAYER_INDEX_PATH, ClubPlayerIndexFileSchema, indexClubPlayers, readClubPlayerIndex } from '../lib/players/club-player-index';
 import { buildRegistry, withoutClubPeople } from '../lib/players/registry-build';
-import { readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../lib/players/registry-file';
+import { buildSettledRegistry, readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../lib/players/registry-file';
 import { PlayersFileSchema, countPlayers, type PlayersFile } from '../lib/players/registry-schema';
 import { REPO } from './helpers';
 
@@ -65,6 +65,17 @@ describe('the rules', () => {
     expect([...cited]).toEqual([
       [`${roster(1)}\nannielee`, 'p0000000001'],
       [`${roster(1)}\nbopark`, 'p0000000002'],
+    ]);
+    // Two players' ties citing one row: still cited, but nobody's; one player's two ties citing it: hers.
+    const twice = citedRows([
+      { playerId: 'p0000000001', name: 'Ann Lee', sources: [{ kind: 'league-roster', url: roster(1) }] },
+      { playerId: 'p0000000001', name: 'Ann Lee', sources: [{ kind: 'league-roster', url: roster(1) }] },
+      { playerId: 'p0000000002', name: 'Bo Park', sources: [{ kind: 'league-roster', url: roster(1) }] },
+      { playerId: 'p0000000003', name: 'Bo Park', sources: [{ kind: 'league-roster', url: roster(1) }] },
+    ]);
+    expect([...twice]).toEqual([
+      [`${roster(1)}\nannlee`, 'p0000000001'],
+      [`${roster(1)}\nbopark`, null],
     ]);
   });
 });
@@ -148,6 +159,13 @@ describe('buildClubPeople', () => {
     expect([...later.absorbed]).toEqual([[zoe.id, 'p0000000001']]);
     expect(later.people.find((p) => p.id === zoe.id)).toBeUndefined();
     expect(later.people.find((p) => p.id === alpha.id)?.stints.every((s) => s.gone)).toBe(true);
+    // Two school players' ties cite Zoe's row: neither takes her id, whichever is read first; she keeps it, gone.
+    for (const order of [[1, 2], [2, 1]]) {
+      const ties = order.map((n) => ({ playerId: `p000000000${n}`, name: 'Zoe Ray', sources: [{ kind: 'league-roster', url: roster(2) }] }));
+      const both = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 2, 'Beta VBC', [['Ann', 'Lee'], ['Zoe', 'Ray']])]), previous, ties }));
+      expect(both.absorbed.size).toBe(0);
+      expect(both.people.find((p) => p.id === zoe.id)?.stints.every((s) => s.gone)).toBe(true);
+    }
   });
 
   it('keeps her id when a second player of her name on another team of her club splits her, and when the split ends', () => {
@@ -165,6 +183,27 @@ describe('buildClubPeople', () => {
     // The other team drops its Ann Lee: one identifier of club and name again, and her id with it.
     const back = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(two.people) }));
     expect(back.people.find((p) => !p.stints.every((s) => s.gone))?.id).toBe(ann.id);
+  });
+
+  it('keeps a curated join when a second player of her name splits her, and a club season no row lists any more, gone', () => {
+    const rows = [team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']]), team('ncva-power-2027', '17s', 2, 'Beta VBC', [['Ann', 'Lee']])];
+    const first = buildClubPeople(input({ copy: copy(rows) }));
+    const alpha = first.people.find((p) => p.stints[0].team === 'alpha')!;
+    const joins = [{ playerId: alpha.id, rows: [{ url: roster(2), name: 'Ann Lee' }] }];
+    const joined = buildClubPeople(input({ copy: copy(rows), previous: registryOf(first.people), joins }));
+    const [ann] = joined.people;
+    expect(joined.people).toHaveLength(1);
+    // Alpha's 16s gains a second Ann Lee on its 15s: hers is still the 16s row, joined to Beta's.
+    const split = buildClubPeople(
+      input({ copy: copy([...rows, team('ncva-power-2026', '15s', 3, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(joined.people), joins: [{ playerId: ann.id, rows: joins[0].rows }] }),
+    );
+    const hers = split.people.find((p) => p.id === ann.id)!;
+    expect(hers.stints.map((s) => s.team)).toEqual(['alpha', 'beta']);
+    expect(hers.stints.flatMap((s) => s.observations.map((o) => o.url))).toEqual([roster(1), roster(2)]);
+    // The 2025-26 copy loses her Alpha row; her Beta row still makes her: the Alpha season is kept, gone.
+    const later = buildClubPeople(input({ copy: copy([rows[1]]), previous: registryOf(joined.people), joins: [{ playerId: ann.id, rows: joins[0].rows }] }));
+    const still = later.people.find((p) => p.id === ann.id)!;
+    expect(still.stints.map((s) => [s.team, s.gone ?? false])).toEqual([['alpha', true], ['beta', false]]);
   });
 
   it('never mints a school player\'s id, and takes a class year from her own pages', () => {
@@ -199,6 +238,30 @@ describe('a settling pass of the registry build', () => {
   });
 });
 
+describe('a club person a new club tie takes', () => {
+  // A school player's new tie cites Amelia Matthews' only row: she is his now, her id a former id of his, and her
+  // page filed under her (data/player-accounts.json) speaks for him in the same build, not only in the next.
+  it('is the school player\'s, with her pages, in one build', { timeout: 120_000 }, () => {
+    const clubs = JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/clubs.json'), 'utf8')) as { memberships: Array<Record<string, unknown>> };
+    const tie = {
+      playerId: 'p8825904bad',
+      name: 'Kaylin McCulloch',
+      club: 'absolute-volleyball-club',
+      clubTeam: null,
+      status: 'unknown',
+      asOf: null,
+      confidence: 'medium',
+      sources: [{ url: roster(245874), kind: 'league-roster', quote: 'Absolute | Matthews, Amelia', statedSchool: null, statedClassYear: null, sourceDate: '2025-26', rosterName: 'Amelia Matthews' }],
+      basis: 'A test tie.',
+    };
+    const { registry } = buildSettledRegistry(REPO, 'test', { 'data/volleyball/clubs.json': { ...clubs, memberships: [...clubs.memberships, tie] } });
+    const him = registry.players.find((p) => p.id === 'p8825904bad')!;
+    expect(him.formerIds).toContain('p0007d05478');
+    expect(registry.players.find((p) => p.id === 'p0007d05478')).toBeUndefined();
+    expect(him.stints.flatMap((s) => s.observations.map((o) => o.url))).toContain('https://www.hudl.com/profile/21542123');
+  });
+});
+
 describe('data/volleyball/club-people.json', () => {
   const file = ClubPeopleFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, CLUB_PEOPLE_FILE), 'utf8')));
   afterAll(() => {
@@ -215,7 +278,7 @@ describe('data/volleyball/club-people.json', () => {
     for (const p of file.players) if (p.school?.team) expect(schools.has(p.school.team), `${p.name}: ${p.school.team}`).toBe(true);
   });
 
-  it('takes a record only with a page behind what it says, and never a middle school', () => {
+  it('takes a record only with a page behind what it says, and never a middle school or a placeholder', () => {
     const record = {
       playerId: 'p0000000001',
       name: 'Ann Lee',
@@ -230,6 +293,8 @@ describe('data/volleyball/club-people.json', () => {
     expect(ClubPlayerRecordSchema.safeParse({ ...record, sources: [] }).success).toBe(false);
     expect(ClubPlayerRecordSchema.safeParse({ ...record, school: { ...record.school, name: 'Bernal Middle School' } }).success).toBe(false);
     expect(ClubPlayerRecordSchema.safeParse({ ...record, commitment: { college: 'UC Davis', url: 'https://my.sportsrecruits.com/athlete/ann_lee' } }).success).toBe(false); // not a source
+    expect(ClubPlayerRecordSchema.safeParse({ ...record, school: { ...record.school, name: 'TBD' } }).success).toBe(false); // a placeholder
+    expect(ClubPlayerRecordSchema.safeParse({ ...record, sources: [{ ...record.sources[0], statedSchool: null }] }).success).toBe(false); // no page names it
   });
 });
 

@@ -672,26 +672,34 @@ export function placeholderNames(slug: TeamSlug): ReadonlyMap<string, string> {
 
 /**
  * The name the site shows for a player it names by her official name: with her nickname in quotes before her
- * last name, 'Samantha "Sam" Alvarado-Castillo' (lib/players/nickname.ts; the owner's format and decision of
+ * last name, 'Samantha "Sam" Alvarado-Castillo' (lib/players/name-parts.ts; the owner's format and decision of
  * 2026-12-14 that names show up the same everywhere), else the name itself. Read off the team's varsity and JV
  * rows, so one call serves every page that names a player of the team (a roster, a stat table, a box score, a
- * leaderboard, a commitment, a club's list). With no team, any team's row of that name, when every such row shows
- * one name. Her other spellings are never shown: they stay in data/players.json (`aliases`).
+ * leaderboard, a commitment, a club's list), and by the spelling a source listed a row under (an award's "Gigi
+ * Colant"). A name two of the team's rows show two ways is shown as it is. With no team, any team's row of that name,
+ * when every such row shows one name. Her other spellings are never shown: they stay in data/players.json (`aliases`).
  */
 export function shownNameOf(name: string, slug?: string | null): string {
   if (slug) return SHOWN_BY_TEAM.get(slug)?.get(name) ?? name;
   return SHOWN_ANYWHERE.get(name) ?? name;
 }
 
+/** Each name → the one name its rows show, where that is another; a name two rows show two ways is left as it is. */
+function shownByName(pairs: Iterable<readonly [string, string]>): ReadonlyMap<string, string> {
+  const seen = new Map<string, Set<string>>();
+  for (const [name, shown] of pairs) seen.set(name, (seen.get(name) ?? new Set()).add(shown));
+  return new Map([...seen].flatMap(([name, shown]) => (shown.size === 1 && !shown.has(name) ? [[name, [...shown][0]] as const] : [])));
+}
+
+/** A team's rows by their official names, and by the spelling a source listed a row under (`listedAs`) as well. */
 const SHOWN_BY_TEAM: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
-  [...SQUADS].map(([slug, l]) => [slug, new Map([...l.varsity.players, ...l.jv.players].filter((p) => p.shownName !== p.fullName).map((p) => [p.fullName, p.shownName]))]),
+  [...SQUADS].map(([slug, l]) => {
+    const rows = [...l.varsity.players, ...l.jv.players];
+    return [slug, shownByName(rows.flatMap((p) => [[p.fullName, p.shownName] as const, ...(p.listedAs !== null ? [[p.listedAs, p.shownName] as const] : [])]))];
+  }),
 );
 
-const SHOWN_ANYWHERE: ReadonlyMap<string, string> = (() => {
-  const seen = new Map<string, Set<string>>();
-  for (const l of SQUADS.values()) for (const p of [...l.varsity.players, ...l.jv.players]) seen.set(p.fullName, (seen.get(p.fullName) ?? new Set()).add(p.shownName));
-  return new Map([...seen].flatMap(([name, shown]) => (shown.size === 1 && !shown.has(name) ? [[name, [...shown][0]] as const] : [])));
-})();
+const SHOWN_ANYWHERE: ReadonlyMap<string, string> = shownByName([...SQUADS.values()].flatMap((l) => [...l.varsity.players, ...l.jv.players].map((p) => [p.fullName, p.shownName] as const)));
 
 export function getAllEnrichedRosters(): MergedTeamRoster[] {
   return file.teams.map((t) => getEnrichedTeamRoster(t.slug as TeamSlug)!);
