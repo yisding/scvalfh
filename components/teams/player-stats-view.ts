@@ -237,17 +237,18 @@ export function notedGames(credits: readonly NoteCredit[]): NotedGame[] {
 }
 
 /**
- * What a stat line's row reads from its player's roster row: the link to it and its grade and
- * position. Nothing where the line joins no row.
+ * What a stat line's row reads from its player's roster row: the link to it, its grade and position, and the
+ * name the row shows, which wins over the name-only lookup (`shownNameOf`) a row's `name` starts from. Nothing
+ * where the line joins no row.
  */
-type PlayerLink = (p: PlayerStatLine) => Pick<StatRow, 'href' | 'facts'>;
+type PlayerLink = (p: PlayerStatLine) => Partial<Pick<StatRow, 'href' | 'facts' | 'name'>>;
 const NO_LINK: PlayerLink = () => ({});
 
-/** `#player-jane-doe` and the row's facts, for a line whose athleteId joins a roster row (components/teams/player-anchors.ts). */
+/** `#player-jane-doe`, the row's facts and its shown name, for a line whose athleteId joins a roster row (components/teams/player-anchors.ts). */
 function rosterLink(roster: ReadonlyMap<string, RosterEntry>): PlayerLink {
   return (p) => {
     const entry = p.athleteId === null ? undefined : roster.get(p.athleteId);
-    return entry === undefined ? {} : { href: `#${entry.anchor}`, facts: entry.facts };
+    return entry === undefined ? {} : { href: `#${entry.anchor}`, facts: entry.facts, name: entry.shownName };
   };
 }
 

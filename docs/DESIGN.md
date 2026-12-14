@@ -7117,7 +7117,8 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   school as her pages name it (name, city, state, and `team` when it is a school of the volleyball build), the college
   her page says she has committed to, the rows of another club that are hers (`alsoOn`), each with the pages it rests
   on, what each states (school, class, club), a confidence and a basis. Research, kept keyed by the build. A middle
-  school is refused.
+  school is refused. When a school player's tie takes her, `pnpm build-players` stops until a person has moved the
+  record's research to him (its commitment, its sources) and removed it: research is never dropped on its own.
 - **What the pages read**: `data/volleyball/club-player-index.json`, written by `pnpm build-players`
   (`lib/players/club-player-index-build.ts`), read at build time by `lib/players/club-player-index.ts` (never imported,
   nothing of it on the Worker): a roster's address and a name key → the person; per person with something to show,

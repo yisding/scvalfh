@@ -22,7 +22,7 @@ import { describe, expect, it } from 'vitest';
 import { buildRosterView } from '../components/teams/roster-view';
 import { nicknameInQuotes } from '../lib/players/name-display';
 import { namesWithParts, nicknameIn, plainName, settleNameParts, shownName, type PartsSpelling } from '../lib/players/name-parts';
-import { getEnrichedTeamRoster, shownNameOf } from '../lib/players/rosters';
+import { getEnrichedTeamRoster, shownByName, shownNameOf } from '../lib/players/rosters';
 import { PlayersFileSchema } from '../lib/players/registry-schema';
 
 const seen = (name: string, ...srcs: string[]): PartsSpelling[] => srcs.map((src) => ({ name, src, season: '26-27' }));
@@ -146,6 +146,11 @@ describe('the committed registry and rosters', () => {
     expect(shownNameOf('Nobody Atall', 'valley-christian')).toBe('Nobody Atall');
     // An award's spelling is one a source listed her row under (listedAs): her shown name, on her team.
     expect(shownNameOf('Gigi Colant', 'st-ignatius')).toBe('Gabriella "Gigi" Colant');
+    // A spelling two players' rows answer to names neither, even where both rows show one name; one player's two rows are one.
+    const S = 'Samantha "Sam" Lee';
+    expect([...shownByName([{ name: 'Sam Lee', row: 'p1', shown: S }, { name: 'Sam Lee', row: 'p2', shown: S }])]).toEqual([]);
+    expect([...shownByName([{ name: 'Sam Lee', row: 'p1', shown: S }, { name: 'Sam Lee', row: 'p1', shown: S }])]).toEqual([['Sam Lee', S]]);
+    expect([...shownByName([{ name: 'Sam Lee', row: 'p1', shown: S }, { name: 'Sam Lee', row: 'p2', shown: 'Sam Lee' }])]).toEqual([]);
     const ellie = getEnrichedTeamRoster('chaminade')?.players.find((p) => p.fullName === 'Elizabeth Suarez');
     expect(ellie?.shownName).toBe('Elizabeth "Ellie" Suarez');
     expect(ellie?.lastName).toBe('Suarez');

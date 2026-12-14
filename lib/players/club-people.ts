@@ -343,12 +343,12 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
     }
     // A club season of hers no row of the kept copy lists any more, while another row still makes her: kept, gone,
     // as the school registry keeps a stint whose rows are gone. A season whose row a school player's tie now cites is
-    // his, and not carried.
+    // his, and not carried, even where the refreshed copy no longer lists the row the tie cites.
     for (const p of before) {
       for (const st of p.stints) {
         if (stints.some((x) => x.season === st.season && x.team === st.team)) continue;
         const rows = rowKeysOf(p, [st]);
-        if (rows.length === 0 || rows.some((k) => listed.has(k))) continue;
+        if (rows.length === 0 || rows.some((k) => listed.has(k) || cited.has(k))) continue;
         stints.push({ ...st, gone: true });
       }
     }

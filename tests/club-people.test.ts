@@ -195,7 +195,7 @@ describe('buildClubPeople', () => {
     expect(taken.people.map((p) => p.id)).not.toContain(ann.id);
   });
 
-  it('keeps a curated join when a second player of her name splits her, and a club season no row lists any more, gone', () => {
+  it('keeps a curated join when a second player of her name splits her, and a club season no row lists any more, gone, unless a tie cites it', () => {
     const rows = [team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']]), team('ncva-power-2027', '17s', 2, 'Beta VBC', [['Ann', 'Lee']])];
     const first = buildClubPeople(input({ copy: copy(rows) }));
     const alpha = first.people.find((p) => p.stints[0].team === 'alpha')!;
@@ -214,6 +214,16 @@ describe('buildClubPeople', () => {
     const later = buildClubPeople(input({ copy: copy([rows[1]]), previous: registryOf(joined.people), joins: [{ playerId: ann.id, rows: joins[0].rows }] }));
     const still = later.people.find((p) => p.id === ann.id)!;
     expect(still.stints.map((s) => [s.team, s.gone ?? false])).toEqual([['alpha', true], ['beta', false]]);
+    // A school player's tie still cites the Alpha row the copy no longer lists: that season is his, not carried as hers.
+    const stale = buildClubPeople(
+      input({
+        copy: copy([rows[1]]),
+        previous: registryOf(joined.people),
+        joins: [{ playerId: ann.id, rows: joins[0].rows }],
+        ties: [{ playerId: 'p0000000007', name: 'Ann Lee', sources: [{ kind: 'league-roster', url: roster(1) }] }],
+      }),
+    );
+    expect(stale.people.find((p) => p.id === ann.id)?.stints.map((s) => [s.team, s.gone ?? false])).toEqual([['beta', false]]);
   });
 
   it('never mints a school player\'s id, and takes a class year from her own pages', () => {

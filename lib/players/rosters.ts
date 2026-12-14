@@ -684,22 +684,37 @@ export function shownNameOf(name: string, slug?: string | null): string {
   return SHOWN_ANYWHERE.get(name) ?? name;
 }
 
-/** Each name → the one name its rows show, where that is another; a name two rows show two ways is left as it is. */
-function shownByName(pairs: Iterable<readonly [string, string]>): ReadonlyMap<string, string> {
-  const seen = new Map<string, Set<string>>();
-  for (const [name, shown] of pairs) seen.set(name, (seen.get(name) ?? new Set()).add(shown));
-  return new Map([...seen].flatMap(([name, shown]) => (shown.size === 1 && !shown.has(name) ? [[name, [...shown][0]] as const] : [])));
+/**
+ * Each name → the one name its rows show, where that is another; a name two of its rows show two ways is left as it
+ * is. `row` says which rows are one: on a team, a player's (`playerId`), so a spelling two players of the team share
+ * names neither of them, even where they show it alike; across teams, any rows that show one name.
+ */
+export function shownByName(rows: Iterable<{ name: string; row: string; shown: string }>): ReadonlyMap<string, string> {
+  const seen = new Map<string, Map<string, string>>();
+  for (const { name, row, shown } of rows) seen.set(name, (seen.get(name) ?? new Map()).set(row, shown));
+  return new Map(
+    [...seen].flatMap(([name, byRow]) => {
+      const shown = new Set(byRow.values());
+      return byRow.size === 1 && !shown.has(name) ? [[name, [...shown][0]] as const] : [];
+    }),
+  );
 }
 
 /** A team's rows by their official names, and by the spelling a source listed a row under (`listedAs`) as well. */
 const SHOWN_BY_TEAM: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
-  [...SQUADS].map(([slug, l]) => {
-    const rows = [...l.varsity.players, ...l.jv.players];
-    return [slug, shownByName(rows.flatMap((p) => [[p.fullName, p.shownName] as const, ...(p.listedAs !== null ? [[p.listedAs, p.shownName] as const] : [])]))];
-  }),
+  [...SQUADS].map(([slug, l]) => [
+    slug,
+    shownByName(
+      [...l.varsity.players, ...l.jv.players].flatMap((p) =>
+        [p.fullName, ...(p.listedAs !== null ? [p.listedAs] : [])].map((name) => ({ name, row: p.playerId ?? `row ${p.key}`, shown: p.shownName })),
+      ),
+    ),
+  ]),
 );
 
-const SHOWN_ANYWHERE: ReadonlyMap<string, string> = shownByName([...SQUADS.values()].flatMap((l) => [...l.varsity.players, ...l.jv.players].map((p) => [p.fullName, p.shownName] as const)));
+const SHOWN_ANYWHERE: ReadonlyMap<string, string> = shownByName(
+  [...SQUADS.values()].flatMap((l) => [...l.varsity.players, ...l.jv.players].map((p) => ({ name: p.fullName, row: p.shownName, shown: p.shownName }))),
+);
 
 export function getAllEnrichedRosters(): MergedTeamRoster[] {
   return file.teams.map((t) => getEnrichedTeamRoster(t.slug as TeamSlug)!);

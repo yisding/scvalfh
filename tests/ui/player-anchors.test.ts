@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import TeamPage from '../../app/teams/[slug]/page';
-import { playerAnchors, playerFacts } from '../../components/teams/player-anchors';
+import { playerAnchors, playerFacts, type RosterEntry } from '../../components/teams/player-anchors';
 import { buildPlayerStatsView } from '../../components/teams/player-stats-view';
 import { getPlayerStats } from '../../lib/players/player-stats';
 import { getEnrichedTeamRoster, shownNameOf } from '../../lib/players/rosters';
@@ -63,12 +63,14 @@ describe('playerAnchors', () => {
   });
 });
 
-describe('the team page links each player stats name to the player’s roster row, with its grade and position', () => {
-  it('passes the anchors through to every table row and goalkeeper', () => {
+describe('the team page links each player stats name to the player’s roster row, with its grade, position and shown name', () => {
+  it('passes the anchors, and the name the roster row shows, through to every table row and goalkeeper', () => {
     const team = getPlayerStats().teams.find((t) => t.players.length > 0)!;
     const roster = new Map(
       team.players.flatMap((pl) =>
-        pl.athleteId ? [[pl.athleteId, { anchor: `player-x-${pl.athleteId}`, facts: ['Junior', pl.fullName] }] as [string, { anchor: string; facts: string[] }]] : [],
+        pl.athleteId
+          ? [[pl.athleteId, { anchor: `player-x-${pl.athleteId}`, facts: ['Junior', pl.fullName], shownName: `Row ${pl.athleteId}` }] as [string, RosterEntry]]
+          : [],
       ),
     );
     const view = buildPlayerStatsView(team.slug, [], team, roster)!;
@@ -80,7 +82,9 @@ describe('the team page links each player stats name to the player’s roster ro
     ];
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
-      const line = team.players.find((pl) => shownNameOf(pl.fullName, team.slug) === row.name)!;
+      // A joined line is named as its roster row shows the player; a line that joins none, by its name alone.
+      const line = team.players.find((pl) => (pl.athleteId ? `Row ${pl.athleteId}` : shownNameOf(pl.fullName, team.slug)) === row.name)!;
+      expect(line, row.name).toBeDefined();
       expect(row.href, row.name).toBe(line.athleteId ? `#player-x-${line.athleteId}` : undefined);
       expect(row.facts, row.name).toEqual(line.athleteId ? ['Junior', line.fullName] : undefined);
     }
@@ -88,6 +92,7 @@ describe('the team page links each player stats name to the player’s roster ro
     const bare = buildPlayerStatsView(team.slug, [], team, new Map())!;
     const bareRows = [...(bare.scoring?.rows ?? []), ...bare.goalies, ...(bare.tables ?? []).flatMap((t) => t.table.rows)];
     expect(bareRows.every((r) => r.href === undefined && r.facts === undefined)).toBe(true);
+    expect(bareRows.every((r) => team.players.some((pl) => shownNameOf(pl.fullName, team.slug) === r.name))).toBe(true);
   });
 
   it('every in-page player link lands on a roster row of that page, and every id is unique', async () => {

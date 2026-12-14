@@ -49,19 +49,21 @@ export function rowPositionWords(p: Pick<MergedPlayer, 'positions' | 'positionsI
   return p.positionsInWords ? (positionFromText(p.positions.join(' / ')) ?? p.positions.join(' / ')) : positionWords(p.positions);
 }
 
-/** What a stat line joined to a varsity roster row reads from it: the row's `id` and its grade and position. */
+/** What a stat line joined to a varsity roster row reads from it: the row's `id`, its grade and position, and the name it shows. */
 export interface RosterEntry {
   anchor: string;
   facts: string[];
+  /** The row's `shownName`: the stat line names the player as her roster row does (lib/players/rosters.ts). */
+  shownName: string;
 }
 
 /** athleteId → the roster row's anchor and facts, for every varsity player of one team MaxPreps lists. */
-export function rosterEntries(players: readonly (AnchorPlayer & Pick<MergedPlayer, 'grade' | 'positions' | 'positionsInWords'>)[]): ReadonlyMap<string, RosterEntry> {
+export function rosterEntries(players: readonly (AnchorPlayer & Pick<MergedPlayer, 'grade' | 'positions' | 'positionsInWords' | 'shownName'>)[]): ReadonlyMap<string, RosterEntry> {
   const anchors = playerAnchors(players);
   return new Map(
     players.flatMap((p) => {
       const anchor = anchors.get(p.key);
-      return anchor === undefined ? [] : p.athleteIds.map((id) => [id, { anchor, facts: playerFacts(p) }] as const);
+      return anchor === undefined ? [] : p.athleteIds.map((id) => [id, { anchor, facts: playerFacts(p), shownName: p.shownName }] as const);
     }),
   );
 }

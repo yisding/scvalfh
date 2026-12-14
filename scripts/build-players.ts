@@ -379,12 +379,22 @@ export function main(argv: readonly string[]): number {
     () => 'person',
     (records) => {
       const clubOnly = new Set(file.players.filter((p) => p.stints.length > 0 && p.stints.every((s) => s.level === 'club')).map((p) => p.id));
-      const kept = records.filter((r) => {
-        if (clubOnly.has(r.playerId)) return true;
-        console.warn(`${CLUB_PEOPLE_FILE}: ${r.playerId} (${r.name}) is a school player's now; its record leaves the file (school ${r.school?.name ?? 'none'}, commitment ${r.commitment?.college ?? 'none'})`);
-        return false;
-      });
-      return kept.sort((a, b) => (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0));
+      // A record of a person a school player's tie took is research the build will not drop on its own: the curator
+      // moves what it holds (its commitment to data/commitments.json, its sources to the tie's in clubs.json) and
+      // then removes the record.
+      const theirs = records.filter((r) => !clubOnly.has(r.playerId));
+      if (theirs.length > 0) {
+        throw new Error(
+          theirs
+            .map(
+              (r) =>
+                `${CLUB_PEOPLE_FILE}: ${r.playerId} (${r.name}) is a school player's now. Move its research by hand, then remove the record: ` +
+                `school ${r.school?.name ?? 'none'}, commitment ${r.commitment?.college ?? 'none'}, sources ${r.sources.map((x) => x.url).join(' ') || 'none'}.`,
+            )
+            .join('\n'),
+        );
+      }
+      return [...records].sort((a, b) => (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0));
     },
     mergeClubPersonRecords,
   );
