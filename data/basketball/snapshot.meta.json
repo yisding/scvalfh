@@ -1,18 +1,18 @@
 {
   "cifssCrossCheck": {
-    "agreements": 66,
+    "agreements": 65,
     "cifssOnlyScored": 0,
     "compared": 67,
-    "conflicts": 1,
+    "conflicts": 2,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "b56e248f661a75e539c9b26105ad97588d2d627d9eb3c8a3a95d9af4ed2b172a",
+  "contentHash": "63f9877c06f8d1879f679e78c28cdf26cf4b9e376f11914815ae71648345980d",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 69,
+        "finals": 70,
         "games": 183,
         "leagueGames": 88,
         "teams": 17
@@ -20,7 +20,7 @@
       "bval": {
         "backfilled": 0,
         "finals": 129,
-        "games": 357,
+        "games": 358,
         "leagueGames": 138,
         "teams": 26
       },
@@ -40,15 +40,15 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 106,
-        "games": 331,
+        "finals": 109,
+        "games": 334,
         "leagueGames": 155,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 86,
-        "games": 288,
+        "finals": 89,
+        "games": 290,
         "leagueGames": 104,
         "teams": 23
       },
@@ -68,8 +68,8 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 48,
-        "games": 134,
+        "finals": 49,
+        "games": 135,
         "leagueGames": 40,
         "teams": 8
       },
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 479,
-    "games": 1683,
+    "finals": 485,
+    "games": 1688,
     "leagueGames": 838,
-    "mismatches": 8,
-    "pending": 21,
+    "mismatches": 6,
+    "pending": 19,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 125,
+    "agreements": 124,
     "backfilled": 0,
     "compared": 208,
-    "conflicts": 0,
-    "sbliveOnlyScored": 3
+    "conflicts": 2,
+    "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-13T21:19:01.851Z",
+  "fetchedAt": "2026-12-14T05:34:42.034Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -388,7 +388,7 @@
     },
     {
       "label": "willow-glen schedule",
-      "rowCount": 31,
+      "rowCount": 32,
       "status": "ok"
     },
     {
@@ -593,7 +593,7 @@
     },
     {
       "label": "eastside schedule",
-      "rowCount": 22,
+      "rowCount": 23,
       "status": "ok"
     },
     {
@@ -868,7 +868,7 @@
     },
     {
       "label": "soledad schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -1073,12 +1073,12 @@
     },
     {
       "label": "pacific-bay-christian schedule",
-      "rowCount": 15,
+      "rowCount": 18,
       "status": "ok"
     },
     {
       "label": "pescadero schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -1103,7 +1103,7 @@
     },
     {
       "label": "east-palo-alto-academy schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -1518,7 +1518,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 363,
+      "rowCount": 364,
       "status": "ok"
     },
     {
@@ -1528,17 +1528,17 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 245,
+      "rowCount": 246,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1146,
+      "rowCount": 1148,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 515,
+      "rowCount": 517,
       "status": "ok"
     },
     {
@@ -1553,7 +1553,7 @@
     }
   ],
   "today": "2026-12-13",
-  "warnings": 25,
+  "warnings": 27,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
