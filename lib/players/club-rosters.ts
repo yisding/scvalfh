@@ -501,6 +501,21 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
   return second === first + 1 ? [first, second] : null;
 }
 
+/**
+ * Pairs of names judged one player each, one by one, where the rules of `isAnotherFormOf` read two (the owner's word of
+ * 2026-12-14: "use your best judgment to figure out if it's the same person"). Each pair rests on the player's own
+ * recruiting page, which names her school, her class year as the school's roster gives it and the club's team, and
+ * which an earlier round had already linked to the school's player (data/player-accounts.json): a name the page and
+ * the club roster give and the school's roster shortens. Never a rule: a hyphenated surname stays whole elsewhere
+ * ("Sam Smith-Jones" is not "Sam Smith"), and "Millie" is no short form of any name in lib/players/nicknames.ts.
+ */
+const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
+  // Monterey; Sand City's SAND 17-Gold (2025-26); her Hudl profile names Monterey High School and the class of 2027.
+  ['Della Daniels', 'Della Daniels-Rienecker'],
+  // Saint Francis (Mountain View); MVVC G 15 Red (2025-26); her Hudl profile names Saint Francis and the class of 2029.
+  ['Millie Young', 'Kamille Young'],
+];
+
 /** "Delaney Kumer": the roster's two fields as one name. */
 /**
  * Whether a club roster's `rosterName` is another form of a high school row's name (lib/players/clubs-schema.ts
@@ -512,8 +527,10 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
  * school roster that corrects a surname's spelling must not leave a tie its club roster backs unbacked (2026-12-01).
  * Or a middle name gone by (`byMiddleName`: "Regina Stella Broshear", "Stella Broshear"; 2026-12-13).
  * Or a second surname left out (`bySecondSurname`: "Marlenne Monge Caceres", "Marlenne Monge"; 2026-12-13).
+ * Or a pair a person has judged one player by name (`ONE_PLAYER_NAMES`), which no rule here reads as one.
  */
 export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
+  if (ONE_PLAYER_NAMES.some(([a, b]) => (nameKey(a) === nameKey(rowName) && nameKey(b) === nameKey(rosterName)) || (nameKey(a) === nameKey(rosterName) && nameKey(b) === nameKey(rowName)))) return true;
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
