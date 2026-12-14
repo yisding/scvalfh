@@ -7102,7 +7102,8 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   about the school players changed. Ids are kept from build to build by identifier, minted as the resolver mints them
   otherwise (never a school player's), and a club person whose every row a new club tie cites hands her id to that
   school player as a former id (her pages follow her). One no roster lists any more keeps her record, its stints
-  `gone`.
+  `gone`; a namesake who appears later on a team whose age group has no place for the class her pages give is
+  somebody else, with an id of her own (her pages stay with the first).
 - **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball roster refresh runs it): the weekly
   club roster check commits the copy alone, so the club people follow a refreshed copy at the next rebuild.
 

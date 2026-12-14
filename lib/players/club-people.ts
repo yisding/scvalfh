@@ -256,7 +256,9 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   // ---- curated joins (a page naming both clubs): the person filed under `playerId`, and each row she is also on
   const previousPlayers = input.previous?.players ?? [];
   const prevClub = previousPlayers.filter((p) => p.identifiers.some((i) => i.kind === 'club-roster'));
-  const prevByKey = new Map(prevClub.flatMap((p) => p.identifiers.map((i) => [identifierKey(i), p] as const)));
+  // A key → every previous person who held it: a gone person and a later namesake can share one.
+  const prevByKey = new Map<string, Player[]>();
+  for (const p of prevClub) for (const i of p.identifiers) prevByKey.set(identifierKey(i), [...(prevByKey.get(identifierKey(i)) ?? []), p]);
   const prevById = new Map(prevClub.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p] as const)));
   // Her rows, too: a second player of her name on another team of the club that season splits her identifier
   // (club and name, then club, name and roster), and the rows she was on are what is still hers.
@@ -297,10 +299,14 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
     const identifiers = group.map((d) => d.identifier).sort((a, b) => byText(identifierKey(a), identifierKey(b)));
     // By identifier only a previous person none of whose rows the copy still lists outside this group: a row of hers
     // a school tie now cites, or another draft holds, is hers there, and a namesake's new row never takes her id.
+    // Nor one whose pages give a class an age group of this group's rows has no place for: after her rows are gone,
+    // a namesake on a team of another age is somebody else, and her pages stay hers.
     const mine = new Set(group.flatMap((d) => d.rows.map((r) => rowKey(r.url, r.key))));
+    const groupRows = group.flatMap((d) => d.rows);
+    const fits = (p: Player) => p.classOf === null || groupRows.every((r) => r.classes === null || (r.classes.first <= p.classOf! && p.classOf! <= r.classes.last));
     const byIdentifier = identifiers
-      .flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : []))
-      .filter((p) => rowKeysOf(p).every((k) => mine.has(k) || !listed.has(k)));
+      .flatMap((i) => prevByKey.get(identifierKey(i)) ?? [])
+      .filter((p) => rowKeysOf(p).every((k) => mine.has(k) || !listed.has(k)) && fits(p));
     const byRow = group.flatMap((d) => d.rows.flatMap((r) => (prevByRow.has(rowKey(r.url, r.key)) ? [prevByRow.get(rowKey(r.url, r.key))!] : [])));
     const before = [...new Set(byIdentifier.length > 0 ? byIdentifier : byRow)].filter((p) => !taken.has(p.id) && !used.has(p.id));
     before.sort((a, b) => byText(a.id, b.id));

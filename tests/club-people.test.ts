@@ -240,6 +240,34 @@ describe('buildClubPeople', () => {
     expect(paged.people[0].classOf).toBe(2028);
     expect(paged.people[0].stints[0].observations.map((o) => o.src)).toEqual(['club-roster', 'profile']);
   });
+
+  it('gives a namesake on a team of another age a new id once her rows are gone, and keeps her pages hers', () => {
+    // Ann Lee of the 2025-26 18s, class of 2026 by her page.
+    const accounts = (id: string) => [{ playerId: id, accounts: [{ platform: 'hudl' as const, url: 'https://www.hudl.com/profile/1', classOf: 2026 }] }];
+    const first = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '18s', 1, 'Alpha VBC', [['Ann', 'Lee']])]) }));
+    const ann = first.people[0];
+    const paged = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '18s', 1, 'Alpha VBC', [['Ann', 'Lee']])]), accounts: accounts(ann.id) }));
+    expect(paged.people[0].classOf).toBe(2026);
+    // Her row is gone; an Ann Lee appears on the club's 2026-27 14s, which has no place for the class of 2026.
+    const later = buildClubPeople(
+      input({ copy: copy([team('ncva-power-2027', '14s', 2, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(paged.people), accounts: accounts(ann.id) }),
+    );
+    const her = later.people.find((p) => p.id === ann.id)!;
+    expect(her.stints.every((s) => s.gone)).toBe(true);
+    expect(her.stints.flatMap((s) => s.observations.map((o) => o.url))).toContain('https://www.hudl.com/profile/1');
+    const namesake = later.people.find((p) => p.id !== ann.id)!;
+    expect(namesake.stints.flatMap((s) => s.observations.map((o) => o.src))).toEqual(['club-roster']);
+    // Built again on that, each keeps her id.
+    const again = buildClubPeople(
+      input({ copy: copy([team('ncva-power-2027', '14s', 2, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(later.people), accounts: accounts(ann.id) }),
+    );
+    expect(again.people.map((p) => p.id).sort()).toEqual(later.people.map((p) => p.id).sort());
+    // On the 2026-27 18s, which has a place for her class, she is the same Ann Lee: her id.
+    const older = buildClubPeople(
+      input({ copy: copy([team('ncva-power-2027', '18s', 3, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(paged.people), accounts: accounts(ann.id) }),
+    );
+    expect(older.people.map((p) => p.id)).toEqual([ann.id]);
+  });
 });
 
 describe('a settling pass of the registry build', () => {
