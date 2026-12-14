@@ -15,7 +15,7 @@ import { buildRecruitingView } from '../components/recruiting/recruiting-view';
 import { getJvProfilesFile } from '../lib/jv/jv-profiles';
 import { getJvRoster, nameKey } from '../lib/jv/jv-rosters';
 import { readAccountsFile } from '../lib/players/registry-file';
-import { classOf, getEnrichedTeamRoster, getRosterEnrichment } from '../lib/players/rosters';
+import { classOf, getEnrichedTeamRoster, getRosterEnrichment, shownNameOf } from '../lib/players/rosters';
 import type { TeamSlug } from '../lib/types';
 import { REPO } from './helpers';
 import { textOf } from './ui/html-text';
@@ -84,14 +84,14 @@ describe('the profile links on the team page’s JV roster', () => {
     for (const slug of slugs) {
       const view = buildTeamJvRosterView(slug)!;
       for (const e of entries.filter((x) => x.slug === slug)) {
-        const row = view.rows.find((r) => nameKey(r.name) === nameKey(e.name))!;
+        const row = view.rows.find((r) => r.name === shownNameOf(e.name, e.slug))!;
         expect(row.profiles.map((p) => p.url).sort(), `${slug}: ${e.name}`).toEqual(e.profiles.map((p) => p.url).sort());
       }
       expect(view.profilePlatforms.length, slug).toBeGreaterThan(0);
       const text = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view })));
       expect(text).toMatch(/Profile links/);
       const first = entries.find((x) => x.slug === slug)!;
-      expect(text).toContain(`${first.name}’s `);
+      expect(text).toContain(`${shownNameOf(first.name, slug)}’s `);
     }
   });
 

@@ -385,6 +385,11 @@ export interface SchoolRow {
   /** The row's person (data/players.json `id`); null on a row that is nobody the registry knows (such a row is never tied in clubs.json). */
   playerId: string | null;
   fullName: string;
+  /**
+   * The name the site shows for the row's person, nickname in quotes ('Aaron "Yaozeng" Huang', lib/players/name-parts.ts),
+   * where it is not `fullName`: a roster that lists her by the nickname lists another form of it.
+   */
+  shownName?: string;
   /** The class year the row's grade gives; null for a row with no grade. */
   classYear: number | null;
   /**
@@ -608,8 +613,8 @@ function sameGivenName(a: string, b: string): boolean {
  * there: "(GK)" or a parenthesised note anywhere else is not a name.
  */
 function givenNames(name: string, first: string): string[] {
-  const m = /^\s*\S+\s+\(\s*([^()\s]+)\s*\)\s+\S/.exec(name);
-  const other = m ? nameTokens(m[1]) : [];
+  const m = /^\s*\S+\s+(?:\(\s*([^()\s]+)\s*\)|"([^"\s]+)"|“([^“”\s]+)”)\s+\S/u.exec(name);
+  const other = m ? nameTokens(m[1] ?? m[2] ?? m[3]) : [];
   return other.length === 1 && other[0] !== first ? [first, other[0]] : [first];
 }
 
@@ -785,7 +790,7 @@ export function compareClubRosters(
       ...(index.last.get(k.surname) ?? []),
       ...(index.surname.get(k.last) ?? []),
     ]);
-    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && isAnotherFormOf(row.fullName, rosterName(h.player)));
+    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && (isAnotherFormOf(row.fullName, rosterName(h.player)) || (row.shownName !== undefined && isAnotherFormOf(row.shownName, rosterName(h.player)))));
   };
   // Who a roster row is another form of. A row that shares its surname (a nickname, a spelling of the first
   // name, a middle name) comes before one that shares only the first name and has a surname a slip apart: where

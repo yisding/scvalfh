@@ -51,6 +51,7 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Yaozeng Huang')).toBe(true); // a second given name in parentheses
     expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palattao')).toBe(true); // a surname respelled, the first name the same
     expect(isAnotherFormOf('Yaozeng Huang', 'Aaron (Yaozeng) Huang')).toBe(true);
+    expect(isAnotherFormOf('Aaron "Yaozeng" Huang', 'Yaozeng Huang')).toBe(true); // the site's own quotes (lib/players/name-parts.ts)
     expect(isAnotherFormOf('Rudy Lopez Jr.', 'Rudy Lopez')).toBe(true); // a generational suffix is not the surname
     expect(isAnotherFormOf('Marquez Gray Jr', 'Marquez Gray')).toBe(true);
     expect(isAnotherFormOf('John Smith III', 'John Smith')).toBe(true);

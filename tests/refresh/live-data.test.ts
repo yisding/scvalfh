@@ -302,7 +302,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     }
     for (const club of new Set(file.jvAffiliations.map((a) => a.club))) {
       const jvRows = m.clubView.buildClubPageView(club)!.groups.flatMap((g) => g.rows).filter((r) => r.facts[0] === 'JV');
-      const tied = [...new Set(file.jvAffiliations.filter((a) => a.club === club).map((a) => a.fullName))].sort();
+      const tied = [...new Set(file.jvAffiliations.filter((a) => a.club === club).map((a) => m.rosters.shownNameOf(a.fullName, a.teamSlug)))].sort();
       expect([...new Set(jvRows.map((r) => r.name))].sort(), club).toEqual(tied);
       for (const r of jvRows) expect(r.school.href, club).toMatch(/#jv-roster$/);
     }

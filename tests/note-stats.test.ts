@@ -529,7 +529,7 @@ describe('the team page view', () => {
     const merged = withNoteStats(homesteadStats(), noteStatsFor('homestead', sources()));
     const view = buildPlayerStatsView('homestead', [], merged)!;
     expect(view.scoring!.rows.map((r) => [r.name, r.values, r.noted])).toEqual([
-      ['Gabrielle Moll', [9, 2, 4], true],
+      ['Gabrielle "Gabby" Moll', [9, 2, 4], true],
       ['Emry Borges', [null, 2, 4], true],
       ['Kaylee Ouyang', [10, 1, 2], false],
       ['Olivia Leyton Bravo', [10, 1, 2], false],
@@ -542,7 +542,7 @@ describe('the team page view', () => {
     expect(view.goalkeepingEntered).toBe(false);
     expect(view.notedGames.map(({ game: g, added, note }) => [g, added, note])).toEqual([
       ['Mon Sep 28 at Saint Francis', 'seven saves for Lacey Sebastian Carattini', 'Lacey played 3Q had 7 saves. Noa played last…'],
-      ['Wed Sep 30 vs Fremont', 'a goal each for Gabrielle Moll and Emry Borges', 'goals scored Gabby Molly, Emry Borges'],
+      ['Wed Sep 30 vs Fremont', 'a goal each for Gabrielle "Gabby" Moll and Emry Borges', 'goals scored Gabby Molly, Emry Borges'],
       ['Mon Oct 5 vs Cupertino', 'a goal for Emry Borges', 'tied in OT 1:1  goal scored by Emery Borges'],
     ]);
   });
@@ -550,8 +550,8 @@ describe('the team page view', () => {
   it('words assists alongside goals', () => {
     const games = [...padding(8), noted(game({ home: 'homestead', away: 'fremont', hs: 2, as: 0, date: '2026-10-03', contestId: IDS.later }), 'Goals: Moll (2) from Anton')];
     const view = buildPlayerStatsView('homestead', [], withNoteStats(homesteadStats(), noteStatsFor('homestead', sources(games))))!;
-    expect(view.notedGames.map((g) => g.added)).toEqual(['two goals for Gabrielle Moll and an assist for Sarah Anton']);
-    expect(view.scoring!.rows.filter((r) => r.noted).map((r) => r.name)).toEqual(['Gabrielle Moll', 'Sarah Anton']);
+    expect(view.notedGames.map((g) => g.added)).toEqual(['two goals for Gabrielle "Gabby" Moll and an assist for Sarah Anton']);
+    expect(view.scoring!.rows.filter((r) => r.noted).map((r) => r.name)).toEqual(['Gabrielle "Gabby" Moll', 'Sarah Anton']);
   });
 
   it('works out no Save % and no shots-on-goal check from saves that include a note', () => {

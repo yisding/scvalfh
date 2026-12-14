@@ -11,7 +11,7 @@ import TeamPage from '../../app/teams/[slug]/page';
 import { playerAnchors, playerFacts } from '../../components/teams/player-anchors';
 import { buildPlayerStatsView } from '../../components/teams/player-stats-view';
 import { getPlayerStats } from '../../lib/players/player-stats';
-import { getEnrichedTeamRoster } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster, shownNameOf } from '../../lib/players/rosters';
 import { TEAMS } from '../../lib/teams';
 
 async function render(slug: string): Promise<string> {
@@ -80,9 +80,9 @@ describe('the team page links each player stats name to the player’s roster ro
     ];
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) {
-      const line = team.players.find((pl) => pl.fullName === row.name)!;
+      const line = team.players.find((pl) => shownNameOf(pl.fullName, team.slug) === row.name)!;
       expect(row.href, row.name).toBe(line.athleteId ? `#player-x-${line.athleteId}` : undefined);
-      expect(row.facts, row.name).toEqual(line.athleteId ? ['Junior', row.name] : undefined);
+      expect(row.facts, row.name).toEqual(line.athleteId ? ['Junior', line.fullName] : undefined);
     }
     // No roster rows, no links and no facts.
     const bare = buildPlayerStatsView(team.slug, [], team, new Map())!;

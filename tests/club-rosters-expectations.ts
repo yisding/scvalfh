@@ -15,6 +15,9 @@
  * fail (its stored list removed, a wrong tie added) can be shown to.
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { ClubRostersFileSchema, birthYearClassYears, clubKey, isAnotherFormOf, rosterName, rosterSource, type ClubRostersFile } from '../lib/players/club-rosters';
 import { describeChange } from '../lib/players/club-rosters-change';
 import type { ClubsView } from '../lib/players/clubs-schema';
@@ -25,6 +28,25 @@ import { eventUrl, rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
 
 export type CopySport = 'soccer' | 'volleyball' | 'basketball' | 'field-hockey';
 export type ClubsForCopy = Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'>;
+
+const shownBySport = new Map<string, Map<string, string>>();
+/**
+ * The name the site shows for `name` on `slug`'s rosters in `sport` (data/<sport>/team-rosters.json `shownName`: the
+ * nickname in quotes, lib/players/name-parts.ts), else `name`. Read from the sport's file, as these checks run over
+ * every sport's data whichever sport the build is.
+ */
+export function shownNameIn(sport: string, slug: string, name: string): string {
+  let shown = shownBySport.get(sport);
+  if (shown === undefined) {
+    const file = JSON.parse(readFileSync(join(__dirname, '..', 'data', sport, 'team-rosters.json'), 'utf8')) as {
+      teams: Array<{ slug: string } & Partial<Record<'varsity' | 'jv', { players: Array<{ name: string; shownName?: string | null }> } | null>>>;
+    };
+    shown = new Map();
+    for (const t of file.teams) for (const l of ['varsity', 'jv'] as const) for (const p of t[l]?.players ?? []) if (p.shownName) shown.set(`${t.slug}\n${p.name}`, p.shownName);
+    shownBySport.set(sport, shown);
+  }
+  return shown.get(`${slug}\n${name}`) ?? name;
+}
 
 /** The groups, in the order tests/club-rosters-file.test.ts names them. */
 export const COPY_CHECKS = ['contract', 'season', 'player fields', 'club map', 'addresses', 'citations', 'as written', 'carried', 'content key'] as const;
@@ -118,7 +140,7 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     for (const { tie: a, source: s, team, problems } of checkCitations(ties, file)) {
       const label = `${a.teamSlug} / ${a.fullName} (${a.club}, ${a.status}) cites ${team?.teamName ?? s.url}`;
       // A roster that lists the player under another form of the name (lib/players/clubs-schema.ts `rosterName`) names it on the source.
-      if (s.rosterName !== undefined && !isAnotherFormOf(a.fullName, s.rosterName)) fail('citations', `${label}: ${s.rosterName} is not another form of ${a.fullName}`);
+      if (s.rosterName !== undefined && !isAnotherFormOf(a.fullName, s.rosterName) && !isAnotherFormOf(shownNameIn(sport, a.teamSlug, a.fullName), s.rosterName)) fail('citations', `${label}: ${s.rosterName} is not another form of ${a.fullName}`);
       if (rosterTeamId(s.url) !== null) {
         // A TM2Sign roster states no class year: the tie's quote names the team and the age group, then the row as
         // "Last, First". That row is the tied player's (her name as the site spells it, after NAME_SPELLINGS): another

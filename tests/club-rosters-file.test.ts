@@ -35,7 +35,7 @@ import {
   type SchoolRow,
 } from '../lib/players/club-rosters';
 import { nameKey } from '../lib/players/name-compare';
-import { copyChecksFor, copyFailures, type CopyCheck, type CopySport } from './club-rosters-expectations';
+import { copyChecksFor, copyFailures, shownNameIn, type CopyCheck, type CopySport } from './club-rosters-expectations';
 import { clubsViewOf, publishedRosters } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
@@ -128,7 +128,7 @@ describe('data/soccer/club-rosters.json: the leagues\' own shapes', () => {
       expect(team, `${label}: ${s.url} is not a team in the kept copy`).toBeDefined();
       expect(file.clubSlugs[clubKey(team!)], label).toBe(a.club);
       // A roster that lists her under another form of her name (a nickname's full form, a spelling) names it on the source.
-      if (s.rosterName !== undefined) expect(isAnotherFormOf(a.fullName, s.rosterName), `${label}: ${s.rosterName} is not another form of ${a.fullName}`).toBe(true);
+      if (s.rosterName !== undefined) expect(isAnotherFormOf(a.fullName, s.rosterName) || isAnotherFormOf(shownNameIn('soccer', a.teamSlug, a.fullName), s.rosterName), `${label}: ${s.rosterName} is not another form of ${a.fullName}`).toBe(true);
       const listedAs = s.rosterName ?? a.fullName;
       const listed = team!.players.some((p) => nameKey(rosterName(p)) === nameKey(listedAs) && p.gradYear === s.statedClassYear);
       expect(listed, `${label}: the kept roster of ${team!.teamName} does not list her with class year ${s.statedClassYear}`).toBe(true);

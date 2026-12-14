@@ -27,7 +27,7 @@ import { gradeWord, recordString } from '../../lib/format';
 import { getPriorSeason } from '../../lib/history/prior-season';
 import { regionOf } from '../../lib/leagues';
 import { getAllPlayerStatsWithNotes } from '../../lib/players/player-stats';
-import { getEnrichedTeamRoster } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster, shownNameOf } from '../../lib/players/rosters';
 import { getAdjustedScoring } from '../../lib/ratings/adjusted-scoring';
 import { getRatings } from '../../lib/ratings/ratings';
 import { getTeamBySlug } from '../../lib/teams';
@@ -101,7 +101,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
         [...board.rows, ...(board.extra?.rows ?? [])].forEach((row) => {
           const team = stats.find((t) => t.slug === row.team.slug)!;
           expect((team.tracked[block] as string[]).includes(key), `${board.id}: ${row.team.slug} tracks ${key}`).toBe(true);
-          const player = team.players.find((p) => p.fullName === row.name)!;
+          const player = team.players.find((p) => shownNameOf(p.fullName, team.slug) === row.name)!;
           expect(player, `${board.id}: ${row.name}`).toBeDefined();
           const value = (player[block] as Record<string, number | null> | null)?.[key] ?? null;
           expect(value, `${board.id}: ${row.name}`).toBeGreaterThan(0);
@@ -123,7 +123,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
       const rows = [...board.rows, ...(board.extra?.rows ?? [])];
       for (const row of rows) {
         const team = stats.find((t) => t.slug === row.team.slug)!;
-        const player = team.players.find((p) => p.fullName === row.name)!;
+        const player = team.players.find((p) => shownNameOf(p.fullName, team.slug) === row.name)!;
         const a = adjusted.get(team.teamId)!;
         expect(a.games, row.team.slug).toBeGreaterThanOrEqual(min);
         const points = player.field!.points!;
@@ -162,7 +162,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
   it("prints each player's grade and position exactly as the team page's roster has them, and links that row", () => {
     for (const board of view.regions.flatMap((r) => r.players)) {
       for (const row of [...board.rows, ...(board.extra?.rows ?? [])]) {
-        const line = stats.find((t) => t.slug === row.team.slug)!.players.find((p) => p.fullName === row.name)!;
+        const line = stats.find((t) => t.slug === row.team.slug)!.players.find((p) => shownNameOf(p.fullName, row.team.slug) === row.name)!;
         const rosterRow = getEnrichedTeamRoster(row.team.slug)!.players.find(
           (p) => line.athleteId !== null && p.athleteIds.includes(line.athleteId),
         );

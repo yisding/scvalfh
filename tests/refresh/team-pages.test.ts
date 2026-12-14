@@ -120,7 +120,7 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
       const players = mergedOf(slug).players;
       // By name, each name's rows against its players as a set: the list can name one player twice under one career.
       const merged = new Map<string, string[][]>();
-      for (const p of players) merged.set(p.fullName, [...(merged.get(p.fullName) ?? []), p.profiles.map((x) => x.url).sort()]);
+      for (const p of players) merged.set(p.shownName, [...(merged.get(p.shownName) ?? []), p.profiles.map((x) => x.url).sort()]);
       const shown = new Map<string, string[][]>();
       for (const row of view.rows) shown.set(row.name, [...(shown.get(row.name) ?? []), row.profiles.map((x) => x.url).sort()]);
       for (const [name, lists] of shown) {
