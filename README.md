@@ -2481,7 +2481,10 @@ is the only one of her name (or a nickname, middle-name or hyphen form of it) wi
 admits at a school in the area (a girl who moved schools is her newest career); a namesake of that class at a
 second area school, a page naming another school, or a class her own page contradicts leaves her out. 585 more
 club people have a high school (200 high, 385 medium; 17 at schools this site covers, 28 in Nevada), and 299 more
-pages are linked; four rows became club ties of covered schools' players, one by hand on each name. A club person's
+pages are linked, and Cali Tangaan's tie cites her row (Calliope). Four rows whose name is a covered school's
+player's are left as they were: Ellie Yang's is on two clubs that season, and Victoria Woo, Aline Grinspan and Shyla
+Wang are 2026 graduates whose school rows the pages no longer list, so a tie would hide the row. The 2025-26 event
+archive was rejoined (`pnpm fetch-ncva --rejoin`) so the ten clubs' teams link their club pages. A club person's
 school may now rest on her club's own page or another public page (`club-site`, `other`; the owner's word: "use
 whatever sources make sense"). 511 are still without a school, 255 of them 13s, most in middle school.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`

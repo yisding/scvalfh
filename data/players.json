@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 229,
-    "clubOnly": 5319,
+    "clubOnly": 5323,
     "multiSeason": 1801,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 33321,
-    "players": 16752,
+    "observations": 33325,
+    "players": 16756,
     "review": 150,
     "stintConflicts": 219,
-    "stints": 19767,
+    "stints": 19771,
     "withCareer": 10720
   },
   "notes": [
@@ -126317,6 +126317,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2026,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2004dc7575",
+      "identifiers": [
+        {
+          "club": "red-rock-volleyball",
+          "kind": "club-roster",
+          "name": "shylawang",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Shyla Wang",
+      "nameParts": {
+        "first": "Shyla",
+        "last": "Wang",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Shyla Wang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "club",
+          "name": "Shyla Wang",
+          "observations": [
+            {
+              "jersey": "13",
+              "lastName": "Wang",
+              "name": "Shyla Wang",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/254599/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29565849"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -226831,9 +226886,7 @@
       "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
-      "formerIds": [
-        "p2004dc7575"
-      ],
+      "formerIds": [],
       "id": "p38e14717fb",
       "identifiers": [
         {
@@ -226867,12 +226920,6 @@
               "jersey": "6",
               "name": "Shyla Wang",
               "src": "maxpreps-stats"
-            },
-            {
-              "classOf": 2026,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/29565849"
             }
           ],
           "positions": [],
@@ -467593,6 +467640,55 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p755b769e60",
+      "identifiers": [
+        {
+          "club": "panda-volleyball-club",
+          "kind": "club-roster",
+          "name": "victoriawoo",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Victoria Woo",
+      "nameParts": {
+        "first": "Victoria",
+        "last": "Woo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Victoria Woo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "23",
+          "level": "club",
+          "name": "Victoria Woo",
+          "observations": [
+            {
+              "jersey": "23",
+              "lastName": "Woo",
+              "name": "Victoria Woo",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/254617/roster"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "panda-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -491757,9 +491853,7 @@
       "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
-      "formerIds": [
-        "pcba737cfbf"
-      ],
+      "formerIds": [],
       "id": "p7b923aae91",
       "identifiers": [
         {
@@ -491798,12 +491892,6 @@
               "award": "secondTeam",
               "name": "Aline Grinspan",
               "src": "all-league"
-            },
-            {
-              "classOf": 2026,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/25375710"
             }
           ],
           "positions": [],
@@ -703724,9 +703812,7 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [
-        "pf52aa133e4"
-      ],
+      "formerIds": [],
       "id": "pb1e25ed947",
       "identifiers": [
         {
@@ -703771,12 +703857,6 @@
               "name": "Ellie Yang",
               "src": "school-jv-roster",
               "url": "https://www.losgatosathletics.org/sport/volleyball/girls/?tab=roster"
-            },
-            {
-              "classOf": 2030,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/21742538"
             }
           ],
           "positions": [
@@ -799579,6 +799659,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2026,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcba737cfbf",
+      "identifiers": [
+        {
+          "club": "encore-volleyball-club",
+          "kind": "club-roster",
+          "name": "alinegrinspan",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Aline Grinspan",
+      "nameParts": {
+        "first": "Aline",
+        "last": "Grinspan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aline Grinspan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "8",
+          "level": "club",
+          "name": "Aline Grinspan",
+          "observations": [
+            {
+              "jersey": "8",
+              "lastName": "Grinspan",
+              "name": "Aline Grinspan",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/254648/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25375710"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "encore-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -808052,9 +808187,7 @@
       "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
-      "formerIds": [
-        "p755b769e60"
-      ],
+      "formerIds": [],
       "id": "pcdea906950",
       "identifiers": [
         {
@@ -958049,6 +958182,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "hillbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf52aa133e4",
+      "identifiers": [
+        {
+          "club": "mountain-view-volleyball-club",
+          "kind": "club-roster",
+          "name": "ellieyang",
+          "sport": "volleyball"
+        }
+      ],
+      "name": "Ellie Yang",
+      "nameParts": {
+        "first": "Ellie",
+        "last": "Yang",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ellie Yang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "18",
+          "level": "club",
+          "name": "Ellie Yang",
+          "observations": [
+            {
+              "jersey": "18",
+              "lastName": "Yang",
+              "name": "Ellie Yang",
+              "src": "club-roster",
+              "url": "https://tm2sign.com/api/public/scheduler-teams/246363/roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21742538"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "volleyball",
+          "team": "mountain-view-volleyball-club"
         }
       ]
     },

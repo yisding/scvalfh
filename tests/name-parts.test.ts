@@ -92,6 +92,8 @@ describe('settleNameParts', () => {
     expect(settleNameParts('Catherine Lee', [], [{ name: 'Cathrine Lee', kind: 'spelling' }]).nickname).toBeNull();
     expect(settleNameParts('Catherine Lee', [], [{ name: 'Cat Lee', kind: 'short-form' }]).nickname).toBeNull();
     expect(nicknameIn(['Maddie'], ['Miner'], 'Maddy Miner')).toBeNull();
+    // An extra given name beside a short-form first name is a nickname still: only a form of the first name is not.
+    expect(nicknameIn(['Cali'], ['Smith'], 'Cali Jane Smith')).toBe('Jane');
     expect(nicknameIn(['Izzy'], ['Adams'], 'Izzy Adams (slug isabelle_adams3)')).toBeNull();
     expect(nicknameIn(['Samantha'], ['Lowry'], 'Sam Jones')).toBeNull();
   });

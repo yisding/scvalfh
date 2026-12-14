@@ -37,7 +37,7 @@
 
 import { nameKey } from './name-compare';
 import { sourceFamily } from './official-name';
-import { NICKNAMES } from './nicknames';
+import { givenForms, NICKNAMES } from './nicknames';
 
 export interface NameParts {
   first: string;
@@ -107,6 +107,12 @@ function lastCount(words: readonly string[], lastNames: ReadonlyMap<string, numb
   return n;
 }
 
+/** Whether two given names (name keys) are forms of one name: the same, or a short form or spelling of the other or of a name the other is a form of. */
+function formOf(a: string, b: string): boolean {
+  const mine = givenForms(b);
+  return [...givenForms(a)].some((f) => mine.has(f));
+}
+
 /** What a nickname spelling adds to the given names `given` beside the last name `last`, or null: rule 4. */
 export function nicknameIn(given: readonly string[], last: readonly string[], spelling: string): string | null {
   const { words, nickname: aside } = withoutAsides(spelling);
@@ -115,8 +121,9 @@ export function nicknameIn(given: readonly string[], last: readonly string[], sp
   const mine = new Set(given.map(nameKey));
   const nickname = aside ?? words.slice(0, -n).filter((w) => !mine.has(nameKey(w))).join(' ');
   if (nickname === '' || !NICKNAME.test(nickname) || mine.has(nameKey(nickname)) || nameKey(nickname) === '') return null;
-  // A short form beside a first name that is itself a short form ("Maddy" beside "Maddie") is a spelling of it, not a nickname.
-  if (aside === null && nameKey(given[0] ?? '') in NICKNAMES) return null;
+  // A short form beside a first name that is itself a short form ("Maddy" beside "Maddie") is a spelling of it, not a
+  // nickname; another given name beside one ("Jane" in "Cali Jane Smith" for "Cali Smith") still is.
+  if (aside === null && nameKey(given[0] ?? '') in NICKNAMES && formOf(nameKey(nickname), nameKey(given[0]))) return null;
   return capitalized(nickname);
 }
 

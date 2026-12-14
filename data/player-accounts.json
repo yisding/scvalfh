@@ -19531,6 +19531,27 @@
       ]
     },
     {
+      "playerId": "p2004dc7575",
+      "name": "Shyla Wang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29565849",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2026,
+          "note": "Her Hudl profile names her club (Red Rock RWC 18-Katie; Red Rock Volleyball); class of 2026. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 18 Katie - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p20096e42dc",
       "name": "Noelle Whang",
       "accounts": [
@@ -34315,27 +34336,6 @@
           ],
           "classOf": 2027,
           "note": "Hudl profile lists \"Womens Varsity FieldHockey\" (University City High School, 2026), class of 2027, San Diego, CA; page name \"Mira Smith\"."
-        }
-      ]
-    },
-    {
-      "playerId": "p38e14717fb",
-      "name": "Shyla Wang",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29565849",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2026,
-          "note": "Her Hudl profile names her club (Red Rock RWC 18-Katie; Red Rock Volleyball); class of 2026. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 18 Katie - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -74225,27 +74225,6 @@
       ]
     },
     {
-      "playerId": "p7b923aae91",
-      "name": "Aline Grinspan",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25375710",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2026,
-          "note": "Her Hudl profile names her club (18 Navy; Encore Volleyball); class of 2026. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 18 Navy). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p7b9789bcb4",
       "name": "Aubree Zamora",
       "accounts": [
@@ -106518,27 +106497,6 @@
       ]
     },
     {
-      "playerId": "pb1e25ed947",
-      "name": "Ellie Yang",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/21742538",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2030,
-          "note": "Her Hudl profile names her club (14 Black; G12 Black; G13 Black; Mountain View Volleyball Club); class of 2030. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "pb1eeaa2567",
       "name": "Tatum Seelenbacher",
       "accounts": [
@@ -120911,6 +120869,27 @@
           ],
           "classOf": 2029,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2026 - Present)); class of 2029 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pcba737cfbf",
+      "name": "Aline Grinspan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25375710",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2026,
+          "note": "Her Hudl profile names her club (18 Navy; Encore Volleyball); class of 2026. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 18 Navy). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -144786,6 +144765,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA men's volleyball profile naming Hillbrook School, San Jose; class of 2028 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pf52aa133e4",
+      "name": "Ellie Yang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21742538",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her Hudl profile names her club (14 Black; G12 Black; G13 Black; Mountain View Volleyball Club); class of 2030. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
