@@ -536,6 +536,29 @@
       "basis": "Her own pages (Hudl profile) name The Urban School Of San Francisco as her high school; the page names no club: its class year fits the roster's age group, it places her in California, and it is the only page of her name found. Matched to her row of Sláinte Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "p0426eee032",
+      "name": "Sarah Nugent",
+      "school": {
+        "name": "Galena High School",
+        "city": "Reno",
+        "state": "NV",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/nv/reno/galena-grizzlies/athletes/sarah-nugent/?careerid=i4o999ceoko44",
+          "kind": "maxpreps",
+          "quote": "Sarah Nugent Verified Galena (Reno, NV) 1 Followers Senior • 2026 5'10\" V. Volleyball #6 • S",
+          "statedSchool": "Galena (Reno, NV)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her verified MaxPreps career at Galena (Reno, NV), class of 2026, in her club's city (Northern Nevada Juniors). Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p049edf0d43",
       "name": "Presley Wilson",
       "school": {
@@ -828,6 +851,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (ENCORE 17 Navy Wolfpack, 17s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Shianna Sherwin, MaxPreps career smlkekdjticrb) has her on its girls volleyball roster, class of 2026, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists do not name her."
     },
     {
+      "playerId": "p0682c1e38d",
+      "name": "Diara Rain Refuerzo",
+      "school": {
+        "name": "John F. Kennedy High School",
+        "city": "Fremont",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/fremont/john-f-kennedy-high-school32/diara-rain-refuerzo1",
+          "kind": "other",
+          "quote": "DIARA REFUERZO '26 RECRUITING PROFILE John F. Kennedy High School (Fremont) Fremont, CA Women's Volleyball ... Club Lakas Volleyball Club",
+          "statedSchool": "John F. Kennedy High School (Fremont)",
+          "statedClassYear": 2026,
+          "statedClub": "Lakas Volleyball Club"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club (Lakas Volleyball Club), John F. Kennedy High School (Fremont) and the class of 2026. Read in a browser."
+    },
+    {
       "playerId": "p0687f539d6",
       "name": "Taylor Woody",
       "school": {
@@ -1019,6 +1065,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (OMNI 16 Power, 16s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Mikaela Strange, MaxPreps career 9qpptslnv0922) has her on its girls volleyball roster, class of 2028, a class her team's age group admits."
+    },
+    {
+      "playerId": "p078935b262",
+      "name": "Lexie Windsor",
+      "school": {
+        "name": "Dublin High School",
+        "city": "Dublin",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/dublin/dublin-gaels/athletes/lexi-windsor/?careerid=ad5i0kflk55o8",
+          "kind": "maxpreps",
+          "quote": "Lexi Windsor Dublin (CA) Senior • 2026 V. Volleyball #5 • S, OPP",
+          "statedSchool": "Dublin (CA)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Lexi Windsor) at Dublin, class of 2026, the class of her Hudl page already filed (which names her club team, NorCal 18-2 Blue, but no school). Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p07a04cc544",
@@ -1831,6 +1900,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Absolute 15 Pink, 15s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Lucy Targonski, MaxPreps career bj75e3rhnhbcc) has her on its girls volleyball roster, class of 2029, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "p0d773327cf",
+      "name": "Katie Wilkin",
+      "school": {
+        "name": "Spanish Springs High School",
+        "city": "Sparks",
+        "state": "NV",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/nv/sparks/spanish-springs-cougars/athletes/katie-wilkin/?careerid=g7rnvasoufbbb",
+          "kind": "maxpreps",
+          "quote": "Katie Wilkin's Bio Plays Volleyball Class Year Senior • 2027 Teams Spanish Springs Varsity Volleyball #3 • MH, OH Club Teams 17-1 17s T Street Sierra Nevada",
+          "statedSchool": "Spanish Springs (Sparks, NV)",
+          "statedClassYear": 2027,
+          "statedClub": "17-1 17s T Street Sierra Nevada"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Spanish Springs (Sparks, NV), class of 2027, lists her club team (17-1, T Street Sierra Nevada). Read 2026-12-14."
     },
     {
       "playerId": "p0d864c54e4",
@@ -3361,6 +3453,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (RAGE 18 CARMELO, 18s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Maryn Hall, MaxPreps career k7ncpromutkrb) has her on its girls volleyball roster, class of 2026, a class her team's age group admits."
     },
     {
+      "playerId": "p19d55f1721",
+      "name": "Liliana Morrison",
+      "school": {
+        "name": "Incline High School",
+        "city": "Incline Village",
+        "state": "NV",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/nv/incline-village/incline-highlanders/athletes/lili-morrison/?careerid=j50bdog1b5faa",
+          "kind": "maxpreps",
+          "quote": "LILI MORRISON Incline (Incline Village, NV) Senior • 2026 5'6\" V. Volleyball #2 • L",
+          "statedSchool": "Incline (Incline Village, NV)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Lili Morrison, the roster's Liliana) at Incline (Incline Village, NV), class of 2026, near her club (Northern Nevada Juniors, Reno). Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p1a1c9146b3",
       "name": "Courtlin Pulliam",
       "school": {
@@ -3590,6 +3705,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SynergyForce G 16-1 Natl, 16s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school."
+    },
+    {
+      "playerId": "p1c4db9dd33",
+      "name": "Lola Belluomini",
+      "school": {
+        "name": "Redwood High School",
+        "city": "Larkspur",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/larkspur/redwood-giants/volleyball/26-27/roster/",
+          "kind": "other",
+          "quote": "15 Lola Belluomini Claimed profile So. MB",
+          "statedSchool": "Redwood",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Redwood (Larkspur)'s 2026-27 varsity roster lists Lola Belluomini, a sophomore (the class of 2029, her Hudl page's, already filed), in her club's county (Marin). Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p1cee702c1c",
@@ -4386,6 +4524,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SynergyForce G 16-1 Natl, 16s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Katherine Tubillara, MaxPreps career q4gr9nsd026g0) has her on its girls volleyball roster, class of 2028, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "p221befafde",
+      "name": "Brynnan Icenogle",
+      "school": {
+        "name": "Berean Christian High School",
+        "city": "Walnut Creek",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepdig.com/player/brynn-icenogle/",
+          "kind": "prepdig",
+          "quote": "Brynn Icenogle is a 6'1\" Right-Side Hitter in the 2026 class. Icenogle attends Berean Christian in California and plays club volleyball for NorCal VBC.",
+          "statedSchool": "Berean Christian",
+          "statedClassYear": 2026,
+          "statedClub": "NorCal VBC"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her claimed Prep Dig page (Brynn Icenogle) names her club (NorCal VBC), Berean Christian and the class of 2026: Walnut Creek's Berean Christian High School, near her club. Read in a browser."
+    },
+    {
       "playerId": "p22289f2ce6",
       "name": "Koree Keitt",
       "school": {
@@ -5099,6 +5260,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Absolute 14 Black, 14s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Morgan Cole, MaxPreps career ms1e3npoce933) has her on its girls volleyball roster, class of 2030, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "p264614eee5",
+      "name": "Livia Kristic",
+      "school": {
+        "name": "California High School",
+        "city": "San Ramon",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/21610398",
+          "kind": "hudl",
+          "quote": "Livia Kristic ... Mountain View Volleyball Club - Girls 16 Red ... Class of: 2028 Team History CHS Cal High Varsity Volleyball San Ramon, CA 2026 MVVC Girls 17 Red Sunnydale, CA 2026 DVHS Womens Varsity Volleyball San Ramon, CA 2025 - 2026",
+          "statedSchool": "Cal High",
+          "statedClassYear": 2028,
+          "statedClub": "Mountain View Volleyball Club - Girls 16 Red"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her Hudl profile names her club team (MVVC Girls 16 Red, then 17 Red) and her school teams: Dougherty Valley's varsity in 2025-26 and Cal High's varsity from 2026, both San Ramon; class of 2028. California High School, San Ramon, the school she attends now. Read in a browser."
     },
     {
       "playerId": "p2669c0c80c",
@@ -9033,6 +9217,29 @@
       "basis": "Mercy Burlingame's volleyball roster on MaxPreps lists her (2025-26 freshman (Fr.); MaxPreps career m0j1g6t72n3p9), so her class is 2029; SF Elite Volleyball Club's league roster lists a player of her name (2025-26 SF Elite 15 Manalo (15s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p408389ac72",
+      "name": "Mia Cabatic",
+      "school": {
+        "name": "Sacred Heart Cathedral Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "sacred-heart-cathedral"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://shcathletics.com/sports/girls-freshman-volleyball/roster/2023",
+          "kind": "other",
+          "quote": "2023 Girls Freshman Volleyball Roster ... 4 Mia Cabatic Freshman",
+          "statedSchool": "Sacred Heart Cathedral Preparatory",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Sacred Heart Cathedral Preparatory's own 2023 freshman roster lists Mia Cabatic, a freshman (the class of 2027), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p40a88e3f31",
       "name": "Alayna Sprinkle",
       "school": {
@@ -9603,6 +9810,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Bay Area Eagles 18:1 Jhunel, 18s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Paige VanDerveer, MaxPreps career tqrpn2dmprcaa) has her on its girls volleyball roster, class of 2026, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "p43d27ecb9e",
+      "name": "Madaline Petersen",
+      "school": {
+        "name": "Mountain View High School",
+        "city": "Mountain View",
+        "state": "CA",
+        "team": "mountain-view"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/maddie-petersen/?careerid=bsvljalclqiff",
+          "kind": "maxpreps",
+          "quote": "Maddie Petersen ... Mountain View High School ... Mountain View, CA 94040 ... Junior • 2028 ... Mountain View Varsity Volleyball #17 ... MH",
+          "statedSchool": "Mountain View (CA)",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Maddie Petersen, the roster's Madaline) at Mountain View, class of 2028. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p43f46d6dc4",
       "name": "Olivia Iglesias",
       "school": {
@@ -9818,6 +10048,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SF TREMORS 15 WOLVERINES, 15s) that had no school (owner's request, after Peni Brown): Alameda High School's 2026-27 varsity girls volleyball roster on MaxPreps lists Helen Sze (So., so class of 2029, a class her team's age group admits; MaxPreps career h4dgtgtoq7l77); no other player of her name in that window on the rosters of the 631 Northern California and Reno-area schools read for this round, and no other of her name in the MaxPreps search's results for the area. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "p457b37364e",
+      "name": "Ashlee Leung",
+      "school": {
+        "name": "Twelve Bridges High School",
+        "city": "Lincoln",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/lincoln/twelve-bridges-rhinos/athletes/ashlee-leung/?careerid=cjogj9nvf3033",
+          "kind": "maxpreps",
+          "quote": "Ashlee Leung Twelve Bridges (Lincoln, CA) Senior • 2027 F. Volleyball #10 • S, DS",
+          "statedSchool": "Twelve Bridges (Lincoln, CA)",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (players with two MaxPreps careers at one school) (NCVC 17-Mizuno (17s)): Twelve Bridges' MaxPreps rosters have two careers of her name, class of 2027 (2023-24 and 2024-25 freshman team, defensive specialist both), one girl; the newer is cited. No other of the name in the class window at an area school. Her class is one her team's age group admits. Both careers read 2026-12-14. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p459970c356",
       "name": "Isabella Castillo",
       "school": {
@@ -10008,6 +10261,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (NorStar 15-1, 15s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Celine Cua, MaxPreps career or3meql3qftee) has her on its girls volleyball roster, class of 2029, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "p46ea46c4dc",
+      "name": "Gabrielle Duggan",
+      "school": {
+        "name": "St. Ignatius College Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "st-ignatius"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://siwildcats.com/sports/womens-frosh-volleyball/roster/gabrielle-duggan/2556",
+          "kind": "other",
+          "quote": "2025 Women's Volleyball (Frosh) Roster ... 24 Gabrielle Duggan Class Freshman",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): St. Ignatius College Preparatory's own frosh roster of 2025 lists Gabrielle Duggan, a freshman (the class of 2029), the only one of her name found, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p473005278e",
@@ -10508,6 +10784,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (RAGE 18 CARMELO, 18s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Adriana Dorn, MaxPreps career ntnhhjn51it55) has her on its girls volleyball roster, class of 2026, a class her team's age group admits."
+    },
+    {
+      "playerId": "p4c9c74c0f7",
+      "name": "Melelia Victorio",
+      "school": {
+        "name": "Archbishop Riordan High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "riordan"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://riordanathletics.com/sports/girls-volleyball/roster/2026",
+          "kind": "other",
+          "quote": "2026 Varsity Girls' Volleyball Roster ... 10 Melelia Victorio Sophomore",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Archbishop Riordan High School's own varsity roster of 2026 lists Melelia Victorio, a sophomore (the class of 2029), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p4cb4f3602a",
@@ -11244,6 +11543,29 @@
       "basis": "Her own pages (SportsRecruits volleyball profile) name Archbishop Riordan High School as her high school; a page that names her club or club team gives it. Matched to her row of ENCORE Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p5362a2579f",
+      "name": "Ashley Sobajic",
+      "school": {
+        "name": "Carlmont High School",
+        "city": "Belmont",
+        "state": "CA",
+        "team": "carlmont"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/ashley-sobajic-nakazawa/?careerid=1g9uts8bdnck4",
+          "kind": "maxpreps",
+          "quote": "Ashley Sobajic-Nakazawa Carlmont (Belmont, CA) Sophomore • 2029 JV. Volleyball #16 • OH, MB, OPP",
+          "statedSchool": "Carlmont (Belmont, CA)",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Ashley Sobajic-Nakazawa) on Carlmont's JV, class of 2029, the class of her Hudl page already filed. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p53738d67de",
       "name": "Kristen Lee",
       "school": {
@@ -11603,6 +11925,52 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Tstreet SN 18-Dana, 18s) that had no school (owner's request, after Peni Brown): Carson High School's 2025-26 varsity girls volleyball roster on MaxPreps lists Hannah Gerow (Sr., so class of 2026, a class her team's age group admits; MaxPreps career p61841fndbni2); no other player of her name in that window on the rosters of the 631 Northern California and Reno-area schools read for this round, and no other of her name in the MaxPreps search's results for the area. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "p55eaebbbd9",
+      "name": "Kiana Gonzalez",
+      "school": {
+        "name": "Folsom High School",
+        "city": "Folsom",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/folsom/folsom-bulldogs/athletes/kiana-gonzalez-yap/?careerid=9lbqlphdem9m6",
+          "kind": "maxpreps",
+          "quote": "Kiana Gonzalez-yap Folsom (CA) Junior • 2028 5'10\" V. Volleyball ... Teams Folsom Varsity Volleyball",
+          "statedSchool": "Folsom (CA)",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (players with two MaxPreps careers at one school) (OMNI 16 National (16s)): Folsom's MaxPreps rosters have two careers of her name, class of 2028, one a season: Kiana Gonzalez (2024-25 JV, #11, middle and opposite) and Kiana Gonzalez-Yap (2025-26 varsity, 5'10\"), one girl under her two surnames; the newer is cited. No other of the name in the class window at an area school. Her class is one her team's age group admits. Both careers read 2026-12-14. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "p55f269889a",
+      "name": "Ariel Kelly",
+      "school": {
+        "name": "KIPP King High School",
+        "city": "San Lorenzo",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/san-lorenzo/kipp-king-lions/athletes/ariel-kelly/?careerid=a4rojc069pbqa",
+          "kind": "maxpreps",
+          "quote": "Ariel Kelly KIPP King (San Lorenzo, CA) ... Senior • 2027 V. Volleyball #1 • L",
+          "statedSchool": "KIPP King (San Lorenzo, CA)",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (players with two MaxPreps careers at one school) (Lakas 17 Elite (17s)): KIPP King's MaxPreps rosters have two careers of her name, class of 2027 (2024-25 and 2026-27 varsity, #1, libero both), one girl; the newer is cited. No other of the name in the class window at an area school. Her class is one her team's age group admits. Both careers read 2026-12-14. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p55f766eff4",
       "name": "Tess Hazelrigg",
       "school": {
@@ -11634,6 +12002,29 @@
       "basis": "Her own pages (Hudl profile, Prep Dig player page) name Terra Linda High School as her high school; a page that names her club or club team gives it. Matched to her row of Marin Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "p56104e051f",
+      "name": "Natasha Marie Lacuzong",
+      "school": {
+        "name": "Milpitas High School",
+        "city": "Milpitas",
+        "state": "CA",
+        "team": "milpitas"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/natasha-lacuzong/?careerid=6vgjrdh53lno8",
+          "kind": "maxpreps",
+          "quote": "Milpitas (CA) ... Senior • 2026 ... V. Volleyball #9 • MB ... Natasha Lacuzong",
+          "statedSchool": "Milpitas (CA)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Milpitas, class of 2026. A 2026 senior of a school this site covers, whose rows its pages no longer list, so she is kept as a club person rather than tied to the school's player. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p56147218df",
       "name": "Siena Bertolucci",
       "school": {
@@ -11655,6 +12046,37 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Pacific Grove High School as her high school; a page that names her club or club team gives it. Matched to her row of Sand City Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her."
+    },
+    {
+      "playerId": "p56278fabc8",
+      "name": "Lauren Kim",
+      "school": {
+        "name": "Folsom High School",
+        "city": "Folsom",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepdig.com/player/lauren-kim-2/",
+          "kind": "prepdig",
+          "quote": "Lauren Kim is a 6'0\" Setter/Right-Side Hitter in the 2028 class. Kim attends Folsom in California and plays club volleyball for OMNI Volleyball.",
+          "statedSchool": "Folsom",
+          "statedClassYear": 2028,
+          "statedClub": "OMNI Volleyball"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27396280",
+          "kind": "hudl",
+          "quote": "Lauren Kim ... Folsom High School - Women's Volleyball Folsom, CA ... Class of: 2028 Team History FHS Women's Volleyball Folsom, CA 2026 OMNI 2027 OMNI Girl's 17 National Rancho Cordova, CA 2026 CHS Girls' Varsity Volleyball Concord, CA 2025 - 2026",
+          "statedSchool": "Folsom High School",
+          "statedClassYear": 2028,
+          "statedClub": "OMNI Girl's 17 National"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her claimed Prep Dig page and her Hudl profile, both already filed, name her club (OMNI) and Folsom High School, class of 2028; the Hudl team history has her at Carondelet (Concord) in 2025-26 and at Folsom from fall 2026. Read in a browser."
     },
     {
       "playerId": "p563f2a5481",
@@ -12217,6 +12639,37 @@
         }
       ],
       "basis": "Her own pages (SportsRecruits volleyball profile) name San Rafael High School as her high school; a page that names her club or club team gives it. Matched to her row of Marin Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "p5b6877a75e",
+      "name": "Sam Collier-Lake",
+      "school": {
+        "name": "Archie Williams High School",
+        "city": "San Anselmo",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ncsasports.org/womens-volleyball-recruiting/california/san-anselmo/archie-williams-high-school/stella-collierlake",
+          "kind": "other",
+          "quote": "STELLA COLLIER-LAKE '26 RECRUITING PROFILE Archie Williams High School San Anselmo, CA Women's Volleyball ... Club Marin Juniors",
+          "statedSchool": "Archie Williams High School",
+          "statedClassYear": 2026,
+          "statedClub": "Marin Juniors"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/sam_collier_lake",
+          "kind": "sportsrecruits",
+          "quote": "Stella Collier-Lake ... 2026 GRAD YR Fairfax, CA HOMETOWN Archie Williams High School HIGHSCHOOL ... I am a 5'11 Middle playing up on an 18s team in the class of 2026.",
+          "statedSchool": "Archie Williams High School",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club (Marin Juniors), Archie Williams High School (San Anselmo) and the class of 2026; her SportsRecruits page, whose address is sam_collier_lake (the roster's Sam), gives the same school and class and says she plays up on an 18s team. Read in a browser."
     },
     {
       "playerId": "p5bc40f04ad",
@@ -12810,6 +13263,29 @@
       "basis": "Her own pages (SportsRecruits volleyball profile) name San Francisco University High School as her high school; a page that names her club or club team gives it. Matched to her row of SF Elite Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "p5ff62fd93a",
+      "name": "Maya Ikonomov",
+      "school": {
+        "name": "St. Ignatius College Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "st-ignatius"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/maya-ikonomov/2540",
+          "kind": "other",
+          "quote": "2025 Women's Volleyball (JV) Roster ... 14 Maya Ikonomov Class Freshman",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): St. Ignatius College Preparatory's own JV roster of 2025 lists Maya Ikonomov, a freshman (the class of 2029, her Hudl page's, already filed), the only one of her name found, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p600e8b5649",
       "name": "Bianca Ramirez",
       "school": {
@@ -13112,6 +13588,29 @@
         }
       ],
       "basis": "Harbor's volleyball roster on MaxPreps lists her (2025-26 freshman (Fr.); MaxPreps career idp8t531sd7p9), so her class is 2029; Sand Santa Cruz Volleyball's league roster lists a player of her name (2025-26 Sand Santa Cruz 15 Luccionna (15s); 2026-27 Sand Santa Cruz 16 Luccionna (16s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
+    },
+    {
+      "playerId": "p61ada0b3e9",
+      "name": "Khloe Reyes",
+      "school": {
+        "name": "Archbishop Riordan High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "riordan"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2025",
+          "kind": "other",
+          "quote": "2025 JV Girls' Volleyball Roster ... 14 Khloe Reyes Sophomore ... M",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Archbishop Riordan High School's own JV roster of 2025 lists Khloe Reyes, a sophomore (the class of 2028), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p61ec041167",
@@ -14299,6 +14798,29 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Foothill High School as her high school; a page that names her club or club team gives it. Matched to her row of Mountain View Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "p6993a76048",
+      "name": "Hannah Johnson",
+      "school": {
+        "name": "Edison High School",
+        "city": "Fresno",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/fresno/edison-tigers/athletes/hannah-johnson/?careerid=it6tt3or3ubee",
+          "kind": "maxpreps",
+          "quote": "Hannah Johnson's Bio Plays Volleyball Class Year Sophomore • 2029 Teams Edison Varsity Volleyball #8 • OPP, OH, MB",
+          "statedSchool": "Edison (Fresno, CA)",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Fresno's Edison, class of 2029, in her club's city (Valley Volleyball Academy, Fresno), a class her team's age group admits. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p69d7de61cc",
@@ -15678,6 +16200,29 @@
       "basis": "Her own pages (SportsRecruits volleyball profile) name Archbishop Riordan High School as her high school; a page that names her club or club team gives it. Matched to her row of SF Elite Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p720053bd01",
+      "name": "Elizabeth Kelsey",
+      "school": {
+        "name": "Marin Academy",
+        "city": "San Rafael",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27136398",
+          "kind": "hudl",
+          "quote": "Betty Kelsey ... Marin Academy - Girls Varsity Volleyball SAN RAFAEL, CA ... Class of: 2029 Team History MA Girls Varsity Volleyball SAN RAFAEL, CA 2025",
+          "statedSchool": "Marin Academy",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): a Hudl profile of Betty Kelsey (a short form of the roster's Elizabeth) names Marin Academy's varsity (San Rafael) and the class of 2029, the class of her SportsRecruits page already filed, in her club's county. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p7215fae8a6",
       "name": "Lucy Murkison",
       "school": {
@@ -16008,6 +16553,29 @@
       "basis": "Menlo-Atherton's volleyball roster on MaxPreps lists her (2024-25 freshman (Fr.), 2025-26 JV (So.); MaxPreps career 6vp9q5sram6i2), so her class is 2028; Red Rock Volleyball Club's league roster lists a player of her name (2025-26 Red Rock 18 Katie - Redwood City (18s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p73f8ad6a74",
+      "name": "Sharlyn Dae Ballesteros",
+      "school": {
+        "name": "Carondelet High School",
+        "city": "Concord",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://carondeletcougars.org/sports/beach-volleyball/roster/sharlyn-ballesteros/2119",
+          "kind": "other",
+          "quote": "Carondelet High School ... 2025 Varsity Beach Volleyball Roster ... Sharlyn Ballesteros Class Freshman",
+          "statedSchool": "Carondelet High School",
+          "statedClassYear": null,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Carondelet (Concord)'s own 2025 beach volleyball roster lists Sharlyn Ballesteros, a freshman, the only one of her name found. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p74346f9cf3",
       "name": "Megan Murphy-Chutorian",
       "school": {
@@ -16245,6 +16813,29 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Vintage High School as her high school; a page that names her club or club team gives it. Matched to her row of Marin Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "p7610772dcc",
+      "name": "Isabelle Belmont",
+      "school": {
+        "name": "Berean Christian High School",
+        "city": "Walnut Creek",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/walnut-creek/berean-christian-eagles/volleyball/jv/24-25/roster/",
+          "kind": "other",
+          "quote": "Berean Christian JV Volleyball (2024) Roster 2024-25 ... Isabelle Belmont So. OPP",
+          "statedSchool": "Berean Christian",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Berean Christian's 2024-25 JV roster on MaxPreps lists Isabelle Belmont, a sophomore then (the class of 2027), the only one of her name found, near her club team (Red Rock 17 Mikey - Walnut Creek). Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p7614e2de49",
@@ -17663,6 +18254,29 @@
       "basis": "Her own pages (Hudl profile) name Livermore High School as her high school; a page that names her club or club team gives it. Matched to her row of NorCal Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "p81a83da438",
+      "name": "Jaslyn Wallace",
+      "school": {
+        "name": "Evergreen Valley High School",
+        "city": "San Jose",
+        "state": "CA",
+        "team": "evergreen-valley"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://eastbaypioneers.com/sports/womens-volleyball/roster/jaslyn-wallace/5828",
+          "kind": "other",
+          "quote": "6 Jaslyn Wallace Position Setter Height 5-7 Class Freshman Hometown San Jose, Calif High School Evergreen Valley HS",
+          "statedSchool": "Evergreen Valley HS",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Cal State East Bay's 2026 roster lists Jaslyn Wallace, a freshman setter from San Jose whose high school is Evergreen Valley (so the class of 2026, her Hudl page's, already filed). A 2026 senior of a school this site covers, whose roster it no longer keeps. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p81b4db35b5",
       "name": "Emily Ho",
       "school": {
@@ -18855,6 +19469,37 @@
       "basis": "Gunn's volleyball roster on MaxPreps lists her (2025-26 freshman (Fr.); MaxPreps career ep21i4iqc7c55), so her class is 2029; Academy Volleyball Club's league roster lists a player of her name (2025-26 Academy West 15 Gold-1 (15s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p88c075b6a0",
+      "name": "Lulu Malakhova",
+      "school": {
+        "name": "Amador Valley High School",
+        "city": "Pleasanton",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/pleasanton/amador-valley-dons/athletes/louisa-malakhova/?careerid=99l64lsjaqqj3",
+          "kind": "maxpreps",
+          "quote": "Louisa Malakhova's Bio Plays Volleyball, Basketball Class Year Teams Amador Valley Varsity Volleyball #3 • S Amador Valley Freshman Basketball #11 • G Club Teams Red Rock 16 Marietta",
+          "statedSchool": "Amador Valley (Pleasanton, CA)",
+          "statedClassYear": null,
+          "statedClub": "Red Rock 16 Marietta"
+        },
+        {
+          "url": "https://www.norcalvbc.com/girls/club-teams/18-black-team/",
+          "kind": "club-site",
+          "quote": "18 Black Head Coach Matt Hoffman Assistant Coach Garyn Adams Roster Louisa Malakhova Alyssa Thomas Gabby Muller",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "statedClub": "NorCal 18 Black"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Louisa Malakhova) at Amador Valley (Pleasanton) names an earlier club team (Red Rock 16 Marietta) and no class, and NorCal's own 18 Black page lists Louisa Malakhova, the roster's Lulu. Medium confidence: no page names her school and this club together."
+    },
+    {
       "playerId": "p88eb53343b",
       "name": "Katelyn Hull",
       "school": {
@@ -19748,6 +20393,29 @@
       "basis": "Los Gatos's volleyball roster on MaxPreps lists her (2025-26 freshman (Fr.); MaxPreps career d1oj21bmiocn7), so her class is 2029; Legend Volleyball Club's league roster lists a player of her name (2025-26 Legend 15 (15s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "p8e723078d1",
+      "name": "Kamiyah Johnson",
+      "school": {
+        "name": "Manteca High School",
+        "city": "Manteca",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/manteca/manteca-buffaloes/athletes/kamiyah-johnson/?careerid=b8s0p68uj2dg0",
+          "kind": "maxpreps",
+          "quote": "Kamiyah Johnson Manteca (CA) ... Senior • 2026 5'3\" V. Volleyball #8 ... Graduated 2026 Teams Manteca Varsity Volleyball",
+          "statedSchool": "Manteca (CA)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (players with two MaxPreps careers at one school) (RAGE 18 CARMELO (18s)): Manteca's MaxPreps rosters have two careers of her name, class of 2026 (2023-24 JV and 2024-25 varsity, #8, 5'3\" both), one girl; the varsity one is cited. No other of the name in the class window at an area school. Her class is one her team's age group admits. Both careers read 2026-12-14. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "p8e89b21639",
       "name": "Emma Sanders",
       "school": {
@@ -20273,6 +20941,29 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Foothill High School as her high school; a page that names her club or club team gives it. Matched to her row of ENCORE Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "p91d8977e5f",
+      "name": "Amaiya Guillermo",
+      "school": {
+        "name": "Archbishop Riordan High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "riordan"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2026",
+          "kind": "other",
+          "quote": "2026 JV Girls' Volleyball Roster ... 3 Amaiya Guillermo Sophomore",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Archbishop Riordan High School's own JV roster of 2026 lists Amaiya Guillermo, a sophomore (the class of 2029), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p91e1392f28",
@@ -21500,6 +22191,29 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name St. Mary's High School as her high school; a page that names her club or club team gives it. Matched to her row of NorCal Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "p9bc55544d6",
+      "name": "Avery Hui-Bytof",
+      "school": {
+        "name": "St. Ignatius College Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "st-ignatius"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://siwildcats.com/sports/womens-frosh-volleyball/roster/avery-hui-bytof/509",
+          "kind": "other",
+          "quote": "2023 Women's Frosh Volleyball Roster ... 4 Avery Hui-Bytof Height 5-2 Class Freshman",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): St. Ignatius College Preparatory's own frosh roster of 2023 lists Avery Hui-Bytof, a freshman (the class of 2027, her Hudl page's, already filed), the only one of her name found, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "p9c1bba9792",
@@ -22835,6 +23549,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Absolute 14 Black, 14s) that had no school (owner's request, after Peni Brown): her MaxPreps career (McKenna Cole, MaxPreps career r6j4im6qaklj3) has her on its girls volleyball roster, class of 2030, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "pa4eaba95f5",
+      "name": "Allison MacDonald",
+      "school": {
+        "name": "St. Francis Catholic High School",
+        "city": "Sacramento",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/sacramento/st-francis-troubadours/athletes/alli-macdonald/?careerid=02jg3ihcq8krb",
+          "kind": "maxpreps",
+          "quote": "Alli MacDonald ... St. Francis (Sacramento, CA) ... Junior • 2028 ... St. Francis Varsity Volleyball #20 • MB, OPP",
+          "statedSchool": "St. Francis (Sacramento, CA)",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Alli MacDonald) at Sacramento's St. Francis, class of 2028, the class of her Hudl page already filed (which names her club team, OMNI Girl's 16 National, but no school). Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pa523834bc9",
       "name": "Ella Jordan",
       "school": {
@@ -23048,6 +23785,29 @@
         }
       ],
       "basis": "Her own pages (SportsRecruits volleyball profile) name San Luis Obispo High School as her high school; a page that names her club or club team gives it. Matched to her row of 805 Elite Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "pa6dc6fa945",
+      "name": "Isabella Stafford",
+      "school": {
+        "name": "Bear River High School",
+        "city": "Grass Valley",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/grass-valley/bear-river-bruins/athletes/bella-stafford/?careerid=skoi15jo8f8bb",
+          "kind": "maxpreps",
+          "quote": "Bella Stafford's Bio Bio Club Team: OMNI 17 Elite Plays Volleyball Class Year Junior • 2028 Teams Bear River Varsity Volleyball #2 • MB Club Teams Omni 17 elite 17s Omni Volleyball Club",
+          "statedSchool": "Bear River (Grass Valley, CA)",
+          "statedClassYear": 2028,
+          "statedClub": "Omni 17 elite, Omni Volleyball Club"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Bella Stafford, the roster's Isabella) at Bear River (Grass Valley), class of 2028, lists her club (Omni Volleyball Club; 17 Elite in 2026-27). Read 2026-12-14."
     },
     {
       "playerId": "pa70c2817d3",
@@ -23987,6 +24747,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (NorCal 15-1 Black, 15s) that had no school (owner's request, after Peni Brown): San Ramon Valley High School's 2026-27 varsity girls volleyball roster on MaxPreps lists Doni Vella (So., so class of 2029, a class her team's age group admits; MaxPreps career dj0brclft34cc); no other player of her name in that window on the rosters of the 631 Northern California and Reno-area schools read for this round, and no other of her name in the MaxPreps search's results for the area. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "paea9788550",
+      "name": "Kalleah Mariel Gill",
+      "school": {
+        "name": "Westmoor High School",
+        "city": "Daly City",
+        "state": "CA",
+        "team": "westmoor"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/daly-city/westmoor-high-school/kalleah-mariel-gill",
+          "kind": "other",
+          "quote": "KALLEAH MARIEL GILL '26 RECRUITING PROFILE Westmoor High School Daly City, CA Women's Volleyball ... Club SF Juniors",
+          "statedSchool": "Westmoor High School",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile (Kalleah Mariel Gill) names Westmoor High School (Daly City) and the class of 2026, and an earlier club (SF Juniors), not this one. A 2026 senior of a school this site covers, whose roster it no longer keeps. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "paec7c40174",
@@ -25004,6 +25787,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (OMNI 18 Elite, 18s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Riley Van Pelt, MaxPreps career truri0b3hq0ue) has her on its girls volleyball roster, class of 2026, a class her team's age group admits."
     },
     {
+      "playerId": "pb6a865e3b1",
+      "name": "Lyla Alvarado",
+      "school": {
+        "name": "Pleasant Grove High School",
+        "city": "Elk Grove",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/elk-grove/pleasant-grove-eagles/athletes/lyla-alvarado/?careerid=876bmk7gj1btd",
+          "kind": "maxpreps",
+          "quote": "Lyla Alvarado Verified Pleasant Grove (Elk Grove, CA) ... Class Year Senior • 2027 Teams Pleasant Grove Varsity Volleyball #3 • S, OPP ... Club Teams Omni 16s Omni Volleyball Club",
+          "statedSchool": "Pleasant Grove (Elk Grove, CA)",
+          "statedClassYear": 2027,
+          "statedClub": "Omni 16s Omni Volleyball Club"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Pleasant Grove (Elk Grove), class of 2027, lists her club team (Omni 16s, Omni Volleyball Club). Read 2026-12-14."
+    },
+    {
       "playerId": "pb6cd99f507",
       "name": "Emerson White",
       "school": {
@@ -25133,6 +25939,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (RAGE 18 CARMELO, 18s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Noe Luczy, MaxPreps career blsclep8eg611) has her on its girls volleyball roster, class of 2027, a class her team's age group admits."
+    },
+    {
+      "playerId": "pb704637683",
+      "name": "Remy Jordynn Mendoza",
+      "school": {
+        "name": "Galileo High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "galileo"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/remy-mendoza/?careerid=cqdb36a9ssgsc",
+          "kind": "maxpreps",
+          "quote": "Remy Mendoza ... Galileo High School ... San Francisco, CA ... Senior • 2027 ... Galileo Varsity Volleyball (24-25) #17 • MH",
+          "statedSchool": "Galileo (San Francisco, CA)",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Galileo (San Francisco), class of 2027, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "pb71c7d239b",
@@ -25481,6 +26310,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Club Solano 14 Maroon, 14s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Bailey Walpole, MaxPreps career 49dil1j910o22) has her on its girls volleyball roster, class of 2030, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "pb9081db73d",
+      "name": "Sherise Lai",
+      "school": {
+        "name": "Archbishop Riordan High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "riordan"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2026",
+          "kind": "other",
+          "quote": "2026 JV Girls' Volleyball Roster ... 2 Sherise Lai Sophomore",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Archbishop Riordan High School's own JV roster of 2026 lists Sherise Lai, a sophomore (the class of 2029), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pb916c4a8e9",
       "name": "Ariel Yao",
       "school": {
@@ -25704,6 +26556,29 @@
       "basis": "Her own pages (Hudl profile) name Las Lomas High School as her high school; the page names no club: its class year fits the roster's age group, it places her in California, and it is the only page of her name found. Matched to her row of Diablo Valley Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "pbaaaa668f8",
+      "name": "Addison McCune",
+      "school": {
+        "name": "Carson High School",
+        "city": "Carson City",
+        "state": "NV",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/nv/carson-city/carson-senators/athletes/addison-mccune/?careerid=4162ispljufff",
+          "kind": "maxpreps",
+          "quote": "Addison McCune's Bio ... Plays Volleyball ... Class Year Senior • 2027 ... Teams Carson Varsity Volleyball #5 • S",
+          "statedSchool": "Carson (Carson City, NV)",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Carson (Carson City, NV), class of 2027, the only one of her name found, near her club (Tstreet Sierra Nevada, Reno). Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pbafc7398a9",
       "name": "Marley Shumaker",
       "school": {
@@ -25823,6 +26698,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Club Solano 14 Maroon, 14s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Brisbyn Taschek, MaxPreps career et8sn2irt3cue) has her on its girls volleyball roster, class of 2029, a class her team's age group admits."
     },
     {
+      "playerId": "pbbee7d0fe1",
+      "name": "Bessie Wang",
+      "school": {
+        "name": "St. Ignatius College Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "st-ignatius"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://siwildcats.com/sports/womens-frosh-volleyball/roster/2024",
+          "kind": "other",
+          "quote": "14 Bessie Wang Freshman Full Bio Hide/Show Additional Information For Bessie Wang OH 5'7\"",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): St. Ignatius College Preparatory's own frosh roster of 2024 lists Bessie Wang, a freshman (the class of 2028), the only one of her name found, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pbc2b131d71",
       "name": "Sofia Chan",
       "school": {
@@ -25937,6 +26835,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (RAGE 16 GARREN, 16s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Zaniyah Corneille, MaxPreps career 1k5pr91vve388) has her on its girls volleyball roster, class of 2028, a class her team's age group admits."
+    },
+    {
+      "playerId": "pbd1cd5eb32",
+      "name": "McKenzie Anderson",
+      "school": {
+        "name": "James Logan High School",
+        "city": "Union City",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://unionvolleyballacademy.com/beyond-the-court-podcast",
+          "kind": "club-site",
+          "quote": "In this episode, Coach Stacey is joined by UC ELITE & James Logan HS Varsity Girls Volleyball athletes Kaitlyn Anderson (17 Matt), McKenzie Anderson (15 Oliver), and Dylan Gutierrez (16 Vivian).",
+          "statedSchool": "James Logan HS",
+          "statedClassYear": null,
+          "statedClub": "UC ELITE (15 Oliver)"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her club's own podcast page (Union Volleyball Academy, formerly UC Elite) names her a James Logan High School varsity player and a UC Elite 15s player: James Logan High School, Union City, the club's city. Her Hudl page already filed gives the class of 2026. Read in a browser."
     },
     {
       "playerId": "pbd63ecc4c0",
@@ -26742,6 +27663,29 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Bishop O'Dowd High School as her high school; the page names no club: its class year fits the roster's age group, it places her in California, and it is the only page of her name found. Matched to her row of Bay Area Eagles Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "pc1aa8753ff",
+      "name": "Vesteriah Paopao",
+      "school": {
+        "name": "Jesse M. Bethel High School",
+        "city": "Vallejo",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/vallejo/jesse-m-bethel-jaguars/athletes/riah-paopao/?careerid=bvih8vb68mkdd",
+          "kind": "maxpreps",
+          "quote": "Riah Paopao Verified Jesse M. Bethel (Vallejo, CA) Senior • 2027 V. Volleyball ... Teams Jesse M. Bethel Varsity Volleyball OH, DS, L • Captain Club Teams Club Solano 15 Maroon U15 Club Solano Volleyball Club",
+          "statedSchool": "Jesse M. Bethel (Vallejo, CA)",
+          "statedClassYear": 2027,
+          "statedClub": "Club Solano 15 Maroon"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Riah Paopao, the roster's Vesteriah) at Jesse M. Bethel (Vallejo), class of 2027, lists her club team, Club Solano 15 Maroon. Read 2026-12-14."
     },
     {
       "playerId": "pc2081aa187",
@@ -28291,6 +29235,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (NNJ 14 Kuna, 14s) that had no school (owner's request, after Peni Brown): Bishop Manogue High School's 2026-27 freshman girls volleyball roster on MaxPreps lists Addison Clarke (Fr., so class of 2030, a class her team's age group admits; MaxPreps career d86rd3evhd3aa); no other player of her name in that window on the rosters of the 631 Northern California and Reno-area schools read for this round, and no other of her name in the MaxPreps search's results for the area. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "pcf4b88f0f2",
+      "name": "Hannah McGinnis",
+      "school": {
+        "name": "Lincoln High School",
+        "city": "Lincoln",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/lincoln/lincoln-zebras/athletes/hannah-mcginnis/?careerid=9bnn62v8172bb",
+          "kind": "maxpreps",
+          "quote": "Hannah McGinnis's Bio Bio 5’6-OH/Libero/Ds-Class of 2028 Plays Volleyball Class Year Junior • 2028 Teams Lincoln Varsity Volleyball #9 • OH",
+          "statedSchool": "Lincoln (Lincoln, CA)",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Lincoln (Lincoln, Placer County; not the Lincoln schools this site covers), class of 2028. Another career of the name, Roseville's (qk4vg6sm619cc), also of 2028, is her 2025-26 school: she has moved to Lincoln for 2026-27. Both near her club (OMNI). Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pcf5b5e5b2a",
       "name": "Nevaeh Fuimaono",
       "school": {
@@ -29183,6 +30150,29 @@
       "basis": "Her own pages (Hudl profile, SportsRecruits volleyball profile) name San Domenico High School as her high school and say she has committed to Bates College; a page that names her club or club team gives it. Matched to her row of Marin Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "pd38f83d22c",
+      "name": "Nadya Lopez",
+      "school": {
+        "name": "Archbishop Riordan High School",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "riordan"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://riordanathletics.com/sports/jv-girls-volleyball/roster/2026",
+          "kind": "other",
+          "quote": "2026 JV Girls' Volleyball Roster ... 8 Nadya Lopez Sophomore",
+          "statedSchool": "Archbishop Riordan High School",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Archbishop Riordan High School's own JV roster of 2026 lists Nadya Lopez, a sophomore (the class of 2029), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pd3b51ce00b",
       "name": "Brooklyn Koury",
       "school": {
@@ -29204,6 +30194,52 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Redwood High School as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "pd3b8d377ae",
+      "name": "Layla Amara Medalle",
+      "school": {
+        "name": "Pioneer High School",
+        "city": "Woodland",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/woodland/pioneer-patriots/athletes/layla-medalle/?careerid=gs5pg5lflko00",
+          "kind": "maxpreps",
+          "quote": "Layla Medalle's Pioneer High School Career Home ... Plays Volleyball ... Class Year Senior • 2027 ... Teams Pioneer Varsity Volleyball #2 • L",
+          "statedSchool": "Pioneer (Woodland, CA)",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Woodland's Pioneer High School (not San Jose's, which this site covers), class of 2027, near her club (Dynamix, Woodland). Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "pd3cb74cdb9",
+      "name": "Lyla Rose",
+      "school": {
+        "name": "Clovis High School",
+        "city": "Clovis",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18834070/Lyla-Rose",
+          "kind": "hudl",
+          "quote": "Lyla Rose ... Clovis High School - Women's Volleyball Clovis, CA ... Class of: 2027 ... Team History VVA 2027 18-Oliveira Fresno, CA 2026 CHS Women's Volleyball Clovis, CA 2024 - 2026 VVA VVA 17-Wiechmann Fresno, CA 2025",
+          "statedSchool": "Clovis High School",
+          "statedClassYear": 2027,
+          "statedClub": "VVA 17-Wiechmann"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her Hudl profile names her club team (Valley Volleyball Academy's VVA 17-Wiechmann, her roster's) and Clovis High School's team, class of 2027. Read in a browser."
     },
     {
       "playerId": "pd3de3d19d8",
@@ -29304,6 +30340,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SynergyForce G 14-1 Natl, 14s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Liv Weaver, MaxPreps career 5sisqasckfb22) has her on its girls volleyball roster, class of 2030, a class her team's age group admits. Her Prep Dig page names Folsom instead; her Hudl profile and her MaxPreps career, on Carondelet's roster, agree on Carondelet, so that page is not cited, and with pages that disagree the confidence is medium."
+    },
+    {
+      "playerId": "pd4efaa07c8",
+      "name": "Gillian Glikman",
+      "school": {
+        "name": "St. Francis Catholic High School",
+        "city": "Sacramento",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/sacramento/saint-francis-high-school1/gillian-glikman",
+          "kind": "other",
+          "quote": "Gillian (Gilly) Glikman ... Saint Francis High School (Sacramento) ... will graduate in 2027 ... This year, I am excited to play on the 17-National Team for SynergyForce Volleyball Club in Sacramento.",
+          "statedSchool": "Saint Francis High School (Sacramento)",
+          "statedClassYear": 2027,
+          "statedClub": "SynergyForce Volleyball Club (17 National)"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club team (SynergyForce 17 National), Saint Francis High School (Sacramento) and the class of 2027, the class of her Hudl page already filed. Sacramento's St. Francis, not the Mountain View or Watsonville schools this site covers. Read in a browser."
     },
     {
       "playerId": "pd4fbdc8c6a",
@@ -29888,6 +30947,37 @@
         }
       ],
       "basis": "Her own pages (Hudl profile) name Piedmont High School as her high school; a page that names her club or club team gives it. Matched to her row of Bay Area Eagles Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
+    },
+    {
+      "playerId": "pdb059b7144",
+      "name": "Ava Miller",
+      "school": {
+        "name": "St. Mary's High School",
+        "city": "Stockton",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://uapblionsroar.com/sports/womens-volleyball/roster/ava-miller/5018",
+          "kind": "other",
+          "quote": "Ava Miller Position S Height 5-7 Class Freshman Hometown Stockton, CA Prev School Saint Mary's HS",
+          "statedSchool": "Saint Mary's HS",
+          "statedClassYear": 2026,
+          "statedClub": null
+        },
+        {
+          "url": "https://omnivolleyball.com/alumni/",
+          "kind": "club-site",
+          "quote": "ALL COMMITMENTS ... AVA MILLER '26 UNIVERSITY OF ARKANSAS AT PINE BLUFF",
+          "statedSchool": null,
+          "statedClassYear": 2026,
+          "statedClub": "OMNI"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): OMNI's own commitments page lists Ava Miller, class of 2026, committed to the University of Arkansas at Pine Bluff, and that college's roster lists Ava Miller, a freshman setter from Stockton whose previous school is Saint Mary's: St. Mary's High School, Stockton. Read in a browser."
     },
     {
       "playerId": "pdb11976ba5",
@@ -30571,6 +31661,29 @@
       "basis": "Her own pages (Hudl profile, Prep Dig player page) name Marin Catholic High School as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "pe02d5898d8",
+      "name": "Kathryn Yu",
+      "school": {
+        "name": "Mountain View High School",
+        "city": "Mountain View",
+        "state": "CA",
+        "team": "mountain-view"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/katy-yu/?careerid=0r5c7mme2bqqa",
+          "kind": "maxpreps",
+          "quote": "Katy Yu Mountain View (CA) Senior • 2026 5'10\" V. Volleyball #10 • OH, RS",
+          "statedSchool": "Mountain View (CA)",
+          "statedClassYear": 2026,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career (Katy Yu, a short form of the roster's Kathryn) at Mountain View, class of 2026, the only one of her name found, in a class her team's age group admits. A 2026 senior of a school this site covers, whose roster it no longer keeps. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pe08c97b2bb",
       "name": "Colbie Albright",
       "school": {
@@ -31079,6 +32192,29 @@
       "basis": "Her own pages (Hudl profile) name Berkeley High School as her high school; a page that names her club or club team gives it. Matched to her row of Absolute Volleyball Club's league roster by name; found by the 2026-12-14 club round and read twice."
     },
     {
+      "playerId": "pe49efbc78a",
+      "name": "Hannah Kost",
+      "school": {
+        "name": "St. Ignatius College Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "st-ignatius"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://siwildcats.com/sports/womens-jv-volleyball/roster/2026",
+          "kind": "other",
+          "quote": "2026 Women's Volleyball (JV) Roster ... 3 Hannah Kost Sophomore",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): St. Ignatius College Preparatory's own JV roster of 2026 lists Hannah Kost, a sophomore (the class of 2029), the only one of her name found, in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pe4b89a1277",
       "name": "Mihika Nagepalli",
       "school": {
@@ -31171,6 +32307,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SF Elite 13 Jason, 13s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Kat Chang, MaxPreps career fkbnib6lspurb) has her on its girls volleyball roster, class of 2030, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists do not name her."
     },
     {
+      "playerId": "pe6005aab99",
+      "name": "Leila Luz Matias",
+      "school": {
+        "name": "Dougherty Valley High School",
+        "city": "San Ramon",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/san-ramon/dougherty-valley-high-school1/leila-matias",
+          "kind": "other",
+          "quote": "Leila Luz Matias '26 Recruiting Profile ... Dougherty Valley High School San Ramon, CA Women's Volleyball ... Club Information ... 2025 Union volleyball academy (17)",
+          "statedSchool": "Dougherty Valley High School",
+          "statedClassYear": 2026,
+          "statedClub": "Union volleyball academy (17)"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club (Union Volleyball Academy, 17s in 2025), Dougherty Valley High School (San Ramon) and the class of 2026, the class of her Hudl page already filed. Read in a browser."
+    },
+    {
       "playerId": "pe616e0b0c8",
       "name": "Sophia Bell",
       "school": {
@@ -31215,6 +32374,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (NorCal 15-1 Black, 15s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Brooke Ellis, MaxPreps career 8t7b0rvni8co8) has her on its girls volleyball roster, class of 2029, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "pe66e1e5464",
+      "name": "Avery Schaefer",
+      "school": {
+        "name": "Redwood High School",
+        "city": "Larkspur",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/larkspur/redwood-high-school/avery-schaefer6",
+          "kind": "other",
+          "quote": "AVERY SCHAEFER '27 RECRUITING PROFILE Redwood High School (Larkspur) Larkspur, CA Women's Volleyball ... Club Absolute Volleyball Club",
+          "statedSchool": "Redwood High School (Larkspur)",
+          "statedClassYear": 2027,
+          "statedClub": "Absolute Volleyball Club"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club (Absolute Volleyball Club, 17 Pink in 2025), Redwood High School (Larkspur) and the class of 2027, the class of her Hudl page already filed. Read in a browser."
     },
     {
       "playerId": "pe6a5645558",
@@ -31485,6 +32667,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (RAGE 14 GREG, 14s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Lilia Tuputala, MaxPreps career 44nj4gaknjpn7) has her on its girls volleyball roster, class of 2030, a class her team's age group admits."
+    },
+    {
+      "playerId": "pe85b5e70a3",
+      "name": "Penelope Valentina Peixoto",
+      "school": {
+        "name": "Notre Dame High School",
+        "city": "Belmont",
+        "state": "CA",
+        "team": "notre-dame-belmont"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/athletes/penelope-peixoto/?careerid=8f0meftv1i2j3",
+          "kind": "maxpreps",
+          "quote": "Penelope Peixoto Notre Dame (Belmont, CA) Sophomore • 2029 JV. Volleyball #1",
+          "statedSchool": "Notre Dame (Belmont, CA)",
+          "statedClassYear": 2029,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career on Notre Dame Belmont's JV, class of 2029, the class of her Hudl page already filed. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "pe869c12e9f",
@@ -32096,6 +33301,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (SynergyForce G 15-2 Natl, 15s) that had no school (owner's request, after Peni Brown): her own page, which names her club, names the school; her MaxPreps career (Jersey Nelson, MaxPreps career 04beid048v411) has her on its girls volleyball roster, class of 2029, a class her team's age group admits."
+    },
+    {
+      "playerId": "pedf0f52e51",
+      "name": "Sydney Dowell",
+      "school": {
+        "name": "Templeton High School",
+        "city": "Templeton",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.maxpreps.com/ca/templeton/templeton-eagles/athletes/sydney-dowell/?careerid=b4ne95bcq3lk4",
+          "kind": "maxpreps",
+          "quote": "Sydney Dowell Templeton (CA) Junior • 2028 5'9\" V. Volleyball #8 • MH",
+          "statedSchool": "Templeton (CA)",
+          "statedClassYear": 2028,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her MaxPreps career at Templeton, class of 2028, the only one of her name found, near her club (805 Elite, on the Central Coast). Medium confidence: no page names her club beside her school."
     },
     {
       "playerId": "pee416df342",
@@ -32837,6 +34065,29 @@
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (UVA 18 Matt, 18s) that had no school (owner's request, after Peni Brown): her MaxPreps career (Leann Jung, MaxPreps career rlbki1eh9j4ue) has her on its girls volleyball roster, class of 2026, a class her team's age group admits; no other California girls volleyball career of her name among the search's results. Medium confidence: no page names her club beside her school."
     },
     {
+      "playerId": "pf34354ff34",
+      "name": "Indira Maurille",
+      "school": {
+        "name": "Sacred Heart Cathedral Preparatory",
+        "city": "San Francisco",
+        "state": "CA",
+        "team": "sacred-heart-cathedral"
+      },
+      "commitment": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://shcathletics.com/sports/girls-junior-varsity-volleyball/roster/2024",
+          "kind": "other",
+          "quote": "7 Indira Maurille Sophomore Daly City Full Bio Hide/Show Additional Information For Indira Maurille Lib/DS",
+          "statedSchool": "Sacred Heart Cathedral Preparatory",
+          "statedClassYear": 2027,
+          "statedClub": null
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Sacred Heart Cathedral Preparatory's own 2024 JV roster lists Indira Maurille, a sophomore from Daly City (the class of 2027), in her club's city. A school this site covers: her row links its page, though its lists do not name her. Medium confidence: no page names her club beside her school."
+    },
+    {
       "playerId": "pf36688253a",
       "name": "Gabrielle Wu",
       "school": {
@@ -33167,6 +34418,29 @@
       "basis": "Gonzales's volleyball roster on MaxPreps lists her (2023-24 varsity (Fr.); MaxPreps career tsj0rorijdvm6), so her class is 2027; IMUA Volleyball Club's league roster lists a player of her name (2025-26 IMUA 16 Sonia (16s)), a class its age group admits. No other tracked school has a player of the name, on its lists this season or on the past rosters read. Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26), on the owner's request after Mitty's Mia Porcella, and re-read the same day. Medium confidence: no page names her club beside her school. A school this site covers: her row links its page, though its lists this season do not name her."
     },
     {
+      "playerId": "pf5ccc73f11",
+      "name": "Izabella Galeazzi",
+      "school": {
+        "name": "Woodland Christian School",
+        "city": "Woodland",
+        "state": "CA",
+        "team": null
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/woodland/woodland-christian-school/izabella-galeazzi",
+          "kind": "other",
+          "quote": "IZABELLA GALEAZZI '26 RECRUITING PROFILE Woodland Christian School Woodland, CA Women's Volleyball ... Club Dynamix",
+          "statedSchool": "Woodland Christian School",
+          "statedClassYear": 2026,
+          "statedClub": "Dynamix"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club (Dynamix), Woodland Christian School (Woodland) and the class of 2026. Read in a browser."
+    },
+    {
       "playerId": "pf5d840deb6",
       "name": "Kiera Diaz",
       "school": {
@@ -33381,6 +34655,29 @@
         }
       ],
       "basis": "Found 2026-12-14 in the round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings (Bay Area Eagles 17U Mariah, 17s) that had no school (owner's request, after Peni Brown): Bishop O'Dowd High School's 2026-27 varsity girls volleyball roster on MaxPreps lists Abigail Breedlove (Sr., so class of 2027, a class her team's age group admits; MaxPreps career 7d87227otea55); no other player of her name in that window on the rosters of the 631 Northern California and Reno-area schools read for this round, and no other of her name in the MaxPreps search's results for the area. Medium confidence: no page names her club beside her school."
+    },
+    {
+      "playerId": "pf80c93466a",
+      "name": "Jaslynn Lemoge",
+      "school": {
+        "name": "Saint Francis High School",
+        "city": "Mountain View",
+        "state": "CA",
+        "team": "saint-francis"
+      },
+      "commitment": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/mountain-view/saint-francis-high-school/jaslynn-lemoge",
+          "kind": "other",
+          "quote": "Jaslynn Lemoge '28 ... Saint Francis High School (Mountain View) ... Mountain View, CA ... 2025 NorStar Volleyball Club (15-1)",
+          "statedSchool": "Saint Francis High School (Mountain View)",
+          "statedClassYear": 2028,
+          "statedClub": "NorStar Volleyball Club (15-1)"
+        }
+      ],
+      "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): her NCSA profile names her club team (NorStar 15-1 in 2025), Saint Francis High School (Mountain View) and the class of 2028. A school this site covers: her row links its page, though its lists do not name her. Read in a browser."
     },
     {
       "playerId": "pf81c952ea2",

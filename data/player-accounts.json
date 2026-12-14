@@ -20843,6 +20843,27 @@
       ]
     },
     {
+      "playerId": "p221befafde",
+      "name": "Brynnan Icenogle",
+      "accounts": [
+        {
+          "platform": "prepdig",
+          "url": "https://prepdig.com/player/brynn-icenogle/",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2026,
+          "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (NorCal VBC); class of 2026. On the club's league roster (2025-26 NorCal 18-2 Blue). Found by the second web search of the 2026-12-14 round of the top 25 teams of each age group, read in a browser 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p222aaf0195",
       "name": "Olivia Spaulding",
       "accounts": [
@@ -23173,6 +23194,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (14 Black; Absolute 12 Black; Absolute 13 Black; Absolute Volleyball Club); no class year. On Absolute Volleyball Club's league roster (2025-26 Absolute 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p264614eee5",
+      "name": "Livia Kristic",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21610398",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The page names her club (Mountain View Volleyball Club - Girls 16 Red); class of 2028. On the club's league roster (2025-26 MVVC G 16 Red). Found by the second web search of the 2026-12-14 round of the top 25 teams of each age group, read in a browser 2026-12-14."
         }
       ]
     },
@@ -125666,6 +125708,27 @@
           ],
           "classOf": 2029,
           "note": "NCSA volleyball profile naming Santa Cruz High School; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (headless browser, school lists and name lookups) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pd3cb74cdb9",
+      "name": "Lyla Rose",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18834070/Lyla-Rose",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The page names her club (VVA 17-Wiechmann, Valley Volleyball Academy); class of 2027. On the club's league roster (2025-26 VVA 17-Wiechmann). Found by the second web search of the 2026-12-14 round of the top 25 teams of each age group, read in a browser 2026-12-14."
         }
       ]
     },

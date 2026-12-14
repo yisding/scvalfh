@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 229,
-    "clubOnly": 5323,
-    "multiSeason": 1801,
+    "clubOnly": 5322,
+    "multiSeason": 1800,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 33325,
-    "players": 16756,
+    "observations": 33350,
+    "players": 16755,
     "review": 150,
     "stintConflicts": 219,
-    "stints": 19771,
+    "stints": 19769,
     "withCareer": 10720
   },
   "notes": [
@@ -15645,7 +15645,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p0426eee032",
@@ -15683,6 +15683,12 @@
               "name": "Sarah Nugent",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254702/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/nv/reno/galena-grizzlies/athletes/sarah-nugent/?careerid=i4o999ceoko44"
             }
           ],
           "positions": [],
@@ -29249,6 +29255,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21650517"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/dublin/dublin-gaels/athletes/lexi-windsor/?careerid=ad5i0kflk55o8"
             }
           ],
           "positions": [],
@@ -52124,7 +52136,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p0d773327cf",
@@ -52162,6 +52174,12 @@
               "name": "Katie Wilkin",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247368/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/nv/sparks/spanish-springs-cougars/athletes/katie-wilkin/?careerid=g7rnvasoufbbb"
             }
           ],
           "positions": [],
@@ -101582,7 +101600,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p19d55f1721",
@@ -101620,6 +101638,12 @@
               "name": "Liliana Morrison",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254702/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/nv/incline-village/incline-highlanders/athletes/lili-morrison/?careerid=j50bdog1b5faa"
             }
           ],
           "positions": [],
@@ -135053,7 +135077,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p221befafde",
@@ -135091,6 +135115,12 @@
               "name": "Brynnan Icenogle",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254651/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "prepdig",
+              "src": "profile",
+              "url": "https://prepdig.com/player/brynn-icenogle/"
             }
           ],
           "positions": [],
@@ -152963,7 +152993,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p264614eee5",
@@ -153001,6 +153031,12 @@
               "name": "Livia Kristic",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/246373/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21610398"
             }
           ],
           "positions": [],
@@ -272146,7 +272182,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p43d27ecb9e",
@@ -272184,6 +272220,12 @@
               "name": "Madaline Petersen",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247790/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/maddie-petersen/?careerid=bsvljalclqiff"
             }
           ],
           "positions": [],
@@ -278931,7 +278973,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p457b37364e",
@@ -278969,6 +279011,12 @@
               "name": "Ashlee Leung",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/248892/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/lincoln/twelve-bridges-rhinos/athletes/ashlee-leung/?careerid=cjogj9nvf3033"
             }
           ],
           "positions": [],
@@ -322741,7 +322789,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p7cae4f1ee8"
+      ],
       "id": "p50aa6ecc92",
       "identifiers": [
         {
@@ -333534,6 +333584,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25872836"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/ashley-sobajic-nakazawa/?careerid=1g9uts8bdnck4"
             }
           ],
           "positions": [],
@@ -343357,7 +343413,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p55eaebbbd9",
@@ -343395,6 +343451,12 @@
               "name": "Kiana Gonzalez",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/246390/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/folsom/folsom-bulldogs/athletes/kiana-gonzalez-yap/?careerid=9lbqlphdem9m6"
             }
           ],
           "positions": [],
@@ -343502,7 +343564,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p55f269889a",
@@ -343540,6 +343602,12 @@
               "name": "Ariel Kelly",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/246061/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-lorenzo/kipp-king-lions/athletes/ariel-kelly/?careerid=a4rojc069pbqa"
             }
           ],
           "positions": [],
@@ -343993,7 +344061,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p56104e051f",
@@ -344031,6 +344099,12 @@
               "name": "Natasha Marie Lacuzong",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254668/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/natasha-lacuzong/?careerid=6vgjrdh53lno8"
             }
           ],
           "positions": [],
@@ -421402,7 +421476,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p6993a76048",
@@ -421440,6 +421514,12 @@
               "name": "Hannah Johnson",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247855/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/fresno/edison-tigers/athletes/hannah-johnson/?careerid=it6tt3or3ubee"
             }
           ],
           "positions": [],
@@ -496050,55 +496130,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p7cae4f1ee8",
-      "identifiers": [
-        {
-          "club": "imua-volleyball-club",
-          "kind": "club-roster",
-          "name": "katelyngera",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Katelyn Gera",
-      "nameParts": {
-        "first": "Katelyn",
-        "last": "Gera",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Katelyn Gera"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "16",
-          "level": "club",
-          "name": "Katelyn Gera",
-          "observations": [
-            {
-              "jersey": "16",
-              "lastName": "Gera",
-              "name": "Katelyn Gera",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248749/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "imua-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -537686,28 +537717,6 @@
               "lastName": "Kapadia",
               "name": "Hanna Kapadia",
               "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248749/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "imua-volleyball-club"
-        },
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "12",
-          "level": "club",
-          "name": "Hanna Kapadia",
-          "observations": [
-            {
-              "jersey": "12",
-              "lastName": "Kapadia",
-              "name": "Hanna Kapadia",
-              "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/273749/roster"
             }
           ],
@@ -545342,6 +545351,11 @@
               "name": "Lulu Malakhova",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254583/roster"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/pleasanton/amador-valley-dons/athletes/louisa-malakhova/?careerid=99l64lsjaqqj3"
             }
           ],
           "positions": [],
@@ -569455,7 +569469,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p8e723078d1",
@@ -569493,6 +569507,12 @@
               "name": "Kamiyah Johnson",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254603/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/manteca/manteca-buffaloes/athletes/kamiyah-johnson/?careerid=b8s0p68uj2dg0"
             }
           ],
           "positions": [],
@@ -651962,6 +651982,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29255145"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/sacramento/st-francis-troubadours/athletes/alli-macdonald/?careerid=02jg3ihcq8krb"
             }
           ],
           "positions": [],
@@ -660009,7 +660035,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pa6dc6fa945",
@@ -660069,6 +660095,12 @@
               "name": "Isabella Stafford",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/273268/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/grass-valley/bear-river-bruins/athletes/bella-stafford/?careerid=skoi15jo8f8bb"
             }
           ],
           "positions": [],
@@ -720191,7 +720223,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb6a865e3b1",
@@ -720251,6 +720283,12 @@
               "name": "Lyla Alvarado",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/273271/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/elk-grove/pleasant-grove-eagles/athletes/lyla-alvarado/?careerid=876bmk7gj1btd"
             }
           ],
           "positions": [],
@@ -721621,7 +721659,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb704637683",
@@ -721659,6 +721697,12 @@
               "name": "Remy Jordynn Mendoza",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247889/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/remy-mendoza/?careerid=cqdb36a9ssgsc"
             }
           ],
           "positions": [],
@@ -737037,7 +737081,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pbaaaa668f8",
@@ -737075,6 +737119,12 @@
               "name": "Addison McCune",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254632/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/nv/carson-city/carson-senators/athletes/addison-mccune/?careerid=4162ispljufff"
             }
           ],
           "positions": [],
@@ -763768,7 +763818,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc1aa8753ff",
@@ -763806,6 +763856,12 @@
               "name": "Vesteriah Paopao",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/249190/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/vallejo/jesse-m-bethel-jaguars/athletes/riah-paopao/?careerid=bvih8vb68mkdd"
             }
           ],
           "positions": [],
@@ -813323,7 +813379,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pcf4b88f0f2",
@@ -813366,6 +813422,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/19193841"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/lincoln/lincoln-zebras/athletes/hannah-mcginnis/?careerid=9bnn62v8172bb"
             }
           ],
           "positions": [],
@@ -832148,7 +832210,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pd3b8d377ae",
@@ -832186,6 +832248,12 @@
               "name": "Layla Amara Medalle",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/248703/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/woodland/pioneer-patriots/athletes/layla-medalle/?careerid=gs5pg5lflko00"
             }
           ],
           "positions": [],
@@ -832246,7 +832314,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pd3cb74cdb9",
@@ -832284,6 +832352,12 @@
               "name": "Lyla Rose",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/247859/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/18834070/Lyla-Rose"
             }
           ],
           "positions": [],
@@ -877966,7 +878040,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe02d5898d8",
@@ -878004,6 +878078,12 @@
               "name": "Kathryn Yu",
               "src": "club-roster",
               "url": "https://tm2sign.com/api/public/scheduler-teams/254617/roster"
+            },
+            {
+              "classOf": 2026,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/katy-yu/?careerid=0r5c7mme2bqqa"
             }
           ],
           "positions": [],
@@ -908765,6 +908845,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21009261"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/belmont/notre-dame-tigers/athletes/penelope-peixoto/?careerid=8f0meftv1i2j3"
             }
           ],
           "positions": [],
@@ -931233,7 +931319,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pedf0f52e51",
@@ -931276,6 +931362,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29586011"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/templeton/templeton-eagles/athletes/sydney-dowell/?careerid=b4ne95bcq3lk4"
             }
           ],
           "positions": [],
