@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T20:15:44.797Z",
+  "fetchedAt": "2026-12-14T05:17:06.064Z",
   "fixtures": [
     {
       "claims": {
@@ -19100,7 +19100,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T21:07:32",
+              "maxprepsModifiedOn": "2026-12-14T01:29:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19834,7 +19834,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T00:34:51",
+              "maxprepsModifiedOn": "2026-12-13T22:56:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21246,8 +21246,8 @@
             },
             "countsFor": null,
             "dateKey": "2026-12-15",
-            "dateLocal": "2026-12-15T17:00:00",
-            "dateUtc": "2026-12-16T01:00:00Z",
+            "dateLocal": "2026-12-15T16:00:00",
+            "dateUtc": "2026-12-16T00:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -21267,7 +21267,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-19T00:38:19",
+              "maxprepsModifiedOn": "2026-12-14T04:29:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21280,7 +21280,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/the-kings-academy-sunnyvale-ca/gamab9301b6cd?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "King's Academy High School"
             }
           },
           "ref": "b23eb252-0b36-4a44-8843-2f02917a6f94"
@@ -24723,7 +24723,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
+              "goFan": "https://gofan.co/event/7156444?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/fremont-sunnyvale-vs-harbor-santa-cruz/12-19-2026/?c=ca73a181-7339-46ab-a22e-bdeb791dbc4e",
               "nfhsStream": null
             },
@@ -46662,7 +46662,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T10:15:34",
+              "maxprepsModifiedOn": "2026-12-14T01:29:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -64236,7 +64236,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T08:30:37",
+              "maxprepsModifiedOn": "2026-12-14T01:29:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -65041,6 +65041,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Hillsborough",
+              "name": "Crystal Springs Uplands",
+              "result": null,
+              "score": null,
+              "slug": "crystal-springs",
+              "teamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939"
+            },
+            "contestId": "c149ea81-c643-4778-be10-c5f4eaca712d",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-02",
+            "dateLocal": "2027-02-02T16:15:00",
+            "dateUtc": "2027-02-03T00:15:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Palo Alto",
+              "name": "Castilleja",
+              "result": null,
+              "score": null,
+              "slug": "castilleja",
+              "teamId": "65205c0e-02f1-4b46-8b8a-e310b62d1249"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "foothill",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-13T20:59:48",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/castilleja-palo-alto-vs-crystal-springs-uplands-hillsborough/2-2-2027/?c=c149ea81-c643-4778-be10-c5f4eaca712d",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Rich May Field"
+            }
+          },
+          "ref": "c149ea81-c643-4778-be10-c5f4eaca712d"
+        }
+      },
+      "id": "2027-02-02-crystal-springs-at-castilleja",
+      "published": [
+        {
+          "contestId": "c149ea81-c643-4778-be10-c5f4eaca712d"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Cupertino",
               "name": "Cupertino",
               "result": null,
@@ -65332,7 +65398,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T11:03:19",
+              "maxprepsModifiedOn": "2026-12-14T04:59:43",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -66110,7 +66176,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-06T16:26:45",
+              "maxprepsModifiedOn": "2026-12-14T04:29:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -66123,7 +66189,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Saratoga High School"
             }
           },
           "ref": "1364fd28-de3b-46d9-a0b1-2cb586c43c19"
@@ -66853,7 +66919,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T18:29:56",
+              "maxprepsModifiedOn": "2026-12-14T01:29:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -67051,7 +67117,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T19:03:56",
+              "maxprepsModifiedOn": "2026-12-14T04:59:54",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -67381,7 +67447,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T19:03:41",
+              "maxprepsModifiedOn": "2026-12-14T04:29:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
