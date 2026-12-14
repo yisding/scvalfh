@@ -2444,7 +2444,7 @@ players in volleyball without a high school link see if you can find evidence of
 recruiting pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a
 full player record in our data jsons like high school players. If you find links to schools outside of our covered
 high schools display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites
-is a *club person* of `data/players.json` (`lib/players/club-people.ts`; {N_PEOPLE} on the committed copy, both club
+is a *club person* of `data/players.json` (`lib/players/club-people.ts`; 4,303 on the committed copy, both club
 seasons), with an id that never changes, a stint a club season on her club (level `club`) and the class year her own
 pages give. Her recruiting pages are filed under her in `data/player-accounts.json` (round `club`), and what her pages
 say of her (her high school, her commitment) in `data/volleyball/club-people.json`; `pnpm build-players` rebuilds the
@@ -2454,8 +2454,8 @@ school her pages name: a school this site covers links its page, any other is it
 and her pages, as a school roster's. The pages were found by name on SportsRecruits, Hudl and Prep Dig (a Prep Dig page
 only when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming
 no club, gives a class her team admits and places her in the area this site covers as the only page of her name; each
-read twice. {FOUND_README} Where a page tied a roster row to a player on a covered school's lists, the row became a
-club tie of that player in `data/volleyball/clubs.json` instead ({N_TIES} ties). NCSA answers only a browser challenge
+read twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster row to a player on a covered school's lists, the row became a
+club tie of that player in `data/volleyball/clubs.json` instead (70 ties). NCSA answers only a browser challenge
 now and was not read.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one

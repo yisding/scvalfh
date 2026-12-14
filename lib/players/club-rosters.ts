@@ -519,6 +519,9 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   ['Della Daniels', 'Della Daniels-Rienecker'],
   // Saint Francis (Mountain View); MVVC G 15 Red (2025-26); her Hudl profile names Saint Francis and the class of 2029.
   ['Millie Young', 'Kamille Young'],
+  // Saint Francis (Mountain View), class of 2028; Red Rock's 2025-26 roster as Genevieve: her NCSA and Hudl pages, filed
+  // under her on the school's list, spell her Genevieve Casamento, and the Hudl page lists her Red Rock team.
+  ['Vivi Casamento', 'Genevieve Casamento'],
 ];
 
 /** "Delaney Kumer": the roster's two fields as one name. */

@@ -73,6 +73,7 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     // ... save a pair judged one player by name (ONE_PLAYER_NAMES, 2026-12-14), either way round.
     expect(isAnotherFormOf('Della Daniels', 'Della Daniels-Rienecker')).toBe(true);
     expect(isAnotherFormOf('Kamille Young', 'Millie Young')).toBe(true);
+    expect(isAnotherFormOf('Genevieve Casamento', 'Vivi Casamento')).toBe(true);
     expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
     expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (lib/players/nicknames.ts)
     expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
