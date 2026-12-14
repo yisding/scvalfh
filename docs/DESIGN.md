@@ -7092,9 +7092,13 @@ is shown. The rule, in `lib/players/name-parts.ts`:
 
 1. A person's decision (`data/player-identity.json` `names[].parts`) is the name, part for part: for a first name of
    two words ("Mary Kate"), a last name of two no source gives apart, a nickname no source gives.
-   The first is Pacific Grove's Audrey Pin Gamecho (first `Audrey`, middle `Pin`, last `Gamecho`): MaxPreps writes
-   "Audrey Pin (Gamecho)", her Hudl page "Audrey Gamecho" (the owner's word, 2026-12-14: "Gamecho is Audrey Pin's
-   last name. She has other Hudl profiles etc with it. Treat Pin as a middle name").
+   The first are Pacific Grove's sisters Audrey and Eden Pin Gamecho: MaxPreps writes "Audrey Pin (Gamecho)" and
+   "Eden Pin Gamecho", their Hudl pages "Audrey Gamecho" and "Eden Gamecho". Pin and Gamecho are both family names,
+   and which one is legal is not something the site records or guesses (they are minors, and a surname change is
+   their family's business). Of three ways weighed — one last name of two words, Gamecho with Pin kept as another
+   surname, Pin as a middle name — the owner chose the first (2026-12-14): last name `Pin Gamecho` for both, which
+   shows both names, claims neither is the legal one, and reads the sisters alike. Matching is the same whichever:
+   every spelling stays one of their names, and a last name with one of two surnames left out is another form of it.
 2. Otherwise the parts are read off the official spelling (`lib/players/official-name.ts`, unchanged: the fullest
    spelling of the most sources). A nickname the spelling carries in parentheses or quotes is taken out into
    `nickname` ("Elizabeth (Ellie) Suarez" is `Elizabeth` / `Suarez` / `Ellie`, and her name is "Elizabeth Suarez");

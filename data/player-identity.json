@@ -1423,10 +1423,19 @@
       "name": "Audrey Pin (Gamecho)",
       "parts": {
         "first": "Audrey",
-        "middle": "Pin",
-        "last": "Gamecho"
+        "last": "Pin Gamecho"
       },
-      "basis": "MaxPreps' Pacific Grove rosters (soccer varsity and JV, volleyball varsity) write \"Audrey Pin (Gamecho)\", last name \"Pin (Gamecho)\", and its stat sheet \"A. Pin (gamecho)\"; her Hudl page (hudl.com/profile/23622629) is \"Audrey Gamecho\", and her sister's is \"Eden Gamecho\". Gamecho is her last name and Pin her middle name: the owner's word, 2026-12-14 (\"Gamecho is Audrey Pin's last name. She has other Hudl profiles etc with it. Treat Pin as a middle name\")."
+      "basis": "MaxPreps' Pacific Grove rosters (soccer varsity and JV, volleyball varsity) write \"Audrey Pin (Gamecho)\", last name \"Pin (Gamecho)\", and its stat sheet \"A. Pin (gamecho)\"; her Hudl page (hudl.com/profile/23622629) is \"Audrey Gamecho\". Her sister Eden's rosters write \"Eden Pin Gamecho\", last name \"Pin Gamecho\". Pin and Gamecho are both family names, and which is legal is no business of the site's: the last name is both, \"Pin Gamecho\", as for her sister (the owner's decision, 2026-12-14, of three ways weighed: one last name of two words, Gamecho with Pin kept as another surname, or Pin as a middle name)."
+    },
+    {
+      "sport": "soccer",
+      "team": "pacific-grove",
+      "name": "Eden Pin Gamecho",
+      "parts": {
+        "first": "Eden",
+        "last": "Pin Gamecho"
+      },
+      "basis": "MaxPreps' Pacific Grove rosters (soccer varsity and JV, volleyball varsity) write \"Eden Pin Gamecho\", last name \"Pin Gamecho\"; her Hudl page is \"Eden Gamecho\". Her last name is both family names, as for her sister Audrey (the owner's decision, 2026-12-14): set here so no later spelling splits it otherwise."
     }
   ]
 }

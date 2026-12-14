@@ -3988,8 +3988,8 @@ apart (MaxPreps' rosters, a school's list and a club league's roster give names 
 as `lastName`) and the nickname the most sources use, and every spelling a source used stays in `names`
 (misspellings included, as kind `spelling`). Where the rule reads a name wrong, give the parts in
 `data/player-identity.json` `names` (`"parts": { "first", "middle", "last", "nickname" }`, each but `first`
-optional) and run `pnpm build-players`; Audrey Pin Gamecho of Pacific Grove, whom MaxPreps writes "Audrey Pin
-(Gamecho)", is the first. Every page shows the name as 'First Middle "Nickname" Last', in straight quotes:
+optional) and run `pnpm build-players`; the first are Pacific Grove's Audrey and Eden Pin Gamecho, last name
+`Pin Gamecho` for both (MaxPreps writes "Audrey Pin (Gamecho)"). Every page shows the name as 'First Middle "Nickname" Last', in straight quotes:
 the roster lines carry it (`data/<sport>/team-rosters.json` `shownName`), and every page that names a player
 reads it from there (`lib/players/rosters.ts` `shownNameOf`). Joins still go by `name`. The rules are
 `lib/players/name-parts.ts` and `docs/DESIGN.md` §48.
