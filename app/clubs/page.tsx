@@ -11,7 +11,8 @@ import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../components/ui/SectionHeader';
 import { getRosters } from '../../lib/players/rosters';
 import { notFound } from 'next/navigation';
-import { HAS_CLUB_CALENDAR, HAS_RECRUITING, SPORT } from '../../lib/sports/current';
+import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../components/club-season/follow/follow-script';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT } from '../../lib/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club teams';
@@ -84,7 +85,35 @@ export default function ClubsPage() {
       </PageHeader>
       {/* The region switch, as on /leaders: each club region below is one half's. */}
       {view.clubCount > 0 ? <ScopeBar /> : null}
-      {HAS_CLUB_CALENDAR ? (
+      {HAS_CLUB_LEAGUE ? (
+        // Volleyball's (DESIGN §46.5): the way to a team, then a jump to each area, since the list is thirteen phone
+        // screens long. A branch of its own, so every other build renders the very tree it always did.
+        <>
+          <ul className="sx-linkrow">
+            <li>
+              <Link href={FIND_TEAM_PATH} prefetch={false} className="sx-action whitespace-normal">
+                Find a club team
+              </Link>
+            </li>
+            <li>
+              <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
+                Club calendar: when and where NorCal club teams play
+              </Link>
+            </li>
+          </ul>
+          <nav aria-label="Clubs by area" className="sx-print-hide">
+            <ul className="sx-linkrow">
+              {view.regions.map((region) => (
+                <li key={region.id} data-region-scope={region.siteRegion ?? undefined}>
+                  <a href={`#${region.id}`} className="sx-action whitespace-normal">
+                    {region.heading}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </>
+      ) : HAS_CLUB_CALENDAR ? (
         <ul className="sx-linkrow">
           <li>
             <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">

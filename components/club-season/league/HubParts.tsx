@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { YOUR_TEAMS_PATH, type HubLeague } from '../hub-view';
+import { FIND_TEAM_PATH, YOUR_TEAMS_PATH, type HubLeague } from '../hub-view';
 import { buildClubFollowCss } from '../follow/follow-css';
 import { TeamName } from './LeagueParts';
 
@@ -11,9 +11,10 @@ import { TeamName } from './LeagueParts';
  */
 
 /**
- * "Your teams" on the hub: one sentence on how to follow, and, once the stylesheet below has seen a followed team
- * (`html[data-club-follow]`, stamped by the head script before first paint), a link to the page that lists them in its
- * place. Both are in the HTML for everyone and the stylesheet swaps them (it hides `[data-club-empty]` and shows
+ * "Your teams" on the hub (DESIGN §46.1): one sentence on following and a link to the team finder ("Find a club
+ * team", for every reader), and, once the stylesheet below has seen a followed team (`html[data-club-follow]`, stamped
+ * by the head script before first paint), a link to the page that lists them, first in the row, in the sentence's
+ * place. All are in the HTML for everyone and the stylesheet swaps them (it hides `[data-club-empty]` and shows
  * `[data-club-yours]`), so the page is the same for every reader and nothing moves when the list is read. The cards
  * themselves are on that page, not here (DESIGN §41.8). The stamp says only that something is stored: a list of teams
  * the build has no page for shows the link too, and that page says so.
@@ -24,21 +25,52 @@ export function HubYourTeams() {
     <section aria-labelledby="your-teams" className="sx-section">
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <SectionHeader id="your-teams" kicker="Your teams" />
-      <p data-club-empty="" className="sx-empty max-w-prose">
-        Follow a team from its page and it is listed on a page of its own, with its next or most recent day of play
-        when the scores were read. Saved in this browser only; following needs JavaScript.
+      <p data-club-empty="" className="sx-note mt-0 mb-0 max-w-prose">
+        Find your club team and follow it: its results and days of play are then one tap from this page. Saved in this
+        browser only.
       </p>
-      <p hidden data-club-yours="" className="m-0">
-        <Link href={YOUR_TEAMS_PATH} prefetch={false} className="sx-action">
-          Your teams
-        </Link>
-      </p>
+      <ul className="sx-linkrow">
+        <li hidden data-club-yours="">
+          <Link href={YOUR_TEAMS_PATH} prefetch={false} className="sx-action">
+            Your teams
+          </Link>
+        </li>
+        <li>
+          <Link href={FIND_TEAM_PATH} prefetch={false} className="sx-action">
+            Find a club team
+          </Link>
+        </li>
+      </ul>
     </section>
   );
 }
 
-/** One NCVA league: where it stood when read, its next or most recent day, every day with a page, and the top of its standings. */
+/**
+ * One NCVA league: where it stood when read, its next or most recent day, and the top of each age group's standings.
+ * Its days of play follow the age groups (the days to look at are named above them): a list while the league is being
+ * played, one line to open once it is finished (DESIGN §46.2).
+ */
 export function HubLeagueBlock({ league }: { league: HubLeague }) {
+  const dayCount = league.days.length + league.upcoming.length;
+  const days = (
+    <>
+      <ul className="sx-linkrow">
+        {league.days.map((d) => (
+          <li key={d.day}>
+            <Link href={d.href!} prefetch={false} className="sx-action">
+              {d.label}
+            </Link>
+          </li>
+        ))}
+        {league.upcoming.map((d) => (
+          <li key={d.day} className="inline-flex items-center text-cell text-ink-2">
+            {d.label}
+          </li>
+        ))}
+      </ul>
+      {league.emptyNote ? <p className="sx-note max-w-prose">{league.emptyNote}</p> : null}
+    </>
+  );
   return (
     <section aria-labelledby={`league-${league.key}`} className="sx-section" data-league-state={league.state}>
       <SectionHeader id={`league-${league.key}`} kicker={league.title} meta={league.dates ?? undefined} />
@@ -62,27 +94,6 @@ export function HubLeagueBlock({ league }: { league: HubLeague }) {
             </li>
           ))}
         </ul>
-      ) : null}
-
-      {league.days.length + league.upcoming.length > 0 ? (
-        <div className="mt-4">
-          <SectionHeader strip as="h3" kicker="Days of play" meta={plural(league.days.length + league.upcoming.length, 'day')} />
-          <ul className="sx-linkrow">
-            {league.days.map((d) => (
-              <li key={d.day}>
-                <Link href={d.href!} prefetch={false} className="sx-action">
-                  {d.label}
-                </Link>
-              </li>
-            ))}
-            {league.upcoming.map((d) => (
-              <li key={d.day} className="inline-flex items-center text-cell text-ink-2">
-                {d.label}
-              </li>
-            ))}
-          </ul>
-          {league.emptyNote ? <p className="sx-note max-w-prose">{league.emptyNote}</p> : null}
-        </div>
       ) : null}
 
       {league.ageGroups.length > 0 ? (
@@ -112,6 +123,21 @@ export function HubLeagueBlock({ league }: { league: HubLeague }) {
             ))}
           </ul>
         </div>
+      ) : null}
+
+      {dayCount > 0 ? (
+        league.state === 'finished' ? (
+          // A finished league's days are its record, not what a reader came for: one line to open (DESIGN §46.2).
+          <details className="sx-disclosure mt-2">
+            <summary>Days of play: {plural(dayCount, 'day')}</summary>
+            {days}
+          </details>
+        ) : (
+          <div className="mt-4">
+            <SectionHeader strip as="h3" kicker="Days of play" meta={plural(dayCount, 'day')} />
+            {days}
+          </div>
+        )
       ) : null}
     </section>
   );

@@ -86,6 +86,21 @@ export function DayPage({ season, date }: { season: string; date: string }) {
               </ul>
             </nav>
           ) : null}
+          {e.ageGroups.length > 1 ? (
+            // The day is long (the busiest is 535 matches): a way down to each age group's matches on this page (DESIGN §46.4).
+            <nav aria-label={`${e.title}: this day’s matches, by age group`} className="sx-print-hide">
+              <p className="sx-note mt-3 mb-0">On this page:</p>
+              <ul className="sx-linkrow">
+                {e.ageGroups.map((g) => (
+                  <li key={g.key}>
+                    <a href={`#ag-${e.key}-${g.key}`} className="sx-action whitespace-normal">
+                      {g.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           {e.ageGroups.map((g) => (
             <div key={g.key} className="mt-4">
               <SectionHeader strip as="h3" id={`ag-${e.key}-${g.key}`} kicker={g.title} meta={plural(g.count, 'match', 'matches')} action={{ href: g.href, label: 'Every match' }} />

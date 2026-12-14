@@ -24,9 +24,15 @@ export interface ClubEventListProps {
   events: CalendarEventRow[];
   /** The heading level of each event's name: h3 under a month's h2. */
   as?: 'h3' | 'h4';
+  /**
+   * The hub's short entry (DESIGN §46.2): the name, the kind and dates, the date note, where, and the links out, then
+   * "Full details" to the event's entry on /club-calendar, which keeps the league days, who plays, the clubs, the
+   * summary and the pages it was read from.
+   */
+  compact?: boolean;
 }
 
-export function ClubEventList({ events, as: Heading = 'h3' }: ClubEventListProps) {
+export function ClubEventList({ events, as: Heading = 'h3', compact = false }: ClubEventListProps) {
   return (
     <ul className="m-0 list-none p-0">
       {events.map((e) => (
@@ -37,12 +43,14 @@ export function ClubEventList({ events, as: Heading = 'h3' }: ClubEventListProps
             {e.dateTime ? <time dateTime={e.dateTime}>{e.when}</time> : <span>{e.when}</span>}
           </p>
           {e.dateNote ? <p className="m-0 text-cell text-ink-2">{e.dateNote}</p> : null}
-          {e.sessions ? <p className="m-0 text-cell text-ink-2">{e.sessions}</p> : null}
+          {e.sessions && !compact ? <p className="m-0 text-cell text-ink-2">{e.sessions}</p> : null}
           {e.where ? <p className="m-0 text-cell text-ink-2">{e.where}</p> : null}
-          <p className="m-0 text-cell text-ink-2">
-            {e.who} · Run by {e.organizer}
-          </p>
-          {e.host || e.clubs.length > 0 ? (
+          {compact ? null : (
+            <p className="m-0 text-cell text-ink-2">
+              {e.who} · Run by {e.organizer}
+            </p>
+          )}
+          {!compact && (e.host || e.clubs.length > 0) ? (
             <p className="m-0 text-cell text-ink-2">
               {e.host ? (
                 <>
@@ -68,30 +76,65 @@ export function ClubEventList({ events, as: Heading = 'h3' }: ClubEventListProps
               ) : null}
             </p>
           ) : null}
-          {e.summary ? <p className="mt-1 mb-0 max-w-prose text-cell text-ink">{e.summary}</p> : null}
-          <ul className="sx-linkrow">
-            {e.results ? (
+          {e.summary && !compact ? <p className="mt-1 mb-0 max-w-prose text-cell text-ink">{e.summary}</p> : null}
+          {/* Two lists, not one with an optional last item: the full entry's tree, and so every other page that prints
+              it, is what it was before the short form existed. */}
+          {compact ? (
+            <ul className="sx-linkrow">
+              {e.results ? (
+                <li>
+                  <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {e.results.label}
+                    </span>
+                  </Link>
+                </li>
+              ) : null}
+              {e.links.map((l) => (
+                <li key={l.href}>
+                  <ExternalLink href={l.href} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {l.label}
+                    </span>
+                  </ExternalLink>
+                </li>
+              ))}
               <li>
-                <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">
+                <Link href={`/club-calendar#${e.id}`} prefetch={false} className="sx-action whitespace-normal">
                   <span>
                     <span className="sr-only">{e.name}: </span>
-                    {e.results.label}
+                    Full details
                   </span>
                 </Link>
               </li>
-            ) : null}
-            {e.links.map((l) => (
-              <li key={l.href}>
-                <ExternalLink href={l.href} className="sx-action whitespace-normal">
-                  <span>
-                    <span className="sr-only">{e.name}: </span>
-                    {l.label}
-                  </span>
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
-          {e.sources.length > 0 ? (
+            </ul>
+          ) : (
+            <ul className="sx-linkrow">
+              {e.results ? (
+                <li>
+                  <Link href={e.results.href} prefetch={false} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {e.results.label}
+                    </span>
+                  </Link>
+                </li>
+              ) : null}
+              {e.links.map((l) => (
+                <li key={l.href}>
+                  <ExternalLink href={l.href} className="sx-action whitespace-normal">
+                    <span>
+                      <span className="sr-only">{e.name}: </span>
+                      {l.label}
+                    </span>
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          )}
+          {!compact && e.sources.length > 0 ? (
             <p className="m-0 text-cell text-ink-2">
               Also read from:{' '}
               {e.sources.map((s, i) => (

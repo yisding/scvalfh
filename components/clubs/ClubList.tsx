@@ -49,14 +49,14 @@ export function ClubList({ clubs }: ClubListProps) {
               ) : null}
               {' '}
               <span className="block text-cell text-ink">{club.countLine}</span>{' '}
-              {/* Volleyball's: the club's teams in the NCVA league, one line per event, in one fragment with the schools'
-                  line, so an entry with none is the very tree it always was (another build's pages stay byte for byte
-                  what they were). */}
-              {club.league && club.league.length > 0 ? (
+              {/* Volleyball's: the club's teams in the NCVA league, one line per event, in a fragment of its own, so an
+                  entry with none is the very tree it always was (another build's pages stay byte for byte what they
+                  were). */}
+              {club.league ? (
                 <>
-                  {club.schools.length > 0 ? (
-                    <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
-                  ) : null}
+                  {/* No "Schools:" line here (DESIGN §46.5): in a build with the league's teams (`league` is set, though
+                      it may be empty) an entry is found by its name and area, and the schools' names (up to fifteen a club) made the list thirteen phone screens long.
+                      The club's page lists every player with her school. */}
                   {club.league.map((line) => (
                     <Fragment key={line}>
                       {' '}
