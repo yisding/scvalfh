@@ -3,7 +3,7 @@
  * lib/registry/volleyball/pal.ts. Added with the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents at the
  * owner's request (2026-12-13).
  *
- * Sources, all read 2026-12-13:
+ * Sources, read 2026-12-13 unless noted:
  *  - The CCS's League Placement and Classification by Sport 2026-27 ("Updated: 9/29/2026", CCS_ALIGNMENT), girls
  *    volleyball: the Bay (Aragon, Burlingame, Capuchino, Carlmont, Half Moon Bay, Hillsdale, Menlo-Atherton,
  *    Sequoia) and the Ocean (El Camino, Jefferson, Mills, San Mateo, South San Francisco, Terra Nova, Westmoor,
