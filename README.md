@@ -3981,6 +3981,19 @@ rollover**: a season the registry has seen stays in it once `rosters.json` is ov
 gone with the files. It also writes each player's `playerId` into `data/<sport>/rosters-enrichment.json`, beside the
 MaxPreps `athleteId` the record was written against.
 
+**Each player's name is the site's own, part by part (since 2026-12-14).** Every record has `nameParts` — `first`,
+`middle`, `last` and `nickname` — and its `name` is the parts without the nickname. No source's spelling is the
+name: the parts are read off the fullest spelling the most sources agree on, with the last name a source gives
+apart (MaxPreps' rosters, a school's list and a club league's roster give names in parts, kept on each observation
+as `lastName`) and the nickname the most sources use, and every spelling a source used stays in `names`
+(misspellings included, as kind `spelling`). Where the rule reads a name wrong, give the parts in
+`data/player-identity.json` `names` (`"parts": { "first", "middle", "last", "nickname" }`, each but `first`
+optional) and run `pnpm build-players`; Audrey Pin Gamecho of Pacific Grove, whom MaxPreps writes "Audrey Pin
+(Gamecho)", is the first. Every page shows the name as 'First Middle "Nickname" Last', in straight quotes:
+the roster lines carry it (`data/<sport>/team-rosters.json` `shownName`), and every page that names a player
+reads it from there (`lib/players/rosters.ts` `shownNameOf`). Joins still go by `name`. The rules are
+`lib/players/name-parts.ts` and `docs/DESIGN.md` §48.
+
 **An overlay record is about a person, not a MaxPreps row (since 2026-12-05).** A record of
 `data/<sport>/rosters-enrichment.json` joins the row its `athleteId` names while MaxPreps still has that row under
 the record's `fullName`. When it does not (the coach re-entered the roster under new ids, MaxPreps corrected a

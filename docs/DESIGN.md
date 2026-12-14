@@ -7072,3 +7072,54 @@ from 10,925. The other builds' lists are as they were.
   them.
 - **"Add to calendar" and map links.** An event's sites are prose in the calendar file ("San Mateo Event Center,
   Capital Sports Center (McClellan) …"), not places a link could be made from.
+
+## 48. One name for each player, part by part, shown the same everywhere (2026-12-14)
+
+The owner, over one afternoon: "let's display nicknames on all of our rosters. Use the format First MiddleIfAny
+(Nickname) Last"; "If there are multiple nicknames for someone display the one that is used by the most sources";
+"Let's unify the logic across the board so that names show up consistently everywhere"; "don't show misspellings in
+the roster but make sure they're tracked"; "Actually use quotes not parentheses across the board for nicknames"; and
+"we are supposed to have our own authoritative name for each player independent from any source. Ideally we break it
+down into each part of the name including any nicknames."
+
+### 48.1 The name is the site's own, in parts
+
+Every player of `data/players.json` has `nameParts` — `first`, `middle` (or null), `last` (one word or more, or null
+for a one-word name) and `nickname` (or null) — and her `name` is the parts without the nickname. Neither is any
+source's spelling: the sources' spellings are what the parts are read from, and every one stays in `names` /
+`aliases` with its kind (a misspelling is kind `spelling`), so nothing a source said is lost and nothing it got wrong
+is shown. The rule, in `lib/players/name-parts.ts`:
+
+1. A person's decision (`data/player-identity.json` `names[].parts`) is the name, part for part: for a first name of
+   two words ("Mary Kate"), a last name of two no source gives apart, a nickname no source gives.
+   The first is Pacific Grove's Audrey Pin Gamecho (first `Audrey`, middle `Pin`, last `Gamecho`): MaxPreps writes
+   "Audrey Pin (Gamecho)", her Hudl page "Audrey Gamecho" (the owner's word, 2026-12-14: "Gamecho is Audrey Pin's
+   last name. She has other Hudl profiles etc with it. Treat Pin as a middle name").
+2. Otherwise the parts are read off the official spelling (`lib/players/official-name.ts`, unchanged: the fullest
+   spelling of the most sources). A nickname the spelling carries in parentheses or quotes is taken out into
+   `nickname` ("Elizabeth (Ellie) Suarez" is `Elizabeth` / `Suarez` / `Ellie`, and her name is "Elizabeth Suarez");
+   an aside that is no nickname is no part of the name ("Ava Bella (ah-Va) Spencer", a pronunciation). 44 players'
+   names lost such an aside in the first build; the typed spelling is the first of their aliases.
+3. The last name is the one a source gives as a last name — MaxPreps' rosters, a school's list and a club league's
+   roster give names in parts, and each observation now keeps the source's `lastName` — the most observations' where
+   two differ; else the last word with any particle before it ("De La Rosa", "van Eeden"); else the last word.
+   The first word is the first name and the words between are the middle name. 453 last names are of two words or
+   more, nearly all as a source gives them ("Mejia Palacios", "Sanchez Trillas").
+4. The nickname is the one the most sources use: the official spelling's own, and what each spelling the registry
+   files as a nickname adds to the first and middle names ("Sam" in "Sam Alvarado-Castillo"). A source counts once a
+   season; on a tie the official spelling's, then the first. A short form beside a first name that is itself a short
+   form ("Maddy" beside "Maddie") is a spelling, not a nickname.
+
+An observation's `lastName` is left out of what makes two builds' statements the same (`said` in
+`lib/players/registry-build.ts`), so the first build that recorded it moved no player to a new id.
+
+### 48.2 Shown the same everywhere
+
+Every page shows 'First Middle "Nickname" Last' — straight double quotes, never parentheses — and every join still
+goes by `name`. The build writes the shown name onto each roster line (`data/<sport>/team-rosters.json` `shownName`,
+with `firstName` / `lastName` from the parts), and the pages read it from there: the team roster and JV roster
+(`MergedPlayer.shownName`), and through `shownNameOf` (`lib/players/rosters.ts`) the team stat tables, the game box
+scores, the leaderboards, the commitments, a club's player list, a club team's roster and the all-league history
+lines of a tracked school. A name no registry row stands behind (a club league roster's row of no tracked player)
+has any nickname it carries written in quotes (`lib/players/name-display.ts`); parentheses that hold no nickname
+stay as typed.
