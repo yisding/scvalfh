@@ -183,6 +183,16 @@ describe('buildClubPeople', () => {
     // The other team drops its Ann Lee: one identifier of club and name again, and her id with it.
     const back = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(two.people) }));
     expect(back.people.find((p) => !p.stints.every((s) => s.gone))?.id).toBe(ann.id);
+    // A school player's tie cites her row as a namesake appears on another team: she is his, the namesake new.
+    const taken = buildClubPeople(
+      input({
+        copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']]), team('ncva-power-2026', '17s', 3, 'Alpha VBC', [['Ann', 'Lee']])]),
+        previous: registryOf(one.people),
+        ties: [{ playerId: 'p0000000009', name: 'Ann Lee', sources: [{ kind: 'league-roster', url: roster(1) }] }],
+      }),
+    );
+    expect([...taken.absorbed]).toEqual([[ann.id, 'p0000000009']]);
+    expect(taken.people.map((p) => p.id)).not.toContain(ann.id);
   });
 
   it('keeps a curated join when a second player of her name splits her, and a club season no row lists any more, gone', () => {

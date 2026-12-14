@@ -196,7 +196,7 @@ function joinPeople<T>(items: T[], pairs: ReadonlyArray<[number, number]>): T[][
   return [...groups.values()];
 }
 
-/** The classes a person's pages state: the one most give (the latest-read first on a tie), and each other. */
+/** The classes a person's pages state: the one most give (the smaller year on a tie: pages carry no read date), and each other. */
 function classOfPages(stints: readonly Stint[]): { classOf: number | null; conflicts: ClassOfConflict[] } {
   const claims = stints.flatMap((s) => s.observations.flatMap((o) => (o.classOf !== undefined ? [{ s, o }] : [])));
   if (claims.length === 0) return { classOf: null, conflicts: [] };
@@ -295,7 +295,12 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   const claimed = new Set<string>();
   for (const group of people) {
     const identifiers = group.map((d) => d.identifier).sort((a, b) => byText(identifierKey(a), identifierKey(b)));
-    const byIdentifier = identifiers.flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : []));
+    // By identifier only a previous person none of whose rows the copy still lists outside this group: a row of hers
+    // a school tie now cites, or another draft holds, is hers there, and a namesake's new row never takes her id.
+    const mine = new Set(group.flatMap((d) => d.rows.map((r) => rowKey(r.url, r.key))));
+    const byIdentifier = identifiers
+      .flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : []))
+      .filter((p) => rowKeysOf(p).every((k) => mine.has(k) || !listed.has(k)));
     const byRow = group.flatMap((d) => d.rows.flatMap((r) => (prevByRow.has(rowKey(r.url, r.key)) ? [prevByRow.get(rowKey(r.url, r.key))!] : [])));
     const before = [...new Set(byIdentifier.length > 0 ? byIdentifier : byRow)].filter((p) => !taken.has(p.id) && !used.has(p.id));
     before.sort((a, b) => byText(a.id, b.id));
@@ -303,7 +308,9 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
     if (before.length > 0) id = before[0].id;
     else {
       let n = 0;
-      while (taken.has(hashId(identifierKey(identifiers[0]), n)) || used.has(hashId(identifierKey(identifiers[0]), n))) n += 1;
+      // Never an id a previous person holds: hers to keep, or to hand on to the school player who took her rows.
+      const unheld = (x: string) => !taken.has(x) && !used.has(x) && !prevById.has(x);
+      while (!unheld(hashId(identifierKey(identifiers[0]), n))) n += 1;
       id = hashId(identifierKey(identifiers[0]), n);
     }
     used.add(id);
