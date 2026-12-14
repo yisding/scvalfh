@@ -206,7 +206,9 @@ describe('a club team’s roster in the volleyball build', () => {
         } else {
           plainItems += 1;
           // A club person's high school, as her own pages name it (DESIGN §47): a covered school links its page.
-          const school = row.school === null ? '' : ` High school: ${row.school.name}${row.school.place ? ` (${row.school.place})` : ''}`;
+          // Her class with it, where her pages give one: no school roster of this site lists her.
+          const school =
+            row.school === null ? '' : ` High school: ${row.school.name}${row.school.place ? ` (${row.school.place})` : ''}${row.school.classOf !== null ? ` Class of ${row.school.classOf}` : ''}`;
           if (row.school?.href) expect(item, `${p.path} ${row.key}`).toContain(`href="${row.school.href}"`);
           if (lines === '' && row.school?.href == null) expect(item, `${p.path} ${row.key}`).not.toContain('<a ');
           expect(textOf(item), `${p.path} ${row.key}`).toBe(`${number}${row.name}${school}${lines ? ` ${lines}` : ''}`);
@@ -486,7 +488,7 @@ describe('a club team’s roster in the volleyball build', () => {
       expect(rowOf(tracked, first.name).profiles.map((x) => x.url)).not.toContain(url('not_hers'));
     });
 
-    it('gives a club person her school, pages and commitment as the club people’s index files them, and a tracked player none of it', () => {
+    it('gives a club person her school, class, pages and commitment as the club people’s index files them, and a tracked player none of it', () => {
       const { p, events } = sample();
       const [first] = p.team.players;
       const url = 'https://tm2sign.com/api/public/scheduler-teams/1/roster';
@@ -496,16 +498,17 @@ describe('a club team’s roster in the volleyball build', () => {
         notes: [],
         rows: { [url]: { aaaaardvark: 'p0000000001', zedzzyzx: 'p0000000002', [nameKey(first.name)]: 'p0000000003' } },
         people: {
-          p0000000001: { school: ['Mitty', null, null, 'mitty'], commitment: null, accounts: [['hudl', 'https://www.hudl.com/profile/1']] },
-          p0000000002: { school: ['Redwood High School', 'Larkspur', 'CA', null], commitment: 'Example University', accounts: [['prepdig', 'https://prepdig.com/player/zed-zzyzx/'], ['sportsrecruits', 'https://my.sportsrecruits.com/athlete/zed_zzyzx']] },
-          p0000000003: { school: ['Elsewhere High School', null, null, null], commitment: 'Not Hers College', accounts: [['hudl', 'https://www.hudl.com/profile/3']] },
+          p0000000001: { school: ['Mitty', null, null, 'mitty'], commitment: null, classOf: 2028, accounts: [['hudl', 'https://www.hudl.com/profile/1']] },
+          p0000000002: { school: ['Redwood High School', 'Larkspur', 'CA', null], commitment: 'Example University', classOf: null, accounts: [['prepdig', 'https://prepdig.com/player/zed-zzyzx/'], ['sportsrecruits', 'https://my.sportsrecruits.com/athlete/zed_zzyzx']] },
+          p0000000003: { school: ['Elsewhere High School', null, null, null], commitment: 'Not Hers College', classOf: 2027, accounts: [['hudl', 'https://www.hudl.com/profile/3']] },
         },
       });
       const roster = view.seasonRoster(events, made(['Aaa Aardvark', first.name, 'Zed Zzyzx', 'Bea Blank']), empty, index);
       const rowOf = (name: string) => roster.rows.find((x) => x.name === name)!;
-      expect(rowOf('Aaa Aardvark').school).toEqual({ name: 'Archbishop Mitty', href: '/teams/mitty', slug: 'mitty', place: null });
+      // Her class as her pages give it, with the school: no school roster of the site lists her.
+      expect(rowOf('Aaa Aardvark').school).toEqual({ name: 'Archbishop Mitty', href: '/teams/mitty', slug: 'mitty', place: null, classOf: 2028 });
       expect(rowOf('Aaa Aardvark').profiles).toEqual([{ label: 'Hudl profile', url: 'https://www.hudl.com/profile/1' }]);
-      expect(rowOf('Zed Zzyzx').school).toEqual({ name: 'Redwood High School', href: null, slug: null, place: 'Larkspur, CA' });
+      expect(rowOf('Zed Zzyzx').school).toEqual({ name: 'Redwood High School', href: null, slug: null, place: 'Larkspur, CA', classOf: null });
       // In the school rosters' order: SportsRecruits before Prep Dig.
       expect(rowOf('Zed Zzyzx').profiles.map((x) => x.label)).toEqual(['SportsRecruits profile', 'Prep Dig profile']);
       expect(rowOf('Zed Zzyzx').commitment?.college).toEqual({ name: 'Example University', href: null });

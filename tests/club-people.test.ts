@@ -11,12 +11,13 @@ import path from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 
 import { buildClubPeople, citedRows, classesOfDivision, registrySeason, type ClubPeopleInput } from '../lib/players/club-people';
-import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, ClubPlayerRecordSchema } from '../lib/players/club-people-schema';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, ClubPlayerRecordSchema, type ClubPlayerRecord } from '../lib/players/club-people-schema';
 import { buildClubPlayerIndex } from '../lib/players/club-player-index-build';
 import { CLUB_PLAYER_INDEX_PATH, ClubPlayerIndexFileSchema, indexClubPlayers, readClubPlayerIndex } from '../lib/players/club-player-index';
 import { buildRegistry, withoutClubPeople } from '../lib/players/registry-build';
-import { buildSettledRegistry, readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../lib/players/registry-file';
+import { buildSettledRegistry, clubPersonJoins, readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../lib/players/registry-file';
 import { PlayersFileSchema, countPlayers, type PlayersFile } from '../lib/players/registry-schema';
+import { settleClubPersonRecords } from '../scripts/build-players';
 import { REPO } from './helpers';
 
 const roster = (id: number) => `https://tm2sign.com/api/public/scheduler-teams/${id}/roster`;
@@ -226,6 +227,27 @@ describe('buildClubPeople', () => {
     expect(stale.people.find((p) => p.id === ann.id)?.stints.map((s) => [s.team, s.gone ?? false])).toEqual([['beta', false]]);
   });
 
+  it('keeps a join a set-aside record held: the next build still makes her one person', () => {
+    const rows = [team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']]), team('ncva-power-2027', '17s', 2, 'Beta VBC', [['Ann', 'Lee']])];
+    const first = buildClubPeople(input({ copy: copy(rows) }));
+    const alpha = first.people.find((p) => p.stints[0].team === 'alpha')!;
+    const join = [{ url: roster(2), name: 'Ann Lee' }];
+    const joined = buildClubPeople(input({ copy: copy(rows), previous: registryOf(first.people), joins: [{ playerId: alpha.id, rows: join }] }));
+    const [ann] = joined.people;
+    const registry = registryOf(joined.people);
+    const school = (name: string) => ({ name, city: 'San Jose', state: 'CA', team: null });
+    const source = { url: 'https://a.test', kind: 'hudl' as const, quote: 'q', statedSchool: null, statedClassYear: 2028, statedClub: 'Alpha VBC' };
+    const record = (name: string): ClubPlayerRecord => ({ playerId: ann.id, name: 'Ann Lee', school: school(name), commitment: null, confidence: 'high', sources: [source], basis: 'b' });
+    // The second record, the only one holding her join, disagrees on her school: it is set aside, its join is not.
+    const settled = settleClubPersonRecords([record('Lincoln High School'), { ...record('Gunn High School'), alsoOn: join }], [], registry);
+    expect(settled.toMove.map((r) => r.school?.name)).toEqual(['Gunn High School']);
+    const rebuilt = buildClubPeople(input({ copy: copy(rows), previous: registry, joins: clubPersonJoins(settled.players) }));
+    expect(rebuilt.people.map((p) => p.id)).toEqual([ann.id]);
+    expect(rebuilt.people[0].stints.map((s) => s.team)).toEqual(['alpha', 'beta']);
+    // Had the join gone with it, her rows would be two people again.
+    expect(buildClubPeople(input({ copy: copy(rows), previous: registry, joins: clubPersonJoins([record('Lincoln High School')]) })).people).toHaveLength(2);
+  });
+
   it('never mints a school player\'s id, and takes a class year from her own pages', () => {
     const plain = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]) }));
     const id = plain.people[0].id;
@@ -343,6 +365,17 @@ describe('data/volleyball/club-people.json', () => {
     expect(ClubPlayerRecordSchema.safeParse({ ...record, commitment: { college: 'UC Davis', url: 'https://my.sportsrecruits.com/athlete/ann_lee' } }).success).toBe(false); // not a source
     expect(ClubPlayerRecordSchema.safeParse({ ...record, school: { ...record.school, name: 'TBD' } }).success).toBe(false); // a placeholder
     expect(ClubPlayerRecordSchema.safeParse({ ...record, sources: [{ ...record.sources[0], statedSchool: null }] }).success).toBe(false); // no page names it
+    // Her career page on her school's MaxPreps roster (a graduated senior's, owner decision 2026-12-14), and only a career page.
+    const career = 'https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/isabel-qiu/?careerid=0bb00mlqvk1qa';
+    expect(ClubPlayerRecordSchema.safeParse({ ...record, sources: [{ ...record.sources[0], kind: 'maxpreps', url: career }] }).success).toBe(true);
+    expect(ClubPlayerRecordSchema.safeParse({ ...record, sources: [{ ...record.sources[0], kind: 'maxpreps', url: 'https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/volleyball/roster/' }] }).success).toBe(false);
+  });
+
+  it('gives a club person the class her school\'s MaxPreps roster gives her', () => {
+    const registry = readPlayersFile(REPO)!;
+    const byId = new Map(registry.players.map((p) => [p.id, p]));
+    const said = file.players.flatMap((r) => r.sources.filter((x) => x.kind === 'maxpreps' && x.statedClassYear !== null).map((x) => ({ r, year: x.statedClassYear })));
+    for (const { r, year } of said) expect(byId.get(r.playerId)?.classOf, r.name).toBe(year);
   });
 });
 
@@ -404,6 +437,8 @@ describe('the club people\'s index', () => {
       playerId: ann.id,
       school: { name: 'Lincoln High School', city: 'San Jose', state: 'CA', team: null },
       commitment: null,
+      // Her class is the registry's (data/players.json `classOf`), which this registry was built without her pages for.
+      classOf: null,
       accounts: [{ platform: 'hudl', url: 'https://www.hudl.com/profile/1' }],
     });
     // Bo has nothing to show: not in the file, and her row is her name and number alone.

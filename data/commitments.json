@@ -6013,9 +6013,17 @@
           "statedSchool": "Carmel",
           "statedClassYear": null,
           "sourceDate": "2026-11-12"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/madison_willoughby5",
+          "kind": "sportsrecruits",
+          "quote": "Academy Volleyball Club (Girls) / Carmel High School / 2027 / Committed to Bates College",
+          "statedSchool": "Carmel High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "The Monterey Herald of 2026-11-12 ('Carmel's Willoughby commits to Bates College for volleyball'): its public summary under the headline names Carmel's middle blocker and Bates College. The article body is subscribers' text and is not quoted. Row: Carmel varsity, grade 12."
+      "basis": "The Monterey Herald of 2026-11-12 ('Carmel's Willoughby commits to Bates College for volleyball'): its public summary under the headline names Carmel's middle blocker and Bates College. The article body is subscribers' text and is not quoted. Row: Carmel varsity, grade 12. Her own SportsRecruits page says the same (Committed to Bates College); added 2026-12-14."
     },
     {
       "playerId": "p444579d4bb",

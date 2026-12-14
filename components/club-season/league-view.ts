@@ -684,6 +684,11 @@ export interface TeamRowSchoolView {
   slug: string | null;
   /** 'Pleasanton, CA', as her pages give it, for a school this site does not cover; null where they give none, and for a covered one. */
   place: string | null;
+  /**
+   * Her class (graduation year) as her pages give it, null where they give none: shown with the school, since no
+   * school roster of this site lists her to give her grade (the owner's ask of 2026-12-14).
+   */
+  classOf: number | null;
 }
 
 /** A team's roster for its season page (DESIGN §43). */
@@ -982,9 +987,10 @@ export function seasonRoster(
 function pageSchool(person: ClubPersonView | null): TeamRowSchoolView | null {
   const school = person?.school ?? null;
   if (school === null) return null;
-  if (school.team !== null) return { name: schoolName(school.team), href: `/teams/${school.team}`, slug: school.team, place: null };
+  const classOf = person?.classOf ?? null;
+  if (school.team !== null) return { name: schoolName(school.team), href: `/teams/${school.team}`, slug: school.team, place: null, classOf };
   const place = [school.city, school.state].filter((x) => x !== null).join(', ');
-  return { name: school.name, href: null, slug: null, place: place === '' ? null : place };
+  return { name: school.name, href: null, slug: null, place: place === '' ? null : place, classOf };
 }
 
 /** The players a team season page lists, by its address. */

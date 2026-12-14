@@ -56,8 +56,8 @@
  * players born on or after July 1 of Y-A-1, and a player not playing up was born before July 1 of Y-A.
  * California's school-entry cutoff is September 1, so those players are in the classes of Y-A+17 (born July
  * or August of Y-A-1) and Y-A+18: a 16s team of the 2026 league is the classes of 2027 and 2028. A player
- * playing up (a younger player on an older team) is in a later class, which the comparison does not admit while
- * the age group's own classes are in high school. The 2026 league's 18s (classes 2025 and 2026) have graduated, so a
+ * playing up (a younger player on an older team) is in a later class, which the comparison admits up to two classes
+ * after the youngest of `classYears` (lib/players/club-rosters.ts; owner's decision, 2026-12-14). The 2026 league's 18s (classes 2025 and 2026) have graduated, so a
  * player of theirs still in high school is one who played up: they are read for their pages and compared on the two
  * classes after theirs, 2027 and 2028 (owner's decision, 2026-12-13: 19 such players found on this season's or last
  * season's high school rosters, the classes of 2027 and 2028; `comparedClassYears`). The 2027 league's 13s (2031 and
@@ -371,7 +371,7 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     season: SEASON,
     notes: [
       'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.',
-      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is not matched, except on a team whose own classes have all graduated, which is compared on the two classes after them (below).',
+      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), and a player playing up on an older team is matched up to two classes after them (lib/players/club-rosters.ts, since 2026-12-14); a team whose own classes have all graduated is compared on the two classes after them (below).',
       'Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team\'s page; never compared). Not kept: staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams\' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).',
       ...withCarryNote(notes, carried.note),
     ],

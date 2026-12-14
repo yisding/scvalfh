@@ -74,6 +74,9 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Della Daniels', 'Della Daniels-Rienecker')).toBe(true);
     expect(isAnotherFormOf('Kamille Young', 'Millie Young')).toBe(true);
     expect(isAnotherFormOf('Genevieve Casamento', 'Vivi Casamento')).toBe(true);
+    expect(isAnotherFormOf('Luella Larochelle-Tran', 'Luella LaRochelle')).toBe(true); // the owner's word, 2026-12-14
+    expect(isAnotherFormOf('Catarina Brione', 'Catarina Brione de Oliveira')).toBe(true);
+    expect(isAnotherFormOf('Luella Larochelle-Smith', 'Luella LaRochelle')).toBe(false); // the pair, not the shape
     expect(isAnotherFormOf('Della Daniels', 'Della Smith-Rienecker')).toBe(false);
     expect(isAnotherFormOf('Catie Hubbard', 'Catherine Hubbard')).toBe(true); // a short form (lib/players/nicknames.ts)
     expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
@@ -538,12 +541,22 @@ describe('the league-roster rule, as the other sports use it', () => {
     expect(comparedClassYears(13, 2027, season)).toEqual([]);
   });
 
-  it('compares a TM2Sign row on its age group\'s classes, in the class-year tier, and never a player playing up', () => {
-    const file = withTeams([tm2(1, 'ncva-power-2026', 'Near Club', [2027, 2028], [['Ann', 'Lee'], ['Bea', 'Ray']])]);
+  it('compares a TM2Sign row on its age group\'s classes, in the class-year tier, and a player playing up two classes at most', () => {
+    const names: Array<[string, string]> = [['Ann', 'Lee'], ['Bea', 'Ray'], ['Cy', 'Day'], ['Di', 'Fox'], ['Eve', 'Kim']];
+    const file = withTeams([tm2(1, 'ncva-power-2026', 'Near Club', [2027, 2028], names)]);
     expect(rosterSource(file.teams[0])).toBe('tm2');
     expect(teamTier(file.teams[0])).toBe('class-year');
     expect(clubKey(file.teams[0])).toBe('tm2-Near Club');
-    expect(outcomes(file, [row('Ann Lee', 2028), row('Bea Ray', 2029)])).toEqual(['Ann Lee: match (new) near', 'Bea Ray: class-year-differs near']);
+    // The 2026 league's 16s are the classes of 2027 and 2028; a player of 2029 or 2030 played up on it (owner's
+    // decision, 2026-12-14: Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 17s). Three classes
+    // younger is no player of the team's, and an older one never played down.
+    expect(outcomes(file, [row('Ann Lee', 2028), row('Bea Ray', 2029), row('Cy Day', 2030), row('Di Fox', 2031), row('Eve Kim', 2026)])).toEqual([
+      'Ann Lee: match (new) near',
+      'Bea Ray: match (new) near',
+      'Cy Day: match (new) near',
+      'Di Fox: class-year-differs near',
+      'Eve Kim: class-year-differs near',
+    ]);
   });
 
   it('matches a player on the latest club season\'s roster when an older season lists her at another club', () => {

@@ -2457,6 +2457,19 @@ no club, gives a class her team admits and places her in the area this site cove
 read twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster row to a player on a covered school's lists, the row became a
 club tie of that player in `data/volleyball/clubs.json` instead (70 ties). NCSA answers only a browser challenge
 now and was not read.
+Follow-ups the same day, on the owner's reports of players left unlinked (Pearl Chertock, Evonne Hsieh, Samira
+Zamora Espinoza, Isabel Qiu, Mia Porcella, Ella Biagi, Alessandra Christine Sioco, Luella Larochelle-Tran, Jac
+Greenfield): Prep Dig's school team pages were read for the players they list (a page's address need not be her name:
+`pearl-chertok`, `kennedy-whyte-2`), and Hudl's search was read again keeping a name with a middle name or one letter
+off; 49 more pages and 17 more schools. The covered schools' past MaxPreps volleyball rosters (freshman, JV and varsity,
+2023-24 to 2025-26) were read, since the league-roster comparison reads only this season's lists: a club person the
+past rosters name at one covered school, under one career, with a class her team admits, has that school with her
+career page as its source (`maxpreps` in `club-people.json`, whose class is a class year of hers; 175 schools, and 56
+records gained the class), and where the school player is in the registry (a senior of 2025-26 on a stat sheet) the
+row became her club tie (66 ties). A tie now also cites her older row at the same club, which the comparison sets
+aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a hyphenated surname's first half, a
+surname with its particle, a renamed MaxPreps career). A page or roster whose class disagrees with her own page's is
+left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon Bay's Sophia Serrano is SF Elite's).
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
@@ -3640,11 +3653,15 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   (event 2585, the 2026-27 season, from January 2027; 81 of its 600 teams had posted a roster
   by 2026-12-12, up from 42 of 594 on 2026-11-27, and three more are carried forward, above). A roster gives a name and a jersey only (the jersey is kept since 2026-12-13, for the team's page; never compared), so a team carries the classes its age group admits
   (`classYears`: USA Volleyball's July 1 age definition and California's September 1 school cutoff make a 16s team of
-  the 2026 league the classes of 2027 and 2028), and a row is compared on those; a player playing up on an older team
-  is not matched, except on the 2026 league's 18s: their own classes (2025 and 2026) have graduated, so a player of
-  theirs still in high school played up, and they are compared on the classes of 2027 and 2028 (owner's decision,
-  2026-12-13: 17 varsity rows newly match, at Panda 18-1, ENCORE 18 Navy, Academy West 18 HP-1, Tropical Touch's 18s
-  and others, and 2 more under another form of the name). Where both leagues list a player at different clubs, the 2027 league's club is the one compared
+  the 2026 league the classes of 2027 and 2028), and a row is compared on those. The 2026 league's 18s are compared on
+  the classes of 2027 and 2028: their own classes (2025 and 2026) have graduated, so a player of theirs still in high
+  school played up (owner's decision, 2026-12-13: 17 varsity rows newly match, at Panda 18-1, ENCORE 18 Navy, Academy
+  West 18 HP-1, Tropical Touch's 18s and others, and 2 more under another form of the name). Any team also admits a
+  player playing up on it, up to two classes younger than its age group's youngest (`classesOfDivision`, the window
+  club people are read by), never an older one (owner's decision, 2026-12-14, after Washington's Samira Zamora
+  Espinoza, the class of 2028 on SF Tremors' 2025-26 17s, was reported as a class year that differs: 36 more rows
+  matched; with 8 earlier matches, 39 were tied that day, and 5 whose 2027-league rosters were empty when re-read are
+  left until they post again). Where both leagues list a player at different clubs, the 2027 league's club is the one compared
   (`clubSeason`). 63 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
   NCVC (Grass Valley) is not Morgan Hill's North Coast. AES (Advanced Event Systems), which also holds NorCal teams'
   rosters at national events, disallows this crawler by name in its robots.txt and was not read.
