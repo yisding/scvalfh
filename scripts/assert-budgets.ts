@@ -22,10 +22,10 @@
  * | first-load JS of `/`, `/schedule/<league>`, `/teams`, `/teams/<slug>`, `/standings/<league>`, `/leaders` | ≤ baseline + 24 KB |
  * | first-load JS of `/schedule` (DESIGN §40)                      | ≤ baseline `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
  * | first-load JS of `/club-season` (the volleyball build, DESIGN §40)                | ≤ baseline `standings` + 24 KB |
- * | `/standings` (overview) HTML gzip                              | ≤ 1.2 × baseline `standings`       |
+ * | `/standings` (overview) HTML gzip                              | ≤ 1.5 × baseline `standings` (volleyball 1.8 ×) |
  * | each `/standings/<league>` HTML gzip                           | ≤ 1.8 × baseline `standings`       |
  * | each `/schedule/<league>` HTML gzip                            | ≤ 2.0 × baseline `schedule`        |
- * | `/schedule` (index) HTML gzip                                  | ≤ 0.6 × baseline `schedule`        |
+ * | `/schedule` (index) HTML gzip                                  | ≤ 0.8 × baseline `schedule` (volleyball 0.9 ×) |
  * | `/teams` HTML gzip                                             | ≤ 5.6 × baseline `teams`           |
  * | `/playoffs` HTML gzip                                          | ≤ 5.1 × baseline `playoffs`        |
  * | each `/teams/<slug>` HTML gzip (Roster + Player stats sections)  | ≤ 6.0 × baseline `teams`           |
@@ -37,13 +37,14 @@
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
- * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.2 × baseline `schedule` |
+ * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
- * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.2 ×, 0.4 × baseline `schedule` |
- * | `/recruiting` HTML gzip (volleyball, DESIGN §17.4)             | ≤ 1.7 × baseline `schedule`        |
- * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
- * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 2500 KB               |
- * | Worker gzip, the other sports' builds                          | reported only, no line yet         |
+ * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.3 ×, 0.4 × baseline `schedule` |
+ * | `/recruiting` HTML gzip (volleyball, DESIGN §17.4)             | ≤ 2.8 × baseline `schedule`        |
+ * | Worker gzip (`build:cloudflare`), field hockey and soccer       | ≤ baseline + 1900 KB               |
+ * | Worker gzip, the basketball build                              | ≤ baseline + 2300 KB               |
+ * | Worker gzip, the volleyball build                              | ≤ baseline + 2500 KB               |
+ * | Worker gzip, the VAL's soccer build                            | ≤ baseline + 800 KB                |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
  * build crossed nine lines of this table (the Worker among them) and came within 1 % of a tenth
@@ -147,7 +148,7 @@ import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pip
 import { HOME_IS_SCORES } from '../lib/home';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_FIELD_HOCKEY, IS_VOLLEYBALL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, SPORT_ID, bySport } from '../lib/sports/current';
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';
 const VINEXT_PRERENDER = 'dist/server/vinext-prerender.json';
@@ -235,7 +236,12 @@ if (!workerOnly) {
   check('/ RSC gzip', gz(file('index.rsc')), 4.4 * baseline.index.rscGzip, '4.4 × index');
   // 1.2 × since 2026-10-06 (it was 1.0 ×): the overview holds both regions' nine tables, 34,040 B
   // (22,643 before), 86 % of 39,754 B.
-  check('/standings HTML gzip', gz(file('standings.html')), 1.2 * baseline.standings.htmlGzip, '1.2 × standings');
+  // 2026-12-14, by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal) on the heavier of each sport's
+  // `next build` and Worker prerender (the Worker's, 2 to 5 % over, in every case), all at one instant: 1.5 × (it was
+  // 1.2 ×) for every build but volleyball's, from basketball's 41,656 B (field hockey 40,213 B, both over the old
+  // 39,754 B line); 1.8 × for volleyball's ten leagues, 51,849 B (48.6 KB on Next).
+  const STANDINGS = bySport({ 'field-hockey': 1.5, soccer: 1.5, basketball: 1.5, volleyball: 1.8, 'val-soccer': 1.5 });
+  check('/standings HTML gzip', gz(file('standings.html')), STANDINGS * baseline.standings.htmlGzip, `${STANDINGS.toFixed(1)} × standings`);
   // 1.8 × since 2026-10-06 (it was 1.25 ×): North County's three divisions (19 teams, one table each)
   // make the largest league page, 50,431 B, 85 % of 59,630 B. SCVAL is next at 43,365 B (39,466 on
   // the five-league tree), then City at 38,571 B.
@@ -251,7 +257,10 @@ if (!workerOnly) {
   // 0.6 × since 2026-10-06 (it was 0.5 ×): Recent and Next per region, 62,263 B (38,622 before),
   // 86 % of 72,266 B. In a build whose home is the club season it also carries the first-visit "Find your team"
   // block and its search index, which move with the score view (DESIGN §40).
-  check('/schedule HTML gzip', gz(file('schedule.html')), 0.6 * baseline.schedule.htmlGzip, '0.6 × schedule');
+  // 2026-12-14, by the same rule on the same builds: 0.8 × (it was 0.6 ×) for every build but volleyball's, from
+  // basketball's 84,241 B (79.2 KB on Next; soccer 73,837 B, field hockey 62.7 KB); 0.9 × for volleyball's, 92,275 B.
+  const SCHEDULE = bySport({ 'field-hockey': 0.8, soccer: 0.8, basketball: 0.8, volleyball: 0.9, 'val-soccer': 0.8 });
+  check('/schedule HTML gzip', gz(file('schedule.html')), SCHEDULE * baseline.schedule.htmlGzip, `${SCHEDULE.toFixed(1)} × schedule`);
   // 49 teams on 2026-10-04: 27,546 B (2.85 ×, 95 % of the line), from 25,316 B for the 43 teams
   // of the four-league tree built the same day.
   // 5.2 × since 2026-10-06 (it was 3.0 ×): 99 teams in two region lists, 44,318 B (4.58 ×; the
@@ -386,7 +395,9 @@ if (!workerOnly) {
       // The second review put the season in every follow value and added the stale line's rules (DESIGN §41.8): about
       // 49,300 B expected, not yet built.
       ['/club-season/your-teams', /^club-season\/your-teams\.html$/, 0.5],
-      ['/clubs/<club>/<season>/<team>', /^clubs\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.2],
+      // 0.3 × since 2026-12-14 (it was 0.2 ×), by the rule: the largest, academy-volleyball's 2025-26 g17acdvp1nc,
+      // 28,432 B on the Worker (26.0 KB on Next), over the old 24,089 B line.
+      ['/clubs/<club>/<season>/<team>', /^clubs\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.3],
     ] as const) {
       const pages = all.filter((f) => pattern.test(f));
       if (pages.length === 0) {
@@ -408,11 +419,13 @@ if (!workerOnly) {
   // from January, so these are the lines that will move first.
   if (HAS_CLUB_TEAM_GROUPS) {
     const sched = baseline.schedule.htmlGzip;
-    check('/clubs HTML gzip', gz(file('clubs.html')), 0.2 * sched, '0.2 × schedule');
+    // 0.3 × since 2026-12-14 (it was 0.2 ×), by the rule: 24,776 B on the Worker (22.6 KB on Next), over the old line.
+    check('/clubs HTML gzip', gz(file('clubs.html')), 0.3 * sched, '0.3 × schedule');
     // /recruiting, which has a row per tied player and, since item 7 (DESIGN §17.4), a team link on 502 of its 828 rows: it had
     // no line. §24.6's rule on 2026-12-12 at level 9: 151,595 B before item 7, 172,265 B after (1.43 × schedule's 120,444 B);
     // measured × 1.12 / baseline, rounded up to one decimal, is 1.7 × (204,755 B; 84%).
-    check('/recruiting HTML gzip', gz(file('recruiting.html')), 1.7 * sched, '1.7 × schedule');
+    // 2.8 × since 2026-12-14 (it was 1.7 ×), by the rule: 298,831 B on the Worker (285.4 KB on Next): the ties grew.
+    check('/recruiting HTML gzip', gz(file('recruiting.html')), 2.8 * sched, '2.8 × schedule');
     const dir = path.join(APP, 'clubs');
     const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
     if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run ${BUILD_COMMAND} first`);
@@ -598,16 +611,13 @@ if (existsSync(WORKER_BUNDLE)) {
     // limits/, read 2026-10-06) is 64 MiB UNCOMPRESSED on both the Free and the Paid plan, and the
     // page says there is no compressed size limit (gzip is shown for reference only), so this line is
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
-    if (IS_VOLLEYBALL) {
-      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 2500 * KB, 'baseline + 2500 KB, volleyball');
-    } else if (IS_FIELD_HOCKEY) {
-      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
-    } else {
-      // The other sports' Workers have no line of their own: ci weighed only field hockey's (the cloudflare job) and
-      // volleyball's, and these are reported so a line can be set from them. Basketball's was 3,271.9 KB on 2026-12-14,
-      // 99.4 % of field hockey's line, so that line would not fit it.
-      rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no line for this sport: reported only)`);
-    }
+    //
+    // Soccer's, basketball's and the VAL's Workers have lines since 2026-12-14, when ci began building them (it had
+    // weighed only field hockey's and volleyball's), each by the same rule (the measured bytes plus about 10 %, rounded
+    // up to 100 KB over the baseline's 1,392.2 KB), measured that day: soccer 2,951.6 KB → + 1900 KB (89.6 % used),
+    // basketball 3,271.9 KB → + 2300 KB (88.6 %), the VAL's 1,972.1 KB → + 800 KB (90.0 %).
+    const allowance = bySport({ 'field-hockey': 1900, soccer: 1900, basketball: 2300, volleyball: 2500, 'val-soccer': 800 });
+    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + allowance * KB, `baseline + ${allowance} KB, ${SPORT_ID}`);
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

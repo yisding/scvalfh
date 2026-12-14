@@ -3219,7 +3219,7 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
   clinics and private lessons, which are not teams.
 - **No budget for `/clubs`.** The page-weight budgets (§15.10) do not cover every index page
   (`/about` and `/history/2025-26` have none), and `main` has no `/clubs` baseline to measure
-  against. The volleyball build has lines for `/clubs` and its largest club page since 2026-12-12 (§17.7), and for `/recruiting` since item 7 (1.7 × `schedule`, 204,755 B against 172,265 B measured, by §24.6's rule), where the
+  against. The volleyball build has lines for `/clubs` and its largest club page since 2026-12-12 (§17.7), and for `/recruiting` since item 7 (1.7 × `schedule`, 204,755 B against 172,265 B measured, by §24.6's rule; 2.8 × since 2026-12-14, against 298,831 B on the Worker), where the
   league's teams make the pages grow with a file; the other builds still have none.
 
 ### 17.7 The club page in the club season (volleyball, 2026-12-12)
