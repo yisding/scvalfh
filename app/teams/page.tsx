@@ -13,7 +13,8 @@ import SectionHeader from '../../components/ui/SectionHeader';
 import TeamMonogram from '../../components/ui/TeamMonogram';
 import { getCounts, getFetchedAt, getTeamSearchIndex } from '../../lib/data';
 import { recordString } from '../../lib/format';
-import { HAS_RECRUITING, SPORT_AUDIENCE } from '../../lib/sports/current';
+import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../components/club-season/follow/follow-script';
+import { HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT_AUDIENCE } from '../../lib/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Teams';
@@ -59,7 +60,21 @@ export default function TeamsPage() {
 
   return (
     <div className="pb-section-lg" data-teams-page="">
-      <PageHeader title="Teams" />
+      {HAS_CLUB_LEAGUE ? (
+        // Volleyball's (DESIGN §46.1): this page and the header's search hold the high school teams; a reader after a
+        // club team is one link from its finder. A branch of its own, so the other builds' tree is what it was.
+        <PageHeader title="Teams" meta="High school teams">
+          <ul className="sx-linkrow">
+            <li>
+              <Link href={FIND_TEAM_PATH} prefetch={false} className="sx-action whitespace-normal">
+                Looking for a club team? Find a club team
+              </Link>
+            </li>
+          </ul>
+        </PageHeader>
+      ) : (
+        <PageHeader title="Teams" />
+      )}
 
       {/* Client-rendered on the server too, so its field is in the first paint whenever JS runs
           (`html[data-js]` is stamped before paint); without JS it is not painted. */}

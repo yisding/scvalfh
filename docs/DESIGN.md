@@ -5867,7 +5867,7 @@ volleyball build", "The home page and the high school season"). This section is 
 - **The h1** stays visually hidden and starts with the site name ("<site>, club season 2026-27"), as on every score
   page. The hub has no date bar, so its visible title is the lit "Club season" header item (the More cell on a phone)
   and its first section head.
-- **The outline**, in source order: h2 "High school season", then h2 "Season calendar" (an "Under way" strip and one
+- **The outline** (as first built; the order and the calendar's short entries are §46.2's since 2026-12-13), in source order: h2 "High school season", then h2 "Season calendar" (an "Under way" strip and one
   h3 strip per month, each event an h4 with its `id`, so `/#ncva-power-league-2027` works as on /club-calendar), then
   h2 "Local clubs" (an h3 per area, each club a link to `/clubs/<slug>`). No level is skipped.
 - **The first block**, "High school season" (meta: the school season's name), links to the final scores
@@ -6325,7 +6325,8 @@ count."
 The plan: "the league's standings, its next day of play and last season's final standings join it with the pages"
 (item 5b); "Every page says 'Scores as of …' … A 'Live' mark only on a tournament's pages".
 
-- **Order.** High school season, "Your teams" (§41.8), one block per league, the season calendar, the local clubs; the
+- **Order.** (Since 2026-12-13 a league of another season than the page's sits below the calendar, and a finished
+  league's days of play are one line to open: §46.2.) High school season, "Your teams" (§41.8), one block per league, the season calendar, the local clubs; the
   league blocks sit above the season calendar because the league's days are the nearest dates on the page.
 - **A block** holds: the league's name and its first and last day; the stamp; when the league is of another season than
   the page's (the page is headed "club season 2026-27"; the 2025-26 block is last season's), a sentence saying so; one
@@ -6373,7 +6374,7 @@ The plan: "the league's standings, its next day of play and last season's final 
 - **The finished league's record** is the 2026 Power League's final standings per age group: the top three lines, and
   the age group's page for the rest. "Last season's final standings" is this block while the archive is the only
   league in the registry; a second league joins as a second block.
-- **Your teams, on the hub, is a sentence and a link.** The first version put a hidden card for each of the 422 teams on
+- **Your teams, on the hub, is a sentence and a link.** (Since 2026-12-13 also "Find a club team", for every reader: §46.1.) The first version put a hidden card for each of the 422 teams on
   the hub: `/` HTML 56.8 KB gzip against 5a's 21.0 (58,158 B; 718,913 B raw, the cards 186,463 B and the reveal stylesheet
   25,961 B, the one the followed teams' page then carried,
   and the cards again in the RSC payload, 32.7 KB against 11.9). The reviewer's decision, recorded as a departure for the
@@ -6987,3 +6988,87 @@ What was found and added (722 players):
 - **A club page's** section is now "Recent results" (§44.3; the anchor stays `#last-season`): the archive holds two
   Cal Cups, and each team with a roster links "Roster".
 - **The hub's** "How these results were gathered" and **/about**'s club paragraphs say which players are listed.
+
+## 46. The club pages read on a phone (volleyball, 2026-12-13)
+
+The owner walked the club pages on a phone as a parent would and asked for them to be easier to use: a parent could
+not get to their own team quickly, and each page read as a full record rather than an answer. This section is that
+pass. It changes layout, order and wording; no number, source or rule of §40 to §44 changes, and every sentence about
+time is still about the read (§41.9). The other builds' pages are unchanged: every difference sits in a branch on
+`HAS_CLUB_LEAGUE` or in a module only the volleyball build renders.
+
+### 46.1 Finding a team
+
+- **A finder for club teams** on `/club-season/your-teams`, under "Teams you follow": h2 "Find a team" (`#find`), a
+  search field over every team with a page (422 on the 2025-26 file) by team name, club and age group ("Vision 15").
+  Every word of the query has to begin a word of the name or the facts line, so "15" is the 15s and not a team
+  numbered 115; accents and punctuation are read as typed without them (`matchTeams`, pure,
+  tests/ui/club-friendly.test.ts). At most 20 results are drawn; a wider match says how many there are and asks for
+  the club or the age.
+- **It adds no data to any page.** The page already ships a hidden card per team (§41.8); the finder reads the cards
+  from the page at the first keystroke (the name, the address, the facts line, now marked `data-club-facts`, and the
+  follow entries), as `PruneFollows` reads them. Each result links the team's page and carries the Follow control, so
+  a reader follows from the result; the page's stylesheet then shows the team's card above with no reload.
+  `FindClubTeam` is a client module of that route alone, imported in a branch folded on `process.env.SCVAL_SPORT`,
+  and the whole finder is `sx-js-only`: with no JavaScript the page says, as before, to follow a team from its page.
+- **Where a reader meets it.** The hub's "Your teams" block is now one sentence and a link row: "Your teams" (hidden
+  until a team is followed, first in the row) and "Find a club team", for every reader. `/clubs` leads its link row
+  with "Find a club team". `/teams`, where the header's search lands and which holds the high school teams only, says
+  "High school teams" under its title and links "Looking for a club team? Find a club team".
+- **Not built: club teams in the header's search.** The header's field is a form to `/teams?q=`, whose finder filters
+  that page's own list and whose client chunk sits within bytes of its budget (§24.6); club teams there would mean a
+  second index on every page of every build. The link from `/teams` is the bridge.
+
+### 46.2 The hub leads with what is coming
+
+- **Order**: High school season (still first, §40.2), Your teams, a block per league of the page's own season, the
+  season calendar, a block per league of another season, the local clubs. Until 2026-27's file lands, the only league
+  is last season's, so the calendar now starts on the first phone screen; before this it began about three screens
+  down, under last season's 20 days of play. A league of the page's season keeps its place above the calendar
+  (§41.9: its days are the nearest dates on the page).
+- **A league block** names the days to look at, then the age groups, then its days of play. A finished league's days
+  are one line to open ("Days of play: 20 days", a `<details>`), since they are its record and not what a reader came
+  for; a league being played lists them under an h3 as before. The sentence for a league of another season is "These
+  are the 2025-26 season’s results, not the 2026-27 season’s."
+- **A calendar entry on the hub is short**: the name, the kind and dates, the date note, where, and the links out,
+  then "Full details" to its entry on `/club-calendar` (`ClubEventList`'s `compact`). The league days, who plays, who
+  runs it, the clubs, the summary and "Also read from" stay on `/club-calendar`, whose entries are unchanged. Each
+  entry keeps its `id`, so `/#<event>` still works. The hub went from 7,473 to 5,233 px tall at 390 px wide.
+
+### 46.3 A team's page
+
+- **The record** is in the "Matches" head: "26 matches · Won 25, lost 1 · times PT", counted from the matches the
+  page shows (a split match has no winner and is in neither count; a team with no decided match prints no record).
+- **A day at one site says the site once**, as "At Cal Expo" under the day's strip, and each match keeps its court; a
+  day at several sites prints each match's site as before. The strip's link to the day page reads "Whole day".
+
+### 46.4 Long pages
+
+- **A day of play** with more than one age group gains "On this page:", a link per age group to its matches on the
+  page (the busiest day is 535 matches). The links to the age groups' own pages stay above it.
+- **Standings on a phone.** A stacked table (§41.3) printed every team's rounds as a second line under its name, 142
+  times in the 15s. Stacked, the rounds are now behind one checkbox over the table, "Show each round: finish, then
+  league points": a rule under the same container query hides the round cells until the box is checked
+  (`ROUNDS_TOGGLE_CSS`, an inline sheet on the age group pages alone, so no build's stylesheet changes). No script.
+  Wide, the control is not drawn and the table is whole. It is still one table with each round cell in the HTML once.
+  The 15s' page is 7,423 px tall at 390 px wide, from 12,939.
+
+### 46.5 The clubs list
+
+In a build with the league's teams, an entry of `/clubs` no longer prints "Schools: …" (up to fifteen names a club):
+the club's page lists every player with her school, and the list is found by name and area. A nav under the title
+jumps to each area, each link carrying its section's `data-region-scope`. `/clubs` is 7,685 px tall at 390 px wide,
+from 10,925. The other builds' lists are as they were.
+
+### 46.6 Not built
+
+- **A "Club" tab on the phone bar.** Six words do not fit a 320 px phone at the label's large-text cap
+  (tests/ui/tab-labels.test.ts), so a club tab would have to replace a high school tab; that is the owner's to
+  decide. The club season stays the More sheet's first row and the wordmark's target (§40.4).
+- **A followed team's card on the hub.** The cards for 422 teams were moved off the hub for weight (§41.9); the hub
+  links "Your teams" and the finder instead.
+- **A shorter stamp, and a glossary of the NCVA's names** ("Seeds 1-12", "Gold Division"). The stamp is held by the
+  prerender gate and §41.3; the names are printed as the NCVA gives them and this site has no sourced definition of
+  them.
+- **"Add to calendar" and map links.** An event's sites are prose in the calendar file ("San Mateo Event Center,
+  Capital Sports Center (McClellan) …"), not places a link could be made from.

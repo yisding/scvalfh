@@ -184,6 +184,20 @@ function Roster({ view }: { view: TeamView }) {
   );
 }
 
+/** 'Won 25, lost 1': the matches with a winner, from the team's side; null when none has one (a split match has none). */
+function recordWords(ev: TeamEventView): string | null {
+  const results = ev.days.flatMap((d) => d.matches.map((m) => m.result));
+  const won = results.filter((r) => r === 'Won').length;
+  const lost = results.filter((r) => r === 'Lost').length;
+  return won + lost > 0 ? `Won ${won}, lost ${lost}` : null;
+}
+
+/** The site every match of the day is at, or null when they are at more than one. */
+function oneSite(day: TeamEventView['days'][number]): string | null {
+  const sites = new Set(day.matches.map((m) => m.site));
+  return sites.size === 1 ? day.matches[0].site : null;
+}
+
 /**
  * One event's standing and matches, as two sections. With one event (every committed season), they are the page's own
  * (h2, days h3, ids as they were); with several, each event's sit under its own h2, one level down, ids prefixed.
@@ -215,40 +229,52 @@ function eventSections(ev: TeamEventView, prefix: string, level: 2 | 3): [ReactE
 
     // eslint-disable-next-line react/jsx-key -- as above
       <section aria-labelledby={`${prefix}matches`} className="sx-section">
-        <SectionHeader id={`${prefix}matches`} kicker="Matches" meta={ev.matchCount > 0 || !ev.hiddenNote ? `${plural(ev.matchCount, 'match', 'matches')} · times PT` : undefined} {...as} />
+        <SectionHeader id={`${prefix}matches`} kicker="Matches" meta={ev.matchCount > 0 || !ev.hiddenNote ? [plural(ev.matchCount, 'match', 'matches'), recordWords(ev), 'times PT'].filter(Boolean).join(' · ') : undefined} {...as} />
         {ev.hiddenNote ? <p className="sx-note max-w-prose">{ev.hiddenNote}</p> : null}
         {ev.days.length === 0 && ev.noMatches ? <p className="sx-empty max-w-prose">{ev.noMatches}</p> : null}
-        {ev.days.map((d) => (
-          <div key={d.day} className="mt-4">
-            <SectionHeader strip id={`${prefix}day-${d.day}`} kicker={d.heading} meta={plural(d.matches.length, 'match', 'matches')} action={{ href: d.href, label: 'Day of play' }} {...dayAs} />
-            <ul className="m-0 list-none p-0">
-              {d.matches.map((m) => (
-                <li key={m.key} className="border-b border-hairline py-2">
-                  <span className="flex flex-wrap items-baseline gap-x-2">
-                    <time dateTime={m.dateTime} className="text-body font-semibold text-ink">
-                      {m.time}
-                    </time>{' '}
-                    <span className="text-body text-ink">
-                      {m.result ? <strong>{m.result}</strong> : null}
-                      {m.result ? ' ' : null}
-                      {m.sets ?? m.status}
-                      {' vs '}
-                      {m.opponent ? <TeamName team={m.opponent} /> : <span>{m.opponentSlot ?? 'To be decided'}</span>}
+        {ev.days.map((d) => {
+          // A day at one site says it once, under the day's strip, and each match keeps its court (DESIGN §46.3).
+          const site = oneSite(d);
+          return (
+            <div key={d.day} className="mt-4">
+              <SectionHeader
+                strip
+                id={`${prefix}day-${d.day}`}
+                kicker={d.heading}
+                meta={plural(d.matches.length, 'match', 'matches')}
+                action={{ href: d.href, label: 'Whole day' }}
+                {...dayAs}
+              />
+              {site ? <p className="mt-1 mb-0 text-cell text-ink-2">At {site}</p> : null}
+              <ul className="m-0 list-none p-0">
+                {d.matches.map((m) => (
+                  <li key={m.key} className="border-b border-hairline py-2">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <time dateTime={m.dateTime} className="text-body font-semibold text-ink">
+                        {m.time}
+                      </time>{' '}
+                      <span className="text-body text-ink">
+                        {m.result ? <strong>{m.result}</strong> : null}
+                        {m.result ? ' ' : null}
+                        {m.sets ?? m.status}
+                        {' vs '}
+                        {m.opponent ? <TeamName team={m.opponent} /> : <span>{m.opponentSlot ?? 'To be decided'}</span>}
+                      </span>
+                    </span>{' '}
+                    {m.points ? <span className="block text-cell text-ink-2">{m.points}</span> : null}{' '}
+                    <span className="block text-cell text-ink-2">
+                      {m.ageGroup ? `${m.ageGroup} · ` : null}
+                      <Link href={m.whereHref} prefetch={false} className="sx-link">
+                        {m.where}
+                      </Link>
+                      {site ? ` · ${m.court}` : ` · ${m.court}, ${m.site}`}
                     </span>
-                  </span>{' '}
-                  {m.points ? <span className="block text-cell text-ink-2">{m.points}</span> : null}{' '}
-                  <span className="block text-cell text-ink-2">
-                    {m.ageGroup ? `${m.ageGroup} · ` : null}
-                    <Link href={m.whereHref} prefetch={false} className="sx-link">
-                      {m.where}
-                    </Link>
-                    {` · ${m.court}, ${m.site}`}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </section>,
   ];
 }

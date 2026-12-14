@@ -93,6 +93,14 @@ function TeamCell({ team }: { team: TeamRef }) {
 const STACK_ABOVE_ROUNDS = 3;
 
 /**
+ * The stacked table's "Show each round" control (DESIGN §46.4), under the container query that stacks the table
+ * (app/globals.css): the label is drawn only while the table is stacked, and the round cells only once its box is
+ * checked. Unlayered, so it wins over the stylesheet's layered rules; it ships on the age group pages alone.
+ */
+export const ROUNDS_TOGGLE_CSS =
+  '@container tablewrap (max-width:39.99rem){.sx-tablewrap[data-stack]>[data-rounds]{display:flex}.sx-tablewrap[data-stack]:not(:has([data-rounds] input:checked)) td[data-r]{display:none}}';
+
+/**
  * The age group's standings, in the NCVA's order: place, team (its club under it from 768px), one column per round the
  * lines give a finish or a league score for (the finish, the round's score under it), and the total score. All as
  * given. Eight round columns leave a phone no room for the name, so a table with more than three stacks while it is
@@ -115,6 +123,17 @@ export function StandingsTable({
   const stack = columns.length > STACK_ABOVE_ROUNDS;
   return (
     <div className="sx-tablewrap" data-stack={stack ? '' : undefined}>
+      {stack ? (
+        // Stacked (a phone), a team's rounds are a second line under every one of up to 142 names: they stay out of
+        // the way until asked for (DESIGN §46.4). A checkbox and a rule, no script; wide, the table is whole and the
+        // control is not drawn.
+        <>
+          <style dangerouslySetInnerHTML={{ __html: ROUNDS_TOGGLE_CSS }} />
+          <label data-rounds="" className="hidden min-h-11 items-center gap-2 text-cell text-ink">
+            <input type="checkbox" /> Show each round: finish{hasScore ? ', then league points' : ''}
+          </label>
+        </>
+      ) : null}
       <table className="sx-table sx-clubtable">
         <caption className="sr-only">{caption}</caption>
         <thead>

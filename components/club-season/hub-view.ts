@@ -19,7 +19,7 @@ import { dayIndex, leagueState, standingsTop, type LeagueState } from '../../lib
 import { ageGroupPath, ageGroupTitle, dayPath, leagueOf, ordinal, scoreWords, teamSeason } from '../../lib/ncva/club-season';
 import type { NcvaEventEntry } from '../../lib/ncva/ncva';
 import type { ClubFollowTeam } from './follow/follow-css';
-import { CLUB_YOUR_TEAMS_PATH, aliasesOf } from './follow/follow-script';
+import { CLUB_FIND_TEAM_PATH, CLUB_YOUR_TEAMS_PATH, aliasesOf } from './follow/follow-script';
 import { clubHasRecord, dayHeading, eventWords, noStandingsWords, leagueEntries, seasonTeams, stampLine, teamRef, teamTitle, type TeamRef } from './league-view';
 
 // ---------------------------------------------------------------- the league block
@@ -210,7 +210,7 @@ export function hubLeague(entry: NcvaEventEntry, span?: string): HubLeague {
     title: eventWords(entry),
     season,
     // The hub is headed by the season it is about (`span`); a league of another season says so.
-    seasonNote: span !== undefined && span !== season ? `The ${season} season, not the ${span} season this page is about.` : null,
+    seasonNote: span !== undefined && span !== season ? `These are the ${season} season’s results, not the ${span} season’s.` : null,
     stamp: stampLine(entry.file.fetchedAt),
     state: state.kind,
     dates: range,
@@ -246,6 +246,8 @@ export function hubLeague(entry: NcvaEventEntry, span?: string): HubLeague {
 
 /** The page that lists the teams a reader follows: one address for the one list a browser keeps, whatever the season. */
 export const YOUR_TEAMS_PATH = CLUB_YOUR_TEAMS_PATH;
+/** The team finder on that page (DESIGN §46.1): where "Find a club team" leads from the hub, /teams and /clubs. */
+export const FIND_TEAM_PATH = CLUB_FIND_TEAM_PATH;
 
 export interface HubTeamCard {
   slug: string;
