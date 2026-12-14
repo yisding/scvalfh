@@ -2,8 +2,13 @@
  * Copy honesty over the BUILT HTML (SPEC §10.9, §12.3): what a reader can actually be served.
  *
  *   pnpm build && pnpm assert:copy
+ *   pnpm build:cloudflare && pnpm assert:copy --vinext
  *
- * Over every `.next/server/app/**\/*.html` (visible markup AND the inline RSC payload):
+ * Over every `.next/server/app/**\/*.html`, or with `--vinext` every page of the vinext prerender
+ * (scripts/lib/built-pages.ts), visible markup AND the inline RSC payload. vinext writes that payload into the page in
+ * pieces cut wherever its stream was flushed, so a word can be split between two of its scripts; with `--vinext` the
+ * checks that read the payload (every one of this first list, and the clubs and commitments leaks below) also read the
+ * page's whole payload, the `.rsc` file beside it, so no split hides a match:
  *  - no case-sensitive "Gabilan" (field hockey, where it is only MaxPreps' name for the PCAL's one table; the winter
  *    builds' PCAL has a Gabilan division of its own). The only allowed trace of the MaxPreps table name is the
  *    lowercase slug inside a MaxPreps URL (`…/pacific-coast--gabilan/…`), so every maxpreps.com URL
@@ -139,11 +144,10 @@ import {
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
 import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
 import { ARCHIVE_SEASON } from '../lib/season';
-
-const APP = '.next/server/app';
+import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 
 if (!existsSync(APP)) {
-  console.error(`assert-copy: ${APP} does not exist; run \`pnpm build\` first`);
+  console.error(`assert-copy: ${APP} does not exist; run ${BUILD_COMMAND} first`);
   process.exit(1);
 }
 
@@ -302,8 +306,19 @@ const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) =>
 /** True in a build where Gabilan is a division of the league's own (the winter builds' PCAL). */
 const GABILAN_IS_A_DIVISION = ALL_DIVISIONS.some((d) => d.label === 'Gabilan');
 
+/**
+ * A page and, in the vinext prerender, its whole RSC payload after it (see the header): what the checks of the raw
+ * markup read. Never what visibleText and attributeText read, which is the page alone.
+ */
+function withPayload(file: string, html: string): string {
+  if (!VINEXT) return html;
+  const rsc = path.join(APP, file.replace(/\.html$/, '.rsc'));
+  return existsSync(rsc) ? `${html}\n${readFileSync(rsc, 'utf8')}` : html;
+}
+
 for (const file of files) {
-  const html = readFileSync(path.join(APP, file), 'utf8');
+  const page = readFileSync(path.join(APP, file), 'utf8');
+  const html = withPayload(file, page);
   // Field hockey's PCAL plays one division, and "Gabilan" is only MaxPreps' name for its table; in the winter builds the
   // Gabilan is one of the PCAL's own four divisions (2026-11-25), so its name is copy there.
   if (!GABILAN_IS_A_DIVISION) {
@@ -338,7 +353,7 @@ for (const file of files) {
   }
   // The EAL claims (DESIGN §22.5), over what a reader sees or is read out: the body text, then the
   // title, description metas and title/aria-label/alt attributes.
-  for (const [text, where] of [[visibleText(html), ''], [attributeText(html), ' (in a title, description or attribute)']]) {
+  for (const [text, where] of [[visibleText(page), ''], [attributeText(page), ' (in a title, description or attribute)']]) {
     for (const s of umpireOfficialClaims(text)) fail(file, `calls the umpires' grid official${where} — “${s}”`);
     for (const c of nonMemberSectionClaims(text)) fail(file, `calls Davis or Bella Vista a Northern Section school${where} — “${c}”`);
     forbid(file, text, RED_BLUFF_STATUS_CLAIM, `says more about Red Bluff than "not fielding a varsity team in 2026"${where}`);
@@ -355,7 +370,7 @@ for (const file of files) {
   if (!SPORT.scoring.allowsTies && !NO_TIES_SKIPPED_FILES.has(file)) {
     // The links to the other sport sites (the footer's row and a team page's block) name the other programs on
     // purpose: they are those sites' names, not this site's copy.
-    let scoped = html;
+    let scoped = page;
     for (const [id, tag] of OTHER_SPORTS_BLOCKS) {
       const block = elementById(scoped, id, tag);
       if (block) scoped = scoped.replace(block, '');

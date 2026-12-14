@@ -5035,8 +5035,8 @@ which settled the bullets marked "2026-12-12".
   - *A change.* The file is written only when a fact of the file changed: its content key (everything but `fetchedAt`,
     so a fact no page shows counts too) differs. A read that changes only the read's time leaves the committed bytes as
     they are and commits nothing, so `fetchedAt` is the time of the last change, not of the last read. A changed file
-    is committed only once the gate passes on it: the whole suite and the volleyball build with ci's four checks (not
-    the typecheck, the lint, the Worker build, smoke or axe). Every file of the 2026-27 season, the first included,
+    is committed only once the gate passes on it: the whole suite and the volleyball Worker with ci's four checks (not
+    the typecheck, the lint, smoke or axe). Every file of the 2026-27 season, the first included,
     therefore waits until every 2026-27 citation in `clubs.json` finds a team at the tie's club.
   - *A failure.* A failed or timed-out read (20 minutes) writes nothing, whole or none, and the committed file stays.
     A refusal (a scored match dropped; more matches, team rows or standings lines lost than a live season loses)

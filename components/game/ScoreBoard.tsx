@@ -183,7 +183,9 @@ export function GameFacts({ game, stamp, dayHref, omitStatusNote = false, classN
   return (
     <ul className={['sx-metalist', className].filter(Boolean).join(' ')}>
       <li>
-        <Link href={dayHref ?? `/scores/${game.dateKey}`} prefetch={false} className="sx-link">
+        {/* A game still to play has its time above, so the date is alone on its item: a 24px target (WCAG 2.5.8), as
+            the league link above the board is, on the list's own 24px line. */}
+        <Link href={dayHref ?? `/scores/${game.dateKey}`} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
           {longDate(game.dateLocal)}
         </Link>
         {timeAbove ? '' : game.isTimeTba ? ', time TBA' : `, ${timeOfDayPT(game.dateLocal)}`}

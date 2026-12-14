@@ -43,16 +43,19 @@ export default function LeagueSiteAbout() {
           <p>
             {`The league publishes its season on ${host}, one schedule page for each level: the ${main.subtitle.toLowerCase()} page, the one this site’s tables, schedule and playoff picture are built from, and the ${second.subtitle.toLowerCase()} page, whose games are on this site’s ${second.subtitle} pages. Each page lists every game with its day, time and field, its score once the league enters it, and the league’s own table. The site reads nothing else: MaxPreps and si.com carry none of these schools.`}
           </p>
-          <ul>
+          {/* Each link is alone on its item, so each is an action-sized target (WCAG 2.5.8), as LeagueRules' are. */}
+          <ul className="sx-linkrow pl-0 [&>li]:mt-0">
             <li>
-              <ExternalLink href={teamsidelineLevelUrl('main')}>{`${season.label}, ${main.subtitle}`}</ExternalLink>
+              <ExternalLink href={teamsidelineLevelUrl('main')} className="sx-action whitespace-normal">{`${season.label}, ${main.subtitle}`}</ExternalLink>
             </li>
             <li>
-              <ExternalLink href={teamsidelineLevelUrl('second')}>{`${season.label}, ${second.subtitle}`}</ExternalLink>
+              <ExternalLink href={teamsidelineLevelUrl('second')} className="sx-action whitespace-normal">{`${season.label}, ${second.subtitle}`}</ExternalLink>
             </li>
             {LEAGUES.flatMap((l) => l.links.filter((link) => !link.href.includes('/schedule/'))).map((link) => (
               <li key={link.href}>
-                <ExternalLink href={link.href}>{link.label}</ExternalLink>
+                <ExternalLink href={link.href} className="sx-action whitespace-normal">
+                  {link.label}
+                </ExternalLink>
               </li>
             ))}
           </ul>

@@ -2,21 +2,22 @@
  * No built page runs two words together in its plain text (scripts/text-runs.ts says what that is and why).
  *
  *   pnpm build && pnpm assert:text-runs
+ *   pnpm build:cloudflare && pnpm assert:text-runs --vinext
  *
- * Over every `.next/server/app/**\/*.html`. A failure is listed once per markup pattern (the inline tags between the
- * two runs), with how many times it occurs and up to three pages and joins, so one missing space in a shared
- * component reads as one line, not a thousand.
+ * Over every `.next/server/app/**\/*.html`, or with `--vinext` every page of the vinext prerender
+ * (scripts/lib/built-pages.ts). A failure is listed once per markup pattern (the inline tags between the two runs),
+ * with how many times it occurs and up to three pages and joins, so one missing space in a shared component reads as
+ * one line, not a thousand.
  */
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
+import { BUILD_COMMAND, PAGES_DIR as APP } from './lib/built-pages';
 import { textRuns } from './text-runs';
 
-const APP = '.next/server/app';
-
 if (!existsSync(APP)) {
-  console.error(`assert-text-runs: ${APP} does not exist; run \`pnpm build\` first`);
+  console.error(`assert-text-runs: ${APP} does not exist; run ${BUILD_COMMAND} first`);
   process.exit(1);
 }
 

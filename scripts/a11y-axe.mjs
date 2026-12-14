@@ -63,7 +63,8 @@
  *     844 px tall. Reported, never failed.
  *
  * The page loads of 1-3 run side by side, one per core (SCVAL_A11Y_CONCURRENCY overrides it; 1 runs
- * them one at a time), and each prints in the order listed. 4-6 run one at a time after them: the
+ * them one at a time), and each prints in the order listed. SCVAL_A11Y_SAMPLE=1, ci's pull request run, checks about
+ * half of them: each route in both themes and at both widths but not in all four pairs (see SAMPLE). 4-6 run one at a time after them: the
  * keyboard probes wait on timeouts and the measurements are best taken on a quiet machine.
  *
  * Another sport's build (SCVAL_SPORT, as the build was made; DESIGN §41.5). The routes of 1 are that build's: the fixed
@@ -102,6 +103,26 @@ const SCORE_VIEW = process.env.SCVAL_A11Y_SCORE_VIEW ?? '/';
  * four at a time against 28.8 s one at a time. SCVAL_A11Y_CONCURRENCY=1 runs them one by one.
  */
 const CONCURRENCY = Math.max(1, Number(process.env.SCVAL_A11Y_CONCURRENCY) || availableParallelism());
+/**
+ * SCVAL_A11Y_SAMPLE=1 (ci on a pull request; a push to main and a manual run check everything): the page loads of 1-3
+ * in fewer theme and width pairs, about half of them. Every route and every follow run (the "mar" and "la jolla"
+ * finders, the festival, Shooting Star and club-season follows) is checked in both themes and at both widths, but not
+ * in all four pairs: the n-th in light at 390 and dark at 1280 when n is even, in dark at 390 and light at 1280 when it
+ * is odd, so each of the four pairs is still loaded, on about half the routes. A contrast failure is a theme's and a
+ * layout failure a width's, and each route still meets both of each; what a sample can miss is a failure of one theme
+ * at one width only, which the full run on main still reports. The runs of 2 (today's score view once per remembered
+ * league, the pin and the region runs) are each checked in one pair, the j-th in pair j mod 4 (light 390, dark 390,
+ * light 1280, dark 1280): those runs exist to put each league's blocks through axe, the same components as the other
+ * leagues' with other rows, and every pair is still met by one of them. 4-6 are unchanged.
+ */
+const SAMPLE = process.env.SCVAL_A11Y_SAMPLE === '1';
+/** Whether the page load `k` of a kind ('pairs': routes and follows; 'one': the runs of 2) runs at this theme and width. */
+function inSample(theme, width, kind, k) {
+  if (!SAMPLE) return true;
+  const pair = (theme === 'dark' ? 1 : 0) + (width === 1280 ? 2 : 0);
+  if (kind === 'one') return pair === k % 4;
+  return k % 2 === 0 ? pair === 0 || pair === 3 : pair === 1 || pair === 2;
+}
 
 /**
  * League ids in config order, from the snapshot this tree holds (the server was built from it);
@@ -482,9 +503,11 @@ const sharedContexts = [];
 for (const theme of ['light', 'dark']) {
   for (const width of [390, 1280]) {
     const tag = `${width} ${theme}`;
+    const want = (kind, k) => inSample(theme, width, kind, k);
     const context = await newContext({ theme, width });
     sharedContexts.push(context);
-    for (const route of routes) {
+    for (const [i, route] of routes.entries()) {
+      if (!want('pairs', i)) continue;
       const label = `${route} ${tag}`;
       jobs.push({ label, run: async (log) => {
         const page = await open(context, route, log);
@@ -496,7 +519,7 @@ for (const theme of ['light', 'dark']) {
 
     // /teams with "mar" typed: the in-place filter, its result chips and the live region.
     const typed = `/teams (typed "mar") ${tag}`;
-    jobs.push({ label: typed, run: async (log) => {
+    if (want('pairs', routes.length)) jobs.push({ label: typed, run: async (log) => {
       const teams = await open(context, '/teams', log);
       if (!teams) return;
       // The page's own finder, not the header's team search (a plain GET form, DESIGN §33).
@@ -510,7 +533,7 @@ for (const theme of ['light', 'dark']) {
     // (`[data-teams-page]:has(search[data-searching]) #team-list [data-region-scope]`) must show the
     // SoCal list, so the tile the finder's live region announces is rendered, not display:none.
     const lifted = `/teams (typed "${SOCAL_QUERY}") ${tag}`;
-    if (FIELD_HOCKEY) jobs.push({ label: lifted, run: async (log) => {
+    if (FIELD_HOCKEY && want('pairs', routes.length + 1)) jobs.push({ label: lifted, run: async (log) => {
       const lift = await open(context, '/teams', log);
       if (!lift) return;
       const input = lift.locator('#main input[type="search"]').first();
@@ -558,7 +581,7 @@ for (const theme of ['light', 'dark']) {
     );
     // /festival with one followed team (DESIGN §35): the head script stamps html[data-fest-follow] before paint and
     // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
-    if (FEST_TEAM) {
+    if (FEST_TEAM && want('pairs', routes.length + 2)) {
       const label = `/festival (festivalTeams=${FEST_TEAM}) ${tag}`;
       jobs.push({ label, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: { 'scvalfh.festivalTeams': FEST_TEAM } });
@@ -585,7 +608,7 @@ for (const theme of ['light', 'dark']) {
 
     // /shootingstar with one followed team (DESIGN §37), on its own list and attribute: the head script stamps html[data-fest-follow] before paint and
     // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
-    if (STAR_TEAM) {
+    if (STAR_TEAM && want('pairs', routes.length + 3)) {
       const label = `/shootingstar (shootingStarTeams=${STAR_TEAM}) ${tag}`;
       jobs.push({ label, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: { 'scvalfh.shootingStarTeams': STAR_TEAM } });
@@ -615,7 +638,8 @@ for (const theme of ['light', 'dark']) {
     // the followed teams' page and on the day page, and the day page's "Teams you follow" block (and stars the team's
     // name in the day's rows), so axe sees the card and the mark, not the empty state.
     if (CLUB_FOLLOW) {
-      for (const [path, hook] of [['/club-season', 'data-club-yours'], ['/club-season/your-teams', 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-yours']]) {
+      for (const [n, [path, hook]] of [['/club-season', 'data-club-yours'], ['/club-season/your-teams', 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-yours']].entries()) {
+        if (!want('pairs', routes.length + 4 + n)) continue;
         const label = `${path} (clubTeams=${CLUB_FOLLOW.team}, ${hook}) ${tag}`;
         jobs.push({ label, run: async (log) => {
           const ctx = await newContext({ theme, width, storage: { 'scvalfh.clubTeams': CLUB_FOLLOW.team } });
@@ -644,7 +668,8 @@ for (const theme of ['light', 'dark']) {
       }
     }
 
-    for (const run of runs) {
+    for (const [j, run] of runs.entries()) {
+      if (!want('one', j)) continue;
       jobs.push({ label: `${SCORE_VIEW} (${run.label}) ${tag}`, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: run.storage });
         const page = await open(ctx, SCORE_VIEW, log);
@@ -885,7 +910,7 @@ for (const width of [320, 360, 390]) {
 
 await browser.close();
 console.log(
-  `axe: ${checked} page loads checked, ${serious} serious/critical violation(s) ` +
+  `axe: ${checked} page loads checked${SAMPLE ? ' (sampled: SCVAL_A11Y_SAMPLE=1)' : ''}, ${serious} serious/critical violation(s) ` +
     'including undersized standalone targets and failed probes',
 );
 process.exit(serious === 0 ? 0 : 1);

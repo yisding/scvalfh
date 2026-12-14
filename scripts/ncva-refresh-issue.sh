@@ -107,7 +107,7 @@ headline() {
     withdrawn) echo "**A public flag that was on is now off: its withdrawal was committed alone** (${CHANGE:-see the run}). The gate passed on it; the rest of the read was not committed and waits for the next run's gate (why: below)." ;;
     failed) echo "**The fetch failed.** Nothing was committed; the site keeps the committed file." ;;
     refused) echo "**The fetch refused the read.** Nothing was committed; the site keeps the committed file." ;;
-    held) echo "**The refreshed file was held back:** the gate (the whole suite, then the volleyball build and its checks) failed on it, so it was not committed." ;;
+    held) echo "**The refreshed file was held back:** the gate (the whole suite, then the volleyball Worker and its checks) failed on it, so it was not committed." ;;
     no-age-groups) echo "**The event's public flag is on, but it lists no age group the site keeps yet.** Nothing was written." ;;
     flag-off) echo "**A public flag that was on is now off.** The file was committed with that flag's results left out (${CHANGE:-see the run}); the pages stop showing them on the next build. When the NCVA turns it back on, the next refresh restores them." ;;
     *) echo "**The refresh ended as: ${state:-unknown}.**" ;;
