@@ -11,16 +11,16 @@
  *  - The PAL Constitution (a PDF linked from pal.smcoe.org/about; PAL_CONSTITUTION): Article XI (teams tied for first
  *    are co-champions unless a sport's bylaws say otherwise) and Article XIII (automatic qualifiers enter before any
  *    league mate seeking an at-large berth).
- *  - The PAL Basketball Bylaws §10.3 and the PAL Soccer Bylaws §8.1, which both send "Bay #1, Bay #2, Bay #3 and
- *    Ocean #1" to the CCS (lib/league-config/basketball/pal.ts and soccer/pal.ts cite them).
+ *  - The PAL Volleyball Bylaws (PAL_VOLLEYBALL_BYLAWS), verified 2026-12-14, §§8–9: girls' automatic CCS berths
+ *    go to the top three Bay teams and the Ocean champion. The procedure for teams level applies to CCS
+ *    representation, not to shared league titles.
  *  - MaxPreps' match lists for the sixteen teams: each division a double round robin, fourteen matches a team on
  *    Tuesdays and Thursdays from Thu Sep 10 to Tue Oct 27, 2026. A league match is a match between two members of one
  *    division inside those dates (`classification: 'membership'`); the divisions' Saturday tournament meetings are
  *    MaxPreps tournament contests and are left out.
  *
- * Not read: pal.smcoe.org answers scripts with 403, and its girls volleyball schedule and Volleyball Bylaws (Google
- * Drive files it links) are indexed nowhere else, so neither was found. The automatic berths are therefore the PAL's
- * rule in its other sports, and no tiebreak is computed (`citations` say so).
+ * The PAL girls volleyball schedule was not read. No CCS qualification tiebreak is computed here; the
+ * site's match records do not establish a complete set of matches, sets and points for both divisions.
  */
 
 import type { LeagueConfig } from '../shape';
@@ -29,6 +29,7 @@ const PAL_SITE = 'https://pal.smcoe.org/';
 const PAL_STANDINGS = 'https://pal.smcoe.org/standings';
 const PAL_SCHEDULES = 'https://pal.smcoe.org/current/schedules';
 const PAL_CONSTITUTION = 'https://resources.finalsite.net/images/v1752753422/smcoeorg/lmo1dpychorh7gdemce2/Constitution.pdf';
+const PAL_VOLLEYBALL_BYLAWS = 'https://drive.google.com/file/d/18HkelcZsuZ0IUzZqonld9vcULS2r_oun/view?usp=sharing';
 const CCS_ALIGNMENT = 'https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf';
 const note = (division: string) =>
   `The PAL publishes its ${division} girls volleyball schedule on its own site, which this site could not read, so it is not copied. A league match here is a match between two ${division} teams from September 10 to October 27, 2026, the dates of the division’s double round robin.`;
@@ -43,6 +44,7 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
     { label: 'PAL schedules', href: PAL_SCHEDULES },
     { label: 'PAL standings', href: PAL_STANDINGS },
     { label: 'PAL Constitution (PDF)', href: PAL_CONSTITUTION },
+    { label: 'PAL Volleyball Bylaws (PDF)', href: PAL_VOLLEYBALL_BYLAWS },
     { label: 'CCS League Placement and Classification by Sport 2026-27 (PDF)', href: CCS_ALIGNMENT },
   ],
   // si.com is not read for volleyball: no league slugs, no backfill.
@@ -82,19 +84,19 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
     points: { win: 1, tie: 0, loss: 0 }, orderBy: 'win-pct', orderScope: 'table', gamesWord: 'league',
     classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2026-10-28', leagueGameOverrides: [],
     matcher: 'two-phase',
-    // The PAL's volleyball bylaws, which would order teams level in the table, were not read: none is computed.
+    // PAL Volleyball Bylaws §9 separates teams level for CCS qualification, not for league titles.
     tiebreaks: { default: ['no-rule'] },
     multiTeam: 'partition-restart', h2hUnmet: 'skip', drawNumbers: null, leagueOvertime: 'none',
     citations: {
       points: 'PAL Constitution Article XI (league champions by the order of finish in league play) and the National Federation rules it plays under (a match is won or lost)',
       pointsShort: 'PAL Constitution Article XI',
-      order: 'The order of finish in league play: the PAL’s Volleyball Bylaws, which say how teams level are separated, are on its own site, which this site could not read',
+      order: 'PAL Volleyball Bylaws §9.1.1 ranks teams by league matches won; this table shows win percentage for the available results',
       doubleRoundRobin: 'MaxPreps’ PAL girls volleyball match lists, 2026 (a double round robin: 14 league matches each in the Bay and the Ocean)',
-      overtime: 'National Federation rules (PAL Constitution): a varsity match is the best of five sets, so no match ends level',
-      coChampions: 'PAL Constitution Article XI (“All teams tying for first place at the conclusion of league play will be declared co-champions unless stated in the special ruling sections of their bylaws”)',
+      overtime: 'PAL Volleyball Bylaws §13.2.1: a varsity match is the best of five sets, so no match ends level',
+      coChampions: 'PAL Volleyball Bylaws §8.1.1.1 and PAL Constitution Article XI: teams level for first share the division title',
       stages: {
         // Volleyball has no tied match, so the copy never says "tie" (scripts/copy-rules.ts).
-        'no-rule': 'The PAL’s Volleyball Bylaws, which separate teams level in the table, could not be read, so teams level are left level',
+        'no-rule': 'PAL Volleyball Bylaws §9 separates teams level only for automatic CCS qualification; this table does not calculate that order',
       },
     },
     coChampionsLabel: 'Co-champions',
@@ -102,7 +104,7 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
   },
   postseason: {
     kind: 'ccs-ladder', autoBerths: 4,
-    citation: 'The PAL’s bylaws for two of its other sports, §10.3 and §8.1 (“Bay #1, Bay #2, Bay #3 and Ocean #1” are the CCS automatic qualifiers; the PAL’s Volleyball Bylaws could not be read) and PAL Constitution Article XIII (automatic qualifiers enter before any league mate seeking an at-large berth)',
+    citation: 'PAL Volleyball Bylaws §§8.1 and 9.1: girls’ automatic CCS berths go to the top three Bay teams and the Ocean champion. PAL Constitution Article XIII gives automatic qualifiers priority over league mates seeking at-large berths.',
     ladder: [
       { divisions: ['bay'], places: [1, 3], status: 'aq', label: 'Automatic qualifier',
         phrase: 'automatic qualifier', badge: 'AQ', legend: 'Places 1-3 — automatic CCS qualifier' },
