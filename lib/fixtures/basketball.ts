@@ -54,6 +54,33 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         url: 'https://chs.fuhsd.org/uploaded/Athletics_26-27/Basketball_boys_26.pdf',
       },
     },
+    // The Fremont (Sunnyvale) tournament, Thu Dec 17 to Sat Dec 19: a four-team round robin of Fremont, Aragon,
+    // Independence and Cupertino. MaxPreps (read 2026-12-13) has five of its six games: Aragon at Fremont (Dec 17,
+    // 7 PM), Independence at Fremont and Cupertino at Aragon (Dec 18), Cupertino at Fremont and Independence at Aragon
+    // (Dec 19). The sixth, Independence vs Cupertino on Dec 17, is on neither school's MaxPreps schedule. Given by the
+    // owner on 2026-12-14 with Independence boys basketball's schedule graphic (@ihsboysbball, posted Nov 2, 2026):
+    // "12/17 Tournament [Cupertino Pioneers] @ Fremont Sunnyvale 530PM". Cupertino's own printable schedule (the PDF
+    // cited above) has "Thur-Sat 17-19-Dec Fremont High School Tournament (Varsity) FHS TBA". A varsity tournament
+    // game at Fremont's gym, so at a neutral site and with no JV game; listed without a score until MaxPreps lists it.
+    {
+      dateKey: '2026-12-17',
+      home: 'independence',
+      away: 'cupertino',
+      sources: {},
+      listing: {
+        time: '17:30',
+        goals: null,
+        forfeitBy: null,
+        otPeriods: 0,
+        from: 'derived',
+        neutral: true,
+        venue: 'Fremont High School',
+        note: 'Fremont (Sunnyvale) tournament',
+        reportedOn: '2026-12-14',
+        source: 'Independence boys basketball’s Instagram schedule, posted Nov 2, 2026: Cupertino on Thu Dec 17 at 5:30 PM in the tournament at Fremont (Sunnyvale), which Cupertino’s own schedule has Dec 17-19; MaxPreps does not list the game',
+        url: 'https://www.instagram.com/ihsboysbball/',
+      },
+    },
   ],
   rejected: {},
 };
