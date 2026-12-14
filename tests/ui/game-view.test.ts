@@ -547,7 +547,7 @@ describe('the game page after the refresh (DESIGN §33; app/game/[id]/page.tsx, 
     const text = textOf(html.slice(html.indexOf('<h1')));
     const date = longDate(game.dateLocal);
     expect(text.split(date).length - 1, 'the date appears once').toBe(1);
-    expect(html).toContain(`<a class="sx-link" href="/scores/${game.dateKey}">${date}</a>`);
+    expect(html).toContain(`<a class="sx-link inline-flex min-h-6 items-center" href="/scores/${game.dateKey}">${date}</a>`);
     expect(text.split(model.countsAs.detail).length - 1, 'counts-as appears once').toBe(1);
     // The competition line links the standings the game counts in, at its division.
     expect(html).toContain(`href="/standings/scval#${game.countsFor}"`);

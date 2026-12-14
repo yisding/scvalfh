@@ -2102,7 +2102,7 @@ runner that once read as two links overlapping on `/schedule/scval`, which no re
 Two more jobs, one per vinext target, run beside them (not after `gates`, so a vinext
 regression shows even when Next is red). On a pull request the axe pass runs once, against the
 `vinext start` server, which serves the same vinext prerender the Worker ships, and checks a sample
-(`SCVAL_A11Y_SAMPLE=1`, as does the volleyball Worker's pass on a pull request): every route in both themes and at
+(`SCVAL_A11Y_SAMPLE=1`, as do the volleyball and VAL Workers' passes on a pull request): every route in both themes and at
 both widths but not in all four pairs, and each league's score view in one pair, about half the page loads. A push to
 `main` (what the deploy waits for) and a manual run put all three servers through every pair.
 `vinext` builds with `pnpm build:vinext`; `cloudflare` first validates the deploy setup with
@@ -2128,7 +2128,8 @@ static imports, `scripts/lib/vinext-first-load.ts`), against the Next line plus 
 Next's, and `assert:copy` also reads each page's whole RSC payload (its `.rsc` file), since vinext cuts the payload it
 inlines wherever its stream flushed. Volleyball's, the longest, is two jobs side by side, each building the Worker: one
 runs the assertions and the smoke, the other the axe pass (the Worker's output is over a gigabyte, too big to hand
-between jobs). Uploading the Worker is Cloudflare Workers Builds' job (see "Cloudflare Workers").
+between jobs). The VAL's Worker, the smallest build, also gets the axe pass, in the same job as its assertions
+(since 2026-12-14; its score view is `/`). Uploading the Worker is Cloudflare Workers Builds' job (see "Cloudflare Workers").
 
 ### Girls soccer
 

@@ -64,8 +64,8 @@
 # sport's configuration, tests/refresh loads every sport's data, and the VAL's pipeline runs offline in
 # tests/pipeline), so gates and test run them once. Volleyball also serves its Worker in workerd and runs the smoke
 # and axe passes on it (DESIGN §41.5): scripts/smoke-server.sh and scripts/a11y-axe.mjs read SCVAL_SPORT, check that
-# build's own leagues and pages, and sample the NCVA league's pages. The other sports' builds are not smoked or put
-# through axe yet: the two scripts' other-sport branch has only been run on volleyball's. Volleyball's work is split
+# build's own leagues and pages, and sample the NCVA league's pages. The VAL's Worker gets the axe pass too (since
+# 2026-12-14). Soccer's and basketball's are not smoked or put through axe yet, nor the VAL's smoked. Volleyball's work is split
 # over two entries that run side by side (see the sport job), since one after another it was the longest job.
 
 name: ci
@@ -502,14 +502,17 @@ jobs:
             checks: true
           - sport: basketball
             checks: true
+          # The VAL's Worker is the smallest build (about a minute), so its axe pass runs in the same job as its checks.
           - sport: val-soccer
             checks: true
+            serve: axe
           - sport: volleyball
             checks: true
             serve: smoke
           - sport: volleyball
             name: volleyball (axe)
             serve: axe
+            score_view: /schedule
 
     env:
       SCVAL_SPORT: ${{ matrix.sport }}
@@ -573,11 +576,11 @@ jobs:
         if: matrix.checks
         run: pnpm assert:text-runs --vinext
 
-      # The volleyball Worker served in workerd, as the cloudflare job serves field hockey's, then held to the response
-      # contract (the `serve: smoke` entry) and put through axe (the `serve: axe` entry; DESIGN §41.5): the NCVA
-      # league's age group, round and team pages are only prerendered, so a Worker that rendered one on request, or lost
-      # one, fails here. axe runs on every event here: this build has no other server it runs on. Today's score view is /schedule while the build's
-      # home is the club season (DESIGN §40).
+      # The volleyball and VAL Workers served in workerd, as the cloudflare job serves field hockey's, then held to the
+      # response contract (the `serve: smoke` entry) and put through axe (the `serve: axe` entries; DESIGN §41.5): the
+      # NCVA league's age group, round and team pages are only prerendered, so a Worker that rendered one on request, or
+      # lost one, fails here. axe runs on every event here: these builds have no other server it runs on. Today's score
+      # view is `/` where home is Scores (the VAL's) and /schedule while volleyball's home is the club season (DESIGN §40).
       - name: Install axe-core and Chromium
         if: matrix.serve == 'axe'
         uses: ./.github/actions/install-axe
@@ -602,6 +605,6 @@ jobs:
         run: node scripts/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3119
-          SCVAL_A11Y_SCORE_VIEW: /schedule
+          SCVAL_A11Y_SCORE_VIEW: ${{ matrix.score_view || '/' }}
           # The vinext job's sample on a pull request; every pair on main.
           SCVAL_A11Y_SAMPLE: ${{ github.event_name == 'pull_request' && '1' || '' }}
