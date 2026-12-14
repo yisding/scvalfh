@@ -16,7 +16,7 @@ import { AccountsFileSchema, type AccountsFile } from './accounts-schema';
 import { buildClubPeople, type ClubPeople } from './club-people';
 import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, type ClubPeopleFile } from './club-people-schema';
 import { overlayPeople } from './overlay-join';
-import { buildRegistry, type BuildInput, type Sighting } from './registry-build';
+import { buildRegistry, withoutClubPeople, type BuildInput, type Sighting } from './registry-build';
 import {
   PlayerIdentitySchema,
   PlayersFileSchema,
@@ -236,9 +236,22 @@ export function buildSettledRegistry(
     const now = overlayJoins(root, registry, overrides);
     if (now === joins) break;
     joins = now;
-    registry = buildRegistry(readBuildInput(root, builtBy, overrides, registry), options);
+    registry = buildRegistry(readBuildInput(root, builtBy, overrides, withPreviousClubPeople(registry, input.previous)), options);
   }
   return { registry: withClubPeople(registry, readClubPeople(root, input.previous, registry, overrides)), input };
+}
+
+/**
+ * A school registry just built, with the people `previous` knew only by a club's league roster put back: what a
+ * settling pass reads as the registry it builds on. The school build leaves the club people out (`withoutClubPeople`)
+ * and files none of their pages (data/player-accounts.json) under a school row; it knows them by their being in the
+ * registry it builds on, so a pass built on the school registry alone would read their pages as filed under nobody.
+ */
+export function withPreviousClubPeople(registry: PlayersFile, previous: PlayersFile | null): PlayersFile {
+  if (previous === null) return registry;
+  const { clubIds } = withoutClubPeople(previous);
+  if (clubIds.size === 0) return registry;
+  return { ...registry, players: [...registry.players, ...previous.players.filter((p) => clubIds.has(p.id))] };
 }
 
 // ---------------------------------------------------------------- the club people

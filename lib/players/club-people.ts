@@ -247,6 +247,12 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   const prevClub = previousPlayers.filter((p) => p.identifiers.some((i) => i.kind === 'club-roster'));
   const prevByKey = new Map(prevClub.flatMap((p) => p.identifiers.map((i) => [identifierKey(i), p] as const)));
   const prevById = new Map(prevClub.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p] as const)));
+  // Her rows, too: a second player of her name on another team of the club that season splits her identifier
+  // (club and name, then club, name and roster), and the rows she was on are what is still hers.
+  const prevByRow = new Map<string, Player>();
+  for (const p of prevClub) {
+    for (const s of p.stints) for (const o of s.observations) if (o.src === 'club-roster' && o.url && o.name) prevByRow.set(rowKey(o.url, nameKey(o.name)), p);
+  }
   const draftOfRow = new Map<string, number>();
   drafts.forEach((d, i) => d.rows.forEach((r) => draftOfRow.set(rowKey(r.url, r.key), i)));
   const pairs: Array<[number, number]> = [];
@@ -270,9 +276,9 @@ export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
   const claimed = new Set<string>();
   for (const group of people) {
     const identifiers = group.map((d) => d.identifier).sort((a, b) => byText(identifierKey(a), identifierKey(b)));
-    const before = [...new Set(identifiers.flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : [])))].filter(
-      (p) => !taken.has(p.id) && !used.has(p.id),
-    );
+    const byIdentifier = identifiers.flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : []));
+    const byRow = group.flatMap((d) => d.rows.flatMap((r) => (prevByRow.has(rowKey(r.url, r.key)) ? [prevByRow.get(rowKey(r.url, r.key))!] : [])));
+    const before = [...new Set(byIdentifier.length > 0 ? byIdentifier : byRow)].filter((p) => !taken.has(p.id) && !used.has(p.id));
     before.sort((a, b) => byText(a.id, b.id));
     let id: string;
     if (before.length > 0) id = before[0].id;

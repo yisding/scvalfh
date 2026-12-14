@@ -35,7 +35,7 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 229,
+    "classOfConflicts": 226,
     "clubOnly": 4303,
     "multiSeason": 1693,
     "multiSport": 175,
@@ -58419,18 +58419,7 @@
     {
       "aliases": [],
       "classOf": 2030,
-      "classOfConflicts": [
-        {
-          "classOf": 2029,
-          "kind": "hudl",
-          "level": "jv",
-          "season": "26-27",
-          "sport": "volleyball",
-          "src": "profile",
-          "team": "saint-francis",
-          "url": "https://www.hudl.com/profile/29151646"
-        }
-      ],
+      "classOfConflicts": [],
       "formerIds": [
         "pc642ec0efc"
       ],
@@ -58474,7 +58463,6 @@
               "src": "maxpreps-jv-roster"
             },
             {
-              "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29151646"
@@ -171538,18 +171526,7 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2029,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "volleyball",
-          "src": "profile",
-          "team": "hillsdale",
-          "url": "https://www.hudl.com/profile/25582164"
-        }
-      ],
+      "classOfConflicts": [],
       "formerIds": [
         "pf1d3e25d1d"
       ],
@@ -171598,7 +171575,6 @@
               "src": "maxpreps-stats"
             },
             {
-              "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25582164"
@@ -397213,17 +397189,8 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "volleyball",
-          "src": "maxpreps-roster",
-          "team": "santa-cruz"
-        }
-      ],
+      "classOf": 2027,
+      "classOfConflicts": [],
       "formerIds": [
         "p867faa2b2d"
       ],
@@ -397269,13 +397236,11 @@
               "url": "https://www.maxpreps.com/ca/santa-cruz/santa-cruz-cardinals/athletes/chloe-schantz/?careerid=0prca8b9coorb"
             },
             {
-              "classOf": 2028,
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/chloe_schantz"
             },
             {
-              "classOf": 2028,
               "kind": "prepdig",
               "src": "profile",
               "url": "https://prepdig.com/player/chloe-schantz/"

@@ -14,7 +14,8 @@ import { buildClubPeople, citedRows, classesOfDivision, registrySeason, type Clu
 import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema, ClubPlayerRecordSchema } from '../lib/players/club-people-schema';
 import { buildClubPlayerIndex } from '../lib/players/club-player-index-build';
 import { CLUB_PLAYER_INDEX_PATH, ClubPlayerIndexFileSchema, indexClubPlayers, readClubPlayerIndex } from '../lib/players/club-player-index';
-import { readAccountsFile, readPlayersFile } from '../lib/players/registry-file';
+import { buildRegistry, withoutClubPeople } from '../lib/players/registry-build';
+import { readAccountsFile, readBuildInput, readPlayersFile, withPreviousClubPeople } from '../lib/players/registry-file';
 import { PlayersFileSchema, countPlayers, type PlayersFile } from '../lib/players/registry-schema';
 import { REPO } from './helpers';
 
@@ -149,6 +150,23 @@ describe('buildClubPeople', () => {
     expect(later.people.find((p) => p.id === alpha.id)?.stints.every((s) => s.gone)).toBe(true);
   });
 
+  it('keeps her id when a second player of her name on another team of her club splits her, and when the split ends', () => {
+    const one = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]) }));
+    const [ann] = one.people;
+    expect(ann.identifiers.map((i) => 'roster' in i)).toEqual([false]);
+    const two = buildClubPeople(
+      input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']]), team('ncva-power-2026', '17s', 3, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(one.people) }),
+    );
+    const onHerRoster = two.people.find((p) => p.stints[0].observations[0].url === roster(1))!;
+    const other = two.people.find((p) => p.stints[0].observations[0].url === roster(3))!;
+    expect(onHerRoster.id).toBe(ann.id);
+    expect(other.id).not.toBe(ann.id);
+    expect(two.people.filter((p) => p.stints.every((s) => s.gone))).toEqual([]);
+    // The other team drops its Ann Lee: one identifier of club and name again, and her id with it.
+    const back = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]), previous: registryOf(two.people) }));
+    expect(back.people.find((p) => !p.stints.every((s) => s.gone))?.id).toBe(ann.id);
+  });
+
   it('never mints a school player\'s id, and takes a class year from her own pages', () => {
     const plain = buildClubPeople(input({ copy: copy([team('ncva-power-2026', '16s', 1, 'Alpha VBC', [['Ann', 'Lee']])]) }));
     const id = plain.people[0].id;
@@ -162,6 +180,22 @@ describe('buildClubPeople', () => {
     );
     expect(paged.people[0].classOf).toBe(2028);
     expect(paged.people[0].stints[0].observations.map((o) => o.src)).toEqual(['club-roster', 'profile']);
+  });
+});
+
+describe('a settling pass of the registry build', () => {
+  // `buildSettledRegistry` builds again on its own school registry when a build moved a person to another row. That
+  // registry has no club people; their pages are filed under them all the same, and must not read as nobody's.
+  it('builds on the school registry with the club people it had before, and files their pages under none of its rows', { timeout: 60_000 }, () => {
+    const previous = readPlayersFile(REPO)!;
+    const { previous: school, clubIds } = withoutClubPeople(previous);
+    expect(clubIds.size).toBeGreaterThan(0);
+    const clubPaged = readAccountsFile(REPO)!.players.filter((p) => clubIds.has(p.playerId));
+    expect(clubPaged.length).toBeGreaterThan(0);
+    expect(() => buildRegistry(readBuildInput(REPO, 'test', {}, school!))).toThrow(/no player of the registry/);
+    const onto = withPreviousClubPeople(school!, previous);
+    expect(withoutClubPeople(onto).clubIds).toEqual(clubIds);
+    expect(buildRegistry(readBuildInput(REPO, 'test', {}, onto)).players.map((p) => p.id)).toEqual(school!.players.map((p) => p.id));
   });
 });
 
