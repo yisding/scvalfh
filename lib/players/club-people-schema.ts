@@ -16,7 +16,8 @@
  *   commitment  the college her own page says she has committed to, in its words, and the page; null for none.
  *   alsoOn      league-roster rows of another club that are hers too: a page of hers names both clubs.
  *   sources     the pages the school (and the commitment) rest on, each with what it states, as a club tie's sources
- *               are kept (lib/players/clubs-schema.ts). Never rendered. Her recruiting pages, or her career page on her
+ *               are kept (lib/players/clubs-schema.ts). Never rendered. Her recruiting pages, her club's own pages or
+ *               another public page that names her school (`club-site`, `other`), or her career page on her
  *               school's MaxPreps roster (`maxpreps`): a senior who has graduated is on no list of this season, and the
  *               roster she was on says her school and her class (owner decision, 2026-12-14: Lowell's Isabel Qiu, a
  *               2026 senior on SF Tremors' 2025-26 17s). A MaxPreps page's class is a class year of hers as her
@@ -38,8 +39,13 @@ import { calendarDateKey, httpsUrl, playerId, slugId } from '../schema-primitive
 
 const text = z.string().trim().min(1);
 
-/** Where a fact about a club person was read: her own recruiting page on one of these, or her MaxPreps career page. */
-export const CLUB_PLAYER_SOURCE_KINDS = ['sportsrecruits', 'hudl', 'prepdig', 'maxpreps'] as const;
+/**
+ * Where a fact about a club person was read: her own recruiting page on one of these, her MaxPreps career page, her
+ * club's own site (`club-site`: a team, alumni or commitments page that names her and her school) or another public
+ * page that names her and her school (`other`: a league's all-league or all-city list, a news story). Whatever page
+ * makes the case (owner decision, 2026-12-14: "use whatever sources make sense. Don't restrict us artificially").
+ */
+export const CLUB_PLAYER_SOURCE_KINDS = ['sportsrecruits', 'hudl', 'prepdig', 'maxpreps', 'club-site', 'other'] as const;
 
 /** A MaxPreps career page: a school's roster names the player there, with her class. */
 const MAXPREPS_CAREER_PAGE = /^https:\/\/www\.maxpreps\.com\/[a-z]{2}\/[^?#]+\/athletes\/[^/?#]+\/\?careerid=[a-z0-9]+$/;

@@ -25,7 +25,8 @@
     "Round of 2026-12-12 (owner's request for another club and recruiting page search; owner's decision of the day: \"Go ahead and link club ties using your best judgment\": a match earlier rounds left out only as a common name on a page that names no school is linked when the class year agrees and the club is within a plausible commute of the school, medium, its basis saying so; a tie is still refused where the evidence points to another person). The NCVA rosters were re-read on TM2Sign that day (data/volleyball/club-rosters.json: 1,191 teams, 7,838 players; the 2027 league's teams with players 42 to 81), and pnpm compare-club-rosters:volleyball reported 23 exact-name matches clubs.json did not cite: all 23 are ties now (medium, on the roster alone; Eclipse 16, White Stone 5, Mountain View 1, X TEAM 1; 22 on a 2027 roster, current for 2026-27, and JV Vivienne Pablo on MVVC G 15 Purple of the 2026 league). Eight of them had a 2025-26 tie at another club, which now reads past (as Kitana Manalo's Tyrants tie): Panda 15-1 (Evelyn Su, Sarah Xiao, YiZe Sun, Yufei Wu), Panda 14-1 (Letong Qu), White Stone U15 Power (Abigail Tsao), Legend 14 (Megumi Pugel) and Red Rock 15 Devin HYBRID (Naomi Shen). Maggie Williams (Sacred Heart Cathedral JV), left out on 2026-11-28 as a common name a class year off, now matches X TEAM 15 - Assassins of the 2027 league with her class and is linked. Club pages that name no school (note above on club rosters: 'about 60 exact-name matches were left out'), resolved by the decision where they are the club's current rosters: Mountain View Volleyball Club's 2026-2027 LeagueApps rosters (27 teams, G 10 Red to G 18 Red, each read twice the same day) gave 27 new ties (medium, current 2026-27; two of them, Los Altos JV Brianna Bessette and Monta Vista JV Audrie Suen, are names that are not common a class year younger than the team's age group, under the owner's decision of 2026-11-28) and the roster to 37 Mountain View ties other pages had made, which now read current for 2026-27 and show the roster's team; the Academy of Volleyball's SportsRecruits player list (a name and class year per row, undated, but its age groups are the 2026-27 season's) gave 5 new ties (medium, current 2026-27) and its source to 21 Academy ties, which read current for 2026-27. Where those rosters put a player at another club than a 2025-26 tie, that tie reads past (14 at Mountain View, 8 at Academy). Annabelle Yang (Homestead), on two Mountain View 2026-27 teams (G 15 Red and G 14 Red) and on Panda's and Academy's 2026 rosters, is not linked: the rows read as more than one girl. Five JV players' Hudl pages, found by that day's Hudl team-roster sweep, are now linked in data/player-accounts.json (Lynbrook's Sarah Yang and Melody Zeng, Willow Glen's Robin Maric, Amaya Fujii and Ellie Crew; their JV rows have no grade, so the pages' class years let the comparison match them): Sarah Yang to Lakas (Lakas 16 Power, 2026 league), Panda and Academy (her Hudl team list, past), Melody Zeng to Red Rock (Red Rock 15 Chi), Amaya Fujii to Legend (Legend 14) and Robin Maric to Stingray (Stingray 14 Black, high: her Hudl page names it). Willow Glen JV's Emma Reid (no grade) is tied to Stingray 15 Black on the class of 2029 that Hudl's roster of Willow Glen's own JV team gives her (her profile is private and not linked). Still not linked, as the decision leaves them: rows whose class year disagrees with the team's age group (Natalie Baker, Vanessa Yang, Emily Gonzalez, Ava Sanchez, Sofia Zamora, Corrine Li, Diana Nguyen, Isela Santana on SF Elite 17 Samantha and the rest the comparison lists as class-year-differs, and Mountain View's Genevieve Lee, Sarah Eng and Emma Lee rows); names at two tracked schools (Emma Jin, Sophia Liu, Ashley Li, Isabella Wong, Chloe Cullen, Anna Wang, Annabelle Wang); names on two clubs' rosters in one season (Rebecca Li of Wilcox: MVVC G 16 Black and FPVC 15 REN 2; Ellie Yang of Los Gatos JV: MVVC G 14 Black and Tyrants 14 Black; Annabelle Yang); rows with no grade and no linkable page giving a class (Santa Teresa's Leyla Mammadova, Payton Himan, Alexis Lum, Emma Ishida and Brianna Nguyen, four of them on Stingray 16 Black, SportsRecruits pages of four of the names giving the class of 2028 but no school or hometown; Leland JV's Genevieve Lam, Maya Otell and Olivia Li; Yerba Buena JV's Ann Thai); clubs with no record or far away (Golden State 17 Black for Milpitas' Isabella Lee under another form of the name; Tstreet Sierra Nevada for Christopher JV's Sophia McGhie); and Palo Alto JV's Elle Martin ('Elle Maslin' of Academy West 15 HP-2), whose pages read as two girls. Eastside's Izabella Martinez (left out on 2026-11-28) is on no re-read roster. Vision's team pages could not be read (the connection was reset), so its 2026-27 teams were not compared; Legend's team pages give only its Legend 16 roster, the 2025-26 one already cited. TM2Sign served three 2027 teams empty that day (MORGAN HILL 15 BLACK, EBS Cesar, Main Beach 15 Elite Gino); Sydney Walczak's and Skye Hunter's Morgan Hill ties, which cite the first, are kept as they were (owner's decision of 2026-12-12: keep what is known of a team that empties its roster, the kept copy carrying its last-read players forward). Claimed MaxPreps career pages of JV players, read that day, gave club blocks: Milpitas' Emma Tam's Lakas tie and Piedmont Hills' Yicheng Qian's Panda tie (Panda 16-1) now cite them (high), and Christopher's Maja Ysabel Handog is tied to Sand City (Sand City 15 Black, high). SportsRecruits pages found by that day's address probe: Mountain View JV's Megan Henry (left out above as a class year off) names Red Rock and the class of 2030 on her own page, so her Red Rock 15 Harley tie is linked (high); Palo Alto JV's Maia Ratchev's own page names her Academy team (her tie now high); Live Oak's Ava Cranmer-Brown's own page names Fusion's 16.2 Steel. Fusion Volleyball's own SportsRecruits player list (95 rows on five teams, undated, read twice the same day; its 17.1, 16.x and 15.1 teams read as 2026-27 by Ava Cranmer-Brown's page) gave 8 new ties (Ava Cranmer-Brown high; Sophia Cranmer-Brown, Keana Martines and Christopher JV's Alexis Nyein, whose class years agree, medium, current 2026-27; Andrew Hill's Briana Do on 15.2 Steel, a 52-player list with class years 2027 to 2030, medium, status unknown; and three names that are not common a class year off, Branham JV's Vesper Bottu-Manzi, Leigh's Carmen Guerrand and Westmont JV's Maliah Grote, medium, current 2026-27) and its source to 4 Fusion ties (Leilani Gonzalez, Sofija Vulevic, Isabella Beatz and Emma Youri, now current 2026-27 with the list's team). The list's class years run a year before the rows' for most players it shares with them (Vesper Bottu-Manzi's own page gives 2028 where the list gives 2027; Isabella Beatz and Sofija Vulevic, tied by their own pages, are listed a year early), so a year off is read as the club's entry; common names a year off (Emily Lloyd, Karlie Vo, Zoe Bautista, Anya Desai), Iona Kwon (two years off), the 15.2 Steel rows a year off (Payton Mendonca, Breanna Cobb, Jezzaray Edem, Isabella Del Vecchio, Harshita Girdhar, Osayi Inneh) and rows with no grade (Evie Malone, Avery Folkers, Keira Mullins) are not linked. Every cited roster was re-read live the same day. At assembly the same day, the Fusion list was taken back off every tie whose row's class year it misses by one. A source a year off is accepted only on a league roster marked classYearDiffers (lib/players/clubs-schema.ts), so such a tie was left out of the rosters (pnpm roster-drift). Emma Youri's, Sofija Vulevic's and Isabella Beatz's Fusion ties are back as they were before the round, on their own pages. The three ties the list alone supported (Vesper Bottu-Manzi, Carmen Guerrand, Maliah Grote) are not linked, pending the owner's word on the list's class years. Evie Malone's own SportsRecruits page (class of 2027) and Willow Glen's 2026-27 roster (grade 11, filled the same day) disagree, so her tie is left out until one of them changes.",
     "Ties on the 2026 18s rosters, 2026-12-13 (owner's request: \"Add the 19 club ties\"). That day the kept copy's 2026 Power League 18s began to be compared on the classes of 2027 and 2028, the players who played up on them, since the 18s' own classes have graduated (README, \"Club rosters in the other sports\"). pnpm compare-club-rosters:volleyball then matched 19 varsity rows on eight 18s rosters under the league-roster rule, 17 under the row's own name and 2 under another form of it (Christopher's Maddie Ridgway, 'Madison Ridgway' on SAND 18-Gold; Live Oak's Isabel Iboa Torres, 'Isabella Torres' on Kalani 17/18s - Lei). The eight rosters were re-read on TM2Sign the same day under a generic client name (1.2 s apart) and still list all 19. Eight are new ties on a roster alone (medium, current, 2025-26): Emily Chan (Monta Vista) and Hannah Law (Prospect) on Panda 18-1; Meiko Quarton (Prospect), Ellie Dong and Olivia Munday (Valley Christian) on Tropical Touch - 18 Teine Samoa Moni; Carlyn Firmansyah (Mercy Burlingame) on SF TREMORS 18 JAGUARS; Emily Shen (Castilleja) on Red Rock 18 Katie - Redwood City; and Isabel Iboa Torres on Kalani's team, the weakest of the 19 (another form of the name, at an East Bay club, for a Morgan Hill school). Eleven ties other pages had made gain the roster as a source (Anja Covert, Ariana Sadigh and Alaina Chang at Academy; Jacey Tseng and Emmy Liu at Panda; Ariel Tepora, Sofia Peypoch and Sadie Kollar at ENCORE; Danielle Miller at City Beach; Victoria Roussere at Tropical Touch; Maddie Ridgway at SAND). Nine that read unknown now read current for 2025-26 with the roster's team; Victoria Roussere's was current already (a Prep Dig page of 2026-06-16, and an NCSA line for 2027) and is left as it was; Maddie Ridgway's reads past, 2025-26, since her Mountain View Volleyball Club tie is current for 2026-27. Added the same day on the owner's word: Palo Alto's Maia Wadhwani (class of 2029) on Academy West 18 HP-1, with her Hudl profile, which gives the club team, the class of 2029 and jersey 8 as the roster does; she played up three years, one more than the classes the 18s are compared on, so the roster source is marked classYearDiffers and the comparison still lists the row as class-year-differs.",
     "Ties under another form of the name, 2026-12-13 (the owner's word: \"Regina Stella Broshear should be linked with Mitty where she's listed as just Stella Broshear\", then \"Check if any other players are missing a link\"). Stella Broshear's Vision tie now cites Vision 16 Gold's 2025-26 league roster, which lists her as 'Regina Stella Broshear'. pnpm compare-club-rosters:volleyball, with a middle name gone by and a second surname left out now read as other forms of a name (lib/players/club-rosters.ts isAnotherFormOf), lists no match left uncited. A looser sweep of the kept copy (a shared surname with first names close, or one name's words within the other; the class the row's grade gives admitted by the team's age group) gave 35 pairs. Three are one player and are linked, each on the league roster alone, read from the kept copy: Brie Eisenberg ('Gabrielle Eisenberg', Academy West 16 National, a source added to her Academy tie), Marlenne Monge ('Marlenne Monge Caceres', UVAC Urban Volleyball 16 Andrew) and Julia Koksheneva ('Iuliia Koksheneva', Stingray 15 Black). Three more were likely and left for the owner's word, who then said to link them (\"Go ahead and link\"): Eve Dixon of Palo Alto ('Genevieve Dixon', Red Rock 15 Devin HYBRID - Redwood City), Bella Herrera of Saint Francis JV ('Issabella Herrera', MVVC G 15 Red) and Devin Caditan of Piedmont Hills, class of 2027 ('Devynn Caditan', Tropical Touch - 18 Teine Samoa Moni of the 2026 league, an 18s team four other tracked players played up on). Each is a new tie on the roster alone (medium, current for 2025-26), read from the kept copy; the nickname table gained the three forms (lib/players/nicknames.ts). The rest read as other people (Tiana and Bianca Veamatahau, Ava and Savannah Hwang, Ziana and Ciana Rodriguez, Olivia and Olive Wilson, and names two letters apart on common surnames) or were ruled on before (Ann Thai, Sophia McGhie, Izabella Martinez, Elle Martin).",
-    "Round of 2026-12-13, the 100 teams added that day (the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents; 995 varsity and 502 JV rows): 441 ties for 395 players at 54 schools. 244 rest on an NCVA Power League roster alone (medium, current; pnpm compare-club-rosters:volleyball over the kept copy reported 361 exact-name matches at these schools, and the 356 whose name the live TM2Sign roster still lists were tied, 317 on a 2026 roster and 39 on a 2027 one; Chloë Singer-Smith, Lylah South, Madison Song, Kaitlyn Hagen and Anuhea Shiveley are no longer on the 2027 roster the copy has them on, so they are not tied). The other 197 rest on the players' own pages, read twice: the team lists of their Hudl profiles on the school's team, their NCSA pages' dated Club Information, their MaxPreps career pages' club teams and their SportsRecruits CLUB/TEAMS blocks, and Prep Dig player pages that name the school; where a page and a roster name the same club the tie carries both. A tie shows its newest current source's team and season: a Hudl team marked '2026 - Present' (Hudl's year opens the club season) or an NCSA entry for 2027 (NCSA's closes it) outranks the 2025-26 roster, which stays as the earlier season's evidence. Five earlier-season ties read past because a later season's tie at another club is current (the 2026-11-28 rule): Sophie Marks' NorStar, Teagan Forcier-Koranda's Encore, Alyssa Mahadew's NorStar, Annette Arutyunov's SF Elite and Julia Cai's Panda. Kylah Kaywood's Red Rock tie is unknown, not current: its NCSA 2027 entry is a 16s team, which a class of 2027 player could not play on that season. Ellie Polnar's and Kiley Roeder's SportsRecruits profiles name no school (they are hers by class year and hometown), so their Academy ties are medium. Most ties: Academy 68, Sand City 53, Red Rock 38, Encore 37, Main Beach 32, IMUA 30, SF Elite 24, Slainte 20. Not tied, the club having no record here: Montgomery County (a Maryland club, past), Rush, Santa Cruz Beach Volleyball Club, the Watsonville Starlings, Synergy Force (Roseville), Golden Gate Beach (Berkeley), '101 elite volleyball' and Cal Poly's 'MBsand'. The 29 matches the comparison makes only under another form of a name are left for a person, as before."
+    "Round of 2026-12-13, the 100 teams added that day (the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents; 995 varsity and 502 JV rows): 441 ties for 395 players at 54 schools. 244 rest on an NCVA Power League roster alone (medium, current; pnpm compare-club-rosters:volleyball over the kept copy reported 361 exact-name matches at these schools, and the 356 whose name the live TM2Sign roster still lists were tied, 317 on a 2026 roster and 39 on a 2027 one; Chloë Singer-Smith, Lylah South, Madison Song, Kaitlyn Hagen and Anuhea Shiveley are no longer on the 2027 roster the copy has them on, so they are not tied). The other 197 rest on the players' own pages, read twice: the team lists of their Hudl profiles on the school's team, their NCSA pages' dated Club Information, their MaxPreps career pages' club teams and their SportsRecruits CLUB/TEAMS blocks, and Prep Dig player pages that name the school; where a page and a roster name the same club the tie carries both. A tie shows its newest current source's team and season: a Hudl team marked '2026 - Present' (Hudl's year opens the club season) or an NCSA entry for 2027 (NCSA's closes it) outranks the 2025-26 roster, which stays as the earlier season's evidence. Five earlier-season ties read past because a later season's tie at another club is current (the 2026-11-28 rule): Sophie Marks' NorStar, Teagan Forcier-Koranda's Encore, Alyssa Mahadew's NorStar, Annette Arutyunov's SF Elite and Julia Cai's Panda. Kylah Kaywood's Red Rock tie is unknown, not current: its NCSA 2027 entry is a 16s team, which a class of 2027 player could not play on that season. Ellie Polnar's and Kiley Roeder's SportsRecruits profiles name no school (they are hers by class year and hometown), so their Academy ties are medium. Most ties: Academy 68, Sand City 53, Red Rock 38, Encore 37, Main Beach 32, IMUA 30, SF Elite 24, Slainte 20. Not tied, the club having no record here: Montgomery County (a Maryland club, past), Rush, Santa Cruz Beach Volleyball Club, the Watsonville Starlings, Synergy Force (Roseville), Golden Gate Beach (Berkeley), '101 elite volleyball' and Cal Poly's 'MBsand'. The 29 matches the comparison makes only under another form of a name are left for a person, as before.",
+    "Round of 2026-12-14 (the clubs of the 2025-26 Power League top 25 teams of each age group with no record): ten records added. Written 2026-12-14 from the NCVA's TM2Sign registration lists (event 2585, the 2027 Girls Power League, one unpaged list of 846 team rows, for nine clubs; event 2136, the 2026 league, for NCVC, which is not on the 2027 list) and each club's own site. Read with curl, and in headless Chrome where a site draws its pages in the browser (Sprocket Sports sites of Northern Nevada Juniors and Tstreet; the SportsEngine team lists of Golden State and NCVC; SynergyForce's team rosters; two Dynamix pages): omnivolleyball.com and its LeagueApps rosters, synergyforcevbc.com, ragevball.com, valleyathletics.co (where valleyvolleyballacademy.com redirects), clubsolano.com, nnjvball.com, tstreetvolleyball.com (the Sierra Nevada branch's pages and its 2025/26 club packet), goldenstatevolleyballclub.com, dynamixvbc.com and ncvcvolleyball.com. Not readable as registered: RAGE's listed site 'Ragevbc.com' does not exist (no DNS record); its site ragevball.com was found by search and is the same club (Ripon, and all 22 registered team names, which carry the coach's first name, are among the 23 girls' teams on its site). Tstreet Sierra Nevada and Golden State registered no website; Tstreet's pages are found under the Irvine club's site (same Carson City address as registered) and Golden State's site by search (Manteca, team names matching the registration). dynamixvbc.com dropped connections and its practice-locations page could not be read. Club Solano's site names no practice place, so its city is the registered P.O. box's (Suisun City). Identity: RAGE VBC is Ripon's RAGE (USAV code RIPOR), not Rage Westside of Belmont (RAGWS, its own record); NCVC is the Rocklin/Grass Valley club, not NorCal Volleyball Club (norcal-volleyball-club); Tstreet Sierra Nevada is the Reno/Carson City branch of Irvine's Tstreet, recorded as its own club because the league registers it apart; Golden State Volleyball Club is the Manteca club, not any other club of the name. City is where the site says the club trains rather than the registered address where they differ: OMNI Rancho Cordova (P.O. box in Sacramento), SynergyForce Roseville (registered in Rocklin), Northern Nevada Juniors Reno (registered in Sparks), Tstreet Sierra Nevada Reno (registered in Carson City, its second gym), NCVC Rocklin (registered in Grass Valley). All ten are region elsewhere (Sacramento area, Central Valley, Solano and Nevada). founded is set only where a page states a year (OMNI 2020, Club Solano 1994, NNJ 2009); SynergyForce ('17th year'), RAGE ('20th year') and NCVC ('21st season') give counts only."
   ],
   "clubs": [
     {
@@ -4953,6 +4954,818 @@
         }
       ],
       "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "omni-volleyball-club",
+      "name": "OMNI Volleyball Club",
+      "shortName": "OMNI",
+      "aliases": [
+        "OMNI",
+        "OMNI Volleyball",
+        "OMNI Sports"
+      ],
+      "website": "https://omnivolleyball.com/",
+      "city": "Rancho Cordova",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "OMNI Volleyball Club says it was established in 2020 by four Sacramento-area coaches, and it trains in two buildings with nine courts on Folsom Boulevard in Rancho Cordova; its mailing address is a P.O. box in Sacramento. For 2026-27 it lists girls' club teams from 11s to 18s at National, Elite, Power and Prime levels, a separate OMNI Premier program, a boys' program, and youth programs from 1st to 8th grade.",
+      "founded": 2020,
+      "programs": [
+        {
+          "name": "Girls club teams, 11s-18s (2026-27)",
+          "detail": "27 teams listed: National and Elite at every age from 11s to 18s, Power from 12s to 17s, Prime from 14s to 16s, and 15 Pulse; each team page gives its schedule (WCVBA, NCVA Power League and national qualifier events) and links a LeagueApps roster",
+          "source": "https://omnivolleyball.com/girls-teams/"
+        },
+        {
+          "name": "OMNI Premier girls teams (2026-27)",
+          "detail": "Five teams: Premier 17-1, 16-1, 15-1, 14-1 and 13-1; described as competitive 1s and 2s rosters with regional and multi-day events and a smaller travel commitment; tryouts concluded",
+          "source": "https://omnivolleyball.com/omni-premier-girls-teams/"
+        },
+        {
+          "name": "OMiNIs Minis (grades 1-3, girls)",
+          "detail": "Instructional only, no tryouts: 2027 sessions January 4-February 26 and March 8-April 30, eight weekly one-hour Monday practices",
+          "source": "https://omnivolleyball.com/youth-development/"
+        },
+        {
+          "name": "OMiNIs Juniors (grades 4-6, boys and girls)",
+          "detail": "January-May 2027, Wednesday and alternate Friday practices; five WCVBA Juniors league events in the Sacramento area, February 6 to May 1, 2027",
+          "source": "https://omnivolleyball.com/youth-development/"
+        },
+        {
+          "name": "OMNI EDGE (grades 7-8)",
+          "detail": "Eight-week middle school academy, Fridays 6-7:30 p.m., February 5-March 26, 2027; boys and girls train in separate groups",
+          "source": "https://omnivolleyball.com/youth-development/"
+        },
+        {
+          "name": "Winter Break Training",
+          "detail": "Four camps, December 21-23 and December 28-30, 2026, $225 per camp per week; open to athletes from any club",
+          "source": "https://omnivolleyball.com/clinics/"
+        },
+        {
+          "name": "OMNI Select and Next Prep (girls)",
+          "detail": "OMNI Select: an application- and invitation-based middle-school program; Next Prep: high school development for girls outside a school volleyball program",
+          "source": "https://omnivolleyball.com/clinics/"
+        },
+        {
+          "name": "Charter School program",
+          "detail": "Beginner and intermediate/advanced sessions on Tuesdays and Wednesdays, $70 a week, for athletes of six listed charter schools",
+          "source": "https://omnivolleyball.com/charter-school/"
+        },
+        {
+          "name": "Boys program",
+          "detail": "National, Elite and Power teams in the fall; selected 13s or 14s teams play a spring season; Boys OMNI EDGE in spring",
+          "source": "https://omnivolleyball.com/boys-program/"
+        }
+      ],
+      "rosterPages": [
+        "https://omnivolleyball.com/girls-teams/",
+        "https://omnivolleyball.com/omni-premier-girls-teams/"
+      ],
+      "sources": [
+        {
+          "url": "https://omnivolleyball.com/",
+          "what": "Home page: menu (girls, boys, Premier, youth development, training), featured commits, mailing address P.O. Box 19511, Sacramento"
+        },
+        {
+          "url": "https://omnivolleyball.com/our-mission/",
+          "what": "About: established in 2020 by four coaches 'in Sacramento and surrounding areas'; mission statement"
+        },
+        {
+          "url": "https://omnivolleyball.com/our-facility/",
+          "what": "Facility: OMNI Buildings I (courts 1-5) and II (courts 6-9), 11327 Folsom Blvd., Rancho Cordova"
+        },
+        {
+          "url": "https://omnivolleyball.com/contact-us/",
+          "what": "Contact page: email and social handles; no street address"
+        },
+        {
+          "url": "https://omnivolleyball.com/girls-program/",
+          "what": "Girls program: club volleyball for 10s-18s; National + Elite, Power + Prime and OMNI Premier levels; girls tryouts concluded"
+        },
+        {
+          "url": "https://omnivolleyball.com/girls-teams/",
+          "what": "2026-2027 girls teams, each linking a team page"
+        },
+        {
+          "url": "https://omnivolleyball.com/teams/omni-16-national/",
+          "what": "A team page: 2026-27 tournament schedule and a 'See Roster' link to the team's LeagueApps roster"
+        },
+        {
+          "url": "https://omnivolleyball.leagueapps.com/clubteams/5076746/teamRoster?teamId=8031154&ngmp_2023_iframe_transition=1",
+          "what": "LeagueApps roster of 16 National, '2026-2027 OMNI Girls Volleyball Club Season': players with current school, grade and position"
+        },
+        {
+          "url": "https://omnivolleyball.com/omni-premier/",
+          "what": "OMNI Premier: 2026-27 season, tryouts concluded, competitive 1s and 2s teams"
+        },
+        {
+          "url": "https://omnivolleyball.com/omni-premier-girls-teams/",
+          "what": "2026-2027 OMNI Premier girls teams (13-1 to 17-1)"
+        },
+        {
+          "url": "https://omnivolleyball.com/youth-development/",
+          "what": "Youth development: OMiNIs Minis, OMiNIs Juniors and OMNI EDGE with 2027 dates"
+        },
+        {
+          "url": "https://omnivolleyball.com/clinics/",
+          "what": "Training and clinics: Winter Break Training 2026, OMNI Select, Next Prep, private lessons"
+        },
+        {
+          "url": "https://omnivolleyball.com/charter-school/",
+          "what": "Charter school training program: days, levels, rate, approved charter schools"
+        },
+        {
+          "url": "https://omnivolleyball.com/boys-program/",
+          "what": "Boys program: National, Elite and Power teams, spring season, Boys OMNI EDGE"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club OMNI (alias OMNI, USAV code OMNIV), P.O. box in Sacramento, website omnivolleyball.com; 16 teams (11 National to 18 National)"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "synergyforce-volleyball-club",
+      "name": "SynergyForce Volleyball Club",
+      "shortName": "SynergyForce",
+      "aliases": [
+        "SynergyForce",
+        "SFV",
+        "Synergy Force"
+      ],
+      "website": "https://synergyforcevbc.com/",
+      "city": "Roseville",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "SynergyForce Volleyball Club says it is entering its 17th year serving the Greater Sacramento area, and it trains at its own practice facility at 10050 Foothills Blvd in Roseville (its NCVA registration gives a Rocklin address). Its girls' side is divided into National, Power, Premier and In-House/Juniors programs, and it also runs a boys' club, a Youth Academy and camps and clinics; it calls itself a JVA member club and a founding club of the West Coast Volleyball Association (WCVBA).",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls National program",
+          "detail": "13 teams: 18-1, 17-1, 17-2, 16-1, 16-2, 15-1, 15-2, 14-1, 14-2, 13-1, 13-2, 12-1 and 11-1 National; qualifiers and elite invitationals with the goal of Junior National Championships",
+          "source": "https://synergyforcevbc.com/team-category/national-program/"
+        },
+        {
+          "name": "Girls Power program",
+          "detail": "15 teams from 12 Gold to 18 Gold (Gold, Black and Silver); qualifiers and regional events with less out-of-area travel",
+          "source": "https://synergyforcevbc.com/team-category/power-program/"
+        },
+        {
+          "name": "Girls Premier program",
+          "detail": "21 teams from 11s to 18s (Red, White, Blue, Pink and Teal); mostly local tournaments in the greater Sacramento area, every athlete plays in each match",
+          "source": "https://synergyforcevbc.com/team-category/premier-program/"
+        },
+        {
+          "name": "In-House and Juniors programs",
+          "detail": "In-House for ages 13-14 and Juniors for 12 and under: one Saturday practice a week from December, five local one-day tournaments, no tryouts (placement date October 31)",
+          "source": "https://synergyforcevbc.com/girls-club/in-house-juniors/"
+        },
+        {
+          "name": "Youth Academy",
+          "detail": "Training for beginning and intermediate athletes at the Roseville facility; December 6, 13 and 20, $20 per training day",
+          "source": "https://synergyforcevbc.com/youth-academy-2/"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "Indoor training at the Roseville practice facility and beach training at Harry Crabb Park in Roseville; no dates listed when read",
+          "source": "https://synergyforcevbc.com/camps-clinics/"
+        },
+        {
+          "name": "Boys club",
+          "detail": "National and Power programs",
+          "source": "https://synergyforcevbc.com/"
+        }
+      ],
+      "rosterPages": [
+        "https://synergyforcevbc.com/team-category/national-program/",
+        "https://synergyforcevbc.com/team-category/power-program/",
+        "https://synergyforcevbc.com/team-category/premier-program/"
+      ],
+      "sources": [
+        {
+          "url": "https://synergyforcevbc.com/",
+          "what": "Home page: 'entering our 17th year', girls and boys programs, Youth Academy, commitments, facility address 10050 Foothills Blvd, Roseville"
+        },
+        {
+          "url": "https://synergyforcevbc.com/about-us/",
+          "what": "About: 17th year, 54+ girls teams across four programs, founding WCVBA club, 2025/2026 national bids"
+        },
+        {
+          "url": "https://synergyforcevbc.com/about-us/facility/",
+          "what": "Practice facility, 10050 Foothills Blvd, Roseville"
+        },
+        {
+          "url": "https://synergyforcevbc.com/girls-club/",
+          "what": "Girls club: National, Power, Premier and In-House/Juniors programs described"
+        },
+        {
+          "url": "https://synergyforcevbc.com/girls-club/in-house-juniors/",
+          "what": "In-House and Juniors programs: ages, practices, tournaments, placement date"
+        },
+        {
+          "url": "https://synergyforcevbc.com/team-category/national-program/",
+          "what": "National program team list, each linking a team page"
+        },
+        {
+          "url": "https://synergyforcevbc.com/team-category/power-program/",
+          "what": "Power program team list"
+        },
+        {
+          "url": "https://synergyforcevbc.com/team-category/premier-program/",
+          "what": "Premier program team list"
+        },
+        {
+          "url": "https://synergyforcevbc.com/teams/16-1-national-2/",
+          "what": "A team page (rendered in a browser): roster table of numbers and player names, and a December-to-May tournament schedule"
+        },
+        {
+          "url": "https://synergyforcevbc.com/youth-academy-2/",
+          "what": "Youth Academy: December training days, cost, Roseville facility"
+        },
+        {
+          "url": "https://synergyforcevbc.com/camps-clinics/",
+          "what": "Camps and clinics: indoor and beach training locations in Roseville"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club SynergyForce Volleyball Club (alias SynergyForce, USAV code FORCE), 500 Menlo Dr., Rocklin, website synergyforcevbc.com; 13 National teams (11-1 to 18-1)"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "rage-volleyball-club",
+      "name": "Rage Volleyball Club",
+      "shortName": "RAGE",
+      "aliases": [
+        "RAGE",
+        "RAGE VBC",
+        "Rage Volleyball",
+        "Rage VB"
+      ],
+      "website": "https://ragevball.com/",
+      "city": "Ripon",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Rage Volleyball Club is a non-profit club based in Ripon, with a 28,500-square-foot, six-court facility at 811 West River Road, and lists the communities it draws from as Brentwood, Livermore, Lodi, Manteca, Merced, Modesto, Oakdale, Ripon, Sonora, Stockton, Tracy and Turlock. It says it enters its 20th year with the 2026-27 girls' club season, for which it lists 23 girls' teams from 11s to 18s; it also runs boys' teams, a non-travel Rage Academy and a physical education program for charter-school students.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 11s-18s (2026-27)",
+          "detail": "23 teams, each with its schedule: 18-Carmelo, 18-Tony, 17-Greg, 17-Toa, 16-Garren, 16-Carmelo, 16-Scott, 15-Ari, 15-Jerry, 15-Ben, 15-Breanna, 14-Garren, 14-Sarah, 14-Jerry, 14-Aly, 14-Gabi, 13-Nicole, 13-Sidney, 13-Paige, 13-Cambria, 12-Fatima, 12-Devyn, 11-Becca; practices begin the week of November 30; NCVA Power League, WCVBA events and national qualifiers",
+          "source": "https://ragevball.com/girls-volleyball/"
+        },
+        {
+          "name": "Boys teams, 14s-18s (2026-27)",
+          "detail": "Five teams, 14s to 18s, with 2026-27 fall schedules (the 14s and 15s begin the week of August 17); the 14s add a spring season extension in 2027",
+          "source": "https://ragevball.com/boys-volleyball/"
+        },
+        {
+          "name": "2027 Rage Academy",
+          "detail": "Non-travel program for athletes outside Rage's club teams, no tryout: 12 Friday training sessions from January 8, 2027 (girls 4th-6th grade; girls 7th-8th grade and boys 9-14) and four Saturday tournament days; $795",
+          "source": "https://ragevball.com/girls-volleyball/2027-rage-academy/"
+        },
+        {
+          "name": "Rage Physical Education Program",
+          "detail": "Hour-long Wednesday classes for 6th-12th grade students of partner charter schools; no prior experience needed",
+          "source": "https://ragevball.com/inside-rage/charter-school-program/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://ragevball.com/",
+          "what": "Home page: club in Ripon, 'For 20 years', communities near us, facility at 811 West River Rd, six courts, 28,500 sq ft"
+        },
+        {
+          "url": "https://ragevball.com/girls-volleyball/",
+          "what": "Girls volleyball: 'enters its 20th year', 2026-27 team list with each team's schedule; no player rosters"
+        },
+        {
+          "url": "https://ragevball.com/boys-volleyball/",
+          "what": "Boys volleyball: 2026-27 teams and schedules"
+        },
+        {
+          "url": "https://ragevball.com/girls-volleyball/2027-rage-academy/",
+          "what": "2027 Rage Academy: groups, dates, price, Ripon facility"
+        },
+        {
+          "url": "https://ragevball.com/inside-rage/",
+          "what": "Inside Rage: club goals, recruiting program, training and facility"
+        },
+        {
+          "url": "https://ragevball.com/inside-rage/charter-school-program/",
+          "what": "Physical education program: 'a non-profit competitive volleyball club based in Ripon, CA'"
+        },
+        {
+          "url": "https://ragevball.com/facility/",
+          "what": "Facility: 28,500 sq ft in Ripon, Taraflex courts, training equipment"
+        },
+        {
+          "url": "https://ragevball.com/club-accomplishments/",
+          "what": "Club accomplishments by season (2024, 2025 national finishes)"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club RAGE VBC (alias RAGE, USAV code RIPOR), P.O. Box 722, Ripon; website given as 'Ragevbc.com', a domain that does not resolve; 22 teams whose names match the site's"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "valley-volleyball-academy",
+      "name": "Valley Volleyball Academy",
+      "shortName": "VVA",
+      "aliases": [
+        "VVA",
+        "Valley Athletics"
+      ],
+      "website": "https://valleyathletics.co/about-vva/",
+      "city": "Fresno",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Valley Volleyball Academy is the volleyball program of Valley Athletics, a volleyball and basketball facility at 5097 E. Dakota in Fresno. It forms teams from 11U to 18U at National, West Coast and California levels, says it is a team for players \"from Bakersfield to Merced\" with no high school affiliations, and competes in USA Volleyball, JVA and WCVBA events; it also runs camps, small-group training, private lessons and a beginner league.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Club teams, 11U-18U",
+          "detail": "Three levels: National (2-3 practices a week, NCVA league play and 2-3 USAV national qualifiers), West Coast (2 practices a week, WCVBA regional league) and California (1-2 practices a week, local and Northern California tournaments)",
+          "source": "https://valleyathletics.co/about-vva/"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "Seasonal volleyball camps, an All Skills Camp (typically 3rd-8th grade), a Pass/Set/Serve camp, a DS/Libero Intensive and a College Coaches Camp",
+          "source": "https://valleyathletics.co/valley-volleyball-academy/"
+        },
+        {
+          "name": "Small group and private training",
+          "detail": "Small-group sessions for intermediate to advanced players with one coach; one-on-one private lessons",
+          "source": "https://valleyathletics.co/valley-volleyball-academy/"
+        },
+        {
+          "name": "Valley Juniors (beginner league)",
+          "detail": "Beginner volleyball league for younger athletes coached by VVA staff",
+          "source": "https://valleyathletics.co/valley-volleyball-academy/"
+        }
+      ],
+      "rosterPages": [
+        "https://valleyathletics.co/vva-team-rosters/"
+      ],
+      "sources": [
+        {
+          "url": "https://valleyathletics.co/",
+          "what": "Valley Athletics home page (the address valleyvolleyballacademy.com redirects here): Fresno facility, Valley Volleyball Academy and Valley Basketball Academy, address 5097 E. Dakota, Fresno"
+        },
+        {
+          "url": "https://valleyathletics.co/about-vva/",
+          "what": "About VVA: team levels (National, West Coast, California), teams for 11-18U levels, VolleyLens rankings as of November 2026"
+        },
+        {
+          "url": "https://valleyathletics.co/valley-volleyball-academy/",
+          "what": "VVA programs: camps, small-group training, private lessons, Valley Juniors, adult open gym"
+        },
+        {
+          "url": "https://valleyathletics.co/vva-team-rosters/",
+          "what": "VVA team rosters: eight teams (17s, 16s, 15s) each linking a PDF roster uploaded February-March 2026"
+        },
+        {
+          "url": "https://valleyathletics.co/wp-content/uploads/2026/02/VVA-16-Adams-National.pdf",
+          "what": "One team's PDF: players with graduation year, position and number, and its 2026 tournament schedule"
+        },
+        {
+          "url": "https://valleyathletics.co/vva-faqs/",
+          "what": "FAQs: competes in USAV, JVA and WCVBA events; players 'from Bakersfield to Merced', no high school affiliations; tryouts"
+        },
+        {
+          "url": "https://valleyathletics.co/about/",
+          "what": "About Valley Athletics: the facility and its leaders"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Valley Volleyball Academy (alias VVA, USAV code VAVBC), 5097 E Dakota Ave, Fresno, website valleyvolleyballacademy.com; 9 teams (12s to 17s)"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "club-solano-volleyball",
+      "name": "Club Solano Volleyball",
+      "shortName": "Club Solano",
+      "aliases": [
+        "Club Solano",
+        "Club Solano Volleyball Club"
+      ],
+      "website": "https://www.clubsolano.com/",
+      "city": "Suisun City",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Club Solano Volleyball says it is a non-profit youth sports organization established in 1994 that plays in the NCVA league. Its site lists a Juniors program, summer and fall-ball programs played mostly in Solano County, and a travel/competitive club season for girls (November to May) and boys (August to December); the site gives no practice location, and the city here is that of its P.O. box in the NCVA registration.",
+      "founded": 1994,
+      "programs": [
+        {
+          "name": "Club season (travel/competitive), all levels",
+          "detail": "Girls mid/end of November to mid-May (to July for a team that makes Nationals), tryouts late July to early August for 15-18 and mid to late October for 9-14; boys mid/end of August to December; travel within a 3-4 hour radius and possibly out of state",
+          "source": "https://www.clubsolano.com/custom_pages/69824/programs"
+        },
+        {
+          "name": "Juniors Program (beginner/intermediate)",
+          "detail": "Tentatively March to April/May; no tryouts; clinic setting, 1-2 practices a week, no travel; about $850-$1,000",
+          "source": "https://www.clubsolano.com/custom_pages/69824/programs"
+        },
+        {
+          "name": "Summer (beginner/intermediate)",
+          "detail": "June to July; tryouts early to mid May; tournaments mostly in Solano County; about $850-$1,000",
+          "source": "https://www.clubsolano.com/custom_pages/69824/programs"
+        },
+        {
+          "name": "Fall Ball (beginner/intermediate)",
+          "detail": "End of August to October; tryouts late July to early August; tournaments local to Solano County; about $850-$1,000",
+          "source": "https://www.clubsolano.com/custom_pages/69824/programs"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.clubsolano.com/",
+          "what": "Home page (a Jersey Watch site): club name and menu (Program Descriptions, About the Club); no address or team list"
+        },
+        {
+          "url": "https://www.clubsolano.com/custom_pages/39768/club-history",
+          "what": "About the club: non-profit youth sports organization established in 1994, '27th season of competition in NCVA league'"
+        },
+        {
+          "url": "https://www.clubsolano.com/custom_pages/69824/programs",
+          "what": "Program descriptions: Juniors, Summer, Fall Ball and club season, with timeframes, tryouts and costs"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Club Solano Volleyball (USAV code SOLNO), P.O. Box 336, Suisun City, website clubsolano.com; 12 teams (11 Maroon to 17 Maroon)"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "northern-nevada-juniors-volleyball-club",
+      "name": "Northern Nevada Juniors Volleyball Club",
+      "shortName": "NNJ",
+      "aliases": [
+        "NNJ",
+        "Northern Nevada Juniors",
+        "NNJ Volleyball"
+      ],
+      "website": "https://nnjvball.com/",
+      "city": "Reno",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Northern Nevada Juniors Volleyball Club says it has served Northern Nevada since 2009 and is based in the Reno/Sparks/Tahoe area, training at Swift Sportsdome and NevDex Sports Lab in Reno; it is a member of the NCVA and the WCVBA. For 2026-27 it offers National, Regional and Local club teams, and programs from Kids Court (age 3) through fundamentals clinics, a Minis league and a middle school academy; its site also carries the Northern Nevada Volleyball League, a one-day-tournament league at Swift Sportsdome.",
+      "founded": 2009,
+      "programs": [
+        {
+          "name": "Girls club teams (2026-27)",
+          "detail": "Three team types, November to April/May: National (3+ practices a week, 18-24 tournament days), Regional (2 practices, WCVBA or NNVL leagues and the Junior Far Western Qualifier) and Local (1-2 practices, local play)",
+          "source": "https://nnjvball.com/club/tryouts"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "2026-27 Fundamentals sessions for 3rd-8th grade at Swift Sportsdome (November-December 2026, January and February 2027), plus programs from pre-K to high school prep and boys",
+          "source": "https://nnjvball.com/club/campsandclinics"
+        },
+        {
+          "name": "Youth programs",
+          "detail": "Kids Court, a new Minis League (boys and girls, grades 2-4), Spring Teams (grades 7-8) and a Middle School Academy (grades 6-8)",
+          "source": "https://nnjvball.com/"
+        },
+        {
+          "name": "Northern Nevada Volleyball League (NNVL)",
+          "detail": "Established 2022; 12U, 14U and HS divisions; four single-day tournaments and a two-day championship at Swift Sportsdome, January 30 to May 2, 2027",
+          "source": "https://nnjvball.com/club/volleyballleague"
+        }
+      ],
+      "rosterPages": [
+        "https://nnjvball.com/club/18jason",
+        "https://nnjvball.com/club/69035"
+      ],
+      "sources": [
+        {
+          "url": "https://nnjvball.com/",
+          "what": "Home page (a Sprocket Sports site, rendered in a browser): 'Serving Northern Nevada and surrounding areas since 2009', Reno | Sparks | Tahoe, open programs, calendar of team practices (13s to 15s)"
+        },
+        {
+          "url": "https://nnjvball.com/club/about",
+          "what": "About NNJ: 'Since 2009', programs for ages 3-18, open tryouts, practices at Swift Sportsdome-South Meadows"
+        },
+        {
+          "url": "https://nnjvball.com/club/tryouts",
+          "what": "Club info: based in Reno/Sparks/Tahoe, NCVA and WCVBA member, 2026-2027 team types"
+        },
+        {
+          "url": "https://nnjvball.com/club/facilities",
+          "what": "Locations: Swift Sportsdome (1465 South Meadows Parkway, Reno) and NevDex Sports Lab (3380 Lakeside Ct, Reno)"
+        },
+        {
+          "url": "https://nnjvball.com/club/18jason",
+          "what": "Team page 18 Jason: roster with jersey numbers, positions, graduation years and commitments"
+        },
+        {
+          "url": "https://nnjvball.com/club/69035",
+          "what": "Team page 18 Chin: roster with jersey numbers, positions and graduation years"
+        },
+        {
+          "url": "https://nnjvball.com/club/campsandclinics",
+          "what": "Camps and clinics: 2026-27 Fundamentals sessions and other open registrations"
+        },
+        {
+          "url": "https://nnjvball.com/club/volleyballleague",
+          "what": "Northern Nevada Volleyball League: established 2022, divisions, 2027 dates, fees"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Northern Nevada Juniors Volleyball Club (alias NNJ, USAV code NNEJR), 1575 Linda Way, Sparks, NV, website nnjvball.com; teams NNJ 15 Amanda and NNJ 15 Kuna"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "tstreet-sierra-nevada-volleyball-club",
+      "name": "Tstreet Sierra Nevada Volleyball Club",
+      "shortName": "Tstreet SN",
+      "aliases": [
+        "Tstreet Sierra Nevada",
+        "Tstreet SN",
+        "Tstreet Sierra NV"
+      ],
+      "website": "https://tstreetvolleyball.com/club/contact-tstreet-sn",
+      "city": "Reno",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Tstreet Sierra Nevada is the Northern Nevada branch of Tstreet Volleyball Club, an Irvine club that also has Inland Empire and Las Vegas branches; it trains at Tstreet Reno (4675 Aircenter Circle) and Tstreet Carson (5680 Morgan Mill Road, Carson City, its registered address), and holds its tryouts in Reno. Its 2025/2026 club packet describes Elite Travel and Regional Travel girls' teams from 11U to 18U practising three times a week; it also runs a beach club season, camps and clinics in Reno and Carson City, and private lessons.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 11U-18U",
+          "detail": "2025/2026 packet: Elite Travel teams (two practices a week at Tstreet Reno, one at Tstreet Carson; one or two Junior National Qualifiers and a showcase) and Regional Travel teams (three practices a week at the home gym, mainly local, including the Far Western JNQ); tryouts at Tstreet Reno, July for 15U-18U and October for 11U-14U",
+          "source": "https://ssprodst.blob.core.windows.net/library/221/477976cd-7ede-4eb3-bbc7-a767edf19241-07-17-2025-02-30-57-817.pdf"
+        },
+        {
+          "name": "2026-2027 Beach Club Season - Sierra Nevada",
+          "detail": "The branch's first beach club season, December 6, 2026 to May 16, 2027, on indoor beach courts at Tstreet Reno; girls and boys in grades 8-12 with club team experience; five competition days; $1,800 full season",
+          "source": "https://tstreetvolleyball.com/all-programs/category/913"
+        },
+        {
+          "name": "Private lessons (Reno and Carson City)",
+          "detail": "Court reservations at either gym, October 24, 2026 to April 3, 2027, for athletes currently playing with Tstreet",
+          "source": "https://tstreetvolleyball.com/all-programs/category/913"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "2026-2027 Reno winter camps and clinics and 2027 Carson City winter camps and clinics (menu entries); the packet adds a Tweens program for ages 10-14 and year-round camps and clinics for ages 10-18",
+          "source": "https://tstreetvolleyball.com/"
+        }
+      ],
+      "rosterPages": [
+        "https://tstreetvolleyball.com/club/sn-12-rich",
+        "https://tstreetvolleyball.com/club/44561"
+      ],
+      "sources": [
+        {
+          "url": "https://tstreetvolleyball.com/",
+          "what": "Tstreet Volleyball Club home page (a Sprocket Sports site, rendered in a browser): Irvine, Inland Empire, Las Vegas and Sierra Nevada branches; Sierra Nevada menu (contact, beach club season, Reno and Carson camps and clinics)"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/contact-tstreet-sn",
+          "what": "Contact Tstreet Sierra Nevada: club email and phone; facilities Tstreet Reno (4675 Aircenter Circle) and Tstreet Carson (5680 Morgan Mill Road, Carson City); mailing address in Irvine"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/ourfacilities",
+          "what": "Facilities of every branch: Sierra Nevada's Reno (north) and Carson City (south) facilities"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/whoweare",
+          "what": "Who we are: Tstreet's mission and vision, the club as a whole"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/all-programs/category/913",
+          "what": "Tstreet Sierra Nevada programs: Reno and Carson private lessons 2026/27, 2026-2027 beach club season"
+        },
+        {
+          "url": "https://ssprodst.blob.core.windows.net/library/221/477976cd-7ede-4eb3-bbc7-a767edf19241-07-17-2025-02-30-57-817.pdf",
+          "what": "Tstreet Sierra Nevada 2025/2026 Club Information Packet (PDF on the club's Sprocket file store): 'Reno | Carson City', tryouts, practices, team types, fees"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/sn-12-rich",
+          "what": "Team page 'SIERRA NEVADA 12-Rich': players with jersey number, graduation year (2031) and position; season not stated"
+        },
+        {
+          "url": "https://tstreetvolleyball.com/club/44561",
+          "what": "Team page '25/26 SIERRA NEVADA 17-Carson Tami': players with number, position and graduation year"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Tstreet Sierra Nevada (team prefix Tstreet SN, USAV code TSRSN), 5680 Morgan Mill Road, Carson City, NV, no website given; 7 teams (15s to 18s)"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "golden-state-volleyball-club",
+      "name": "Golden State Volleyball Club",
+      "shortName": "Golden State",
+      "aliases": [
+        "Golden State",
+        "Golden State VBC",
+        "GSVC",
+        "GVBC"
+      ],
+      "website": "https://www.goldenstatevolleyballclub.com/",
+      "city": "Manteca",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Golden State Volleyball Club was founded to grow volleyball \"throughout Manteca and the surrounding communities\" and says it competes in tournaments across the Central Valley and Northern California, with affordable tuition, payment plans and fundraising to lower costs. Its home page lists girls' teams U12-U17, boys' teams U12-U18 and a Juniors program for 2nd-6th grade; its 2026-27 team list runs from 11 Black to 18 Black.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams (2026-27)",
+          "detail": "19 teams: 18 Black, 18/17 Gold, 17 Black, 17 Teal, 16 Black, 16 Gold, 16 Teal, 15 Black, 15 Gold, 15 Teal, 14 Black, 14 Gold, 14 Teal, 13 Black, 13 Gold, 13 Teal, 12 Black, 12 Gold, 11 Black; the team pages post no roster",
+          "source": "https://www.goldenstatevolleyballclub.com/page/show/9646027-2026-2027-teams"
+        },
+        {
+          "name": "Juniors (2nd-6th grade, boys and girls)",
+          "detail": "January-May, skills evaluation in mid-January instead of tryouts, one practice a week, four tournaments",
+          "source": "https://www.goldenstatevolleyballclub.com/page/show/8617976-juniors-2nd-6th-grade"
+        },
+        {
+          "name": "Boys teams, U12-U18",
+          "detail": "Listed on the home page; the coaches page names a Boys 18 Black team that earned a Nationals bid",
+          "source": "https://www.goldenstatevolleyballclub.com/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.goldenstatevolleyballclub.com/",
+          "what": "Home page (a SportsEngine site): girls U12-U17, boys U12-U18 and Juniors; tournaments across the Central Valley and NorCal; club email; no address"
+        },
+        {
+          "url": "https://www.goldenstatevolleyballclub.com/page/show/8587658-about-us",
+          "what": "Coaches and administrators: the founder 'established the club with a vision of growing the game of volleyball throughout Manteca and the surrounding communities'; affordable tuition"
+        },
+        {
+          "url": "https://www.goldenstatevolleyballclub.com/page/show/9646027-2026-2027-teams",
+          "what": "26-27 Teams (rendered in a browser): 19 girls' team pages"
+        },
+        {
+          "url": "https://www.goldenstatevolleyballclub.com/page/show/9646154-16-black",
+          "what": "A team page (rendered in a browser): team name only, no roster or schedule"
+        },
+        {
+          "url": "https://www.goldenstatevolleyballclub.com/page/show/8617976-juniors-2nd-6th-grade",
+          "what": "Juniors program for 2nd-6th grade"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Golden State Volleyball Club (USAV code GSVBC), 563 Catmint St, Manteca, no website given; 13 teams (12s to 18s) whose names match the site's 2026-27 list"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "dynamix-volleyball-club",
+      "name": "Dynamix Volleyball Club",
+      "shortName": "Dynamix",
+      "aliases": [
+        "Dynamix",
+        "Dynamix VBC",
+        "Club Woodland Volleyball"
+      ],
+      "website": "https://dynamixvbc.com/",
+      "city": "Woodland",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Dynamix Volleyball Club, previously known as Club Woodland Volleyball, is a 501(c)(3) non-profit run by a volunteer board that offers a competitive junior program for girls aged 10 to 18 from Woodland, Davis, Dixon, Esparto, Winters, Arbuckle and surrounding areas. It practises at Douglass Middle School and holds tryouts at Pioneer High School, both in Woodland; for 2026-27 it lists eight girls' teams from 12s to 17/18s in the NCVA Power and Premier leagues, and a fall Dynamite League.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls league teams (2026-27)",
+          "detail": "12 Black (Premier), 13 Black (Power), 14 Black (Power), 14 Purple (Premier), 15 Black (Power), 16 Black (Power), 16/15 Purple (Premier) and 17/18 Black (Power); fees $2,800-$3,900",
+          "source": "https://dynamixvbc.com/2026-27-club-fees"
+        },
+        {
+          "name": "Tryouts (2026-27)",
+          "detail": "15s-18s on Friday, July 24 and 12s-14s on Friday, October 9, at Pioneer High School; makeups July 26 and October 11 (the October makeup at Douglass Middle School)",
+          "source": "https://dynamixvbc.com/"
+        },
+        {
+          "name": "2026 Fall Dynamite League",
+          "detail": "No tryouts; Sundays 5-7 pm at Douglass Middle School, September 13 to October 25; $250",
+          "source": "https://dynamixvbc.com/dynamite-league"
+        },
+        {
+          "name": "Youth Developmental Academy (girls, 3rd-8th grade)",
+          "detail": "Fall Sunday sessions at Douglass Middle School; described as in its 14th year",
+          "source": "https://dynamixvbc.com/dynamite-league"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://dynamixvbc.com/",
+          "what": "Home page: 2026 tryout dates and places, about us (formerly Club Woodland Volleyball; towns served; practices at Douglass Middle School), contact 'Woodland, California', team menu 12 Black to 17 Black"
+        },
+        {
+          "url": "https://dynamixvbc.com/about-us",
+          "what": "About us (rendered in a browser): 501(c)(3) non-profit, volunteer board, NCVA Regional Area League; code of conduct"
+        },
+        {
+          "url": "https://dynamixvbc.com/mission",
+          "what": "Mission: competitive junior program for young women ages 10 to 18"
+        },
+        {
+          "url": "https://dynamixvbc.com/2026-27-club-fees",
+          "what": "2026-27 girls league team fees, each team with its Power or Premier level"
+        },
+        {
+          "url": "https://dynamixvbc.com/tryouts",
+          "what": "2026-27 tryouts registration (rendered in a browser)"
+        },
+        {
+          "url": "https://dynamixvbc.com/16-black-1",
+          "what": "A team page: '16 Black NCVA Power League schedule', schedule to come, coaching staff; no player roster"
+        },
+        {
+          "url": "https://dynamixvbc.com/dynamite-league",
+          "what": "2026 Fall Dynamite League and Youth Developmental Academy"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club Dynamix Volleyball Club (USAV code DYNAM), P.O. Box 8929, Woodland, website dynamixvbc.com; teams 13, 14, 15 and 16 Black"
+        }
+      ],
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "slug": "northern-california-volleyball-club",
+      "name": "Northern California Volleyball Club",
+      "shortName": "NCVC",
+      "aliases": [
+        "NCVC",
+        "NCVC - Northern California Volleyball Club"
+      ],
+      "website": "https://www.ncvcvolleyball.com/",
+      "city": "Rocklin",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Northern California Volleyball Club (NCVC) calls itself one of the top boys' and girls' power volleyball programs in the Sacramento Valley and trains at the Clarke Dominguez Gym, 5035 Meyers Street, Rocklin; its mailing address is a P.O. box in Grass Valley. Its site is mostly about the boys' program (6th-12th grade, 2026-2027 its 21st season); for girls it posts a 15s-18s dues schedule for its 15 & 16 Mizuno and 17 Mizuno teams.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 15s-17s",
+          "detail": "Dues schedule for 15 & 16 Mizuno ($3,700) and 17 Mizuno ($3,900), covering Power League registration, qualifier and other tournament fees (season not stated)",
+          "source": "https://www.ncvcvolleyball.com/page/show/1548742-girls-payments"
+        },
+        {
+          "name": "Boys club (6th-12th grade)",
+          "detail": "Nationally competitive program; fall and summer seasons; WCVBA boys league, SoCal Cup and NorCal Cup events, AAU or USAV national championships",
+          "source": "https://www.ncvcvolleyball.com/page/show/1482596-boys-club"
+        },
+        {
+          "name": "Small group lessons (girls and boys)",
+          "detail": "$40 a lesson, 1:8 coach-to-player ratio, at Clarke Dominguez Memorial Gymnasium in Rocklin; open to the public",
+          "source": "https://www.ncvcvolleyball.com/page/show/1662823-small-group-lessons"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.ncvcvolleyball.com/",
+          "what": "Home page (a SportsEngine site): menu (Calendar, Boys Club, Training Options, Contact Us, Costs & Payments), small group lessons, links"
+        },
+        {
+          "url": "https://www.ncvcvolleyball.com/page/show/1482596-boys-club",
+          "what": "Boys club: 2026-2027 is our 21st season; 'one of the top Boys & Girls Power Volleyball Programs in the Sacramento Valley'; national results"
+        },
+        {
+          "url": "https://www.ncvcvolleyball.com/page/show/1520145-contact-information",
+          "what": "Contact: training facility Clarke Dominguez Gym, 5035 Meyers Street, Rocklin"
+        },
+        {
+          "url": "https://www.ncvcvolleyball.com/page/show/1489610-ncvc-training-options",
+          "what": "Training options open to the public at the Rocklin gym"
+        },
+        {
+          "url": "https://www.ncvcvolleyball.com/page/show/1662823-small-group-lessons",
+          "what": "Small group lessons for girls and boys: cost, ratio, schedule, Rocklin gym"
+        },
+        {
+          "url": "https://www.ncvcvolleyball.com/page/show/1548742-girls-payments",
+          "what": "Girls payments: 15s-18s dues for 15 & 16 Mizuno and 17 Mizuno; mailing address PO Box 2107, Grass Valley"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2136",
+          "what": "NCVA 2026 Girls Power League registration list (event 2136): club NCVC - Northern California Volleyball Club (alias NCVC, USAV code NCVCB), 13305 Goldenchain Ct, Grass Valley, website ncvcvolleyball.com; teams NCVC 14-, 15-, 16- and 17-Mizuno. The club is not on the 2027 league's list (event 2585) when read"
+        }
+      ],
+      "checkedOn": "2026-12-14"
     }
   ],
   "memberships": [
@@ -12855,10 +13668,19 @@
       "name": "Cali Tangaan",
       "club": "vision-volleyball-club",
       "clubTeam": "17 Blue 25-26",
-      "status": "unknown",
-      "asOf": null,
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "medium",
       "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248401/roster",
+          "kind": "league-roster",
+          "quote": "Vision 17 Blue (17s) | Tangaan, Calliope",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Calliope Tangaan"
+        },
         {
           "url": "https://www.hudl.com/profile/21118994",
           "kind": "hudl",
@@ -12876,7 +13698,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; Prep Dig or PrepVolleyball names her school and her club. Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. The page spells her name differently from the roster (a nickname or variant), so medium."
+      "basis": "Her Hudl profile (on her school's own volleyball team) lists the club in its team list; Prep Dig or PrepVolleyball names her school and her club. Found in the 2026-11-14 round and read twice; no source gives a 2026 club season, so the status is unknown. The page spells her name differently from the roster (a nickname or variant), so medium. The 2025-26 league roster of Vision 17 Blue (17s) lists her as Calliope Tangaan, the full form of Cali, the team her Hudl profile names: cited 2026-12-14 in the 2026-12-14 round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings that had no school (owner's request, after Peni Brown); status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "p6806e97635",
@@ -40039,6 +40861,86 @@
         }
       ],
       "basis": "Academy Volleyball's 2025-26 league roster lists her as Catarina Brione de Oliveira (Academy North 16 National, 16s), her name on Burlingame's list (Catarina Brione) with the rest of her surname; her own pages, filed under that row's club person by the 2026-12-14 club round, name Burlingame High School and the class of 2028, as her school's list does: high confidence. Tied 2026-12-14, in the owner's request to link players like Luella Larochelle-Tran. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). Her own pages, filed under that row's club person by the 2026-12-14 club round before this tie made the row hers, name Burlingame High School and the class of 2028, as her school's list does; they are kept here as sources."
+    },
+    {
+      "playerId": "pb1e25ed947",
+      "name": "Ellie Yang",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 14 Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246363/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 14 Black (14s) | Yang, Ellie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found in the 2026-12-14 round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings that had no school (owner's request, after Peni Brown): Los Gatos's MaxPreps roster lists her (MaxPreps career 2qcjng7f2elg0, hers in the registry), class of 2030, and Mountain View Volleyball Club's league roster lists a player of her name (2025-26 MVVC G 14 Black (14s)), a class its age group admits. No other tracked school has a player of the name. The comparison of league rosters reads only this season's lists, which do not name her. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "pcdea906950",
+      "name": "Victoria Woo",
+      "club": "panda-volleyball-club",
+      "clubTeam": "Panda 18-1",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254617/roster",
+          "kind": "league-roster",
+          "quote": "Panda 18-1 (18s) | Woo, Victoria",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found in the 2026-12-14 round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings that had no school (owner's request, after Peni Brown): Monta Vista's MaxPreps roster lists her (MaxPreps career jab780r3akj11, hers in the registry), class of 2026, and Panda Volleyball Club's league roster lists a player of her name (2025-26 Panda 18-1 (18s)), a class its age group admits. No other tracked school has a player of the name. The comparison of league rosters reads only this season's lists, which do not name her. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p7b923aae91",
+      "name": "Aline Grinspan",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 18 Navy",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254648/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 18 Navy (18s) | Grinspan, Aline",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found in the 2026-12-14 round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings that had no school (owner's request, after Peni Brown): Harker's MaxPreps roster lists her (MaxPreps career 747er1c0upf77, hers in the registry), class of 2026, and ENCORE Volleyball Club's league roster lists a player of her name (2025-26 ENCORE 18 Navy (18s)), a class its age group admits. No other tracked school has a player of the name. The comparison of league rosters reads only this season's lists, which do not name her. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p38e14717fb",
+      "name": "Shyla Wang",
+      "club": "red-rock-volleyball",
+      "clubTeam": "Red Rock 18 Katie - Redwood City",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254599/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 18 Katie - Redwood City (18s) | Wang, Shyla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found in the 2026-12-14 round of the top 25 teams of each age group of the 2026 NCVA Girls Power League's standings that had no school (owner's request, after Peni Brown): Prospect's MaxPreps roster lists her (MaxPreps career 6qs86tcevr3m6, hers in the registry), class of 2026, and Red Rock Volleyball Club's league roster lists a player of her name (2025-26 Red Rock 18 Katie - Redwood City (18s)), a class its age group admits. No other tracked school has a player of the name. The comparison of league rosters reads only this season's lists, which do not name her. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     }
   ],
   "notSame": [

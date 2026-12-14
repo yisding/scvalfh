@@ -2444,7 +2444,7 @@ players in volleyball without a high school link see if you can find evidence of
 recruiting pages. Link all the recruiting pages you can find for the players. Let's give volleyball club players a
 full player record in our data jsons like high school players. If you find links to schools outside of our covered
 high schools display them also"). Every player of a club's league roster in the kept copy whose row no club tie cites
-is a *club person* of `data/players.json` (`lib/players/club-people.ts`; 4,303 on the committed copy, both club
+is a *club person* of `data/players.json` (`lib/players/club-people.ts`; 5,319 on the committed copy, both club
 seasons), with an id that never changes, a stint a club season on her club (level `club`) and the class year her own
 pages give. Her recruiting pages are filed under her in `data/player-accounts.json` (round `club`), and what her pages
 say of her (her high school, her commitment) in `data/volleyball/club-people.json`; `pnpm build-players` rebuilds the
@@ -2470,6 +2470,20 @@ row became her club tie (66 ties). A tie now also cites her older row at the sam
 aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a hyphenated surname's first half, a
 surname with its particle, a renamed MaxPreps career). A page or roster whose class disagrees with her own page's is
 left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon Bay's Sophia Serrano is SF Elite's).
+The top 25 teams of each age group (2026-12-14, the owner's request after Laguna Creek's Peni (Mina) Brown, a school
+this site does not cover; 13s to 18s, from the 2025-26 standings): 1,101 of their 1,842 players had no school. Ten
+clubs of those teams had no record in `data/volleyball/clubs.json` (OMNI, SynergyForce, RAGE, Valley Volleyball
+Academy, Club Solano, Northern Nevada Juniors, Tstreet Sierra Nevada, Golden State, Dynamix, NCVC), so their
+players were no club people; they have records now, mapped in the kept copy's `clubSlugs`. Each player was then
+looked for on MaxPreps (its search by name, and the 2025-26 and 2026-27 rosters of 631 Northern California and
+Reno-area schools, read whole), Hudl, SportsRecruits, Prep Dig and a web search. A MaxPreps career counts when it
+is the only one of her name (or a nickname, middle-name or hyphen form of it) with a class her team's age group
+admits at a school in the area (a girl who moved schools is her newest career); a namesake of that class at a
+second area school, a page naming another school, or a class her own page contradicts leaves her out. 585 more
+club people have a high school (200 high, 385 medium; 17 at schools this site covers, 28 in Nevada), and 299 more
+pages are linked; four rows became club ties of covered schools' players, one by hand on each name. A club person's
+school may now rest on her club's own page or another public page (`club-site`, `other`; the owner's word: "use
+whatever sources make sense"). 511 are still without a school, 255 of them 13s, most in middle school.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's
