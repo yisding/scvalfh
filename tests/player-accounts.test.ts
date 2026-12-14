@@ -104,11 +104,20 @@ describe('data/player-accounts.json', () => {
     expect(AccountSchema.safeParse(prep({ url: 'https://prepsoccer.com/player/damien-arellano/' })).success).toBe(false);
   });
 
-  it('links a PrepSoccer or Prep Hoops page only where the page says the player has claimed it', () => {
+  it('takes a Prep Dig page as a volleyball page at the site\'s own player address (2026-12-14)', () => {
+    const prep = (over: object = {}) => page({ platform: 'prepdig', url: 'https://prepdig.com/player/grace-basso/', sports: ['volleyball'], ...over });
+    expect(AccountSchema.safeParse(prep()).success).toBe(true);
+    expect(AccountSchema.safeParse(prep({ sports: ['basketball'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ url: 'https://prepdig.com/team/ca/marin-catholic/' })).success).toBe(false); // a school's page
+    expect(AccountSchema.safeParse(prep({ url: 'https://prepdig.com/player/grace-basso' })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/player/grace-basso/' })).success).toBe(false);
+  });
+
+  it('links a PrepSoccer, Prep Hoops or Prep Dig page only where the page says the player has claimed it', () => {
     // The file's own record of it: PrepSoccer writes a page for any player it covers, so the note must say the
     // page was read as claimed ("Player Claimed: This player is currently claimed"), and when.
     const pages = file.players.flatMap((p) =>
-      p.accounts.filter((a) => a.platform === 'prepsoccer' || a.platform === 'prephoops').map((a) => ({ p, a })),
+      p.accounts.filter((a) => a.platform === 'prepsoccer' || a.platform === 'prephoops' || a.platform === 'prepdig').map((a) => ({ p, a })),
     );
     expect(pages.some(({ a }) => a.platform === 'prephoops')).toBe(true);
     for (const { p, a } of pages) {
