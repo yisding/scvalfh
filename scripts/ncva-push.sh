@@ -14,7 +14,7 @@
 # source again on top of it. state=conflict, the reason in $RUNNER_TEMP/ncva-reason.txt, exit 0 (the issue says so).
 #
 # After a rebase that moved the base (commits pushed during the run), the gate runs again (scripts/ncva-gate.sh: the
-# whole suite, then the volleyball build and its four checks) on the tree to be pushed: a pull request merged meanwhile
+# whole suite, then the volleyball Worker and its four checks) on the tree to be pushed: a pull request merged meanwhile
 # can add a tie that the new event file does not back (tests/club-teams.test.ts). If the rebase brought in a change to
 # package.json or pnpm-lock.yaml, `pnpm install --frozen-lockfile` runs first (bounded by INSTALL_TIMEOUT, default 10m),
 # so the gate runs on the dependencies of the tree it tests; an install that fails holds the push like a failed gate.

@@ -33,7 +33,7 @@
 #                        was refused): each withdrawal is committed ALONE, whatever the gate says on it; the rest waits
 #        held            a file changed, no withdrawal, and the gate failed or did not finish on it
 #   3. The gate, for a file that changed: scripts/ncva-gate.sh, the WHOLE suite (`pnpm test`) and then the volleyball
-#      build with its four checks, on exactly the tree to be committed, so a commit of this run never turns the branch
+#      Worker with its four checks, on exactly the tree to be committed, so a commit of this run never turns the branch
 #      red but for a withdrawal: the schema test, the registry's, the join check of item 4 (tests/club-teams.test.ts:
 #      every tie citing a row of the new file must find a team of the tie's club), every page test that reads the file,
 #      and the built pages. A failed gate holds the file (a person settles a join the new data breaks: README, "The NCVA
@@ -304,7 +304,7 @@ elif [ -z "$files" ]; then
     log_tail >> "$reason"
   fi
 else
-  # The gate (scripts/ncva-gate.sh): the whole suite, then the volleyball build and its four checks, on the tree to be
+  # The gate (scripts/ncva-gate.sh): the whole suite, then the volleyball Worker and its four checks, on the tree to be
   # committed. A pass commits the whole read. A failure holds it, but for a withdrawal: that goes out alone (above).
   run_gate "$tmp/ncva-gate.txt"
   gate="$result"
