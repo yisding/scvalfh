@@ -40,12 +40,12 @@
     "multiSeason": 1693,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 31033,
-    "players": 15726,
+    "observations": 31057,
+    "players": 15737,
     "review": 150,
     "stintConflicts": 218,
-    "stints": 18633,
-    "withCareer": 10710
+    "stints": 18644,
+    "withCareer": 10721
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -27012,6 +27012,11 @@
               "url": "https://www.hudl.com/profile/20164217"
             },
             {
+              "jersey": "2",
+              "name": "P. Morales Jr.",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -28759,6 +28764,52 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "carmel"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p07d8eacc26",
+      "identifiers": [
+        {
+          "careerId": "5she43d70n288",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "K. Orth",
+      "nameParts": {
+        "first": "K.",
+        "last": "Orth",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "K. Orth"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "K. Orth",
+          "observations": [
+            {
+              "jersey": "24",
+              "name": "K. Orth",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
@@ -61972,6 +62023,11 @@
               "lastName": "Labatt",
               "name": "Rex Labatt",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "R. Labatt",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -68058,6 +68114,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sf-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p12a0a804dc",
+      "identifiers": [
+        {
+          "careerId": "kktf3qe15bd22",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "O. Ali",
+      "nameParts": {
+        "first": "O.",
+        "last": "Ali",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "O. Ali"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "35",
+          "level": "varsity",
+          "name": "O. Ali",
+          "observations": [
+            {
+              "jersey": "35",
+              "name": "O. Ali",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
@@ -75798,6 +75900,52 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "capuchino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p14c2b02959",
+      "identifiers": [
+        {
+          "careerId": "v1i6htddoslvf",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. DeAnda",
+      "nameParts": {
+        "first": "M.",
+        "last": "DeAnda",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "M. DeAnda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "M. DeAnda",
+          "observations": [
+            {
+              "jersey": "4",
+              "name": "M. DeAnda",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "soledad"
         }
       ]
     },
@@ -117006,6 +117154,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "J. Pereira",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/28837012"
@@ -141797,6 +141950,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/22675393"
+            },
+            {
+              "jersey": "22",
+              "name": "Z. Hunzie",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -185106,6 +185264,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/22758849"
+            },
+            {
+              "jersey": "32",
+              "name": "C. Deshazo Jr.",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -234147,6 +234310,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "0",
+              "name": "C. Chu",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -243374,6 +243542,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "cov-team-fb"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p409f573246",
+      "identifiers": [
+        {
+          "careerId": "41h8a8r11jsdd",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Zamora",
+      "nameParts": {
+        "first": "J.",
+        "last": "Zamora",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "J. Zamora"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "23",
+          "level": "varsity",
+          "name": "J. Zamora",
+          "observations": [
+            {
+              "jersey": "23",
+              "name": "J. Zamora",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "soledad"
         }
       ]
     },
@@ -301948,6 +302162,11 @@
               "url": "https://www.hudl.com/profile/24886194"
             },
             {
+              "jersey": "24",
+              "name": "J. Morales",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -319108,6 +319327,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/28838001"
+            },
+            {
+              "jersey": "1",
+              "name": "A. Gomez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -408005,6 +408229,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/28814075"
+            },
+            {
+              "jersey": "21",
+              "name": "A. Urquidez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -518819,6 +519048,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p89f81ddc1e",
+      "identifiers": [
+        {
+          "careerId": "01hvop4ie55bb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "K. Li",
+      "nameParts": {
+        "first": "K.",
+        "last": "Li",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "K. Li"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "K. Li",
+          "observations": [
+            {
+              "jersey": "5",
+              "name": "K. Li",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -539095,6 +539370,52 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "carmel"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8ee4df0e16",
+      "identifiers": [
+        {
+          "careerId": "aa6cbngaf54bb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Calderon",
+      "nameParts": {
+        "first": "D.",
+        "last": "Calderon",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "D. Calderon"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "D. Calderon",
+          "observations": [
+            {
+              "jersey": "3",
+              "name": "D. Calderon",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "soledad"
         }
       ]
     },
@@ -571770,6 +572091,11 @@
               "lastName": "Flores",
               "name": "Omar Flores",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "O. Flores",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -576618,6 +576944,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/18191492"
+            },
+            {
+              "jersey": "11",
+              "name": "M. Landa",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -623970,6 +624301,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa779cfb19a",
+      "identifiers": [
+        {
+          "careerId": "mv5fumdbao8m6",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "O. Saw",
+      "nameParts": {
+        "first": "O.",
+        "last": "Saw",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "O. Saw"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "30",
+          "level": "varsity",
+          "name": "O. Saw",
+          "observations": [
+            {
+              "jersey": "30",
+              "name": "O. Saw",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -632087,6 +632464,52 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "bonita"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa9da4334e0",
+      "identifiers": [
+        {
+          "careerId": "7idbsutfnm0ue",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Harward",
+      "nameParts": {
+        "first": "M.",
+        "last": "Harward",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "M. Harward"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "34",
+          "level": "varsity",
+          "name": "M. Harward",
+          "observations": [
+            {
+              "jersey": "34",
+              "name": "M. Harward",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
@@ -650564,6 +650987,11 @@
               "name": "Bella Agnone",
               "src": "school-roster",
               "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
+            },
+            {
+              "jersey": "9",
+              "name": "I. Agnone",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -654378,6 +654806,11 @@
               "lastName": "Cortez",
               "name": "Rio Cortez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "R. Cortez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -658675,6 +659108,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "palo-alto"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb09e648019",
+      "identifiers": [
+        {
+          "careerId": "jpkkb6qon89bb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Escobar",
+      "nameParts": {
+        "first": "A.",
+        "last": "Escobar",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "A. Escobar"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "A. Escobar",
+          "observations": [
+            {
+              "jersey": "11",
+              "name": "A. Escobar",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
@@ -702645,6 +703124,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "legend-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbd516586f7",
+      "identifiers": [
+        {
+          "careerId": "bmo7n1v1mtecc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "B. Lin",
+      "nameParts": {
+        "first": "B.",
+        "last": "Lin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "B. Lin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "B. Lin",
+          "observations": [
+            {
+              "jersey": "13",
+              "name": "B. Lin",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
@@ -792161,6 +792686,52 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "san-mateo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd6a15191db",
+      "identifiers": [
+        {
+          "careerId": "78tlgavk7m2o8",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "N. Jung",
+      "nameParts": {
+        "first": "N.",
+        "last": "Jung",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "N. Jung"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "N. Jung",
+          "observations": [
+            {
+              "jersey": "1",
+              "name": "N. Jung",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pacific-bay-christian"
         }
       ]
     },
