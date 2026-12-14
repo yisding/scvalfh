@@ -2500,6 +2500,20 @@ Wang are 2026 graduates whose school rows the pages no longer list, so a tie wou
 archive was rejoined (`pnpm fetch-ncva --rejoin`) so the ten clubs' teams link their club pages. A club person's
 school may now rest on her club's own page or another public page (`club-site`, `other`; the owner's word: "use
 whatever sources make sense"). 511 are still without a school, 255 of them 13s, most in middle school.
+The owner's follow-up the same day: four players with two MaxPreps careers at one school (a JV career and a varsity
+one, never merged by MaxPreps) have that school now (medium; each cites her newer career), and Benicia's two Kiarra
+Vasquez careers are left apart, since their hyphenated surnames differ (-Kingston, -Singson). A second web search over
+the 15s to 18s still without a school added 51 more (17 high: a page names her club and her school, among them
+NCSA profiles, MaxPreps careers whose club line names her club, OMNI's own commitments page with a college's roster,
+and Union Volleyball Academy's podcast page; 34 medium: a school's own roster, her MaxPreps career or a college's
+roster that names her school and no club; 21 at schools this site covers, 4 in Nevada). Same-named schools are
+settled by city (Sacramento's St. Francis, Woodland's Pioneer and the Lincoln of Lincoln, Placer County are none of
+this site's). Two rows became club ties of covered schools' players (Aptos's Hannah Kapadia, whose club roster spells
+her Hanna, and Monterey's Katy Gera, whose club roster says Katelyn, a pair added to `ONE_PLAYER_NAMES`). Left out:
+Milpitas's Natasha Lacuzong, a 2026 graduate, keeps her club-person record rather than a tie; Gia Johnson of Monte
+Vista Christian stays a club person, since a tie would give the school's player two Hudl pages; Malika McKinney's
+MaxPreps class (2028) disagrees with her Hudl page's (2029); a Riordan roster lists Alexis Sales among its managers;
+four names with several namesakes in the area, and a beach roster with no class, are left as they were.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's

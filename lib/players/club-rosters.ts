@@ -532,6 +532,9 @@ const ONE_PLAYER_NAMES: ReadonlyArray<readonly [string, string]> = [
   // Westmont, class of 2027; Red Rock 17 Eric (2025-26) as Kai Oberhofer: her MaxPreps career (2u1npetfc0t) names her
   // Kai on the 2025-26 stat sheet and Lena on the 2026-27 roster (2026-12-14, the past rosters' read).
   ['Lena Oberhofer', 'Kai Oberhofer'],
+  // Monterey, class of 2029; IMUA 15 National Veronica (2025-26) as Katelyn Gera: her MaxPreps career (66dr9mvkfb3sc)
+  // names her Katy on Monterey's JV, and IMUA plays in Marina, next to Monterey (2026-12-14, the second web round).
+  ['Katy Gera', 'Katelyn Gera'],
 ];
 
 /** "Delaney Kumer": the roster's two fields as one name. */
