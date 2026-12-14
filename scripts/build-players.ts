@@ -48,6 +48,8 @@ import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-s
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
+import { CLUB_PLAYER_INDEX_PATH, buildClubPlayerIndex, formatClubPlayerIndex } from '../lib/players/club-player-index-build';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema } from '../lib/players/club-people-schema';
 import {
   COMMITMENTS_FILE,
   PLAYER_ACCOUNTS_FILE,
@@ -337,6 +339,10 @@ export function main(argv: readonly string[]): number {
   const clubPeople = new Map(
     SPORT_IDS.map((sport) => [sport, rekeyFile<PersonRecord & { club: string; sources: { url: string }[] }>(`${sportDataDir(sport)}/clubs.json`, 'memberships', (r) => r.club)] as const),
   );
+  // What is known of a club person beyond her rows (lib/players/club-people-schema.ts): one record a person.
+  rekeyFile<PersonRecord & { sources: { url: string }[] }>(CLUB_PEOPLE_FILE, 'players', () => 'person', (records) => {
+    records.sort((a, b) => (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0));
+  });
   // Keyed by what the commitment is, so two records that became one person's are only folded together when they agree;
   // two that do not reach the check below as two, and the build refuses them.
   const committed = rekeyFile<PersonRecord & { college: string; sport: string; sources: { url: string }[] }>(COMMITMENTS_FILE, 'commitments', (r) => `${r.college} ${r.sport}`, (records) => {
@@ -371,6 +377,16 @@ export function main(argv: readonly string[]): number {
     const body = formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed, careerOfAnotherSport(builtRosters, sport)));
     const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
     if (body !== had) writes.set(rel, body);
+  }
+  // The volleyball club people's index (lib/players/club-player-index.ts): what a club team's page shows of each.
+  {
+    const raw = writes.get(CLUB_PEOPLE_FILE) ?? (existsSync(path.join(root, CLUB_PEOPLE_FILE)) ? readFileSync(path.join(root, CLUB_PEOPLE_FILE), 'utf8') : null);
+    const people = raw === null ? null : ClubPeopleFileSchema.parse(JSON.parse(raw));
+    if (people !== null || file.players.some((p) => p.stints.some((s) => s.level === 'club'))) {
+      const body = formatClubPlayerIndex(buildClubPlayerIndex(file, 'volleyball', 'scripts/build-players.ts', accounts, people));
+      const had = existsSync(path.join(root, CLUB_PLAYER_INDEX_PATH)) ? readFileSync(path.join(root, CLUB_PLAYER_INDEX_PATH), 'utf8') : null;
+      if (body !== had) writes.set(CLUB_PLAYER_INDEX_PATH, body);
+    }
   }
   if (args.stamp) {
     for (const sport of SPORT_IDS) {

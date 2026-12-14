@@ -441,8 +441,31 @@ export interface BuildOptions {
   onDrift?: (d: RosterDrift) => void;
 }
 
+/**
+ * The previous registry as the school resolver reads it: with no club stint (`level: 'club'`) and no person known only
+ * by a club's league roster (lib/players/club-people.ts builds those, after this build, from the club rosters), and
+ * the ids of the people it left out. A club person's pages (data/player-accounts.json) are hers, not a school row's.
+ */
+export function withoutClubPeople(previous: PlayersFile | null): { previous: PlayersFile | null; clubIds: Set<string> } {
+  if (previous === null) return { previous, clubIds: new Set() };
+  const clubIds = new Set<string>();
+  const players: Player[] = [];
+  for (const p of previous.players) {
+    const stints = p.stints.filter((s) => s.level !== 'club');
+    const identifiers = p.identifiers.filter((i) => i.kind !== 'club-roster');
+    if (stints.length === 0 || identifiers.length === 0) {
+      for (const id of [p.id, ...p.formerIds]) clubIds.add(id);
+      continue;
+    }
+    players.push(stints.length === p.stints.length && identifiers.length === p.identifiers.length ? p : { ...p, stints, identifiers });
+  }
+  return { previous: players.length === previous.players.length && clubIds.size === 0 ? previous : { ...previous, players }, clubIds };
+}
+
 export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOptions = {}): PlayersFile {
-  const { previous, identity } = input;
+  const { identity } = input;
+  // The club people (lib/players/club-people.ts) are built after this, from the club rosters: never read here.
+  const { previous, clubIds } = withoutClubPeople(input.previous);
   /** Reports a curation entry the sources no longer support. `section` names its list in the file. */
   const drift = (section: 'sameAs' | 'rowSplits' | 'distinct' | 'names', e: { sport: string; team: string; name?: string }, who: string, what: string) =>
     onDrift({ file: 'player-identity', teamSlug: e.team, who, key: identityDriftKey(section, e.sport, e.name ?? who), what, leftOut: 'record' });
@@ -1024,6 +1047,8 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
   }
   for (const d of drafts) for (const f of formerOf.get(d) ?? []) if (!holderOf.has(f)) holderOf.set(f, d);
   for (const person of input.accounts ?? []) {
+    // A club person's pages are hers (lib/players/club-people.ts), whatever this build makes of the school rows.
+    if (clubIds.has(person.playerId)) continue;
     const prev = prevById.get(person.playerId);
     if (!prev && !holderOf.has(person.playerId)) throw new Error(`registry: data/player-accounts.json files pages under ${person.playerId}, which is no player of the registry`);
     const d = holderOf.get(person.playerId) ?? (prev ? heirOf.get(prev.id) : undefined);

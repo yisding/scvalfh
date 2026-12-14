@@ -33,6 +33,8 @@ import { buildTeamRosters } from '../lib/players/team-rosters-build';
 import { TeamRostersFileSchema, formatTeamRosters } from '../lib/players/team-rosters-schema';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
 import { identifierKey, type PlayersFile } from '../lib/players/registry-schema';
+import { CLUB_PEOPLE_FILE, ClubPeopleFileSchema } from '../lib/players/club-people-schema';
+import { CLUB_PLAYER_INDEX_PATH, buildClubPlayerIndex, formatClubPlayerIndex } from '../lib/players/club-player-index-build';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
 import type { RosterDrift } from '../lib/players/roster-drift';
 
@@ -125,6 +127,7 @@ describe('data/players.json', () => {
         }))),
       ),
       ...(((read(COMMITMENTS_FILE)?.commitments ?? []) as Array<{ playerId: string; name: string }>).map((c) => ({ where: `${COMMITMENTS_FILE} ${c.name}`, playerId: c.playerId, name: c.name }))),
+      ...(((read(CLUB_PEOPLE_FILE)?.players ?? []) as Array<{ playerId: string; name: string }>).map((c) => ({ where: `${CLUB_PEOPLE_FILE} ${c.name}`, playerId: c.playerId, name: c.name }))),
     ];
 
     it('every record names a player by her current id and her official name (pnpm build-players keeps them so)', () => {
@@ -140,6 +143,19 @@ describe('data/players.json', () => {
     // leaves the link out and `pnpm roster-drift` reports it (lib/players/rosters.ts pagesForRow,
     // tests/roster-pages.test.ts). Held as a failure, one player leaving a MaxPreps roster kept every basketball
     // roster of the 2026-12-03 refresh from being committed (issue #275).
+
+    it('the volleyball club people\'s index is what pnpm build-players writes, and every club-people record is a club person\'s', () => {
+      const raw = read(CLUB_PEOPLE_FILE);
+      const people = raw === null ? null : ClubPeopleFileSchema.parse(raw);
+      for (const r of people?.players ?? []) {
+        const p = byId.get(r.playerId);
+        // A club person: her stints are all a club's (lib/players/club-people.ts); a school's player's club tie is clubs.json's.
+        expect(p?.stints.every((st) => st.level === 'club'), `${CLUB_PEOPLE_FILE} ${r.name}`).toBe(true);
+      }
+      expect(readFileSync(path.join(ROOT, CLUB_PLAYER_INDEX_PATH), 'utf8'), `${CLUB_PLAYER_INDEX_PATH} is stale: run pnpm build-players`).toBe(
+        formatClubPlayerIndex(buildClubPlayerIndex(file, 'volleyball', 'scripts/build-players.ts', accounts, people)),
+      );
+    });
 
     for (const sport of SPORT_IDS) {
       it(`${sport}: the player index is what pnpm build-players writes from the committed registry`, () => {

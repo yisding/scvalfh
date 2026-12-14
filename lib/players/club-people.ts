@@ -1,0 +1,345 @@
+/**
+ * The people of the club rosters (owner decision, 2026-12-14: "Let's give volleyball club players a full player
+ * record in our data jsons like high school players"): every player a club's league roster in the kept copy names
+ * (data/volleyball/club-rosters.json) who is on no school's list of this site, as a person of the player registry
+ * (data/players.json), with an id that never changes, every spelling of her name, a stint a club season on her club
+ * and a class year where one of her own pages gives it. What is filed under a person (her recruiting pages in
+ * data/player-accounts.json, her high school as those pages give it in data/volleyball/club-people.json) follows her
+ * by that id, as a school player's does.
+ *
+ * Built after the school registry (lib/players/registry-build.ts, which never reads a club stint) and appended to it
+ * (lib/players/registry-file.ts `buildSettledRegistry`). Pure: every input is an argument.
+ *
+ * WHO IS A CLUB PERSON. A row of a club team's roster, of a club with a record (the copy's `clubSlugs`), that no club
+ * tie cites: a tie of a school player (data/<sport>/clubs.json `memberships`) cites a row when one of its
+ * `league-roster` sources is the team's roster and names her as the roster does (its `rosterName`, else the tie's
+ * name; by `nameKey`). A cited row is that school player's, and is never anybody else's.
+ *
+ * ONE PERSON, SEVERAL ROWS. The rows of one club under one name (`nameKey`) are one person across the club seasons
+ * (a 15s player of 2025-26 on the 16s of 2026-27), unless a season lists the name on two teams, or two rows' age
+ * groups admit no class in common: then each team's row is a person of its own (the identifier names its roster), as
+ * the club recruiting rule takes a name on two teams of a season for two girls. Rows of two clubs are never joined by
+ * a rule; a person does it in data/volleyball/club-people.json (`alsoOn`, from a page that names both clubs).
+ *
+ * IDS. Each person's id is the previous registry's for any of her identifiers (the smallest, the others former ids),
+ * else minted from her first identifier as the school resolver mints one (a hash, never reused). A previous club person
+ * whose every row a club tie now cites is that school player now: her id becomes the school player's former id
+ * (`absorbed`), so her pages follow her. One no row lists any more keeps her record, its stints marked `gone`.
+ */
+
+import { createHash } from 'node:crypto';
+
+import { nameKey } from './name-compare';
+import { chooseNames } from './official-name';
+import {
+  identifierKey,
+  type ClassOfConflict,
+  type Observation,
+  type Player,
+  type PlayerIdentifier,
+  type PlayersFile,
+  type Stint,
+} from './registry-schema';
+import type { SportId } from '../sports/current';
+
+/** The kept copy, as far as the people are built from it (lib/players/club-rosters.ts is its contract). */
+export interface ClubPeopleCopy {
+  leagues: ReadonlyArray<{ id: string; clubSeason?: string }>;
+  clubSlugs: Readonly<Record<string, string>>;
+  teams: ReadonlyArray<{
+    league: string;
+    division: string;
+    url: string;
+    clubId: string | number;
+    players: ReadonlyArray<{ firstName: string; lastName: string; number?: number }>;
+  }>;
+}
+
+/** A club tie of a school player, as far as it cites rows (data/<sport>/clubs.json `memberships`). */
+export interface CitingTie {
+  playerId: string;
+  name: string;
+  sources: ReadonlyArray<{ kind: string; url: string; rosterName?: string }>;
+}
+
+/** A person's own pages (data/player-accounts.json), for the class years they state. */
+export interface ClubPersonAccounts {
+  playerId: string;
+  accounts: ReadonlyArray<{ platform: string; url: string; classOf: number | null }>;
+}
+
+export interface ClubPeopleInput {
+  sport: SportId;
+  copy: ClubPeopleCopy;
+  ties: readonly CitingTie[];
+  /** Rows a person has said are one club person's beside her own (data/volleyball/club-people.json `alsoOn`). */
+  joins: ReadonlyArray<{ playerId: string; rows: ReadonlyArray<{ url: string; name: string }> }>;
+  accounts: readonly ClubPersonAccounts[];
+  /** The registry the club people were built beside last time, whole (its club people with it), or null. */
+  previous: PlayersFile | null;
+  /** Every id and former id of the school registry just built: a club person's id is never one of them. */
+  taken: ReadonlySet<string>;
+}
+
+export interface ClubPeople {
+  people: Player[];
+  /** A previous club person's id → the school player whose club tie now cites every row of hers. */
+  absorbed: Map<string, string>;
+}
+
+/** "2025-26" → "25-26", the registry's season. */
+export function registrySeason(clubSeason: string): string | null {
+  const m = /^20(\d{2})-(\d{2})$/.exec(clubSeason);
+  return m ? `${m[1]}-${m[2]}` : null;
+}
+
+/**
+ * The classes an age group admits in a club season ("16s" of "2025-26": the classes of 2027 and 2028), by USA
+ * Volleyball's July 1 age definition and California's September 1 school cutoff, with two classes younger for a
+ * player playing up (lib/players/club-recruiting.ts `classesOfTeam`, the same rule). null for an age group of no age.
+ */
+export function classesOfDivision(clubSeason: string, division: string): { first: number; last: number } | null {
+  const m = /^(\d{4})-\d{2}$/.exec(clubSeason);
+  const age = /^(\d+)s$/.exec(division);
+  if (!m || !age) return null;
+  const ends = Number(m[1]) + 1;
+  return { first: ends + 17 - Number(age[1]), last: ends + 18 - Number(age[1]) + 2 };
+}
+
+/** One roster row of a club team. */
+interface Row {
+  club: string;
+  clubSeason: string;
+  season: string;
+  url: string;
+  name: string;
+  key: string;
+  number: number | null;
+  classes: { first: number; last: number } | null;
+}
+
+const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const hashId = (key: string, n: number): string => `p${createHash('sha256').update(n === 0 ? key : `${key}#${n}`).digest('hex').slice(0, 10)}`;
+const rowKey = (url: string, key: string) => `${url}\n${key}`;
+
+/** Every row of a club with a record, in the copy's order. */
+function rowsOf(copy: ClubPeopleCopy): Row[] {
+  const seasonOf = new Map(copy.leagues.map((l) => [l.id, l.clubSeason ?? null]));
+  return copy.teams.flatMap((t) => {
+    const club = copy.clubSlugs[`tm2-${t.clubId}`];
+    const clubSeason = seasonOf.get(t.league) ?? null;
+    const season = clubSeason === null ? null : registrySeason(clubSeason);
+    if (!club || clubSeason === null || season === null) return [];
+    const classes = classesOfDivision(clubSeason, t.division);
+    return t.players.flatMap((p) => {
+      const name = `${p.firstName} ${p.lastName}`.replace(/\s+/g, ' ').trim();
+      const key = nameKey(name);
+      if (key === '') return [];
+      return [{ club, clubSeason, season, url: t.url, name, key, number: p.number ?? null, classes }];
+    });
+  });
+}
+
+/** The rows a club tie cites, each → the school player whose tie it is. */
+export function citedRows(ties: readonly CitingTie[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const t of ties) {
+    for (const s of t.sources) {
+      if (s.kind !== 'league-roster') continue;
+      const key = nameKey(s.rosterName ?? t.name);
+      if (key !== '') out.set(rowKey(s.url, key), t.playerId);
+    }
+  }
+  return out;
+}
+
+const overlap = (a: Row['classes'], b: Row['classes']) => a === null || b === null || (a.first <= b.last && b.first <= a.last);
+
+/** A club's rows of one name, split into people (the header's rule). */
+function splitGroup(rows: readonly Row[]): { rows: Row[]; identifier: PlayerIdentifier & { kind: 'club-roster' } }[] {
+  const { club, key } = rows[0];
+  const urlsBySeason = new Map<string, Set<string>>();
+  for (const r of rows) (urlsBySeason.get(r.season) ?? urlsBySeason.set(r.season, new Set()).get(r.season)!).add(r.url);
+  const twoTeams = [...urlsBySeason.values()].some((u) => u.size > 1);
+  const apart = rows.some((a) => rows.some((b) => !overlap(a.classes, b.classes)));
+  if (!twoTeams && !apart) return [{ rows: [...rows], identifier: { kind: 'club-roster', sport: 'volleyball', club, name: key } }];
+  const byUrl = new Map<string, Row[]>();
+  for (const r of rows) (byUrl.get(r.url) ?? byUrl.set(r.url, []).get(r.url)!).push(r);
+  return [...byUrl].map(([url, list]) => ({ rows: list, identifier: { kind: 'club-roster', sport: 'volleyball', club, name: key, roster: url } }));
+}
+
+/** Union-find over people, for the joins a person made. */
+function joinPeople<T>(items: T[], pairs: ReadonlyArray<[number, number]>): T[][] {
+  const parent = items.map((_, i) => i);
+  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  for (const [a, b] of pairs) {
+    const [x, y] = [find(a), find(b)];
+    if (x !== y) parent[Math.max(x, y)] = Math.min(x, y);
+  }
+  const groups = new Map<number, T[]>();
+  items.forEach((it, i) => (groups.get(find(i)) ?? groups.set(find(i), []).get(find(i))!).push(it));
+  return [...groups.values()];
+}
+
+/** The classes a person's pages state: the one most give (the latest-read first on a tie), and each other. */
+function classOfPages(stints: readonly Stint[]): { classOf: number | null; conflicts: ClassOfConflict[] } {
+  const claims = stints.flatMap((s) => s.observations.flatMap((o) => (o.classOf !== undefined ? [{ s, o }] : [])));
+  if (claims.length === 0) return { classOf: null, conflicts: [] };
+  const count = new Map<number, number>();
+  for (const c of claims) count.set(c.o.classOf!, (count.get(c.o.classOf!) ?? 0) + 1);
+  const classOf = [...count].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+  const seen = new Set<string>();
+  const conflicts = claims.flatMap(({ s, o }): ClassOfConflict[] => {
+    if (o.classOf === classOf) return [];
+    const c: ClassOfConflict = { classOf: o.classOf!, season: s.season, sport: s.sport, team: s.team, level: s.level, src: o.src, ...(o.kind ? { kind: o.kind } : {}), ...(o.url ? { url: o.url } : {}) };
+    const k = JSON.stringify(c);
+    if (seen.has(k)) return [];
+    seen.add(k);
+    return [c];
+  });
+  return { classOf, conflicts };
+}
+
+/** A club stint: one club season on one club, from its roster rows, with her pages' statements where it is her latest. */
+function stintOf(sport: SportId, season: string, club: string, observations: Observation[]): Stint {
+  const named = observations.find((o) => o.src === 'club-roster' && o.name) ?? observations[0];
+  const jersey = observations.find((o) => o.src === 'club-roster' && o.jersey !== undefined)?.jersey ?? null;
+  const conflicts = observations
+    .filter((o) => o.src === 'club-roster' && o.jersey !== undefined && o.jersey !== jersey)
+    .map((o) => ({ field: 'jersey' as const, kept: jersey, other: o.jersey!, src: o.src, ...(o.url ? { url: o.url } : {}) }));
+  return {
+    season,
+    sport,
+    team: club,
+    level: 'club',
+    name: named.name!,
+    grade: null,
+    jersey,
+    positions: [],
+    height: null,
+    captain: false,
+    observations,
+    conflicts,
+  };
+}
+
+export function buildClubPeople(input: ClubPeopleInput): ClubPeople {
+  const { sport } = input;
+  const cited = citedRows(input.ties);
+  const all = rowsOf(input.copy);
+  const free = all.filter((r) => !cited.has(rowKey(r.url, r.key)));
+
+  // ---- the people, by club and name
+  const groups = new Map<string, Row[]>();
+  for (const r of free) {
+    const k = `${r.club}\n${r.key}`;
+    (groups.get(k) ?? groups.set(k, []).get(k)!).push(r);
+  }
+  const drafts = [...groups.keys()].sort().flatMap((k) => splitGroup(groups.get(k)!));
+
+  // ---- curated joins (a page naming both clubs): the person filed under `playerId`, and each row she is also on
+  const previousPlayers = input.previous?.players ?? [];
+  const prevClub = previousPlayers.filter((p) => p.identifiers.some((i) => i.kind === 'club-roster'));
+  const prevByKey = new Map(prevClub.flatMap((p) => p.identifiers.map((i) => [identifierKey(i), p] as const)));
+  const prevById = new Map(prevClub.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p] as const)));
+  const draftOfRow = new Map<string, number>();
+  drafts.forEach((d, i) => d.rows.forEach((r) => draftOfRow.set(rowKey(r.url, r.key), i)));
+  const pairs: Array<[number, number]> = [];
+  for (const j of input.joins) {
+    const owner = prevById.get(j.playerId);
+    const mine = owner?.identifiers.map((i) => drafts.findIndex((d) => identifierKey(d.identifier) === identifierKey(i))).find((i) => i !== undefined && i >= 0);
+    if (mine === undefined) continue;
+    for (const r of j.rows) {
+      const other = draftOfRow.get(rowKey(r.url, nameKey(r.name)));
+      if (other !== undefined) pairs.push([mine, other]);
+    }
+  }
+  const people = joinPeople(drafts, pairs);
+
+  // ---- ids
+  const taken = new Set(input.taken);
+  const used = new Set<string>();
+  const accountsOf = new Map<string, ClubPersonAccounts['accounts']>();
+  for (const a of input.accounts) accountsOf.set(a.playerId, [...(accountsOf.get(a.playerId) ?? []), ...a.accounts]);
+  const out: Player[] = [];
+  const claimed = new Set<string>();
+  for (const group of people) {
+    const identifiers = group.map((d) => d.identifier).sort((a, b) => byText(identifierKey(a), identifierKey(b)));
+    const before = [...new Set(identifiers.flatMap((i) => (prevByKey.has(identifierKey(i)) ? [prevByKey.get(identifierKey(i))!] : [])))].filter(
+      (p) => !taken.has(p.id) && !used.has(p.id),
+    );
+    before.sort((a, b) => byText(a.id, b.id));
+    let id: string;
+    if (before.length > 0) id = before[0].id;
+    else {
+      let n = 0;
+      while (taken.has(hashId(identifierKey(identifiers[0]), n)) || used.has(hashId(identifierKey(identifiers[0]), n))) n += 1;
+      id = hashId(identifierKey(identifiers[0]), n);
+    }
+    used.add(id);
+    for (const p of before) claimed.add(p.id);
+    const formerIds = [...new Set(before.flatMap((p) => [p.id, ...p.formerIds]))].filter((x) => x !== id && !taken.has(x)).sort();
+    for (const f of formerIds) used.add(f);
+
+    // Her stints: a club season on a club, from its rows.
+    const rows = group.flatMap((d) => d.rows);
+    const bySeason = new Map<string, { season: string; club: string; obs: Observation[] }>();
+    for (const r of [...rows].sort((a, b) => byText(a.season, b.season) || byText(a.url, b.url))) {
+      const k = `${r.season}\n${r.club}`;
+      const e = bySeason.get(k) ?? bySeason.set(k, { season: r.season, club: r.club, obs: [] }).get(k)!;
+      e.obs.push({ src: 'club-roster', url: r.url, name: r.name, ...(r.number !== null ? { jersey: String(r.number) } : {}) });
+    }
+    const stints = [...bySeason.values()].map((e) => stintOf(sport, e.season, e.club, e.obs));
+    // Her pages (data/player-accounts.json, filed under any of her ids): each a statement on her latest stint.
+    const pages = [id, ...formerIds].flatMap((x) => accountsOf.get(x) ?? []);
+    if (pages.length > 0) {
+      const latest = stints.reduce((a, b, i) => (byText(stints[a].season, b.season) < 0 ? i : a), 0);
+      const st = stints[latest];
+      const said = pages.map((a): Observation => ({ src: 'profile', kind: a.platform, url: a.url, ...(a.classOf !== null && a.classOf >= 2020 && a.classOf <= 2040 ? { classOf: a.classOf } : {}) }));
+      stints[latest] = stintOf(sport, st.season, st.team, [...st.observations, ...said]);
+    }
+    stints.sort((a, b) => byText(a.season, b.season) || byText(a.team, b.team));
+    out.push(personOf(id, formerIds, identifiers, stints));
+  }
+
+  // ---- previous club people no row of a club names any more as hers
+  const absorbed = new Map<string, string>();
+  for (const p of prevClub) {
+    if (claimed.has(p.id) || used.has(p.id) || taken.has(p.id)) continue;
+    // Each of her rows is now a school player's, by a club tie that cites it: she is that player.
+    const rowsWere = p.stints.flatMap((s) => s.observations.filter((o) => o.src === 'club-roster' && o.url && o.name).map((o) => rowKey(o.url!, nameKey(o.name!))));
+    const owners = new Set(rowsWere.map((k) => cited.get(k)));
+    const owner = owners.size === 1 ? [...owners][0] : undefined;
+    if (owner !== undefined && rowsWere.length > 0) {
+      for (const x of [p.id, ...p.formerIds]) absorbed.set(x, owner);
+      continue;
+    }
+    // Nobody is her: she keeps her record, as the school registry keeps a player whose rows are gone.
+    used.add(p.id);
+    for (const f of p.formerIds) used.add(f);
+    out.push({ ...p, stints: p.stints.map((s) => ({ ...s, gone: true as const })) });
+  }
+  out.sort((a, b) => byText(a.id, b.id));
+  return { people: out, absorbed };
+}
+
+/** A club person's record from her ids and stints (lib/players/registry-schema.ts PlayerSchema). */
+function personOf(id: string, formerIds: string[], identifiers: PlayerIdentifier[], stints: Stint[]): Player {
+  const ordered = [...stints].sort((a, b) => byText(b.season, a.season));
+  const spelled: string[] = [];
+  for (const s of ordered) for (const o of s.observations) if (o.name && !spelled.includes(o.name)) spelled.push(o.name);
+  const seen = stints.flatMap((s) => s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season }] : [])));
+  const choice = chooseNames(spelled, seen);
+  const { classOf, conflicts } = classOfPages(stints);
+  return {
+    id,
+    formerIds,
+    name: choice.name,
+    names: [choice.name, ...choice.aliases.map((a) => a.name)],
+    aliases: choice.aliases,
+    classOf,
+    classOfConflicts: conflicts,
+    identifiers,
+    stints,
+  };
+}

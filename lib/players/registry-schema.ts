@@ -52,8 +52,13 @@ export { playerId };
  * basketball programs also field a freshman team. No file in the repository lists a freshman team's
  * players yet, so nothing is filed under 'freshman' today: the level exists so that the first source
  * that does (a MaxPreps freshman roster page, a school's own list) has somewhere to go.
+ *
+ * 'club' is not a school's squad: a stint on a club (its `team` is the club's record in
+ * data/<sport>/clubs.json, not a school), from the club's league roster, for a person on no school's
+ * list (lib/players/club-people.ts, since 2026-12-14). Only that stage writes one; the school
+ * resolver (lib/players/registry-build.ts) never reads one.
  */
-export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman'] as const;
+export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman', 'club'] as const;
 export type PlayerLevel = (typeof PLAYER_LEVELS)[number];
 
 export { OBSERVATION_SOURCES, type ObservationSource };
@@ -173,16 +178,23 @@ export const StintSchema = z
  *   name             a name on one team's lists in one sport, for a player no MaxPreps career has
  *                    been tied to. `name` is the comparison key (lib/players/registry-build.ts
  *                    nameKey), not a spelling.
+ *   club-roster      a name on one club's league rosters in one sport, for a person on no school's
+ *                    list (lib/players/club-people.ts): `club` is the club's record, `name` the
+ *                    comparison key. `roster` is the one league roster the name is on, given only
+ *                    when the club has two players of that name (two teams list it in one season).
  */
 export const PlayerIdentifierSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('maxpreps-career'), careerId: text, careerProfileId: text.nullable() }).strict(),
   z.object({ kind: z.literal('name'), sport: z.enum(SPORT_IDS), team: text, name: text }).strict(),
+  z.object({ kind: z.literal('club-roster'), sport: z.enum(SPORT_IDS), club: text, name: text, roster: text.optional() }).strict(),
 ]);
 export type PlayerIdentifier = z.infer<typeof PlayerIdentifierSchema>;
 
 /** One string per identifier: what "belongs to one player" is checked on, and what curation names. */
 export function identifierKey(i: PlayerIdentifier): string {
-  return i.kind === 'maxpreps-career' ? `mp:${i.careerId}` : `name:${i.sport}:${i.team}:${i.name}`;
+  if (i.kind === 'maxpreps-career') return `mp:${i.careerId}`;
+  if (i.kind === 'club-roster') return `club:${i.sport}:${i.club}:${i.name}${i.roster ? `:${i.roster}` : ''}`;
+  return `name:${i.sport}:${i.team}:${i.name}`;
 }
 
 /**
@@ -295,6 +307,8 @@ export const PlayerCountsSchema = z
     withCareer: z.number().int(),
     /** Players known by a name alone. */
     nameOnly: z.number().int(),
+    /** Players known by a club's league roster alone: on no school's list (lib/players/club-people.ts). */
+    clubOnly: z.number().int(),
     stints: z.number().int(),
     observations: z.number().int(),
     /** Players with stints in more than one season. */
@@ -376,6 +390,7 @@ export function countPlayers(players: readonly Player[], review: number): Player
     players: players.length,
     withCareer: players.filter((p) => p.identifiers.some((i) => i.kind === 'maxpreps-career')).length,
     nameOnly: players.filter((p) => p.identifiers.every((i) => i.kind === 'name')).length,
+    clubOnly: players.filter((p) => p.identifiers.every((i) => i.kind === 'club-roster')).length,
     stints: stints.length,
     observations: stints.reduce((n, s) => n + s.observations.length, 0),
     multiSeason: players.filter((p) => new Set(p.stints.map((s) => s.season)).size > 1).length,

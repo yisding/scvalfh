@@ -1,0 +1,9 @@
+{
+  "builtBy": "scripts/build-players.ts",
+  "notes": [
+    "What a club team's season page shows of a club person (a player of a club's league roster on no school's list of this site; lib/players/club-people.ts): her high school as her own pages give it (data/volleyball/club-people.json), the college her own page says she has committed to, and her own recruiting pages (data/player-accounts.json). Written by pnpm build-players from the registry; never edited by hand.",
+    "`rows` finds her by a league roster's address and her name's nameKey on it. A person with nothing to show is not listed."
+  ],
+  "rows": {},
+  "people": {}
+}

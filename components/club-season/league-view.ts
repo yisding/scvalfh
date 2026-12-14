@@ -25,6 +25,8 @@ import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, g
 import { joinClubTeams } from '../../lib/players/club-teams';
 import { classesOfTeam, clubRecruiting, recruitingOf, type ClubRecruiting } from '../../lib/players/club-recruiting';
 import { leagueRosters, rosterOfRows, type LeagueRosters } from '../../lib/players/league-rosters';
+import { clubPlayerIndex, type ClubPlayerIndex, type ClubPersonView } from '../../lib/players/club-player-index';
+import type { ProfilePlatform } from '../../lib/players/rosters-schema';
 import { nameKey } from '../../lib/players/name-compare';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { dateWithYear, gradeWord, longDate, monthDay, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
@@ -56,7 +58,7 @@ import { aliasesOf, followEntry } from './follow/follow-script';
 import { numbered, schoolName } from '../words/source-hosts';
 import { sourceLabel, statusWords } from '../clubs/club-view';
 import { playerAnchors, rowPositionWords } from '../teams/player-anchors';
-import { profileLabel, profileLinks, type RosterProfileLink } from '../teams/roster-view';
+import { profileLinks, type RosterProfileLink } from '../teams/roster-view';
 import { playerCommitLine, type RosterCommitLine } from '../commits/commit-view';
 
 // ---------------------------------------------------------------- entries and params
@@ -661,14 +663,33 @@ export interface TeamRosterRowView {
   commitment: TeamCommitView | null;
   /** Her own recruiting pages, in the school rosters' order and words ("NCSA profile", "SportsRecruits profile"); [] for most rows. */
   profiles: RosterProfileLink[];
+  /**
+   * The high school a club person's own recruiting pages say she attends (DESIGN §47); null for a tracked player (her
+   * school is `player`'s) and for a player whose pages name none.
+   */
+  school: TeamRowSchoolView | null;
+}
+
+/** A club person's high school as her own pages name it (DESIGN §47). */
+export interface TeamRowSchoolView {
+  /** A school this site covers by its name here; any other as her pages name it. */
+  name: string;
+  /** The school's page on this site, when it covers it; null for any other. */
+  href: string | null;
+  /** The covered school's slug (its monogram); null for any other. */
+  slug: string | null;
+  /** 'Pleasanton, CA', as her pages give it, for a school this site does not cover; null where they give none, and for a covered one. */
+  place: string | null;
 }
 
 /** A team's roster for its season page (DESIGN §43). */
 export interface TeamRosterView {
   /** Every player, by jersey number: the league roster's rows and the tracked players whose links cite the team. */
   rows: TeamRosterRowView[];
-  /** How many rows carry a school. */
+  /** How many rows carry a school: a tracked player's. */
   withSchool: number;
+  /** How many rows carry a high school their own recruiting pages give (a club person's, DESIGN §47). */
+  withPageSchool: number;
   /** Whether any row shows a recruiting page or a commitment: the note says where they are from only then. */
   recruiting: boolean;
   /** The longest jersey number on the list, in characters; 0 when no row has one, and the column is dropped. */
@@ -881,6 +902,7 @@ export function seasonRoster(
   events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
   rosters: LeagueRosters = leagueRosters(),
   recruiting: ClubRecruiting = clubRecruiting(),
+  people: ClubPlayerIndex = clubPlayerIndex(),
 ): TeamRosterView {
   const tracked = trackedPlayers(events);
   const season = events[0].entry.season;
@@ -896,17 +918,26 @@ export function seasonRoster(
   });
   // A player of no tracked roster: her own recruiting page and commitment, where her club's public player list gives
   // them under the roster's name (lib/players/club-recruiting.ts); a name of a tracked player's is never looked up.
+  // Since DESIGN §47 she is also a club person of the registry: what her own pages give (her high school, her pages, her
+  // commitment) is found by her roster and name in the club people's index (lib/players/club-player-index.ts), first.
   const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
   const found = recruitingOf(recruiting, team.clubSlug, classesOfTeam(season, ages), roster.players.map((p) => p.name));
   const rows = [
     ...tracked.map((t, i) => ({
       sort: t.sort,
       number: rowOf[i] >= 0 ? roster.players[rowOf[i]].number : null,
-      row: { key: t.row.key, name: t.row.name, player: t.row, commitment: t.commitment, profiles: t.profiles },
+      row: { key: t.row.key, name: t.row.name, player: t.row, commitment: t.commitment, profiles: t.profiles, school: null },
     })),
     ...roster.players.flatMap((p, i) => {
       if (taken.has(i)) return [];
       const hers = found.get(nameKey(p.name));
+      // The club person the row is (DESIGN §47): her school, commitment and pages as her own pages give them.
+      const person = p.urls.map((url) => people.of(url, p.name)).find((x) => x !== null) ?? null;
+      const college = person?.commitment ?? hers?.commitment ?? null;
+      const pages = [
+        ...(person?.accounts ?? []),
+        ...(hers && !(person?.accounts ?? []).some((a) => a.url === hers.url) ? [{ platform: 'sportsrecruits', url: hers.url }] : []),
+      ];
       return [
         {
           sort: [p.lastName || p.name, p.name, ''] as const,
@@ -915,9 +946,9 @@ export function seasonRoster(
             key: `roster-${i}`,
             name: p.name,
             player: null,
-            commitment:
-              hers?.commitment == null ? null : { label: 'Committed', srLabel: 'college commitment', college: { name: hers.commitment, href: null }, sport: null },
-            profiles: hers ? [{ label: profileLabel({ platform: 'sportsrecruits' }), url: hers.url }] : [],
+            commitment: college === null ? null : { label: 'Committed', srLabel: 'college commitment', college: { name: college, href: null }, sport: null },
+            profiles: profileLinks(pages.map((a) => ({ platform: a.platform as ProfilePlatform, url: a.url, classOf: null, note: null }))),
+            school: pageSchool(person),
           },
         },
       ];
@@ -929,6 +960,7 @@ export function seasonRoster(
   return {
     rows,
     withSchool: tracked.length,
+    withPageSchool: rows.filter((r) => r.school !== null).length,
     recruiting: rows.some((r) => r.commitment !== null || r.profiles.length > 0),
     numberChars: Math.max(0, ...rows.map((r) => r.number?.length ?? 0)),
     kept: roster.kept,
@@ -939,6 +971,15 @@ export function seasonRoster(
           ? `Roster as ${source} last listed it, on ${rosterDay(roster.lastListed)}; on ${rosterDay(rosters.fetchedAt)} it listed no player.`
           : `Roster as of ${rosterDay(rosters.fetchedAt)}, from ${source}.`,
   };
+}
+
+/** A club person's school as her row shows it: a covered school by its page, any other by name and place. */
+function pageSchool(person: ClubPersonView | null): TeamRowSchoolView | null {
+  const school = person?.school ?? null;
+  if (school === null) return null;
+  if (school.team !== null) return { name: schoolName(school.team), href: `/teams/${school.team}`, slug: school.team, place: null };
+  const place = [school.city, school.state].filter((x) => x !== null).join(', ');
+  return { name: school.name, href: null, slug: null, place: place === '' ? null : place };
 }
 
 /** The players a team season page lists, by its address. */

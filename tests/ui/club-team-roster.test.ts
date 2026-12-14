@@ -9,11 +9,13 @@
  *   - a tracked player keeps her row of this site (her school's link, her grade and position on its roster) without
  *     the link's status or sources, which the club's page lists (DESIGN §43.6; owner decision, 2026-12-13: "I don't
  *     really want to see a bunch of evidence for the school link on the roster"); any other player is her jersey
- *     number and name: no school, no grade;
+ *     number and name, and no grade;
  *   - the list is in jersey-number order, as a school's roster is (§43.6: "Order them by jersey number, not name");
  *   - a player's own recruiting pages and college commitment are shown under her name (§43.6: "I want to see
- *     recruiting pages and commits"): a tracked player's are her school row's, any other player's her club's public
- *     list's, by the rule of lib/players/club-recruiting.ts;
+ *     recruiting pages and commits"): a tracked player's are her school row's, any other player's those the club
+ *     people's index files under her (DESIGN §47, lib/players/club-player-index.ts), then her club's public list's,
+ *     by the rule of lib/players/club-recruiting.ts;
+ *   - any other player's high school is the one her own pages name (§47), a covered school linking its page;
  *   - a number is the league roster's, a tracked player's her roster row's (the owner's second decision of
  *     2026-12-13: "add the high school position and the jersey number too"; DESIGN §43.5);
  *   - the section's count is the list's, and the count "with a high school listed" the tracked players';
@@ -35,6 +37,7 @@ import { renderAsync } from '../render-async';
 type View = typeof import('../../components/club-season/league-view');
 type Rosters = typeof import('../../lib/players/league-rosters');
 type Recruiting = typeof import('../../lib/players/club-recruiting');
+type People = typeof import('../../lib/players/club-player-index');
 
 const ROSTERS = 'varsity rosters and JV lists';
 
@@ -67,6 +70,8 @@ describe('a club team’s roster in the volleyball build', () => {
   let view: View;
   let rosters: Rosters;
   let recruiting: Recruiting;
+  let people: People;
+  let profileLinksOf: typeof import('../../components/teams/roster-view').profileLinks;
   /** What a tracked row's school roster shows of her recruiting: her profile links and her commitment's college. */
   let schoolRecruiting: (key: string) => { profiles: { label: string; url: string }[]; college: string | null };
   let nameKey: (name: string) => string;
@@ -79,7 +84,9 @@ describe('a club team’s roster in the volleyball build', () => {
     view = await import('../../components/club-season/league-view');
     rosters = await import('../../lib/players/league-rosters');
     recruiting = await import('../../lib/players/club-recruiting');
+    people = await import('../../lib/players/club-player-index');
     const { profileLinks } = await import('../../components/teams/roster-view');
+    profileLinksOf = profileLinks;
     const { playerCommitLine } = await import('../../components/commits/commit-view');
     ({ nameKey } = await import('../../lib/players/name-compare'));
     const { getAffiliatedPlayer } = await import('../../lib/players/clubs');
@@ -197,8 +204,11 @@ describe('a club team’s roster in the volleyball build', () => {
           expect(textOf(item), `${p.path} ${row.key}`).toBe([`${number}${row.player.name}`, `${row.player.school.name} roster`, ...row.player.facts, ...(lines ? [lines] : [])].join(' '));
         } else {
           plainItems += 1;
-          if (lines === '') expect(item, `${p.path} ${row.key}`).not.toContain('<a ');
-          expect(textOf(item), `${p.path} ${row.key}`).toBe(`${number}${row.name}${lines ? ` ${lines}` : ''}`);
+          // A club person's high school, as her own pages name it (DESIGN §47): a covered school links its page.
+          const school = row.school === null ? '' : ` High school: ${row.school.name}${row.school.place ? ` (${row.school.place})` : ''}`;
+          if (row.school?.href) expect(item, `${p.path} ${row.key}`).toContain(`href="${row.school.href}"`);
+          if (lines === '' && row.school?.href == null) expect(item, `${p.path} ${row.key}`).not.toContain('<a ');
+          expect(textOf(item), `${p.path} ${row.key}`).toBe(`${number}${row.name}${school}${lines ? ` ${lines}` : ''}`);
         }
       });
     }
@@ -225,27 +235,37 @@ describe('a club team’s roster in the volleyball build', () => {
     expect(committed).toBeGreaterThan(0);
   });
 
-  it('shows any other player her club list’s page and commitment, by the rule, and nothing where the rule finds none', () => {
+  it('shows any other player her own pages, school and commitment as the club people’s index files them, then her club list’s page by the rule', () => {
     const kept = recruiting.clubRecruiting();
     const copy = rosters.leagueRosters();
+    const index = people.clubPlayerIndex();
+    let withSchool = 0;
     let withPages = 0;
     let committed = 0;
     for (const p of pages) {
       const [, , slug, season, team] = p.path.split('/');
       const events = view.teamInSeason(slug, season, team);
       const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
-      const names = rosters.rosterOfRows(copy, season, p.rowIds).players.map((x) => x.name);
-      const found = recruiting.recruitingOf(kept, events[0].team.clubSlug, recruiting.classesOfTeam(season, ages), names);
+      const listed = rosters.rosterOfRows(copy, season, p.rowIds).players;
+      const found = recruiting.recruitingOf(kept, events[0].team.clubSlug, recruiting.classesOfTeam(season, ages), listed.map((x) => x.name));
       for (const row of p.team.roster.rows) {
         if (row.player) continue;
         const hers = found.get(nameKey(row.name));
-        expect(row.profiles, `${p.path} ${row.name}`).toEqual(hers ? [{ label: 'SportsRecruits profile', url: hers.url }] : []);
-        expect(row.commitment?.college.name ?? null, `${p.path} ${row.name}`).toBe(hers?.commitment ?? null);
+        const at = listed.find((x) => nameKey(x.name) === nameKey(row.name))!;
+        const person = at.urls.map((u) => index.of(u, at.name)).find((x) => x !== null) ?? null;
+        const pages = [...(person?.accounts ?? [])];
+        if (hers && !pages.some((a) => a.url === hers.url)) pages.push({ platform: 'sportsrecruits', url: hers.url });
+        expect(row.profiles, `${p.path} ${row.name}`).toEqual(profileLinksOf(pages.map((a) => ({ platform: a.platform as 'hudl', url: a.url, classOf: null, note: null }))));
+        expect(row.commitment?.college.name ?? null, `${p.path} ${row.name}`).toBe(person?.commitment ?? hers?.commitment ?? null);
+        expect(row.school?.name ?? null, `${p.path} ${row.name}`).toBe(person?.school ? (person.school.team ? row.school!.name : person.school.name) : null);
+        expect(row.school?.href ?? null, `${p.path} ${row.name}`).toBe(person?.school?.team ? `/teams/${person.school.team}` : null);
         // No row on /commits: the college is plain text.
         if (row.commitment) expect(row.commitment.college.href, `${p.path} ${row.name}`).toBeNull();
-        if (hers) withPages += 1;
+        if (row.profiles.length > 0) withPages += 1;
         if (row.commitment) committed += 1;
+        if (row.school) withSchool += 1;
       }
+      expect(p.team.roster.withPageSchool, p.path).toBe(p.team.roster.rows.filter((r) => r.school !== null).length);
       expect(p.team.roster.recruiting, p.path).toBe(p.team.roster.rows.some((r) => r.profiles.length > 0 || r.commitment !== null));
     }
     // The committed files: the clubs with a public list do reach their teams' pages.
@@ -306,7 +326,9 @@ describe('a club team’s roster in the volleyball build', () => {
         continue;
       }
       expect(head, p.path).toContain(`${roster.rows.length} player${roster.rows.length === 1 ? '' : 's'}`);
-      if (roster.withSchool > 0) expect(head, p.path).toContain(`${roster.withSchool} with a high school listed`);
+      // A tracked player's school and a club person's (DESIGN §47) alike.
+      const schooled = roster.withSchool + roster.withPageSchool;
+      if (schooled > 0) expect(head, p.path).toContain(`${schooled} with a high school listed`);
       else expect(head, p.path).not.toContain('with a high school listed');
     }
   });
@@ -335,6 +357,7 @@ describe('a club team’s roster in the volleyball build', () => {
         expect(text, p.path).toContain('This site has no copy of the NCVA’s roster of this team: only players linked to it are listed.');
       }
       expect(text, p.path).toContain('A player with no school listed may still play for one, here or elsewhere.');
+      expect(text.includes('For any other player, a high school is the one her own public recruiting pages name'), p.path).toBe(roster.withPageSchool > 0);
       expect(text, p.path).toContain(roster.withSchool > 0 ? `A high school is shown for a player on the ${ROSTERS} this site tracks` : `No player on the ${ROSTERS} this site tracks is linked to this team.`);
       // The evidence of a school link is the club page's, which the note links.
       if (roster.withSchool > 0) {
@@ -460,6 +483,36 @@ describe('a club team’s roster in the volleyball build', () => {
       expect(rowOf(tracked, first.name).profiles.map((x) => x.url)).not.toContain(url('not_hers'));
     });
 
+    it('gives a club person her school, pages and commitment as the club people’s index files them, and a tracked player none of it', () => {
+      const { p, events } = sample();
+      const [first] = p.team.players;
+      const url = 'https://tm2sign.com/api/public/scheduler-teams/1/roster';
+      const empty = recruiting.indexClubRecruiting({ builtBy: 'a test', fetchedAt: '2026-12-13T00:00:00.000Z', notes: [], lists: [], players: [] });
+      const index = people.indexClubPlayers({
+        builtBy: 'a test',
+        notes: [],
+        rows: { [url]: { aaaaardvark: 'p0000000001', zedzzyzx: 'p0000000002', [nameKey(first.name)]: 'p0000000003' } },
+        people: {
+          p0000000001: { school: ['Mitty', null, null, 'mitty'], commitment: null, accounts: [['hudl', 'https://www.hudl.com/profile/1']] },
+          p0000000002: { school: ['Redwood High School', 'Larkspur', 'CA', null], commitment: 'Example University', accounts: [['prepdig', 'https://prepdig.com/player/zed-zzyzx/'], ['sportsrecruits', 'https://my.sportsrecruits.com/athlete/zed_zzyzx']] },
+          p0000000003: { school: ['Elsewhere High School', null, null, null], commitment: 'Not Hers College', accounts: [['hudl', 'https://www.hudl.com/profile/3']] },
+        },
+      });
+      const roster = view.seasonRoster(events, made(['Aaa Aardvark', first.name, 'Zed Zzyzx', 'Bea Blank']), empty, index);
+      const rowOf = (name: string) => roster.rows.find((x) => x.name === name)!;
+      expect(rowOf('Aaa Aardvark').school).toEqual({ name: 'Archbishop Mitty', href: '/teams/mitty', slug: 'mitty', place: null });
+      expect(rowOf('Aaa Aardvark').profiles).toEqual([{ label: 'Hudl profile', url: 'https://www.hudl.com/profile/1' }]);
+      expect(rowOf('Zed Zzyzx').school).toEqual({ name: 'Redwood High School', href: null, slug: null, place: 'Larkspur, CA' });
+      // In the school rosters' order: SportsRecruits before Prep Dig.
+      expect(rowOf('Zed Zzyzx').profiles.map((x) => x.label)).toEqual(['SportsRecruits profile', 'Prep Dig profile']);
+      expect(rowOf('Zed Zzyzx').commitment?.college).toEqual({ name: 'Example University', href: null });
+      expect(rowOf('Bea Blank').school).toBeNull();
+      // A tracked player's row is her school row's: the index is never read for her.
+      expect(rowOf(first.name).school).toBeNull();
+      expect(rowOf(first.name).profiles.map((x) => x.url)).not.toContain('https://www.hudl.com/profile/3');
+      expect(roster.withPageSchool).toBe(2);
+    });
+
     it('a tracked player the roster no longer lists is still listed, once; a name the roster gives twice is one player', () => {
       const { p, events } = sample();
       const [first] = p.team.players;
@@ -500,5 +553,7 @@ describe('a club team’s roster in another build', () => {
     expect(leagueRosters().fetchedAt).toBeNull();
     expect(clubRecruiting().fetchedAt).toBeNull();
     expect(clubRecruiting().ofClub('academy-volleyball')).toEqual([]);
+    const { clubPlayerIndex } = await import('../../lib/players/club-player-index');
+    expect(clubPlayerIndex().of('https://tm2sign.com/api/public/scheduler-teams/1/roster', 'Ann Lee')).toBeNull();
   });
 });
