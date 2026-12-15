@@ -20,7 +20,7 @@
 
 import { z } from 'zod';
 
-import { JvResearchSchema, maxPrepsCareerId, type AccountsFile } from './accounts-schema';
+import { JvResearchSchema, maxPrepsCareerId, primaryFirst, type AccountsFile } from './accounts-schema';
 import type { PlayersFile } from './registry-schema';
 import type { TeamRostersFile } from './team-rosters-schema';
 import { httpsUrl, playerId } from '../schema-primitives';
@@ -43,7 +43,10 @@ export const PlayerIndexFileSchema = z
     /** This sport's JV round of looking for recruiting pages (data/player-accounts.json jvResearch), or null. */
     jvResearch: JvResearchSchema.nullable(),
     accountColumns: z.tuple([z.literal('platform'), z.literal('url'), z.literal('sports'), z.literal('classOf')]),
-    /** The recruiting pages of the people on this sport's current rosters, by person, in data/player-accounts.json's order. */
+    /**
+     * The recruiting pages of the people on this sport's current rosters, by person, in data/player-accounts.json's
+     * order but for a primary page, which comes before the others on its platform (accounts-schema.ts primaryFirst).
+     */
     accounts: z.record(playerId, z.array(IndexAccountSchema).min(1)),
     /**
      * [playerId, team]: a person something is filed under whose every row of this season in this sport no source
@@ -157,7 +160,7 @@ export function buildPlayerIndex(
         .filter((p) => listed.has(p.playerId))
         .map((p): [string, IndexAccountTuple[]] => [
           p.playerId,
-          p.accounts
+          primaryFirst(p.accounts)
             .filter((a) => {
               const career = a.platform === 'maxpreps' ? maxPrepsCareerId(a.url) : null;
               return career === null || elsewhere === null || !elsewhere(p.playerId, career);

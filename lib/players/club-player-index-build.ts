@@ -5,7 +5,7 @@
  * the build script only, so the registry's modules never reach a page.
  */
 
-import type { AccountsFile } from './accounts-schema';
+import { primaryFirst, type AccountsFile } from './accounts-schema';
 import type { ClubPeopleFile } from './club-people-schema';
 import { CLUB_PLAYER_INDEX_PATH, ClubPlayerIndexFileSchema, type ClubPlayerIndexFile } from './club-player-index';
 import { nameKey } from './name-compare';
@@ -34,7 +34,7 @@ export function buildClubPlayerIndex(
   const club = file.players.filter((p) => p.stints.some((s) => s.level === 'club' && s.sport === sport && !s.gone));
   for (const p of [...club].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     const record = recordOf.get(p.id);
-    const pages = (accountsOf.get(p.id) ?? []).filter((a) => a.sports === undefined || (a.sports as readonly string[]).includes(sport));
+    const pages = primaryFirst(accountsOf.get(p.id) ?? []).filter((a) => a.sports === undefined || (a.sports as readonly string[]).includes(sport));
     const school = record?.school ?? null;
     const commitment = record?.commitment?.college ?? null;
     if (school === null && commitment === null && pages.length === 0) continue;

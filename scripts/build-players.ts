@@ -44,7 +44,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountsFileSchema, accountGroups, accountKeys, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
@@ -227,30 +227,63 @@ export function rekeyPeople<R extends PersonRecord>(records: readonly R[], file:
 
 /**
  * data/player-accounts.json keyed to the registry as it now is: a person filed under an id the registry has
- * since retired is filed under the id that stayed (her pages merged with any already there, a page once), and
- * every `name` is the person's official one. Throws on an id the registry never gave.
+ * since retired is filed under the id that stayed (her pages merged with any already there, a page once, the pages
+ * filed under the id that stayed first), and every `name` is the person's official one. Two records found to be one
+ * person may each have a page on one platform in one sport: both are kept, and `settlePrimaries` says which is
+ * primary, so a merge never stops a build. Throws on an id the registry never gave.
  */
 export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): AccountsFile {
   const now = currentPlayers(file);
-  const merged = new Map<string, AccountsFile['players'][number]>();
+  const filed = new Map<string, AccountsFile['players'][number][]>();
   for (const person of accounts.players) {
     const p = now.get(person.playerId);
     if (!p) throw new Error(`${PLAYER_ACCOUNTS_FILE}: ${person.playerId} (${person.name}) is no player of the registry`);
-    const had = merged.get(p.id);
-    const list = had ? [...had.accounts, ...person.accounts.filter((a) => !had.accounts.some((b) => b.url === a.url))] : person.accounts;
-    merged.set(p.id, { playerId: p.id, name: p.name, accounts: list });
+    filed.set(p.id, [...(filed.get(p.id) ?? []), person]);
   }
-  const out = { ...accounts, players: [...merged.values()].sort((a, b) => (a.playerId < b.playerId ? -1 : 1)) };
+  const merged = [...filed].map(([id, people]): AccountsFile['players'][number] => {
+    const p = now.get(id)!;
+    const stayed = [...people].sort((a, b) => Number(b.playerId === id) - Number(a.playerId === id));
+    const list: Account[] = [];
+    for (const person of stayed) for (const a of person.accounts) if (!list.some((b) => b.url === a.url)) list.push(a);
+    return { playerId: p.id, name: p.name, accounts: people.length > 1 ? settlePrimaries(list) : list };
+  });
+  const out = { ...accounts, players: merged.sort((a, b) => (a.playerId < b.playerId ? -1 : 1)) };
   const parsed = AccountsFileSchema.safeParse(out);
   if (!parsed.success) {
-    // Two records the registry now holds to be one person may each have a page on one platform in one sport.
     const at = parsed.error.issues.map((i) => {
       const person = typeof i.path[1] === 'number' ? out.players[i.path[1]] : undefined;
       return `  ${person ? `${person.name} (${person.playerId}${now.get(person.playerId)?.formerIds.length ? `, formerly ${now.get(person.playerId)!.formerIds.join(', ')}` : ''})` : i.path.join('.')}: ${i.message}`;
     });
-    throw new Error(`${PLAYER_ACCOUNTS_FILE}: keyed to the registry as it now is, the file no longer holds:\n${at.join('\n')}\nKeep one of the pages by hand.`);
+    throw new Error(`${PLAYER_ACCOUNTS_FILE}: keyed to the registry as it now is, the file no longer holds:\n${at.join('\n')}\nMark one page of each platform primary by hand.`);
   }
   return parsed.data;
+}
+
+/**
+ * Two records' pages made one person's (rekeyAccounts): where a platform in a sport now has several pages, the first
+ * one marked primary stays primary and any other mark goes; where none is marked, the first page is (the page of the
+ * id that stayed, which a person may move to the page she keeps up). A mark on a page left alone on its platform goes.
+ */
+export function settlePrimaries(accounts: readonly Account[]): Account[] {
+  let list = [...accounts];
+  for (let round = 0; round < 3 && primaryIssues(list).length > 0; round++) {
+    const keep = new Set<Account>();
+    const drop = new Set<Account>();
+    for (const group of accountGroups(list).values()) {
+      if (group.length < 2 || group[0].platform === 'maxpreps') continue;
+      const marked = group.filter((a) => a.primary && !drop.has(a));
+      const first = marked[0] ?? group.find((a) => keep.has(a)) ?? group[0];
+      keep.add(first);
+      for (const a of group) if (a !== first) drop.add(a);
+    }
+    list = list.map((a) => {
+      const alone = accountKeys(a).every((k) => (accountGroups(list).get(k) as Account[]).length < 2);
+      const rest: Account = { ...a };
+      delete rest.primary;
+      return keep.has(a) && !drop.has(a) && !alone ? { ...rest, primary: true as const } : rest;
+    });
+  }
+  return list;
 }
 
 /**
