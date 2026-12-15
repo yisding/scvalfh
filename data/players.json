@@ -38,11 +38,11 @@
     "classOfConflicts": 228,
     "clubOnly": 5321,
     "multiSeason": 1804,
-    "multiSport": 175,
-    "nameOnly": 861,
+    "multiSport": 182,
+    "nameOnly": 854,
     "observations": 33533,
-    "players": 16905,
-    "review": 157,
+    "players": 16898,
+    "review": 151,
     "stintConflicts": 219,
     "stints": 19925,
     "withCareer": 10723
@@ -41063,54 +41063,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p0a971de486",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "elizabethtraverso",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Elizabeth Traverso",
-      "nameParts": {
-        "first": "Elizabeth",
-        "last": "Traverso",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Elizabeth Traverso"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "24",
-          "level": "jv",
-          "name": "Elizabeth Traverso",
-          "observations": [
-            {
-              "grade": 10,
-              "jersey": "24",
-              "name": "Elizabeth Traverso",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -62767,13 +62719,21 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p5cd853900c"
+      ],
       "id": "p0fc2d126ba",
       "identifiers": [
         {
           "kind": "name",
           "name": "ashleyshaughnessy",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "kind": "name",
+          "name": "ashleyshaughnessy",
+          "sport": "soccer",
           "team": "mitty"
         }
       ],
@@ -62812,6 +62772,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "level": "jv",
+          "name": "Ashley Shaughnessy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "6",
+              "name": "Ashley Shaughnessy",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -111629,9 +111610,17 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p6c00ed7eb4"
+      ],
       "id": "p1be0f2f7cb",
       "identifiers": [
+        {
+          "kind": "name",
+          "name": "amenmiseker",
+          "sport": "field-hockey",
+          "team": "mitty"
+        },
         {
           "kind": "name",
           "name": "amenmiseker",
@@ -111650,6 +111639,32 @@
         "Amen Miseker"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "level": "jv",
+          "name": "Amen Miseker",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "19",
+              "name": "Amen Miseker",
+              "positions": [
+                "D"
+              ],
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "mitty"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -151853,13 +151868,21 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pb275d3db95"
+      ],
       "id": "p25b97f57bf",
       "identifiers": [
         {
           "kind": "name",
           "name": "alexaperezherrera",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "kind": "name",
+          "name": "alexaperezherrera",
+          "sport": "soccer",
           "team": "mitty"
         }
       ],
@@ -151898,6 +151921,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "freshman",
+          "name": "Alexa Perez Herrera",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "2",
+              "name": "Alexa Perez Herrera",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -184420,7 +184464,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p0a971de486"
+      ],
       "id": "p2df1e0b200",
       "identifiers": [
         {
@@ -184494,6 +184540,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "level": "jv",
+          "name": "Elizabeth Traverso",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "24",
+              "name": "Elizabeth Traverso",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -229162,13 +229229,21 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pb176e0401e"
+      ],
       "id": "p390df21020",
       "identifiers": [
         {
           "kind": "name",
           "name": "bellakennedy",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "kind": "name",
+          "name": "bellakennedy",
+          "sport": "soccer",
           "team": "mitty"
         }
       ],
@@ -229207,6 +229282,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "level": "freshman",
+          "name": "Bella Kennedy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "3",
+              "name": "Bella Kennedy",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -373916,54 +374012,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p5cd853900c",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "ashleyshaughnessy",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Ashley Shaughnessy",
-      "nameParts": {
-        "first": "Ashley",
-        "last": "Shaughnessy",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Ashley Shaughnessy"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "6",
-          "level": "jv",
-          "name": "Ashley Shaughnessy",
-          "observations": [
-            {
-              "grade": 9,
-              "jersey": "6",
-              "name": "Ashley Shaughnessy",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -433994,59 +434042,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "kalani-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p6c00ed7eb4",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "amenmiseker",
-          "sport": "field-hockey",
-          "team": "mitty"
-        }
-      ],
-      "name": "Amen Miseker",
-      "nameParts": {
-        "first": "Amen",
-        "last": "Miseker",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Amen Miseker"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "19",
-          "level": "jv",
-          "name": "Amen Miseker",
-          "observations": [
-            {
-              "grade": 9,
-              "jersey": "19",
-              "name": "Amen Miseker",
-              "positions": [
-                "D"
-              ],
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [
-            "D"
-          ],
-          "season": "26-27",
-          "sport": "field-hockey",
-          "team": "mitty"
         }
       ]
     },
@@ -525043,16 +525038,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Kate Colburn"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pa4f728ee7a"
+      ],
       "id": "p834c6b394f",
       "identifiers": [
         {
           "kind": "name",
           "name": "katherinecolburn",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "kind": "name",
+          "name": "katecolburn",
+          "sport": "soccer",
           "team": "mitty"
         }
       ],
@@ -525061,10 +525069,11 @@
         "first": "Katherine",
         "last": "Colburn",
         "middle": null,
-        "nickname": null
+        "nickname": "Kate"
       },
       "names": [
-        "Katherine Colburn"
+        "Katherine Colburn",
+        "Kate Colburn"
       ],
       "stints": [
         {
@@ -525091,6 +525100,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "level": "jv",
+          "name": "Kate Colburn",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "18",
+              "name": "Kate Colburn",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -590640,7 +590670,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9e4fd97653"
+      ],
       "id": "p92963005dd",
       "identifiers": [
         {
@@ -590712,6 +590744,27 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "26",
+          "level": "jv",
+          "name": "Harper Hyland",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "26",
+              "name": "Harper Hyland",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "mitty"
         }
       ]
@@ -632617,54 +632670,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p9e4fd97653",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "harperhyland",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Harper Hyland",
-      "nameParts": {
-        "first": "Harper",
-        "last": "Hyland",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Harper Hyland"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "26",
-          "level": "jv",
-          "name": "Harper Hyland",
-          "observations": [
-            {
-              "grade": 10,
-              "jersey": "26",
-              "name": "Harper Hyland",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -657132,54 +657137,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "priory"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa4f728ee7a",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "katecolburn",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Kate Colburn",
-      "nameParts": {
-        "first": "Kate",
-        "last": "Colburn",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Kate Colburn"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "18",
-          "level": "jv",
-          "name": "Kate Colburn",
-          "observations": [
-            {
-              "grade": 10,
-              "jersey": "18",
-              "name": "Kate Colburn",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
         }
       ]
     },
@@ -707452,54 +707409,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pb176e0401e",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "bellakennedy",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Bella Kennedy",
-      "nameParts": {
-        "first": "Bella",
-        "last": "Kennedy",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Bella Kennedy"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "3",
-          "level": "freshman",
-          "name": "Bella Kennedy",
-          "observations": [
-            {
-              "grade": 9,
-              "jersey": "3",
-              "name": "Bella Kennedy",
-              "src": "school-freshman-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -711231,54 +711140,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "aragon"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pb275d3db95",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "alexaperezherrera",
-          "sport": "soccer",
-          "team": "mitty"
-        }
-      ],
-      "name": "Alexa Perez Herrera",
-      "nameParts": {
-        "first": "Alexa",
-        "last": "Herrera",
-        "middle": "Perez",
-        "nickname": null
-      },
-      "names": [
-        "Alexa Perez Herrera"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "2",
-          "level": "freshman",
-          "name": "Alexa Perez Herrera",
-          "observations": [
-            {
-              "grade": 9,
-              "jersey": "2",
-              "name": "Alexa Perez Herrera",
-              "src": "school-freshman-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "mitty"
         }
       ]
     },
@@ -1009458,104 +1009319,6 @@
       ],
       "sport": "volleyball",
       "team": "aptos"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Alexa Perez Herrera"
-      ],
-      "note": "Alexa Perez Herrera (field-hockey) and Alexa Perez Herrera (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p25b97f57bf",
-        "pb275d3db95"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Amen Miseker"
-      ],
-      "note": "Amen Miseker (field-hockey) and Amen Miseker (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p6c00ed7eb4",
-        "p1be0f2f7cb"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Ashley Shaughnessy"
-      ],
-      "note": "Ashley Shaughnessy (field-hockey) and Ashley Shaughnessy (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p0fc2d126ba",
-        "p5cd853900c"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Bella Kennedy"
-      ],
-      "note": "Bella Kennedy (field-hockey) and Bella Kennedy (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p390df21020",
-        "pb176e0401e"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Elizabeth Traverso"
-      ],
-      "note": "Elizabeth Traverso (field-hockey) and Elizabeth Traverso (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p2df1e0b200",
-        "p0a971de486"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Harper Hyland"
-      ],
-      "note": "Harper Hyland (field-hockey) and Harper Hyland (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "p92963005dd",
-        "p9e4fd97653"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "mitty"
     },
     {
       "kind": "same-name-other-sport",
