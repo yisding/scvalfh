@@ -1839,7 +1839,7 @@ edit or drop it by hand. On a rollover the seniors graduate: their commitments s
 the new season's research adds the new class's.
 
 `lib/players/commits.ts` is the read API: `getCommitments()` in display order (class, then school, then
-name), `getColleges()` (most players first), `getCollege(slug)`, `commitProgram(commitment)` (its
+name), `getColleges()` (alphabetical by display name), `getCollege(slug)`, `commitProgram(commitment)` (its
 college's team in its sport, with that team's level), `getCollegeCommitments(slug)`,
 `getTeamCommitments(team)`, `getPlayerCommitment(team, athleteId)` and `commitClassOf(commitment)`.
 `components/commits/commit-view.ts` builds the page and the roster line and chooses every word they

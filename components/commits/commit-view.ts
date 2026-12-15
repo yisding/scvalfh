@@ -427,8 +427,7 @@ function classGroups(region: RegionId, commitments: readonly Commitment[]): Comm
 
 /**
  * The colleges one region's players committed to, each with only the programs, players and schools
- * of that region: the most players first, then the highest level of those programs (Division I
- * first), then display name — lib/players/commits.ts getColleges()' order, counted within the region.
+ * of that region, in alphabetical order by display name — lib/players/commits.ts getColleges()' order.
  */
 function collegeRows(region: RegionId, commitments: readonly Commitment[]): CollegeRow[] {
   return getColleges()
@@ -436,15 +435,8 @@ function collegeRows(region: RegionId, commitments: readonly Commitment[]): Coll
       const ties = commitments.filter((c) => c.college === college.slug);
       if (ties.length === 0) return [];
       const programs = college.programs.filter((p) => ties.some((c) => c.sport === p.sport));
-      const level = Math.min(...programs.map((p) => COLLEGE_DIVISIONS.indexOf(p.division)));
-      return [{ college, ties, programs, level }];
+      return [{ college, ties, programs }];
     })
-    .sort(
-      (a, b) =>
-        b.ties.length - a.ties.length ||
-        a.level - b.level ||
-        collegeDisplayName(a.college).localeCompare(collegeDisplayName(b.college)),
-    )
     .map(({ college, ties, programs }) => ({
       slug: college.slug,
       anchor: collegeAnchor(region, college.slug),

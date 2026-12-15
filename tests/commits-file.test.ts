@@ -217,9 +217,9 @@ describe('lib/players/commits.ts read API', () => {
     expect(getCommitments()).toHaveLength(raw.commitments.length);
   });
 
-  it('serves colleges with the most players first', () => {
-    const counts = getColleges().map((c) => getCollegeCommitments(c.slug).length);
-    expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  it('serves colleges in alphabetical order by display name', () => {
+    const names = getColleges().map((c) => collegeDisplayName(c));
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
     expect(getColleges()).toHaveLength(raw.colleges.length);
   });
 
