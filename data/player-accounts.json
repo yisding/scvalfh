@@ -8271,6 +8271,24 @@
       ]
     },
     {
+      "playerId": "p0e53072ac8",
+      "name": "Nayelli Sanchez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/nayelli-sanchez/?careerid=p24f9rd55mjg0",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        }
+      ]
+    },
+    {
       "playerId": "p0e5a119003",
       "name": "Caroline Williams",
       "accounts": [
@@ -13456,6 +13474,27 @@
       ]
     },
     {
+      "playerId": "p16a84c5c09",
+      "name": "Ysabella Rius",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31920643",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Stevenson School's own volleyball team on Hudl; class of 2030 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p16b3690b5b",
       "name": "Izabel Gaytan",
       "accounts": [
@@ -14781,7 +14820,35 @@
             }
           ],
           "classOf": 2027,
-          "note": "Her Hudl profile names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 17 Salomon - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+          "note": "Her Hudl profile names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 17 Salomon - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20214892",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/addy-moeller/?careerid=jb56aoebojgrb",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
         }
       ]
     },
@@ -15233,27 +15300,6 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (13 Pink; 2027 Marin 14 Black; Absolute Volleyball Club; Marin Volleyball Club); class of 2031. On Absolute Volleyball Club's league roster (2025-26 Absolute 13 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p19807fad56",
-      "name": "Ysabella Rius",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/31920643",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2030,
-          "note": "On Stevenson School's own volleyball team on Hudl; class of 2030 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
         }
       ]
     },
@@ -22804,6 +22850,27 @@
       ]
     },
     {
+      "playerId": "p25ac5b35ec",
+      "name": "Abigale Barragan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33334603",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Half Moon Bay High School's own girls soccer team on Hudl (Half Moon Bay High School Girls Varsity/JV Soccer (2026 - Present)); class of 2029 agrees with the roster. Name on the page: roster row 'Abi Barragan', page 'Abigale Barragan' (shared first 3 letters). Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p25b0b429f5",
       "name": "Zyon Hollands",
       "accounts": [
@@ -26593,6 +26660,27 @@
           ],
           "classOf": 2027,
           "note": "Claimed MaxPreps career page (Live Oak (Morgan Hill, CA); Girls Soccer (Varsity, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p2c28f919db",
+      "name": "Ellie Luz Torres-Guiang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30697743",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Lynbrook in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2026 - Present)'. Name on the page: Ellie Luz Torres-Guiang. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -32520,6 +32608,27 @@
           ],
           "classOf": 2029,
           "note": "On Santa Clara High School's own volleyball team on Hudl (Santa Clara High School - Girls Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p35d59a79b5",
+      "name": "Gabriella Lowe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23399695",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
         }
       ]
     },
@@ -45085,7 +45194,7 @@
     },
     {
       "playerId": "p492f9e7e0a",
-      "name": "Natalie Lopez",
+      "name": "Natalie Lopez Ramos",
       "accounts": [
         {
           "platform": "maxpreps",
@@ -54975,27 +55084,6 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (VVA 15-Rita; Valley Volleyball Academy); class of 2029. On Valley Volleyball Academy's league roster (2025-26 VVA 15-Rita). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
-        }
-      ]
-    },
-    {
-      "playerId": "p5b3c54fe6d",
-      "name": "Ellie Torres-Guiang",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/30697743",
-          "sports": [
-            "soccer"
-          ],
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "Hudl profile with no team of Lynbrook in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2026 - Present)'. Name on the page: Ellie Luz Torres-Guiang. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -79145,7 +79233,7 @@
     },
     {
       "playerId": "p83a1531d95",
-      "name": "Jasmine Pili",
+      "name": "Jasmine Michaela Pili",
       "accounts": [
         {
           "platform": "hudl",
@@ -101713,6 +101801,27 @@
       ]
     },
     {
+      "playerId": "pa96f0ac689",
+      "name": "Atiena Anh Woo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27573683",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On ICA Cristo Rey Academy's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa984289f29",
       "name": "Joanna Li",
       "accounts": [
@@ -104804,27 +104913,6 @@
       ]
     },
     {
-      "playerId": "pae4b09d56b",
-      "name": "Abi Barragan",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/33334603",
-          "sports": [
-            "soccer"
-          ],
-          "linkedBy": [
-            {
-              "build": "soccer",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": "On Half Moon Bay High School's own girls soccer team on Hudl (Half Moon Bay High School Girls Varsity/JV Soccer (2026 - Present)); class of 2029 agrees with the roster. Name on the page: roster row 'Abi Barragan', page 'Abigale Barragan' (shared first 3 letters). Found by the 2026-12-03 Hudl team-roster sweep and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "pae5246c4f1",
       "name": "Idlz Idlz",
       "accounts": [
@@ -105666,27 +105754,6 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
-      "playerId": "pb00d1c6d0f",
-      "name": "Atiena Woo",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/27573683",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On ICA Cristo Rey Academy's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
         }
       ]
     },
@@ -110423,39 +110490,6 @@
           ],
           "classOf": 2030,
           "note": "Hudl profile with no team of Santa Clara in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2011/12 (2025 - Present)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2011/12, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
-        }
-      ]
-    },
-    {
-      "playerId": "pb94b27c0c4",
-      "name": "Addy Moeller",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/20214892",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/addy-moeller/?careerid=jb56aoebojgrb",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
         }
       ]
     },
@@ -133201,27 +133235,6 @@
       ]
     },
     {
-      "playerId": "pe089c3a6cf",
-      "name": "Gabby Lowe",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/23399695",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2028,
-          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
-        }
-      ]
-    },
-    {
       "playerId": "pe08c97b2bb",
       "name": "Colbie Albright",
       "accounts": [
@@ -140004,24 +140017,6 @@
           ],
           "classOf": 2029,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
-        }
-      ]
-    },
-    {
-      "playerId": "pebd6942132",
-      "name": "Nayelli Sanchez",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/nayelli-sanchez/?careerid=p24f9rd55mjg0",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
         }
       ]
     },

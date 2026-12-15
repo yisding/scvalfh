@@ -1340,6 +1340,300 @@
       "isName": "Amen Miseker",
       "isSport": "field-hockey",
       "basis": "One player, on the owner's decision of 2026-12-15 (\"link all seven as the same players\"). \"Amen Miseker\": soccer 26-27 freshman grade 9 (school's freshman list, Mitty's athletics app). \"Amen Miseker\": field-hockey 26-27 jv #19 grade 9 (school's JV list). Same school, same grade, and no other player of either team has either name."
+    },
+    {
+      "sport": "basketball",
+      "team": "san-mateo",
+      "name": "Julio Zepeda",
+      "careerId": "pb7pdl1u55ij3",
+      "basis": "One player. \"Julio Zepeda\": basketball 26-27 varsity #33 grade 10 (MaxPreps roster, overlay (school-site), MaxPreps stat sheet, recruiting profile (hudl), recruiting profile (maxpreps)). \"Julez Zepeda\": basketball 26-27 varsity #33 grade 9 (MaxPreps roster). Same school, classes of 2029 and 2030. No other player of the team has either name. Decided 2026-12-15. Both rows are on the one varsity roster with the same #33, which two players of a team cannot wear at once: one player entered twice; the class of the better-sourced row (2029) stands. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "basketball",
+      "team": "santa-cruz",
+      "name": "Wyatt Wyatt",
+      "careerId": "ncv06t8nfb6g0",
+      "basis": "One player. \"Wyatt Wyatt\": basketball 26-27 varsity #3 grade 9 (MaxPreps roster). \"Wyatt Hawley\": basketball 26-27 varsity #3 grade 10 (MaxPreps roster, recruiting profile (ncsa)). Same school, classes of 2030 and 2029. No other player of the team has either name. Decided 2026-12-15. Both rows are on the one varsity roster with the same #3, and \"Wyatt Wyatt\" is the first name typed again in the last-name field: one player entered twice. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "ica-sf",
+      "name": "Atiena Woo",
+      "careerId": "f52kv76kljej3",
+      "basis": "One player. \"Atiena Woo\": volleyball 26-27 varsity #12 grade 12 (MaxPreps roster, recruiting profile (hudl)). \"Atiena Anh Woo\": volleyball 26-27 varsity #12 (MaxPreps roster). Same school, classes of 2027 and unknown. No other player of the team has either name. Decided 2026-12-15. Same #12 on the one roster; the longer name adds her middle name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "ica-sf",
+      "name": "Jasmine Pili",
+      "careerId": "sh2hhevl5a6qa",
+      "basis": "One player. \"Jasmine Pili\": volleyball 26-27 varsity #4 grade 12 (MaxPreps roster, recruiting profile (hudl)). \"Jasmine Michaela Pili\": volleyball 26-27 varsity #4 (MaxPreps roster). Same school, classes of 2027 and unknown. No other player of the team has either name. Decided 2026-12-15. Same #4 on the one roster; the longer name adds her middle name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "lincoln-sf",
+      "name": "Vicki Li",
+      "careerId": "de0ih4hqfkjtd",
+      "basis": "One player. \"Vicki Li\": volleyball 26-27 jv #3 (MaxPreps JV roster); volleyball 26-27 varsity #3 (MaxPreps roster). \"Vicky Li\": volleyball 26-27 varsity #3 grade 11 (MaxPreps roster). Same school, classes of unknown and 2028. No other player of the team has either name. Decided 2026-12-15. Same #3; Vicki and Vicky are one name spelled two ways. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "basketball",
+      "team": "oak-grove",
+      "name": "Belal Mohmand",
+      "careerId": "kvpkok1hgl0o8",
+      "basis": "One player. \"Belal Mohmand\": basketball 25-26 varsity #24 grade 11 (MaxPreps stat sheet). \"Bilal Mohmand\": basketball 26-27 varsity #24 grade 12 (MaxPreps roster, MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "lynbrook",
+      "name": "Ellie Luz Torres-Guiang",
+      "careerId": "22v09bm1g1mcc",
+      "basis": "One player. \"Ellie Torres-Guiang\": soccer 26-27 varsity #18 grade 10 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl)). \"Ellie Luz Torres-Guiang\": soccer 25-26 varsity #18 grade 9 (MaxPreps stat sheet). Same school, both class of 2029. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "capuchino",
+      "name": "Alexa Taljedin",
+      "careerId": "fgastvcttl3sc",
+      "basis": "One player. \"Alexa Tajeldin\": volleyball 26-27 varsity #16 grade 12 (MaxPreps roster). \"Alexa Taljedin\": volleyball 25-26 varsity #16 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "cristo-rey-san-jose",
+      "name": "Lily Gonzales",
+      "careerId": "19lq6657gih77",
+      "basis": "One player. \"Lily Gonzalez\": volleyball 26-27 varsity #2 grade 12 (MaxPreps roster, MaxPreps stat sheet). \"Lily Gonzales\": volleyball 25-26 varsity #2 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "menlo-atherton",
+      "name": "Addison Moeller",
+      "careerId": "jb56aoebojgrb",
+      "basis": "One player. \"Addy Moeller\": volleyball 26-27 varsity #15 grade 12 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl), recruiting profile (maxpreps)). \"Addison Moeller\": volleyball 25-26 varsity #15 grade 11 (MaxPreps stat sheet, recruiting profile (hudl)). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "menlo-atherton",
+      "name": "Gabriella Lowe",
+      "careerId": "27bjqsa0g6jrb",
+      "basis": "One player. \"Gabby Lowe\": volleyball 26-27 varsity #6 grade 11 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl)). \"Gabriella Lowe\": volleyball 25-26 varsity #6 grade 10 (MaxPreps stat sheet). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "mt-madonna",
+      "name": "Cadence Bar",
+      "careerId": "ba1kdh0shb288",
+      "basis": "One player. \"Cadence Barr\": volleyball 26-27 varsity #25 grade 10 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (ncsa)). \"Cadence Bar\": volleyball 25-26 varsity #25 grade 9 (MaxPreps stat sheet). Same school, both class of 2029. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "mt-madonna",
+      "name": "Gianna Clayton-Holmsdahl",
+      "careerId": "i0nk84d2clpi2",
+      "basis": "One player. \"Gianna Clayton-Holmsdahk\": volleyball 26-27 varsity #08 grade 10 (MaxPreps roster, MaxPreps stat sheet). \"Gianna Clayton-Holmsdahl\": volleyball 25-26 varsity #8 grade 9 (MaxPreps stat sheet). Same school, both class of 2029. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "university-prep",
+      "name": "Vicky Mihaylov",
+      "careerId": "n5oklgj1kj3k4",
+      "basis": "One player. \"Vicky Mihaylov\": volleyball 25-26 varsity #3 grade 10 (MaxPreps stat sheet). \"Victoria Mihaylov\": volleyball 26-27 varsity #3 grade 11 (MaxPreps roster, MaxPreps stat sheet). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "del-mar",
+      "name": "Jordan Pyle",
+      "careerId": "ec6g3dgl20566",
+      "basis": "One player. \"Jordin Pyle\": soccer 26-27 varsity #6 grade 12 (MaxPreps roster). \"Jordan Pyle\": soccer 25-26 varsity #5 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "santa-teresa",
+      "name": "Dyllannie Casale",
+      "careerId": "go2h5rsgqp1sc",
+      "basis": "One player. \"Dyllannie Casale\": soccer 25-26 varsity #111 grade 10 (MaxPreps stat sheet). \"Dyllanie Casale\": soccer 26-27 varsity #22 grade 11 (MaxPreps roster). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "yerba-buena",
+      "name": "Angeles Mendoza Camarillo",
+      "careerId": "f9s0h3927gucc",
+      "basis": "One player. \"Angeles Mendoza\": soccer 26-27 varsity #37 grade 12 (MaxPreps roster, MaxPreps stat sheet). \"Angeles Mendoza Camarillo\": soccer 25-26 varsity #26 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "yerba-buena",
+      "name": "Denise Cruz",
+      "careerId": "c4lleaku7vgue",
+      "basis": "One player. \"Denise Cruz Nanez\": soccer 26-27 varsity #40 grade 10 (MaxPreps roster, MaxPreps stat sheet). \"Denise Cruz\": soccer 25-26 varsity #14 grade 9 (MaxPreps stat sheet). Same school, both class of 2029. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "aragon",
+      "name": "Toli Fa",
+      "careerId": "5kb19a0vgl7o8",
+      "basis": "One player. \"Tolifili Fa\": volleyball 26-27 varsity #24 grade 11 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl), recruiting profile (ncsa)). \"Toli Fa\": volleyball 25-26 varsity #4 grade 10 (MaxPreps stat sheet). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "latino-college-prep",
+      "name": "Guadalupe Santa Maria",
+      "careerId": "s0585b2h00th1",
+      "basis": "One player. \"Guadalupe Santamarina\": volleyball 26-27 varsity grade 10 (MaxPreps roster). \"Guadalupe Santa Maria\": volleyball 25-26 varsity #13 grade 9 (MaxPreps stat sheet). Same school, both class of 2029. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "university-prep",
+      "name": "Abigail Vo",
+      "careerId": "rn5fte1d51v44",
+      "basis": "One player. \"Abi Vo\": volleyball 26-27 varsity #10 grade 12 (MaxPreps roster, MaxPreps stat sheet). \"Abigail Vo\": volleyball 25-26 varsity #16 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "design-tech",
+      "name": "Arianna Kahn",
+      "careerId": "24ce2inhon7o8",
+      "basis": "One player. \"Arianna Khan\": volleyball 26-27 varsity #3 grade 12 (MaxPreps roster, MaxPreps stat sheet). \"Arianna Kahn\": volleyball 25-26 varsity #3 grade 11 (MaxPreps stat sheet). Same school, both class of 2027. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "basketball",
+      "team": "wilcox",
+      "name": "Orion Son",
+      "careerId": "ktk8k9pd06rcc",
+      "basis": "One player. \"Orion Sun\": basketball 26-27 varsity #20 grade 11 (MaxPreps roster). \"Orion Son\": basketball 25-26 jv grade 10 (all-league list). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "fremont",
+      "name": "Kally Diaz Gonzalez",
+      "careerId": "72obaoufrq9ue",
+      "basis": "One player. \"Kally Diaz\": soccer 26-27 varsity #19 grade 11 (MaxPreps roster). \"Kally Diaz Gonzalez\": soccer 25-26 jv grade 10 (all-league list). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "fremont",
+      "name": "Natalie Lopez Ramos",
+      "careerId": "2ml2vp1qbr5j3",
+      "basis": "One player. \"Natalie Lopez\": soccer 26-27 varsity #10 grade 11 (MaxPreps roster, recruiting profile (maxpreps)). \"Natalie Lopez Ramos\": soccer 25-26 jv grade 10 (all-league list). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "fremont",
+      "name": "Samantha Quijano Guardado",
+      "careerId": "9mb2jjjph0666",
+      "basis": "One player. \"Samantha Quijano\": soccer 26-27 varsity #3 grade 11 (MaxPreps roster). \"Samantha Quijano Guardado\": soccer 25-26 jv grade 10 (all-league list). Same school, both class of 2028. No other player of the team has either name. Decided 2026-12-15. A returning player: the same name but for a spelling, a nickname or a second surname, at the same school in the same class. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "half-moon-bay",
+      "name": "Edith Gunderson",
+      "isName": "Edie Gunderson",
+      "basis": "One player. \"Edith Gunderson\": soccer 26-27 jv #2 grade 11 (MaxPreps JV roster). \"Edie Gunderson\": soccer 26-27 varsity #2 grade 11 (MaxPreps roster). Same season, both class of 2028. No other player of the team has either name. Decided 2026-12-15. Same #2 on both levels' lists; Edie is short for Edith: one player listed at JV and varsity. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "cristo-rey-san-jose",
+      "name": "Nayeli Sanchez",
+      "isName": "Nayelli Sanchez",
+      "basis": "One player. \"Nayeli Sanchez\": volleyball 26-27 jv #39 grade 9 (MaxPreps JV roster). \"Nayelli Sanchez\": volleyball 26-27 varsity #39 grade 9 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (maxpreps)). Same season, both class of 2030. No other player of the team has either name. Decided 2026-12-15. Same #39 on both levels' lists; the names differ by one letter: one player listed at JV and varsity. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "field-hockey",
+      "team": "westview",
+      "name": "Mounika Kallida",
+      "isName": "Mounika Killada",
+      "basis": "One player. \"Mounika Kallida\": field-hockey 26-27 varsity #38 grade 11 (MaxPreps roster). \"Mounika Killada\": field-hockey 26-27 jv grade 11 (MaxPreps JV roster). Same season, both class of 2028. No other player of the team has either name. Decided 2026-12-15. The surnames differ by two swapped vowels: one player listed at varsity and JV. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "half-moon-bay",
+      "name": "Abigale Barragan",
+      "careerId": "ua5o5bondk800",
+      "basis": "One player. \"Abigale Barragan\": soccer 26-27 jv grade 10 (MaxPreps JV roster, since dropped from it). \"Abi Barragan\": soccer 26-27 varsity #7 grade 10 (MaxPreps roster, career ua5o5bondk800, recruiting profile (hudl)); her Hudl page, on Half Moon Bay's own team, calls her Abigale Barragan. Same season, both class of 2029. No other player of the team has either name. Abi is short for Abigale: one player listed at varsity and JV. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "stevenson",
+      "name": "Ysabela Rius",
+      "isName": "Ysabella Rius",
+      "basis": "One player. \"Ysabela Rius\": volleyball 26-27 jv #11 grade 9 (MaxPreps JV roster). \"Ysabella Rius\": volleyball 26-27 varsity #16 grade 9 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl)). Same season, both class of 2030. No other player of the team has either name. Decided 2026-12-15. The names differ by one letter, in a rare name and the same freshman class: one player listed at JV and varsity; the numbers differ between the two lists, as they often do. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "lincoln-sf",
+      "name": "Ashley Pineda-Ortega",
+      "isName": "Ashley Pineda",
+      "basis": "One player. \"Ashley Pineda-Ortega\": soccer 26-27 varsity #13 grade 9 (MaxPreps roster). \"Ashley Pineda\": soccer 26-27 jv (MaxPreps JV roster). Same season, classes of 2030 and unknown. No other player of the team has either name. Decided 2026-12-15. The JV list's name is the varsity list's without its second surname: one player listed at both levels. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "seaside",
+      "name": "Angelin Mejia Reyes",
+      "isName": "Angelin Mejia",
+      "basis": "One player. \"Angelin Mejia Reyes\": soccer 26-27 jv #36 grade 9 (MaxPreps JV roster). \"Angelin Mejia\": soccer 26-27 varsity #23 grade 10 (MaxPreps roster). Same season, classes of 2030 and 2029. No other player of the team has either name. Decided 2026-12-15. The varsity list's name is the JV list's without its second surname, and two girls named Angelin Mejia at one school is unlikely: one player. The two lists disagree on her grade (9 on JV, 10 on varsity), as they do for Maylin Rios / Maylin Rios Aguirre on the same two lists. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "seaside",
+      "name": "Maylin Rios Aguirre",
+      "isName": "Maylin Rios",
+      "basis": "One player. \"Maylin Rios Aguirre\": soccer 26-27 jv #32 grade 9 (MaxPreps JV roster). \"Maylin Rios\": soccer 26-27 varsity grade 10 (MaxPreps roster). Same season, classes of 2030 and 2029. No other player of the team has either name. Decided 2026-12-15. The varsity list's name is the JV list's without its second surname: one player. The two lists disagree on her grade (9 on JV, 10 on varsity), as they do for Angelin Mejia / Angelin Mejia Reyes on the same two lists. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "fremont",
+      "name": "Kaila Scott",
+      "isName": "Kalia Scott",
+      "isSport": "field-hockey",
+      "basis": "One player. \"Kaila Scott\": soccer 26-27 varsity #18 grade 10 (MaxPreps roster). \"Kalia Scott\": field-hockey 25-26 jv grade 9 (all-league list), 26-27 jv #16 grade 10 (school's JV list). Same school, both class of 2029, and the first names differ only by two swapped letters. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "homestead",
+      "name": "Grace Brunner",
+      "isName": "Grace (Lizzie) Brunner",
+      "isSport": "field-hockey",
+      "basis": "One player. \"Grace Brunner\": soccer 26-27 jv #20 grade 9 (MaxPreps JV roster). \"Grace (Lizzie) Brunner\": field-hockey 26-27 jv #20 grade 9 (MaxPreps JV roster; career page grace-lizzie-brunner). Same school, same grade, same number in both sports. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "mills",
+      "name": "Miila Hassan",
+      "isName": "Miila Hassan",
+      "isSport": "volleyball",
+      "basis": "One player. \"Miila Hassan\": soccer 26-27 varsity #22 grade 12 (MaxPreps roster). \"Miila Hassan\": volleyball 25-26 #17 grade 11, 26-27 #16 grade 12 (MaxPreps). Same school, both class of 2027, and a rare spelling of the name. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "stevenson",
+      "name": "Greta Jungjohann",
+      "isName": "Greta Jungjohann",
+      "isSport": "field-hockey",
+      "basis": "One player. \"Greta Jungjohann\": soccer 26-27 varsity #20 grade 11 (MaxPreps roster). \"Greta Jungjohann\": field-hockey 26-27 varsity #20 grade 11 (MaxPreps roster; career page gretta-jungjohann). Same school, same grade, same number, and a rare surname. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "yerba-buena",
+      "name": "Vylette Rodriguez",
+      "isName": "Vylette Rodriguez",
+      "isSport": "volleyball",
+      "basis": "One player. \"Vylette Rodriguez\": soccer 26-27 varsity #12 grade 9 (MaxPreps roster). \"Vylette Rodriguez\": volleyball 26-27 jv (school's JV list). Same school, same season, and a rare first name. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "castilleja",
+      "name": "Avery Feitelberg",
+      "isName": "Avery Feitelberg",
+      "isSport": "soccer",
+      "basis": "One player. \"Avery Feitelberg\": volleyball 25-26 varsity #1 grade 10 (MaxPreps stat sheet). \"Avery Feitelberg\": soccer 26-27 varsity #26 grade 11 (school's varsity list). Same school, both class of 2028, and a rare surname. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "latino-college-prep",
+      "name": "Karla Chirinos",
+      "isName": "Karla Chirinos",
+      "isSport": "soccer",
+      "basis": "One player. \"Karla Chirinos\": volleyball 26-27 jv #11 grade 9 (MaxPreps JV roster). \"Karla Chirinos\": soccer 26-27 varsity #20 grade 9 (MaxPreps roster). Same small school, same grade, same season. No other player of either team has either name. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
     }
   ],
   "rowSplits": [
@@ -1407,6 +1701,42 @@
         "Nayla Castro"
       ],
       "basis": "Two people. \"Nayla Castro\": volleyball 25-26 jv grade 9 (all-league list). \"Maya Castro\": volleyball 26-27 varsity #13 grade 9 (MaxPreps roster, MaxPreps stat sheet; row created 2026-08-13). Each is a freshman a year apart, classes of 2029 and 2030, and the names differ in two letters of the first name. Read from the repository's copies of the lists (data/volleyball/), not the live pages. Decided 2026-11-16."
+    },
+    {
+      "sport": "volleyball",
+      "team": "kipp-san-jose",
+      "names": [
+        "Patty Le",
+        "Pearl Le"
+      ],
+      "basis": "Two people. \"Patty Le\": volleyball 26-27 jv #12 grade 10 (MaxPreps JV roster). \"Pearl Le\": volleyball 26-27 varsity #17 grade 10 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (maxpreps)). Listed in the same season, both class of 2029. No other player of the team has either name. Decided 2026-12-15. Different first names and numbers in the one season: two players (perhaps sisters). Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "basketball",
+      "team": "kehillah",
+      "names": [
+        "Akash Ramani",
+        "Atish Ramani"
+      ],
+      "basis": "Two people. \"Akash Ramani\": basketball 26-27 jv #5 grade 9 (MaxPreps JV roster). \"Atish Ramani\": basketball 26-27 varsity #0 grade 10 (MaxPreps roster, MaxPreps stat sheet). Listed in the same season, classes of 2030 and 2029. No other player of the team has either name. Decided 2026-12-15. Different first names, numbers and classes in the one season: two players (perhaps brothers). Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "soccer",
+      "team": "lowell",
+      "names": [
+        "Agnes Lau",
+        "Agnes Zhu"
+      ],
+      "basis": "Two people. \"Agnes Lau\": soccer 26-27 jv #18 grade 9 (MaxPreps JV roster). \"Agnes Zhu\": soccer 26-27 varsity #6 grade 10 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (maxpreps)). Listed in the same season, classes of 2030 and 2029. No other player of the team has either name. Decided 2026-12-15. Different surnames, numbers and classes: two players. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "monterey",
+      "names": [
+        "Jordan Smith",
+        "Jade Smith"
+      ],
+      "basis": "Two people. \"Jordan Smith\": volleyball 26-27 varsity #7 grade 11 (MaxPreps roster, MaxPreps stat sheet, recruiting profile (hudl)). \"Jade Smith\": volleyball 26-27 jv #6 grade 10 (MaxPreps JV roster). Listed in the same season, classes of 2028 and 2029. No other player of the team has either name. Decided 2026-12-15. Different first names, numbers and classes: two players. Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
     }
   ],
   "names": [
@@ -1499,6 +1829,20 @@
         "last": "Pin Gamecho"
       },
       "basis": "MaxPreps' Pacific Grove rosters (soccer varsity and JV, volleyball varsity) write \"Eden Pin Gamecho\", last name \"Pin Gamecho\"; her Hudl page is \"Eden Gamecho\". Her last name is both family names, as for her sister Audrey (the owner's decision, 2026-12-14): set here so no later spelling splits it otherwise."
+    },
+    {
+      "sport": "basketball",
+      "team": "san-mateo",
+      "name": "Julio Zepeda",
+      "official": "Julio Zepeda",
+      "basis": "San Mateo's own roster page, MaxPreps' stat sheet, his Hudl and claimed MaxPreps pages and the MaxPreps roster's better row all write \"Julio Zepeda\"; only a second MaxPreps roster row with the same #33 writes \"Julez\". Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
+    },
+    {
+      "sport": "volleyball",
+      "team": "mt-madonna",
+      "name": "Gianna Clayton-Holmsdahk",
+      "official": "Gianna Clayton-Holmsdahl",
+      "basis": "MaxPreps' 2025-26 stat sheet writes \"Clayton-Holmsdahl\", a family name; this season's roster's \"Holmsdahk\" is a slip of the neighbouring key (k for l). Judged for the owner, who asked on 2026-12-15 that the review list be settled by best judgment."
     }
   ]
 }

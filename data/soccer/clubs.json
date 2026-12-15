@@ -16176,8 +16176,8 @@
       "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). ECNL Girls Northern Cal 2026-27: Pleasanton RAGE ECNL G2009/10 (class year 2028, First Team Player) lists 'Kalliana “Kalli” Flora': the roster writes her nickname into the first name ('Kalliana “Kalli”'); the first and last names are the row's. The class year compared is the one the high school roster's grade gives (2028). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in Pleasanton (the East Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team page's own data, asked for from the league's page in Chromium as scripts/fetch-club-rosters.mjs does)."
     },
     {
-      "playerId": "p5b3c54fe6d",
-      "name": "Ellie Torres-Guiang",
+      "playerId": "p2c28f919db",
+      "name": "Ellie Luz Torres-Guiang",
       "club": "almaden-fc",
       "clubTeam": "GA 10/11",
       "status": "current",
