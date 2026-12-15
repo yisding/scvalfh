@@ -37,14 +37,14 @@
   "counts": {
     "classOfConflicts": 229,
     "clubOnly": 5321,
-    "multiSeason": 1800,
+    "multiSeason": 1803,
     "multiSport": 175,
-    "nameOnly": 713,
-    "observations": 33368,
-    "players": 16757,
-    "review": 150,
+    "nameOnly": 767,
+    "observations": 33436,
+    "players": 16811,
+    "review": 151,
     "stintConflicts": 219,
-    "stints": 19771,
+    "stints": 19828,
     "withCareer": 10723
   },
   "notes": [
@@ -5334,6 +5334,61 @@
           "season": "25-26",
           "sport": "field-hockey",
           "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p015dace41f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jocelynolivera",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Jocelyn Olivera",
+      "nameParts": {
+        "first": "Jocelyn",
+        "last": "Olivera",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jocelyn Olivera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Jocelyn Olivera",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "15",
+              "lastName": "Olivera",
+              "name": "Jocelyn Olivera",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -15645,6 +15700,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0426663a35",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ariflores",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Ari Flores",
+      "nameParts": {
+        "first": "Ari",
+        "last": "Flores",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ari Flores"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Ari Flores",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "1",
+              "lastName": "Flores",
+              "name": "Ari Flores",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -18383,6 +18493,116 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "sage-creek"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p04d87445f9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sierrablakeslee",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Sierra Blakeslee",
+      "nameParts": {
+        "first": "Sierra",
+        "last": "Blakeslee",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sierra Blakeslee"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Sierra Blakeslee",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "7",
+              "lastName": "Blakeslee",
+              "name": "Sierra Blakeslee",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p04df648550",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "laurenvermeil",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Lauren Vermeil",
+      "nameParts": {
+        "first": "Lauren",
+        "last": "Vermeil",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lauren Vermeil"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "14",
+          "level": "varsity",
+          "name": "Lauren Vermeil",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "14",
+              "lastName": "Vermeil",
+              "name": "Lauren Vermeil",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -25457,6 +25677,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "A. Teragawa",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -35098,6 +35323,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p090e30da9e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "janaichavezzavala",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Janai Chavez-Zavala",
+      "nameParts": {
+        "first": "Janai",
+        "last": "Chavez-Zavala",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Janai Chavez-Zavala"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "28",
+          "level": "varsity",
+          "name": "Janai Chavez-Zavala",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "28",
+              "lastName": "Chavez-Zavala",
+              "name": "Janai Chavez-Zavala",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -39551,6 +39831,62 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "mills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0a2c2b1d55",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "averyfeitelberg",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Avery Feitelberg",
+      "nameParts": {
+        "first": "Avery",
+        "last": "Feitelberg",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Avery Feitelberg"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": "5'6\"",
+          "jersey": "26",
+          "level": "varsity",
+          "name": "Avery Feitelberg",
+          "observations": [
+            {
+              "grade": 11,
+              "height": "5'6\"",
+              "jersey": "26",
+              "lastName": "Feitelberg",
+              "name": "Avery Feitelberg",
+              "positions": [
+                "GK, D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK, D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -64965,6 +65301,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1099bee990",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "talulaoates",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Talula Oates",
+      "nameParts": {
+        "first": "Talula",
+        "last": "Oates",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Talula Oates"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "level": "varsity",
+          "name": "Talula Oates",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "18",
+              "lastName": "Oates",
+              "name": "Talula Oates",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -82836,6 +83227,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p154321dcb9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "adelaharkey",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Adela Harkey",
+      "nameParts": {
+        "first": "Adela",
+        "last": "Harkey",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Adela Harkey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Adela Harkey",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "1",
+              "lastName": "Harkey",
+              "name": "Adela Harkey",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -84813,6 +85254,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "enspire-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p15bc64f04e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "taylorireland",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Taylor Ireland",
+      "nameParts": {
+        "first": "Taylor",
+        "last": "Ireland",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Taylor Ireland"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "Taylor Ireland",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "13",
+              "lastName": "Ireland",
+              "name": "Taylor Ireland",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -94929,6 +95425,61 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1849dd1e12",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaylacheng",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Kayla Cheng",
+      "nameParts": {
+        "first": "Kayla",
+        "last": "Cheng",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kayla Cheng"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "Kayla Cheng",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "9",
+              "lastName": "Cheng",
+              "name": "Kayla Cheng",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -103522,6 +104073,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1a42e051dd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaitsukamaki",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Kai Tsukamaki",
+      "nameParts": {
+        "first": "Kai",
+        "last": "Tsukamaki",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kai Tsukamaki"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "20",
+          "level": "varsity",
+          "name": "Kai Tsukamaki",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "20",
+              "lastName": "Tsukamaki",
+              "name": "Kai Tsukamaki",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -105366,6 +105972,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "M. Florean",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -122978,7 +123589,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p1f3158dc97",
@@ -123018,6 +123629,29 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "castilleja"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "23",
+          "level": "varsity",
+          "name": "Dahlia Schroeder",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "23",
+              "lastName": "Schroeder",
+              "name": "Dahlia Schroeder",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "castilleja"
         }
@@ -127797,6 +128431,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "woodside"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p20698ab01f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "leahchavez",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Leah Chavez",
+      "nameParts": {
+        "first": "Leah",
+        "last": "Chavez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Leah Chavez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Leah Chavez",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "5",
+              "lastName": "Chavez",
+              "name": "Leah Chavez",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -149243,6 +149932,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "31",
+              "name": "H. Gorecki-Cook",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -166813,6 +167507,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p29bfcbb033",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "liannacerdas",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Lianna Cerdas",
+      "nameParts": {
+        "first": "Lianna",
+        "last": "Cerdas",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lianna Cerdas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Lianna Cerdas",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "15",
+              "lastName": "Cerdas",
+              "name": "Lianna Cerdas",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -167204,6 +167953,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p29e4dbbc87",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ashleyrylander",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Ashley Rylander",
+      "nameParts": {
+        "first": "Ashley",
+        "last": "Rylander",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ashley Rylander"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "27",
+          "level": "varsity",
+          "name": "Ashley Rylander",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "27",
+              "lastName": "Rylander",
+              "name": "Ashley Rylander",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -187061,6 +187865,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "G. Almgrem",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -194979,6 +195788,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "temecula-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p30da1b8e4b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elzadawood",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Elzada Wood",
+      "nameParts": {
+        "first": "Elzada",
+        "last": "Wood",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elzada Wood"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Elzada Wood",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "5",
+              "lastName": "Wood",
+              "name": "Elzada Wood",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -230756,6 +231620,61 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p39d87fdf2f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "briannalucchesi",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Brianna Lucchesi",
+      "nameParts": {
+        "first": "Brianna",
+        "last": "Lucchesi",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Brianna Lucchesi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "16",
+          "level": "varsity",
+          "name": "Brianna Lucchesi",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "16",
+              "lastName": "Lucchesi",
+              "name": "Brianna Lucchesi",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p39d8c2ce02",
       "identifiers": [
         {
@@ -264184,6 +265103,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "43",
+              "name": "I. Mendoza-Lopez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -272071,6 +272995,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p43d0cc359e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "harperfinn",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Harper Finn",
+      "nameParts": {
+        "first": "Harper",
+        "last": "Finn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Harper Finn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Harper Finn",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "4",
+              "lastName": "Finn",
+              "name": "Harper Finn",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -273292,6 +274266,61 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "kipp-navigate"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p441825ab2e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sydneybegandy",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Sydney Begandy",
+      "nameParts": {
+        "first": "Sydney",
+        "last": "Begandy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sydney Begandy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "Sydney Begandy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "22",
+              "lastName": "Begandy",
+              "name": "Sydney Begandy",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -279708,6 +280737,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sand-city-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p45b0d4f810",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "savannahhenry",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Savannah Henry",
+      "nameParts": {
+        "first": "Savannah",
+        "last": "Henry",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Savannah Henry"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "Savannah Henry",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "11",
+              "lastName": "Henry",
+              "name": "Savannah Henry",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -287971,6 +289055,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "mountain-view-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p47ade14224",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "evelynceja",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Evelyn Ceja",
+      "nameParts": {
+        "first": "Evelyn",
+        "last": "Ceja",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Evelyn Ceja"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "Evelyn Ceja",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "6",
+              "lastName": "Ceja",
+              "name": "Evelyn Ceja",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -321447,6 +322586,11 @@
               "lastName": "Gorecki-Cook",
               "name": "Piers Gorecki-Cook",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "00",
+              "name": "P. Gorecki-Cook",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -326473,6 +327617,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p518b679e12",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "heidiortizgarcia",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Heidi Ortiz-Garcia",
+      "nameParts": {
+        "first": "Heidi",
+        "last": "Ortiz-Garcia",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Heidi Ortiz-Garcia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "88",
+          "level": "varsity",
+          "name": "Heidi Ortiz-Garcia",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "88",
+              "lastName": "Ortiz-Garcia",
+              "name": "Heidi Ortiz-Garcia",
+              "positions": [
+                "D, M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -329414,6 +330613,11 @@
               "lastName": "Mendoza",
               "name": "Jovani Mendoza",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "J. Mendoza",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -331597,6 +332801,56 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "golden-state-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p52d0b60125",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hanafeng",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Hana Feng",
+      "nameParts": {
+        "first": "Hana",
+        "last": "Feng",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hana Feng"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Hana Feng",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "3",
+              "lastName": "Feng",
+              "name": "Hana Feng",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -351297,6 +352551,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p57c14577e9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "melodysanchez",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Melody Sanchez",
+      "nameParts": {
+        "first": "Melody",
+        "last": "Sanchez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Melody Sanchez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "Melody Sanchez",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "17",
+              "lastName": "Sanchez",
+              "name": "Melody Sanchez",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -358682,6 +359991,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p599d9ecb96",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "carlybaron",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Carly Baron",
+      "nameParts": {
+        "first": "Carly",
+        "last": "Baron",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Carly Baron"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "Carly Baron",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "6",
+              "lastName": "Baron",
+              "name": "Carly Baron",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -360507,6 +361871,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "sf-tremors"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5a30349ca7",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "yamiletrivas",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Yamilet Rivas",
+      "nameParts": {
+        "first": "Yamilet",
+        "last": "Rivas",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yamilet Rivas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Yamilet Rivas",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "2",
+              "lastName": "Rivas",
+              "name": "Yamilet Rivas",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -367664,6 +369083,10 @@
               "lastName": "Gotlieb",
               "name": "Aviv Gotlieb",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Gotlieb",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -368218,6 +369641,11 @@
               "lastName": "Zhang",
               "name": "Jaden Zhang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "J. Zhang",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -396835,6 +398263,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p63728ebcbb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "anamosqueda",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Ana Mosqueda",
+      "nameParts": {
+        "first": "Ana",
+        "last": "Mosqueda",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ana Mosqueda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "Ana Mosqueda",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "9",
+              "lastName": "Mosqueda",
+              "name": "Ana Mosqueda",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -418801,6 +420284,61 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p68eb56aaee",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madelinegibson",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Madeline Gibson",
+      "nameParts": {
+        "first": "Madeline",
+        "last": "Gibson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madeline Gibson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Madeline Gibson",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "10",
+              "lastName": "Gibson",
+              "name": "Madeline Gibson",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p68eba0a72c",
       "identifiers": [
         {
@@ -420305,6 +421843,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6933eb6cac",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "irenemandujano",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Irene Mandujano",
+      "nameParts": {
+        "first": "Irene",
+        "last": "Mandujano",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Irene Mandujano"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "level": "varsity",
+          "name": "Irene Mandujano",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "20",
+              "lastName": "Mandujano",
+              "name": "Irene Mandujano",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -431105,6 +432698,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "enspire-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6c1683cb48",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kimaldapepalomares",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Kim Aldape-Palomares",
+      "nameParts": {
+        "first": "Kim",
+        "last": "Aldape-Palomares",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kim Aldape-Palomares"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Kim Aldape-Palomares",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "8",
+              "lastName": "Aldape-Palomares",
+              "name": "Kim Aldape-Palomares",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -511158,6 +512806,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8084a65909",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "maggievasquez",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Maggie Vasquez",
+      "nameParts": {
+        "first": "Maggie",
+        "last": "Vasquez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Maggie Vasquez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Maggie Vasquez",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "1",
+              "lastName": "Vasquez",
+              "name": "Maggie Vasquez",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -521059,6 +522762,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "legacy-one-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p83414db2d5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "islaryono",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Isla Ryono",
+      "nameParts": {
+        "first": "Isla",
+        "last": "Ryono",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isla Ryono"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Isla Ryono",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "24",
+              "lastName": "Ryono",
+              "name": "Isla Ryono",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -534381,6 +536139,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p86256e67c9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "joyroberts",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Joy Roberts",
+      "nameParts": {
+        "first": "Joy",
+        "last": "Roberts",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Joy Roberts"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Joy Roberts",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "8",
+              "lastName": "Roberts",
+              "name": "Joy Roberts",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -535810,6 +537623,61 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "homestead"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8669e8063b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sagevalenciaprice",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Sage Valencia Price",
+      "nameParts": {
+        "first": "Sage",
+        "last": "Valencia Price",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sage Valencia Price"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Sage Valencia Price",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "12",
+              "lastName": "Valencia Price",
+              "name": "Sage Valencia Price",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -550680,6 +552548,61 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "edison"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8a2ef83b29",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "oliviamayfield",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Olivia Mayfield",
+      "nameParts": {
+        "first": "Olivia",
+        "last": "Mayfield",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Olivia Mayfield"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Olivia Mayfield",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "15",
+              "lastName": "Mayfield",
+              "name": "Olivia Mayfield",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -582992,6 +584915,56 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "marin-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p91a903433d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sophiamann",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Sophia Mann",
+      "nameParts": {
+        "first": "Sophia",
+        "last": "Mann",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sophia Mann"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "18",
+          "level": "varsity",
+          "name": "Sophia Mann",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "18",
+              "lastName": "Mann",
+              "name": "Sophia Mann",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -620099,6 +622072,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Waluk",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -635010,6 +636988,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "dynamix-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa03d1c5352",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elsiebauscher",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Elsie Bauscher",
+      "nameParts": {
+        "first": "Elsie",
+        "last": "Bauscher",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elsie Bauscher"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "level": "varsity",
+          "name": "Elsie Bauscher",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "19",
+              "lastName": "Bauscher",
+              "name": "Elsie Bauscher",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -690660,6 +692693,56 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "davis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "paea8f19403",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "saniyamuneyb",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Saniya Muneyb",
+      "nameParts": {
+        "first": "Saniya",
+        "last": "Muneyb",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Saniya Muneyb"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "Saniya Muneyb",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "22",
+              "lastName": "Muneyb",
+              "name": "Saniya Muneyb",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -776974,6 +779057,61 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pc52e7e93af",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alexaaldapepalomares",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Alexa Aldape-Palomares",
+      "nameParts": {
+        "first": "Alexa",
+        "last": "Aldape-Palomares",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alexa Aldape-Palomares"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Alexa Aldape-Palomares",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "12",
+              "lastName": "Aldape-Palomares",
+              "name": "Alexa Aldape-Palomares",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pc53444274a",
       "identifiers": [
         {
@@ -789523,6 +791661,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "urban-volleyball-athletic-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc8fd014514",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "michellewang",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Michelle Wang",
+      "nameParts": {
+        "first": "Michelle",
+        "last": "Wang",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Michelle Wang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Michelle Wang",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "8",
+              "lastName": "Wang",
+              "name": "Michelle Wang",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -850922,6 +853115,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd8d23bae09",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alondraherrejon",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Alondra Herrejon",
+      "nameParts": {
+        "first": "Alondra",
+        "last": "Herrejon",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alondra Herrejon"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Alondra Herrejon",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "7",
+              "lastName": "Herrejon",
+              "name": "Alondra Herrejon",
+              "positions": [
+                "M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -865371,6 +867619,61 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdc64076f23",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aylahartje",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Ayla Hartje",
+      "nameParts": {
+        "first": "Ayla",
+        "last": "Hartje",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ayla Hartje"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Ayla Hartje",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "2",
+              "lastName": "Hartje",
+              "name": "Ayla Hartje",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -866491,6 +868794,62 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "chico"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdcbd000e85",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "maytesarabia",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Mayte Sarabia",
+      "nameParts": {
+        "first": "Mayte",
+        "last": "Sarabia",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mayte Sarabia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "4'11\"",
+          "jersey": "13",
+          "level": "varsity",
+          "name": "Mayte Sarabia",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "4'11\"",
+              "jersey": "13",
+              "lastName": "Sarabia",
+              "name": "Mayte Sarabia",
+              "positions": [
+                "D, M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -871247,6 +873606,56 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pde3a27cc41",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "evazhao",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Eva Zhao",
+      "nameParts": {
+        "first": "Eva",
+        "last": "Zhao",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Eva Zhao"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "25",
+          "level": "varsity",
+          "name": "Eva Zhao",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "25",
+              "lastName": "Zhao",
+              "name": "Eva Zhao",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -881729,6 +884138,61 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pe147817faa",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "yazminreyesramirez",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Yazmin Reyes-Ramirez",
+      "nameParts": {
+        "first": "Yazmin",
+        "last": "Reyes-Ramirez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yazmin Reyes-Ramirez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "14",
+          "level": "varsity",
+          "name": "Yazmin Reyes-Ramirez",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "14",
+              "lastName": "Reyes-Ramirez",
+              "name": "Yazmin Reyes-Ramirez",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pe14b6f01b6",
       "identifiers": [
         {
@@ -885398,6 +887862,61 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pe251a6282f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "siennacook",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Sienna Cook",
+      "nameParts": {
+        "first": "Sienna",
+        "last": "Cook",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sienna Cook"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Sienna Cook",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "4",
+              "lastName": "Cook",
+              "name": "Sienna Cook",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pe251fd5b21",
       "identifiers": [
         {
@@ -888904,7 +891423,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe32ac8c5a4",
@@ -888944,6 +891463,29 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "castilleja"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "21",
+          "level": "varsity",
+          "name": "Chloe Heo",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "21",
+              "lastName": "Heo",
+              "name": "Chloe Heo",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "castilleja"
         }
@@ -907773,6 +910315,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe812de6389",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "harperryono",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Harper Ryono",
+      "nameParts": {
+        "first": "Harper",
+        "last": "Ryono",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Harper Ryono"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "Harper Ryono",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "17",
+              "lastName": "Ryono",
+              "name": "Harper Ryono",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -915540,6 +918137,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pea0b8b895e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sophiaabbassi",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Sophia Abbassi",
+      "nameParts": {
+        "first": "Sophia",
+        "last": "Abbassi",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sophia Abbassi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "19",
+          "level": "varsity",
+          "name": "Sophia Abbassi",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "19",
+              "lastName": "Abbassi",
+              "name": "Sophia Abbassi",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -918361,6 +921008,56 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "valley-center"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "peab707d9eb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emmasiegel",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Emma Siegel",
+      "nameParts": {
+        "first": "Emma",
+        "last": "Siegel",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emma Siegel"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Emma Siegel",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "7",
+              "lastName": "Siegel",
+              "name": "Emma Siegel",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
         }
       ]
     },
@@ -924594,6 +927291,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "academy-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pec2a75a317",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jaslenemerino",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Jaslene Merino",
+      "nameParts": {
+        "first": "Jaslene",
+        "last": "Merino",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jaslene Merino"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Jaslene Merino",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "10",
+              "lastName": "Merino",
+              "name": "Jaslene Merino",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -936733,6 +939485,56 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pef30045cb5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "anyadalal",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ],
+      "name": "Anya Dalal",
+      "nameParts": {
+        "first": "Anya",
+        "last": "Dalal",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Anya Dalal"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": "5'3\"",
+          "jersey": "16",
+          "level": "varsity",
+          "name": "Anya Dalal",
+          "observations": [
+            {
+              "height": "5'3\"",
+              "jersey": "16",
+              "lastName": "Dalal",
+              "name": "Anya Dalal",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "castilleja"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -941088,6 +943890,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "H. Smith",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -943023,6 +945830,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vibe-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf0f76395d2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "esmehenry",
+          "sport": "soccer",
+          "team": "santa-cruz"
+        }
+      ],
+      "name": "Esme Henry",
+      "nameParts": {
+        "first": "Esme",
+        "last": "Henry",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Esme Henry"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Esme Henry",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "3",
+              "lastName": "Henry",
+              "name": "Esme Henry",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "santa-cruz"
         }
       ]
     },
@@ -957791,6 +960653,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf4fa959bd5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isabellahernandezswift",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Isabella Hernandez-Swift",
+      "nameParts": {
+        "first": "Isabella",
+        "last": "Hernandez-Swift",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabella Hernandez-Swift"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "Isabella Hernandez-Swift",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "11",
+              "lastName": "Hernandez-Swift",
+              "name": "Isabella Hernandez-Swift",
+              "positions": [
+                "M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "M, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -966242,6 +969159,61 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pf720e3d3ad",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "karentorrez",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Karen Torrez",
+      "nameParts": {
+        "first": "Karen",
+        "last": "Torrez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Karen Torrez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "16",
+          "level": "varsity",
+          "name": "Karen Torrez",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "16",
+              "lastName": "Torrez",
+              "name": "Karen Torrez",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pf727408441",
       "identifiers": [
         {
@@ -968486,6 +971458,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "east-bay-strike-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf79c3d283d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "janessacorrea",
+          "sport": "soccer",
+          "team": "king-city"
+        }
+      ],
+      "name": "Janessa Correa",
+      "nameParts": {
+        "first": "Janessa",
+        "last": "Correa",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Janessa Correa"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Janessa Correa",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "3",
+              "lastName": "Correa",
+              "name": "Janessa Correa",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "king-city"
         }
       ]
     },
@@ -972674,7 +975701,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pf8dee75736",
@@ -972714,6 +975741,29 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "castilleja"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Hana Osman",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "24",
+              "lastName": "Osman",
+              "name": "Hana Osman",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "castilleja"
         }
@@ -1001808,6 +1004858,23 @@
       ],
       "sport": "soccer",
       "team": "yerba-buena"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Avery Feitelberg"
+      ],
+      "note": "Avery Feitelberg (volleyball) and Avery Feitelberg (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "pfa78ac3dce",
+        "p0a2c2b1d55"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "volleyball",
+      "team": "castilleja"
     },
     {
       "kind": "same-name-other-sport",

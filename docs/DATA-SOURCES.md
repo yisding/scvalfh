@@ -3745,6 +3745,17 @@ introspection is refused), about two requests a second, no 403 or 429.
 links it. Hudl's rosters carry over between seasons (a "2026-2027" roster can be last season's, as Lynbrook's girls
 soccer one was), which is one more reason the page is only linked.
 
+One exception (owner decision, 2026-12-15): a team's Hudl roster is its varsity list where MaxPreps lists nobody and
+every class year on the roster is a current one (2027-2030 in 2026-27), so it cannot be a roster Hudl carried over.
+Girls soccer, three teams: Santa Cruz (22 players), King City (19) and Castilleja (16 of 17; Aria Feitelberg, class of
+2026, is left out as a graduate carried over). Each was read twice on 2026-12-15 through the page's own roster request
+(the two reads agree) and transcribed into `data/soccer/rosters-enrichment.json` as the team's `otherRosters` `listed`,
+the same shape as a school's list: name, number, position (Hudl's codes, "GK, D"), height where given, and the class
+year read as a 2026-27 grade (a player with none has no grade). The other Hudl rosters of teams MaxPreps lists nobody
+for were looked at the same day and are not used: they hold graduates (Palo Alto, Notre Dame Belmont, Sacred Heart
+Prep, Harker, St. Ignatius, Sequoia, Christopher, The King's Academy), are empty (Oak Grove, Mt. Pleasant, Jefferson,
+Aptos, Marina) or name only part of the team (MacDonald 8, Archbishop Riordan 4).
+
 ### 1.13 LAST SEASON'S COMMITMENTS — soccer and basketball (`data/<sport>/prior-commits.json`)
 
 Research by hand on 2026-11-18, for the 2025-26 varsity juniors and sophomores of the soccer and basketball

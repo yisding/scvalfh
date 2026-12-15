@@ -822,7 +822,11 @@ team's roster while MaxPreps lists nobody, shown under its own note and link ("T
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
 soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
-kept in the team's notes, as a listed player has no field for them, and its coaches are the team's); Overfelt basketball's four names are
+kept in the team's notes, as a listed player has no field for them, and its coaches are the team's), and since 2026-12-15
+Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
+roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
+the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
+Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
