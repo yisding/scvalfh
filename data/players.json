@@ -36,16 +36,16 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 229,
-    "clubOnly": 5322,
+    "clubOnly": 5321,
     "multiSeason": 1800,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 33350,
-    "players": 16755,
+    "observations": 33368,
+    "players": 16757,
     "review": 150,
     "stintConflicts": 219,
-    "stints": 19769,
-    "withCareer": 10720
+    "stints": 19771,
+    "withCareer": 10723
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -85871,6 +85871,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23416077/Brooke-Willoughby"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24133603"
             }
           ],
           "positions": [],
@@ -147901,6 +147907,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23417959"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29388133"
             }
           ],
           "positions": [],
@@ -201697,6 +201709,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/rebecca-li/?careerid=d489i4gp8ru44"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21584621"
             }
           ],
           "positions": [
@@ -231393,7 +231410,9 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p807f19abbe"
+      ],
       "id": "p3a0d9a7525",
       "identifiers": [
         {
@@ -231439,6 +231458,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20561081"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29331207"
             }
           ],
           "positions": [
@@ -264048,6 +264073,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/roxana-jafarpur/?careerid=3eebc58lajjbb"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-jose/leigh-high-school/roxana-jafarpur1"
             }
           ],
           "positions": [
@@ -264460,6 +264491,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23454142/Kate-Watkins"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26603711"
             }
           ],
           "positions": [],
@@ -285049,6 +285086,11 @@
               "lastName": "Juarez",
               "name": "Isabella Juarez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "I. Juarez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -338985,6 +339027,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20204302"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26158031"
             }
           ],
           "positions": [
@@ -368559,6 +368606,12 @@
               "kind": "prepdig",
               "src": "profile",
               "url": "https://prepdig.com/player/madison-willoughby/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25151171"
             }
           ],
           "positions": [
@@ -453653,6 +453706,18 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/elizabeth_kelsey3"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27136398"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25645647"
             }
           ],
           "positions": [],
@@ -475817,6 +475882,11 @@
               "lastName": "Rassmussen",
               "name": "Anna Rassmussen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "A. Rassmussen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -511040,61 +511110,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p807f19abbe",
-      "identifiers": [
-        {
-          "club": "sand-city-volleyball-club",
-          "kind": "club-roster",
-          "name": "giannajohnson",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Gianna Johnson",
-      "nameParts": {
-        "first": "Gianna",
-        "last": "Johnson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Gianna Johnson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "3",
-          "level": "club",
-          "name": "Gianna Johnson",
-          "observations": [
-            {
-              "jersey": "3",
-              "lastName": "Johnson",
-              "name": "Gianna Johnson",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254691/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/29331207"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sand-city-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -516915,6 +516930,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23762557"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27208525"
             }
           ],
           "positions": [
@@ -575928,6 +575948,12 @@
               "kind": "maxfh",
               "src": "profile",
               "url": "https://maxfh.longstreth.com/athlete/?Athlete_ID=ID-14235636"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-diego/torrey-pines-high-school/sophie-sant"
             }
           ],
           "positions": [
@@ -578485,6 +578511,52 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p909333495b",
+      "identifiers": [
+        {
+          "careerId": "df8oncjt0pg44",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Gomez-Solis",
+      "nameParts": {
+        "first": "M.",
+        "last": "Gomez-Solis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "M. Gomez-Solis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "M. Gomez-Solis",
+          "observations": [
+            {
+              "jersey": "3",
+              "name": "M. Gomez-Solis",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "everett-alvarez"
         }
       ]
     },
@@ -701962,6 +702034,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-diego/university-city-centurions/athletes/madison-macaloney/?careerid=ro2n31fp7sc44"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24674908"
             }
           ],
           "positions": [
@@ -737461,6 +737539,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "latino-college-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbac709bb9b",
+      "identifiers": [
+        {
+          "careerId": "8gk60jfl6b8vf",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Escobar",
+      "nameParts": {
+        "first": "A.",
+        "last": "Escobar",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "A. Escobar"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "A. Escobar",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "A. Escobar",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "everett-alvarez"
         }
       ]
     },
@@ -783211,6 +783335,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/18306823"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29211696"
             }
           ],
           "positions": [
@@ -833476,6 +833606,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://nfhca.sportsrecruits.com/athlete/colette_von_klemperer"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/los-gatos/los-gatos-high-school1/colette-von-klemperer"
             }
           ],
           "positions": [],
@@ -923104,6 +923240,52 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "prospect"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pebd2a2608e",
+      "identifiers": [
+        {
+          "careerId": "4glbijepasul5",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Rodriguez",
+      "nameParts": {
+        "first": "J.",
+        "last": "Rodriguez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "J. Rodriguez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "J. Rodriguez",
+          "observations": [
+            {
+              "jersey": "11",
+              "name": "J. Rodriguez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "everett-alvarez"
         }
       ]
     },

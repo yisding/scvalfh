@@ -23,7 +23,11 @@
  * Invariants (checked here):
  *   1. a person is listed once, players are in id order, and each has at least one account
  *   2. a URL is one account's, in the whole file: a page is one person's
- *   3. a person has at most one account per platform in each sport, and one MaxPreps page
+ *   3. a person may have several pages on one platform in one sport (a second Hudl profile a club made her, an older
+ *      NCSA page she left behind; owner decision, 2026-12-15: "allow people to have more than one Hudl or other
+ *      recruiting page per site"), and then exactly one of them is `primary`, ideally the one she keeps up (the
+ *      newest team or season, the latest activity); a page alone on its platform in every sport it names carries no
+ *      mark. One MaxPreps page a person: a career page is shown only on its own career's row.
  *   4. an account names its sports, at least one (the sports the page shows the player in), except a MaxPreps
  *      career page, which covers every sport and names none; a MAX Field Hockey page is a field hockey page,
  *      a PrepSoccer page a soccer page, a Prep Hoops page a basketball page and a Prep Dig page a volleyball page, each
@@ -77,6 +81,11 @@ export const AccountSchema = z
     classOf: z.number().int().min(2020).max(2040).nullable(),
     /** What the link rests on, for maintainers. Never rendered. */
     note: text.nullable(),
+    /**
+     * The page shown first of her several on this platform in a sport (invariant 3): ideally the one she keeps up,
+     * the newest team or season and the latest activity. Absent on a page alone on its platform.
+     */
+    primary: z.literal(true).optional(),
   })
   .strict()
   .refine((a) => (a.platform === 'maxpreps') === (a.sports === undefined), {
@@ -126,8 +135,53 @@ export const AccountSchema = z
   );
 export type Account = z.infer<typeof AccountSchema>;
 
-/** One account's uniqueness keys: platform and sport, one per sport it names (a MaxPreps page one in all). */
+/** One account's keys: platform and sport, one per sport it names (a MaxPreps page one in all). */
 export const accountKeys = (a: Pick<Account, 'platform' | 'sports'>): string[] => (a.sports ?? ['*']).map((s) => `${a.platform} ${s}`);
+
+/** A person's pages by key (accountKeys): each platform in each sport, the pages on it in the file's order. */
+export function accountGroups<T extends Pick<Account, 'platform' | 'sports'>>(accounts: readonly T[]): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const a of accounts) for (const k of accountKeys(a)) groups.set(k, [...(groups.get(k) ?? []), a]);
+  return groups;
+}
+
+/**
+ * Why a person's pages break invariant 3, or [] when they keep it: two MaxPreps pages; several pages on one platform
+ * in one sport with no primary, or with two; a primary alone on its platform in every sport it names.
+ */
+export function primaryIssues(accounts: readonly Pick<Account, 'platform' | 'sports' | 'url' | 'primary'>[]): string[] {
+  const issues: string[] = [];
+  const groups = accountGroups(accounts);
+  for (const [key, list] of groups) {
+    if (list.length < 2) continue;
+    if (list[0].platform === 'maxpreps') {
+      issues.push('two MaxPreps pages');
+      continue;
+    }
+    const primaries = list.filter((a) => a.primary).length;
+    if (primaries !== 1) issues.push(`${list.length} pages on ${key.replace(' ', ' in ')} and ${primaries} marked primary: one of them is`);
+  }
+  for (const a of accounts) {
+    if (a.primary && accountKeys(a).every((k) => (groups.get(k) as unknown[]).length < 2)) issues.push(`${a.url} is marked primary and is alone on its platform`);
+  }
+  return issues;
+}
+
+/**
+ * A person's pages with each primary moved before the other pages on its platform, the rest in the file's order:
+ * the order a page lists them in, so the primary is the first link of its platform (data/<sport>/player-index.json,
+ * data/volleyball/club-player-index.json).
+ */
+export function primaryFirst<T extends Pick<Account, 'platform' | 'primary'>>(accounts: readonly T[]): T[] {
+  const out = [...accounts];
+  for (const a of accounts) {
+    if (!a.primary) continue;
+    const at = out.indexOf(a);
+    const first = out.findIndex((b) => b.platform === a.platform);
+    if (first < at) out.splice(first, 0, ...out.splice(at, 1));
+  }
+  return out;
+}
 
 export const PersonAccountsSchema = z
   .object({
@@ -137,10 +191,9 @@ export const PersonAccountsSchema = z
     accounts: z.array(AccountSchema).min(1),
   })
   .strict()
-  .refine((p) => {
-    const keys = p.accounts.flatMap(accountKeys);
-    return new Set(keys).size === keys.length;
-  }, 'two accounts on one platform in one sport (or two MaxPreps pages)');
+  .superRefine((p, ctx) => {
+    for (const message of primaryIssues(p.accounts)) ctx.addIssue({ code: 'custom', path: ['accounts'], message });
+  });
 export type PersonAccounts = z.infer<typeof PersonAccountsSchema>;
 
 /** How one sport's JV players' pages were looked for: the JV list's footnote dates it, the recruiting page reads its notes. */

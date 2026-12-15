@@ -159,16 +159,25 @@ export function profileLabel(x: Pick<PlayerProfile, 'platform' | 'sport'>): stri
 
 /**
  * A row's profile links in the roster's order, NCSA first and field hockey first; shared with the
- * JV roster (components/jv/jv-roster-view.ts), so both lists word and order them the same.
+ * JV roster (components/jv/jv-roster-view.ts), so both lists word and order them the same. A player may have
+ * several pages on one platform in a sport (data/player-accounts.json, owner decision 2026-12-15): they keep the
+ * order they come in, her primary page first (lib/players/accounts-schema.ts primaryFirst), and each after the
+ * first is numbered, "Hudl profile 2", so no two links read the same.
  */
 export function profileLinks(profiles: readonly PlayerProfile[]): RosterProfileLink[] {
+  const seen = new Map<string, number>();
   return [...profiles]
     .sort(
       (a, b) =>
         PROFILE_ORDER.indexOf(a.platform) - PROFILE_ORDER.indexOf(b.platform) ||
         (a.sport ?? '').localeCompare(b.sport ?? ''),
     )
-    .map((x) => ({ label: profileLabel(x), url: x.url }));
+    .map((x) => {
+      const label = profileLabel(x);
+      const n = (seen.get(label) ?? 0) + 1;
+      seen.set(label, n);
+      return { label: n === 1 ? label : `${label} ${n}`, url: x.url };
+    });
 }
 
 /** The words a footnote lists the platforms in ("NCSA", "SportsRecruits"), in the links' order. */
@@ -209,7 +218,10 @@ export interface RosterRow {
   captain: boolean;
   /** Grade, position(s), height — only the ones somebody published, in that order. */
   facts: RosterFact[];
-  /** The player's own recruiting pages, one per platform in each sport, NCSA first, field hockey first. */
+  /**
+   * The player's own recruiting pages, NCSA first, field hockey first; of several on one platform in a sport, her
+   * primary page first and the others numbered ("Hudl profile 2").
+   */
   profiles: RosterProfileLink[];
   /**
    * The clubs a public page ties the player to, grouped current, listed, earlier; [] for most rows.

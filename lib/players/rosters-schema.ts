@@ -315,7 +315,8 @@ export const EnrichedHeightSchema = z
  *
  * Field hockey profiles came first and carry no `sport`; since 2026-10-12 a profile in any other
  * sport is linked too (a lacrosse or softball profile is often the one a player keeps up), and
- * names its sport. A player has at most one profile per platform in each sport.
+ * names its sport. A player may have several profiles on one platform in a sport (data/player-accounts.json, owner
+ * decision 2026-12-15): her primary page comes first.
  *
  * `maxpreps` (since 2026-10-13) is the row's own MaxPreps career page, linked only where the player
  * or a parent has claimed it (the page's `isClaimed`): an unclaimed one is just the roster MaxPreps
