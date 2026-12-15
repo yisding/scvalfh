@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import TeamJvRoster from '../components/jv/TeamJvRoster';
 import { buildTeamJvRosterView } from '../components/jv/jv-roster-view';
+import { profileLinks } from '../components/teams/roster-view';
 import { buildRecruitingView } from '../components/recruiting/recruiting-view';
 import { getJvProfilesFile } from '../lib/jv/jv-profiles';
 import { getJvRoster, nameKey } from '../lib/jv/jv-rosters';
@@ -85,7 +86,7 @@ describe('the profile links on the team page’s JV roster', () => {
       const view = buildTeamJvRosterView(slug)!;
       for (const e of entries.filter((x) => x.slug === slug)) {
         const row = view.rows.find((r) => r.name === shownNameOf(e.name, e.slug))!;
-        expect(row.profiles.map((p) => p.url).sort(), `${slug}: ${e.name}`).toEqual(e.profiles.map((p) => p.url).sort());
+        expect(row.profiles.map((p) => p.url).sort(), `${slug}: ${e.name}`).toEqual(profileLinks(e.profiles).map((p) => p.url).sort());
       }
       expect(view.profilePlatforms.length, slug).toBeGreaterThan(0);
       const text = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view })));

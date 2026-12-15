@@ -2524,10 +2524,11 @@ recruiting page per site. Let's make one the primary (ideally the most up to dat
 `primary: true`, the one she keeps up (the newest team or season, the latest activity); a page alone on its platform
 carries no mark, and a person still has one MaxPreps page, since a career page shows only on its own career's row
 (`lib/players/accounts-schema.ts`, invariant 3). The player indexes list the primary first of its platform
-(`primaryFirst`), and a row shows every page, the primary first and each after it numbered ("Hudl profile 2";
-`components/teams/roster-view.ts` `profileLinks`). When `pnpm build-players` finds two records one person and both
-have a page on a platform, it keeps both and marks the first already marked primary, or else the page of the id that
-stayed (`settlePrimaries`), so a merge never stops a build; a person may move the mark. Filed the same day, each read
+(`primaryFirst`), and a row shows only the primary, one link a site and sport (later that day, the owner: "we only
+want to display one recruiting page per site. But keep the other ones in our data"; `components/teams/roster-view.ts`
+`profileLinks`); the others stay in `data/player-accounts.json` and the indexes, unshown. When `pnpm build-players` finds two records one person and both
+have a page on a platform, it keeps both and chooses every sport's primary together, keeping as many marks as it can and
+then the page of the id that stayed (`settlePrimaries`), so a merge never stops a build; a person may move the mark. Filed the same day, each read
 again: the second pages earlier rounds had left out, one a platform (the Hudl club-team profiles of Maddie Willoughby,
 Sophie Cartagena, Amani Keller, Klea Kullolli, Addy Garry and Rebecca Li; Betty Kelsey's two Hudl profiles; the
 older field hockey Hudl profiles of Brooke Willoughby, Kate Watkins and Madison MacAloney; the second NCSA pages of

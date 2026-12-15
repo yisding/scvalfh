@@ -15,7 +15,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import TeamPage from '../../app/teams/[slug]/page';
 import { clubTeamWords } from '../../components/clubs/club-view';
 import TeamRoster from '../../components/teams/TeamRoster';
-import { buildRosterView, seasonPage, type RosterView } from '../../components/teams/roster-view';
+import { buildRosterView, profileLinks, seasonPage, type RosterView } from '../../components/teams/roster-view';
 import { LEAGUE_IDS } from '../../lib/leagues';
 import { getPlayerClubs } from '../../lib/players/clubs';
 import { getPlayerStats } from '../../lib/players/player-stats';
@@ -119,8 +119,9 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
     for (const { slug, view } of views) {
       const players = mergedOf(slug).players;
       // By name, each name's rows against its players as a set: the list can name one player twice under one career.
+      // A row shows one page a site and sport, her primary (profileLinks); the others stay unshown.
       const merged = new Map<string, string[][]>();
-      for (const p of players) merged.set(p.shownName, [...(merged.get(p.shownName) ?? []), p.profiles.map((x) => x.url).sort()]);
+      for (const p of players) merged.set(p.shownName, [...(merged.get(p.shownName) ?? []), profileLinks(p.profiles).map((x) => x.url).sort()]);
       const shown = new Map<string, string[][]>();
       for (const row of view.rows) shown.set(row.name, [...(shown.get(row.name) ?? []), row.profiles.map((x) => x.url).sort()]);
       for (const [name, lists] of shown) {

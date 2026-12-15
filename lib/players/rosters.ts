@@ -606,7 +606,7 @@ const SQUADS: ReadonlyMap<string, Loaded> = (() => {
       for (const p of out.get(t.slug)![level].players) {
         if (p.playerId === null || home.get(p.playerId) !== p) continue;
         const careers = file.teams.find((x) => x.slug === t.slug)![level].players.find((l) => l.key === p.key)?.maxpreps?.careerIds ?? [];
-        const shown = pagesForRow({ season: file.season, teamSlug: t.slug, level, row: p, playerId: p.playerId, careers, accounts: accountsOfPerson(p.playerId) });
+        const shown = pagesForRow({ season: file.season, teamSlug: t.slug, level, row: p, playerId: p.playerId, careers, accounts: accountsOfPerson(p.playerId, { shown: true }) });
         p.profiles = shown.profiles;
         shown.drift.forEach(reportDrift);
       }

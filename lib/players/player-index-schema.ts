@@ -33,6 +33,21 @@ const seasonYearPattern = z.string().regex(/^\d{2}-\d{2}$/, 'expected a season y
 export const IndexAccountSchema = z.tuple([z.string().min(1), httpsUrl, z.array(text).min(1).nullable(), z.number().int().nullable()]);
 export type IndexAccountTuple = z.infer<typeof IndexAccountSchema>;
 
+/**
+ * A person's index pages without the ones a row does not show (owner decision 2026-12-15: "we only want to display
+ * one recruiting page per site. But keep the other ones in our data"): a page is left out when an earlier page on its
+ * platform shows her in a sport it shows her in too. The index lists her primary page first of its platform
+ * (accounts-schema.ts primaryFirst), so of several pages on a platform in a sport the primary is the one kept, and a
+ * page that shares any of its sports with the primary goes with the others. A page whose sports are not given covers
+ * every sport.
+ */
+export function oneEachSite<T extends Pick<IndexAccountTuple, 0 | 2>>(pages: readonly T[]): T[] {
+  const kept: T[] = [];
+  const overlaps = (a: T[2], b: T[2]) => a === null || b === null || a.some((x) => b.includes(x));
+  for (const p of pages) if (!kept.some((k) => k[0] === p[0] && overlaps(k[2], p[2]))) kept.push(p);
+  return kept;
+}
+
 export const PlayerIndexFileSchema = z
   .object({
     builtBy: text,

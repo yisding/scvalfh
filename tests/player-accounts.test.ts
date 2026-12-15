@@ -13,7 +13,7 @@ import type { PlayersFile } from '../lib/players/registry-schema';
 import { profileLinks } from '../components/teams/roster-view';
 import { rekeyAccounts, settlePrimaries } from '../scripts/build-players';
 import { accountsOfPerson, isCareerPage } from '../lib/players/player-index';
-import { careerOfAnotherSport } from '../lib/players/player-index-schema';
+import { careerOfAnotherSport, oneEachSite } from '../lib/players/player-index-schema';
 import { readAccountsFile, teamRostersFile } from '../lib/players/registry-file';
 import { TeamRostersFileSchema } from '../lib/players/team-rosters-schema';
 import { getAllEnrichedRosters, getAllJvSquads } from '../lib/players/rosters';
@@ -188,15 +188,27 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     expect(primaryFirst(list)).toEqual(list);
   });
 
-  it('numbers a row\'s second page on a platform, the primary first', () => {
+  it('shows one page a site and sport on a row, the primary; the others stay unshown', () => {
     const shown = profileLinks([
       { platform: 'hudl', url: 'https://www.hudl.com/profile/3', classOf: null, note: null },
       { platform: 'ncsa', url: ncsa.url, classOf: null, note: null },
       { platform: 'hudl', url: 'https://www.hudl.com/profile/1', classOf: null, note: null },
+      { platform: 'hudl', url: 'https://www.hudl.com/profile/4', classOf: null, note: null, sport: 'lacrosse' },
     ]);
-    expect(shown.map((l) => l.url)).toEqual([ncsa.url, 'https://www.hudl.com/profile/3', 'https://www.hudl.com/profile/1']);
-    expect(new Set(shown.map((l) => l.label)).size).toBe(3);
-    expect(shown[2].label).toMatch(/ 2$/);
+    expect(shown).toEqual([
+      { label: 'NCSA profile', url: ncsa.url },
+      { label: 'Hudl profile', url: 'https://www.hudl.com/profile/3' },
+      { label: 'Hudl lacrosse profile', url: 'https://www.hudl.com/profile/4' },
+    ]);
+  });
+
+  it('leaves out of a row each page that shares a sport with an earlier one on its site, by every sport it names', () => {
+    const page = (n: number, sports: string[] | null): [string, string, string[] | null, null] => ['hudl', `https://www.hudl.com/profile/${n}`, sports, null];
+    // CodeRabbit's case: the primary names soccer and lacrosse, so neither later page shows, whatever its label.
+    expect(oneEachSite([page(1, ['soccer', 'lacrosse']), page(2, ['lacrosse']), page(3, ['soccer'])])).toEqual([page(1, ['soccer', 'lacrosse'])]);
+    // A page in a sport of its own on the site still shows ("Hudl lacrosse profile").
+    expect(oneEachSite([page(1, ['field-hockey']), page(2, ['field-hockey']), page(3, ['lacrosse'])])).toEqual([page(1, ['field-hockey']), page(3, ['lacrosse'])]);
+    expect(oneEachSite([['ncsa', ncsa.url, ['field-hockey'], null], page(1, ['field-hockey'])])).toHaveLength(2);
   });
 
   it('settles two records\' pages made one person\'s: one primary a platform, the first marked or else the first', () => {
