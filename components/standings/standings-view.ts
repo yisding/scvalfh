@@ -58,6 +58,7 @@ import {
 } from '../../lib/leagues';
 import { postseasonCitation, postseasonHref } from '../../lib/postseason/postseason-kind';
 import { crossCheckSkipReason } from '../../lib/standings/cross-check';
+import { pictureNotYetSentence } from '../../lib/standings/picture';
 import { outcomesFor, playoffOutcomeLabel, statusBadge, statusLegend } from '../../lib/standings/ladder';
 import type {
   CrossCheckRow,
@@ -447,6 +448,11 @@ export interface DivisionViewInput {
   throughDate: string | null;
   leagueFinals: number;
   pendingLeagueGames: number;
+  /**
+   * lib/data.ts `isPlayoffPictureReady(league)`: false while too few league games are in for the table to speak for the
+   * postseason, so the table draws no qualification line and groups no team under a status. Default true.
+   */
+  pictureReady?: boolean;
 }
 
 export function buildDivisionView(input: DivisionViewInput): DivisionView {
@@ -469,7 +475,8 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   // COUNTED, not assumed (ladderLineAfter). A division with no line (the EAL: every team is inside
   // the Super Regional's top six) draws none.
   const line = config.ladderLine;
-  const berthRuleAfter = ladderLineAfter(rows.map(ladderRow), line?.after) ?? undefined;
+  const pictureReady = input.pictureReady ?? true;
+  const berthRuleAfter = pictureReady ? (ladderLineAfter(rows.map(ladderRow), line?.after) ?? undefined) : undefined;
 
   // A level place spans as many finishing slots as the tied group has teams, so it can hold two
   // rungs at once; grouping on `playoffStatus` alone would make a rung (the play-in, say) vanish.
@@ -478,7 +485,7 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   // A league with no postseason draws no band (its card says why), so it groups nothing.
   const noPostseason = league.postseason.kind === 'no-postseason';
   for (const status of statusesOf(league.id)) {
-    if (noPostseason || !divisionStatuses.has(status)) continue;
+    if (noPostseason || !pictureReady || !divisionStatuses.has(status)) continue;
     const teams = ranked
       .filter((r) => outcomesFor(r.standing).includes(status))
       .map((r) => ({
@@ -501,7 +508,7 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   // Only a shared place that STRADDLES two rungs leaves a line unsettled.
   const contested = [
     ...new Set(
-      ranked
+      (pictureReady ? ranked : [])
         .filter((r) => r.standing.tiebreak.shared && outcomesFor(r.standing).length > 1)
         .map((r) => r.standing.computed.place),
     ),
@@ -579,6 +586,8 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   const legendNotes: string[] = [];
   if (!line) {
     legendNotes.push(`${citation}.`);
+  } else if (!pictureReady) {
+    legendNotes.push(`${pictureNotYetSentence(league.shortName)} ${line.label}: ${citation}.`);
   } else if (berthRuleAfter) {
     legendNotes.push(
       `The labelled line after ${ordinal(berthRuleAfter)} place is the ${line.label} — ${citation}.`,
@@ -852,6 +861,8 @@ export function buildOverviewDivision(input: {
   standings: readonly Standing[];
   teams: readonly Team[];
   throughDate: string | null;
+  /** lib/data.ts `isPlayoffPictureReady(league)`: false draws no ladder line (DivisionViewInput.pictureReady). Default true. */
+  pictureReady?: boolean;
 }): OverviewDivision {
   const config = getDivision(input.division);
   const league = getLeague(config.leagueId);
@@ -868,7 +879,7 @@ export function buildOverviewDivision(input: {
     heading,
     anchorId: config.id === league.id ? null : config.id,
     rows,
-    ladderLine: config.ladderLine,
+    ladderLine: (input.pictureReady ?? true) ? config.ladderLine : null,
     fullLabel: `Full ${heading ?? league.shortName} table`,
     fullHref: `/standings/${league.id}#${config.id}`,
     caption: `${heading ? `${league.shortName} ${heading}` : league.shortName} standings, league games only${through}.`,

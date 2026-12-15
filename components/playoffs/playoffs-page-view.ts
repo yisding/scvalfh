@@ -16,6 +16,7 @@ import {
   getStandingFor,
   getTeamById,
   getToday,
+  isPlayoffPictureReady,
 } from '../../lib/data';
 import type { LeagueSummary } from '../../lib/data';
 import { listWords, monthDay, shortDate } from '../../lib/format';
@@ -23,6 +24,7 @@ import { CCS } from '../../lib/league-config/sections';
 import type { LeagueConfig, SectionPlayoffsConfig } from '../../lib/league-config/shape';
 import { SECTION_PLAYOFFS_LEAGUE_IDS, getLeague, isIndependentLeague, sectionOf } from '../../lib/leagues';
 import type { LeagueId, PlayoffProjection as Projection } from '../../lib/types';
+import { pictureNotYetSentence } from '../../lib/standings/picture';
 import { capitalized } from '../words/capitalized';
 
 import {
@@ -135,6 +137,11 @@ interface LeagueBlock {
   meterNote: string | null;
   pairings: PairingView[];
   pairingDate: string | null;
+  /**
+   * The too-early sentence (lib/standings/picture.ts) while the league's table may not speak for its postseason yet
+   * (lib/data.ts isPlayoffPictureReady): /playoffs prints it in place of the qualification tables. Null once it may.
+   */
+  pictureNote: string | null;
 }
 
 export function leagueBlock(summary: LeagueSummary): LeagueBlock {
@@ -166,6 +173,7 @@ export function leagueBlock(summary: LeagueSummary): LeagueBlock {
     divisions,
     meterNote,
     pairings,
+    pictureNote: isPlayoffPictureReady(summary.id) ? null : pictureNotYetSentence(summary.shortName),
     // 'Fri Oct 30', or 'Thu Oct 29 – Fri Oct 30' when the games are spread over days (the SCVAL crossovers).
     pairingDate: (() => {
       const days = [...new Set(pairings.map((p) => p.dateKey))].sort();

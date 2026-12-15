@@ -4,7 +4,7 @@
  * which wraps it in its pairing- and bracket-aware lines). Server-only: it reads the snapshot through lib/data.
  */
 
-import { getGames, getLeaguePairings, getLeagueTournament, getStandingFor, getToday } from '../../lib/data';
+import { getGames, getLeaguePairings, getLeagueTournament, getStandingFor, getToday, isPlayoffPictureReady } from '../../lib/data';
 import { dateSpan, leagueClock, listWords, numberWord, ordinalWord, shortDate } from '../../lib/format';
 import { getCcsSeeds } from '../../lib/postseason/ccs-bracket';
 import { SDS_BRACKETS_FILE, sdsDivisionTeams } from '../../lib/postseason/sds-brackets-file';
@@ -15,6 +15,7 @@ import { tournamentOutcome, tournamentOutcomeCopy } from '../../lib/postseason/p
 import { postseasonHref, atFinalSite } from '../../lib/postseason/postseason-kind';
 import { ccsOutcomeFor } from '../../lib/postseason/postseason-outcomes';
 import { outcomesFor, pairingDatesLabel, playoffOutcomeLabel } from '../../lib/standings/ladder';
+import { PICTURE_NOT_YET_LABEL, pictureNotYetRule } from '../../lib/standings/picture';
 import { getTeamById, getTeamBySlug } from '../../lib/teams';
 import { eventFinish, eventFinishCopy } from './tournament-bracket-view';
 
@@ -87,7 +88,13 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
   }
   if (row.computed.gp === 0) return null;
   const statuses = outcomesFor(row);
-  const label = playoffOutcomeLabel(row.division, statuses);
+  // Before every team in the league has played a league game, or the median team two (lib/data.ts
+  // isPlayoffPictureReady), no table place is a postseason status: the label says it is too early, and the
+  // sentence keeps the league's rule and adds when the picture opens. Results (a seeded field, a played game)
+  // still speak below; only the table's projection waits.
+  const ready = isPlayoffPictureReady(league.id);
+  const notYet = pictureNotYetRule(league.shortName);
+  const label = ready ? playoffOutcomeLabel(row.division, statuses) : PICTURE_NOT_YET_LABEL;
 
   switch (ps.kind) {
     case 'section-playoffs': {
@@ -121,7 +128,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         : '';
       return {
         label,
-        sentence: `${ps.qualificationLine}${divisionSentence}`,
+        sentence: `${ps.qualificationLine}${divisionSentence}${ready ? '' : ` ${notYet}`}`,
         href: postseasonHref(league),
         linkText: ps.name,
         caveat: null,
@@ -144,7 +151,8 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         sentence:
           `Top ${qualifiers} make the ${ps.name}: quarterfinals ${qf ? shortDate(qf.date) : ''}` +
           `${playInClause}, final ` +
-          `${final ? shortDate(final.date) : ''}${atFinalSite(ps)}; seeds ${byes} get byes to the semifinals.`,
+          `${final ? shortDate(final.date) : ''}${atFinalSite(ps)}; seeds ${byes} get byes to the semifinals.` +
+          `${ready ? '' : ` ${notYet}`}`,
       };
       const words = tournamentOutcomeCopy(tournamentOutcome(projection, team.slug), team.slug, league, ladder);
       return {
@@ -152,7 +160,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         href: postseasonHref(league),
         linkText: ps.name,
         // A projection only until the first tournament result is in; then the picture is the results'.
-        caveat: projection.status === 'projected' ? PROJECTED_CAVEAT : RESULTS_CAVEAT,
+        caveat: projection.status !== 'projected' ? RESULTS_CAVEAT : ready ? PROJECTED_CAVEAT : null,
       };
     }
     case 'unbracketed-tournament': {
@@ -185,13 +193,16 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
           caveat: null,
         };
       }
+      // Where the field takes every team (the EAL's), being in it is no projection: the label stands before the picture opens.
+      const open = ready || everyone;
       return {
-        label,
-        sentence: ps.published
+        label: open ? playoffOutcomeLabel(row.division, statuses) : label,
+        sentence: (ps.published
           ? `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}: ${ps.published.format}.`
           : ps.site
             ? `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}, and every ${league.shortName} team is one of the ${numberWord(ps.qualifiers)}; ${ps.site.basis} has the games at ${ps.site.label} on ${shortDate(ps.site.day)}.`
-            : `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}; its format and site are not published yet.`,
+            : `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}; its format and site are not published yet.`) +
+          (open ? '' : ` ${notYet}`),
         href: postseasonHref(league),
         linkText: 'Postseason',
         caveat: null,
@@ -232,7 +243,9 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       // ladder's own words instead (lib/league-config/scval.ts SCVAL rung 'No automatic berth'; DESIGN §15.8 "never eliminat…").
       const candidate = statuses.some((s) => s === 'aq' || s === 'play-in' || s === 'at-large');
       let sentence: string;
-      if (crossover && candidate) {
+      if (!ready) {
+        sentence = notYet;
+      } else if (crossover && candidate) {
         // 'Thu Oct 29 and Fri Oct 30' in 2026: two of the four crossovers moved a day ahead of the schedule.
         // 'were' once the last day of the window has passed (the tense rule of the team page's league copy).
         const over = ps.pairings.every((p) => getToday() > pairingWindow(p).last);
@@ -252,7 +265,7 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         sentence,
         href: postseasonHref(league),
         linkText: 'CCS playoffs',
-        caveat: outcome ? CCS_RESULTS_CAVEAT : PROJECTED_CAVEAT,
+        caveat: outcome ? CCS_RESULTS_CAVEAT : ready ? PROJECTED_CAVEAT : null,
       };
     }
   }

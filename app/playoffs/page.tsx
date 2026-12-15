@@ -474,7 +474,7 @@ export default function PlayoffsPage() {
             seeds its field, each division's qualification table under its strip. After seeding the bracket is
             the answer and no projection is drawn. */}
         {blocks.map((block) => {
-          const { summary, divisions, pairings, pairingDate } = block;
+          const { summary, divisions, pairings, pairingDate, pictureNote } = block;
           const auto = field.byLeague.find((l) => l.leagueId === summary.id)?.auto ?? 0;
           return (
             <section key={summary.id} id={summary.id} className="sx-section sx-target" aria-labelledby={`${summary.id}-heading`}>
@@ -499,7 +499,10 @@ export default function PlayoffsPage() {
                   )}
                 </div>
               ) : null}
-              {met ? null : (
+              {/* Too early for the table to speak (lib/data.ts isPlayoffPictureReady): one sentence, no tables. */}
+              {met ? null : pictureNote ? (
+                <p className="sx-empty mt-4">{pictureNote}</p>
+              ) : (
                 <>
                   <div className="sx-two mt-4">
                     {divisions.map((d) => (
@@ -527,7 +530,7 @@ export default function PlayoffsPage() {
         })}
 
         {/* 4. The at-large paragraph (verbatim), under the tables whose statuses it explains: only while they are drawn. */}
-        {met ? null : (
+        {met || blocks.every((b) => b.pictureNote !== null) ? null : (
           <section id="at-large" className="sx-section sx-target">
             <SectionHeader kicker="At-large berths" />
             <p className="m-0 max-w-prose text-body text-ink-2">{AT_LARGE_PARAGRAPH}</p>

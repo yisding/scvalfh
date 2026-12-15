@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-import { getLeagueSummaries, getStandings, getTeams, type LeagueSummary } from '../../lib/data';
+import { getLeagueSummaries, getStandings, getTeams, isPlayoffPictureReady, type LeagueSummary } from '../../lib/data';
 import { REGIONS } from '../../lib/league-config/sections';
 import { standingsLabel } from '../../lib/leagues';
 import { buildOverviewDivision } from '../standings/standings-view';
@@ -36,6 +36,7 @@ function divisionsOf(league: LeagueSummary) {
         standings: getStandings(division.id),
         teams: getTeams(division.id),
         throughDate: null,
+        pictureReady: isPlayoffPictureReady(league.id),
       }),
     )
     .filter((division) => division.rows.length > 0);

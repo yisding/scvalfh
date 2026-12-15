@@ -741,15 +741,19 @@ describe('data: Southern California tables with results', () => {
     const city = getLeague('city');
     if (city.postseason.kind !== 'section-playoffs') throw new Error('City plays the San Diego Section playoffs');
     const first = socalLine.getTeamPostseasonLine('la-jolla')!;
-    // Two teams are level on 3 points at the top, so the first place spans 1st and 2nd.
-    expect(first.label).toBe('1st: at least a play-in if named league champion or placed by the Section from its power rankings');
+    // Two teams are level on 3 points at the top, but with City teams on one league game or none (Mission Bay) and the
+    // median team on fewer than two, the table speaks for no postseason place yet (lib/standings/picture.ts): the label
+    // says so and the sentence keeps the Section's rule and the team's division.
+    expect(socal.isPlayoffPictureReady('city')).toBe(false);
+    expect(first.label).toBe('Too early to project');
     expect(first.sentence).toBe(
-      `${city.postseason.qualificationLine} The Section lists La Jolla in Division I; Open Division teams are drawn from Division I at the end of the regular season.`,
+      `${city.postseason.qualificationLine} The Section lists La Jolla in Division I; Open Division teams are drawn from Division I at the end of the regular season. ` +
+        'No projection until every City team has played a league game, or most have played two.',
     );
     expect(first.href).toBe('/playoffs#city');
     expect(first.linkText).toBe('San Diego Section playoffs');
     const below = socalLine.getTeamPostseasonLine('canyon-hills')!;
-    expect(below.label).toBe('Placed by the Section');
+    expect(below.label).toBe('Too early to project');
     expect(below.sentence).not.toMatch(/\btop (six|\d)/i);
     expect(socalLine.getTeamPostseasonLine('mission-bay')).toBeNull();
     expect(socalLine.getTeamPostseasonLine('marina')!.label).toBe('Not in the Tournament of Champions');

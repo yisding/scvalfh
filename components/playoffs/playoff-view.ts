@@ -807,6 +807,11 @@ export interface TournamentView {
   rounds: TournamentRoundView[];
   /** Tie footnotes plus the engine's notes (a 2-0 sweep that settles the last place). */
   notes: string[];
+  /**
+   * While too few league games are in for the table to seed anyone (lib/data.ts isPlayoffPictureReady), the sentence
+   * the seeds section prints in place of its table; null once it may.
+   */
+  pictureNote: string | null;
 }
 
 export interface TournamentInput {
@@ -833,6 +838,8 @@ export interface TournamentInput {
    * is a finalist (lib/postseason/postseason.ts fixedSiteHost).
    */
   finalSite?: { slug?: TeamSlug; venue: string; address: StreetAddress; admission: string | null; admissionSource: string | null };
+  /** TournamentView.pictureNote: the too-early sentence, or null (the default) once the table may seed. */
+  pictureNote?: string | null;
 }
 
 /** A bracket round's title, for the page's round headers and the OG card's round line alike. */
@@ -952,7 +959,8 @@ export function buildTournamentView(input: TournamentInput): TournamentView {
 
   // The standings tables' own rule (ladderLineAfter): no line when every seed sits above it,
   // which LeagueTournament never drew anyway.
-  const lineAfter = ladderLineAfter(seedRows.map(ladderRow), ladderLine?.after) ?? 0;
+  const pictureNote = input.pictureNote ?? null;
+  const lineAfter = pictureNote ? 0 : (ladderLineAfter(seedRows.map(ladderRow), ladderLine?.after) ?? 0);
 
   const name = (slug: TeamSlug) => teamOf(slug)?.name ?? slug;
   const place = ordinal(lastPlace);
@@ -1012,7 +1020,7 @@ export function buildTournamentView(input: TournamentInput): TournamentView {
 
   return {
     status: p.status,
-    seedsMeta: p.status === 'projected' ? 'If the season ended today' : null,
+    seedsMeta: p.status === 'projected' && !pictureNote ? 'If the season ended today' : null,
     seedRows,
     lineAfter,
     lineLabel: lineAfter > 0 && ladderLine ? ladderLine.label : null,
@@ -1020,5 +1028,6 @@ export function buildTournamentView(input: TournamentInput): TournamentView {
     playIn: p.playIn ? tournamentGameView(p.playIn, teamOf, p.seeds, siteSlug, tournamentName) : null,
     rounds,
     notes,
+    pictureNote,
   };
 }
