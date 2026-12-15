@@ -809,10 +809,10 @@ differently, a jersey, a position, a grade), two rows left MaxPreps (one a dupli
 player's other row), one profile accepted only while a row had no grade was unlinked, and six JV-list players
 who joined their varsity rosters took their recruiting pages with them (the file's 2026-11-13 reconciliation note lists each). The
 rows MaxPreps added that day were swept for recruiting pages and clubs on 2026-11-26 (75 rows at 22 schools,
-Sobrato's 20 having been searched on 2026-11-13): 19 pages for 14 rows and three club ties, each re-opened by an
+Sobrato's 20 having been searched on 2026-11-13): 19 pages for 14 rows and club ties, each re-opened by an
 independent refuter; they have not been swept for commitments. The same day Marina's and Newport Harbor's 40
 listed players were searched by the same rule (a page must name the school, as they have no grade): 15 pages for 13
-players, shown on their listed rows, and two VCRD ties (in `clubs.json`'s memberships, by person: since 2026-11-26
+players, shown on their listed rows, and VCRD ties (in `clubs.json`'s memberships, by person: since 2026-11-26
 each listed player is a registry person) and shown on their rows and VCRD's page. Every entry lists
 what was looked at. What a team with no MaxPreps players may say about other sources is recorded
 per team (`otherRosters`: `none`, `partial` with what the source lists and a link, as for Marin
@@ -1440,55 +1440,36 @@ row's own `fullName`, and the row is not JV; every stated class year agrees with
 (MaxPreps', else the overlay's, or the grade above it on a row marked `rosterBehind`; a row with no grade has
 nothing to check).
 
-Coverage, counted from the file: **28 clubs** and **171 affiliations for 149 of the 1,673 varsity rows, at
-48 of the 102 schools** (2026-10-07). NorCal: 16 clubs (San Francisco 2, South Bay 7, East Bay 2, Marin 1, the
+Coverage: **28 clubs** (2026-10-07). NorCal: 16 clubs (San Francisco 2, South Bay 7, East Bay 2, Marin 1, the
 Sacramento area 2, the North State 1, and HTC, now filed under San Diego, where its California program
 trains; none on the Peninsula or the Central Coast, both searched; the Sacramento area and the North
-State were not searched for every club) and 94 affiliations for 80 of the 811 varsity rows, at 25 of the
-49 NorCal schools, as swept; the 2026-10-07 sweep of the 21 rows MaxPreps added since (Marin Academy's 18,
-three at Westmont) found one more, Kaylee True to Fly FHC. Southern California (2026-10-06): 12 more clubs (San Diego: RUSH, Coastal Clash, Myto
+State were not searched for every club); the 2026-10-07 sweep of the rows MaxPreps added since (Marin Academy's,
+and Westmont's) found one more tie, Kaylee True to Fly FHC. Southern California (2026-10-06): 12 more clubs (San Diego: RUSH, Coastal Clash, Myto
 and the San Marcos Knights; Ventura County: the Ventura County Red Devils and Bulldogs; Los Angeles: West
 Coast Riptide and the LA Tigers; Orange County: the Royals, the Huntington Beach Surfers, the SoCal
 Strikers and the Orange County Field Hockey Club; none found in the Inland Empire, all five areas
-searched) and 76 affiliations for 68 of the 842 varsity rows, at 23 of the 53 schools: HTC 28, RUSH 16,
-Myto 15, Coastal Clash 7, VCRD 6, the Knights 3 and West Coast Riptide 1; 61 current, 6 past and 9
-unknown; 63 high and 13 medium; seven players are tied to more than one club. One (Abigail Karlander,
-Torrey Pines, to RUSH) rests on the revised nickname rule: both pages say "Abby". They rest on 173 source
-entries on 117 URLs, most of them SportsRecruits athlete pages (80 entries) and MAX Field Hockey pages
-(34). "Rush Devils" is a joint squad of RUSH and VCRD players, so a page that names only "Rush Devils"
-ties a player to neither club. The 2026-10-03 sweep made 72 of them, for 66 of the 716 varsity rows at 22 of the 43 schools:
-SCVAL 33 players at 12 schools, BVAL 16 at 6, MCAL 17 at 4, PCAL none. By status, 55 of those 72 are
-current, 11 past and 6 unknown; by confidence, 57 are high and 15 medium. The schools of the six EAL
-teams were swept on 2026-10-04 with the same rule. That sweep added eight affiliations for five players,
-at Davis and Pleasant Valley. Three Davis players are tied to NorCal Impact (current, the NFHCA's
-2026-08-27 watchlist) and to D-City (two `unknown` from the 2025 watchlist, which the 2026 one
-contradicts, and one `past` from the player's own NCSA profile). Two Pleasant Valley players are tied to
+searched). One tie (Abigail Karlander, Torrey Pines, to RUSH) rests on the revised nickname rule: both pages say "Abby".
+"Rush Devils" is a joint squad of RUSH and VCRD players, so a page that names only "Rush Devils"
+ties a player to neither club. The schools of the six EAL teams were swept on 2026-10-04 with the same rule,
+which tied players at Davis and Pleasant Valley: Davis players to NorCal Impact (current, the NFHCA's
+2026-08-27 watchlist) and to D-City (`unknown` from the 2025 watchlist, which the 2026 one
+contradicts, and `past` from a player's own NCSA profile), and Pleasant Valley players to
 Chico Hotshots (current, from the club-teams block of their own MaxPreps career pages). The sweep also
 added three club records for clubs it met: D-City (Davis), Roseville FHC and Chico Hotshots. On
 2026-10-05 every linked recruiting profile was re-read for the clubs it lists (SportsRecruits pages in a
-browser, since their club block is rendered by script, and NCSA pages), which added 14 ties for 13
+browser, since their club block is rendered by script, and NCSA pages), which added ties for
 players whose own profile lists a club the file did not tie them to, all to clubs already in the file.
-All 94 split 71 current, 13 past and 10 unknown, and 79 high and 15 medium. Thirteen players are tied to
-more than one club. The ties rest on 251 source entries on 118 distinct URLs (229 on 105 for the
-2026-10-03 sweep, 237 on 108 with 2026-10-04's). An entry is one page backing one tie, so a club roster, a watchlist or a news story counts once
-for every player it names. The URLs are 116 pages, because two are cited under two URLs each: Stick
-Together's 2025 all-league page with and without its trailing slash, and Gabrielle Moll's MaxPreps career
-page under two name slugs. By kind, entries then URLs: SportsRecruits 67 on 43, club sites 49 on 11,
-news 34 on 6, event lists 31 on 3 (the NFHCA's 2025 and 2026 high school watchlists, and one MAX Field
-Hockey invitational), NCSA 29 on 25, other 19 on 9 (mostly MAX Field Hockey's club and school pages),
-MaxPreps career pages 19 on 19, school sites 2 on 2, and one Hudl profile. Nine clubs have tied
-players: SF Hawks 32 (all current), NorCal Impact 25 (all current), Fly FHC 14, Infinity 9, Chico
-Hotshots 5 (4 current), D-City 4 (none current), Lightning 3, HTC 2 (both current) and Golden Gate
-Rippers 1 (past). The other seven (Pac Heights, Performance Field Hockey, San Jose Khalsa, Stryker,
-Hayward Hawks, Lions and Roseville FHC) have a page with an empty state.
+Two pages are cited under two URLs each: Stick Together's 2025 all-league page with and without its trailing
+slash, and Gabrielle Moll's MaxPreps career page under two name slugs. A club with no tied player has a page
+with an empty state.
 
 **It is research, not a script.** Like the roster overlay, it was gathered by hand from club
 directories, the clubs' own sites, recruiting profiles, MaxPreps career pages, the NFHCA's high
 school watchlists, MAX Field Hockey's club pages and local news. Every tie of the 2026-10-03 sweep
 was checked twice that day: a checker re-opened each source, then an independent refuter tried to
-break the match. The eight ties the 2026-10-04 EAL sweep added were each confirmed by two
-independent checks that re-opened their sources, and so were the 14 ties of the 2026-10-05
-recruiting-profile pass (the pass itself, then an independent refuter), the 76 ties of the 2026-10-06
+break the match. The ties the 2026-10-04 EAL sweep added were each confirmed by two
+independent checks that re-opened their sources, and so were the ties of the 2026-10-05
+recruiting-profile pass (the pass itself, then an independent refuter), the ties of the 2026-10-06
 Southern California sweep (a checker, then an independent refuter; only ties both kept) and its twelve
 club records (each re-read from the club's own site).
 Nothing refreshes it, and re-running it is research. Recall is partial: see `docs/DATA-SOURCES.md`
@@ -2384,7 +2365,7 @@ current season 2026-27, with no file until its results are public: "The NCVA lea
 fetch reads the current entries only, never an archive one (`--event power-league --season archive` re-reads 2136), and
 `--status <file>` writes what became of each event as JSON, ids and counts only, for the workflow. A flag that is on
 with no age group the registry keeps listed yet writes nothing, when no file is committed, and says so (`no-age-groups`). An archive entry keeps the 13s through 18s, a
-current one the 14s through 18s: last season's 13s are this season's freshmen, and 20 ties in `clubs.json` cite a
+current one the 14s through 18s: last season's 13s are this season's freshmen, and ties in `clubs.json` cite a
 13s row of 2136 (the plan's review, 2026-12-12). The file's name follows from the build's season
 (`seasonFileNames(...).ncvaEvents`, `lib/sports/seasons.ts`). It reads one request a second as the other TM2Sign
 fetch does (`lib/sources/http.ts`): 286 requests and about five minutes for event 2136, a file of 3.5 MB (349 KB
@@ -2472,7 +2453,7 @@ and her pages, as a school roster's. The pages were found by name on SportsRecru
 only when the player has claimed it, a new platform), each linked only when it names her club or club team, or, naming
 no club, gives a class her team admits and places her in the area this site covers as the only page of her name; each
 read twice. 2,152 pages are linked for 1,816 club people (1,670 Hudl, 360 SportsRecruits, 122 Prep Dig), with the high schools of 619 of them (175 at schools this site covers, 444 elsewhere) and 20 commitments. Where a page tied a roster row to a player on a covered school's lists, the row became a
-club tie of that player in `data/volleyball/clubs.json` instead (70 ties). NCSA answers only a browser challenge
+club tie of that player in `data/volleyball/clubs.json` instead. NCSA answers only a browser challenge
 now and was not read.
 Follow-ups the same day, on the owner's reports of players left unlinked (Pearl Chertock, Evonne Hsieh, Samira
 Zamora Espinoza, Isabel Qiu, Mia Porcella, Ella Biagi, Alessandra Christine Sioco, Luella Larochelle-Tran, Jac
@@ -2483,7 +2464,7 @@ off; 49 more pages and 17 more schools. The covered schools' past MaxPreps volle
 past rosters name at one covered school, under one career, with a class her team admits, has that school with her
 career page as its source (`maxpreps` in `club-people.json`, whose class is a class year of hers; 175 schools, and 56
 records gained the class), and where the school player is in the registry (a senior of 2025-26 on a stat sheet) the
-row became her club tie (66 ties). A tie now also cites her older row at the same club, which the comparison sets
+row became her club tie. A tie now also cites her older row at the same club, which the comparison sets
 aside as an older season (23), and `ONE_PLAYER_NAMES` gained three pairs (a hyphenated surname's first half, a
 surname with its particle, a renamed MaxPreps career). A page or roster whose class disagrees with her own page's is
 left out (Naomi Garcia, Tatum Titley), as is a namesake on another club (Half Moon Bay's Sophia Serrano is SF Elite's).
@@ -2584,14 +2565,8 @@ by source. Counted from the files on 2026-11-14:
   every varsity row's MaxPreps career page for the claimed flag, and a SportsRecruits address probe over every
   named varsity and JV row. Every Hudl and NCSA page was re-read by a second reader.
 - **Clubs** (`clubs.json`): **67 clubs** (South Bay 17, East Bay 16, Peninsula 15, Central Coast 8, San Francisco 6,
-  Marin 3, elsewhere 2; 37 before 2026-12-06, see "The Power League's other local clubs" below) and
-  **422 ties for 290 of the 876 varsity rows, at 48 of the 60 schools**: 94 current, 201
-  listed (unknown) and 127 earlier; 101 players are tied to more than one club. The most ties: Vision 80, MVVC 73,
-  Academy 63, Panda 31, Red Rock 29, Encore 23, Stingray 20, City Beach 17. 9 clubs had no tied player at that
-  count; on 2026-12-06, 31 of the 67 have none, 24 of them among the 30 new ones. The ties
-  rest on 656 source entries on 456 URLs (Hudl 324, NCSA 81, Prep Dig and PrepVolleyball 75, MaxPreps career pages
-  63, SportsRecruits 59, club sites 37, school and local papers 16, a college release 1). Most come from the team
-  list of a player's own Hudl page, which sits on her school's team; a club's own roster gives names only, so a
+  Marin 3, elsewhere 2; 37 before 2026-12-06, see "The Power League's other local clubs" below), and the players'
+  ties to them. Many come from the team list of a player's own Hudl page, which sits on her school's team; a club's own roster gives names only, so a
   roster match counts only with a second page that names the player, the club and her school (the rule of that
   count; since 2026-11-27 a league roster can make a medium tie alone at a local club, "Club rosters in the other
   sports" below). Only the Peninsula
@@ -2690,11 +2665,10 @@ What the research did not reach, so that an absence here says little:
   995 varsity and 502 JV rows) were swept the same day, by the same rules (DATA-SOURCES §1.11, round of 2026-12-13):
   **592 recruiting pages for 452 players at 65 of the schools** (Hudl 315, claimed MaxPreps career pages 163, NCSA 59,
   SportsRecruits 55; 400 of the players varsity, 52 JV), and four soccer Hudl pages that also show the school's
-  volleyball team now count for it. **441 club ties for 395 players at 54 schools**: 244 on an NCVA Power League roster
-  alone (medium, each roster re-read live), the rest on the players' own pages (most: Academy 68, Sand City 53, Red
-  Rock 38, Encore 37, Main Beach 32, IMUA 30). Where a page gives a later season than the roster, the tie shows the
-  page's team and season, and five earlier-season ties read past because a later season's tie at another club is
-  current (the 2026-11-28 rule). 21 of the 67 club records still have no tied player. **Six
+  volleyball team now count for it. **Club ties**: some rest on an NCVA Power League roster
+  alone (medium, each roster re-read live), the rest on the players' own pages. Where a page gives a later season than the roster, the tie shows the
+  page's team and season, and an earlier-season tie reads past when a later season's tie at another club is
+  current (the 2026-11-28 rule). **Six
   commitments**: Ella Dueck (Aptos) signed with Cal Poly in beach volleyball; Sophie Marks (Menlo-Atherton) to Colorado
   College, Maddie Willoughby (Carmel) to Bates, Cambria Lyon (Pacific Grove) to Cal Poly Pomona and Charlotte Searle
   (Carlmont) to Saint Michael's in volleyball; and Amelie Pan (Pacific Collegiate) to Claremont-Mudd-Scripps in soccer.
@@ -2751,24 +2725,15 @@ on 2026-11-21:
   two extensions of 2026-11-26, El Camino FC Salinas, the Hudl rosters, OV Toros FC, Monterey Surf and the other
   clubs of the 2026-11-26 audit in "Girls
   soccer: club rosters" below): **60 clubs** (South
-  Bay 22, Peninsula 17, San Francisco 10, Central Coast 8, East Bay 2, Marin 1) and **351 varsity ties for 303 of the
-  876 varsity rows, at 40 of the 46 schools with a roster** (one player's tie, Scarlett Martinez's at Mitty, is left
-  out as roster drift while MaxPreps does not list her): 298 current, 31 listed (unknown) and 22 earlier (Kailani Bock's Santa Clara Sporting tie and Emily Sugimura's Almaden
-  FC tie are earlier since 2026-11-25: Santa Clara Sporting's girls left Girls Academy for the ECNL Regional League
-  for 2026-27, NorCal Premier's announcement of May 11, 2026, and neither player is on her old club's 2026-27
-  rosters, both on another's); 40 players are tied to more than one club; 126 high confidence, 225
-  medium (222 of them resting on league rosters alone: a class year, or a team's birth years, and the club's
-  location). The most ties: MVLA 62, De Anza Force 56, Bay Area Surf 44, Almaden FC 40, Los Gatos United 32, Santa
-  Clara Sporting and Silicon Valley SA 14 each, Stanford Strikers 12, Burlingame and Palo Alto SC 9 each, El Camino FC
-  Salinas 8, Santa Cruz United and Monterey Surf 7 each. 26 clubs have no
-  tied player, varsity or JV. The ties rest on 556 source entries on 249 URLs (league rosters 362: ECNL's 251, GotSport Rankings'
-  83, Girls Academy and NorCal Premier, and Hudl's team rosters 28; NCSA 60, PrepSoccer 36, SportsRecruits 34,
-  MaxPreps career pages 27, Hudl profile pages 22,
-  TopDrawerSoccer 10, SoccerWire 3, a college release 1, a news story 1). Where a tie cites a league roster, the team
+  Bay 22, Peninsula 17, San Francisco 10, Central Coast 8, East Bay 2, Marin 1) and the players' ties to them
+  (Scarlett Martinez's tie at Mitty is left out as roster drift while MaxPreps does not list her; Kailani Bock's
+  Santa Clara Sporting tie and Emily Sugimura's Almaden FC tie are earlier since 2026-11-25: Santa Clara Sporting's
+  girls left Girls Academy for the ECNL Regional League for 2026-27, NorCal Premier's announcement of May 11, 2026,
+  and neither player is on her old club's 2026-27 rosters, both on another's). A medium tie may rest on a league
+  roster alone: a class year, or a team's birth years, and the club's location. Where a tie cites a league roster, the team
   it names is that roster's (clubs.json's notes). San Francisco, the Peninsula and the South Bay were searched for
   every club (`SEARCHED_REGIONS`); Santa Cruz County was too, but not the rest of the Central Coast, so /clubs does
-  not claim it. **33 JV ties** for 33 JV players at 11 schools (`jvAffiliations`, since 2026-11-25; Los Gatos 7,
-  Mountain View 5, Branham, Pacific Collegiate and Sobrato 4 each, Willow Glen 3), shown marked JV.
+  not claim it. JV players' ties (`jvAffiliations`, since 2026-11-25) are shown marked JV.
 - **College commitments** (`commits.json`): **22 players at 12 schools, to 19 colleges** (counted 2026-11-25), 19 in
   soccer, 1 each in field hockey, softball and track and field; 11 to NCAA Division I programs, 3 to Division II and
   8 to Division III (Menlo College is Division II and in the CCAA since 2026-27, Azusa Pacific moving to Division III
@@ -2808,9 +2773,9 @@ on 2026-11-21:
 - **Saint Francis, 2026-12-05.** Its 21 players, listed from the team's Instagram (MaxPreps lists nobody), were
   searched by the same rules: 18 recruiting pages for 14 players (11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl; Sophie
   Dettling's and Emmy Salita's PrepSoccer pages name "Saint Francis Mountain View" in plain text with no school link,
-  which counts by the owner's decision of 2026-12-05), 20
-  club ties from the kept league rosters, each re-read live (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1;
-  10 high, where a page names school and club), and seven soccer commitments: six high, Mehr Khera to Pittsburgh,
+  which counts by the owner's decision of 2026-12-05),
+  club ties from the kept league rosters, each re-read live (MVLA, Bay Area Surf, De Anza Force, Almaden FC;
+  high where a page names school and club), and seven soccer commitments: six high, Mehr Khera to Pittsburgh,
   Anneliese Braun, Tori Williams and Kiyomi Yoshimura to Texas, Sophia Malloy to Colorado and Lynn Byun to Arizona
   State (four colleges added), and one medium, Sophie McCarthy to Loyola Marymount (LMU's soccer program added). Hers
   is MVLA's own announcement (its commitments page's #mvlacommits feed, 2025-11-04, the post the owner pointed to on
@@ -2835,12 +2800,8 @@ on 2026-11-21:
   another sport: 7 football, 7 baseball, 1 each track and field, lacrosse and water polo. `jv-profiles.json` holds
   **62 for 61 JV players at 8 schools** (60 Hudl, 2 NCSA). Scouting pages (Prep Hoops, Prep Redzone, On3) are not
   the players' own and are never linked as profiles; they serve as club and commitment sources.
-- **Clubs**: **13 clubs** (South Bay 4, East Bay 4, Peninsula 3, San Francisco 1, Marin 1) and **50 ties for 47 of
-  the 782 varsity rows, at 27 of the 58 schools**: 4 current, 40 listed (unknown) and 6 earlier; 3 players are tied
-  to more than one club; 47 high confidence, 3 medium. The most ties: Team Esface 11, Silicon Valley Soldiers 9, San
-  Jose Spartans 7, Oakland Soldiers 7, Team Lillard 4, Peninsula Gold 4, Bay City Basketball 3. Shark City Hoops and
-  Bay Area Wildcats have no tied player. The ties rest on 74 source entries on 70 URLs (Prep Hoops 45, NCSA 10,
-  MaxPreps career pages 9, Hudl 8, SportsRecruits 2), most of them Prep Hoops player pages ("attends <school> ...
+- **Clubs**: **13 clubs** (South Bay 4, East Bay 4, Peninsula 3, San Francisco 1, Marin 1) and the players' ties to
+  them, most of them from Prep Hoops player pages ("attends <school> ...
   and plays club basketball for <club>", the school linked to its team page in the right city). No public
   directory lists the boys' travel programs of any area, so no area was searched for every club: `SEARCHED_REGIONS`
   is empty and /clubs names none as searched. JV players' clubs are not listed.
@@ -2875,7 +2836,7 @@ rows stay out). **109 basketball rows at 23 schools** carry one (Mitty 17, Palo 
 Heart Prep 8, Aptos 8, Priory 7, Serra 6, Crystal Springs 6, Aragon 6, Lincoln 5, Leigh 4, Milpitas 3, Scotts
 Valley 3, Santa Clara 2, Branham 2, San Lorenzo Valley 2, and 1 each at MacDonald, Sobrato, Valley Christian, King's
 Academy, Woodside, Capuchino and Mills), 107 citing the player's Hudl profile and 2 an NCSA profile; they let in 107
-Hudl, 21 NCSA and 4 SportsRecruits profiles, 12 club ties and 3 commitments. **2 soccer rows** carry one, at Santa
+Hudl, 21 NCSA and 4 SportsRecruits profiles, club ties and 3 commitments. **2 soccer rows** carry one, at Santa
 Clara (a Hudl profile) and Sobrato (an NCSA profile). Every page let in this way was re-read at assembly.
 When MaxPreps corrects a row's grade to the one its conflict cites, the conflict is settled: the loader drops it, so the
 roster refresh that brings the corrected grade needs no hand edit.
@@ -2970,7 +2931,7 @@ recruiting page search for all four sports; DATA-SOURCES §1.15, last entry), ov
   or a page beyond the roster were weighed one by one and linked at medium where the rest agreed (each basis says
   what was weighed); the ones still left, and why, are in each `clubs.json`'s round note. **Owner decision,
   2026-12-12: an emptied club roster is carried forward** ("Club rosters in the other sports"), so the ties it made
-  stand. Three volleyball ties resting only on Fusion Volleyball's SportsRecruits player list were dropped at
+  stand. The volleyball ties resting only on Fusion Volleyball's SportsRecruits player list were dropped at
   assembly, because that list's class years run a year off the teams' age groups, and the Fusion ties already on
   file were kept as they were.
 - **Commitments: 4 new, 1 changed, all soccer.** Billie McCann (Hillsdale) to Louisville and Kenna Owen
@@ -3039,11 +3000,11 @@ and for any claimed Prep Hoops page to be linked.
   Oakland Soldiers Camo 16U (initials only). BallerTV's public API (`/api/ballertv_web/v1/autocomplete`,
   `event_team_profiles/<id>/roster`) gives the rosters of the events it streamed, names only: Hi-Top Hoops' Buzzer
   Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select; its other Soldiers teams of 15U to 17U are of
-  2021 and 2022 or list nobody. Both are `event` sources in `clubs.json`, each read twice. **15 new ties**: 13
+  2021 and 2022 or list nobody. Both are `event` sources in `clubs.json`, each read twice. **New ties**:
   high, an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas
   Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez,
   Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan,
-  Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio), and 2 medium (King's Academy JV's Victor
+  Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio), and medium (King's Academy JV's Victor
   Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster
   alone). Damian Arellano's tie is high (EHA's 17U Prospects roster names Mitty and the class of 2029); Daren
   Frei's and Colton Dirks' ties gain EHA's rosters and are now current. No 16U roster names anyone this build
@@ -3176,21 +3137,18 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   `sourceDate` null, since the page states neither a class year nor a date; confidence `medium` for a tie resting on
   that roster alone. **Status: a tie that a club roster read this season lists is `current` for 2026-27**, an ECNL
   or a GotSport roster (owner decision, 2026-11-25; until then a GotSport roster, which gives no date, left a tie
-  `unknown`, and 50 ties moved that day). `clubSlugs` in the kept file maps a league club to its `clubs.json` record and is kept by hand; a club
+  `unknown`, and those ties moved that day). `clubSlugs` in the kept file maps a league club to its `clubs.json` record and is kept by hand; a club
   with no entry is compared but never linked. `tests/club-rosters-file.test.ts` fails if a `league-roster` source, varsity
   or JV, cites a team page the kept copy does not have, or one whose roster no longer lists the player with that class
   year (on a GA team, with a class year the team's birth years admit), so re-check those ties after a refetch.
-- **Linked on 2026-11-22**, over the 32 varsity and the JV rosters posted that day: **96 ties cite a roster**, at
-  22 schools. 63 are new and rest on a roster alone; 32 are ties other pages had already made, which gain the
+- **Linked on 2026-11-22**, over the 32 varsity and the JV rosters posted that day: **ties cite a roster**, at
+  22 schools. Most are new and rest on a roster alone; the others are ties other pages had already made, which gain the
   roster and now read current for 2026-27 (Sally Burns's to Mustang Soccer in the East Bay among them); and
-  Delaney Kumer's (Carlmont) to Marin FC is new, resting on TopDrawerSoccer's UC Davis list with the roster. By
-  club: De Anza Force 17, Los Gatos United 16, MVLA 15, Bay Area Surf 11, Santa Clara Sporting and Stanford
-  Strikers 8 each, Burlingame 7, Palo Alto SC 6, Santa Cruz United 5, SF Elite, Mustang and Marin FC 1 each. A
+  Delaney Kumer's (Carlmont) to Marin FC is new, resting on TopDrawerSoccer's UC Davis list with the roster. A
   second script opened every cited team page in Chromium, pressed Roster and found each row as displayed.
-- **Linked on 2026-11-24**, over the Golden State conference's 57 teams: **38 more ties cite a roster** (134 in
-  all, at 23 schools). 33 are new and rest on a roster alone (MVLA 23, Bay Area Surf 6, De Anza Force 4, at 11
-  schools); 5 are ties other pages had already made, which gain the roster and now read current for 2026-27. The
-  same second script found all 40 cited rows on the 12 team pages' Roster dialogs. 3 JV rows pass the rule and are
+- **Linked on 2026-11-24**, over the Golden State conference's 57 teams: **more ties cite a roster**. Most
+  are new and rest on a roster alone; the others are ties other pages had already made, which gain the roster and now read current for 2026-27. The
+  same second script found every cited row on the 12 team pages' Roster dialogs. 3 JV rows pass the rule and are
   not listed, as before.
 - **Not linked on 2026-11-22.** 30 varsity and 11 JV rows with no grade yet whose name is on a roster (they link
   when MaxPreps posts the grade, if it agrees); 11 varsity rows whose class year disagrees with every roster row of
@@ -3220,10 +3178,10 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   **These rosters are far from full**: most list 0 to 5 players, as Rankings shows only players linked to the team on
   GotSport (Almaden's N1 G2008/09 lists 37, Sunnyvale's U19G Red 18, Milpitas' Magic 8); GA's younger teams are thin
   for the same reason. Birth years come from the team name, else the event's age group, a single birth year in NorCal
-  Premier (U16 is 2011), and the rows are compared in the birth-year tier. Linked: 6 new ties (Almaden FC 3, one of
-  them JV; Sunnyvale Alliance 2; FC Milpitas 1), medium with status unknown (current since the same day's owner decision, above), and 2 ties other pages made gain the
-  roster; with them, 3 ECNL matches at the PCAL schools added the same day (Salinas 2, Palma 1, to Bay Area Surf). A
-  separate run re-read all 17 cited rows. The larger clubs' teams were read next (below).
+  Premier (U16 is 2011), and the rows are compared in the birth-year tier. Linked: new ties (Almaden FC, one of
+  them JV; Sunnyvale Alliance; FC Milpitas), medium with status unknown (current since the same day's owner decision, above), and ties other pages made gain the
+  roster; with them, ECNL matches at the PCAL schools added the same day (Salinas and Palma, to Bay Area Surf). A
+  separate run re-read every cited row. The larger clubs' teams were read next (below).
 - **NorCal Premier, the larger clubs, read on 2026-11-25** the same way: MVLA (and MVLA San Jose, an alias in its
   record; MVLA East, an affiliated club in Turlock, is not mapped), De Anza Force ("Force" on GotSport: "De Anza
   Force" finds nothing on Rankings and "Force" alone fills the result cap with other clubs, so its teams were found by
@@ -3231,17 +3189,17 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   event teams: 3 not kept (two already kept under GA and ECNL RL, one single-year U14), 6 not found on Rankings (Palo
   Alto SC 2, Los Gatos United 1, Burlingame 1, Santa Cruz United 2); Santa Clara Sporting has no girls U14-U19 team in
   either event. **28 teams, 95 rows**, again mostly 0 to 5 per team (MVLA's N1 G2008/09 20, Los Gatos United's
-  U17/U18G Comp I 18, Palo Alto SC's 08/09G Blue 16, Force's G2009/10 Elite 11). Linked: 13 new ties (MVLA 6, De Anza
-  Force 4, Los Gatos United 2, Palo Alto SC 1, JV), medium with status unknown, and 5 ties other pages made gain the
-  roster; all 18 cited rows re-read. Not linked: 3 players a GA or NorCal roster alone had tied are now on a second
+  U17/U18G Comp I 18, Palo Alto SC's 08/09G Blue 16, Force's G2009/10 Elite 11). Linked: new ties (MVLA, De Anza
+  Force, Los Gatos United, and Palo Alto SC for a JV player), medium with status unknown, and ties other pages made gain the
+  roster; every cited row re-read. Not linked: 3 players a GA or NorCal roster alone had tied are now on a second
   club's roster too (Zoe Nesvacil, Kenna Smead, Raye Yokota: `several-clubs`). Rankings rosters are undated, so a
   player who changed clubs shows on both; their existing ties are kept as written, for a person to re-check.
 - **Alum Rock FC, read on 2026-11-25.** Violeta Murillo's NCSA page (Overfelt) names Alum Rock Futbol Club, which had
   no record; it now has one (`alum-rock-fc`, San Jose: the Alum Rock Youth Soccer League's competitive program, from
   alumrockfc.org and its GotSport club pages; GotSport club 18476 in `clubSlugs`). Its only girls U14-U19 team in
   either NorCal Premier event is the N1 League's G2008/09 Stingrays, as on the club's own girls team list; its
-  Rankings roster has **14 rows** (no Alum Rock girls team turned up on Rankings at U14 to U17). Linked: 2 Overfelt
-  players, Violeta Murillo (high, current: her NCSA page's 2026 lines and the roster, both read twice) and Nevaeh
+  Rankings roster has **14 rows** (no Alum Rock girls team turned up on Rankings at U14 to U17). Linked: the Overfelt
+  players Violeta Murillo (high, current: her NCSA page's 2026 lines and the roster, both read twice) and Nevaeh
   Corona (the roster alone: medium, status unknown).
 - **What a GA roster gives, and the birth-year tier.** A name and a position ("No Position Listed" throughout); no
   class year, jersey or date. So a GA roster is not known to be one season's: it reads like everyone the team has
@@ -3257,16 +3215,15 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   April 3, 2026 names "South Valley (Bakersfield, CA)"; this line said Morgan Hill until 2026-11-26, wrongly); Newark,
   Lamorinda, Sacramento United and Clovis Crossfire are
   based away from the schools. Their rows are compared but never linked.
-- **Linked on 2026-11-25.** *Girls Academy:* **29 ties cite a GA roster** (32 entries on 8 team pages, 14 schools):
-  22 new, resting on a roster alone (Almaden FC 16 and Silicon Valley SA 13 in all), and 7 ties other pages had
+- **Linked on 2026-11-25.** *Girls Academy:* **ties cite a GA roster** (8 team pages, 14 schools):
+  most new, resting on a roster alone (Almaden FC and Silicon Valley SA), the rest ties other pages had
   already made (Rylan Hickey's and Madison McDougall's to Almaden FC, Gianna Armanini's to Silicon Valley SA among
   them), which gain the roster and keep their status. San Francisco Glens' rows matched no tracked player. A separate
-  run opened the 8 cited pages in Chromium and found all 32 cited rows as displayed. Not linked: Tatum Hadfield (Valley
+  run opened the 8 cited pages in Chromium and found every cited row as displayed. Not linked: Tatum Hadfield (Valley
   Christian), on Newark's GA 10/11 only; 2 JV rows with no grade on Almaden's GA 09/10. *ECNL:* the MaxPreps refresh
-  of 2026-11-24/25 brought 9 more varsity rows the kept ECNL rosters match, at Pioneer and Notre Dame San Jose: 6 new
-  ties and 3 that gain the roster and now read current for 2026-27 (15 entries on 13 team pages; a separate run
-  pressed Roster on the 13 pages and found all 15 rows). In all, **172 varsity ties cite a league roster** (143 ECNL,
-  29 GA, at 25 schools).
+  of 2026-11-24/25 brought more varsity rows the kept ECNL rosters match, at Pioneer and Notre Dame San Jose: new
+  ties and ties that gain the roster and now read current for 2026-27 (13 team pages; a separate run
+  pressed Roster on the 13 pages and found every cited row).
 - **Girls Academy on Hudl, 2026-11-26.** Rebecca Guting (Los Altos) is on Almaden FC's U17 GA (09/10) team, which
   her Hudl profile shows and no kept roster did: GotSport Rankings' GA 09/10 page lists everyone the team has carried and
   not her. A club that keeps its teams on Hudl has a roster there for the season ("2026-2027"), most rows with a class
@@ -3282,10 +3239,10 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   GotSport roster of the same team stays in the file with `supersededBy` and is no longer compared; a tie still
   citing it may not be current (`tests/club-rosters-file.test.ts`). The tie's `clubTeam` keeps the GotSport page's name of
   the same team ("GA 09/10"), which gives its birth years, as Hudl's age group does not (a club page prints "GA
-  G2009/10"). **Linked:** 23 Almaden ties gain the Hudl roster and read current for 2026-27 (17 citing a GotSport GA
+  G2009/10"). **Linked:** Almaden ties gain the Hudl roster and read current for 2026-27 (those citing a GotSport GA
   roster now cite Hudl's instead; Rebecca Guting, Kristen Honer, the Benak sisters, Hayden Casey, Aashi Ahuja and
-  Lilly Jones gain a roster for the first time), 10 of them also cite the club's N1 G2008/09, G2011/12 or G2012/13
-  roster, re-read in Chromium; 6 ties are new, medium (Caliana Nelson, Los Gatos; Daniela Jimenez, Santa Clara;
+  Lilly Jones gain a roster for the first time), some of them also cite the club's N1 G2008/09, G2011/12 or G2012/13
+  roster, re-read in Chromium; new ties, medium (Caliana Nelson, Los Gatos; Daniela Jimenez, Santa Clara;
   Maya Barajas, Silver Creek; Grace Wagner, Menlo-Atherton; Ella Uribe, Salinas; and Alys Myers, Leland JV). Jasmine
   Vemuri (Notre Dame San Jose, class of 2027) is on U17 as the class of 2028: tied as before, the source marked
   `classYearDiffers`. Joslyn Barajas (Silver Creek), on GotSport's GA 08/09 but on none of the club's Hudl rosters and
@@ -3305,23 +3262,23 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   rows) and Hudl's U15G Black (15 rows, read from the API and again as displayed), which supersedes the Fall League's
   GotSport roster of the team (3 rows); the U14 teams are left out (a single-year U14 is born 2013, the class of 2031
   or later), as are 2010G Red, 2012G White and U19G Academy OLD, in neither event this season, each listing no player.
-  `clubSlugs` maps `gotsport-13069` and `hudl-180759` to `ov-toros-fc`. **Linked:** 8 new ties, medium, current for
+  `clubSlugs` maps `gotsport-13069` and `hudl-180759` to `ov-toros-fc`. **Linked:** new ties, medium, current for
   2026-27: Samantha Childers and Marea Hayes (Sobrato) and Kayden and Addison Paradiso (Valley Christian) on the N1
   rosters, and Xienna De La Torre, Alleah Guy, Yifan He and Olivia Webber (Sobrato JV) on U15G Black. Not linked:
   Brianna Paredes (Sobrato JV, grade 10), whom Hudl lists as the class of 2030, one year off with a common name.
 - **JV ties, from 2026-11-25.** A JV player's ties (`clubs.json` memberships since 2026-11-26, served as `jvAffiliations`) join the school's MaxPreps
   JV roster (`data/soccer/jv-rosters.json`): every soccer JV player is on that list rather than on a JV row of the
   varsity roster, so the loader now joins a JV tie to a JV-list row whose player is not on the varsity roster
-  (`withJvListRows` in `lib/players/clubs.ts`). `compare-club-rosters` reads a JV row's ties from there. **4 JV ties
+  (`withJvListRows` in `lib/players/clubs.ts`). `compare-club-rosters` reads a JV row's ties from there. **JV ties
   cite a roster**: Samantha Erickson and Taylor Laughter (Branham) and Isabel Ramirez-Ortega (Pioneer) to De Anza
-  Force, Lelie Vatton Raclot (Willow Glen) to Bay Area Surf, medium, current for 2026-27 (5 entries on 3 team pages,
+  Force, Lelie Vatton Raclot (Willow Glen) to Bay Area Surf, medium, current for 2026-27 (3 team pages,
   each found again on its Roster dialog). JV ties are shown in every sport since 2026-11-25: a club line on the team
   page's JV roster (found by name, as the JV profiles are), the club page's player list and counts ("JV" leads the
   row's facts; the pages then say they name players from the "varsity rosters and JV lists"), and /recruiting. Of the
-  JV rows, only the 4 tied players' pages were searched (below); the JV rows with no grade whose name is on a roster
+  JV rows, only the tied players' pages were searched (below); the JV rows with no grade whose name is on a roster
   linked on 2026-11-25 under the loosened rule (below).
-- **Profiles of the tied players, 2026-11-25.** The 57 players with a club tie and no linked recruiting page (53
-  varsity, 4 JV; most resting on a league roster alone) were looked for again with §1.15's methods. SportsRecruits:
+- **Profiles of the tied players, 2026-11-25.** The players with a club tie and no linked recruiting page (varsity
+  and JV; most resting on a league roster alone) were looked for again with §1.15's methods. SportsRecruits:
   323 addresses (the bare slug, hyphen and multi-word variants, suffixes 2 on), 36 live soccer pages read through the
   page's own JSON call; one passes, Sonia Garcia's (Notre Dame San Jose, class of 2028), read three more times and
   linked, and it lists De Anza Force, so her roster-only tie to the club is now high confidence. The rest state
@@ -3334,34 +3291,34 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   tied to De Anza Force although her Hudl profile lists the club's "Force (CA) ECNL G2011/12" team, with its game
   recaps of October 2026: JV players' Hudl profiles (`jv-profiles.json`) had never been read for club entries, and
   the league rosters list her with no class year. All 187 soccer Hudl profiles linked in the overlay and the JV file
-  were read again for club entries: every club entry on a varsity player's profile is tied already; two JV players'
+  were read again for club entries: every club entry on a varsity player's profile is tied already; JV players'
   are new, Noa Goldberg's and Mari Madalen Jan's (Mountain View, both on that De Anza Force team), now **high**
   confidence ties citing the Hudl entry and the ECNL rosters. The league-roster rule was then loosened (above) for
-  rows with no grade, and every match it now makes is cited: **48 ties change**, 42 new (41 by the rule, medium,
+  rows with no grade, and every match it now makes is cited: **ties change**: new ones (by the rule, medium,
   current for 2026-27 on an ECNL roster; Charlotte Markovic's to Almaden FC on its GA 09/10 and N1 G2008/09 GotSport
-  rosters, both re-read in Chromium) and 6 that gain a roster and read current (Kinsley Ozawa, Los Gatos, to MVLA;
+  rosters, both re-read in Chromium) and ones that gain a roster and read current (Kinsley Ozawa, Los Gatos, to MVLA;
   Emily Sugimura, Cupertino, to Los Gatos United, on two of its NorCal Premier Fall League rosters, re-read in
   Chromium, her own NCSA page giving the class year; Claire Chen, Saratoga, to Bay Area Surf; Ava
   Porter, Saratoga, to De Anza Force; Harper Satterlee, Half Moon Bay, to Los Gatos United; Mari Madalen Jan, above).
-  Where each new tie's class year came from: the roster's own, 36; the player's linked page, 5. **Los Gatos** gains 20 (13 varsity, 7 JV; 14 of its 18 varsity
-  players were then tied, 16 with the owner's two below), and Cupertino, Saratoga, Gunn, Leland, Pacific Collegiate (JV), Mountain View (JV),
-  Milpitas (JV), Independence and KIPP San Jose the rest. Second reader: `fetch-club-rosters` read all 256 ECNL teams
+  Each new tie's class year came from the roster's own or the player's linked page. Most are at **Los Gatos** (varsity
+  and JV), the rest at Cupertino, Saratoga, Gunn, Leland, Pacific Collegiate (JV), Mountain View (JV),
+  Milpitas (JV), Independence and KIPP San Jose. Second reader: `fetch-club-rosters` read all 256 ECNL teams
   afresh the same day (identical to the kept copy's rows), and every cited ECNL row was found in it with the class
-  year, position and label quoted. Four rows with no grade whose ECNL rows give no class year are linked outside the
+  year, position and label quoted. Rows with no grade whose ECNL rows give no class year are linked outside the
   rule, on the owner's decision (the name, the one club and its location; medium, current): Riva Malhotra (Gunn),
   Elizabeth Leitch and Rylann Duebelbeis (Los Gatos) to Bay Area Surf, and Shea Murphy (Leland JV) to De Anza Force
   (her name is also on Almaden FC's GA 09/10, which is not linked). Still not linked: 7 with no grade and no
   linked page's class year on a GotSport roster (which gives birth years only), 20 whose class year disagrees with
   the roster's, and 13 graded rows whose ECNL rows give no class year.
 - **Class years one off, 2026-11-25 (owner decision).** Of the 20 graded rows whose class year disagrees with every
-  ECNL row of the name, 11 are tied anyway: each league-roster source is marked `classYearDiffers`
+  ECNL row of the name, some are tied anyway: each league-roster source is marked `classYearDiffers`
   (`lib/players/clubs-schema.ts`), which `lib/players/roster-join.ts` accepts for that source only and only one year
   off the grade's class year (a club's class year is often entered by the family, or the player plays up or down).
-  3 ties other pages already made gain the roster and read current (Maya Coriell to De Anza Force, Valyn Rubina to
-  MVLA, Taylor Skovmand to Los Gatos United); 8 are new, medium: 5 whose own linked NCSA or Hudl page confirms the
+  Ties other pages already made gain the roster and read current (Maya Coriell to De Anza Force, Valyn Rubina to
+  MVLA, Taylor Skovmand to Los Gatos United); the others are new, medium: some whose own linked NCSA or Hudl page confirms the
   grade's class year (Elise Shafie and Ciara Riciputi to MVLA, Isabella Huston to Los Gatos United, Roya Jamasbi to
-  Burlingame, Eliza Dennebaum to Stanford Strikers) and 3 with no other page and an uncommon name (Ariella Edens to
-  Santa Clara Sporting, Maya Onalfo to De Anza Force, Milla Chow to MVLA). A twelfth, on the owner's asking for a
+  Burlingame, Eliza Dennebaum to Stanford Strikers), some with no other page and an uncommon name (Ariella Edens to
+  Santa Clara Sporting, Maya Onalfo to De Anza Force, Milla Chow to MVLA). Another, on the owner's asking for a
   judgment: Grace Badawi (Menlo-Atherton) to Stanford Strikers, whose G2009/10 team also lists an Ella Badawi:
   Menlo-Atherton's senior has that name and is tied to the club already (no page says the two are related); the
   club is beside the school, and her grade's class of 2029 fits a 2009/10 birth-year team where the roster's 2030
@@ -3370,7 +3327,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   another Sofia Nguyen, in Fountain Valley), Jiselle Perez and Marissa Garcia (two years
   off; Garcia's own page ties her to Santa Cruz United), Sophia Hernandez and Emily Garcia (clubs with no record),
   Sofia Gonzalez (common name; her Hudl page disagrees too) and Summit Shasta's Scarlett Martinez (the rows are
-  Mitty's player of that name). `compare-club-rosters` still lists the 11 as `class-year-differs`.
+  Mitty's player of that name). `compare-club-rosters` still lists those tied as `class-year-differs`.
 - **A nickname on the school roster, 2026-11-28 (owner's word).** Palma's Gigi Richert is the Giuliana Richert of
   Santa Cruz United FC's ECNL RL G2010/11 roster (class year 2029, which agrees with her grade); rule 1 asks for the
   same name, so the rule never matched her. The tie (current, medium) cites the roster with `rosterName` on the
@@ -3387,11 +3344,11 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   letters or more: Viviana, Vivianna; Garren, Gerren; never two names a consonant apart, Rylan and Dylan). The rule
   was run with each row's first name in those forms; every match was checked (the registry's names for the person,
   a basketball player's own Passport record, a second page where one was found) and every cited row re-read live.
-  Tied: soccer 7 new and 1 roster added (Kat Smith, Bella Hernandez, Viviana Pena, Citlaly Gerardo Hernandez, Juliana
+  Tied: soccer, new ties and a roster added (Kat Smith, Bella Hernandez, Viviana Pena, Citlaly Gerardo Hernandez, Juliana
   De Leon, Stella Kougiouris and Garren Hardy, the last two one class year off; Frankie Shannon's Burlingame SC tie);
-  basketball 9 (Ani Menon, Ben Camhi, Ranvi Sinha, Tim Ofa, Nick Gklaros-Stavropoulos, Grant Coblin, Ben Wu, and Max
-  Grudin to Lakeshow and DM's Mavericks); volleyball 9 new and 10 rosters added to ties other pages had made; field
-  hockey 1 roster added (Beatrix Hom). Left out: Eli Hernandez (Live Oak JV basketball; his Passport record names
+  basketball (Ani Menon, Ben Camhi, Ranvi Sinha, Tim Ofa, Nick Gklaros-Stavropoulos, Grant Coblin, Ben Wu, and Max
+  Grudin to Lakeshow and DM's Mavericks); volleyball, new ties and rosters added to ties other pages had made; field
+  hockey, a roster added (Beatrix Hom). Left out: Eli Hernandez (Live Oak JV basketball; his Passport record names
   Ann Sobrato), Mia Wang and Izabella Martinez (volleyball; common names with nothing else behind them), and pairs that
   are two names (Emily and Emma Garcia, Olivia and Alicia Chen). Each sport's `clubs.json` notes list them.
 - **Other forms of a name, in the script, 2026-12-03 (the owner's question and request).** Menlo's Addi Bruni was not
@@ -3399,7 +3356,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   `compare-club-rosters` never showed her, and the 2026-11-28 pass over other forms was run by hand, before MaxPreps
   had posted Menlo's roster (2026-12-02). The comparison now makes that pass itself (the rule, above). It listed 18
   soccer rows; each was checked and every cited roster read again live that day (AthleteOne's team data, Hudl and
-  GotSport Rankings as displayed in Chromium). **Tied, 14**, each `league-roster` source naming the roster's spelling
+  GotSport Rankings as displayed in Chromium). **Tied**, each `league-roster` source naming the roster's spelling
   as `rosterName`, medium and current unless said: Addi Bruni (Addison; **high**, her PrepSoccer page names Menlo
   School and the club), Bella Porten (Isabella; Stanford Strikers) and Camilia Rivas (Camelia; Bay Area Surf) at
   Menlo; Kalliana Flora (Santa Clara; Pleasanton RAGE's "Kalliana “Kalli” Flora"); Ellie Torres-Guiang (Lynbrook;
@@ -3413,20 +3370,20 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   else behind it), Emily Bartolo Santos (Half Moon Bay JV; Bay Area Surf's Emmily Santos is another player, whose
   claimed PrepSoccer page names El Cerrito and the class of 2029), and two pairs that are two names (Grace Wagner
   and Grace Walker, Emily Cheng and Emily Zheng); `compare-club-rosters` still lists the four. The other sports'
-  lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, three of them ties another page made that would
+  lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, some of them ties another page made that would
   gain the roster) were not gone through in this round. `clubs.json`'s notes have each.
 - **Other forms of a name, the other sports, 2026-12-06 (the owner asked, after volleyball's).** Each sport's list
   of rows matched only under another form of the name was gone through, every roster read again live.
-  **Basketball, 13: 11 tied**, each player's own Passport record read (a middle name or initial the whole
+  **Basketball: tied**, each player's own Passport record read (a middle name or initial the whole
   difference for Josh Williams, Ian Lee, Jayden Berania, Elijah Lim, Noah Harris, Andrew Su and Julian Martinez;
   MaxPreps' middle initial for Dominic P. Pedrano and Daniel S. Saldana, high, their records naming Rancho San
-  Juan; Eli Ali as Elijah; Darius Festejo Rivera as Darius Rivera), six of them on a team other players of the
+  Juan; Eli Ali as Elijah; Darius Festejo Rivera as Darius Rivera), several of them on a team other players of the
   school are tied to; **2 ruled out** in `notSame` (Live Oak's JV Eli Hernandez, whose namesake's record names Ann
-  Sobrato; Nueva's JV Ian Hong and an Ian Wong, two surnames). **Field hockey, 3: 1 tied** (St. Ignatius' JV
+  Sobrato; Nueva's JV Ian Hong and an Ian Wong, two surnames). **Field hockey: tied** (St. Ignatius' JV
   Josephine Connolly, SF Hawks' "Josie"); the other two (Samantha Ippolito, Abigail Karlander) were ties that cite
   the player's own page in RUSH's directory, which the comparison now counts as citing the roster (a page beneath
-  the roster's page; ten more RUSH ties under the players' own names went from `tie-without-roster` to linked with
-  them). **Soccer, 4: 1 tied** (Scotts Valley's Jessi Dunn, the Jessica Dunn of Valley United's N1 G2008 White,
+  the roster's page; more RUSH ties under the players' own names went from `tie-without-roster` to linked with
+  them). **Soccer: tied** (Scotts Valley's Jessi Dunn, the Jessica Dunn of Valley United's N1 G2008 White,
   the name MaxPreps gives her too); **2 ruled out** in `notSame` (Half Moon Bay's JV Emily Bartolo Santos and Bay
   Area Surf's Emmily Santos, an El Cerrito player; San Mateo's Emily Cheng and MVLA's Emily Zheng, two surnames
   and two class years); Nueva's Ellie Kim (Burlingame SC's Eleanor Kim) stays left out, a common name with
@@ -3434,18 +3391,18 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   hockey 10 that day, most of them rosters posted since the last pass) is not part of this round.
 - **Matches under the players' own names, 2026-12-06 (the owner asked for them the same day).** Each sport's list
   of uncited matches was gone through under the rules above, every cited roster read again live.
-  **Soccer, 69 rows (66 players): 63 tied** (64 ties; 39 on an ECNL or ECNL RL roster, 24 on GotSport Rankings
-  rosters on birth years, 1 on Hudl), current for 2026-27, at Hillsdale (12), Woodside (12), Sacred Heart Cathedral
-  (11), Presentation (8), Terra Nova (8), Scotts Valley (5) and five more schools. All medium but Sacred Heart
+  **Soccer: tied** on ECNL and ECNL RL rosters, GotSport Rankings rosters on birth years, and Hudl, current for
+  2026-27, at Hillsdale, Woodside, Sacred Heart Cathedral, Presentation, Terra Nova, Scotts Valley and five more
+  schools. All medium but Sacred Heart
   Cathedral's Francesca Johnson (Bay Area Surf), a common name at a club far from the school, who is high on the
   school's own article naming her, her class and the club (it reports her commitment to Duke, added to
   `data/commitments.json` the same day at the owner's request: high, `asOf` 2025-08-30 from her claimed PrepSoccer
   page, SoccerWire's page agreeing; Duke's record is new, Division I and ACC from NCAA.com's school page and the
   ACC's standings, goduke.com answering HTTP 403). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
   2026-27 rosters) and to San Mateo County FC (past: its undated GotSport rosters). Left out as before: Taylor
-  Williams, Alexia Ramirez and Johanna Hernandez. **Basketball, 34: 33 tied**, each player's own Passport record
-  and team history read: 13 high (the record names the school, rule (a)), 17 medium on a hometown (rule (b)) and
-  3 medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
+  Williams, Alexia Ramirez and Johanna Hernandez. **Basketball: tied**, each player's own Passport record
+  and team history read: high where the record names the school (rule (a)), medium on a hometown (rule (b)), and
+  medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
   school and no hometown). **Left: Salinas' JV Brandon Medrano.** The roster's player is Soledad's (tied
   2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class is on Salinas'
   JV: one player who changed schools, or two, and no page read says which. A further search the same day (the
@@ -3456,34 +3413,34 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   Hudl page and Passport record still end at Soledad, and no page names both schools or gives the Salinas row a
   height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
   `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
-  **Field hockey, 10: 4 tied** (St.
-  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
-  ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
+  **Field hockey: tied** (St.
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); ties
+  another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
   Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
   every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
   live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
   all were read a second time, with no difference. The 33 pages that say the player has claimed them are linked as
   profiles ("Girls soccer and boys basketball: recruiting", above). Club ties: Kaya Schaefer (Leigh) to Los Gatos
-  United (high; listed, the page last modified in May 2025, her Almaden FC tie current on its roster), and eight ties
+  United (high; listed, the page last modified in May 2025, her Almaden FC tie current on its roster), and ties
   made from a league roster alone gain the page, which names the school, and are now **high**: Ava Perez (Leigh),
   Ella Vuong (Burlingame), Everleigh Porter (Menlo), Fiona Alston (Crystal Springs), Jasmine Vemuri (Notre Dame San
   Jose), Joscelyn Santa Cruz (Independence), Megan Tran (Piedmont Hills) and, on JV, Lelie Vatton Raclot (Willow
   Glen). Not used: a page whose school link leads to a namesake (Valley Christian in Cerritos, Mountain View in El
   Monte, Los Altos in Hacienda Heights, Piedmont for Piedmont Hills) or to another school than the row's, and the 68
-  pages read that name no school. `clubs.json` then holds 563 memberships.
+  pages read that name no school.
 - **Volleyball: distinctive names one class year off, 2026-11-28 (owner decision).** Of the 35 rows
   `compare-club-rosters:volleyball` left only for a class year one off, the owner asked for the distinctive names. 18
   were looked at; with the class year moved by one each passes the rest of the rule, every one a player a year younger
-  than her team's age group (playing up). Tied: 10 new (Kathryn Gee, Tayla Yip, Anna Scaria, Yulissa Ting, Lily
-  Jensen-Pelletier, Saanvi Bharadwaj, Madyson Huynh; on JV Veida Huang, Janielle Fan and Annabelle Burk), and 7 ties
+  than her team's age group (playing up). Tied: new (Kathryn Gee, Tayla Yip, Anna Scaria, Yulissa Ting, Lily
+  Jensen-Pelletier, Saanvi Bharadwaj, Madyson Huynh; on JV Veida Huang, Janielle Fan and Annabelle Burk), and ties
   other pages had made gain the roster (Jessica Jacobson, Rucha Patil, Chayse Courtney, Kepafingo and Delfina
   Haungatau-Rios, Elle Chang, Amani Lee-Seyon). Left out: common names (Corrine Li, Natalie Baker, Yuna Kim and the
   like) and clubs with no record. `compare-club-rosters` still lists them as `class-year-differs`.
-- **Volleyball: a 2025-26 league roster makes a tie current, 2026-11-28 (owner decision, after review).** The 16 ties
+- **Volleyball: a 2025-26 league roster makes a tie current, 2026-11-28 (owner decision, after review).** The ties
   that cite a 2026 Power League roster (the 2025-26 club season) but read unknown or past from their other pages were
-  set by that roster: 14 now read current for 2025-26, showing the roster's team, and two read past for 2025-26,
-  because a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties). Same review:
+  set by that roster: they now read current for 2025-26, showing the roster's team, or past for 2025-26
+  where a 2026-27 tie at another club is current (Brooklyn Gipson's and Abby Cardenas' Vision ties). Same review:
   `isAnotherFormOf` compares a surname whole, so two hyphenated surnames sharing a last part never match, and a
   middle name is the one difference allowed.
 - **MaxPreps a year behind, or ahead, 2026-11-28 (owner's request).** Where a club roster's class is one year off
@@ -3501,8 +3458,8 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   tie would follow. Basketball, 7 records: Evolve Performance (Oakland), Flight Academy Basketball (Daly City), SDS
   Unlimited (Fremont), Ronin (San Jose), F.O.A (Salinas) and East Bay Athletics (Oakland), from their Passport program
   records (no site of their own found; owner decision 2026-11-27), and Top Flight Elite Basketball (Campbell) from
-  its own site. Each player's own Passport record was read first: 7 ties, Hagios Jerome (Bellarmine) and Kabir Bhatia
-  (Harker) high, their records naming the school, the other five medium on a hometown. No record: Team Just Respect
+  its own site. Each player's own Passport record was read first: Hagios Jerome (Bellarmine) and Kabir Bhatia
+  (Harker) are tied high, their records naming the school, the others medium on a hometown. No record: Team Just Respect
   (its one match, Cupertino's Michael Wong, is a Dougherty Valley player), King Academy (a school), 209 BALLERZ and
   Sacramento Fury (away from the schools), the six note 7 lists; in volleyball, UVAC, White Stone, SBND Elite, Lakas,
   Bay Area Eagles and Apex (no site of their own found, again on 2026-11-28 for the first two; all six have a record
@@ -3521,13 +3478,13 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   page data is the same on all three rows), and rule 4 left every name two clubs list at its class year. Rule 4 now
   takes the one club another page ties the row to (above): her Bay Area Surf tie cites the roster, reads current for
   2026-27 and names the team; MVLA is not linked. Every row left out was then gone over again, and the 13 rows whose
-  ECNL rows give no class year were the other gap: compared on their teams' birth years (above), 12 match, each at
-  one club, 11 of them new (every row they rest on re-read from the live team pages the same day, none with a class
-  year yet) and Noa Goldberg's tied already.
-  **11 new ties**, medium, current for 2026-27, resting on the roster alone: Bay Area Surf 7 (Donya Majid-Olsen and
+  ECNL rows give no class year were the other gap: compared on their teams' birth years (above), most match, each at
+  one club, all new (every row they rest on re-read from the live team pages the same day, none with a class
+  year yet) but Noa Goldberg's, tied already.
+  **New ties**, medium, current for 2026-27, resting on the roster alone: Bay Area Surf (Donya Majid-Olsen and
   Aelyn Patague, Milpitas; Jalisse Padilla, Wilcox; Clara Cohen, Willow Glen; Madison Tran, Evergreen Valley; Emily
-  Sanchez, Notre Dame San Jose; Kate Santos, Palma), Palo Alto SC 2 (Elena Chai, Mountain View; Naomi Grant,
-  Menlo-Atherton), Santa Cruz United 1 (Lani Gilbert, Soquel) and De Anza Force 1, JV (Reagan Connors, Willow Glen).
+  Sanchez, Notre Dame San Jose; Kate Santos, Palma), Palo Alto SC (Elena Chai, Mountain View; Naomi Grant,
+  Menlo-Atherton), Santa Cruz United (Lani Gilbert, Soquel) and De Anza Force, JV (Reagan Connors, Willow Glen).
   Noa Goldberg's and Marissa Garcia's ties, made outside the rule, now pass it (Garcia's MVLA row says class of 2029;
   her Santa Cruz United row, with none, is on a 2008/09 team). Symphony Ceballos (Terra Nova JV, class
   of 2030) is on two Burlingame teams born 2008/09 and 2009/10, which do not admit her class, and is not linked.
@@ -3541,7 +3498,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   2017, over 30 boys and girls teams U7-U18 in the ECNL, NorCal NPL and NorCal Premier leagues), written from the
   club's own site (ecfcsalinas.com, the owner's pointer), the first club record in Monterey County (the county was
   not swept for clubs, so /clubs still claims only San Francisco, the Peninsula and the South Bay), and club 4063 is
-  in `clubSlugs`. **5 new ties**, medium, current for 2026-27, each row re-read from the team page's own data: Lucia
+  in `clubSlugs`. **New ties**, medium, current for 2026-27, each row re-read from the team page's own data: Lucia
   Mariscal (Salinas), Izabella Mandujano (Gonzales), Myah De Leon (Soledad), Kathryn Dill (Palma) and Annalyse
   Bottazzo (Notre Dame San Jose). Not tied: Emily Garcia (Rancho San Juan; the roster's class year is one off and the
   name is common) and Kaylee Hernandez (a name at two schools). El Camino's two ECNL RL teams are its only teams in the
@@ -3562,7 +3519,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   page loads and again as displayed in Chromium): G2008/09 25 rows, G2009/10 9 and G2010/11 4, 38 in all (three
   players are on all three, one on two). The record (`monterey-surf-soccer-club`, Central Coast) is written from the
   club's own site, the second club record in Monterey County (still not swept for clubs), and `clubSlugs` maps
-  `gotsport-13007` and `4178` to it. **Linked:** 7 new ties under the rule's birth-year tier, medium, current for
+  `gotsport-13007` and `4178` to it. **Linked:** new ties under the rule's birth-year tier, medium, current for
   2026-27, each resting on the roster alone: Bailey Portillo, Samantha Torres and Xochitl Tovar (Salinas), Sherlyn
   Farfan, Giovanna Rodriguez and Jenssy Torres (Rancho San Juan) and Amaya Eubanks (North Monterey County), all on
   the G2008/09 roster but Giovanna Rodriguez (G2009/10); Jenssy Torres is on all three and is named on the G2009/10,
@@ -3603,13 +3560,13 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
     own GotSport club, so it has its own record and is not mapped to the San Francisco Seals. No record for East San
     Jose FC, Central Coast FC (Watsonville), San Juan Bautista SC, Real Salinas or Lobitos: no roster row and no usable
     site.
-  - *Linked:* **13 new ties** under the rule's birth-year tier, medium, current for 2026-27, each on the roster alone.
-    Varsity (10): Taylor Ramirez and Nathalie Sanchez (Salinas) to El Camino FC Salinas; Mia Barton and Milana Flores
+  - *Linked:* **New ties** under the rule's birth-year tier, medium, current for 2026-27, each on the roster alone.
+    Varsity: Taylor Ramirez and Nathalie Sanchez (Salinas) to El Camino FC Salinas; Mia Barton and Milana Flores
     (Soquel) and Ava Coniglio (Palma) to SVSLV (Valley United); Makayla George (Mercy Burlingame) and Camille
     Fox-Lucero (Capuchino) to San Bruno Lowen; Alisa Erbay (Saratoga; no grade, class of 2027 from her own linked page)
     to Allstars SC; Sophia Espinoza (Silver Creek) to Silicon Valley Eagles; Jazmine Carballido (Overfelt) to North
-    Valley YSL. JV (3): Aaliyah Ortega (Branham) and Olivia Herrera (Willow Glen) to Central Valley San Jose; Mikaela
-    Donnelly (Terra Nova) to Pacifica United. Two El Camino ties gain its N1 G2008/09 roster: Lucia Mariscal
+    Valley YSL. JV: Aaliyah Ortega (Branham) and Olivia Herrera (Willow Glen) to Central Valley San Jose; Mikaela
+    Donnelly (Terra Nova) to Pacifica United. El Camino ties gain its N1 G2008/09 roster: Lucia Mariscal
     (Salinas), and Lauren Crowell (Sobrato), set to earlier the same day because no 2026-27 roster listed her; one
     does, so her tie reads **current** again, for the owner to confirm (the page is undated). Not linked: Kaylee
     Hernandez (a name at two schools); Eva Erbay (Saratoga) and Kaia Stinson (Pacific Collegiate JV), rows with no
@@ -3641,7 +3598,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
 - **The Mitty drift, 2026-11-25.** MaxPreps' Mitty roster of 2026-11-24 no longer lists Zuri Brandt (#20, grade 12) or
   Scarlett Martinez (#4, grade 11): 26 players on 2026-11-21, 24 on 2026-11-24, nobody else added, dropped or
   respelled, so no id was reissued. Hudl's 2026 Mitty varsity roster still lists both. The owner decided: Brandt's
-  records are removed (3 club ties, her commitment to Washington with Washington's college record, and her overlay
+  records are removed (her club ties, her commitment to Washington with Washington's college record, and her overlay
   entry with its NCSA, SportsRecruits and Hudl profiles; git history keeps them), and Martinez's are kept (her tie to
   De Anza Force and her overlay entry), left out as roster drift while MaxPreps does not list her and shown again if
   it lists her again. `pnpm roster-drift` reports those 2 records; with `--base origin/main` none is this change's.
@@ -3693,9 +3650,8 @@ current, stored in the copy and shown apart ("nothing to do"); and the current t
 carried roster and since when the source stopped listing it, so a person knows they rest on that decision and not on
 today's source. Only the first section opens the issue or keeps it open. A citation of a club season the copy does not
 keep (a `sourceDate` such as "2023-24" behind a past tie) is not checked; a `sourceDate` of any other form is. It reads
-and reports only. On the committed copy of 2026-12-12 it checks 509 citations (505 by current ties, 4 by past ones) and
-finds none not backed; two current ties rest on a carried roster, both Morgan Hill's on `MORGAN HILL 15 BLACK` (emptied
-since 2026-12-12, last listed 2026-11-27).
+and reports only. On the committed copy of 2026-12-12 it finds no citation not backed; Morgan Hill's current ties on
+`MORGAN HILL 15 BLACK` rest on a carried roster (emptied since 2026-12-12, last listed 2026-11-27).
 
 **An emptied roster is carried forward (owner decision, 2026-12-12).** Clubs empty their team rosters between
 seasons, so every fetch above (and soccer's) keeps what it knew: a team of a league the fetch reads that an earlier
@@ -3724,8 +3680,8 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   West 18 HP-1, Tropical Touch's 18s and others, and 2 more under another form of the name). Any team also admits a
   player playing up on it, up to two classes younger than its age group's youngest (`classesOfDivision`, the window
   club people are read by), never an older one (owner's decision, 2026-12-14, after Washington's Samira Zamora
-  Espinoza, the class of 2028 on SF Tremors' 2025-26 17s, was reported as a class year that differs: 36 more rows
-  matched; with 8 earlier matches, 39 were tied that day, and 5 whose 2027-league rosters were empty when re-read are
+  Espinoza, the class of 2028 on SF Tremors' 2025-26 17s, was reported as a class year that differs: more rows
+  matched and were tied that day, but those whose 2027-league rosters were empty when re-read are
   left until they post again). Where both leagues list a player at different clubs, the 2027 league's club is the one compared
   (`clubSeason`). 63 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
   NCVC (Grass Valley) is not Morgan Hill's North Coast. AES (Advanced Event Systems), which also holds NorCal teams'
@@ -3766,9 +3722,9 @@ Walczak's and Skye Hunter's Morgan Hill ties).
 roster, a `club-site` or `sportsrecruits` source for a field hockey club's page) and says in its basis that the
 comparison found it; every cited roster was read again live before it was written.
 
-- **Girls volleyball: 406 ties cite a TM2Sign roster.** 237 are new and rest on a roster alone (medium, current for
+- **Girls volleyball: ties cite a TM2Sign roster.** Most are new and rest on a roster alone (medium, current for
   the club season the roster is for), varsity and, for the first time in the volleyball build, JV (a JV row's tie is
-  served on its JV row, as in the other builds); 169 are ties other pages had made, which gain the roster and read
+  served on its JV row, as in the other builds); the others are ties other pages had made, which gain the roster and read
   current. Not linked: three names on two clubs' rosters (Milpitas' Ellie Chu, Sobrato's Madison Miller, Notre Dame
   San Jose's Kitana Manalo), 22 matches at clubs away from the schools (City Beach in Fremont, Absolute in San Rafael,
   Union Volleyball Academy), and what the rule leaves (a name at two schools, no grade, a class the age group does
@@ -3777,8 +3733,8 @@ comparison found it; every cited roster was read again live before it was writte
   schools, in every sport that keeps club rosters** (`LOCAL_REGIONS` now holds the East Bay and Marin too; field
   hockey's own rule, the school's half of the state, was wider already). The geography is wide on purpose: City
   Beach and Union Volleyball Academy, both in Fremont, draw South Bay players, and Absolute (San Rafael) the San
-  Francisco and Peninsula schools'. In volleyball that linked 14 more (City Beach 9, UVA 2, Absolute 3) and gave 4
-  City Beach and 4 Absolute ties their roster; in soccer, Tanisha Rameshkumar (Valley Christian) to Pleasanton Rage,
+  Francisco and Peninsula schools'. In volleyball that linked more (City Beach, UVA, Absolute) and gave
+  City Beach and Absolute ties their roster; in soccer, Tanisha Rameshkumar (Valley Christian) to Pleasanton Rage,
   and Alina Decker (Menlo-Atherton) to Stanford Strikers; in basketball, Noah Kirsch-Lopez and Huck Lemmer (St.
   Ignatius, both with a San Francisco hometown on their own Passport records) to Lakeshow. Basketball's hometown test
   (a player's own Passport record that names no school) was widened to the same area the same day: a hometown
@@ -3823,7 +3779,7 @@ comparison found it; every cited roster was read again live before it was writte
   hockey records are one by a `sameAs` entry (as Daisy Regalado's). Left out, as nicknames, two people, or the other
   source's slip: Seaman/Seamane, Liliandra/Lilandra, Kaila/Kalia Scott, Kallida/Killada, Terrell/Tyrrell,
   Gorshe/Gorse, and one-letter pairs that are both names (Anika/Anaika, Madaline/Madeline and others).
-- **Boys basketball: 155 ties cite a Passport roster.** For every match, and every row the rule left only for want of
+- **Boys basketball: ties cite a Passport roster.** For every match, and every row the rule left only for want of
   a club record, a second club or a club near the schools, the player's own Passport record and team history were
   read. A record naming the row's school decides it (high: rule (a), the player's own record); one naming no school
   needs a hometown in the school's county or one bordering it (rule (b), medium; since 2026-11-27 anywhere in the
@@ -3831,7 +3787,7 @@ comparison found it; every cited roster was read again live before it was writte
   (Cupertino's Michael Wong: Dougherty Valley; Hollister's Derrick Jones: Overfelt), or a hometown farther away
   (Milpitas' Deren Cayabyab: Elk Grove; SHC, SI and King's Academy names in Oakland, Hayward, Richmond and Antioch),
   rules the match out, and a record with no hometown links nothing (7 rows). A middle school on the record is an
-  entry from before high school and names no high school. 101 ties are new (25 high, 76 medium) and 11 are ties other
+  entry from before high school and names no high school. Most are new (high or medium) and the others are ties other
   pages had made, which gain the roster. Ten club records were added for the programs the matches are at (Bay Area
   Impact, South Bay H2G, TM Basketball, SBB Rebels, Bay Area Hurricanes, Ballerz United, Bay Area Rebels, Renegades,
   the PVBC Mavericks, the Palo Alto Huskies), each from the program's own site and The Passport's public program
@@ -3840,14 +3796,14 @@ comparison found it; every cited roster was read again live before it was writte
   site of its own may take The Passport's public program record (a club, with its city) as its club record: nine
   such programs now have one (South Bay Snipers, Pacifica Basketball Club, South Bay Reapers, Cali Legends, Salinas
   Valley Kings, NBC Bulls, SF Work Hard Play Hard, MVP Magic, MBA Triple Threat), and their matches, under the same
-  school and hometown tests on each player's own record, made 40 more ties (14 high, 26 medium; Oceana's six at
+  school and hometown tests on each player's own record, made more ties (high and medium; Oceana's at
   Pacifica Basketball Club, Palma's, Soledad's and Greenfield's at Salinas Valley Kings, Pacific Grove's at Cali
-  Legends, nine Leland, Leigh, Bellarmine, Evergreen Valley and Cupertino players at South Bay Snipers). Still no
+  Legends, Leland, Leigh, Bellarmine, Evergreen Valley and Cupertino players at South Bay Snipers). Still no
   record: Wolfpack Zeta (no program of the name found), All-In-Elite (Rocklin), No Limit Basketball (Washington),
   Fierce Basketball (no city), Bay Area Lakers and Team California (no public record), whose matches stay unlinked.
   Not linked either: 10 rows on two programs' rosters in one season.
-- **Field hockey: 2 new ties**, Convent's Julia Ahlstrand and Marin Academy's JV Quinn Wintroub to SF Hawks (its
-  current-players page); 45 matches were ties already citing the page and 12 ties made on another page of the same
+- **Field hockey: new ties**, Convent's Julia Ahlstrand and Marin Academy's JV Quinn Wintroub to SF Hawks (its
+  current-players page); the other matches were ties already citing the page or made on another page of the same
   club. Not linked: Berkeley's Natalie Jones and Julia Stone (SF Hawks) and Helix's Gabriella Jones (Myto), common names
   on a page that names no school, as on 2026-10-06. Scripps Ranch's Lucy Miller (RUSH's Elite Performance Group, class
   of 2029), left out for the same reason, was linked the same day on the owner's decision: the owner confirmed her
@@ -3859,17 +3815,17 @@ comparison found it; every cited roster was read again live before it was writte
 Aragon, Nueva, Monterey, Watsonville, Hollister, Monte Vista Christian, Stevenson and Pacific Collegiate among them):
 `pnpm compare-club-rosters` and `:basketball` over the kept copies, every cited page read again live the same day.
 
-- **Girls soccer: 77 new ties, all medium, current for 2026-27** (50 ECNL or ECNL RL rows, 25 GotSport Rankings
-  rosters on birth years, 2 Hudl GA rows), each found on its page as the page shows it, at 18 schools; Crystal Springs
-  10. Three ECNL RL rows with no class year (Zoe Koh, Mayte and Marylin Loza-Valdez) link on their team's birth
+- **Girls soccer: new ties, all medium, current for 2026-27** (ECNL or ECNL RL rows, GotSport Rankings
+  rosters on birth years, Hudl GA rows), each found on its page as the page shows it, at 18 schools, Crystal Springs
+  the most. ECNL RL rows with no class year (Zoe Koh, Mayte and Marylin Loza-Valdez) link on their team's birth
   years. Left out as on 2026-11-27: Taylor Williams (Branham) at Marin FC and Alexia Ramirez (Evergreen Valley JV) at
   Mustang, and by the same rule Johanna Hernandez (Monterey) on Almaden FC's U16 GA in San Jose: a common name, a
   club far from the school, no other page.
-- **Boys basketball: 32 new ties** (8 high, 24 medium), each with the player's own Passport record and team history
+- **Boys basketball: new ties**, each with the player's own Passport record and team history
   read again: a record naming the row's school is rule (a), high (Burlingame's Ryan Huie and Vincent Kim, Carmel's
   Jackson Kott and Jaxson Ruskell, Oakwood's Joey Maggi, Blake Benson and Calvin Banks, Summit Shasta's Mason Polo);
   one naming no high school (a middle school is none) with a hometown in the Bay Area or on the Central Coast is rule
-  (b), medium; Crystal Springs 3 (Ethan Freed to NorCal Rush, Sawyer Cohen and Ahmad Fakhry to Bay Area Impact). Not
+  (b), medium; Crystal Springs' (Ethan Freed to NorCal Rush, Sawyer Cohen and Ahmad Fakhry to Bay Area Impact). Not
   linked: three records that name another school (Leland's Malachi Charles: University Preparatory Academy;
   Hollister's Derrick Jones: Overfelt, as before; Salinas JV's Brandon Medrano: Soledad) and seven with no hometown.
 - **Volleyball and field hockey**: nothing new (field hockey's three remaining names are the common names left out on
@@ -3880,10 +3836,10 @@ Aragon, Nueva, Monterey, Watsonville, Hollister, Monte Vista Christian, Stevenso
 **Linked on 2026-12-03**, over the rosters MaxPreps posted since 2026-12-01 (Leigh, Burlingame, Piedmont Hills, Menlo
 School among them), every cited page read again live the same day:
 
-- **Girls soccer: 74 new ties, all medium, current for 2026-27** (68 varsity, 6 JV), each on an AthleteOne, GotSport
+- **Girls soccer: new ties, all medium, current for 2026-27** (varsity and JV), each on an AthleteOne, GotSport
   Rankings or Hudl club roster as the page shows it; Claire Barragan's and Adelyn Reierson's Los Gatos United ties gain
   their GotSport roster. Left out as before: Taylor Williams, Alexia Ramirez and Johanna Hernandez.
-- **Boys basketball: 9 new ties**, the ten Passport matches left on 2026-12-01 looked at again on the owner's word
+- **Boys basketball: new ties**, from the ten Passport matches left on 2026-12-01 looked at again on the owner's word
   ("link the ones that make sense; loosen the rule if it is overly restrictive"): each player's Passport record and
   team history, Hudl, Prep Hoops and the web, and each club team's roster checked for schoolmates. Two rules were
   added (owner decision, 2026-12-03):
@@ -3915,36 +3871,36 @@ California), and, for the new schools' players, Eden Athletic Club (San Lorenzo)
 Francisco) from their own sites; Prep Hoops' program pages (`prephoops.com/program/<slug>/`, a program's location and its players by
 class with their high schools) confirm RBA's, Team California's and All-In-Elite's. All-In-Elite has no city
 (The Passport gives Rocklin, Prep Hoops Orange) and the region `elsewhere`, as No Limit (Washington state) does.
-`clubSlugs` maps the thirteen Passport programs. **109 new basketball ties** (296 to 405), and 9 ties gained a source:
+`clubSlugs` maps the thirteen Passport programs. **New basketball ties**, and ties that gained a source:
 
-- **64 from The Passport's rosters**, each player's own record and team history read live: 13 high (rule (a)), 51
-  medium (rules (b) and (c)). Five players on two clubs' rosters in one season are tied to both, each record listing
+- **From The Passport's rosters**, each player's own record and team history read live: high (rule (a)) or
+  medium (rules (b) and (c)). Players on two clubs' rosters in one season are tied to both, each record listing
   both programs.
-- **21 high from the player's own pages**, which name the school: 13 NCSA "Club Information" lines, 6 MaxPreps
-  club-teams blocks and 2 Prep Hoops program-page entries (9 current, 9 unknown, 3 past, by the dates the pages give).
-- **20 from the San Francisco AAA's rows**, which joined the build the same day (Galileo, Lincoln, Lowell, Mission,
-  Washington): 19 medium on a San Francisco or Pacifica hometown, and Washington's Will Peterson high, his record
-  naming the school (the roster's "Will Rockett Peterson"); and 4 more for those schools' rows: Washington's Justin
+- **High, from the player's own pages**, which name the school: NCSA "Club Information" lines, MaxPreps
+  club-teams blocks and Prep Hoops program-page entries (current, unknown or past by the dates the pages give).
+- **From the San Francisco AAA's rows**, which joined the build the same day (Galileo, Lincoln, Lowell, Mission,
+  Washington): medium on a San Francisco or Pacifica hometown, and Washington's Will Peterson high, his record
+  naming the school (the roster's "Will Rockett Peterson"); and more for those schools' rows: Washington's Justin
   Chiu to NorCal Rush and Eden Athletic Club (high, his record naming the school and both programs), Lowell JV's Dylan
   Bernardo to SFBA (medium), and to Bay City Basketball Lowell's Dylan Wong (high, his MaxPreps career page) and
   Galileo's Eamon Connor (high, his claimed Prep Hoops page). Every new row's MaxPreps career page and Prep Hoops
   address was read for it.
-- Eight ties made from a roster alone are now **high**, a page naming the school citing them (five NCSA pages,
-  one MaxPreps page, two Prep Hoops program pages).
+- Ties made from a roster alone are now **high** where a page naming the school cites them (NCSA pages,
+  a MaxPreps page, Prep Hoops program pages).
 - **Ruled out** in `notSame`: Milpitas' Deren Cayabyab (Bay Area Lakers' lives in Elk Grove) and Finn Mullen
   (All-In-Elite's Finn Miller). **Left out**: South San Francisco's Tyler Chang (BAAS Dragons' Tyler Chan has a record
   with no hometown and a Skyler J Chan on the same roster), three records with no hometown, and the clubs for which
   no city or own record was found (San Jose Ninjas, Team Elite, Bay Area Kidlat and a dozen more) or that are far
   from the schools. `clubs.json`'s notes of the day name each.
-- **Girls soccer, the AAA's 13 teams: 17 new ties** (649 to 666), current for 2026-27, every cited roster read again
-  live: 12 AAA players, medium on the league-roster rule, at San Francisco Elite Academy, SF United FC, SF Aftershocks
-  FC and Palo Alto SC; Alisal's four, uncited until then, at El Camino FC Salinas; and Washington's April Bieber, high,
+- **Girls soccer, the AAA's 13 teams: new ties**, current for 2026-27, every cited roster read again
+  live: AAA players, medium on the league-roster rule, at San Francisco Elite Academy, SF United FC, SF Aftershocks
+  FC and Palo Alto SC; Alisal's players, uncited until then, at El Camino FC Salinas; and Washington's April Bieber, high,
   at SF Seals on her own MaxPreps career page (the AAA rows' 384 MaxPreps pages were read, and their PrepSoccer
   addresses probed). Sarai Aguilar's tie is high on hers. Left out: a class a year off (Gabriela Pereira, Marin FC); a
-  common name far from the school (Maria Lopez); clubs with no record. **The 17 AAA rows on San Francisco clubs'
+  common name far from the school (Maria Lopez); clubs with no record. **The AAA rows on San Francisco clubs'
   rosters whose row has no grade yet and whose roster gives no class year were tied the next day, 2026-12-08, on the
-  owner's decision** (medium; SF United FC 7, SF Aftershocks FC 3, SF Glens 4, SF Seals 3), each name on no other
-  school's rows and every roster row of it at a club in the school's city; 683 soccer ties in all.
+  owner's decision** (medium; SF United FC, SF Aftershocks FC, SF Glens, SF Seals), each name on no other
+  school's rows and every roster row of it at a club in the school's city.
 
 **Linked on 2026-12-07 (owner's request): Lightning's 2025 Spring U16/U19 Girls roster.** The owner gave its print
 page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is the site's current league, printed on
@@ -3969,7 +3925,7 @@ decision, medium: Homestead's Emry Borges, Elle Correia, Olivia Leyton Bravo ("O
 Aayati Vijayakar, Santa Clara's Audrey Reilly, Fremont's Eva Hansen ("Evangelina Hansen", another form of her name), and
 three on no row this season, kept and shown nowhere: Vera Schut (Leigh, 2025-26), and Nina Faust (Palo Alto) and Kenzie
 Murray (Homestead), class of 2026. Beatrix Monk (Los Gatos) is past and high: her own MAX Field Hockey page lists "U14 Cal
-Cup (Club: Lightning)" under 2025; she plays for NorCal Impact now. The first seven ties' bases name their stints too.
+Cup (Club: Lightning)" under 2025; she plays for NorCal Impact now. The earlier ties' bases name their stints too.
 **Past even where a Fall 2025 roster is cited** (Allenah Watkins, Emry Borges, Elle Correia, Olivia Leyton Bravo, Audrey
 Reilly, Beatrix Monk; asOf 2025-26), which the status rule (`AFFILIATION_STATUSES`, a 2025-26 source reads current)
 would call current: the owner asked for every Lightning tie of this day to be historical, since the club has posted
@@ -5409,10 +5365,10 @@ Two `/leaders` boards per region weigh scoring by the defenses it came against
   rule, so on 2026-10-07 149 of the 1,673 varsity rows have a club line, and 54 of the 102 schools have
   none (14 of them list no players on MaxPreps at all). The Los Angeles, Orange County and Ventura clubs
   publish no player rosters, so schools there are nearly blank. A player with no club line may still play for a club. The ties
-  were researched once, on 2026-10-03 (the six EAL teams' schools on 2026-10-04, which added eight ties for five players at Davis and
-  Pleasant Valley, and three club records; on 2026-10-05 a re-read of the linked recruiting profiles
-  added 14 ties for 13 players; the 53 Southern California teams' schools on 2026-10-06, 76 ties for 68
-  players; the 21 rows MaxPreps added to Marin Academy and Westmont on 2026-10-07, one tie), and nothing
+  were researched once, on 2026-10-03 (the six EAL teams' schools on 2026-10-04, which added ties at Davis and
+  Pleasant Valley, and three club records; on 2026-10-05 a re-read of the linked recruiting profiles;
+  the 53 Southern California teams' schools on 2026-10-06; the rows MaxPreps added to Marin Academy and
+  Westmont on 2026-10-07), and nothing
   refreshes them. See `docs/DATA-SOURCES.md` §1.1j2.
 - **Commitment recall is partial, and the list does not update itself.** A commitment is listed
   only when a public page meets the linking rule, and social media counts only from an official account, so on 2026-11-13 38 of
