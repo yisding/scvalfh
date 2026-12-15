@@ -47,10 +47,14 @@ interface Files {
   listedFills?: Array<{ firstName: string; lastName: string; grade: { value: number; derived: boolean; kind: string; source: string; confidence: string; note: string | null } }>;
   /** The official names a person decided (data/player-identity.json `names`). */
   names?: PlayerIdentity['names'];
+  /** MaxPreps' freshman page; absent: the build has no freshman level. */
+  freshman?: Row[] | null;
+  /** The school's own freshman lists, one per team it fields (`squad` names it where it fields two). */
+  schoolFreshman?: Array<{ squad: string | null; players: Array<{ name: string; jersey?: string | null; grade?: number | null }> }>;
 }
 
 /** One team ("alpha", field hockey, 26-27) built from the files given, and what the build warned of. */
-function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[]; unplaced: string[] } {
+function build(files: Files): { varsity: Squad; jv: Squad; freshman?: Squad; warnings: string[]; unplaced: string[] } {
   const capture = (players: Row[], level: string) => ({
     season: '26-27', fetchedAt: '2026-12-05T15:00:00.000Z',
     teams: [{ slug: 'alpha', status: players.length ? ('ok' as const) : ('empty' as const), rosterUrl: `https://www.maxpreps.com/alpha/${level}/roster/`, fetchedAt: '2026-12-05T15:00:00.000Z', players }],
@@ -70,11 +74,26 @@ function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[]; u
   const schoolJvLists = files.schoolJv
     ? { teams: [{ slug: 'alpha', pageUrl: `${SCHOOL}/jv`, season: '2026-27', checkedOn: '2026-11-20', players: files.schoolJv.map((p) => ({ jersey: null, grade: null, position: null, height: null, captain: false, ...p })) }] }
     : null;
+  const freshmanRosters = files.freshman === null || files.freshman === undefined ? null : capture(files.freshman, 'freshman');
+  const schoolFreshmanLists = files.schoolFreshman
+    ? {
+        teams: files.schoolFreshman.map((t) => ({
+          slug: 'alpha', squad: t.squad, pageUrl: null, season: '2026-27', checkedOn: '2026-12-15',
+          players: t.players.map((p) => ({ jersey: null, grade: null, position: null, height: null, captain: false, ...p })),
+        })),
+      }
+    : null;
   const identity: PlayerIdentity = { ...NO_IDENTITY, names: files.names ?? [] };
-  const { sightings } = currentSeasonSightings({ sport: 'field-hockey', rosters, jvRosters, enrichment: overlay, playerStats: null, jvSchoolSites: schoolJvLists }, identity);
+  const { sightings } = currentSeasonSightings(
+    { sport: 'field-hockey', rosters, jvRosters, freshmanRosters, enrichment: overlay, playerStats: null, jvSchoolSites: schoolJvLists, freshmanSchoolSites: schoolFreshmanLists },
+    identity,
+  );
   const registry = buildRegistry({ previous: null, identity, built: [{ sport: 'field-hockey', season: '26-27' }], sightings, builtBy: 'test' });
   const warnings: string[] = [];
-  const file = buildTeamRosters({ sport: 'field-hockey', builtBy: 'test', registry, rosters, jvRosters, overlay, schoolJvLists }, { onWarning: (w) => warnings.push(w) });
+  const file = buildTeamRosters(
+    { sport: 'field-hockey', builtBy: 'test', registry, rosters, jvRosters, overlay, schoolJvLists, freshmanRosters, schoolFreshmanLists },
+    { onWarning: (w) => warnings.push(w) },
+  );
   expect(TeamRostersFileSchema.parse(JSON.parse(formatTeamRosters(file)))).toEqual(file);
   return { ...file.teams[0], warnings, unplaced: file.unplaced.map((u) => `${u.name}: ${u.what}`) };
 }
@@ -405,5 +424,68 @@ describe('the file', () => {
     expect(file.teams[0].jv.record).toBeNull();
     // Without a registry a row is nobody's, and still a line.
     expect(file.teams[0].varsity.players[0]).toMatchObject({ playerId: null, name: 'Ana Lima' });
+  });
+});
+
+describe('the freshman squad', () => {
+  it('is absent from a build handed neither freshman file', () => {
+    expect(build({ varsity: [row('Ana Lima')] }).freshman).toBeUndefined();
+  });
+
+  it("is MaxPreps' freshman page, each row a person filed under the freshman level", () => {
+    const { freshman } = build({ varsity: [row('Ana Lima')], freshman: [row('Fay Chu', { jersey: '3', grade: 9 }), row('Gia Bell', { jersey: '5', grade: 9 })] });
+    expect(freshman?.record).toBe('maxpreps');
+    expect(freshman?.players.map(shown)).toEqual(['Fay Chu #3 9 -', 'Gia Bell #5 9 -']);
+    expect(freshman?.players[0].from.jersey).toEqual({ src: 'maxpreps-freshman-roster' });
+    expect(freshman?.players.every((l) => l.playerId !== null && l.maxpreps !== null)).toBe(true);
+    expect(freshman?.lists).toEqual([{ source: 'maxpreps', url: 'https://www.maxpreps.com/alpha/freshman/roster/', readAt: '2026-12-05T15:00:00.000Z', status: 'ok', count: 2, unlisted: 0 }]);
+  });
+
+  it('leaves off, and counts, the players on the varsity and JV squads (a freshman page that carries the JV)', () => {
+    const { freshman, jv } = build({
+      varsity: [row('Ana Lima')],
+      jv: [row('Bea Ortiz', { jersey: '7' })],
+      freshman: [row('Bea Ortiz', { jersey: '7' }), row('Fay Chu', { jersey: '3' })],
+      schoolJv: [],
+    });
+    expect(jv.players.map((l) => l.name)).toEqual(['Bea Ortiz']);
+    expect(freshman?.players.map((l) => l.name)).toEqual(['Fay Chu']);
+    expect(freshman?.elsewhere).toBe(1);
+  });
+
+  it('is a page whose every player is on a squad above: empty, and saying so', () => {
+    const { freshman } = build({ jv: [row('Bea Ortiz')], freshman: [row('Bea Ortiz')] });
+    expect(freshman).toMatchObject({ record: 'maxpreps', players: [], elsewhere: 1 });
+  });
+
+  it("takes the school's own lists where MaxPreps lists nobody, two teams' lists as one, each line naming its team", () => {
+    const { freshman } = build({
+      varsity: [row('Ana Lima')],
+      freshman: [],
+      schoolFreshman: [
+        { squad: 'Freshman A', players: [{ name: 'Fay Chu', jersey: '0', grade: 9 }, { name: 'Gia Bell', jersey: '1', grade: 9 }] },
+        { squad: 'Freshman B', players: [{ name: 'Hal Diaz', jersey: '0', grade: 9 }] },
+      ],
+    });
+    expect(freshman?.record).toBe('school');
+    expect(freshman?.players.map((l) => [l.name, l.jersey, l.squadName])).toEqual([
+      ['Fay Chu', '0', 'Freshman A'],
+      ['Gia Bell', '1', 'Freshman A'],
+      ['Hal Diaz', '0', 'Freshman B'],
+    ]);
+    expect(freshman?.players[0].from.name).toEqual({ src: 'school-freshman-roster' });
+    expect(freshman?.lists.map((l) => [l.source, l.count, l.readAt])).toEqual([['school', 3, '2026-12-15'], ['maxpreps', 0, '2026-12-05T15:00:00.000Z']]);
+  });
+
+  it("names no team on the lines of a school that fields one, and shows the fuller list (the school's on a tie)", () => {
+    const one = build({ freshman: [row('Fay Chu')], schoolFreshman: [{ squad: null, players: [{ name: 'Fay Chu' }, { name: 'Gia Bell' }] }] });
+    expect(one.freshman?.record).toBe('school');
+    expect(one.freshman?.players.map((l) => [l.name, l.squadName ?? null])).toEqual([['Fay Chu', null], ['Gia Bell', null]]);
+    // Fay Chu's MaxPreps row is the same person: its MaxPreps row backs the school list's line.
+    expect(one.freshman?.players[0].maxpreps?.athleteIds).toHaveLength(1);
+    const tie = build({ freshman: [row('Fay Chu')], schoolFreshman: [{ squad: null, players: [{ name: 'Fay Chu' }] }] });
+    expect(tie.freshman?.record).toBe('school');
+    const fuller = build({ freshman: [row('Fay Chu'), row('Gia Bell')], schoolFreshman: [{ squad: null, players: [{ name: 'Fay Chu' }] }] });
+    expect(fuller.freshman?.record).toBe('maxpreps');
   });
 });

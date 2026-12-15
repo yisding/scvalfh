@@ -55,6 +55,7 @@ import { nicknameInQuotes } from './name-display';
 import { reportDrift, type RosterDrift } from './roster-drift';
 import {
   ROSTER_LIST_SOURCES,
+  SQUAD_LEVELS,
   TeamRostersFileSchema,
   type Cite,
   type LineConflict,
@@ -243,8 +244,11 @@ export function classOf(season: string, grade: number): number {
 
 // ---------------------------------------------------------------- a row
 
-/** The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster page as the other list. */
-export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster';
+/**
+ * The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster pages as the other
+ * list (its varsity page, and its freshman page on a freshman row; its JV page is the overlay's `maxpreps-jv`).
+ */
+export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster' | 'maxpreps-freshman';
 
 /** A page other than the squad's list of record that a row's value was read from. */
 export interface RowSource {
@@ -332,6 +336,8 @@ export interface MergedPlayer {
   listedAs: string | null;
   /** The squad the row is on. */
   level: SquadLevel;
+  /** A freshman row only: the school's name for the freshman team the player is on, where it fields two ("Freshman A"). */
+  squadName: string | null;
   provenance: {
     /**
      * null on MaxPreps' "Player #11" stand-in until a source names it, and on an official name no page of the
@@ -389,8 +395,8 @@ export function classYearAgrees(season: string, p: GradedRow, stated: number): b
  * year the row's grade does not agree with is left out. So is a MaxPreps career page that is not the page of a career
  * MaxPreps lists on this varsity row: the roster stopped listing the player under that career, or the link was never
  * hers. Both are drift (lib/players/roster-drift.ts), reported and never a failed load, so a roster refresh that
- * drops one player costs that player's link and nothing else. A JV row never shows a career page, which is the rule
- * (SQUADS below) and no drift. A person with several career pages (two careers MaxPreps gave her) shows on each row
+ * drops one player costs that player's link and nothing else. A JV or freshman row never shows a career page, which is
+ * the rule (SQUADS below) and no drift. A person with several career pages (two careers MaxPreps gave her) shows on each row
  * the page of its own career; the others are her other careers', left out without drift, unless none is this row's.
  */
 export function pagesForRow(a: {
@@ -409,7 +415,7 @@ export function pagesForRow(a: {
   const anyOwn = a.accounts.some((x) => x.platform === 'maxpreps' && ownCareer(x.url));
   const profiles = a.accounts.filter((x) => {
     if (x.platform === 'maxpreps') {
-      if (a.level === 'jv') return false;
+      if (a.level !== 'varsity') return false;
       if (!ownCareer(x.url)) {
         if (anyOwn) return false;
         leftOut(`MaxPreps career page ${maxPrepsCareerId(x.url) ?? x.url} is not a career MaxPreps lists on this roster row`);
@@ -417,7 +423,7 @@ export function pagesForRow(a: {
       }
     }
     if (x.classOf !== null && !classYearAgrees(a.season, a.row, x.classOf)) {
-      leftOut(`${x.platform} profile says class of ${x.classOf}, the ${a.level === 'jv' ? 'JV list' : 'roster'} shows grade ${a.row.grade}`);
+      leftOut(`${x.platform} profile says class of ${x.classOf}, the ${a.level === 'jv' ? 'JV list' : a.level === 'freshman' ? 'freshman list' : 'roster'} shows grade ${a.row.grade}`);
       return false;
     }
     return true;
@@ -468,8 +474,8 @@ export function getListOfRecord(slug: string): ListOfRecord | null {
 // ---------------------------------------------------------------- lines → rows
 
 const LIST_SRC: Record<RosterListSource, Record<SquadLevel, Cite['src']>> = {
-  maxpreps: { varsity: 'maxpreps-roster', jv: 'maxpreps-jv-roster' },
-  school: { varsity: 'school-roster', jv: 'school-jv-roster' },
+  maxpreps: { varsity: 'maxpreps-roster', jv: 'maxpreps-jv-roster', freshman: 'maxpreps-freshman-roster' },
+  school: { varsity: 'school-roster', jv: 'school-jv-roster', freshman: 'school-freshman-roster' },
 };
 
 const KINDS: ReadonlySet<string> = new Set(CONFLICT_KINDS);
@@ -482,7 +488,8 @@ function kindOf(c: { src: Cite['src']; kind?: string }, where: string): RowSourc
   }
   if (c.src === 'maxpreps-roster') return 'maxpreps-roster';
   if (c.src === 'maxpreps-jv-roster') return 'maxpreps-jv';
-  if (c.src === 'school-roster' || c.src === 'school-jv-roster') return 'school-site';
+  if (c.src === 'maxpreps-freshman-roster') return 'maxpreps-freshman';
+  if (c.src === 'school-roster' || c.src === 'school-jv-roster' || c.src === 'school-freshman-roster') return 'school-site';
   throw new Error(`team-rosters: ${where}: a value read from ${c.src}`);
 }
 
@@ -524,13 +531,14 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
     gradeClass: l.grade === null ? null : GRADE_CLASSES[l.grade - 9],
     positions: [...l.positions],
     position: l.positions.length ? l.positions.join(', ') : null,
-    positionsInWords: l.from.positions?.src === 'school-roster' || l.from.positions?.src === 'school-jv-roster',
+    positionsInWords: l.from.positions?.src === 'school-roster' || l.from.positions?.src === 'school-jv-roster' || l.from.positions?.src === 'school-freshman-roster',
     height: l.height,
     heightInches: inches(l.height),
     isCaptain: l.captain,
     sourceName: l.alsoSpelled,
     listedAs: l.listedAs,
     level,
+    squadName: l.squadName ?? null,
     provenance: { name: tag(l.from.name), grade: tag(l.from.grade), positions: tag(l.from.positions), jersey: tag(l.from.jersey), height: tag(l.from.height) },
     conflicts: l.conflicts.map(conflict),
     profiles: [],
@@ -582,13 +590,18 @@ export interface MergedTeamRoster {
 interface Loaded {
   varsity: TeamSquad;
   jv: TeamSquad;
+  /** null in a build that covers no freshman level. */
+  freshman: TeamSquad | null;
 }
+
+/** A team's squads that list players, varsity first. */
+const squadsOf = (l: Loaded): TeamSquad[] => [l.varsity, l.jv, ...(l.freshman ? [l.freshman] : [])];
 
 /**
  * Every squad's rows, each with its player's recruiting pages. A person's pages show on one row: her varsity row,
- * else her JV row (a team's JV squad never repeats a varsity player), and of two teams that both list her, the
- * first in the file's order. A MaxPreps career page shows on a varsity row one of whose MaxPreps rows is of that
- * career, and never on a JV row.
+ * else her JV row, else her freshman row (a team's JV squad never repeats a varsity player, nor its freshman squad a
+ * varsity or JV one), and of two teams that both list her, the first in the file's order. A MaxPreps career page
+ * shows on a varsity row one of whose MaxPreps rows is of that career, and never on a JV or freshman row.
  */
 const SQUADS: ReadonlyMap<string, Loaded> = (() => {
   const out = new Map<string, Loaded>();
@@ -599,17 +612,19 @@ const SQUADS: ReadonlyMap<string, Loaded> = (() => {
     players: s.record === null ? [] : s.players.map((l) => rowOf(slug, level, s.record as RosterListSource, l)),
     elsewhere: s.elsewhere,
   });
-  for (const t of file.teams) out.set(t.slug, { varsity: squad(t.slug, 'varsity', t.varsity), jv: squad(t.slug, 'jv', t.jv) });
+  for (const t of file.teams) {
+    out.set(t.slug, { varsity: squad(t.slug, 'varsity', t.varsity), jv: squad(t.slug, 'jv', t.jv), freshman: t.freshman ? squad(t.slug, 'freshman', t.freshman) : null });
+  }
 
   const home = new Map<string, MergedPlayer>();
-  for (const level of ['varsity', 'jv'] as const) {
-    for (const t of file.teams) for (const p of out.get(t.slug)![level].players) if (p.playerId !== null && !home.has(p.playerId)) home.set(p.playerId, p);
+  for (const level of SQUAD_LEVELS) {
+    for (const t of file.teams) for (const p of out.get(t.slug)![level]?.players ?? []) if (p.playerId !== null && !home.has(p.playerId)) home.set(p.playerId, p);
   }
   for (const t of file.teams) {
-    for (const level of ['varsity', 'jv'] as const) {
-      for (const p of out.get(t.slug)![level].players) {
+    for (const level of SQUAD_LEVELS) {
+      for (const p of out.get(t.slug)![level]?.players ?? []) {
         if (p.playerId === null || home.get(p.playerId) !== p) continue;
-        const careers = file.teams.find((x) => x.slug === t.slug)![level].players.find((l) => l.key === p.key)?.maxpreps?.careerIds ?? [];
+        const careers = file.teams.find((x) => x.slug === t.slug)![level]?.players.find((l) => l.key === p.key)?.maxpreps?.careerIds ?? [];
         const shown = pagesForRow({ season: file.season, teamSlug: t.slug, level, row: p, playerId: p.playerId, careers, accounts: accountsOfPerson(p.playerId, { shown: true }) });
         p.profiles = shown.profiles;
         shown.drift.forEach(reportDrift);
@@ -636,6 +651,14 @@ export function getRosterEnrichment(): RosterEnrichment {
 /** A team's JV squad: its list of record, the other list, and its players less those on the varsity squad. */
 export function getJvSquad(slug: TeamSlug): TeamSquad | undefined {
   return SQUADS.get(slug)?.jv;
+}
+
+/**
+ * A team's freshman squad: its list of record, the other list, and its players less those on the varsity and JV
+ * squads. undefined in a build that covers no freshman level, and for a slug that is no registry team.
+ */
+export function getFreshmanSquad(slug: TeamSlug): TeamSquad | undefined {
+  return SQUADS.get(slug)?.freshman ?? undefined;
 }
 
 /** A team's varsity squad with the team's curated facts. undefined for a slug that is no registry team. */
@@ -677,8 +700,8 @@ export function placeholderNames(slug: TeamSlug): ReadonlyMap<string, string> {
 /**
  * The name the site shows for a player it names by her official name: with her nickname in quotes before her
  * last name, 'Samantha "Sam" Alvarado-Castillo' (lib/players/name-parts.ts; the owner's format and decision of
- * 2026-12-14 that names show up the same everywhere), else the name itself. Read off the team's varsity and JV
- * rows, so one call serves every page that names a player of the team (a roster, a stat table, a box score, a
+ * 2026-12-14 that names show up the same everywhere), else the name itself. Read off the team's varsity, JV and
+ * freshman rows, so one call serves every page that names a player of the team (a roster, a stat table, a box score, a
  * leaderboard, a commitment, a club's list), and by the spelling a source listed a row under (an award's "Gigi
  * Colant"). A name two of the team's rows show two ways is shown as it is. With no team, any team's row of that name,
  * when every such row shows one name. Her other spellings are never shown: they stay in data/players.json (`aliases`).
@@ -709,7 +732,7 @@ const SHOWN_BY_TEAM: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
   [...SQUADS].map(([slug, l]) => [
     slug,
     shownByName(
-      [...l.varsity.players, ...l.jv.players].flatMap((p) =>
+      squadsOf(l).flatMap((s) => s.players).flatMap((p) =>
         [p.fullName, ...(p.listedAs !== null ? [p.listedAs] : [])].map((name) => ({ name, row: p.playerId ?? `row ${p.key}`, shown: p.shownName })),
       ),
     ),
@@ -717,7 +740,7 @@ const SHOWN_BY_TEAM: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(
 );
 
 const SHOWN_ANYWHERE: ReadonlyMap<string, string> = shownByName(
-  [...SQUADS.values()].flatMap((l) => [...l.varsity.players, ...l.jv.players].map((p) => ({ name: p.fullName, row: p.shownName, shown: p.shownName }))),
+  [...SQUADS.values()].flatMap((l) => squadsOf(l).flatMap((s) => s.players).map((p) => ({ name: p.fullName, row: p.shownName, shown: p.shownName }))),
 );
 
 export function getAllEnrichedRosters(): MergedTeamRoster[] {

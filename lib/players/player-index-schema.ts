@@ -87,8 +87,8 @@ export const PLAYER_INDEX_NOTES = [
   'Which row a person is on is in team-rosters.json, which names every roster line by the person\'s id.',
 ];
 
-const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster']);
-const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster']);
+const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster']);
+const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /** The season a sport's registry stints are current in: the latest it holds. */
 export function currentSeason(file: PlayersFile, sport: SportId): string | null {
@@ -152,7 +152,7 @@ export function buildPlayerIndex(
     for (const p of file.players) {
       for (const s of p.stints) {
         // A club stint (a club person's, lib/players/club-people.ts) is no school's row: the club index is hers.
-        if (s.sport !== sport || s.season !== season || s.level === 'freshman' || s.level === 'club') continue;
+        if (s.sport !== sport || s.season !== season || s.level === 'club') continue;
         if (s.gone) {
           if (!goneAt.has(p.id)) goneAt.set(p.id, s.team);
           continue;

@@ -1355,14 +1355,35 @@ freshman games for 75 of the 133, in every league.
 `FreshmanSiteRostersFileSchema`) with one field more, `squad`, the team's own name where a school fields two
 ("Freshman A", "Freshman B"; null where it fields one). `pnpm build-players` reads each list as it reads a JV list
 (`lib/players/school-lists.ts` `freshmanSchoolList`) and files every listed player under the freshman level in
-`data/players.json`, the observation's source `school-freshman-roster`. No page shows a freshman squad yet: the
-published rosters leave freshman stints out (`lib/players/team-rosters-build.ts`). The first lists are Mitty's, from
+`data/players.json`, the observation's source `school-freshman-roster`. The first lists are Mitty's, from
 the owner's screenshots of the school's athletics app (mitty.com publishes no roster page): girls soccer's freshman
 team and boys basketball's Freshman A and Freshman B. The same screenshots gave Mitty's girls soccer and boys
 basketball JV lists, in each sport's `jv-rosters-school-sites.json` (soccer's first; basketball's second, after
 Cupertino's scorebook list). A team manager the app lists is left out. A player on a list in two sports is two
 registry records until a person joins them: a name is never joined across sports (`same-name-other-sport` in the
 registry's review list).
+
+**MaxPreps' freshman roster pages (since 2026-12-15).** `pnpm fetch-rosters --level freshman` reads every registry
+school's MaxPreps freshman roster page (`<freshman team URL>roster/`, read with the freshman season id, lib/season.ts
+`FRESHMAN_SPORT_SEASON_ID`) into `data/<sport>/freshman-rosters.json`, with the varsity parser and the varsity file's
+contract, as the JV level is read. A build with no freshman season (the fall sports, the VAL) writes nothing. Most
+schools have no freshman team page on MaxPreps at all, and its 404 is read as an empty roster, as a page served for
+another season is: on 2026-12-15, 23 of the 158 boys basketball schools listed freshman players (273) and 1 of the 136
+girls soccer schools (Menlo-Atherton, 15). The refreshes of the two sports read it weekly after the JV pages
+(`update-data-sport.yml` "Fetch rosters", where the sport has the freshman level), and it rides with the other
+roster files: rebuilt into the registry, held back and committed with them. The registry files each row under the
+freshman level, the observation's source `maxpreps-freshman-roster`.
+
+**The freshman roster on a team page (since 2026-12-15).** `pnpm build-players` publishes a freshman squad for every
+team of a build that has the level (`data/<sport>/team-rosters.json` `freshman`, `lib/players/team-rosters-build.ts`):
+MaxPreps' freshman page or the school's own list, by the JV rule (the list that names more freshman players, the
+school's on a tie), each less the players on the team's varsity and JV squads, who are counted rather than repeated
+(Oakwood's MaxPreps freshman page lists its whole JV squad). A school's two freshman lists (Mitty's "Freshman A" and
+"Freshman B") are one list whose lines name their team (`squadName`). `lib/freshman/freshman-rosters.ts` is the read
+API, and the team page shows the list after the JV roster, in the JV roster's section (`components/jv/TeamJvRoster.tsx`,
+`view.level` 'freshman'), under a heading for each of a school's freshman teams where it fields two. Only a school some
+source lists freshman players for has the section. Its rows link a player's own recruiting pages where
+`data/player-accounts.json` has them; no one has searched for freshman players' pages, and the footnote says so.
 
 The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
 levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
@@ -2140,6 +2161,7 @@ site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL
 ```bash
 SCVAL_SPORT=soccer pnpm fetch-data --no-vnn               # data/soccer/snapshot.json (VNN is field hockey's)
 SCVAL_SPORT=soccer pnpm fetch-rosters                      # data/soccer/rosters.json
+SCVAL_SPORT=soccer pnpm fetch-rosters --level freshman     # data/soccer/freshman-rosters.json
 SCVAL_SPORT=soccer pnpm fetch-jv                          # data/soccer/jv.json (MaxPreps and si.com JV pages)
 SCVAL_SPORT=soccer pnpm fetch-jv --level freshman         # data/soccer/freshman.json (MaxPreps' freshman feeds; "Freshman games")
 SCVAL_SPORT=soccer pnpm fetch-player-stats                 # data/soccer/player-stats.json
@@ -2219,6 +2241,7 @@ SCVAL_SPORT=basketball pnpm build-scval-basketball-fixtures     # data/basketbal
 SCVAL_SPORT=basketball pnpm fetch-data --no-vnn                 # data/basketball/snapshot.json
 SCVAL_SPORT=basketball pnpm fetch-rosters                        # data/basketball/rosters.json
 SCVAL_SPORT=basketball pnpm fetch-rosters --level jv             # data/basketball/jv-rosters.json
+SCVAL_SPORT=basketball pnpm fetch-rosters --level freshman       # data/basketball/freshman-rosters.json
 SCVAL_SPORT=basketball pnpm fetch-jv                             # data/basketball/jv.json
 SCVAL_SPORT=basketball pnpm fetch-jv --level freshman            # data/basketball/freshman.json ("Freshman games")
 SCVAL_SPORT=basketball pnpm fetch-player-stats                   # data/basketball/player-stats.json
@@ -5538,8 +5561,9 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
   "The weekly volleyball roster check"). Only the volleyball Worker watches that folder, so only it rebuilds, and no
   page reads the file.
 - **Rosters refresh for the winter sports.** `update-data-soccer.yml` and `update-data-basketball.yml` also
-  run `pnpm fetch-rosters` and `pnpm fetch-rosters --level jv` on every run and commit
-  `data/<sport>/rosters.json` and `data/<sport>/jv-rosters.json` when their content changed: coaches post
+  run `pnpm fetch-rosters`, `pnpm fetch-rosters --level jv` and `pnpm fetch-rosters --level freshman` on the
+  Monday morning run and commit `data/<sport>/rosters.json`, `data/<sport>/jv-rosters.json` and
+  `data/<sport>/freshman-rosters.json` when their content changed: coaches post
   rosters in the first weeks of a season, and nothing re-read them before. Field hockey's rosters are still
   refreshed by hand (they carry hand-checked enrichment).
 - **Self-host:** `pnpm build && pnpm start` runs Next.js's own production server behind any

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The refresh workflows' player-registry step (update-data-sport.yml, the job the soccer, basketball and volleyball
-# refreshes call): after a roster fetch changed data/<sport>/rosters.json or jv-rosters.json, rebuild
+# refreshes call): after a roster fetch changed data/<sport>/rosters.json, jv-rosters.json or freshman-rosters.json, rebuild
 # data/players.json (and the files it writes with it, below) from them and hold it to tests/players-registry.test.ts, as
 # README asks after `pnpm fetch-rosters`.
 #
@@ -57,6 +57,8 @@ fi
 
 sport="${1:?usage: scripts/refresh-player-registry.sh <sport>}"
 rosters=("data/$sport/rosters.json" "data/$sport/jv-rosters.json")
+# The freshman roster pages, where the sport has the level and the file is committed.
+mapfile -t -O 2 rosters < <(git ls-files -- "data/$sport/freshman-rosters.json")
 mapfile -t registry < <(registry_files)
 mapfile -t filed_by_person < <(person_files)
 

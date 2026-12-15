@@ -250,7 +250,7 @@ const SOURCE_RANK = new Map<ObservationSource, number>(OBSERVATION_SOURCES.map((
 /** A stint's observations in the order its fields are read: the level's own MaxPreps page first. */
 function inPrecedence(observations: readonly Observation[], level: PlayerLevel): Observation[] {
   const rank = (o: Observation) => {
-    if (level !== 'varsity' && o.src === 'maxpreps-jv-roster') return -1;
+    if ((level === 'jv' && o.src === 'maxpreps-jv-roster') || (level === 'freshman' && o.src === 'maxpreps-freshman-roster')) return -1;
     return SOURCE_RANK.get(o.src) ?? OBSERVATION_SOURCES.length;
   };
   return observations
@@ -449,7 +449,7 @@ interface Row extends Sighting {
   gone?: boolean;
 }
 
-const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
+const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /** What a build may say beside the file it returns. */
 export interface BuildOptions {

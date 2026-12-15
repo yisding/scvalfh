@@ -1,9 +1,9 @@
 /**
  * The builder behind data/<sport>/team-rosters.json (lib/players/team-rosters-schema.ts): the registry and the
- * lists in, each team's varsity and JV squad out.
+ * lists in, each team's varsity and JV squad out, and its freshman squad where the build covers that level.
  *
- * Pure. It is handed the registry it should place people by, MaxPreps' two roster files, the overlay and the
- * schools' JV lists, each already parsed, and returns the file. It reads nothing itself, so it runs the same on
+ * Pure. It is handed the registry it should place people by, MaxPreps' roster files, the overlay and the
+ * schools' JV and freshman lists, each already parsed, and returns the file. It reads nothing itself, so it runs the same on
  * three made-up rows as on the committed data (tests/team-rosters-build.test.ts).
  *
  * WHO IS ON A SQUAD. Each squad has up to two lists: MaxPreps' roster page for the level, and the school's own
@@ -12,6 +12,10 @@
  *   varsity   MaxPreps' page when it lists anyone at the level, else the school's list
  *   JV        whichever list names more players once those on the varsity squad are taken out, and the
  *             school's on a tie (neither source is reliably the fuller one; lib/jv/jv-rosters.ts)
+ *   freshman  the JV rule, once those on the varsity and JV squads are taken out. A school that fields two
+ *             freshman teams has one list per team (Mitty's "Freshman A" and "Freshman B"): they are read as
+ *             one list, each line naming its team (`squadName`). A build with neither freshman file (the fall
+ *             sports) has no freshman squad.
  *
  * unless a person has said which list is the better one for that team (the overlay's `listOfRecord`), which
  * decides when that list names anybody. A row of MaxPreps' varsity page that a school source says is JV (the
@@ -49,7 +53,16 @@ import { nameKey } from './name-compare';
 import { shownName } from './name-parts';
 import { joinOverlay, overlayPeople } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
-import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
+import {
+  FreshmanSchoolListInput,
+  JvSchoolListInput,
+  VarsitySchoolListInput,
+  freshmanSchoolList,
+  jvSchoolList,
+  varsitySchoolList,
+  type SchoolList,
+  type SchoolListLevel,
+} from './school-lists';
 import type { Observation, ObservationSource, Player, PlayersFile, Stint } from './registry-schema';
 import {
   TEAM_ROSTERS_NOTES,
@@ -87,7 +100,7 @@ const CaptureRow = z.looseObject({
 });
 type CaptureRow = z.infer<typeof CaptureRow>;
 
-/** MaxPreps' roster file for one level (data/<sport>/rosters.json, jv-rosters.json), as far as a squad needs it. */
+/** MaxPreps' roster file for one level (data/<sport>/rosters.json, jv-rosters.json, freshman-rosters.json), as far as a squad needs it. */
 export const RosterCaptureInput = z.looseObject({
   season: text,
   fetchedAt: text,
@@ -135,6 +148,10 @@ export type RosterOverlay = z.infer<typeof RosterOverlayInput>;
 export const SchoolJvListsInput = z.looseObject({ teams: z.array(JvSchoolListInput) });
 export type SchoolJvLists = z.infer<typeof SchoolJvListsInput>;
 
+/** The schools' own freshman lists (data/<sport>/freshman-rosters-school-sites.json), as far as a squad needs them. */
+export const SchoolFreshmanListsInput = z.looseObject({ teams: z.array(FreshmanSchoolListInput) });
+export type SchoolFreshmanLists = z.infer<typeof SchoolFreshmanListsInput>;
+
 export interface TeamRostersInput {
   sport: SportId;
   builtBy: string;
@@ -143,6 +160,10 @@ export interface TeamRostersInput {
   jvRosters: RosterCapture | null;
   overlay: RosterOverlay | null;
   schoolJvLists: SchoolJvLists | null;
+  /** MaxPreps' freshman roster pages; absent or null in a build that reads none. */
+  freshmanRosters?: RosterCapture | null;
+  /** The schools' own freshman lists; absent or null in a build that has none. */
+  schoolFreshmanLists?: SchoolFreshmanLists | null;
 }
 
 export interface TeamRostersBuildOptions {
@@ -155,8 +176,8 @@ export interface TeamRostersBuildOptions {
 const HEIGHT = /^\d'\d{1,2}"$/;
 
 const PAGE_SRC: Record<RosterListSource, Record<SquadLevel, ObservationSource>> = {
-  maxpreps: { varsity: 'maxpreps-roster', jv: 'maxpreps-jv-roster' },
-  school: { varsity: 'school-roster', jv: 'school-jv-roster' },
+  maxpreps: { varsity: 'maxpreps-roster', jv: 'maxpreps-jv-roster', freshman: 'maxpreps-freshman-roster' },
+  school: { varsity: 'school-roster', jv: 'school-jv-roster', freshman: 'school-freshman-roster' },
 };
 
 /** The registry's player and stint a row belongs to. */
@@ -183,6 +204,8 @@ interface ListRow {
   /** MaxPreps' stand-in for a bare number ("Player #11"), which names nobody. */
   placeholder: boolean;
   placed: Placed | null;
+  /** A school's freshman list only: the name of the team it is of, where the school fields more than one. */
+  squadName?: string;
 }
 
 function fromCapture(row: CaptureRow, level: SquadLevel, placed: Placed | null): ListRow {
@@ -232,10 +255,17 @@ interface People {
   byName: Map<string, Placed | null>;
 }
 
-/** The pages that list a squad: MaxPreps' two roster pages and the school's two lists. */
-const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster']);
+/** The pages that list a squad: MaxPreps' roster page and the school's own list, at each level. */
+const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set([
+  'maxpreps-roster',
+  'maxpreps-jv-roster',
+  'maxpreps-freshman-roster',
+  'school-roster',
+  'school-jv-roster',
+  'school-freshman-roster',
+]);
 
-const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster', 'enrichment']);
+const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set([...ROSTER_PAGES, 'enrichment']);
 
 function peopleOf(registry: PlayersFile | null, sport: SportId, season: string): People {
   const byAthlete = new Map<string, Placed>();
@@ -243,7 +273,7 @@ function peopleOf(registry: PlayersFile | null, sport: SportId, season: string):
   for (const player of registry?.players ?? []) {
     for (const stint of player.stints) {
       // A stint no source lists any more is a row somebody else's now, or nobody's.
-      if (stint.sport !== sport || stint.season !== season || stint.gone || stint.level === 'freshman') continue;
+      if (stint.sport !== sport || stint.season !== season || stint.gone || stint.level === 'club') continue;
       const placed = { player, stint };
       for (const o of stint.observations) {
         if (o.athleteId) byAthlete.set(`${stint.team} ${o.athleteId}`, placed);
@@ -433,7 +463,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
 
   // ---- the MaxPreps rows that are this line
   const ownIds = rows.flatMap((r) => (r.maxpreps?.athleteId ? [r.maxpreps.athleteId] : []));
-  const viaStint = observations.flatMap((o) => ((o.src === 'maxpreps-roster' || o.src === 'maxpreps-jv-roster') && o.athleteId ? [o.athleteId] : []));
+  const viaStint = observations.flatMap((o) => ((o.src === 'maxpreps-roster' || o.src === 'maxpreps-jv-roster' || o.src === 'maxpreps-freshman-roster') && o.athleteId ? [o.athleteId] : []));
   const athleteIds = [...new Set(record.source === 'maxpreps' ? ownIds : viaStint)];
   const link = record.source === 'maxpreps' ? first.maxpreps : (athleteIds.map((id) => mpRows.get(`${team} ${id}`)).find((r) => r !== undefined) ?? null);
   const careerIds = [...new Set([link?.careerId ?? null, ...athleteIds.map((id) => mpRows.get(`${team} ${id}`)?.careerId ?? null)].filter((c): c is string => c !== null))];
@@ -458,6 +488,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     positions: positionsOf.value,
     height: shown.height,
     captain,
+    ...(first.squadName !== undefined ? { squadName: first.squadName } : {}),
     from: { name: nameFrom, jersey: from.jersey, grade: from.grade, positions: from.positions, height: from.height },
     conflicts,
     maxpreps,
@@ -551,8 +582,9 @@ function squadOf(
   warn: (line: string) => void,
 ): Squad {
   // A list that names anybody can be the list of record, a JV list whose every player is on the varsity squad
-  // included: the squad is then empty and says why (`elsewhere`), which is not the same as nobody listing it.
-  const withPlayers = candidates.filter((c) => c.entries.length + (level === 'jv' ? c.elsewhere : 0) > 0);
+  // included (and a freshman list whose every player is on the varsity or JV squad): the squad is then empty and
+  // says why (`elsewhere`), which is not the same as nobody listing it.
+  const withPlayers = candidates.filter((c) => c.entries.length + (level !== 'varsity' ? c.elsewhere : 0) > 0);
   const maxpreps = withPlayers.find((c) => c.info.source === 'maxpreps');
   const school = withPlayers.find((c) => c.info.source === 'school');
   const byRule =
@@ -602,14 +634,25 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     return file;
   };
   const jvRosters = sameSeason('jv-rosters', input.jvRosters);
+  const freshmanRosters = sameSeason('freshman-rosters', input.freshmanRosters ?? null);
+  // The build covers the freshman level when it is handed either freshman file (as given: a file of another season
+  // still means the level exists, and its squads are then empty).
+  const hasFreshman = (input.freshmanRosters ?? null) !== null || (input.schoolFreshmanLists ?? null) !== null;
   const overlay = sameSeason('rosters-enrichment', input.overlay);
   const people = peopleOf(input.registry, sport, season);
 
   const jvByTeam = new Map((jvRosters?.teams ?? []).map((t) => [t.slug, t]));
   const overlayByTeam = new Map((overlay?.teams ?? []).map((t) => [t.slug, t]));
   const sitesByTeam = new Map((input.schoolJvLists?.teams ?? []).flatMap((t) => (seasonYear(t.season) === season ? [[t.slug, jvSchoolList(t)] as const] : [])));
+  const freshmanByTeam = new Map((freshmanRosters?.teams ?? []).map((t) => [t.slug, t]));
+  // A school's freshman lists, one per team it fields, in the file's order.
+  const freshmanSitesByTeam = new Map<string, Array<{ squad: string | null; list: SchoolList<'freshman'> }>>();
+  for (const t of input.schoolFreshmanLists?.teams ?? []) {
+    if (seasonYear(t.season) !== season) continue;
+    freshmanSitesByTeam.set(t.slug, [...(freshmanSitesByTeam.get(t.slug) ?? []), { squad: t.squad, list: freshmanSchoolList(t) }]);
+  }
   const mpRows = new Map<string, CaptureRow>();
-  for (const file of [rosters, jvRosters]) {
+  for (const file of [rosters, jvRosters, freshmanRosters]) {
     for (const t of file?.teams ?? []) for (const p of t.players) if (p.athleteId !== null && !mpRows.has(`${t.slug} ${p.athleteId}`)) mpRows.set(`${t.slug} ${p.athleteId}`, p);
   }
 
@@ -618,6 +661,23 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     const over = overlayByTeam.get(slug);
     const byAthlete = (athleteId: string | null) => (athleteId === null ? null : (people.byAthlete.get(`${slug} ${athleteId}`) ?? null));
     const byName = (level: SquadLevel, name: string) => people.byName.get(`${slug} ${level} ${nameKey(name)}`) ?? null;
+    /** The keys a squad's lines are found by on another squad's list: the person, and each spelling of the name. */
+    const lineKeys = (squad: Squad): string[] =>
+      squad.players.flatMap((l) => [
+        ...(l.playerId ? [`p:${l.playerId}`] : []),
+        `n:${nameKey(l.name)}`,
+        // The list's own spelling, where the line shows the official name: a row nobody is known as may give it.
+        ...(l.listedAs ? [`n:${nameKey(l.listedAs)}`] : []),
+        ...(l.alsoSpelled ? [`n:${nameKey(l.alsoSpelled)}`] : []),
+      ]);
+    /** A list's entries less those on the squads above, which are counted. */
+    const lessThose = (above: ReadonlySet<string>) => (entries: ListRow[][]): { entries: ListRow[][]; elsewhere: number } => {
+      const kept = entries.filter((e) => {
+        const id = e[0].placed?.player.id;
+        return id ? !above.has(`p:${id}`) : !entryKeys(e).some((k) => above.has(k));
+      });
+      return { entries: kept, elsewhere: entries.length - kept.length };
+    };
 
     // ---- varsity: MaxPreps' page, less the rows a school source says are JV; the school's own list
     const movedToJv = new Set((over?.players ?? []).filter((p) => p.level === 'jv').map((p) => p.athleteId));
@@ -636,11 +696,11 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     };
     // The school's own list of a squad, as a list's rows (lib/players/school-lists.ts): a row is whoever the registry
     // knows by its name at that level, and nobody's when the list gives the name to two players.
-    const schoolRows = (list: SchoolList): ListRow[] =>
+    const schoolRows = (list: SchoolList<SchoolListLevel>, squadName: string | null = null): ListRow[] =>
       list.rows.map(
         (p): ListRow => ({
           source: 'school',
-          rowKey: `school:${list.level}:${p.index}`,
+          rowKey: squadName === null ? `school:${list.level}:${p.index}` : `school:${list.level}:${nameKey(squadName).replace(/ /g, '-')}:${p.index}`,
           name: p.name,
           firstName: p.firstName,
           lastName: p.lastName ?? lastWord(p.name),
@@ -652,9 +712,10 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
           maxpreps: null,
           placeholder: false,
           placed: p.identifies ? byName(list.level, p.name) : null,
+          ...(squadName !== null ? { squadName } : {}),
         }),
       );
-    const schoolInfo = (list: SchoolList) => ({ info: { source: 'school' as const, url: list.url }, readAt: list.checkedOn });
+    const schoolInfo = (list: SchoolList<SchoolListLevel>) => ({ info: { source: 'school' as const, url: list.url }, readAt: list.checkedOn });
     const listed = varsitySchoolList(slug, over?.otherRosters);
     const schoolVarsity: Candidate | null = listed ? { ...schoolInfo(listed), entries: entriesOf(schoolRows(listed)), elsewhere: 0 } : null;
     const varsity = squadOf('varsity', [mpVarsity, ...(schoolVarsity ? [schoolVarsity] : [])], over?.listOfRecord?.varsity, slug, mpRows, onWarning);
@@ -663,22 +724,7 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     // Who a row is is the registry's to say: a JV row of a known person is on varsity when that person is, and
     // only a row that is nobody the registry knows is compared by name. A MaxPreps career id is not compared:
     // MaxPreps has handed one career to two players (Sacred Heart Cathedral volleyball's JV #2 and varsity #2).
-    const varsityKeys = new Set(
-      varsity.players.flatMap((l) => [
-        ...(l.playerId ? [`p:${l.playerId}`] : []),
-        `n:${nameKey(l.name)}`,
-        // The list's own spelling, where the line shows the official name: a JV row nobody is known as may give it.
-        ...(l.listedAs ? [`n:${nameKey(l.listedAs)}`] : []),
-        ...(l.alsoSpelled ? [`n:${nameKey(l.alsoSpelled)}`] : []),
-      ]),
-    );
-    const lessVarsity = (entries: ListRow[][]): { entries: ListRow[][]; elsewhere: number } => {
-      const kept = entries.filter((e) => {
-        const id = e[0].placed?.player.id;
-        return id ? !varsityKeys.has(`p:${id}`) : !entryKeys(e).some((k) => varsityKeys.has(k));
-      });
-      return { entries: kept, elsewhere: entries.length - kept.length };
-    };
+    const lessVarsity = lessThose(new Set(lineKeys(varsity)));
     const jvPage = jvByTeam.get(slug);
     // MaxPreps' JV page is a list when it was read (this run, or the one a failed run keeps) and names anyone.
     const jvPageRead = jvPage !== undefined && (jvPage.status === 'ok' || jvPage.status === 'carried-forward') && jvPage.rosterUrl !== null && jvPage.fetchedAt !== null;
@@ -691,8 +737,33 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     const site = sitesByTeam.get(slug);
     const schoolJv: Candidate | null = site ? { ...schoolInfo(site), ...lessVarsity(entriesOf(schoolRows(site))) } : null;
     const jv = squadOf('jv', [mpJv, ...(schoolJv ? [schoolJv] : [])], over?.listOfRecord?.jv, slug, mpRows, onWarning);
+    if (!hasFreshman) return { slug, varsity, jv };
 
-    return { slug, varsity, jv };
+    // ---- freshman: MaxPreps' freshman page and the school's own lists, each less the players on the varsity and JV squads
+    const lessAbove = lessThose(new Set([...lineKeys(varsity), ...lineKeys(jv)]));
+    const fPage = freshmanByTeam.get(slug);
+    const fPageRead = fPage !== undefined && (fPage.status === 'ok' || fPage.status === 'carried-forward') && fPage.rosterUrl !== null && fPage.fetchedAt !== null;
+    const mpFreshman: Candidate = {
+      info: { source: 'maxpreps', url: fPage?.rosterUrl ?? null },
+      readAt: fPage?.fetchedAt ?? null,
+      ...(fPage ? { status: fPage.status } : {}),
+      ...lessAbove(entriesOf(fPageRead ? fPage.players.map((row) => fromCapture(row, 'freshman', byAthlete(row.athleteId))) : [])),
+    };
+    // A school that fields two freshman teams has a list for each: one list here, each row naming its team. The list
+    // is read on the latest day either was, and its page is the first that has one.
+    const fSites = freshmanSitesByTeam.get(slug) ?? [];
+    const named = fSites.length > 1;
+    const schoolFreshman: Candidate | null =
+      fSites.length === 0
+        ? null
+        : {
+            info: { source: 'school', url: fSites.find((s) => s.list.url !== null)?.list.url ?? null },
+            readAt: fSites.map((s) => s.list.checkedOn).reduce<string | null>((a, b) => (b !== null && (a === null || b > a) ? b : a), null),
+            ...lessAbove(entriesOf(fSites.flatMap((s) => schoolRows(s.list, named ? (s.squad ?? null) : null)))),
+          };
+    const freshman = squadOf('freshman', [mpFreshman, ...(schoolFreshman ? [schoolFreshman] : [])], undefined, slug, mpRows, onWarning);
+
+    return { slug, varsity, jv, freshman };
   });
 
   // The overlay's records no MaxPreps row answers to, by the record's own row keys or by its person

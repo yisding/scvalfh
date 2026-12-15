@@ -33,7 +33,7 @@
  * only (both read 2026-11-06).
  */
 
-import { getJvSquad, type MergedPlayer, type RosterList } from '../players/rosters';
+import { getJvSquad, type MergedPlayer, type RosterList, type TeamSquad } from '../players/rosters';
 import type { TeamSlug } from '../types';
 
 export { JvSiteRosterPlayerSchema, JvSiteRosterSchema, JvSiteRostersFileSchema, type JvSiteRoster, type JvSiteRostersFile } from './jv-site-rosters-schema';
@@ -52,9 +52,12 @@ export interface JvRoster {
   sourceLabel: string | null;
   /** When the list was read: an ISO timestamp (MaxPreps) or a date key (a school site). */
   readAt: string;
-  /** The JV players, less those on the varsity roster. */
+  /** The JV players, less those on the varsity roster (a freshman list's: less those on the varsity and JV rosters). */
   players: JvRosterPlayer[];
-  /** Players the source lists who are on the varsity roster the page shows, left off `players`. */
+  /**
+   * Players the source lists who are on the varsity roster the page shows, left off `players` (for a freshman list,
+   * those on the varsity or JV roster).
+   */
   onVarsity: number;
   /** 'curated' when a person chose the list shown (rosters-enrichment.json `listOfRecord`), not the fuller-list rule. */
   chosenBy: 'rule' | 'curated';
@@ -86,11 +89,18 @@ const labelOf = (l: RosterList): string | null => (l.source === 'maxpreps' ? 'Ma
  * is still returned (with no players), so the page can say so rather than drop the section silently.
  */
 export function getJvRoster(slug: TeamSlug): JvRoster | null {
-  const squad = getJvSquad(slug);
+  return squadRoster(slug, getJvSquad(slug), 'JV');
+}
+
+/**
+ * A squad below varsity as a team page lists it (getJvRoster's rules, and lib/freshman/freshman-rosters.ts' at the
+ * freshman level); null when no source lists its players.
+ */
+export function squadRoster(slug: TeamSlug, squad: TeamSquad | undefined, level: 'JV' | 'freshman'): JvRoster | null {
   if (!squad || squad.record === null) return null;
   const [shown, ...rest] = squad.lists;
   // A list of record is a list somebody read: it has a date.
-  if (shown.readAt === null) throw new Error(`lib/jv/jv-rosters.ts: ${slug}: the JV list of record was never read`);
+  if (shown.readAt === null) throw new Error(`lib/jv/jv-rosters.ts: ${slug}: the ${level} list of record was never read`);
   const other = rest.find((l) => l.count > 0) ?? null;
   return {
     slug,

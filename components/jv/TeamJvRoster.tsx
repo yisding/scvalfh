@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { listWords } from '../../lib/format';
 import { RecruitingLines } from '../teams/TeamRoster';
 import ExternalLink from '../ui/ExternalLink';
@@ -14,23 +16,29 @@ import type { TeamJvRosterView } from './jv-roster-view';
  * (lib/jv/jv-rosters.ts): the footnote counts them, and a list that is all varsity players says so in
  * place of the grid. Only a school some source lists JV players for gets this section
  * (components/jv/jv-roster-view.ts returns null otherwise).
+ *
+ * The freshman roster section is this one at the freshman level (`view.level`): the same list and footnote in its
+ * own words, a player on the varsity or JV roster above not repeated, and a heading over each of the school's
+ * freshman teams where it fields two and names them.
  */
 export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
   const { rows, showNumbers } = view;
   const hasCaptain = rows.some((r) => r.captain);
+  const level = view.level === 'freshman' ? 'freshman' : 'JV';
+  const above = view.level === 'freshman' ? 'the varsity or JV roster above' : 'the varsity roster above';
   const sourceName =
     view.source === 'maxpreps'
-      ? 'MaxPreps’ JV roster'
+      ? `MaxPreps’ ${level} roster`
       : view.sourceLabel === null
-        ? `${view.teamName}’s own JV list`
-        : `${view.teamName}’s JV list on ${view.sourceLabel}`;
+        ? `${view.teamName}’s own ${level} list`
+        : `${view.teamName}’s ${level} list on ${view.sourceLabel}`;
   // A school's own list that no public page carries has nowhere to link.
   const pill =
     view.sourceUrl === null ? null : (
       <ul className="sx-linkrow">
         <li>
           <ExternalLink href={view.sourceUrl} className="sx-action">
-            {view.source === 'maxpreps' ? 'MaxPreps JV roster' : `${view.sourceLabel} JV roster`}
+            {view.source === 'maxpreps' ? `MaxPreps ${level} roster` : `${view.sourceLabel} ${level} roster`}
           </ExternalLink>
         </li>
       </ul>
@@ -39,7 +47,7 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
     return (
       <div>
         <p className="sx-empty">
-          Every player on {sourceName} is on the varsity roster above, so none is repeated here.
+          Every player on {sourceName} is on {above}, so none is repeated here.
         </p>
         {pill}
       </div>
@@ -47,60 +55,67 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
   }
   return (
     <div>
-      <ul className="sx-auto m-0 list-none p-0">
-        {rows.map((row) => (
-          <li key={row.key} className="flex min-w-0 items-baseline gap-3 border-b border-hairline py-1.5">
-            {showNumbers ? (
-              <span className={['sx-num shrink-0 text-right text-body text-ink-2', view.numberChars > 3 ? 'w-11' : 'w-8'].join(' ')}>
-                <JerseyNumber number={row.jersey ?? null} />
-              </span>
-            ) : null}
-            {/* The spaces between the parts and lines are for the page's plain text (a search snippet); the
-                item is a flex row and the lines are blocks, so none is drawn (RecruitingLines). */}{' '}
-            <span className="min-w-0 flex-1">
-              <span className="block text-body font-medium text-ink">
-                {row.name}
-                {row.captain ? (
-                  <>
-                    {' '}
-                    <span className="text-cell font-semibold text-ink-2">
-                      <span aria-hidden="true">C</span>
-                      <span className="sr-only"> captain</span>
-                    </span>
-                  </>
+      {view.sections.map((section) => (
+        <Fragment key={section.name ?? ''}>
+          {section.name !== null ? <h3 className="mt-4 mb-1 text-lead text-ink first:mt-0">{section.name}</h3> : null}
+          <ul className="sx-auto m-0 list-none p-0">
+            {section.rows.map((row) => (
+              <li key={row.key} className="flex min-w-0 items-baseline gap-3 border-b border-hairline py-1.5">
+                {showNumbers ? (
+                  <span className={['sx-num shrink-0 text-right text-body text-ink-2', view.numberChars > 3 ? 'w-11' : 'w-8'].join(' ')}>
+                    <JerseyNumber number={row.jersey ?? null} />
+                  </span>
                 ) : null}
-              </span>
-              <RecruitingLines
-                row={{ ...row, commitment: null }}
-                facts={
-                  row.facts.length > 0 ? (
-                    <span className="block text-meta text-ink-2">
-                      {row.facts.map((fact, i) => (
-                        <span key={i}>
-                          {i > 0 ? ', ' : null}
-                          <span className="whitespace-nowrap">{fact}</span>
+                {/* The spaces between the parts and lines are for the page's plain text (a search snippet); the
+                    item is a flex row and the lines are blocks, so none is drawn (RecruitingLines). */}{' '}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-body font-medium text-ink">
+                    {row.name}
+                    {row.captain ? (
+                      <>
+                        {' '}
+                        <span className="text-cell font-semibold text-ink-2">
+                          <span aria-hidden="true">C</span>
+                          <span className="sr-only"> captain</span>
                         </span>
-                      ))}
-                    </span>
-                  ) : null
-                }
-              />
-            </span>
-          </li>
-        ))}
-      </ul>
+                      </>
+                    ) : null}
+                  </span>
+                  <RecruitingLines
+                    row={{ ...row, commitment: null }}
+                    facts={
+                      row.facts.length > 0 ? (
+                        <span className="block text-meta text-ink-2">
+                          {row.facts.map((fact, i) => (
+                            <span key={i}>
+                              {i > 0 ? ', ' : null}
+                              <span className="whitespace-nowrap">{fact}</span>
+                            </span>
+                          ))}
+                        </span>
+                      ) : null
+                    }
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
 
       <div className="sx-note">
         <p className="m-0">
           {view.source === 'maxpreps' ? (
-            <>What the coach entered on MaxPreps&rsquo; JV roster as of {view.asOf}.</>
+            <>
+              What the coach entered on MaxPreps&rsquo; {level} roster as of {view.asOf}.
+            </>
           ) : view.sourceLabel === null ? (
             <>
-              {view.teamName}&rsquo;s own JV list, as of {view.asOf}.
+              {view.teamName}&rsquo;s own {level} list, as of {view.asOf}.
             </>
           ) : (
             <>
-              {view.teamName}&rsquo;s own JV list on {view.sourceLabel}, as read {view.asOf}.
+              {view.teamName}&rsquo;s own {level} list on {view.sourceLabel}, as read {view.asOf}.
             </>
           )}{' '}
           Anything the source leaves blank is left blank, never guessed.
@@ -124,17 +139,25 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
           </p>
         ) : null}
         {view.profilePlatforms.length > 0 ? (
-          <p className="mt-1 mb-0">
-            Profile links go to JV players&rsquo; own recruiting pages on {listWords(view.profilePlatforms)},
-            each matched to a player here by name, sport, and school or class year. They were looked for
-            by hand on {view.profilesCheckedOn}, and recall is partial: a player with no link may still
-            have a profile.
-          </p>
+          view.profilesCheckedOn !== null ? (
+            <p className="mt-1 mb-0">
+              Profile links go to {level} players&rsquo; own recruiting pages on {listWords(view.profilePlatforms)},
+              each matched to a player here by name, sport, and school or class year. They were looked for
+              by hand on {view.profilesCheckedOn}, and recall is partial: a player with no link may still
+              have a profile.
+            </p>
+          ) : (
+            <p className="mt-1 mb-0">
+              Profile links go to {level} players&rsquo; own recruiting pages on {listWords(view.profilePlatforms)},
+              each matched to a player here by name, sport, and school or class year. No one has searched
+              for {level} players&rsquo; pages, so most players with a profile have no link.
+            </p>
+          )
         ) : null}
         {view.onVarsity > 0 ? (
           <p className="mt-1 mb-0">
             {view.onVarsity === 1 ? 'One more player' : `${view.onVarsity} more players`} on {sourceName}{' '}
-            {view.onVarsity === 1 ? 'is' : 'are'} on the varsity roster above and{' '}
+            {view.onVarsity === 1 ? 'is' : 'are'} on {above} and{' '}
             {view.onVarsity === 1 ? 'is' : 'are'} not repeated here.
           </p>
         ) : null}

@@ -7,12 +7,18 @@
  * (data/<sport>/clubs.json `jvAffiliations`, in the varsity roster's club-line words). JV players stay apart from varsity otherwise:
  * nothing here feeds the varsity roster or the commitments, which are built from the varsity rosters alone.
  *
+ * The freshman roster section (buildTeamFreshmanRosterView) is the same view one level down: the school's freshman
+ * list from lib/freshman/freshman-rosters.ts, less the players on the varsity and JV rosters above it, in sections by
+ * the school's own freshman team where it fields two (Mitty's "Freshman A" and "Freshman B"). Its rows link the
+ * players' own recruiting pages where data/player-accounts.json has them; no club line (clubs.json ties JV players only).
+ *
  * SERVER-ONLY: reads lib/jv/jv-rosters, which imports the data files.
  */
 
 import { dateWithYear, gradeWord, shortDate, toLocalTimestamp } from '../../lib/format';
 import { getJvProfilesFile } from '../../lib/jv/jv-profiles';
-import { getJvRoster } from '../../lib/jv/jv-rosters';
+import { getFreshmanRoster } from '../../lib/freshman/freshman-rosters';
+import { getJvRoster, type JvRoster } from '../../lib/jv/jv-rosters';
 import { sortedPlayers } from '../../lib/players/rosters';
 import { getTeamBySlug } from '../../lib/teams';
 import type { TeamSlug } from '../../lib/types';
@@ -34,8 +40,16 @@ export interface JvRosterRow {
 }
 
 export interface TeamJvRosterView {
+  /** The squad: the JV, or the freshman team (buildTeamFreshmanRosterView). */
+  level: 'jv' | 'freshman';
   teamName: string;
+  /** Every row, in the order the sections list them. */
   rows: JvRosterRow[];
+  /**
+   * The rows by the school's own team, where it fields two at the level and names them ("Freshman A"); otherwise one
+   * section with no name.
+   */
+  sections: Array<{ name: string | null; rows: JvRosterRow[] }>;
   /** false when the source gives no number for any player: the column is dropped. */
   showNumbers: boolean;
   /** The longest number on the list, in characters, to size that column. */
@@ -48,38 +62,59 @@ export interface TeamJvRosterView {
   /** "Fri Nov 6" (MaxPreps' read) or "Nov 6, 2026" (the day a school's page was read). */
   asOf: string;
   /**
-   * The other source's list, when it names a JV player: its words for the footnote ("MaxPreps’ JV roster",
+   * The other source's list, when it names a player: its words for the footnote ("MaxPreps’ JV roster",
    * "the JV list on palyathletics.com"), its page, how many JV players it lists less the varsity ones, and why
    * the list above is the one shown: it is the 'fuller', the two list as many and the school's own is shown
    * (a 'tie'), or a person 'chose' it (lib/jv/jv-rosters.ts).
    */
   other: { words: string; url: string | null; count: number; shown: 'fuller' | 'tie' | 'chose' } | null;
-  /** Players the source lists who are on the varsity roster above: not repeated (lib/jv/jv-rosters.ts). */
+  /**
+   * Players the source lists who are on a roster above: not repeated (lib/jv/jv-rosters.ts). For the JV, the varsity
+   * roster; for the freshman team, the varsity and JV rosters.
+   */
   onVarsity: number;
   /** The platforms the rows' profile links go to, for the footnote ("SportsRecruits"); [] when none. */
   profilePlatforms: string[];
-  /** When the JV profiles were looked for: "Nov 6, 2026". */
-  profilesCheckedOn: string;
+  /** When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, which no round has searched. */
+  profilesCheckedOn: string | null;
 }
 
 /** The JV roster section for a registry school, or null when no source lists its JV players. */
 export function buildTeamJvRosterView(slug: TeamSlug): TeamJvRosterView | null {
+  return squadView(slug, 'jv', getJvRoster(slug));
+}
+
+/** The freshman roster section for a registry school, or null when no source lists its freshman players (or the build has no freshman level). */
+export function buildTeamFreshmanRosterView(slug: TeamSlug): TeamJvRosterView | null {
+  return squadView(slug, 'freshman', getFreshmanRoster(slug));
+}
+
+function squadView(slug: TeamSlug, level: TeamJvRosterView['level'], roster: JvRoster | null): TeamJvRosterView | null {
   const team = getTeamBySlug(slug);
-  const roster = getJvRoster(slug);
   if (!team || !roster) return null;
-  // By number when most players have one (the varsity roster's rule), else by last name.
-  const rows = sortedPlayers(roster).map((p): JvRosterRow => ({
-    key: p.key,
-    name: p.shownName,
-    jersey: p.jersey,
-    captain: p.isCaptain,
-    facts: [p.grade === null ? null : gradeWord(p.grade), rowPositionWords(p), p.height].filter((f): f is string => f !== null),
-    profiles: profileLinks(p.profiles),
-    clubs: p.playerId === null ? [] : jvPlayerClubGroups(slug, p.playerId),
+  const jv = level === 'jv';
+  const levelWord = jv ? 'JV' : 'freshman';
+  // Each of the school's teams at the level in the order its list names them first, then by number when most
+  // players have one (the varsity roster's rule), else by last name.
+  const names = [...new Set(roster.players.map((p) => p.squadName))];
+  const sections = names.map((name) => ({
+    name,
+    rows: sortedPlayers({ players: roster.players.filter((p) => p.squadName === name) }).map((p): JvRosterRow => ({
+      key: p.key,
+      name: p.shownName,
+      jersey: p.jersey,
+      captain: p.isCaptain,
+      facts: [p.grade === null ? null : gradeWord(p.grade), rowPositionWords(p), p.height].filter((f): f is string => f !== null),
+      profiles: profileLinks(p.profiles),
+      clubs: jv && p.playerId !== null ? jvPlayerClubGroups(slug, p.playerId) : [],
+    })),
   }));
+  const rows = sections.flatMap((s) => s.rows);
   return {
+    level,
     teamName: team.name,
     rows,
+    sections: sections.length > 0 ? sections : [{ name: null, rows: [] }],
     showNumbers: rows.some((r) => r.jersey !== null),
     numberChars: Math.max(0, ...rows.map((r) => r.jersey?.length ?? 0)),
     source: roster.source,
@@ -90,10 +125,10 @@ export function buildTeamJvRosterView(slug: TeamSlug): TeamJvRosterView | null {
       ? {
           words:
             roster.other.source === 'maxpreps'
-              ? 'MaxPreps’ JV roster'
+              ? `MaxPreps’ ${levelWord} roster`
               : roster.other.sourceLabel === null
-                ? `${team.name}’s own JV list`
-                : `the JV list on ${roster.other.sourceLabel}`,
+                ? `${team.name}’s own ${levelWord} list`
+                : `the ${levelWord} list on ${roster.other.sourceLabel}`,
           url: roster.other.url,
           count: roster.other.count,
           shown: roster.chosenBy === 'curated' ? 'chose' : roster.other.count === roster.players.length ? 'tie' : 'fuller',
@@ -101,6 +136,6 @@ export function buildTeamJvRosterView(slug: TeamSlug): TeamJvRosterView | null {
       : null,
     onVarsity: roster.onVarsity,
     profilePlatforms: profilePlatformWords(roster.players.flatMap((p) => p.profiles.map((x) => x.platform))),
-    profilesCheckedOn: dateWithYear(`${getJvProfilesFile().capturedAt}T12:00:00`),
+    profilesCheckedOn: jv ? dateWithYear(`${getJvProfilesFile().capturedAt}T12:00:00`) : null,
   };
 }
