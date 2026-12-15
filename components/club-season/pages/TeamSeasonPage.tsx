@@ -31,7 +31,7 @@ import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayer
  * evidence of a school link (its status and sources) is left to the club's page. Since §47 (owner decision,
  * 2026-12-14) such a player is a person of the registry (a club person, lib/players/club-people.ts) and her row also
  * shows the high school her own recruiting pages name, a school this site covers linking its page and any other by
- * name and town, with every recruiting page of hers found (lib/players/club-player-index.ts). The
+ * name and town, with her recruiting pages, one a site (lib/players/club-player-index.ts). The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
  * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages

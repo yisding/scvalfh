@@ -160,23 +160,23 @@ export function profileLabel(x: Pick<PlayerProfile, 'platform' | 'sport'>): stri
 /**
  * A row's profile links in the roster's order, NCSA first and field hockey first; shared with the
  * JV roster (components/jv/jv-roster-view.ts), so both lists word and order them the same. A player may have
- * several pages on one platform in a sport (data/player-accounts.json, owner decision 2026-12-15): they keep the
- * order they come in, her primary page first (lib/players/accounts-schema.ts primaryFirst), and each after the
- * first is numbered, "Hudl profile 2", so no two links read the same.
+ * several pages on one platform in a sport (data/player-accounts.json, owner decision 2026-12-15), but a row
+ * shows one link per site and sport (owner decision 2026-12-15, later): her primary page, which comes first
+ * (lib/players/accounts-schema.ts primaryFirst). The others stay in the data and are not shown.
  */
 export function profileLinks(profiles: readonly PlayerProfile[]): RosterProfileLink[] {
-  const seen = new Map<string, number>();
+  const seen = new Set<string>();
   return [...profiles]
     .sort(
       (a, b) =>
         PROFILE_ORDER.indexOf(a.platform) - PROFILE_ORDER.indexOf(b.platform) ||
         (a.sport ?? '').localeCompare(b.sport ?? ''),
     )
-    .map((x) => {
+    .flatMap((x) => {
       const label = profileLabel(x);
-      const n = (seen.get(label) ?? 0) + 1;
-      seen.set(label, n);
-      return { label: n === 1 ? label : `${label} ${n}`, url: x.url };
+      if (seen.has(label)) return [];
+      seen.add(label);
+      return [{ label, url: x.url }];
     });
 }
 
@@ -219,8 +219,8 @@ export interface RosterRow {
   /** Grade, position(s), height — only the ones somebody published, in that order. */
   facts: RosterFact[];
   /**
-   * The player's own recruiting pages, NCSA first, field hockey first; of several on one platform in a sport, her
-   * primary page first and the others numbered ("Hudl profile 2").
+   * The player's own recruiting pages, NCSA first, field hockey first; one a site and sport: of several, her primary
+   * page alone (profileLinks).
    */
   profiles: RosterProfileLink[];
   /**

@@ -188,15 +188,18 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     expect(primaryFirst(list)).toEqual(list);
   });
 
-  it('numbers a row\'s second page on a platform, the primary first', () => {
+  it('shows one page a site and sport on a row, the primary; the others stay unshown', () => {
     const shown = profileLinks([
       { platform: 'hudl', url: 'https://www.hudl.com/profile/3', classOf: null, note: null },
       { platform: 'ncsa', url: ncsa.url, classOf: null, note: null },
       { platform: 'hudl', url: 'https://www.hudl.com/profile/1', classOf: null, note: null },
+      { platform: 'hudl', url: 'https://www.hudl.com/profile/4', classOf: null, note: null, sport: 'lacrosse' },
     ]);
-    expect(shown.map((l) => l.url)).toEqual([ncsa.url, 'https://www.hudl.com/profile/3', 'https://www.hudl.com/profile/1']);
-    expect(new Set(shown.map((l) => l.label)).size).toBe(3);
-    expect(shown[2].label).toMatch(/ 2$/);
+    expect(shown).toEqual([
+      { label: 'NCSA profile', url: ncsa.url },
+      { label: 'Hudl profile', url: 'https://www.hudl.com/profile/3' },
+      { label: 'Hudl lacrosse profile', url: 'https://www.hudl.com/profile/4' },
+    ]);
   });
 
   it('settles two records\' pages made one person\'s: one primary a platform, the first marked or else the first', () => {
