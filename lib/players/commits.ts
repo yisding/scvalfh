@@ -34,7 +34,6 @@
 import bundled from '../../data/commitments.json';
 import { validateData } from '../data-file';
 import {
-  COLLEGE_DIVISIONS,
   CommitsFileSchema,
   type College,
   type CollegeProgram,
@@ -210,19 +209,11 @@ const ORDERED: readonly Commitment[] = [...file.commitments]
   )
   .map(({ c }) => c);
 
-/** A college's highest level across its programs: the index in COLLEGE_DIVISIONS (0 = Division I). */
-const topLevel = (college: College) => Math.min(...college.programs.map((p) => COLLEGE_DIVISIONS.indexOf(p.division)));
+/** Colleges in display order: alphabetical by display name ("Stanford", "UC Davis"), then by slug. */
+const byCollegeName = (a: College, b: College): number =>
+  collegeDisplayName(a).localeCompare(collegeDisplayName(b), 'en', { sensitivity: 'base' }) || a.slug.localeCompare(b.slug);
 
-/**
- * Colleges in display order: the most committed players first, then the highest level of any of its
- * programs here (Division I first), then display name.
- */
-const COLLEGES_ORDERED: readonly College[] = [...file.colleges].sort(
-  (a, b) =>
-    BY_COLLEGE.get(b.slug)!.length - BY_COLLEGE.get(a.slug)!.length ||
-    topLevel(a) - topLevel(b) ||
-    collegeDisplayName(a).localeCompare(collegeDisplayName(b)),
-);
+const COLLEGES_ORDERED: readonly College[] = [...file.colleges].sort(byCollegeName);
 
 /** The file as this build's pages read it: its round's capturedAt, notes and builtBy, and its players' records. */
 export function getCommitsFile(): CommitsView {
@@ -243,7 +234,7 @@ export function getCommitments(): readonly Commitment[] {
   return ORDERED;
 }
 
-/** Every college, in display order: most players, then division, then name. */
+/** Every college, in display order: alphabetical by display name. */
 export function getColleges(): readonly College[] {
   return COLLEGES_ORDERED;
 }

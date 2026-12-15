@@ -10,7 +10,7 @@
  *     the build; no title or description names a player;
  *   - honesty: "Signed" only where the file says signed, a date only "as of", and every row links
  *     the pages it rests on, labelled by kind and host, never by path;
- *   - order: classes earliest first, then school and name; colleges with the most players first;
+ *   - order: classes earliest first, then school and name; colleges alphabetically by name;
  *   - regions: each commitment sits in its school's half of the state, in that region's
  *     `data-region-scope` block under the switcher, NorCal first.
  *
@@ -291,15 +291,15 @@ describe('buildCommitsView (/commits)', () => {
     }
   });
 
-  it('lists each college once per region it has players from, the most of the region’s players first', () => {
+  it('lists each college once per region it has players from, alphabetically by name', () => {
     for (const region of view.regions) {
       const mine = getCommitments().filter((c) => commitRegion(c) === region.id);
       const count = (slug: string) => mine.filter((c) => c.college === slug).length;
       const slugs = region.colleges.map((c) => c.slug);
       expect(new Set(slugs)).toEqual(new Set(mine.map((c) => c.college)));
       expect(new Set(slugs).size).toBe(slugs.length);
-      const counts = slugs.map(count);
-      expect(counts).toEqual([...counts].sort((a, b) => b - a));
+      const names = region.colleges.map((c) => c.name);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
       for (const row of region.colleges) {
         const college = getCollege(row.slug)!;
         const sports = new Set(mine.filter((c) => c.college === row.slug).map((c) => c.sport));

@@ -3480,9 +3480,8 @@ what "Committed", "Signed" and the "as of" date mean, and that recall is partial
   ("Stanford, CA"), then one line per program a player here committed to (the sport, its division
   and its conference when it has one: "Field hockey · NCAA Division I · ACC"), how many players here
   committed there and from which schools, and each program's page on the college's own athletics
-  site ("Stanford field hockey", "St. Lawrence soccer", off-site links). Colleges with the most
-  players come first, then by the highest level of any of their programs here (Division I before
-  II, III, NAIA, NJCAA and CCCAA), then by name.
+  site ("Stanford field hockey", "St. Lawrence soccer", off-site links). Colleges run in
+  alphabetical order by display name.
 - **Nothing found** is a real state: the lede says no public page we found shows a commitment, one
   empty state stands where the classes would be, and the colleges section is left out.
 
