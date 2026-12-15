@@ -37,6 +37,7 @@ import { WBAL_BASKETBALL_SEEDS } from './registry/basketball/wbal';
 import { WCAL_BASKETBALL_SEEDS } from './registry/basketball/wcal';
 import { AAA_SOCCER_SEEDS } from './registry/soccer/aaa';
 import { BVAL_SOCCER_SEEDS } from './registry/soccer/bval';
+import { CCS_INDEPENDENTS_SOCCER_SEEDS } from './registry/soccer/independents';
 import { PAL_SOCCER_SEEDS } from './registry/soccer/pal';
 import { PCAL_SOCCER_SEEDS } from './registry/soccer/pcal';
 import { PSAL_SOCCER_SEEDS } from './registry/soccer/psal';
@@ -143,7 +144,7 @@ const SEEDS_BY_LEAGUE = bySport<Readonly<Record<LeagueId, readonly Seed[]>>>({
   soccer: {
     scval: SCVAL_SOCCER_SEEDS, bval: BVAL_SOCCER_SEEDS, wcal: WCAL_SOCCER_SEEDS, wbal: WBAL_SOCCER_SEEDS,
     pal: PAL_SOCCER_SEEDS, sccal: SCCAL_SOCCER_SEEDS, pcal: PCAL_SOCCER_SEEDS, psal: PSAL_SOCCER_SEEDS,
-    aaa: AAA_SOCCER_SEEDS,
+    aaa: AAA_SOCCER_SEEDS, independents: CCS_INDEPENDENTS_SOCCER_SEEDS,
   },
   basketball: {
     scval: SCVAL_BASKETBALL_SEEDS, bval: BVAL_BASKETBALL_SEEDS, wcal: WCAL_BASKETBALL_SEEDS, wbal: WBAL_BASKETBALL_SEEDS,
@@ -368,12 +369,13 @@ const EXPECTED_ACRONYM_COLLISIONS = bySport<readonly string[]>({
 
 /**
  * The registry's size: field hockey's 102 teams; volleyball's 160 (SCVAL's 15, BVAL's 26, the WCAL's 6, the WBAL's 13,
- * the PAL's 16, the SCCAL's 7, the PCAL's 31, the PSAL's 24, the AAA's 13 and the CCS independents' 9); soccer's 136
- * (the volleyball registry's first 60, the PAL's 16, the SCCAL's 6, the PCAL's 27, the PSAL's 14 and the AAA's 13); basketball's
+ * the PAL's 16, the SCCAL's 7, the PCAL's 31, the PSAL's 24, the AAA's 13 and the CCS independents' 9); soccer's 138
+ * (the volleyball registry's first 60, the PAL's 16, the SCCAL's 6, the PCAL's 27, the PSAL's 14, the AAA's 13 and the CCS
+ * independents' 2, Oakwood and Luis Valdez, since 2026-12-15); basketball's
  * 158 (SCVAL's 15, BVAL's 26, the WCAL's 8, the WBAL's 8, the PAL's 16, the SCCAL's 6, the PCAL's 31, the PSAL's 23, the
  * AAA's 17 and the CCS independents' 8); the VAL's 11 middle schools.
  */
-const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 136, basketball: 158, volleyball: 160, 'val-soccer': 11 });
+const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 138, basketball: 158, volleyball: 160, 'val-soccer': 11 });
 
 function assertRegistry(): void {
   const fail = (m: string): never => {

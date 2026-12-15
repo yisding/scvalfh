@@ -282,6 +282,10 @@ const SOCCER_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   oconnell: null,
   'ruth-asawa-sota': null,
   'sf-international': '594219-san-francisco-international-huskies-jv',
+  // The CCS independents (2026-12-15): the Junior Varsity entry of each team's si.com `otherTeams`, read 2026-12-15.
+  // Oakwood's lists none.
+  'luis-valdez': '624881-luis-valdez-jv',
+  oakwood: null,
 };
 
 /**

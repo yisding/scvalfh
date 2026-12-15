@@ -3,19 +3,19 @@
     "captains": 0,
     "errors": 0,
     "players": 15,
-    "teams": 136,
+    "teams": 138,
     "withGrade": 15,
     "withHeight": 0,
     "withJersey": 13,
     "withPosition": 2
   },
-  "fetchedAt": "2026-12-15T13:59:26.080Z",
+  "fetchedAt": "2026-12-15T14:45:34.688Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-rosters.ts",
     "id": "maxpreps-html",
     "notes": [
-      "One entry per registry school, all 9 leagues and the : the school's freshman roster page on MaxPreps (<freshman team URL>roster/, the freshman sport season). A school whose freshman page lists nobody, or that has no freshman team page on MaxPreps at all (HTTP 404), has status empty: MaxPreps publishes no freshman roster for it, which is not a claim that the school fields no freshman team.",
+      "One entry per registry school, all 9 leagues and the CCS independents: the school's freshman roster page on MaxPreps (<freshman team URL>roster/, the freshman sport season). A school whose freshman page lists nobody, or that has no freshman team page on MaxPreps at all (HTTP 404), has status empty: MaxPreps publishes no freshman roster for it, which is not a claim that the school fields no freshman team.",
       "Rows are decoded exactly as the varsity roster rows are (GSSP_ROSTER_SERIALIZE_KEYS, cross-checked against the rendered table), and the page must be for the freshman sport season.",
       "Grade, position, jersey and height are whatever the coach entered on MaxPreps; blanks are null, never guessed.",
       "A school's own athletics site can publish its freshman list too: those are transcribed in data/<sport>/freshman-rosters-school-sites.json, and the team page shows the fuller of the two (lib/freshman/freshman-rosters.ts).",
@@ -2687,6 +2687,42 @@
       "staffCount": null,
       "status": "empty",
       "teamId": "26181128-698f-4d19-aee1-083d0b762ec5",
+      "warnings": [
+        "MaxPreps has no freshman team page for this school (HTTP 404)"
+      ]
+    },
+    {
+      "athleteCount": 0,
+      "deletedRows": 0,
+      "division": "ccs-independents",
+      "error": null,
+      "fetchedAt": "2026-12-15T14:45:34.688Z",
+      "maxprepsTeamId": null,
+      "name": "Luis Valdez Leadership Academy",
+      "players": [],
+      "rosterUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/soccer/girls/freshman/winter/roster/",
+      "slug": "luis-valdez",
+      "staffCount": null,
+      "status": "empty",
+      "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e",
+      "warnings": [
+        "MaxPreps has no freshman team page for this school (HTTP 404)"
+      ]
+    },
+    {
+      "athleteCount": 0,
+      "deletedRows": 0,
+      "division": "ccs-independents",
+      "error": null,
+      "fetchedAt": "2026-12-15T14:45:34.688Z",
+      "maxprepsTeamId": null,
+      "name": "Oakwood",
+      "players": [],
+      "rosterUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/soccer/girls/freshman/winter/roster/",
+      "slug": "oakwood",
+      "staffCount": null,
+      "status": "empty",
+      "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047",
       "warnings": [
         "MaxPreps has no freshman team page for this school (HTTP 404)"
       ]

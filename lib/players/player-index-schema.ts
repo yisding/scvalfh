@@ -22,7 +22,7 @@ import { z } from 'zod';
 
 import { JvResearchSchema, maxPrepsCareerId, primaryFirst, type AccountsFile } from './accounts-schema';
 import type { PlayersFile } from './registry-schema';
-import type { TeamRostersFile } from './team-rosters-schema';
+import { SQUAD_LEVELS, type TeamRostersFile } from './team-rosters-schema';
 import { httpsUrl, playerId } from '../schema-primitives';
 import { SPORT_IDS, type SportId } from '../sports/current';
 
@@ -96,12 +96,12 @@ export function currentSeason(file: PlayersFile, sport: SportId): string | null 
   return seasons.at(-1) ?? null;
 }
 
-/** person → the MaxPreps careers of her rows on one sport's rosters (varsity and JV). */
+/** person → the MaxPreps careers of her rows on one sport's rosters (varsity, JV and, where the sport has one, freshman). */
 function careersOnRosters(rosters: TeamRostersFile): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const t of rosters.teams) {
-    for (const level of ['varsity', 'jv'] as const) {
-      for (const l of t[level].players) {
+    for (const level of SQUAD_LEVELS) {
+      for (const l of t[level]?.players ?? []) {
         if (l.playerId === null || !l.maxpreps) continue;
         const set = out.get(l.playerId) ?? new Set<string>();
         for (const c of l.maxpreps.careerIds) set.add(c);

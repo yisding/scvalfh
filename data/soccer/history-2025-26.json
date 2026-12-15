@@ -511,6 +511,16 @@
       },
       "status": "available"
     },
+    "independents": {
+      "checked": [
+        "https://www.maxpreps.com/ca/soccer/girls/winter/25-26/league/pcal--santa-lucia/?leagueid=3c9ea12c-a71c-46e9-9d6f-8e0f163af436 (MaxPreps’ 2025-26 PCAL Santa Lucia girls soccer table, where it listed Oakwood)",
+        "https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: neither school is in a girls soccer league)"
+      ],
+      "checkedOn": "2026-12-15",
+      "league": "CCS independents",
+      "reason": "The CCS independents are this site’s grouping of two CCS schools whose leagues field no girls soccer team for them, so no 2025-26 table of them was published: MaxPreps listed Luis Valdez Leadership Academy in no league that season, and Oakwood in the PCAL’s Santa Lucia table with a single game. This site added the CCS independents’ girls soccer teams on December 15, 2026.",
+      "status": "unavailable"
+    },
     "pal": {
       "divisions": [
         {
