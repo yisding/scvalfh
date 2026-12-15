@@ -2518,6 +2518,22 @@ Milpitas's Natasha Lacuzong, a 2026 graduate, keeps her club-person record rathe
 Vista Christian stays a club person, since a tie would give the school's player two Hudl pages; Malika McKinney's
 MaxPreps class (2028) disagrees with her Hudl page's (2029); a Riordan roster lists Alexis Sales among its managers;
 four names with several namesakes in the area, and a beach roster with no class, are left as they were.
+**Several pages on one site** (2026-12-15, the owner's decision: "allow people to have more than one Hudl or other
+recruiting page per site. Let's make one the primary (ideally the most up to date one)"): a person in
+`data/player-accounts.json` may have several pages on one platform in one sport, and then exactly one of them carries
+`primary: true`, the one she keeps up (the newest team or season, the latest activity); a page alone on its platform
+carries no mark, and a person still has one MaxPreps page, since a career page shows only on its own career's row
+(`lib/players/accounts-schema.ts`, invariant 3). The player indexes list the primary first of its platform
+(`primaryFirst`), and a row shows every page, the primary first and each after it numbered ("Hudl profile 2";
+`components/teams/roster-view.ts` `profileLinks`). When `pnpm build-players` finds two records one person and both
+have a page on a platform, it keeps both and marks the first already marked primary, or else the page of the id that
+stayed (`settlePrimaries`), so a merge never stops a build; a person may move the mark. Filed the same day, each read
+again: the second pages earlier rounds had left out, one a platform (the Hudl club-team profiles of Maddie Willoughby,
+Sophie Cartagena, Amani Keller, Klea Kullolli, Addy Garry and Rebecca Li; Betty Kelsey's two Hudl profiles; the
+older field hockey Hudl profiles of Brooke Willoughby, Kate Watkins and Madison MacAloney; the second NCSA pages of
+Roxana Jafarpur, Sophie Sant and Colette von Klemperer), and Gia Johnson's tie to SAND 18-Black, her club person's
+Hudl page now her second (her school's profile, active in November 2026, primary). Two such pages are gone (Camryn
+Anderson's second Hudl profile, Scarlett Gammack's second SportsRecruits page).
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's

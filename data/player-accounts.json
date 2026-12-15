@@ -13077,7 +13077,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "Hudl profile lists \"Girls' Varsity Field Hockey\" (The Bishops School, 2024 - Present), class of 2028, La Jolla, CA; page name \"Brooke Willoughby\". Duplicate Hudl profile(s) for this player not linked: 24133603. The page's headline team is another sport; the field hockey team is in its Team History. The 2026-12-12 Hudl team-roster sweep found the page also lists her on The Bishops School's own girls lacrosse team (Girls' Varsity Lacrosse, 2024 - Present), so it is linked for lacrosse too; read twice."
+          "note": "Hudl profile lists \"Girls' Varsity Field Hockey\" (The Bishops School, 2024 - Present), class of 2028, La Jolla, CA; page name \"Brooke Willoughby\". Duplicate Hudl profile(s) for this player not linked: 24133603. The page's headline team is another sport; the field hockey team is in its Team History. The 2026-12-12 Hudl team-roster sweep found the page also lists her on The Bishops School's own girls lacrosse team (Girls' Varsity Lacrosse, 2024 - Present), so it is linked for lacrosse too; read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24133603",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her second page here: The Bishops School's girls' varsity field hockey (2026), class of 2028. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked profile (23416077) is primary, the fuller (jersey, position, field hockey and lacrosse 2024-2026); neither shows activity. Read in a browser 2026-12-15."
         }
       ]
     },
@@ -22416,7 +22432,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Pacific Grove High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Pacific Grove High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29388133",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her second Hudl profile, Sand City's Monterey Girls 17 Black (2025), the club she is tied to, class of 2028. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Pacific Grove profile (23417959) is primary, its activity the newer (October 2026; this one joined January 2026, nothing posted). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -30468,7 +30500,8 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Wilcox High School's own volleyball team on Hudl (Wilcox High School - Girls' Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+          "note": "On Wilcox High School's own volleyball team on Hudl (Wilcox High School - Girls' Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -30481,6 +30514,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21584621",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her second Hudl profile, Mountain View Volleyball Club's Girls 16 Black (2025; CBVC 14-Black and Academy West 15 HP earlier), the club she is tied to, no class year. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Wilcox profile (23142561) is primary, its activity the newer (September 2026; this one May 2025). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -35138,7 +35186,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Monte Vista Christian High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Monte Vista Christian High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29331207",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her Hudl profile names her club (Monterey Girls 18-Black; Sand City Volleyball Club); class of 2027. On Sand City Volleyball Club's league roster (2025-26 SAND 18-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -39981,7 +40045,8 @@
             }
           ],
           "classOf": 2028,
-          "note": "NCSA field hockey recruiting profile naming Leigh High School, San Jose, CA; class of 2028 agrees with the roster (Jr.), Forward/Midfielder. A second NCSA page, roxana-jafarpur1, says the same (one profile per platform is linked). Read with WebFetch on 2026-10-03."
+          "note": "NCSA field hockey recruiting profile naming Leigh High School, San Jose, CA; class of 2028 agrees with the roster (Jr.), Forward/Midfielder. A second NCSA page, roxana-jafarpur1, says the same (one profile per platform is linked). Read with WebFetch on 2026-10-03.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -39994,6 +40059,21 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-jose/leigh-high-school/roxana-jafarpur1",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her second page here: NCSA's Roxana Jafarpur '28, Leigh High School (San Jose), club NorCal Impact, the same page as her linked one, class of 2028. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked page (roxana-jafarpur) is primary, the two reading alike. Read in a browser 2026-12-15."
         }
       ]
     },
@@ -40105,7 +40185,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "Hudl profile lists \"Girls' Varsity Field Hockey\" (The Bishops School, 2024 - Present), class of 2028, La Jolla, CA, jersey 10; page name \"Kate Watkins\". Duplicate Hudl profile(s) for this player not linked: 26603711. The 2026-12-12 Hudl team-roster sweep found the page also lists her on The Bishops School's own girls lacrosse team (Girls' Varsity Lacrosse, 2024 - Present), so it is linked for lacrosse too; read twice."
+          "note": "Hudl profile lists \"Girls' Varsity Field Hockey\" (The Bishops School, 2024 - Present), class of 2028, La Jolla, CA, jersey 10; page name \"Kate Watkins\". Duplicate Hudl profile(s) for this player not linked: 26603711. The 2026-12-12 Hudl team-roster sweep found the page also lists her on The Bishops School's own girls lacrosse team (Girls' Varsity Lacrosse, 2024 - Present), so it is linked for lacrosse too; read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26603711",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her second page here: The Bishops School's girls' varsity field hockey (2026), class of 2028. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked profile (23454142) is primary, its activity the newer (June 2026; none on this one). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -50982,7 +51078,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Monte Vista Christian High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Monte Vista Christian High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26158031",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her second Hudl profile, Main Beach Volleyball Club's 16 Elite (2024), the club she is tied to, no class year. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Monte Vista Christian profile (20204302) is primary, its activity the newer (November 2026; this one May 2025). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -55381,7 +55493,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Carmel High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Carmel High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -55424,6 +55537,21 @@
           ],
           "classOf": 2027,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On Academy Volleyball Club's league roster (2025-26 Academy West 17 National). Found by the 2026-12-14 club round (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25151171",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her second Hudl profile, Academy Volleyball's 17 National West (2025; 16 National in 2024), the club she is tied to, class of 2027. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Carmel High School profile (15837601) is primary, its activity the newer (November 2026; this one May 2026). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -68747,6 +68875,37 @@
           ],
           "classOf": 2029,
           "note": "Her SportsRecruits volleyball profile names her club (16 Black; Marin Volleyball Club); class of 2029. On Marin Volleyball Club's league roster (2025-26 MARIN 15 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27136398",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile of Betty Kelsey (the club roster's Elizabeth): Marin Academy's varsity (San Rafael), class of 2029, her SportsRecruits page's. Primary of her two Hudl profiles, its activity the newer (September 2026). Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; read in a browser 2026-12-14 and 2026-12-15.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25645647",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her second Hudl profile, Marin Volleyball Club's 15 Black (2025; 14 Black in 2024), the club and team of her league roster, class of 2029. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Marin Academy profile (27136398) is primary, its activity the newer (this one June 2025). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -77335,27 +77494,6 @@
       ]
     },
     {
-      "playerId": "p807f19abbe",
-      "name": "Gianna Johnson",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29331207",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Her Hudl profile names her club (Monterey Girls 18-Black; Sand City Volleyball Club); class of 2027. On Sand City Volleyball Club's league roster (2025-26 SAND 18-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p809bc5fdaf",
       "name": "Allyson Huynh",
       "accounts": [
@@ -78178,7 +78316,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Pacific Grove High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Pacific Grove High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27208525",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her second Hudl profile, Sand City's Monterey Girls 17 Black (2025), the club she is tied to, no class year. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; her Pacific Grove profile (23762557) is primary, its activity the newer (November 2026; this one joined August 2025, nothing posted). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -86571,7 +86725,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "NCSA field hockey page headed 'SOPHIE SANT '27 RECRUITING PROFILE', Torrey Pines High School, San Diego, CA; class year agrees with the roster. A second NCSA page for the same name (sophie-sant, Goalkeepers) is not linked; one page per platform."
+          "note": "NCSA field hockey page headed 'SOPHIE SANT '27 RECRUITING PROFILE', Torrey Pines High School, San Diego, CA; class year agrees with the roster. A second NCSA page for the same name (sophie-sant, Goalkeepers) is not linked; one page per platform.",
+          "primary": true
         },
         {
           "platform": "sportsrecruits",
@@ -86629,6 +86784,21 @@
           ],
           "classOf": 2027,
           "note": "MAX Field Hockey athlete page: class of 2027, defense and midfield, hometown Rancho Santa Fe, CA; high school Torrey Pines, club Rush. It names the school (Torrey Pines), and the class year agrees with the roster. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-diego/torrey-pines-high-school/sophie-sant",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her second page here: NCSA's Sophie Sant '27, Torrey Pines High School (San Diego), goalkeeper, with nothing else filled in, class of 2027. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked page (sophie-sant5) is primary, the fuller (club RUSH Field Hockey, height, position). Read in a browser 2026-12-15."
         }
       ]
     },
@@ -106246,7 +106416,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "Hudl profile lists \"Womens Varsity FieldHockey\" (University City High School, 2024 - 2026), class of 2027, San Diego, CA, jersey 20; page name \"Madison MacAloney\". A second Hudl profile (30122306, header team Womens Varsity Lacrosse, FH team in its history) is not linked. The 2026-12-12 Hudl team-roster sweep found the page also lists her on University City High School's own girls lacrosse team (Womens Varsity Lacrosse, 2025 - Present), so it is linked for lacrosse too; read twice."
+          "note": "Hudl profile lists \"Womens Varsity FieldHockey\" (University City High School, 2024 - 2026), class of 2027, San Diego, CA, jersey 20; page name \"Madison MacAloney\". A second Hudl profile (30122306, header team Womens Varsity Lacrosse, FH team in its history) is not linked. The 2026-12-12 Hudl team-roster sweep found the page also lists her on University City High School's own girls lacrosse team (Womens Varsity Lacrosse, 2025 - Present), so it is linked for lacrosse too; read twice.",
+          "primary": true
         },
         {
           "platform": "sportsrecruits",
@@ -106274,6 +106445,21 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24674908",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her second page here: University City High School's women's varsity field hockey (2024-2026), jersey 20, class of 2027. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked profile (30122306) is primary, the newer (joined March 2026, field hockey 2026 and lacrosse); neither shows activity. Read in a browser 2026-12-15."
         }
       ]
     },
@@ -118592,6 +118778,22 @@
           ],
           "classOf": 2029,
           "note": "On Monte Vista Christian High School's own volleyball team on Hudl; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29211696",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her second Hudl profile, Monte Vista Christian's varsity (2026), class of 2029. Filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary; this one is primary, its activity the newer (October 2026; the older profile 18306823, MVC 2022-2026 and Academy West 18s, August 2026). Read in a browser 2026-12-15.",
+          "primary": true
         }
       ]
     },
@@ -125838,7 +126040,8 @@
             }
           ],
           "classOf": 2029,
-          "note": "NCSA field hockey profile, titled 'Coco von Klemperer '29': class of 2029, Los Gatos, CA; it names Los Gatos High School, and its statement begins 'My name is Colette (Coco) von Klemperer'. A second NCSA page of hers (colette-von-klemperer, the same school and class, with no statement) is not linked: one per platform. Found by the 2026-11-06 NCSA school-page sweep and re-read by an independent refuter."
+          "note": "NCSA field hockey profile, titled 'Coco von Klemperer '29': class of 2029, Los Gatos, CA; it names Los Gatos High School, and its statement begins 'My name is Colette (Coco) von Klemperer'. A second NCSA page of hers (colette-von-klemperer, the same school and class, with no statement) is not linked: one per platform. Found by the 2026-11-06 NCSA school-page sweep and re-read by an independent refuter.",
+          "primary": true
         },
         {
           "platform": "sportsrecruits",
@@ -125854,6 +126057,21 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/field-hockey-recruiting/california/los-gatos/los-gatos-high-school1/colette-von-klemperer",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her second page here: NCSA's Colette von Klemperer '29, Los Gatos High School, club Norcal Impact (U16, 2025; San Jose Fly U14, 2024), class of 2029. Not linked before, one page a platform; filed on the owner's decision of 2026-12-15 that a person may have more than one page on a site, one of them primary. Her linked page (coco-von-klemperer) is primary, the fuller (her statement). Read in a browser 2026-12-15."
         }
       ]
     },

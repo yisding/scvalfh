@@ -8,7 +8,10 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
+import type { PlayersFile } from '../lib/players/registry-schema';
+import { profileLinks } from '../components/teams/roster-view';
+import { rekeyAccounts, settlePrimaries } from '../scripts/build-players';
 import { accountsOfPerson, isCareerPage } from '../lib/players/player-index';
 import { careerOfAnotherSport } from '../lib/players/player-index-schema';
 import { readAccountsFile, teamRostersFile } from '../lib/players/registry-file';
@@ -61,18 +64,23 @@ describe('data/player-accounts.json', () => {
     expect(AccountsFileSchema.safeParse(withPeople([person('p0000000002', [page({})]), person('p0000000001', [page({ url: `${page({}).url}2` })])])).success).toBe(false);
   });
 
-  it('takes one page per platform in each sport, names every page\'s sports but a MaxPreps career page\'s, and keeps MAX Field Hockey to field hockey', () => {
-    const sr = (url: string, sports: string[]) => page({ platform: 'sportsrecruits', url, sports });
-    expect(
-      AccountsFileSchema.safeParse(
-        withPeople([person('p0000000001', [sr('https://nfhca.sportsrecruits.com/athlete/a', ['field-hockey']), sr('https://iwlca.sportsrecruits.com/athlete/a', ['lacrosse'])])]),
-      ).success,
-    ).toBe(true);
-    expect(
-      AccountsFileSchema.safeParse(
-        withPeople([person('p0000000001', [sr('https://iwlca.sportsrecruits.com/athlete/a', ['lacrosse']), sr('https://iwlca.sportsrecruits.com/athlete/b', ['lacrosse', 'soccer'])])]),
-      ).success,
-    ).toBe(false);
+  it('takes several pages on one platform in a sport with one primary, names every page\'s sports but a MaxPreps career page\'s, and keeps MAX Field Hockey to field hockey', () => {
+    const sr = (url: string, sports: string[], over: object = {}) => page({ platform: 'sportsrecruits', url, sports, ...over });
+    const ok = (accounts: object[]) => AccountsFileSchema.safeParse(withPeople([person('p0000000001', accounts)])).success;
+    expect(ok([sr('https://nfhca.sportsrecruits.com/athlete/a', ['field-hockey']), sr('https://iwlca.sportsrecruits.com/athlete/a', ['lacrosse'])])).toBe(true);
+    // Two lacrosse pages (owner decision 2026-12-15): exactly one of them is primary.
+    const a = 'https://iwlca.sportsrecruits.com/athlete/a';
+    const b = 'https://iwlca.sportsrecruits.com/athlete/b';
+    expect(ok([sr(a, ['lacrosse']), sr(b, ['lacrosse', 'soccer'])])).toBe(false); // none marked
+    expect(ok([sr(a, ['lacrosse']), sr(b, ['lacrosse', 'soccer'], { primary: true })])).toBe(true);
+    expect(ok([sr(a, ['lacrosse'], { primary: true }), sr(b, ['lacrosse', 'soccer'])])).toBe(true);
+    expect(ok([sr(a, ['lacrosse'], { primary: true }), sr(b, ['lacrosse', 'soccer'], { primary: true })])).toBe(false); // two marked
+    expect(ok([sr(a, ['lacrosse'], { primary: true })])).toBe(false); // a page alone is marked nothing
+    expect(ok([sr(a, ['lacrosse'], { primary: false })])).toBe(false); // the mark is `true` or absent
+    // Still one MaxPreps page a person: a career page shows only on its own career's row.
+    const career = (id: string) => page({ platform: 'maxpreps', url: `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, sports: undefined });
+    expect(ok([career('abc1'), career('abc2')])).toBe(false);
+    expect(ok([career('abc1'), { ...career('abc2'), primary: true }])).toBe(false);
     expect(AccountSchema.safeParse(page({ sports: undefined })).success).toBe(false);
     const maxpreps = { platform: 'maxpreps', url: 'https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=abc123', linkedBy: [{ build: 'field-hockey', list: 'varsity' }], classOf: null, note: null };
     expect(AccountSchema.safeParse(maxpreps).success).toBe(true);
@@ -160,6 +168,79 @@ describe('what this build shows of them', () => {
       });
       expect(shown.map((x) => x.url)).toEqual(kept.map((a) => a.url));
       kept.forEach((a, i) => expect(shown[i].sport !== undefined, a.url).toBe(named(a)));
+    }
+  });
+});
+
+describe('several pages on one platform (owner decision 2026-12-15)', () => {
+  const hudl = (n: number, over: Partial<Account> = {}): Account =>
+    ({ platform: 'hudl', url: `https://www.hudl.com/profile/${n}`, sports: ['volleyball'], linkedBy: [{ build: 'volleyball', list: 'club' }], classOf: null, note: null, ...over }) as Account;
+  const ncsa = page({ sports: ['volleyball'] }) as Account;
+
+  it('lists the primary page first of its platform, the rest in the file\'s order', () => {
+    expect(primaryFirst([ncsa, hudl(1), hudl(2), hudl(3, { primary: true })]).map((a) => a.url)).toEqual([
+      ncsa.url,
+      'https://www.hudl.com/profile/3',
+      'https://www.hudl.com/profile/1',
+      'https://www.hudl.com/profile/2',
+    ]);
+    const list = [hudl(1, { primary: true }), hudl(2)];
+    expect(primaryFirst(list)).toEqual(list);
+  });
+
+  it('numbers a row\'s second page on a platform, the primary first', () => {
+    const shown = profileLinks([
+      { platform: 'hudl', url: 'https://www.hudl.com/profile/3', classOf: null, note: null },
+      { platform: 'ncsa', url: ncsa.url, classOf: null, note: null },
+      { platform: 'hudl', url: 'https://www.hudl.com/profile/1', classOf: null, note: null },
+    ]);
+    expect(shown.map((l) => l.url)).toEqual([ncsa.url, 'https://www.hudl.com/profile/3', 'https://www.hudl.com/profile/1']);
+    expect(new Set(shown.map((l) => l.label)).size).toBe(3);
+    expect(shown[2].label).toMatch(/ 2$/);
+  });
+
+  it('settles two records\' pages made one person\'s: one primary a platform, the first marked or else the first', () => {
+    expect(settlePrimaries([hudl(1), hudl(2)])).toEqual([hudl(1, { primary: true }), hudl(2)]);
+    expect(settlePrimaries([hudl(1), hudl(2, { primary: true })])).toEqual([hudl(1), hudl(2, { primary: true })]);
+    expect(settlePrimaries([hudl(1, { primary: true }), hudl(2), hudl(3, { primary: true })])).toEqual([hudl(1, { primary: true }), hudl(2), hudl(3)]);
+    expect(settlePrimaries([hudl(1, { primary: true }), ncsa])).toEqual([hudl(1), ncsa]);
+    // A page on two sports: one record's primary A (field hockey) over B (field hockey and lacrosse), the other
+    // record's C (lacrosse). B gives way to A in field hockey, so lacrosse's primary is C, never B.
+    const fh = (n: number, sports: Account['sports'], over: Partial<Account> = {}) => hudl(n, { sports, ...over });
+    const settled = settlePrimaries([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'])]);
+    expect(settled).toEqual([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'], { primary: true })]);
+    expect(primaryIssues(settled)).toEqual([]);
+    // Every group at once, not one at a time: B (field hockey, marked) over A and C (field hockey and volleyball)
+    // would leave volleyball nothing to choose; A alone settles both sports (CodeRabbit's case on #360).
+    const both = (n: number, over: Partial<Account> = {}) => fh(n, ['field-hockey', 'volleyball'], over);
+    const merged = settlePrimaries([both(1), fh(2, ['field-hockey'], { primary: true }), both(3)]);
+    expect(merged).toEqual([both(1, { primary: true }), fh(2, ['field-hockey']), both(3)]);
+    expect(primaryIssues(merged)).toEqual([]);
+    // No choice works (three pages, each pair sharing a sport): left unmarked for the schema check to report.
+    const none = settlePrimaries([fh(1, ['field-hockey', 'volleyball']), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['volleyball', 'lacrosse'])]);
+    expect(none.some((a) => a.primary)).toBe(false);
+    expect(primaryIssues(none).length).toBeGreaterThan(0);
+  });
+
+  it('never stops a rebuild that finds two records one person: the pages of the id that stayed come first and lead', () => {
+    const registry = { players: [{ id: 'p0000000002', name: 'Ann Lee', formerIds: ['p0000000001'] }] } as unknown as PlayersFile;
+    const accounts = {
+      ...file,
+      players: [
+        { playerId: 'p0000000001', name: 'Ann Lee', accounts: [hudl(1)] },
+        { playerId: 'p0000000002', name: 'Ann Lee', accounts: [hudl(2), ncsa] },
+      ],
+    } as AccountsFile;
+    const out = rekeyAccounts(accounts, registry);
+    expect(out.players).toEqual([{ playerId: 'p0000000002', name: 'Ann Lee', accounts: [hudl(2, { primary: true }), ncsa, hudl(1)] }]);
+  });
+
+  it('marks a primary only where a person has several pages on its platform in a sport', () => {
+    for (const p of file.players) {
+      for (const a of p.accounts.filter((x) => x.primary)) {
+        const others = p.accounts.filter((x) => x !== a && x.platform === a.platform && (x.sports ?? []).some((s) => (a.sports ?? []).includes(s)));
+        expect(others.length, `${p.name}: ${a.url}`).toBeGreaterThan(0);
+      }
     }
   });
 });

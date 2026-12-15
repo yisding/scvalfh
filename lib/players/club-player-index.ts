@@ -45,7 +45,7 @@ export const ClubPlayerIndexFileSchema = z.strictObject({
       commitment: text.nullable(),
       /** The class (graduation year) her own pages give (data/players.json `classOf`); null where they give none or disagree. */
       classOf: z.number().int().min(2020).max(2040).nullable(),
-      /** [platform, url], in data/player-accounts.json's order. */
+      /** [platform, url], in data/player-accounts.json's order but for a primary page, first of its platform. */
       accounts: z.array(z.tuple([text, httpsUrl])),
     }),
   ),

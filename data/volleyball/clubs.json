@@ -40903,6 +40903,35 @@
         }
       ],
       "basis": "Found 2026-12-14 in the owner's follow-up of 2026-12-14 to the round of the top 25 teams of each age group (a second web search over the 15s-18s still without a school): Monterey's MaxPreps roster lists her (MaxPreps career 66dr9mvkfb3sc, hers in the registry), class of 2029, and IMUA Volleyball Club's league roster (Marina, near her school) lists Katelyn Gera, the full name of her Katy (2025-26 IMUA 15 National Veronica (15s)), a class its age group admits. No other tracked school has a player of the name. A league roster alone, which names no school: medium confidence. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p3a0d9a7525",
+      "name": "Gia Johnson",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 18-Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254691/roster",
+          "kind": "league-roster",
+          "quote": "SAND 18-Black (18s) | Johnson, Gianna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Gianna Johnson"
+        },
+        {
+          "url": "https://www.hudl.com/profile/29331207",
+          "kind": "hudl",
+          "quote": "Gianna Johnson ... Sand City Volleyball Club - Monterey Girls 18-Black Castroville, CA ... Jersey #: 9 Positions: L, DS Height & Weight: 5'2\" 105lbs Class of: 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-15: Monte Vista Christian's Gia Johnson (class of 2027, libero on its roster) is Sand City's Gianna Johnson, the club's league roster's (2025-26 SAND 18-Black (18s)): her Hudl profile of that name names Sand City's Monterey Girls 18-Black, a libero and DS of 5'2\", class of 2027, and her school's Hudl profile (Gianna Johnson, Monte Vista Christian varsity, libero and DS, 5'2\", class of 2027) is the same player. High confidence: a page of hers names the club. Left apart on 2026-12-14 because a tie would have given her two Hudl pages; tied on the owner's decision of 2026-12-15 that a person may have more than one page on a site, her school's profile (20561081, activity November 2026) primary. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     }
   ],
   "notSame": [

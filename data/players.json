@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 229,
-    "clubOnly": 5322,
+    "clubOnly": 5321,
     "multiSeason": 1803,
     "multiSport": 175,
     "nameOnly": 767,
-    "observations": 33412,
-    "players": 16812,
+    "observations": 33436,
+    "players": 16811,
     "review": 151,
     "stintConflicts": 219,
-    "stints": 19829,
+    "stints": 19828,
     "withCareer": 10723
   },
   "notes": [
@@ -25677,6 +25677,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "A. Teragawa",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -86362,6 +86367,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23416077/Brooke-Willoughby"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24133603"
             }
           ],
           "positions": [],
@@ -105961,6 +105972,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "M. Florean",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -148580,6 +148596,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23417959"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29388133"
             }
           ],
           "positions": [],
@@ -149910,6 +149932,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "31",
+              "name": "H. Gorecki-Cook",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -187838,6 +187865,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "G. Almgrem",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -202541,6 +202573,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/rebecca-li/?careerid=d489i4gp8ru44"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21584621"
             }
           ],
           "positions": [
@@ -232292,7 +232329,9 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p807f19abbe"
+      ],
       "id": "p3a0d9a7525",
       "identifiers": [
         {
@@ -232338,6 +232377,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20561081"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29331207"
             }
           ],
           "positions": [
@@ -264947,6 +264992,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/roxana-jafarpur/?careerid=3eebc58lajjbb"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-jose/leigh-high-school/roxana-jafarpur1"
             }
           ],
           "positions": [
@@ -265052,6 +265103,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "43",
+              "name": "I. Mendoza-Lopez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -265359,6 +265415,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23454142/Kate-Watkins"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26603711"
             }
           ],
           "positions": [],
@@ -322524,6 +322586,11 @@
               "lastName": "Gorecki-Cook",
               "name": "Piers Gorecki-Cook",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "00",
+              "name": "P. Gorecki-Cook",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -330546,6 +330613,11 @@
               "lastName": "Mendoza",
               "name": "Jovani Mendoza",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "J. Mendoza",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -340209,6 +340281,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20204302"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26158031"
             }
           ],
           "positions": [
@@ -369006,6 +369083,10 @@
               "lastName": "Gotlieb",
               "name": "Aviv Gotlieb",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Gotlieb",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -369560,6 +369641,11 @@
               "lastName": "Zhang",
               "name": "Jaden Zhang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "J. Zhang",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -369948,6 +370034,12 @@
               "kind": "prepdig",
               "src": "profile",
               "url": "https://prepdig.com/player/madison-willoughby/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25151171"
             }
           ],
           "positions": [
@@ -455262,6 +455354,18 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/elizabeth_kelsey3"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27136398"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25645647"
             }
           ],
           "positions": [],
@@ -512654,61 +512758,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p807f19abbe",
-      "identifiers": [
-        {
-          "club": "sand-city-volleyball-club",
-          "kind": "club-roster",
-          "name": "giannajohnson",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Gianna Johnson",
-      "nameParts": {
-        "first": "Gianna",
-        "last": "Johnson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Gianna Johnson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "3",
-          "level": "club",
-          "name": "Gianna Johnson",
-          "observations": [
-            {
-              "jersey": "3",
-              "lastName": "Johnson",
-              "name": "Gianna Johnson",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254691/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/29331207"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sand-city-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -518584,6 +518633,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23762557"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27208525"
             }
           ],
           "positions": [
@@ -577817,6 +577871,12 @@
               "kind": "maxfh",
               "src": "profile",
               "url": "https://maxfh.longstreth.com/athlete/?Athlete_ID=ID-14235636"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-diego/torrey-pines-high-school/sophie-sant"
             }
           ],
           "positions": [
@@ -622012,6 +622072,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Waluk",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -704052,6 +704117,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-diego/university-city-centurions/athletes/madison-macaloney/?careerid=ro2n31fp7sc44"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24674908"
             }
           ],
           "positions": [
@@ -785402,6 +785473,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/18306823"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29211696"
             }
           ],
           "positions": [
@@ -835722,6 +835799,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://nfhca.sportsrecruits.com/athlete/colette_von_klemperer"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/los-gatos/los-gatos-high-school1/colette-von-klemperer"
             }
           ],
           "positions": [],
@@ -943807,6 +943890,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "H. Smith",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
