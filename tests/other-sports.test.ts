@@ -5,7 +5,8 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { SEEDS_BY_SPORT, otherSportTeams } from '../lib/schools/other-sports';
+import { otherSportTeams } from '../lib/schools/other-sports';
+import { SEEDS_BY_SPORT } from '../lib/schools/sport-seeds';
 import { SPORT_IDS } from '../lib/sports/current';
 import { OTHER_SPORT_SITES, SPORT_SITE_ORIGINS, programTitle } from '../lib/sports/sites';
 import { SITE_NAME } from '../components/layout/site';
@@ -84,13 +85,14 @@ describe('in another sport’s build', () => {
     vi.resetModules();
     const sites = await import('../lib/sports/sites');
     const others = await import('../lib/schools/other-sports');
+    const seeds = await import('../lib/schools/sport-seeds');
     expect(sites.OTHER_SPORT_SITES.map((s) => s.href)).toEqual([
       'https://ncfh.net/',
       'https://soccer.ncfh.net/',
       'https://volleyball.ncfh.net/',
       'https://mssoccer.ncfh.net/',
     ]);
-    const gunn = others.SEEDS_BY_SPORT.basketball.find((s) => s.slug === 'gunn')!;
+    const gunn = seeds.SEEDS_BY_SPORT.basketball.find((s) => s.slug === 'gunn')!;
     // Gunn plays no field hockey in this registry: soccer and volleyball only.
     expect(others.otherSportTeams(gunn.id).map((o) => o.sport)).toEqual(['soccer', 'volleyball']);
   });

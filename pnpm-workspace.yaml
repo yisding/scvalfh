@@ -45,6 +45,11 @@ allowBuilds:
 #  - a Cloudflare build's prerender, which runs the Worker bundle in Node, could not import
 #    next/og's .wasm the workerd way and died on the first OG image or icon
 #    (build/prerender-cloudflare-loader.js);
+#  - a request that bypasses the shared cache (an unverified X-Vinext-Interception-Context header)
+#    ran even a force-static Route Handler again rather than read its stored response, and the
+#    Worker's next/og is a stub (scripts/lib/worker-prerender-only.ts), so /icon-192 and /icon-512
+#    answered 500 to it; a force-static handler now always reads its stored response
+#    (server/app-route-handler-dispatch.js);
 #  - @vinext/cloudflare's staticAssetsAdapter packaged prerendered pages and metadata routes but
 #    not Route Handlers, so the Worker rendered /icon-192 and /icon-512 per request
 #    (patches/@vinext__cloudflare@1.3.4.patch, dist/cache/static-assets-adapter.build.js).

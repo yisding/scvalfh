@@ -548,6 +548,17 @@ if (existsSync(WORKER_BUNDLE)) {
   if (baseline.workerGzip == null) {
     rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no baseline: reported only)`);
   } else {
+    // Every line moved down on 2026-12-15 (README, "What the Worker ships"): the build now puts a stub in place of
+    // next/og once the prerender has drawn every image (scripts/lib/worker-prerender-only.ts, about 950 KB of gzip
+    // in every Worker), and folds `bySport` so each Worker holds its own sport's registry and league configs, not
+    // all five (scripts/lib/fold-by-sport.ts; the "not done yet" notes below are that). `pnpm build:cloudflare` at
+    // SCVAL_BUILD_AT=2026-12-15T12:00:00Z measured, before (origin/main) → after: field hockey 3,073.4 → 2,102.3 KB,
+    // soccer 2,972.6 → 1,991.4 KB, basketball 3,295.6 → 2,310.2 KB, volleyball 3,700.2 → 2,707.6 KB, the VAL's
+    // 1,966.7 → 984.3 KB. Each new line is the measured bytes plus about 10 %, rounded up to 100 KB over the
+    // baseline, the rule of every move below: field hockey + 1000 KB (87.9 % used), soccer + 800 KB (90.8 %),
+    // basketball + 1200 KB (89.1 %), volleyball + 1600 KB (90.5 %), and the VAL's - 300 KB (90.1 %), under the
+    // baseline, which predates both the data the other Workers carry and this cut. The older lines follow.
+    //
     // baseline + 2500 KB for volleyball since 2026-12-13 (it was + 1700 KB). The build took in the rest of the CCS and
     // the AAA (160 teams, from 60; README, "The rest of the CCS and the AAA in the volleyball build"), and every bundled
     // data file grew with the registry, none out of proportion. gzip -9, before (origin/main) and after: snapshot.json
@@ -616,8 +627,9 @@ if (existsSync(WORKER_BUNDLE)) {
     // weighed only field hockey's and volleyball's), each by the same rule (the measured bytes plus about 10 %, rounded
     // up to 100 KB over the baseline's 1,392.2 KB), measured that day: soccer 2,951.6 KB → + 1900 KB (89.6 % used),
     // basketball 3,271.9 KB → + 2300 KB (88.6 %), the VAL's 1,972.1 KB → + 800 KB (90.0 %).
-    const allowance = bySport({ 'field-hockey': 1900, soccer: 1900, basketball: 2300, volleyball: 2500, 'val-soccer': 800 });
-    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + allowance * KB, `baseline + ${allowance} KB, ${SPORT_ID}`);
+    const allowance = bySport({ 'field-hockey': 1000, soccer: 800, basketball: 1200, volleyball: 1600, 'val-soccer': -300 });
+    const sign = allowance < 0 ? '-' : '+';
+    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + allowance * KB, `baseline ${sign} ${Math.abs(allowance)} KB, ${SPORT_ID}`);
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

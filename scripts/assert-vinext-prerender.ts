@@ -46,16 +46,21 @@
  * Static Assets serves it before the Worker runs: only `_headers`, `_next/`, `_vinext/` and
  * `mascots/` (Vite's copy of public/mascots/, the self-hosted mascot tiles, DESIGN §12.4: exactly
  * the repo's .webp files and nothing else), plus what `.assetsignore` keeps out (vinext lists
- * `.vite` and its client-entry manifest there).
+ * `.vite` and its client-entry manifest there). And the Worker bundle ships next/og as the
+ * prerender-only stub, with none of its WebAssembly (scripts/lib/worker-prerender-only.ts): the
+ * listing above is what lets it, since every image the Worker answers is a listed `.route` body.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../lib/data';
-import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../lib/sports/current';
+import { SEEDS_BY_SPORT } from '../lib/schools/sport-seeds';
+import { HAS_CLUB_LEAGUE, LISTS_PLAYERS, SPORT_ID } from '../lib/sports/current';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { LABEL_SHAPE } from '../lib/ncva/club-season';
+import { markedTeams, otherSportsTeamsIn } from './lib/fold-by-sport';
+import { imageRoutes, strippedProblems, unrenderedImageProblems } from './lib/worker-prerender-only';
 import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
 
 interface PrerenderRoute {
@@ -102,6 +107,11 @@ const missing = [
   ...metadata.map((m) => `${m}.route`).filter((f) => !fileSet.has(f)),
 ];
 if (missing.length) fail('not prerendered: ' + missing.join(', '));
+// Every image the app draws was drawn here: the Worker serves them from the static cache and cannot draw one
+// (scripts/lib/worker-prerender-only.ts).
+const images = imageRoutes('app');
+for (const p of unrenderedImageProblems(images, routes, SKIPPED_ROUTES)) fail(p);
+console.log(`image routes drawn by the prerender: ${images.length} (app/**/{opengraph-image,twitter-image,icon,apple-icon}, and the Route Handlers that draw one)`);
 
 const expected = expectedFamilies(getSnapshot(), fail);
 const { gameParams, redirectParams } = expected;
@@ -236,6 +246,41 @@ function checkCloudflare(): void {
   if (mascotsMissing.length) fail(`${mascotsMissing.length} mascot tiles are missing from ${mascotsOut}: ${mascotsMissing.slice(0, 5).join(', ')}`);
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
   if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();
+  checkWorkerHoldsNoImageRenderer();
+  checkWorkerHoldsOwnRegistryOnly();
+}
+
+/**
+ * next/og is prerender-only (scripts/lib/worker-prerender-only.ts): every image is a `.route` body above, listed in the
+ * static cache and present, and the Worker ships a stub in place of the renderer and none of its WebAssembly.
+ */
+function checkWorkerHoldsNoImageRenderer(): void {
+  const bundle = '.cloudflare/output/v0/workers/default/bundle';
+  if (!fs.existsSync(bundle)) {
+    fail(`${bundle} does not exist; run \`pnpm build:cloudflare\` first`);
+    return;
+  }
+  const problems = strippedProblems(bundle, path.join(path.dirname(bundle), 'worker.config.json'));
+  for (const p of problems) fail(`worker bundle: ${p}`);
+  if (!problems.length) console.log('worker bundle: next/og is the prerender-only stub, and no .wasm module ships');
+}
+
+/**
+ * Each sport's Worker carries its own sport's registry and league configs, not the other four sports'
+ * (scripts/lib/fold-by-sport.ts): no other sport's team is named in the bundle, as far as its si.com slug tells
+ * (volleyball's and the VAL's teams have none of their own; the size budgets, scripts/assert-budgets.ts, are the other
+ * guard).
+ */
+function checkWorkerHoldsOwnRegistryOnly(): void {
+  const bundle = '.cloudflare/output/v0/workers/default/bundle';
+  if (!fs.existsSync(bundle)) return; // reported by checkWorkerHoldsNoImageRenderer
+  const text = (fs.readdirSync(bundle, { recursive: true }) as string[])
+    .filter((rel) => rel.endsWith('.js'))
+    .map((rel) => fs.readFileSync(path.join(bundle, rel), 'utf8'))
+    .join('\n');
+  const found = otherSportsTeamsIn(text, SPORT_ID, SEEDS_BY_SPORT);
+  if (found.length) fail(`the Worker bundle holds ${found.length} other sports' registry teams: ${sample(found)}`);
+  else console.log(`worker bundle: none of the ${markedTeams(SPORT_ID, SEEDS_BY_SPORT).size} other sports' registry teams with an si.com slug of their own`);
 }
 
 /**
