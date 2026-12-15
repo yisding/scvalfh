@@ -5680,6 +5680,33 @@ above holds there, ETag and 304 included (the patched Worker entry answers the 3
   WebAssembly renderer, so their PNGs are not byte-identical to the Node build's: same size and
   layout, with about 1-2% of pixels differing slightly in anti-aliasing.
 
+**What the Worker ships.** The prerender runs the Worker bundle itself in Node, and that bundle is then
+uploaded, so whatever only the prerender needs ships too unless the build takes it out. Two steps in
+`vite.config.ts` take it out (measured on 2026-12-15, gzip -9 as `scripts/assert-budgets.ts` counts it):
+<!-- WORKER-SIZES -->
+
+- **next/og is prerender-only** (`scripts/lib/worker-prerender-only.ts`). Every OG image and icon is a `.route` body
+  in the static cache, and an unknown param reaches its OG route only to call `notFound()`, so the Worker never
+  draws an image. Once vinext has prerendered and packaged the static cache, the build puts a stub in place of
+  @vercel/og's `index.edge.js` chunk, an `ImageResponse` that throws if it is ever constructed. It also deletes
+  that chunk's 56 WebAssembly modules (resvg, harfbuzz, yoga) and their lines in `worker.config.json`, about
+  950 KB of gzip in every sport's Worker. The build fails instead if the chunk cannot be found by its source, is
+  imported statically, exports anything else, or shares a `.wasm` with another module.
+  `pnpm assert:vinext --cloudflare` checks the result: the stub, no `.wasm` in the bundle, and every staged image
+  listed in the static cache.
+- **One sport's registry and leagues** (`scripts/lib/fold-by-sport.ts`). `bySport({ … })` is folded at build
+  time to the build's own value, as the `process.env.SCVAL_SPORT === …` chains already did for the data files. So
+  `lib/teams.ts`, `lib/leagues.ts` and the other choices among sports no longer bundle every sport's registry and
+  league configs. A team page's links to the same school on the other sport sites read a generated id → slug
+  table (`lib/schools/other-sport-slugs.ts`, written by `pnpm exec tsx scripts/build-other-sport-slugs.ts` and
+  held to the registries by `tests/other-sport-slugs.test.ts`; rerun it after a registry change). The prerendered
+  pages are the same as before, byte for byte apart from the hashed asset names.
+
+What is left is mostly the bundled data. At request time the Worker still imports each page's module, to
+read its `dynamicParams`, and renders 404s with the root layout, which reads the snapshot, the festival, clubs
+and rosters. So the data cannot leave the bundle without a vinext change (reading route config without
+importing the route) and lazily loaded data modules; neither is done.
+
 **Deploying.** `pnpm deploy:cloudflare` loads `vite.config.ts` in mode `cloudflare`, builds and
 prerenders, then runs `cf deploy --prebuilt --mode cloudflare`, which uploads the Worker and its
 Static Assets (several hundred files) and promotes the new version. `--dry-run` validates the

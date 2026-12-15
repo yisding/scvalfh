@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { MAXPREPS_TEAM_PATH, teamSeeds, type Seed } from '../lib/registry/seed';
-import { SEEDS_BY_SPORT } from '../lib/schools/other-sports';
+import { SEEDS_BY_SPORT } from '../lib/schools/sport-seeds';
 import { SCHOOLS, findSchool, schoolTableProblems } from '../lib/schools/table';
 import { SPORT_IDS, type SportId } from '../lib/sports/current';
 

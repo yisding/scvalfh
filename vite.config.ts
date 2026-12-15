@@ -4,6 +4,8 @@ import vinext from 'vinext';
 import { defineConfig, loadEnv } from 'vite';
 
 import { SPORT_HOMES, type SportId } from './lib/sports/current';
+import { foldBySportPlugin } from './scripts/lib/fold-by-sport';
+import { prerenderOnlyPlugin } from './scripts/lib/worker-prerender-only';
 
 /**
  * vinext (Vite + the Next.js API surface) runs alongside `next`, reading the same app/ and
@@ -53,18 +55,25 @@ export default defineConfig(({ mode }) => {
    */
   const env = loadEnv(mode, process.cwd(), '');
   const buildAt = env.SCVAL_BUILD_AT ?? new Date().toISOString();
+  const sport = (env.SCVAL_SPORT || 'field-hockey') as SportId;
   return {
     define: {
       'process.env.SCVAL_BUILD_AT': JSON.stringify(buildAt),
       // The build's sport (lib/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
-      'process.env.SCVAL_SPORT': JSON.stringify(env.SCVAL_SPORT || 'field-hockey'),
+      'process.env.SCVAL_SPORT': JSON.stringify(sport),
       // What `/` is (lib/sports/current.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
       // it folds and the score view's script stays out of `/` where `/` is the club season's hub.
-      'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[(env.SCVAL_SPORT || 'field-hockey') as SportId]),
+      'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[sport]),
       'process.env.SITE_URL':
         env.SITE_URL === undefined ? 'undefined' : JSON.stringify(env.SITE_URL),
     },
     plugins: [
+      /**
+       * `bySport({ … })` chooses this build's value at build time, as the folded `process.env.SCVAL_SPORT` chains do
+       * for the data files, so the other sports' registries and league configs stay out of the bundle
+       * (scripts/lib/fold-by-sport.ts).
+       */
+      foldBySportPlugin(sport),
       vinext({
         prerender: { routes: '*' },
         ...(workers
@@ -92,7 +101,15 @@ export default defineConfig(({ mode }) => {
             }),
       }),
       ...(workers
-        ? [cloudflare({ viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] } })]
+        ? [
+            cloudflare({ viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] } }),
+            /**
+             * Once the prerender has drawn every OG image and icon, next/og's runtime (satori and its resvg,
+             * harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker, which serves those
+             * images from the static cache: scripts/lib/worker-prerender-only.ts swaps it for a stub that throws.
+             */
+            prerenderOnlyPlugin(),
+          ]
         : []),
     ],
   };

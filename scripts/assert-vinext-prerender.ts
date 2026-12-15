@@ -46,7 +46,9 @@
  * Static Assets serves it before the Worker runs: only `_headers`, `_next/`, `_vinext/` and
  * `mascots/` (Vite's copy of public/mascots/, the self-hosted mascot tiles, DESIGN §12.4: exactly
  * the repo's .webp files and nothing else), plus what `.assetsignore` keeps out (vinext lists
- * `.vite` and its client-entry manifest there).
+ * `.vite` and its client-entry manifest there). And the Worker bundle ships next/og as the
+ * prerender-only stub, with none of its WebAssembly (scripts/lib/worker-prerender-only.ts): the
+ * listing above is what lets it, since every image the Worker answers is a listed `.route` body.
  */
 
 import fs from 'node:fs';
@@ -56,6 +58,7 @@ import { getSnapshot } from '../lib/data';
 import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../lib/sports/current';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { LABEL_SHAPE } from '../lib/ncva/club-season';
+import { strippedProblems } from './lib/worker-prerender-only';
 import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
 
 interface PrerenderRoute {
@@ -236,6 +239,22 @@ function checkCloudflare(): void {
   if (mascotsMissing.length) fail(`${mascotsMissing.length} mascot tiles are missing from ${mascotsOut}: ${mascotsMissing.slice(0, 5).join(', ')}`);
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
   if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();
+  checkWorkerHoldsNoImageRenderer();
+}
+
+/**
+ * next/og is prerender-only (scripts/lib/worker-prerender-only.ts): every image is a `.route` body above, listed in the
+ * static cache and present, and the Worker ships a stub in place of the renderer and none of its WebAssembly.
+ */
+function checkWorkerHoldsNoImageRenderer(): void {
+  const bundle = '.cloudflare/output/v0/workers/default/bundle';
+  if (!fs.existsSync(bundle)) {
+    fail(`${bundle} does not exist; run \`pnpm build:cloudflare\` first`);
+    return;
+  }
+  const problems = strippedProblems(bundle, path.join(path.dirname(bundle), 'worker.config.json'));
+  for (const p of problems) fail(`worker bundle: ${p}`);
+  if (!problems.length) console.log('worker bundle: next/og is the prerender-only stub, and no .wasm module ships');
 }
 
 /**
