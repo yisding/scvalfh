@@ -1121,6 +1121,8 @@ export const CCS_SCHOOLS: readonly School[] = [
     colors: ['222222', 'C8880A'],
     colorSource: 'maxpreps-standings',
     maxprepsPath: '/ca/san-jose/luis-valdez-leadership-academy-lions/',
+    // si.com's school id, from the girls soccer team's games page (`team.school.id`, read 2026-12-15).
+    sbliveSchoolId: '39446',
     aliases: ['Luis Valdez Leadership Academy', 'Luis Valdez Leadership Academy Lions', 'Luis Valdez', 'LVLA'],
     address: { street: '1855 Lucretia Ave', city: 'San Jose', region: 'CA', postalCode: '95122' },
   },

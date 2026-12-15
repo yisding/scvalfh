@@ -33,6 +33,7 @@ import { WBAL_BASKETBALL_LEAGUE } from './league-config/basketball/wbal';
 import { WCAL_BASKETBALL_LEAGUE } from './league-config/basketball/wcal';
 import { AAA_SOCCER_LEAGUE } from './league-config/soccer/aaa';
 import { BVAL_SOCCER_LEAGUE } from './league-config/soccer/bval';
+import { CCS_INDEPENDENTS_SOCCER } from './league-config/soccer/independents';
 import { PAL_SOCCER_LEAGUE } from './league-config/soccer/pal';
 import { PCAL_SOCCER_LEAGUE } from './league-config/soccer/pcal';
 import { PSAL_SOCCER_LEAGUE } from './league-config/soccer/psal';
@@ -79,9 +80,11 @@ export const LEAGUES: readonly LeagueConfig[] = bySport<readonly LeagueConfig[]>
   // and the PSAL, every league of the CCS (owner request, 2026-11-25). Both also cover the San Francisco Section's AAA,
   // and the basketball build the CCS independents, its associate members in no league (owner request, 2026-12-07). The
   // volleyball build has covered the same leagues, the CCS independents included, since 2026-12-13 (owner request).
+  // The soccer build's CCS independents are Oakwood and Luis Valdez, whose leagues field no girls soccer team for them
+  // (owner request, 2026-12-15).
   soccer: [
     SCVAL_SOCCER, BVAL_SOCCER_LEAGUE, WCAL_SOCCER_LEAGUE, WBAL_SOCCER_LEAGUE, PAL_SOCCER_LEAGUE, SCCAL_SOCCER_LEAGUE,
-    PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE, AAA_SOCCER_LEAGUE,
+    PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE, AAA_SOCCER_LEAGUE, CCS_INDEPENDENTS_SOCCER,
   ],
   basketball: [
     SCVAL_BASKETBALL, BVAL_BASKETBALL_LEAGUE, WCAL_BASKETBALL_LEAGUE, WBAL_BASKETBALL_LEAGUE, PAL_BASKETBALL_LEAGUE,

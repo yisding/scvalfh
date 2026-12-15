@@ -62,9 +62,9 @@ const leftBuildOf = (sport: (typeof SPORTS)[number], league: string): string[] =
 describe('data/<sport>/history-2025-26.json: the leagues read from their own documents', () => {
   it('has the WCAL, the WBAL, the PAL and the AAA available in the soccer build, beside SCVAL and BVAL', () => {
     // BVAL from its standings sheet (tests/history-other-sports.test.ts); the SCCAL, the PCAL and the PSAL publish
-    // no standings.
+    // no standings, and the CCS independents (2026-12-15) had no table of their own.
     expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'aaa']);
-    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['sccal', 'pcal', 'psal']);
+    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['sccal', 'pcal', 'psal', 'independents']);
     expect(documentDivisions().length).toBeGreaterThan(0);
   });
 

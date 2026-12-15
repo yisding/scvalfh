@@ -59,8 +59,8 @@ describe('the soccer sport switch', () => {
 });
 
 describe('SCVAL girls soccer', () => {
-  it('covers every CCS league (SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL) and the AAA, in two sections and one region', () => {
-    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa']);
+  it('covers every CCS league (SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL), the AAA and the CCS independents, in two sections and one region', () => {
+    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa', 'independents']);
     expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs', 'sfs']);
     expect(m.sections.REGIONS.map((r) => r.id)).toEqual(['norcal']);
   });
@@ -205,6 +205,24 @@ describe('SCVAL girls soccer', () => {
     expect(psal.postseason.ladder.filter((r) => r.status !== 'no-aq-route').map((r) => [r.divisions, r.places, r.status])).toEqual([
       [['psal-bay'], [1, 1], 'aq'], [['psal-bay'], [2, 2], 'play-in'], [['psal-central'], [1, 1], 'play-in'],
     ]);
+  });
+
+  it('groups Oakwood and Luis Valdez, in no girls soccer league, as the CCS independents (2026-12-15)', () => {
+    expect(m.teams.teamsInDivision('ccs-independents').map((t) => t.slug).sort()).toEqual(['luis-valdez', 'oakwood']);
+    const ind = m.leagues.getLeague('independents');
+    expect(ind.independents).toBe(true);
+    expect(ind.sectionId).toBe('ccs');
+    expect(m.leagues.LEAGUES_PROPER.map((l) => l.id)).not.toContain('independents');
+    expect(ind.rules.points).toEqual({ win: 3, tie: 1, loss: 0 });
+    expect(ind.rules.classification).toBe('membership');
+    expect(ind.divisions.map((d) => [d.id, d.expectedTeams, d.gamesPerTeam, d.leaguePlay])).toEqual([
+      ['ccs-independents', 2, null, { first: '2026-11-23', last: '2027-02-17' }],
+    ]);
+    expect(ind.postseason.kind).toBe('no-postseason');
+    // Oakwood is the PCAL's in other sports, and MaxPreps still lists it in the Santa Lucia table: not a PCAL team here.
+    expect(m.teams.teamsInLeague('pcal').map((t) => t.slug)).not.toContain('oakwood');
+    expect(m.teams.getTeamBySlug('oakwood')?.external.sbliveTeamId).toBe('360109');
+    expect(m.teams.getTeamBySlug('luis-valdez')?.external.sbliveTeamId).toBe('487615');
   });
 
   it('tells Watsonville’s St. Francis from the WCAL’s Saint Francis', () => {
