@@ -210,6 +210,16 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     const settled = settlePrimaries([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'])]);
     expect(settled).toEqual([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'], { primary: true })]);
     expect(primaryIssues(settled)).toEqual([]);
+    // Every group at once, not one at a time: B (field hockey, marked) over A and C (field hockey and volleyball)
+    // would leave volleyball nothing to choose; A alone settles both sports (CodeRabbit's case on #360).
+    const both = (n: number, over: Partial<Account> = {}) => fh(n, ['field-hockey', 'volleyball'], over);
+    const merged = settlePrimaries([both(1), fh(2, ['field-hockey'], { primary: true }), both(3)]);
+    expect(merged).toEqual([both(1, { primary: true }), fh(2, ['field-hockey']), both(3)]);
+    expect(primaryIssues(merged)).toEqual([]);
+    // No choice works (three pages, each pair sharing a sport): left unmarked for the schema check to report.
+    const none = settlePrimaries([fh(1, ['field-hockey', 'volleyball']), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['volleyball', 'lacrosse'])]);
+    expect(none.some((a) => a.primary)).toBe(false);
+    expect(primaryIssues(none).length).toBeGreaterThan(0);
   });
 
   it('never stops a rebuild that finds two records one person: the pages of the id that stayed come first and lead', () => {

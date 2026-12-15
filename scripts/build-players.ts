@@ -44,7 +44,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { AccountsFileSchema, accountGroups, accountKeys, type Account, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountsFileSchema, accountGroups, type Account, type AccountsFile } from '../lib/players/accounts-schema';
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
@@ -260,30 +260,46 @@ export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): Accoun
 }
 
 /**
- * Two records' pages made one person's (rekeyAccounts): where a platform in a sport now has several pages, one is
- * primary. Each such group, in the file's order, keeps a page another group already made primary (a page is primary
- * in every sport it names); else the first page marked primary that no group set aside; else the first not set aside
- * (the page of the id that stayed, which a person may move to the page she keeps up). The group's other pages are set
- * aside. A mark on a page left alone on its platform goes. What still breaks invariant 3 (two pages that are each
- * another sport's primary) is the caller's schema check to report.
+ * Two records' pages made one person's (rekeyAccounts): where a platform in a sport now has several pages, exactly one
+ * is primary, and a page is primary in every sport it names. The choice searched for keeps as many pages already
+ * marked primary as it can, and after that prefers pages earlier in the list (the id that stayed first; a person may
+ * move the mark to the page she keeps up). A mark on a page alone on its platform goes. When no choice gives every
+ * such group exactly one primary (three pages on two sports each, each pair sharing one), the pages are returned
+ * unmarked and the caller's schema check reports it, for a person to settle.
  */
 export function settlePrimaries(accounts: readonly Account[]): Account[] {
-  const groups = accountGroups(accounts);
-  const keep = new Set<Account>();
-  const aside = new Set<Account>();
-  for (const group of groups.values()) {
-    if (group.length < 2 || group[0].platform === 'maxpreps') continue;
-    const open = group.filter((a) => !aside.has(a));
-    const first = group.find((a) => keep.has(a)) ?? open.find((a) => a.primary) ?? open[0];
-    if (first === undefined) continue;
-    keep.add(first);
-    for (const a of group) if (a !== first && !keep.has(a)) aside.add(a);
-  }
+  const groups = [...accountGroups(accounts).values()].filter((g) => g.length > 1 && g[0].platform !== 'maxpreps');
+  const groupsOf = new Map<Account, Account[][]>();
+  for (const g of groups) for (const a of g) groupsOf.set(a, [...(groupsOf.get(a) ?? []), g]);
+  // A choice's cost: first the pages already marked primary it unmarks, then how late in the list its pages are.
+  const cost = (chosen: ReadonlySet<Account>) =>
+    accounts.filter((a) => a.primary && groupsOf.has(a) && !chosen.has(a)).length * (accounts.length * accounts.length + 1) +
+    [...chosen].reduce((n, a) => n + accounts.indexOf(a), 0);
+  let best: { chosen: Set<Account>; cost: number } | null = null;
+  const search = (i: number, chosen: Set<Account>): void => {
+    if (i === groups.length) {
+      const c = cost(chosen);
+      if (best === null || c < best.cost) best = { chosen: new Set(chosen), cost: c };
+      return;
+    }
+    const group = groups[i];
+    const has = group.filter((a) => chosen.has(a)).length;
+    if (has > 1) return;
+    if (has === 1) return search(i + 1, chosen);
+    for (const a of group) {
+      // A page is primary in every group it is in: none of them may hold a primary already.
+      if ((groupsOf.get(a) ?? []).some((g) => g.some((b) => chosen.has(b)))) continue;
+      chosen.add(a);
+      search(i + 1, chosen);
+      chosen.delete(a);
+    }
+  };
+  search(0, new Set());
+  const chosen: Set<Account> = (best as { chosen: Set<Account> } | null)?.chosen ?? new Set();
   return accounts.map((a) => {
-    const alone = accountKeys(a).every((k) => (groups.get(k) as Account[]).length < 2);
     const rest: Account = { ...a };
     delete rest.primary;
-    return keep.has(a) && !aside.has(a) && !alone ? { ...rest, primary: true as const } : rest;
+    return chosen.has(a) ? { ...rest, primary: true as const } : rest;
   });
 }
 
