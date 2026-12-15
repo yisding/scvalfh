@@ -2103,7 +2103,7 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "2026-12-15, Hudl roster (owner’s decision that day: the team’s own Hudl roster is its list while MaxPreps lists nobody): 16 of the 17 players of the team’s Hudl page for 2026-2027 are otherRosters `listed`, read twice that day through the page’s own roster request, the two reads agreeing. Left out: Aria Feitelberg (class of 2026 on Hudl, #21, the number Chloe Heo also wears there), a 2025-26 senior and so a graduate Hudl carried over."
       ],
       "players": [],
       "slug": "castilleja",
@@ -2112,6 +2112,128 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "castilleja.org/athletics/teams/us/soccer (Finalsite) shows Varsity Soccer 2026-2027 calendar/schedule only; no roster."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-15",
+        "source": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster",
+        "summary": "The team’s own Hudl page (fan.hudl.com, Womens Varsity Soccer, season 2026-2027) lists 17 players with numbers (read twice 2026-12-15); 15 have class years of 2027 to 2030, two of them this season’s freshmen, so the list is this season’s. These 16 are shown: Aria Feitelberg, class of 2026 (a senior on MaxPreps’ 2025-26 Castilleja volleyball stats), is a graduate Hudl carried over and is left out, her #21 now Chloe Heo’s; Anya Dalal has no class year there, so no grade. Grades are the class years read for 2026-27; Hudl gives positions for four players and heights for two. MaxPreps lists nobody.",
+        "players": [
+          {
+            "firstName": "Adela",
+            "lastName": "Harkey",
+            "position": null,
+            "jersey": "1",
+            "grade": 10
+          },
+          {
+            "firstName": "Anya",
+            "lastName": "Dalal",
+            "position": null,
+            "jersey": "16",
+            "grade": null,
+            "height": "5'3\""
+          },
+          {
+            "firstName": "Ashley",
+            "lastName": "Rylander",
+            "position": "GK",
+            "jersey": "27",
+            "grade": 11
+          },
+          {
+            "firstName": "Avery",
+            "lastName": "Feitelberg",
+            "position": "GK, D",
+            "jersey": "26",
+            "grade": 11,
+            "height": "5'6\""
+          },
+          {
+            "firstName": "Chloe",
+            "lastName": "Heo",
+            "position": null,
+            "jersey": "21",
+            "grade": 12
+          },
+          {
+            "firstName": "Dahlia",
+            "lastName": "Schroeder",
+            "position": null,
+            "jersey": "23",
+            "grade": 11
+          },
+          {
+            "firstName": "Emma",
+            "lastName": "Siegel",
+            "position": null,
+            "jersey": "7",
+            "grade": 12
+          },
+          {
+            "firstName": "Eva",
+            "lastName": "Zhao",
+            "position": null,
+            "jersey": "25",
+            "grade": 9
+          },
+          {
+            "firstName": "Hana",
+            "lastName": "Feng",
+            "position": null,
+            "jersey": "3",
+            "grade": 10
+          },
+          {
+            "firstName": "Hana",
+            "lastName": "Osman",
+            "position": null,
+            "jersey": "24",
+            "grade": 12
+          },
+          {
+            "firstName": "Harper",
+            "lastName": "Finn",
+            "position": null,
+            "jersey": "4",
+            "grade": 11
+          },
+          {
+            "firstName": "Michelle",
+            "lastName": "Wang",
+            "position": "M",
+            "jersey": "8",
+            "grade": 9
+          },
+          {
+            "firstName": "Olivia",
+            "lastName": "Mayfield",
+            "position": "D",
+            "jersey": "15",
+            "grade": 11
+          },
+          {
+            "firstName": "Saniya",
+            "lastName": "Muneyb",
+            "position": null,
+            "jersey": "22",
+            "grade": 11
+          },
+          {
+            "firstName": "Sophia",
+            "lastName": "Abbassi",
+            "position": null,
+            "jersey": "19",
+            "grade": 11
+          },
+          {
+            "firstName": "Sophia",
+            "lastName": "Mann",
+            "position": null,
+            "jersey": "18",
+            "grade": 11
+          }
+        ]
       }
     },
     {
@@ -2784,7 +2906,8 @@
     {
       "coaches": [],
       "notes": [
-        "2026-12-12, school roster: the school’s girls soccer page (read twice) still links only its 2025/2026 roster, so nothing from it is used; MaxPreps lists nobody for 2026-27."
+        "2026-12-12, school roster: the school’s girls soccer page (read twice) still links only its 2025/2026 roster, so nothing from it is used; MaxPreps lists nobody for 2026-27.",
+        "2026-12-15, Hudl roster (owner’s decision that day: the team’s own Hudl roster is its list while MaxPreps lists nobody, where every class year on it is a current one): the 22 players of the team’s Hudl page for 2026-2027 are otherRosters `listed`, read twice that day through the page’s own roster request, the two reads agreeing."
       ],
       "players": [],
       "slug": "santa-cruz",
@@ -2797,6 +2920,168 @@
         "seasonEvidence": "2025/2026 Rosters",
         "listsPlayers": true,
         "note": "https://www.schs.sccs.net/about-5 (Girls Soccer page) lists coaches and links '25/26 Soccer Schedule' and '2025/2026 Rosters' (a Google Doc). Latest roster labeled 2025/2026; no 2026-27 roster. Re-read 2026-12-12 (twice): the page still links “2025/2026 Rosters”; no 2026-27 list."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-15",
+        "source": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer/roster",
+        "summary": "The team’s own Hudl page (fan.hudl.com, Girls Varsity Soccer, season 2026-2027) lists these 22 players with a number, position and class year for each (read twice 2026-12-15); every class year is 2027 to 2030, four of them this season’s freshmen, so the list is this season’s and not one Hudl carried over. Grades are the class years read for 2026-27. MaxPreps lists nobody, and the school’s own page still links only its 2025/2026 roster.",
+        "players": [
+          {
+            "firstName": "Ari",
+            "lastName": "Flores",
+            "position": "GK",
+            "jersey": "1",
+            "grade": 12
+          },
+          {
+            "firstName": "Ayla",
+            "lastName": "Hartje",
+            "position": "F",
+            "jersey": "2",
+            "grade": 10
+          },
+          {
+            "firstName": "Brianna",
+            "lastName": "Lucchesi",
+            "position": "F",
+            "jersey": "16",
+            "grade": 11
+          },
+          {
+            "firstName": "Carly",
+            "lastName": "Baron",
+            "position": "M",
+            "jersey": "6",
+            "grade": 11
+          },
+          {
+            "firstName": "Elsie",
+            "lastName": "Bauscher",
+            "position": "D",
+            "jersey": "19",
+            "grade": 9
+          },
+          {
+            "firstName": "Elzada",
+            "lastName": "Wood",
+            "position": "F",
+            "jersey": "5",
+            "grade": 11
+          },
+          {
+            "firstName": "Esme",
+            "lastName": "Henry",
+            "position": "M",
+            "jersey": "3",
+            "grade": 10
+          },
+          {
+            "firstName": "Harper",
+            "lastName": "Ryono",
+            "position": "D",
+            "jersey": "17",
+            "grade": 11
+          },
+          {
+            "firstName": "Isla",
+            "lastName": "Ryono",
+            "position": "M",
+            "jersey": "24",
+            "grade": 9
+          },
+          {
+            "firstName": "Joy",
+            "lastName": "Roberts",
+            "position": "F",
+            "jersey": "8",
+            "grade": 12
+          },
+          {
+            "firstName": "Kai",
+            "lastName": "Tsukamaki",
+            "position": "F",
+            "jersey": "20",
+            "grade": 11
+          },
+          {
+            "firstName": "Kayla",
+            "lastName": "Cheng",
+            "position": "M",
+            "jersey": "9",
+            "grade": 10
+          },
+          {
+            "firstName": "Lauren",
+            "lastName": "Vermeil",
+            "position": "D",
+            "jersey": "14",
+            "grade": 12
+          },
+          {
+            "firstName": "Lianna",
+            "lastName": "Cerdas",
+            "position": "M",
+            "jersey": "15",
+            "grade": 11
+          },
+          {
+            "firstName": "Madeline",
+            "lastName": "Gibson",
+            "position": "D",
+            "jersey": "10",
+            "grade": 11
+          },
+          {
+            "firstName": "Sage",
+            "lastName": "Valencia Price",
+            "position": "F",
+            "jersey": "12",
+            "grade": 11
+          },
+          {
+            "firstName": "Savannah",
+            "lastName": "Henry",
+            "position": "M",
+            "jersey": "11",
+            "grade": 12
+          },
+          {
+            "firstName": "Sienna",
+            "lastName": "Cook",
+            "position": "D",
+            "jersey": "4",
+            "grade": 11
+          },
+          {
+            "firstName": "Sierra",
+            "lastName": "Blakeslee",
+            "position": "D",
+            "jersey": "7",
+            "grade": 11
+          },
+          {
+            "firstName": "Sydney",
+            "lastName": "Begandy",
+            "position": "F",
+            "jersey": "22",
+            "grade": 9
+          },
+          {
+            "firstName": "Talula",
+            "lastName": "Oates",
+            "position": "M",
+            "jersey": "18",
+            "grade": 9
+          },
+          {
+            "firstName": "Taylor",
+            "lastName": "Ireland",
+            "position": "M",
+            "jersey": "13",
+            "grade": 10
+          }
+        ]
       }
     },
     {
@@ -3243,7 +3528,7 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PCAL and PSAL teams added 2026-11-25)."
+        "2026-12-15, Hudl roster (owner’s decision that day: the team’s own Hudl roster is its list while MaxPreps lists nobody, where every class year on it is a current one): the 19 players of the team’s Hudl page for 2026-2027 are otherRosters `listed`, read twice that day through the page’s own roster request, the two reads agreeing."
       ],
       "players": [],
       "slug": "king-city",
@@ -3252,6 +3537,148 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "kingcityhs.org/athletic-teams and /athletics contain only navigation; no team or roster content."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-15",
+        "source": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer/roster",
+        "summary": "The team’s own Hudl page (fan.hudl.com, Girls Varsity Soccer, season 2026-2027) lists these 19 players with a number, position and class year for each, and one height (read twice 2026-12-15); every class year is 2027 to 2030, three of them this season’s freshmen, so the list is this season’s and not one Hudl carried over. Grades are the class years read for 2026-27. MaxPreps lists nobody.",
+        "players": [
+          {
+            "firstName": "Alexa",
+            "lastName": "Aldape-Palomares",
+            "position": "D",
+            "jersey": "12",
+            "grade": 10
+          },
+          {
+            "firstName": "Alondra",
+            "lastName": "Herrejon",
+            "position": "M, F",
+            "jersey": "7",
+            "grade": 10
+          },
+          {
+            "firstName": "Ana",
+            "lastName": "Mosqueda",
+            "position": "M",
+            "jersey": "9",
+            "grade": 12
+          },
+          {
+            "firstName": "Evelyn",
+            "lastName": "Ceja",
+            "position": "F",
+            "jersey": "6",
+            "grade": 11
+          },
+          {
+            "firstName": "Heidi",
+            "lastName": "Ortiz-Garcia",
+            "position": "D, M",
+            "jersey": "88",
+            "grade": 11
+          },
+          {
+            "firstName": "Irene",
+            "lastName": "Mandujano",
+            "position": "M",
+            "jersey": "20",
+            "grade": 9
+          },
+          {
+            "firstName": "Isabella",
+            "lastName": "Hernandez-Swift",
+            "position": "M, F",
+            "jersey": "11",
+            "grade": 12
+          },
+          {
+            "firstName": "Janai",
+            "lastName": "Chavez-Zavala",
+            "position": "D",
+            "jersey": "28",
+            "grade": 9
+          },
+          {
+            "firstName": "Janessa",
+            "lastName": "Correa",
+            "position": "F",
+            "jersey": "3",
+            "grade": 12
+          },
+          {
+            "firstName": "Jaslene",
+            "lastName": "Merino",
+            "position": "M",
+            "jersey": "10",
+            "grade": 10
+          },
+          {
+            "firstName": "Jocelyn",
+            "lastName": "Olivera",
+            "position": "M",
+            "jersey": "15",
+            "grade": 12
+          },
+          {
+            "firstName": "Karen",
+            "lastName": "Torrez",
+            "position": "D",
+            "jersey": "16",
+            "grade": 9
+          },
+          {
+            "firstName": "Kim",
+            "lastName": "Aldape-Palomares",
+            "position": "D",
+            "jersey": "8",
+            "grade": 11
+          },
+          {
+            "firstName": "Leah",
+            "lastName": "Chavez",
+            "position": "D",
+            "jersey": "5",
+            "grade": 11
+          },
+          {
+            "firstName": "Maggie",
+            "lastName": "Vasquez",
+            "position": "GK",
+            "jersey": "1",
+            "grade": 12
+          },
+          {
+            "firstName": "Mayte",
+            "lastName": "Sarabia",
+            "position": "D, M",
+            "jersey": "13",
+            "grade": 12,
+            "height": "4'11\""
+          },
+          {
+            "firstName": "Melody",
+            "lastName": "Sanchez",
+            "position": "M",
+            "jersey": "17",
+            "grade": 10
+          },
+          {
+            "firstName": "Yamilet",
+            "lastName": "Rivas",
+            "position": "D",
+            "jersey": "2",
+            "grade": 12
+          },
+          {
+            "firstName": "Yazmin",
+            "lastName": "Reyes-Ramirez",
+            "position": "M",
+            "jersey": "14",
+            "grade": 12
+          }
+        ]
       }
     },
     {
