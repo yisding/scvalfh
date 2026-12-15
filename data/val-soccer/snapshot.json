@@ -3,13 +3,13 @@
     "byLeague": {
       "val": {
         "backfilled": 0,
-        "finals": 0,
+        "finals": 1,
         "games": 55,
         "leagueGames": 55,
         "teams": 11
       }
     },
-    "finals": 0,
+    "finals": 1,
     "games": 55,
     "leagueGames": 55,
     "mismatches": 0,
@@ -18,14 +18,14 @@
   },
   "crossCheck": [],
   "dropped": [],
-  "fetchedAt": "2026-12-14T05:52:04.529Z",
+  "fetchedAt": "2026-12-15T02:19:05.526Z",
   "games": [
     {
       "away": {
         "city": "Sunnyvale",
         "name": "Sunnyvale",
-        "result": null,
-        "score": null,
+        "result": "W",
+        "score": 3,
         "slug": "sunnyvale-ms",
         "teamId": "val-sunnyvale-ms"
       },
@@ -38,13 +38,13 @@
       "dateKey": "2026-12-14",
       "dateLocal": "2026-12-14T16:00:00",
       "dateUtc": "2026-12-15T00:00:00Z",
-      "decider": null,
+      "decider": "REG",
       "forfeitBy": null,
       "home": {
         "city": "Cupertino",
         "name": "Lawson",
-        "result": null,
-        "score": null,
+        "result": "L",
+        "score": 0,
         "slug": "lawson",
         "teamId": "val-lawson"
       },
@@ -57,14 +57,20 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "contentChangedAt": "2026-12-15T02:19:05.526Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
+      },
+      "result": {
+        "certainty": "reported",
+        "ending": "regulation",
+        "winner": "away"
       },
       "shootout": null,
       "site": "home",
       "slug": "2026-12-14-sunnyvale-ms-at-lawson",
-      "status": "scheduled",
+      "status": "final",
       "urls": {
         "goFan": null,
         "maxpreps": null,
@@ -118,7 +124,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -179,7 +185,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -240,7 +246,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -301,7 +307,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -362,7 +368,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -423,7 +429,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -484,7 +490,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -545,7 +551,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -606,7 +612,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -667,7 +673,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -728,7 +734,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -789,7 +795,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -850,7 +856,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -911,7 +917,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -972,7 +978,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1033,7 +1039,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1094,7 +1100,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1155,7 +1161,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1216,7 +1222,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1277,7 +1283,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1338,7 +1344,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1399,7 +1405,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1460,7 +1466,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1521,7 +1527,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1582,7 +1588,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1643,7 +1649,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1704,7 +1710,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1765,7 +1771,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1826,7 +1832,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1887,7 +1893,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1948,7 +1954,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2009,7 +2015,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2070,7 +2076,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2131,7 +2137,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2192,7 +2198,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2253,7 +2259,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2314,7 +2320,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2375,7 +2381,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2436,7 +2442,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2497,7 +2503,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2558,7 +2564,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2619,7 +2625,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2680,7 +2686,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2741,7 +2747,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2802,7 +2808,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2863,7 +2869,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2924,7 +2930,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2985,7 +2991,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3046,7 +3052,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3107,7 +3113,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3168,7 +3174,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3229,7 +3235,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3290,7 +3296,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3351,7 +3357,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-14T05:52:04.529Z",
+        "fetchedAt": "2026-12-15T02:19:05.526Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3382,7 +3388,7 @@
         {
           "backfilled": 0,
           "classification": "membership",
-          "countedFinals": 0,
+          "countedFinals": 1,
           "divisionId": "val",
           "meta": "skipped",
           "missingLeaguePast": 0,
@@ -3392,7 +3398,7 @@
           "reportedTable": "skipped"
         }
       ],
-      "lastFreshAt": "2026-12-14T05:52:04.529Z",
+      "lastFreshAt": "2026-12-15T02:19:05.526Z",
       "leagueId": "val",
       "reasons": [],
       "state": "fresh",
@@ -3450,7 +3456,7 @@
   },
   "sources": [
     {
-      "fetchedAt": "2026-12-14T05:52:04.529Z",
+      "fetchedAt": "2026-12-15T02:19:05.526Z",
       "httpStatus": 200,
       "id": "teamsideline",
       "kind": "league-schedule",
@@ -3464,6 +3470,172 @@
     }
   ],
   "standings": [
+    {
+      "computed": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 0,
+        "gd": 3,
+        "gf": 3,
+        "gp": 1,
+        "homeRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "l": 0,
+        "last5": [
+          "W"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 1,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "W"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 1
+      },
+      "division": "val",
+      "hasReportedResults": true,
+      "mismatch": false,
+      "overall": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 0,
+        "gd": 3,
+        "gf": 3,
+        "gp": 1,
+        "homeRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "l": 0,
+        "last5": [
+          "W"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 1,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "W"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 1
+      },
+      "playoffStatus": "bye",
+      "reported": null,
+      "slug": "sunnyvale-ms",
+      "teamId": "val-sunnyvale-ms",
+      "tiebreak": {
+        "note": "3 points (3 per win, 1 per tie) — placed on points alone, VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points.",
+        "resolvedBy": "points",
+        "shared": false,
+        "tiedWith": []
+      }
+    },
+    {
+      "computed": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "ga": 3,
+        "gd": -3,
+        "gf": 0,
+        "gp": 1,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 2,
+        "pts": 0,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 0,
+        "winPct": 0
+      },
+      "division": "val",
+      "hasReportedResults": true,
+      "mismatch": false,
+      "overall": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "ga": 3,
+        "gd": -3,
+        "gf": 0,
+        "gp": 1,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 2,
+        "pts": 0,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 0,
+        "winPct": 0
+      },
+      "playoffStatus": "bye",
+      "reported": null,
+      "slug": "lawson",
+      "teamId": "val-lawson",
+      "tiebreak": {
+        "note": "0 points (3 per win, 1 per tie) — placed on points alone, VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points.",
+        "resolvedBy": "points",
+        "shared": false,
+        "tiedWith": []
+      }
+    },
     {
       "computed": {
         "awayRecord": {
@@ -3487,7 +3659,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 1,
+        "place": 3,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3519,14 +3691,14 @@
           "t": 0,
           "w": 0
         },
-        "place": 1,
+        "place": 3,
         "pts": 0,
         "streak": null,
         "t": 0,
         "w": 0,
         "winPct": 0
       },
-      "playoffStatus": "bye",
+      "playoffStatus": "tournament",
       "reported": null,
       "slug": "blach",
       "teamId": "val-blach",
@@ -3560,7 +3732,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 2,
+        "place": 4,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3592,14 +3764,14 @@
           "t": 0,
           "w": 0
         },
-        "place": 2,
+        "place": 4,
         "pts": 0,
         "streak": null,
         "t": 0,
         "w": 0,
         "winPct": 0
       },
-      "playoffStatus": "bye",
+      "playoffStatus": "tournament",
       "reported": null,
       "slug": "columbia",
       "teamId": "val-columbia",
@@ -3633,7 +3805,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 3,
+        "place": 5,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3665,7 +3837,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 3,
+        "place": 5,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3706,7 +3878,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 4,
+        "place": 6,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3738,7 +3910,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 4,
+        "place": 6,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3779,7 +3951,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 5,
+        "place": 7,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3811,14 +3983,14 @@
           "t": 0,
           "w": 0
         },
-        "place": 5,
+        "place": 7,
         "pts": 0,
         "streak": null,
         "t": 0,
         "w": 0,
         "winPct": 0
       },
-      "playoffStatus": "tournament",
+      "playoffStatus": "below-line",
       "reported": null,
       "slug": "egan",
       "teamId": "val-egan",
@@ -3852,7 +4024,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 6,
+        "place": 8,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3884,14 +4056,14 @@
           "t": 0,
           "w": 0
         },
-        "place": 6,
+        "place": 8,
         "pts": 0,
         "streak": null,
         "t": 0,
         "w": 0,
         "winPct": 0
       },
-      "playoffStatus": "tournament",
+      "playoffStatus": "below-line",
       "reported": null,
       "slug": "graham",
       "teamId": "val-graham",
@@ -3925,7 +4097,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 9,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3957,7 +4129,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 9,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -3998,7 +4170,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 8,
+        "place": 10,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -4030,7 +4202,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 8,
+        "place": 10,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -4071,7 +4243,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 9,
+        "place": 11,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -4103,80 +4275,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 9,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "playoffStatus": "below-line",
-      "reported": null,
-      "slug": "lawson",
-      "teamId": "val-lawson",
-      "tiebreak": {
-        "note": "No league results reported for Lawson, so it is listed last; VAL order is the order of team points (VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points).",
-        "resolvedBy": "points",
-        "shared": false,
-        "tiedWith": []
-      }
-    },
-    {
-      "computed": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 10,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "division": "val",
-      "hasReportedResults": false,
-      "mismatch": false,
-      "overall": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 10,
+        "place": 11,
         "pts": 0,
         "streak": null,
         "t": 0,
@@ -4189,79 +4288,6 @@
       "teamId": "val-miller",
       "tiebreak": {
         "note": "No league results reported for Miller, so it is listed last; VAL order is the order of team points (VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points).",
-        "resolvedBy": "points",
-        "shared": false,
-        "tiedWith": []
-      }
-    },
-    {
-      "computed": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 11,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "division": "val",
-      "hasReportedResults": false,
-      "mismatch": false,
-      "overall": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 11,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "playoffStatus": "below-line",
-      "reported": null,
-      "slug": "sunnyvale-ms",
-      "teamId": "val-sunnyvale-ms",
-      "tiebreak": {
-        "note": "No league results reported for Sunnyvale, so it is listed last; VAL order is the order of team points (VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points).",
         "resolvedBy": "points",
         "shared": false,
         "tiedWith": []
