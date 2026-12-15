@@ -5683,7 +5683,16 @@ above holds there, ETag and 304 included (the patched Worker entry answers the 3
 **What the Worker ships.** The prerender runs the Worker bundle itself in Node, and that bundle is then
 uploaded, so whatever only the prerender needs ships too unless the build takes it out. Two steps in
 `vite.config.ts` take it out (measured on 2026-12-15, gzip -9 as `scripts/assert-budgets.ts` counts it):
-<!-- WORKER-SIZES -->
+
+| Worker | Before | After | Change |
+|---|---:|---:|---:|
+| field hockey | 3,073.4 KB | 2,102.3 KB | −32% |
+| soccer | 2,972.6 KB | 1,991.4 KB | −33% |
+| boys basketball | 3,295.6 KB | 2,310.2 KB | −30% |
+| girls volleyball | 3,700.2 KB | 2,707.6 KB | −27% |
+| VAL girls soccer | 1,966.7 KB | 984.3 KB | −50% |
+
+`scripts/assert-budgets.ts` holds each Worker to those numbers plus about 10%.
 
 - **next/og is prerender-only** (`scripts/lib/worker-prerender-only.ts`). Every OG image and icon is a `.route` body
   in the static cache, and an unknown param reaches its OG route only to call `notFound()`, so the Worker never
