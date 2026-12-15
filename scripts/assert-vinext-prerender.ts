@@ -55,10 +55,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../lib/data';
-import { HAS_CLUB_LEAGUE, LISTS_PLAYERS } from '../lib/sports/current';
+import { SEEDS_BY_SPORT } from '../lib/schools/sport-seeds';
+import { HAS_CLUB_LEAGUE, LISTS_PLAYERS, SPORT_ID } from '../lib/sports/current';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { LABEL_SHAPE } from '../lib/ncva/club-season';
-import { strippedProblems } from './lib/worker-prerender-only';
+import { otherSportsTeamsIn } from './lib/fold-by-sport';
+import { imageRoutes, strippedProblems, unrenderedImageProblems } from './lib/worker-prerender-only';
 import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
 
 interface PrerenderRoute {
@@ -105,6 +107,11 @@ const missing = [
   ...metadata.map((m) => `${m}.route`).filter((f) => !fileSet.has(f)),
 ];
 if (missing.length) fail('not prerendered: ' + missing.join(', '));
+// Every image the app draws was drawn here: the Worker serves them from the static cache and cannot draw one
+// (scripts/lib/worker-prerender-only.ts).
+const images = imageRoutes('app');
+for (const p of unrenderedImageProblems(images, routes, SKIPPED_ROUTES)) fail(p);
+console.log(`image routes drawn by the prerender: ${images.length} (app/**/{opengraph-image,twitter-image,icon,apple-icon}, and the Route Handlers that draw one)`);
 
 const expected = expectedFamilies(getSnapshot(), fail);
 const { gameParams, redirectParams } = expected;
@@ -240,6 +247,7 @@ function checkCloudflare(): void {
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
   if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();
   checkWorkerHoldsNoImageRenderer();
+  checkWorkerHoldsOwnRegistryOnly();
 }
 
 /**
@@ -255,6 +263,22 @@ function checkWorkerHoldsNoImageRenderer(): void {
   const problems = strippedProblems(bundle, path.join(path.dirname(bundle), 'worker.config.json'));
   for (const p of problems) fail(`worker bundle: ${p}`);
   if (!problems.length) console.log('worker bundle: next/og is the prerender-only stub, and no .wasm module ships');
+}
+
+/**
+ * Each sport's Worker carries its own sport's registry and league configs, not the other four sports'
+ * (scripts/lib/fold-by-sport.ts): no other sport's team is named in the bundle.
+ */
+function checkWorkerHoldsOwnRegistryOnly(): void {
+  const bundle = '.cloudflare/output/v0/workers/default/bundle';
+  if (!fs.existsSync(bundle)) return; // reported by checkWorkerHoldsNoImageRenderer
+  const text = (fs.readdirSync(bundle, { recursive: true }) as string[])
+    .filter((rel) => rel.endsWith('.js'))
+    .map((rel) => fs.readFileSync(path.join(bundle, rel), 'utf8'))
+    .join('\n');
+  const found = otherSportsTeamsIn(text, SPORT_ID, SEEDS_BY_SPORT);
+  if (found.length) fail(`the Worker bundle holds ${found.length} other sports' registry teams: ${sample(found)}`);
+  else console.log(`worker bundle: no other sport's registry team (of ${Object.values(SEEDS_BY_SPORT).flat().length} seeds across sports)`);
 }
 
 /**

@@ -19,15 +19,13 @@
  * still referenced by another file of the bundle, the build fails rather than ship a Worker that might load what
  * was taken out.
  *
- * `prerenderOnlyPlugin()` runs it from vite.config.ts in the `cloudflare` mode. vinext prerenders in the `buildApp`
- * hook of its `vinext:build-lifecycle-finalize` plugin, which it moves to the end of the plugin list, so this plugin
- * wraps that hook and runs once the hook has finished. It fails the build if that plugin or hook is not there.
+ * `stripAfterPrerender()` runs it from vite.config.ts in the `cloudflare` mode, by wrapping the static cache adapter:
+ * vinext calls the adapter's `finalizePrerenderOutput` after the prerender in both `pnpm build:cloudflare` and
+ * `pnpm deploy:cloudflare` (whose deploy step runs the prerender itself, after the Vite build has returned).
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-
-import type { Plugin, ResolvedConfig } from 'vite';
 
 /** The next/og runtime: its source path, as Vite's manifest records it. */
 const OG_ENGINE_SOURCE = /(^|\/)@vercel\/og\/dist\/index\.edge\.js$/;
@@ -73,9 +71,12 @@ function filesUnder(dir: string): string[] {
     .map(toPosix);
 }
 
-/** The names a minified ES module exports from its final `export{…}` clause (`export{a as B,c}` gives B and c). */
+/**
+ * The names a minified ES module exports from its final `export{…}` clause (`export{a as B,c}` gives B and c), past
+ * any trailing `//# sourceMappingURL=` comment.
+ */
 export function exportedNames(code: string): string[] | null {
-  const m = /export\s*\{([^}]*)\}\s*;?\s*$/.exec(code.trimEnd());
+  const m = /export\s*\{([^}]*)\}\s*;?\s*$/.exec(code.replace(/(\s*\/\/[#@]\s*sourceMappingURL=\S*)+\s*$/, '').trimEnd());
   if (!m) return null;
   return m[1]
     .split(',')
@@ -169,6 +170,7 @@ export function strippedProblems(bundleDir: string, workerConfigPath: string): s
     if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== OG_ENGINE_STUB) problems.push(`${c.file} is not the prerender-only stub: the Worker ships next/og`);
   }
   for (const rel of filesUnder(bundleDir)) if (rel.endsWith('.wasm')) problems.push(`${rel} ships in the Worker`);
+  if (!fs.existsSync(workerConfigPath)) return [...problems, `no worker.config.json at ${workerConfigPath}`];
   const workerConfig = JSON.parse(fs.readFileSync(workerConfigPath, 'utf8')) as { manifest?: { modules?: Record<string, unknown> } };
   for (const rel of Object.keys(workerConfig.manifest?.modules ?? {})) {
     if (!fs.existsSync(path.join(bundleDir, rel))) problems.push(`worker.config.json lists ${rel}, which is not in the bundle`);
@@ -176,43 +178,108 @@ export function strippedProblems(bundleDir: string, workerConfigPath: string): s
   return problems;
 }
 
-/** The Worker's bundle directory and the worker.config.json beside it, from the Worker environment's outDir. */
-function workerOutput(config: ResolvedConfig): { bundleDir: string; workerConfigPath: string } {
-  const rsc = config.environments.rsc;
-  if (!rsc) throw new Error('worker-prerender-only: the build has no `rsc` environment (the Worker)');
-  const bundleDir = path.resolve(config.root, rsc.build.outDir);
-  return { bundleDir, workerConfigPath: path.join(path.dirname(bundleDir), 'worker.config.json') };
+/** The vinext cache adapter step this file runs after (`staticAssetsAdapter().output.finalizePrerenderOutput`). */
+type FinalizePrerenderOutput = (output: { root: string; clientOutDir: string }) => void | Promise<void>;
+
+/** How many `image/png` Route Handler bodies the static cache index under `clientOutDir` lists (0 when there is none). */
+export function cachedImageCount(clientOutDir: string): number {
+  const indexPath = path.join(clientOutDir, '_vinext', 'static-cache', 'index.json');
+  if (!fs.existsSync(indexPath)) return 0;
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8')) as Record<string, { kind?: string; headers?: Record<string, string> }>;
+  return Object.values(index).filter((e) => e.kind === 'route' && e.headers?.['content-type'] === 'image/png').length;
 }
 
 /**
- * The Vite plugin: wraps vinext's finalize `buildApp` hook (which prerenders and packages the static cache) so the
- * Worker is stripped right after it. For the `cloudflare` mode only (vite.config.ts).
+ * Strips the Worker whose Static Assets directory is `clientOutDir`: the Build Output puts `bundle/` and
+ * worker.config.json beside it. Refuses, changing nothing, when there is no such Worker or the static cache in
+ * `clientOutDir` lists no image, which would mean the prerender has not run (or drew nothing) and the renderer is
+ * still needed.
  */
-export function prerenderOnlyPlugin(): Plugin {
-  let resolved: ResolvedConfig | null = null;
+export function stripWorkerAfterPrerender(clientOutDir: string): StripReport {
+  const workerDir = path.dirname(path.resolve(clientOutDir));
+  const workerConfigPath = path.join(workerDir, 'worker.config.json');
+  const bundleDir = path.join(workerDir, 'bundle');
+  if (!fs.existsSync(workerConfigPath) || !fs.existsSync(bundleDir)) {
+    throw new Error(`worker-prerender-only: no Worker Build Output (bundle/ and worker.config.json) beside ${clientOutDir}`);
+  }
+  const images = cachedImageCount(clientOutDir);
+  if (images === 0) {
+    throw new Error(`worker-prerender-only: the static cache in ${clientOutDir} lists no prerendered image, so next/og stays in the Worker`);
+  }
+  return stripPrerenderOnly(bundleDir, workerConfigPath);
+}
+
+/**
+ * Wraps a vinext cache adapter (vite.config.ts: `staticAssetsAdapter()`) so the Worker is stripped right after the
+ * adapter packages the prerender into the static cache. vinext calls `output.finalizePrerenderOutput` once the
+ * prerender has run, in `pnpm build:cloudflare` (vinext's build lifecycle) and in `pnpm deploy:cloudflare` alike
+ * (@vinext/cloudflare's deploy defers the prerender to after the build and calls it there), so this is the one point
+ * both reach with every image drawn. Everything else about the adapter is passed through as is.
+ */
+export function stripAfterPrerender<A extends { output: { finalizePrerenderOutput: FinalizePrerenderOutput } }>(adapter: A): A {
+  const finalize = adapter.output.finalizePrerenderOutput;
   return {
-    name: 'scvalfh:worker-prerender-only',
-    apply: 'build',
-    configResolved(config) {
-      resolved = config;
-      const finalize = config.plugins.find((p) => p.name === 'vinext:build-lifecycle-finalize');
-      const hook = finalize?.buildApp;
-      if (!finalize || !hook || typeof hook !== 'object' || typeof hook.handler !== 'function') {
-        throw new Error('worker-prerender-only: vinext:build-lifecycle-finalize has no buildApp { handler } to run after (has vinext changed?)');
-      }
-      const prerender = hook.handler;
-      (finalize as { buildApp: typeof hook }).buildApp = {
-        ...hook,
-        async handler(this: unknown, ...args: Parameters<typeof prerender>) {
-          await prerender.apply(this as never, args);
-          const { bundleDir, workerConfigPath } = workerOutput(resolved!);
-          if (!fs.existsSync(workerConfigPath)) throw new Error(`worker-prerender-only: no Worker at ${workerConfigPath} after the prerender`);
-          const report = stripPrerenderOnly(bundleDir, workerConfigPath);
-          console.log(
-            `  Prerender-only: stubbed ${report.stubbed}, removed ${report.removed.length} .wasm modules (${(report.rawBytes / 1024).toFixed(0)} KB raw)`,
-          );
-        },
-      };
+    ...adapter,
+    output: {
+      ...adapter.output,
+      async finalizePrerenderOutput(output: { root: string; clientOutDir: string }) {
+        await finalize.call(adapter.output, output);
+        const report = stripWorkerAfterPrerender(output.clientOutDir);
+        console.log(
+          `  Prerender-only: stubbed ${report.stubbed}, removed ${report.removed.length} .wasm modules (${(report.rawBytes / 1024).toFixed(0)} KB raw)`,
+        );
+      },
     },
   };
+}
+
+/** An image the app draws with next/og: its route as vinext's prerender records it, and the page route it belongs to. */
+export interface ImageRoute {
+  /** The source file, relative to the app directory. */
+  file: string;
+  /** vinext's route pattern in dist/server/vinext-prerender.json (`/teams/[slug]/opengraph-image`, `/icon-192`). */
+  route: string;
+  /** The page route it hangs off (`/teams/:slug`), which a build may skip outright (SKIPPED_ROUTES). */
+  page: string;
+}
+
+const IMAGE_METADATA = /^(opengraph-image|twitter-image|icon|apple-icon)\.(tsx|ts|jsx|js)$/;
+const ROUTE_HANDLER = /^route\.(tsx|ts|jsx|js)$/;
+/** A Route Handler that draws an image: it imports next/og, or the components that wrap it (components/metadata). */
+const DRAWS_IMAGE = /from\s*['"](next\/og|[^'"]*components\/metadata\/[^'"]*)['"]/;
+
+/**
+ * Every image the app under `appDir` draws: its image metadata files (opengraph-image, twitter-image, icon,
+ * apple-icon, in code) and the Route Handlers that draw one. Route groups and parallel-route slots are not URL
+ * segments; vinext records a metadata route with its params in brackets and a Route Handler with `:param`.
+ */
+export function imageRoutes(appDir: string): ImageRoute[] {
+  const out: ImageRoute[] = [];
+  for (const rel of filesUnder(appDir).sort()) {
+    const base = path.posix.basename(rel);
+    const segments = path.posix.dirname(rel).split('/').filter((s) => s !== '.' && !/^\(.*\)$/.test(s) && !s.startsWith('@'));
+    const page = '/' + segments.map((s) => s.replace(/^\[(.+)\]$/, ':$1')).join('/');
+    if (IMAGE_METADATA.test(base)) {
+      out.push({ file: rel, route: '/' + [...segments, base.replace(/\.[^.]+$/, '')].join('/'), page });
+    } else if (ROUTE_HANDLER.test(base) && DRAWS_IMAGE.test(fs.readFileSync(path.join(appDir, rel), 'utf8'))) {
+      out.push({ file: rel, route: page, page });
+    }
+  }
+  return out;
+}
+
+/**
+ * The Worker cannot draw an image (the stub throws), so every image route must have been drawn by the prerender: at
+ * least one rendered record of it in dist/server/vinext-prerender.json, unless the build skips the page it belongs to
+ * (a page with no params or a 404 there, `skipped`). One line per image route that has none.
+ */
+export function unrenderedImageProblems(
+  images: readonly ImageRoute[],
+  records: ReadonlyArray<{ route: string; status: string }>,
+  skipped: readonly string[],
+): string[] {
+  const rendered = new Set(records.filter((r) => r.status === 'rendered').map((r) => r.route));
+  return images
+    .filter((img) => !rendered.has(img.route) && !skipped.includes(img.page))
+    .map((img) => `${img.route} (app/${img.file}) has no prerendered image, and the Worker cannot draw one`);
 }

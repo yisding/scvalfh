@@ -131,9 +131,9 @@ page() {
   local canonical; canonical=$(grep -oE '<link rel="canonical" href="[^"]*"' "$tmp/b" | sed -n '1s/.*href="//; 1s/"$//p' || true)
   [ "$canonical" = "$origin$want" ] || fail "$1" "canonical '$canonical', expected '$origin$want'"
 }
-# png PATH WIDTH HEIGHT — a prerendered image route answering with a real PNG of the declared size.
+# png PATH WIDTH HEIGHT [curl args...] — a prerendered image route answering with a real PNG of the declared size.
 png() {
-  expect "$1" 200 image/png "$public"
+  expect "$1" 200 image/png "$public" "${@:4}"
   from_build "$1"
   local sig size
   sig=$(od -An -tx1 -N8 "$tmp/b" | tr -d ' \n')
@@ -434,6 +434,13 @@ png /icon-192 192 192
 png /icon-512 512 512
 png /opengraph-image 1200 630
 png /standings/opengraph-image 1200 630
+# The same images for a request vinext answers past its shared cache: a header it cannot verify, which anyone can
+# send. The Worker cannot draw an image (scripts/lib/worker-prerender-only.ts), so each must still be the build's
+# (patches/vinext@1.4.5.patch, server/app-route-handler-dispatch.js, for the force-static Route Handlers).
+for spec in '/icon 32 32' '/icon-192 192 192' '/icon-512 512 512' '/opengraph-image 1200 630'; do
+  # shellcheck disable=SC2086 # the spec is three words on purpose
+  png $spec -H 'X-Vinext-Interception-Context: /'
+done
 # One OG card per generateStaticParams family, for the page the sitemap lists first.
 for family in /game/ /scores/ /teams/ /standings/ /schedule/ /playoffs/; do
   path=$(grep -m1 "^$family" <<< "$paths" || true)

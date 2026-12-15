@@ -16,12 +16,22 @@
  * tests/fold-by-sport.test.ts holds the rewrite.
  */
 
+import path from 'node:path';
+
 import { parseAst, type Plugin } from 'vite';
 
 import { SPORT_IDS, type SportId } from '../../lib/sports/current';
 
-/** Modules that only declare data (seeds, league configs): nothing in them needs to run unless something uses it. */
-const DECLARATION_ONLY = /\/lib\/(registry|league-config)\//;
+/**
+ * Modules that only declare data (seeds, league configs), under the repo root: nothing in them needs to run unless
+ * something uses it. tests/fold-by-sport.test.ts holds them to that (no top-level statement but declarations, no
+ * import for its side effects).
+ */
+const DECLARATION_ONLY_DIRS = ['lib/registry/', 'lib/league-config/'];
+/** Where `bySport` is defined, relative to the repo root; a module elsewhere folds only the `bySport` it imports from it. */
+const DEFINING_MODULE = 'lib/sports/current.ts';
+/** An import source naming lib/sports/current (relative, or through an alias). */
+const CURRENT_SOURCE = /(^|\/)sports\/current(\.[cm]?[jt]sx?)?$/;
 
 interface Node {
   type: string;
@@ -67,17 +77,43 @@ function* walk(node: unknown): Generator<Node> {
 }
 
 /**
- * `code` with every foldable `bySport({…})` call replaced by `(<the sport's value>)`, or null when there is none.
- * `code` is JavaScript (the plugin runs after Vite has stripped the types).
+ * The names `bySport` goes by in a module: what it imports `bySport` from lib/sports/current as (`import { bySport }`,
+ * `import { bySport as pick }`), and `bySport` itself in lib/sports/current.ts, which defines it. A `bySport` from
+ * anywhere else is some other function and is not folded.
  */
-export function foldBySport(code: string, sport: SportId): string | null {
+function bySportNames(program: Node, definesBySport: boolean): Set<string> {
+  const names = new Set<string>(definesBySport ? ['bySport'] : []);
+  for (const stmt of program.body as Node[]) {
+    if (stmt.type !== 'ImportDeclaration' || stmt.importKind === 'type') continue;
+    if (!CURRENT_SOURCE.test(String((stmt.source as Node).value))) continue;
+    for (const spec of stmt.specifiers as Node[]) {
+      const imported = spec.imported as Node | undefined;
+      if (spec.type === 'ImportSpecifier' && spec.importKind !== 'type' && (imported?.name ?? imported?.value) === 'bySport') {
+        names.add((spec.local as Node).name as string);
+      }
+    }
+  }
+  return names;
+}
+
+/**
+ * `code` with every foldable `bySport({…})` call replaced by `(<the sport's value>)`, or null when there is none.
+ * `code` is JavaScript (the plugin runs after Vite has stripped the types). `definesBySport` is true for
+ * lib/sports/current.ts, whose own calls name the function it declares.
+ */
+export function foldBySport(code: string, sport: SportId, { definesBySport = false } = {}): string | null {
   if (!code.includes('bySport')) return null;
+  // `bySport<T>({…})` left in TypeScript parses as JavaScript comparisons, which this fold would not see as calls.
+  if (/\bbySport\s*<[^=]/.test(code)) throw new Error('fold-by-sport: the code still has TypeScript type arguments; run the fold after the types are stripped');
+  const program = parseAst(code) as unknown as Node;
+  const names = bySportNames(program, definesBySport);
+  if (names.size === 0) return null;
   const edits: { start: number; end: number; text: string }[] = [];
-  for (const node of walk(parseAst(code))) {
+  for (const node of walk(program)) {
     if (node.type !== 'CallExpression') continue;
     const callee = node.callee as Node;
     const args = node.arguments as Node[];
-    if (callee.type !== 'Identifier' || callee.name !== 'bySport' || args.length !== 1) continue;
+    if (callee.type !== 'Identifier' || !names.has(callee.name as string) || args.length !== 1) continue;
     const value = chosenValue(code, args[0], sport);
     if (value !== null) edits.push({ start: node.start, end: node.end, text: `(${value})` });
   }
@@ -87,23 +123,49 @@ export function foldBySport(code: string, sport: SportId): string | null {
   let out = code;
   for (const e of outer.sort((a, b) => b.start - a.start)) out = out.slice(0, e.start) + e.text + out.slice(e.end);
   // A nested call is folded on the next pass, now that it stands in the outer one's place.
-  return foldBySport(out, sport) ?? out;
+  return foldBySport(out, sport, { definesBySport }) ?? out;
 }
 
 /** The Vite plugin (vite.config.ts): folds `bySport` for the build's sport in every environment. */
 export function foldBySportPlugin(sport: SportId): Plugin {
+  if (!SPORT_IDS.includes(sport)) throw new Error(`fold-by-sport: unknown sport '${sport}' (SCVAL_SPORT); expected one of ${SPORT_IDS.join(', ')}`);
+  let root = process.cwd();
   return {
     name: 'scvalfh:fold-by-sport',
     apply: 'build',
+    configResolved(config) {
+      root = config.root;
+    },
     transform: {
-      filter: { id: /\.(ts|tsx|js|mjs)$/ },
+      filter: { id: /\.tsx?(\?.*)?$/ },
       handler(code, id) {
-        if (id.includes('/node_modules/')) return null;
-        const folded = foldBySport(code, sport);
-        const declarationOnly = DECLARATION_ONLY.test(id.split('?')[0]);
+        const file = id.split('?')[0];
+        const rel = path.relative(root, file).split(path.sep).join('/');
+        if (rel.startsWith('../') || path.isAbsolute(rel) || rel.split('/').includes('node_modules')) return null;
+        const folded = foldBySport(code, sport, { definesBySport: rel === DEFINING_MODULE });
+        const declarationOnly = DECLARATION_ONLY_DIRS.some((dir) => rel.startsWith(dir));
         if (folded === null && !declarationOnly) return null;
         return { code: folded ?? code, map: null, ...(declarationOnly ? { moduleSideEffects: false } : {}) };
       },
     },
   };
+}
+
+/**
+ * The other sports' registry teams a Worker bundle's text names, one line per team: what the fold keeps out
+ * (scripts/assert-vinext-prerender.ts --cloudflare). A team is found by its si.com team slug (`364703-homestead-mustangs`),
+ * which is one sport's team, written whole as a string literal; the data files name it only inside longer strings (a
+ * URL), so it marks the registry itself. A slug the build's own sport also has (volleyball shares some with soccer)
+ * is the build's own. The VAL's registry has no si.com slugs and is not looked for.
+ */
+export function otherSportsTeamsIn(
+  text: string,
+  sport: SportId,
+  seedsBySport: Readonly<Record<SportId, ReadonlyArray<{ id: string; sbliveSlug?: string }>>>,
+): string[] {
+  const literals = new Set([...text.matchAll(/["'`]([0-9]+-[a-z0-9-]+)["'`]/g)].map((m) => m[1]));
+  const own = new Set(seedsBySport[sport].map((s) => s.sbliveSlug));
+  return SPORT_IDS.filter((id) => id !== sport).flatMap((id) =>
+    seedsBySport[id].filter((s) => s.sbliveSlug && !own.has(s.sbliveSlug) && literals.has(s.sbliveSlug)).map((s) => `${id} ${s.id} (${s.sbliveSlug})`),
+  );
 }

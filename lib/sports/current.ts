@@ -43,8 +43,10 @@ export const IS_VAL_SOCCER = SPORT_ID === 'val-soccer';
  * This build's value out of one value per sport: the way every per-sport choice is made (docs/MULTI-SPORT.md, "The
  * seam"). The record must name every SportId, so a sport added to SPORT_IDS is a type error at each choice that has
  * no value for it, never a silent fall into another sport's (tests/sport-choices.test.ts holds the code to this).
- * Every value is evaluated, so pass ones that are cheap and safe in any build; a choice that must stay out of a
- * bundle (a sport's data file) is a literal `process.env.SCVAL_SPORT` chain instead, which the bundler folds.
+ * Under tsx and the tests every value is evaluated, so pass ones that are cheap and safe in any build. The site's
+ * builds fold a call written with an object literal naming each sport to the build's own value
+ * (scripts/lib/fold-by-sport.ts), so the other values, and the modules only they import, stay out of the bundle; a
+ * data file is still a literal `process.env.SCVAL_SPORT` chain, which the bundler folds too.
  */
 export function bySport<T>(values: Readonly<Record<SportId, T>>): T {
   return values[SPORT_ID];

@@ -5,7 +5,7 @@ import { defineConfig, loadEnv } from 'vite';
 
 import { SPORT_HOMES, type SportId } from './lib/sports/current';
 import { foldBySportPlugin } from './scripts/lib/fold-by-sport';
-import { prerenderOnlyPlugin } from './scripts/lib/worker-prerender-only';
+import { stripAfterPrerender } from './scripts/lib/worker-prerender-only';
 
 /**
  * vinext (Vite + the Next.js API surface) runs alongside `next`, reading the same app/ and
@@ -84,8 +84,12 @@ export default defineConfig(({ mode }) => {
                * /_vinext/static-cache/ in the Workers Static Assets upload and reads them back
                * through the ASSETS binding (cloudflare.config.ts). No precompress: Cloudflare's
                * edge compresses, and build-time .br/.gz/.zst copies would ship as public assets.
+               *
+               * Once it has packaged them, every OG image and icon is in that cache, and next/og's runtime (satori
+               * and its resvg, harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker:
+               * stripAfterPrerender() swaps it for a stub that throws (scripts/lib/worker-prerender-only.ts).
                */
-              cache: { cdn: staticAssetsAdapter() },
+              cache: { cdn: stripAfterPrerender(staticAssetsAdapter()) },
             }
           : {
               /**
@@ -103,12 +107,6 @@ export default defineConfig(({ mode }) => {
       ...(workers
         ? [
             cloudflare({ viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] } }),
-            /**
-             * Once the prerender has drawn every OG image and icon, next/og's runtime (satori and its resvg,
-             * harfbuzz and yoga WebAssembly, about 950 KB of gzip) is dead weight in the Worker, which serves those
-             * images from the static cache: scripts/lib/worker-prerender-only.ts swaps it for a stub that throws.
-             */
-            prerenderOnlyPlugin(),
           ]
         : []),
     ],

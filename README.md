@@ -5687,20 +5687,31 @@ uploaded, so whatever only the prerender needs ships too unless the build takes 
 
 - **next/og is prerender-only** (`scripts/lib/worker-prerender-only.ts`). Every OG image and icon is a `.route` body
   in the static cache, and an unknown param reaches its OG route only to call `notFound()`, so the Worker never
-  draws an image. Once vinext has prerendered and packaged the static cache, the build puts a stub in place of
+  draws an image. Once vinext has prerendered and packaged the static cache (in `pnpm build:cloudflare` and in
+  `pnpm deploy:cloudflare`, which runs the prerender after the build: the step wraps the static cache adapter's
+  `finalizePrerenderOutput`, which both call then), the build puts a stub in place of
   @vercel/og's `index.edge.js` chunk, an `ImageResponse` that throws if it is ever constructed. It also deletes
   that chunk's 56 WebAssembly modules (resvg, harfbuzz, yoga) and their lines in `worker.config.json`, about
   950 KB of gzip in every sport's Worker. The build fails instead if the chunk cannot be found by its source, is
-  imported statically, exports anything else, or shares a `.wasm` with another module.
-  `pnpm assert:vinext --cloudflare` checks the result: the stub, no `.wasm` in the bundle, and every staged image
-  listed in the static cache.
+  imported statically, exports anything else, or shares a `.wasm` with another module, or if the static cache holds
+  no image. `pnpm assert:vinext --cloudflare` checks the result: every image file and image Route Handler under
+  `app/` drawn by the prerender, every staged image listed in the static cache, the stub, and no `.wasm` in the
+  bundle. A force-static Route Handler is always answered from the cache, whatever the request's headers (see "The
+  vinext patch"), so `/icon-192` and `/icon-512` never reach the stub.
 - **One sport's registry and leagues** (`scripts/lib/fold-by-sport.ts`). `bySport({ … })` is folded at build
   time to the build's own value, as the `process.env.SCVAL_SPORT === …` chains already did for the data files. So
   `lib/teams.ts`, `lib/leagues.ts` and the other choices among sports no longer bundle every sport's registry and
   league configs. A team page's links to the same school on the other sport sites read a generated id → slug
   table (`lib/schools/other-sport-slugs.ts`, written by `pnpm exec tsx scripts/build-other-sport-slugs.ts` and
-  held to the registries by `tests/other-sport-slugs.test.ts`; rerun it after a registry change). The prerendered
-  pages are the same as before, byte for byte apart from the hashed asset names.
+  held to the registries by `tests/other-sport-slugs.test.ts`; rerun it after a registry change). Only a call
+  whose argument is an object literal naming each sport once, of the `bySport` imported from
+  `lib/sports/current.ts`, is folded; the registry and league-config modules are declared free of side effects, so
+  a sport's file nothing uses is dropped, and `tests/fold-by-sport.test.ts` holds them to declaring only.
+  `pnpm assert:vinext --cloudflare` fails a Worker that names another sport's team (by its si.com slug).
+
+The prerendered pages have the same content as before: compared with the build before these steps, for all five
+sports, every page, RSC payload and image differs only in hashed asset names and build ids, and on some pages in
+the order React flushed the same RSC rows and Suspense boundaries into the HTML.
 
 What is left is mostly the bundled data. At request time the Worker still imports each page's module, to
 read its `dynamicParams`, and renders 404s with the root layout, which reads the snapshot, the festival, clubs
@@ -5766,7 +5777,7 @@ byte: the free plan allows 100,000 Worker requests a day (every page and RSC req
 ### The vinext patch
 
 `patches/vinext@1.4.5.patch` is applied by pnpm at install (`patchedDependencies` in
-`pnpm-workspace.yaml`), so `node_modules/vinext` is never the stock package. It closes eight
+`pnpm-workspace.yaml`), so `node_modules/vinext` is never the stock package. It closes nine
 vinext 1.4.5 gaps that broke this site's contract with `next build`/`next start` or kept one of
 the two vinext targets from building or serving it; each fix carries a comment citing the
 behaviour it matches, and `pnpm-workspace.yaml` lists them (file paths below are under
@@ -5811,6 +5822,12 @@ behaviour it matches, and `pnpm-workspace.yaml` lists them (file paths below are
   prerender runs the Worker bundle in Node, which could not import next/og's `.wasm` modules the
   workerd way, so `pnpm build:cloudflare` died on the first OG image or icon. A loader hook now
   loads each one as a compiled `WebAssembly.Module`, as workerd does.
+- **Force-static Route Handlers always read the cache** (`server/app-route-handler-dispatch.js`):
+  a request vinext answers past the shared cache (an `X-Vinext-Interception-Context` header it
+  cannot verify, which anyone can send) ran `/icon-192` and `/icon-512` again instead of reading
+  their stored bodies. The Worker cannot draw an image (see "What the Worker ships"), so those
+  answered 500. A `force-static` handler reads no request, as on Next, so its stored body is
+  always the answer.
 
 `patches/@vinext__cloudflare@1.3.4.patch` makes one change, in
 `node_modules/@vinext/cloudflare/dist/cache/static-assets-adapter.build.js`:

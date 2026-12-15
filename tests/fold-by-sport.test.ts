@@ -9,24 +9,48 @@ import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { foldBySport } from '../scripts/lib/fold-by-sport';
+import { foldBySport, otherSportsTeamsIn } from '../scripts/lib/fold-by-sport';
+import { SPORT_IDS } from '../lib/sports/current';
 import { REPO as ROOT } from './helpers';
 import { sourceFiles } from './import-graph';
 
 const ALL = `{ 'field-hockey': fh(), soccer: SOCCER, basketball: [1, 2], volleyball: { a: 1 }, 'val-soccer': 'val' }`;
+/** The import that makes `bySport` the one this fold reads. */
+const IMPORT = `import { bySport } from '../sports/current';\n`;
 
 describe('foldBySport', () => {
   it('replaces a call naming every sport with the build’s own value', () => {
-    expect(foldBySport(`export const X = bySport(${ALL});`, 'soccer')).toBe('export const X = (SOCCER);');
-    expect(foldBySport(`export const X = bySport(${ALL});`, 'field-hockey')).toBe('export const X = (fh());');
-    expect(foldBySport(`export const X = bySport(${ALL});`, 'val-soccer')).toBe(`export const X = ('val');`);
-    expect(foldBySport(`f(bySport(${ALL}), bySport(${ALL}))`, 'basketball')).toBe('f(([1, 2]), ([1, 2]))');
+    const values = { 'field-hockey': 'fh()', soccer: 'SOCCER', basketball: '[1, 2]', volleyball: '{ a: 1 }', 'val-soccer': `'val'` };
+    for (const sport of SPORT_IDS) {
+      expect(foldBySport(`${IMPORT}export const X = bySport(${ALL});`, sport)).toBe(`${IMPORT}export const X = (${values[sport]});`);
+    }
+    expect(foldBySport(`${IMPORT}f(bySport(${ALL}), bySport(${ALL}))`, 'basketball')).toBe(`${IMPORT}f(([1, 2]), ([1, 2]))`);
+  });
+
+  it('folds only the bySport of lib/sports/current: imported under any name, or where it is defined', () => {
+    expect(foldBySport(`import { bySport as pick } from '@/lib/sports/current';\nx = pick(${ALL});`, 'soccer')).toBe(
+      `import { bySport as pick } from '@/lib/sports/current';\nx = (SOCCER);`,
+    );
+    expect(foldBySport(`export function bySport(v) { return v[SPORT_ID]; }\nx = bySport(${ALL});`, 'soccer', { definesBySport: true })).toBe(
+      'export function bySport(v) { return v[SPORT_ID]; }\nx = (SOCCER);',
+    );
+    for (const code of [
+      `x = bySport(${ALL});`,
+      `import { bySport } from './elsewhere';\nx = bySport(${ALL});`,
+      `import { bySport as pick } from '../sports/current';\nx = bySport(${ALL});`,
+    ]) {
+      expect(foldBySport(code, 'soccer'), code).toBeNull();
+    }
+  });
+
+  it('refuses TypeScript, whose type arguments would hide a call', () => {
+    expect(() => foldBySport(`${IMPORT}x = bySport<number>(${ALL});`, 'soccer')).toThrow(/type arguments/);
   });
 
   it('folds a call nested in the chosen value', () => {
     const inner = `{ 'field-hockey': 1, soccer: 2, basketball: 3, volleyball: 4, 'val-soccer': 5 }`;
     const outer = `{ 'field-hockey': 0, soccer: bySport(${inner}), basketball: 0, volleyball: 0, 'val-soccer': 0 }`;
-    expect(foldBySport(`x = bySport(${outer});`, 'soccer')).toBe('x = ((2));');
+    expect(foldBySport(`${IMPORT}x = bySport(${outer});`, 'soccer')).toBe(`${IMPORT}x = ((2));`);
   });
 
   it('leaves alone what it cannot read: a variable, a spread, a computed key, a missing or repeated sport, a second argument', () => {
@@ -40,7 +64,7 @@ describe('foldBySport', () => {
       `bySport(${ALL}, 2)`,
       `other.bySport(${ALL})`,
     ];
-    for (const code of cases) expect(foldBySport(code, 'soccer'), code).toBeNull();
+    for (const code of cases) expect(foldBySport(IMPORT + code, 'soccer'), code).toBeNull();
   });
 
   it('folds every bySport call in app/, components/ and lib/ but SPORT_HOME’s (lib/sports/current.ts)', () => {
@@ -49,9 +73,53 @@ describe('foldBySport', () => {
       const src = readFileSync(file, 'utf8');
       if (!src.includes('bySport')) continue;
       const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-      const folded = foldBySport(js, 'soccer') ?? js;
+      const folded = foldBySport(js, 'soccer', { definesBySport: path.relative(ROOT, file) === path.join('lib', 'sports', 'current.ts') }) ?? js;
       for (const m of folded.matchAll(/\bbySport\(([^)\n]{0,40})/g)) left.push(`${path.relative(ROOT, file)}: bySport(${m[1]}`);
     }
     expect(left).toEqual(['lib/sports/current.ts: bySport(values', 'lib/sports/current.ts: bySport(SPORT_HOMES']);
+  });
+
+  it('names the other sports’ registry teams a Worker’s text holds, by their si.com slug as a whole string', () => {
+    const seeds = Object.fromEntries(SPORT_IDS.map((id) => [id, []])) as unknown as Parameters<typeof otherSportsTeamsIn>[2];
+    Object.assign(seeds, {
+      soccer: [{ id: 'a', sbliveSlug: '1-homestead-mustangs' }, { id: 'shared', sbliveSlug: '3-shared' }],
+      volleyball: [{ id: 'shared', sbliveSlug: '3-shared' }],
+      basketball: [{ id: 'b', sbliveSlug: '2-homestead-mustangs' }],
+    });
+    const text = 'x=`1-homestead-mustangs`;y="https://si.com/teams/2-homestead-mustangs/games";z=`3-shared`';
+    expect(otherSportsTeamsIn(text, 'volleyball', seeds)).toEqual(['soccer a (1-homestead-mustangs)']);
+    expect(otherSportsTeamsIn(text, 'soccer', seeds)).toEqual([]);
+  });
+});
+
+/**
+ * The registry and league-config modules are declared free of side effects to the bundler (scripts/lib/fold-by-sport.ts
+ * DECLARATION_ONLY_DIRS), so one whose exports nothing uses is dropped whole. That is safe only while each does
+ * nothing at load but declare: no top-level statement but imports, declarations and exports, and no import for its
+ * side effects alone.
+ */
+describe('registry and league-config modules only declare', () => {
+  const files = [...sourceFiles(path.join(ROOT, 'lib', 'registry')), ...sourceFiles(path.join(ROOT, 'lib', 'league-config'))];
+
+  it('finds the modules', () => {
+    expect(files.length).toBeGreaterThan(40);
+  });
+
+  it('have no top-level statement but declarations, and no side-effect import', () => {
+    const declaring = new Set([
+      ts.SyntaxKind.ImportDeclaration, ts.SyntaxKind.ExportDeclaration, ts.SyntaxKind.ExportAssignment,
+      ts.SyntaxKind.VariableStatement, ts.SyntaxKind.FunctionDeclaration, ts.SyntaxKind.ClassDeclaration,
+      ts.SyntaxKind.InterfaceDeclaration, ts.SyntaxKind.TypeAliasDeclaration, ts.SyntaxKind.EnumDeclaration,
+    ]);
+    const bad: string[] = [];
+    for (const file of files) {
+      const sf = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2022, true);
+      for (const stmt of sf.statements) {
+        const where = `${path.relative(ROOT, file)}:${sf.getLineAndCharacterOfPosition(stmt.getStart()).line + 1}`;
+        if (!declaring.has(stmt.kind)) bad.push(`${where} ${ts.SyntaxKind[stmt.kind]}`);
+        else if (ts.isImportDeclaration(stmt) && !stmt.importClause) bad.push(`${where} side-effect import`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });

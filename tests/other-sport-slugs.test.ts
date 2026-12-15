@@ -7,8 +7,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { SPORT_IDS } from '../lib/sports/current';
 import { OUT, otherSportSlugsSource } from '../scripts/build-other-sport-slugs';
 import { REPO as ROOT } from './helpers';
 import { bannedChain, repoPath, resolveFile, sourceFiles, specifierBase, type Target } from './import-graph';
@@ -42,4 +43,26 @@ describe('lib/schools/other-sport-slugs.ts', () => {
   it('the boundary sees an import of lib/schools/sport-seeds.ts', () => {
     expect(resolve('../schools/sport-seeds', path.join(ROOT, 'lib', 'teams', 'x.ts'))).toEqual({ kind: 'banned', name: SPORT_SEEDS });
   });
+});
+
+/**
+ * lib/schools/sport-seeds.ts restates lib/teams.ts' choice of registry for every sport at once (lib/teams.ts chooses
+ * with `bySport`, which a build folds to its own sport). Each sport's build must find the same teams in both, or the
+ * slugs written from sport-seeds would not be that sport's site's.
+ */
+describe('lib/schools/sport-seeds.ts', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  for (const sport of SPORT_IDS) {
+    it(`holds the ${sport} build's TEAMS, in order`, async () => {
+      vi.stubEnv('SCVAL_SPORT', sport);
+      vi.resetModules();
+      const { TEAMS } = await import('../lib/teams');
+      const { SEEDS_BY_SPORT } = await import('../lib/schools/sport-seeds');
+      expect(TEAMS.map((t) => t.id)).toEqual(SEEDS_BY_SPORT[sport].map((s) => s.id));
+    });
+  }
 });
