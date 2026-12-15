@@ -76,7 +76,9 @@ function filesUnder(dir: string): string[] {
  * any trailing `//# sourceMappingURL=` comment.
  */
 export function exportedNames(code: string): string[] | null {
-  const m = /export\s*\{([^}]*)\}\s*;?\s*$/.exec(code.replace(/(\s*\/\/[#@]\s*sourceMappingURL=\S*)+\s*$/, '').trimEnd());
+  const lines = code.split('\n');
+  while (lines.length > 0 && (lines[lines.length - 1].trim() === '' || /^\s*\/\/[#@] ?sourceMappingURL=/.test(lines[lines.length - 1]))) lines.pop();
+  const m = /export\s*\{([^}]*)\}\s*;?$/.exec(lines.join('\n').trimEnd());
   if (!m) return null;
   return m[1]
     .split(',')
