@@ -13,7 +13,7 @@ import type { PlayersFile } from '../lib/players/registry-schema';
 import { profileLinks } from '../components/teams/roster-view';
 import { rekeyAccounts, settlePrimaries } from '../scripts/build-players';
 import { accountsOfPerson, isCareerPage } from '../lib/players/player-index';
-import { careerOfAnotherSport } from '../lib/players/player-index-schema';
+import { careerOfAnotherSport, oneEachSite } from '../lib/players/player-index-schema';
 import { readAccountsFile, teamRostersFile } from '../lib/players/registry-file';
 import { TeamRostersFileSchema } from '../lib/players/team-rosters-schema';
 import { getAllEnrichedRosters, getAllJvSquads } from '../lib/players/rosters';
@@ -200,6 +200,15 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
       { label: 'Hudl profile', url: 'https://www.hudl.com/profile/3' },
       { label: 'Hudl lacrosse profile', url: 'https://www.hudl.com/profile/4' },
     ]);
+  });
+
+  it('leaves out of a row each page that shares a sport with an earlier one on its site, by every sport it names', () => {
+    const page = (n: number, sports: string[] | null): [string, string, string[] | null, null] => ['hudl', `https://www.hudl.com/profile/${n}`, sports, null];
+    // CodeRabbit's case: the primary names soccer and lacrosse, so neither later page shows, whatever its label.
+    expect(oneEachSite([page(1, ['soccer', 'lacrosse']), page(2, ['lacrosse']), page(3, ['soccer'])])).toEqual([page(1, ['soccer', 'lacrosse'])]);
+    // A page in a sport of its own on the site still shows ("Hudl lacrosse profile").
+    expect(oneEachSite([page(1, ['field-hockey']), page(2, ['field-hockey']), page(3, ['lacrosse'])])).toEqual([page(1, ['field-hockey']), page(3, ['lacrosse'])]);
+    expect(oneEachSite([['ncsa', ncsa.url, ['field-hockey'], null], page(1, ['field-hockey'])])).toHaveLength(2);
   });
 
   it('settles two records\' pages made one person\'s: one primary a platform, the first marked or else the first', () => {

@@ -17,7 +17,7 @@ import bundledSoccer from '../../data/soccer/player-index.json';
 import bundledValSoccer from '../../data/val-soccer/player-index.json';
 import { readOverride, validateData } from '../data-file';
 import { maxPrepsCareerId, type JvResearch } from './accounts-schema';
-import { PlayerIndexFileSchema, type PlayerIndexFile } from './player-index-schema';
+import { oneEachSite, PlayerIndexFileSchema, type PlayerIndexFile } from './player-index-schema';
 import type { CommitSport } from './commits-schema';
 import type { PlayerProfile, ProfilePlatform } from './rosters-schema';
 import { SPORT_ID } from '../sports/current';
@@ -55,12 +55,14 @@ export function assertPlayerIndexSeason(season: string): void {
 /**
  * A person's recruiting pages (data/player-accounts.json) as this build links them (lib/players/rosters-schema.ts
  * PlayerProfile): a page that shows her in this build's sport names no sport, any other names the first it shows
- * her in. In the file's order; [] for most people. The checks against a row (class year, MaxPreps career) are the
- * caller's: lib/players/rosters.ts.
+ * her in. In the file's order; [] for most people. With `shown`, only the pages a row shows: one a site and sport,
+ * her primary (oneEachSite). The checks against a row (class year, MaxPreps career) are the caller's:
+ * lib/players/rosters.ts.
  */
-export function accountsOfPerson(playerId: string | null): PlayerProfile[] {
+export function accountsOfPerson(playerId: string | null, opts: { shown?: boolean } = {}): PlayerProfile[] {
   if (playerId === null) return [];
-  return (file.accounts[playerId] ?? []).map(([platform, url, sports, classOf]) => {
+  const pages = file.accounts[playerId] ?? [];
+  return (opts.shown ? oneEachSite(pages) : pages).map(([platform, url, sports, classOf]) => {
     const sport = sports === null || sports.includes(SPORT_ID) ? undefined : (sports[0] as CommitSport);
     return { platform: platform as ProfilePlatform, url, classOf, note: null, ...(sport ? { sport } : {}) };
   });

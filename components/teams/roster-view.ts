@@ -162,7 +162,9 @@ export function profileLabel(x: Pick<PlayerProfile, 'platform' | 'sport'>): stri
  * JV roster (components/jv/jv-roster-view.ts), so both lists word and order them the same. A player may have
  * several pages on one platform in a sport (data/player-accounts.json, owner decision 2026-12-15), but a row
  * shows one link per site and sport (owner decision 2026-12-15, later): her primary page, which comes first
- * (lib/players/accounts-schema.ts primaryFirst). The others stay in the data and are not shown.
+ * (lib/players/accounts-schema.ts primaryFirst). The others stay in the data and are not shown: a roster's rows
+ * have them taken out already, by every sport each page names (lib/players/player-index-schema.ts oneEachSite), and
+ * here a second link that would read the same as an earlier one is left out too (the club season page's pages).
  */
 export function profileLinks(profiles: readonly PlayerProfile[]): RosterProfileLink[] {
   const seen = new Set<string>();
