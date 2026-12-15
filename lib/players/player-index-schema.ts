@@ -22,7 +22,7 @@ import { z } from 'zod';
 
 import { JvResearchSchema, maxPrepsCareerId, primaryFirst, type AccountsFile } from './accounts-schema';
 import type { PlayersFile } from './registry-schema';
-import type { TeamRostersFile } from './team-rosters-schema';
+import { SQUAD_LEVELS, type TeamRostersFile } from './team-rosters-schema';
 import { httpsUrl, playerId } from '../schema-primitives';
 import { SPORT_IDS, type SportId } from '../sports/current';
 
@@ -87,8 +87,8 @@ export const PLAYER_INDEX_NOTES = [
   'Which row a person is on is in team-rosters.json, which names every roster line by the person\'s id.',
 ];
 
-const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster']);
-const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster']);
+const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster']);
+const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /** The season a sport's registry stints are current in: the latest it holds. */
 export function currentSeason(file: PlayersFile, sport: SportId): string | null {
@@ -96,12 +96,12 @@ export function currentSeason(file: PlayersFile, sport: SportId): string | null 
   return seasons.at(-1) ?? null;
 }
 
-/** person → the MaxPreps careers of her rows on one sport's rosters (varsity and JV). */
+/** person → the MaxPreps careers of her rows on one sport's rosters (varsity, JV and, where the sport has one, freshman). */
 function careersOnRosters(rosters: TeamRostersFile): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const t of rosters.teams) {
-    for (const level of ['varsity', 'jv'] as const) {
-      for (const l of t[level].players) {
+    for (const level of SQUAD_LEVELS) {
+      for (const l of t[level]?.players ?? []) {
         if (l.playerId === null || !l.maxpreps) continue;
         const set = out.get(l.playerId) ?? new Set<string>();
         for (const c of l.maxpreps.careerIds) set.add(c);
@@ -152,7 +152,7 @@ export function buildPlayerIndex(
     for (const p of file.players) {
       for (const s of p.stints) {
         // A club stint (a club person's, lib/players/club-people.ts) is no school's row: the club index is hers.
-        if (s.sport !== sport || s.season !== season || s.level === 'freshman' || s.level === 'club') continue;
+        if (s.sport !== sport || s.season !== season || s.level === 'club') continue;
         if (s.gone) {
           if (!goneAt.has(p.id)) goneAt.set(p.id, s.team);
           continue;

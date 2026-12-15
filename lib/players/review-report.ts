@@ -55,6 +55,7 @@ const PATTERN_LABEL: Record<Pattern, string> = {
 const SOURCE_LABEL: Record<ObservationSource, string> = {
   'maxpreps-roster': 'MaxPreps roster',
   'maxpreps-jv-roster': 'MaxPreps JV roster',
+  'maxpreps-freshman-roster': 'MaxPreps freshman roster',
   enrichment: 'overlay',
   'school-roster': 'school varsity list',
   'school-jv-roster': 'school JV list',

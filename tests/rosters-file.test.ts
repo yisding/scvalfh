@@ -596,13 +596,14 @@ describe('scripts/fetch-rosters.ts in a GitHub Actions run: one warning annotati
         row(other.slug, 'error', 'an earlier failure'),
       ] as never,
       ['scval'],
-      false,
+      'varsity',
     );
     expect(lines).toEqual([
       `::warning title=${scval[0].name} roster not read::${scval[0].slug}: Layla T: height is "6'0"" in athleteData:%0Abut "6'0" in the table (its previous rows are kept)`,
       `::warning title=${scval[1].name} roster not read::${scval[1].slug}: HTTP 403 (100%25) (it has no roster)`,
     ]);
-    expect(rosterFailureAnnotations([row(scval[1].slug, 'error', 'x')] as never, null, true)[0]).toContain('JV roster not read');
+    expect(rosterFailureAnnotations([row(scval[1].slug, 'error', 'x')] as never, null, 'jv')[0]).toContain('JV roster not read');
+    expect(rosterFailureAnnotations([row(scval[1].slug, 'error', 'x')] as never, null, 'freshman')[0]).toContain('freshman roster not read');
   });
 
   it('prints them only under GITHUB_ACTIONS, one per failed team', () => {

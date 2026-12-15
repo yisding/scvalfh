@@ -2091,8 +2091,8 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   is (below), a graduation year
   (`classOf`) and the keys other sources know the player by (`identifiers`: MaxPreps career ids, or a name on
   one team's lists). A *stint* is that player on one team in one season of one sport at one level (varsity,
-  JV or, for the basketball programs that field one, the freshman team: no file lists a freshman team's
-  players yet, so no stint is filed there today): number, position, height and captaincy live there, so a varsity 9 and a JV 10 in one autumn are two stints, not a
+  JV or, for the girls soccer and boys basketball programs that field one, the freshman team, from MaxPreps'
+  freshman roster pages and the schools' own freshman lists since 2026-12-15): number, position, height and captaincy live there, so a varsity 9 and a JV 10 in one autumn are two stints, not a
   disagreement. An *observation* is what one source said about a stint, kept as it said it; a stint's fields
   are the first observation's to state them (MaxPreps' roster page for that level, then the overlay, the
   school's JV list, the stat sheet, the all-league list), and every other statement is listed under
@@ -2103,11 +2103,12 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   year's grades, and are outvoted by the 25-26 stat sheet and all-league list. A stat sheet's class is not
   always right either (Convent's 25-26 sheet reads a year low for 8 of 12 returning players); for a player
   only that sheet lists, it is all there is.
-- **What it reads**, per sport: `rosters.json`, `jv-rosters.json`, `rosters-enrichment.json` (each filled
+- **What it reads**, per sport: `rosters.json`, `jv-rosters.json`, `freshman-rosters.json` (girls soccer and boys
+  basketball), `rosters-enrichment.json` (each filled
   field an observation naming its source, each recorded conflict a `rejected` one that decides nothing, each
   recruiting profile a class-year statement, `sourceName` another spelling, `name` the name of a MaxPreps
   "Player #N" stand-in, `level` the squad; an unnamed stand-in is no sighting at all),
-  `player-stats.json`, `jv-rosters-school-sites.json`, a `listed` otherRosters' names (`school-roster`: a school's
+  `player-stats.json`, `jv-rosters-school-sites.json`, `freshman-rosters-school-sites.json`, a `listed` otherRosters' names (`school-roster`: a school's
   own varsity list, while MaxPreps lists nobody for the team, since 2026-11-26); `data/player-accounts.json` (each
   page's class year, on its person's latest stint); and for a past season
   `prior-players.json` (l2) and `history-<season>.json`'s all-league lists. Game notes and box-score lines are

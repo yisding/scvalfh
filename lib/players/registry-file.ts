@@ -41,6 +41,7 @@ import {
 import {
   RosterCaptureInput,
   RosterOverlayInput,
+  SchoolFreshmanListsInput,
   SchoolJvListsInput,
   buildTeamRosters,
   type TeamRostersBuildOptions,
@@ -103,7 +104,7 @@ export function readPlayerIdentity(root: string): PlayerIdentity {
 }
 
 /** The sources only a season's live files carry: a past season that has them was seen live. */
-const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'enrichment', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
+const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster', 'enrichment', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /**
  * Everything the build needs, read from the repository at `root`: each sport's current files in
@@ -133,6 +134,7 @@ export function readBuildInput(root: string, builtBy: string, overrides: FileOve
           sport,
           rosters,
           jvRosters: readJson(root, `${dir}/jv-rosters.json`, RostersInput, overrides),
+          freshmanRosters: readJson(root, `${dir}/freshman-rosters.json`, RostersInput, overrides),
           enrichment: readJson(root, `${dir}/rosters-enrichment.json`, EnrichmentInput, overrides),
           playerStats: readJson(root, `${dir}/player-stats.json`, PlayerStatsInput),
           jvSchoolSites: readJson(root, `${dir}/jv-rosters-school-sites.json`, JvSchoolSitesInput, overrides),
@@ -201,8 +203,10 @@ export function readTeamRostersInput(root: string, sport: SportId, registry: Pla
     registry,
     rosters,
     jvRosters: readJson(root, `${dir}/jv-rosters.json`, RosterCaptureInput, overrides),
+    freshmanRosters: readJson(root, `${dir}/freshman-rosters.json`, RosterCaptureInput, overrides),
     overlay: readJson(root, `${dir}/rosters-enrichment.json`, RosterOverlayInput, overrides),
     schoolJvLists: readJson(root, `${dir}/jv-rosters-school-sites.json`, SchoolJvListsInput, overrides),
+    schoolFreshmanLists: readJson(root, `${dir}/freshman-rosters-school-sites.json`, SchoolFreshmanListsInput, overrides),
   };
 }
 
@@ -381,7 +385,7 @@ export function readCareerUrls(root: string): Map<string, string> {
     for (const x of Object.values(r)) walk(x);
   };
   for (const sport of SPORT_IDS) {
-    for (const name of ['rosters.json', 'jv-rosters.json', 'player-stats.json', 'prior-players.json']) {
+    for (const name of ['rosters.json', 'jv-rosters.json', 'freshman-rosters.json', 'player-stats.json', 'prior-players.json']) {
       const file = path.join(root, sportDataDir(sport), name);
       if (existsSync(file)) walk(JSON.parse(readFileSync(file, 'utf8')));
     }

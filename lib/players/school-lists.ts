@@ -91,7 +91,7 @@ export interface SchoolListRow {
 /** The squads a school's own list can be of. */
 export type SchoolListLevel = 'varsity' | 'jv' | 'freshman';
 
-/** A school's list; by default of a squad a page shows (varsity or JV): only the registry reads a freshman list. */
+/** A school's list of one of its squads; by default a varsity or JV one (the freshman lists say so: `SchoolList<'freshman'>`). */
 export interface SchoolList<L extends SchoolListLevel = 'varsity' | 'jv'> {
   team: string;
   level: L;

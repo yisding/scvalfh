@@ -332,6 +332,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     bound('Fetch rosters', 'ROSTERS_CRON: ${{ inputs.rosters_cron }}');
     bound('Fetch rosters', 'EVENT: ${{ github.event_name }}');
     bound('Fetch rosters', 'SCHEDULE: ${{ github.event.schedule }}');
+    bound('Fetch rosters', 'FRESHMAN_LEVEL: ${{ inputs.freshman }}');
     bound('Commit the data that changed', 'FRESHMAN_LEVEL: ${{ inputs.freshman }}');
     bound('Held-back issues', 'FRESHMAN_LEVEL: ${{ inputs.freshman }}');
     for (const step of ['Fetch data', 'Fetch player stats', 'Fetch JV games', 'Fetch freshman games']) bound(step, "FORCE: ${{ inputs.force && '1' || '' }}");
@@ -378,6 +379,10 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     // A varsity read that fails does not cost the JV read: both are tried, the step fails, and nothing says "fetched".
     const failed = s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FAIL_ON: 'fetch-rosters' });
     expect([failed.code, failed.calls, failed.output.fetched]).toEqual([1, both, undefined]);
+    // A sport with a freshman level reads its freshman roster pages too, after the other two.
+    const all = argv('pnpm fetch-rosters', 'pnpm fetch-rosters --level jv', 'pnpm fetch-rosters --level freshman');
+    expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FRESHMAN_LEVEL: 'true' }).calls).toEqual(all);
+    expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FRESHMAN_LEVEL: 'false' }).calls).toEqual(both);
     rmSync(s.dir, { recursive: true, force: true });
   });
 
@@ -445,6 +450,23 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       expect(r.output.rosters, r.log).toBe('true');
       expect(committed(ok).slice(1).sort()).toEqual(['data/basketball/rosters.json', 'data/players.json']);
       rmSync(ok.dir, { recursive: true, force: true });
+      // The freshman roster pages are one of the rosters: committed with them, and put back with them.
+      const freshman = () => {
+        const s = scratch('basketball', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } }, 'freshman-rosters.json': { v: 1 } });
+        s.write('data/basketball/freshman-rosters.json', { v: 2 });
+        s.write('data/players.json', { v: 2 });
+        return s;
+      };
+      const fOk = freshman();
+      const fr = fOk.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      expect(fr.output.rosters, fr.log).toBe('true');
+      expect(committed(fOk).slice(1).sort()).toEqual(['data/basketball/freshman-rosters.json', 'data/players.json']);
+      rmSync(fOk.dir, { recursive: true, force: true });
+      const fFailed = freshman();
+      const ff = fFailed.run('Commit the data that changed', { REGISTRY: 'failure', FRESHMAN_LEVEL: 'true' });
+      expect(ff.output, ff.log).toMatchObject({ rosters: 'false', changed: 'false' });
+      expect(fFailed.git('status', '--porcelain')).toBe('');
+      rmSync(fFailed.dir, { recursive: true, force: true });
       const failed = changed();
       const f = failed.run('Commit the data that changed', { REGISTRY: 'failure', FRESHMAN_LEVEL: 'true' });
       expect(f.code, f.log).toBe(0);

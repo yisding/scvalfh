@@ -84,6 +84,7 @@ const OFFICIAL_SOURCES: readonly ObservationSource[] = [
   'enrichment',
   'maxpreps-roster',
   'maxpreps-jv-roster',
+  'maxpreps-freshman-roster',
   'profile',
   'all-league',
   'maxpreps-stats',
@@ -166,7 +167,7 @@ function parse(raw: string): Parsed {
 const marks = (raw: string) => (raw.normalize('NFD').match(/[\u0300-\u036f'’-]/g) ?? []).length;
 
 /** Where a spelling was read, as rule 4 counts sources: MaxPreps' pages are one. */
-export const sourceFamily = (src: ObservationSource | string): string => (src === 'maxpreps-roster' || src === 'maxpreps-jv-roster' || src === 'maxpreps-stats' ? 'maxpreps' : src);
+export const sourceFamily = (src: ObservationSource | string): string => (src === 'maxpreps-roster' || src === 'maxpreps-jv-roster' || src === 'maxpreps-freshman-roster' || src === 'maxpreps-stats' ? 'maxpreps' : src);
 
 const same = (x: readonly string[], y: readonly string[]) => x.length === y.length && x.every((w, i) => w === y[i]);
 /** Every word of `x` is in `y`, in order. */

@@ -34,7 +34,7 @@ import { z } from 'zod';
 import { htmlUnescape } from './http';
 import { MaxPrepsError, NEXT_DATA_RE } from './maxpreps';
 import { recaseNameParts } from './person-name';
-import { SPORT_SEASON_ID, maxprepsJvTeamUrl } from '../season';
+import { SPORT_SEASON_ID, maxprepsJvTeamUrl, maxprepsLevelTeamUrl } from '../season';
 import { isPlaceholderRow } from '../players/placeholder-name';
 import { GRADE_CLASSES, type RosterPlayer, type TeamRoster } from '../players/rosters-schema';
 import type { Team } from '../types';
@@ -292,6 +292,16 @@ export function jvRosterUrl(team: Pick<Team, 'external'>): string | null {
   const base = team.external.maxprepsTeamUrl;
   if (!base) return null;
   return `${maxprepsJvTeamUrl(base.replace(/\/+$/, ''))}roster/`;
+}
+
+/**
+ * The school's freshman roster page, `<freshman team URL>roster/` (lib/season.ts maxprepsLevelTeamUrl): read with
+ * FRESHMAN_SPORT_SEASON_ID (data/<sport>/freshman-rosters.json).
+ */
+export function freshmanRosterUrl(team: Pick<Team, 'external'>): string | null {
+  const base = team.external.maxprepsTeamUrl;
+  if (!base) return null;
+  return `${maxprepsLevelTeamUrl(base.replace(/\/+$/, ''), 'freshman')}roster/`;
 }
 
 /**

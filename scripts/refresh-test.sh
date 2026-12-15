@@ -13,7 +13,8 @@
 #   jv       data/<sport>/jv.json
 #   freshman data/<sport>/freshman.json (soccer and basketball; a sport without the file never changes it)
 #   stats    data/<sport>/player-stats.json
-#   rosters  data/<sport>/rosters.json, data/<sport>/jv-rosters.json and the player registry rebuilt from them
+#   rosters  data/<sport>/rosters.json, data/<sport>/jv-rosters.json, data/<sport>/freshman-rosters.json (where it is
+#            committed) and the player registry rebuilt from them
 #            (scripts/refresh-player-registry.sh --files: data/players.json and the files it writes with it)
 # When the tests fail, each group this run changed is put back on its own and the tests run again; the first that
 # passes is the group they refused, and the other groups' new files stay for the commit. Only when no group alone is
@@ -34,12 +35,17 @@ shift
 tests=("$@")
 out="${GITHUB_OUTPUT:-/dev/null}"
 
+# The roster pages: varsity, JV, and freshman where the sport has the level and the file is committed.
+roster_files() {
+  echo "data/$sport/rosters.json data/$sport/jv-rosters.json $(git ls-files -- "data/$sport/freshman-rosters.json" | tr '\n' ' ')"
+}
+
 files_of() {
   case "$1" in
     jv) echo "data/$sport/jv.json" ;;
     freshman) echo "data/$sport/freshman.json" ;;
     stats) echo "data/$sport/player-stats.json" ;;
-    rosters) echo "data/$sport/rosters.json data/$sport/jv-rosters.json $("$(dirname "$0")/refresh-player-registry.sh" --files)" ;;
+    rosters) echo "$(roster_files) $("$(dirname "$0")/refresh-player-registry.sh" --files)" ;;
   esac
 }
 
@@ -64,7 +70,7 @@ changed=()
 for g in jv freshman stats rosters; do
   # The registry changes only with the rosters: whether the group changed is whether a roster file did.
   probe=$(files_of "$g")
-  [ "$g" = rosters ] && probe="data/$sport/rosters.json data/$sport/jv-rosters.json"
+  [ "$g" = rosters ] && probe="$(roster_files)"
   # shellcheck disable=SC2086
   git diff --quiet -- $probe || changed+=("$g")
 done

@@ -1,6 +1,6 @@
 /**
  * The Zod contract for data/<sport>/team-rosters.json: each team's rosters as the site shows them, one varsity
- * and one JV squad per registry team. Written by `pnpm build-players` (lib/players/team-rosters-build.ts) from
+ * and one JV squad per registry team, and one freshman squad in a build that covers the freshman level. Written by `pnpm build-players` (lib/players/team-rosters-build.ts) from
  * the player registry and the lists it was built from; never edited by hand.
  *
  * Why it exists. No source is the record of who is on a team: MaxPreps' roster page is the fullest list for
@@ -9,8 +9,9 @@
  * fixture ledger, docs/DATA-SOURCES.md §4.1):
  *
  *   a list     what one source publishes for a squad: MaxPreps' roster page (data/<sport>/rosters.json,
- *              jv-rosters.json) or the school's own list (rosters-enrichment.json `otherRosters` listed,
- *              jv-rosters-school-sites.json). Kept as each source gives it; no page reads those files.
+ *              jv-rosters.json, freshman-rosters.json) or the school's own list (rosters-enrichment.json
+ *              `otherRosters` listed, jv-rosters-school-sites.json, freshman-rosters-school-sites.json). Kept as
+ *              each source gives it; no page reads those files.
  *   a squad    one team at one level. Its `record` names the list that says who is on it ("the list of
  *              record"): chosen by a rule, or by a person where the rule picks the worse list
  *              (rosters-enrichment.json `listOfRecord`). Every other list still speaks: it fills what the
@@ -45,7 +46,7 @@ const text = z.string().min(1);
 export const ROSTER_LIST_SOURCES = ['maxpreps', 'school'] as const;
 export type RosterListSource = (typeof ROSTER_LIST_SOURCES)[number];
 
-export const SQUAD_LEVELS = ['varsity', 'jv'] as const;
+export const SQUAD_LEVELS = ['varsity', 'jv', 'freshman'] as const;
 export type SquadLevel = (typeof SQUAD_LEVELS)[number];
 
 /** Where a value was read: the registry's observation source, and for the overlay the page and its kind. */
@@ -129,6 +130,11 @@ export const RosterLineSchema = z
     height: z.string().regex(HEIGHT, 'expected feet\'inches"').nullable(),
     captain: z.boolean(),
     /**
+     * Freshman only: the school's own name for the freshman team the player is on, where its list names one
+     * because it fields more than one ("Freshman A", "Freshman B": Mitty boys basketball). Absent otherwise.
+     */
+    squadName: text.optional(),
+    /**
      * Where each value shown was read; null beside a blank. `name` is null for a stand-in nobody has named, and for
      * an official name no page of the season spells so (decided across seasons, or by a person in
      * data/player-identity.json): `listedAs` then holds the list's own spelling.
@@ -211,8 +217,9 @@ export const SquadSchema = z
     players: z.array(RosterLineSchema),
     /**
      * Players the list of record names who are left off this squad because they are on another: for a JV
-     * squad, those on the varsity squad (a JV page that carries the whole program); for a varsity squad,
-     * the rows a school source says are JV (a varsity page that does).
+     * squad, those on the varsity squad (a JV page that carries the whole program); for a freshman squad,
+     * those on the varsity or JV squad; for a varsity squad, the rows a school source says are JV (a varsity
+     * page that does).
      */
     elsewhere: z.number().int().min(0),
   })
@@ -230,7 +237,8 @@ export const SquadSchema = z
   });
 export type Squad = z.infer<typeof SquadSchema>;
 
-export const PublishedTeamSchema = z.object({ slug: text, varsity: SquadSchema, jv: SquadSchema }).strict();
+/** `freshman` only in a build that covers the freshman level (lib/sports/shape.ts `freshmanSportSeasonId`). */
+export const PublishedTeamSchema = z.object({ slug: text, varsity: SquadSchema, jv: SquadSchema, freshman: SquadSchema.optional() }).strict();
 export type PublishedTeam = z.infer<typeof PublishedTeamSchema>;
 
 export const TeamRostersFileSchema = z
@@ -259,8 +267,8 @@ export const TeamRostersFileSchema = z
 export type TeamRostersFile = z.infer<typeof TeamRostersFileSchema>;
 
 export const TEAM_ROSTERS_NOTES = [
-  'Each team\'s varsity and JV rosters as the site shows them. A squad\'s `record` names the list that says who is on it (MaxPreps\' roster page, or the school\'s own list); every line is a person of the player registry (data/players.json `id`) where the registry knows one, and each value names the source it was read from. Written by pnpm build-players; never edited by hand.',
-  'To change what a roster shows, change what it is built from: a MaxPreps roster refresh (pnpm fetch-rosters), the overlay (rosters-enrichment.json: a value another public page gives, a recorded disagreement, `listOfRecord` where the school\'s list is the better one), or a school\'s JV list (jv-rosters-school-sites.json). Then run pnpm build-players.',
+  'Each team\'s varsity and JV rosters, and its freshman roster where the sport has a freshman level, as the site shows them. A squad\'s `record` names the list that says who is on it (MaxPreps\' roster page, or the school\'s own list); every line is a person of the player registry (data/players.json `id`) where the registry knows one, and each value names the source it was read from. Written by pnpm build-players; never edited by hand.',
+  'To change what a roster shows, change what it is built from: a MaxPreps roster refresh (pnpm fetch-rosters), the overlay (rosters-enrichment.json: a value another public page gives, a recorded disagreement, `listOfRecord` where the school\'s list is the better one), or a school\'s JV or freshman list (jv-rosters-school-sites.json, freshman-rosters-school-sites.json). Then run pnpm build-players.',
 ];
 
 /**
@@ -277,7 +285,12 @@ export function formatTeamRosters(f: TeamRostersFile): string {
     return `${JSON.stringify(rest).replace(/}$/, '')},"players":[${players.length ? `\n${lines}\n        ` : ''}]}`;
   };
   const body = teams
-    .map((t) => `    {\n      "slug": ${JSON.stringify(t.slug)},\n      "varsity": ${squad(t.varsity)},\n      "jv": ${squad(t.jv)}\n    }`)
+    .map(
+      (t) =>
+        `    {\n      "slug": ${JSON.stringify(t.slug)},\n      "varsity": ${squad(t.varsity)},\n      "jv": ${squad(t.jv)}` +
+        (t.freshman ? `,\n      "freshman": ${squad(t.freshman)}` : '') +
+        `\n    }`,
+    )
     .join(',\n');
   return `${top},\n  "teams": [${teams.length ? `\n${body}\n  ` : ''}],\n  "unplaced": [${left ? `\n${left}\n  ` : ''}]\n}\n`;
 }

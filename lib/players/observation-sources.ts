@@ -11,6 +11,8 @@ export const OBSERVATION_SOURCES = [
   'maxpreps-roster',
   /** the school's MaxPreps JV roster page (data/field-hockey/jv-rosters.json) */
   'maxpreps-jv-roster',
+  /** the school's MaxPreps freshman roster page (data/<sport>/freshman-rosters.json) */
+  'maxpreps-freshman-roster',
   /** another public source, recorded in data/field-hockey/rosters-enrichment.json; `kind` and `url` say which */
   'enrichment',
   /**
@@ -20,7 +22,7 @@ export const OBSERVATION_SOURCES = [
   'school-roster',
   /** the school's own JV list (data/field-hockey/jv-rosters-school-sites.json) */
   'school-jv-roster',
-  /** the school's own freshman list (data/<sport>/freshman-rosters-school-sites.json); no page shows a freshman squad yet */
+  /** the school's own freshman list (data/<sport>/freshman-rosters-school-sites.json) */
   'school-freshman-roster',
   /** the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json) */
   'maxpreps-stats',

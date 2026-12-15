@@ -9,7 +9,8 @@
  *
  * What each source becomes:
  *
- *   rosters.json / jv-rosters.json   one sighting per MaxPreps row, by career id, with the row's
+ *   rosters.json / jv-rosters.json / freshman-rosters.json
+ *                                    one sighting per MaxPreps row, by career id, with the row's
  *                                    name, grade, number, positions, height and captaincy. A row a
  *                                    person has said is not its career's player (`rowSplits`) drops
  *                                    the id and is known by its name.
@@ -24,6 +25,7 @@
  *   prior-players.json               a past season's stat sheet: career id, rebuilt name, class,
  *                                    number
  *   jv-rosters-school-sites.json     one sighting per listed name, with no id
+ *   freshman-rosters-school-sites.json  the same, at the freshman level
  *   history-<season>.json            one sighting per all-league row, by name, in that season
  *
  * A person's recruiting pages (data/player-accounts.json) are filed under her registry id, not under a row:
@@ -163,6 +165,8 @@ export interface CurrentSeasonFiles {
   sport: SportId;
   rosters: z.infer<typeof RostersInput>;
   jvRosters: z.infer<typeof RostersInput> | null;
+  /** MaxPreps' freshman roster pages; absent where a caller reads none. */
+  freshmanRosters?: z.infer<typeof RostersInput> | null;
   enrichment: z.infer<typeof EnrichmentInput> | null;
   playerStats: z.infer<typeof PlayerStatsInput> | null;
   jvSchoolSites: z.infer<typeof JvSchoolSitesInput> | null;
@@ -174,7 +178,7 @@ type Row = z.infer<typeof RosterRow>;
 
 function rosterObservation(row: Row, page: PlayerLevel): Observation {
   return {
-    src: page === 'jv' ? 'maxpreps-jv-roster' : 'maxpreps-roster',
+    src: page === 'freshman' ? 'maxpreps-freshman-roster' : page === 'jv' ? 'maxpreps-jv-roster' : 'maxpreps-roster',
     name: row.fullName,
     ...(row.grade !== null ? { grade: row.grade } : {}),
     ...(row.jersey !== null ? { jersey: row.jersey } : {}),
@@ -253,6 +257,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   const files: CurrentSeasonFiles = {
     ...given,
     jvRosters: same('jv-rosters', given.jvRosters),
+    freshmanRosters: same('freshman-rosters', given.freshmanRosters ?? null),
     enrichment: same('rosters-enrichment', given.enrichment),
     playerStats: same('player-stats', given.playerStats),
   };
@@ -336,6 +341,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
 
   fromPage(files.rosters, 'varsity', new Map((files.enrichment?.teams ?? []).map((t) => [t.slug, t.players] as const)));
   if (files.jvRosters) fromPage(files.jvRosters, 'jv', new Map());
+  if (files.freshmanRosters) fromPage(files.freshmanRosters, 'freshman', new Map());
 
   // A school's own list of a squad (lib/players/school-lists.ts): one sighting per listed name, with no id, whether
   // or not MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name,

@@ -62,6 +62,7 @@ const KIND_WORDS: Record<RowSourceKind, string> = {
   'school-pdf': 'the school’s roster PDF',
   news: 'a news story',
   'maxpreps-jv': 'MaxPreps’ JV roster',
+  'maxpreps-freshman': 'MaxPreps’ freshman roster',
   'maxpreps-career': 'a MaxPreps career page',
   'maxpreps-team': 'MaxPreps’ team page',
   hudl: 'the team’s Hudl page',
@@ -105,6 +106,7 @@ const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>
   'school-pdf': ['the school’s roster PDF', 'the school’s roster PDF'],
   news: ['a news story', 'news stories'],
   'maxpreps-jv': ['MaxPreps’ JV roster', 'MaxPreps’ JV rosters'],
+  'maxpreps-freshman': ['MaxPreps’ freshman roster', 'MaxPreps’ freshman rosters'],
   'maxpreps-career': ['a MaxPreps career page', 'MaxPreps career pages'],
   'maxpreps-team': ['MaxPreps’ team page', 'MaxPreps’ team page'],
   hudl: ['the team’s Hudl page', 'the team’s Hudl page'],
@@ -516,6 +518,8 @@ function siteLabel(kind: RowSourceKind, host: string, url: string): string {
       return 'MaxPreps team page';
     case 'maxpreps-jv':
       return 'MaxPreps JV roster';
+    case 'maxpreps-freshman':
+      return 'MaxPreps freshman roster';
     case 'maxpreps-career':
       return 'MaxPreps career';
     case 'school-pdf':

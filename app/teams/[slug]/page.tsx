@@ -131,7 +131,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
   const { team, leagueLog, nonLeagueLog, officialFixtures } = view;
   // Last season's row, the roster, JV and player-stats views (components/teams/team-page-view.ts).
   const parts = buildTeamPageParts(view);
-  const { roster, jv, jvStanding, jvRoster, freshman, playerStats, rosterCount } = parts;
+  const { roster, jv, jvStanding, jvRoster, freshman, freshmanRoster, playerStats, rosterCount } = parts;
 
   // ONE schedule: every game of the team's, oldest first.
   const schedule = [...leagueLog, ...nonLeagueLog].sort(byDateThenId);
@@ -333,6 +333,18 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
           />
           {/* Shown in full, as the varsity roster above is: no disclosure to open. */}
           <TeamJvRoster view={jvRoster} />
+        </section>
+      ) : null}
+
+      {/* The freshman roster, after the JV's: only a school some source lists freshman players for has the section. */}
+      {freshmanRoster && LISTS_PLAYERS ? (
+        <section id="freshman-roster" className="sx-section sx-target" aria-labelledby="freshman-roster-heading">
+          <SectionHeader
+            id="freshman-roster-heading"
+            kicker={`${FRESHMAN_LEVEL.short} roster`}
+            meta={freshmanRoster.rows.length > 0 ? plural(freshmanRoster.rows.length, 'player') : undefined}
+          />
+          <TeamJvRoster view={freshmanRoster} />
         </section>
       ) : null}
     </div>

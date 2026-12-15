@@ -8,7 +8,8 @@
 # The job fetches the snapshot (`pnpm fetch-data`), then the player stats, the JV games, the freshman games where the
 # sport has the level and the varsity and JV rosters (weekly), tests them, and commits data/<sport>/snapshot.json, its
 # meta file and claims file, data/<sport>/player-stats.json, data/<sport>/jv.json, data/<sport>/freshman.json,
-# data/<sport>/rosters.json and data/<sport>/jv-rosters.json only where the CONTENT changed (the same contentHash
+# data/<sport>/rosters.json, data/<sport>/jv-rosters.json and (where the sport has the level) data/<sport>/freshman-rosters.json
+# only where the CONTENT changed (the same contentHash
 # rule as update-data.yml), with the player registry rebuilt from the rosters. The commit message starts
 # "data: refresh <sport>"; the push is what makes Cloudflare Workers Builds rebuild and deploy the sport's Worker.
 #
@@ -157,6 +158,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           ROSTERS_CRON: ${{ inputs.rosters_cron }}
+          FRESHMAN_LEVEL: ${{ inputs.freshman }}
         run: |
           set -uo pipefail
           if [ "$EVENT" = schedule ] && [ -n "$ROSTERS_CRON" ]; then
@@ -166,10 +168,12 @@ jobs:
             fi
           fi
           # Each script exits 1 when any team's page failed (it still writes its file, keeping that team's
-          # previous rows), so the JV pages are read whatever the varsity run said.
+          # previous rows), so the JV pages are read whatever the varsity run said, and the freshman pages (where the
+          # sport has the level: data/<sport>/freshman-rosters.json) whatever either said.
           rc=0
           pnpm fetch-rosters || rc=1
           pnpm fetch-rosters --level jv || rc=1
+          if [ "${FRESHMAN_LEVEL:-}" = "true" ]; then pnpm fetch-rosters --level freshman || rc=1; fi
           # Read by the Held-back issues step: only a fetch that read every page may clear the rosters' issue.
           if [ "$rc" = 0 ]; then echo "fetched=true" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"
@@ -215,8 +219,10 @@ jobs:
           # A registry step that did not succeed commits no rosters and no registry: one that failed has restored them
           # already, and one its timeout killed could not (scripts/refresh-player-registry.sh).
           registry="$(scripts/refresh-player-registry.sh --files)"
+          # The freshman roster pages, where the sport has the level and the file is committed: one of the rosters.
+          freshman_rosters="$(git ls-files -- "$dir/freshman-rosters.json")"
           if [ "$REGISTRY" != "success" ]; then
-            git checkout -- "$dir/rosters.json" "$dir/jv-rosters.json" $registry
+            git checkout -- "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters $registry
           fi
           # The snapshot changed when its contentHash did (update-data.yml explains why a plain diff
           # never is quiet).
@@ -247,7 +253,7 @@ jobs:
           if git diff --quiet -- "$dir/jv.json"; then JV=false; else JV=true; fi
           # A sport with no freshman level fetched none, and counts none.
           if [ "$FRESHMAN_LEVEL" != "true" ] || git diff --quiet -- "$dir/freshman.json"; then FRESHMAN=false; else FRESHMAN=true; fi
-          if git diff --quiet -- "$dir/rosters.json" "$dir/jv-rosters.json"; then ROSTERS=false; else ROSTERS=true; fi
+          if git diff --quiet -- "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters; then ROSTERS=false; else ROSTERS=true; fi
           echo "snapshot=$SNAPSHOT" >> "$GITHUB_OUTPUT"
           echo "stats=$STATS" >> "$GITHUB_OUTPUT"
           echo "jv=$JV" >> "$GITHUB_OUTPUT"
@@ -272,8 +278,8 @@ jobs:
             process.stdout.write(summary);
           ' "$dir" "$FRESHMAN_LEVEL")
           # Nothing but the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the
-          # snapshot), player-stats.json, jv.json, freshman.json (where the sport has the level), rosters.json and
-          # jv-rosters.json, and the registry rebuilt from the rosters (data/players.json, each sport's
+          # snapshot), player-stats.json, jv.json, freshman.json (where the sport has the level), rosters.json,
+          # jv-rosters.json and freshman-rosters.json (the same), and the registry rebuilt from the rosters (data/players.json, each sport's
           # player-index.json and the files filed by person it re-keys).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -293,7 +299,7 @@ jobs:
             git add "$dir/freshman.json"
           fi
           if [ "$ROSTERS" = "true" ]; then
-            git add "$dir/rosters.json" "$dir/jv-rosters.json"
+            git add "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters
             # The registry rebuilt from them (the Rebuild the player registry step): data/players.json and each sport's
             # row -> person index, and the files filed by person when the rebuild re-keyed them (a file that did not
             # change adds nothing; the step warns which moved).
@@ -330,7 +336,7 @@ jobs:
                 mkdir -p "$HELD_BACK_DIR"
                 echo "main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)" > "$HELD_BACK_DIR/rosters.txt"
               fi
-              held="$(git ls-tree -r --name-only HEAD~1 -- "$dir/rosters.json" "$dir/jv-rosters.json" $registry)"
+              held="$(git ls-tree -r --name-only HEAD~1 -- "$dir/rosters.json" "$dir/jv-rosters.json" "$dir/freshman-rosters.json" $registry)"
               [ -z "$held" ] || git checkout HEAD~1 -- $held
               git commit -q --amend --no-edit --allow-empty
               if git diff --quiet HEAD~1 HEAD; then
