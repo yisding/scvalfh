@@ -44,7 +44,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { AccountsFileSchema, accountGroups, accountKeys, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountsFileSchema, accountGroups, accountKeys, type Account, type AccountsFile } from '../lib/players/accounts-schema';
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
@@ -260,30 +260,31 @@ export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): Accoun
 }
 
 /**
- * Two records' pages made one person's (rekeyAccounts): where a platform in a sport now has several pages, the first
- * one marked primary stays primary and any other mark goes; where none is marked, the first page is (the page of the
- * id that stayed, which a person may move to the page she keeps up). A mark on a page left alone on its platform goes.
+ * Two records' pages made one person's (rekeyAccounts): where a platform in a sport now has several pages, one is
+ * primary. Each such group, in the file's order, keeps a page another group already made primary (a page is primary
+ * in every sport it names); else the first page marked primary that no group set aside; else the first not set aside
+ * (the page of the id that stayed, which a person may move to the page she keeps up). The group's other pages are set
+ * aside. A mark on a page left alone on its platform goes. What still breaks invariant 3 (two pages that are each
+ * another sport's primary) is the caller's schema check to report.
  */
 export function settlePrimaries(accounts: readonly Account[]): Account[] {
-  let list = [...accounts];
-  for (let round = 0; round < 3 && primaryIssues(list).length > 0; round++) {
-    const keep = new Set<Account>();
-    const drop = new Set<Account>();
-    for (const group of accountGroups(list).values()) {
-      if (group.length < 2 || group[0].platform === 'maxpreps') continue;
-      const marked = group.filter((a) => a.primary && !drop.has(a));
-      const first = marked[0] ?? group.find((a) => keep.has(a)) ?? group[0];
-      keep.add(first);
-      for (const a of group) if (a !== first) drop.add(a);
-    }
-    list = list.map((a) => {
-      const alone = accountKeys(a).every((k) => (accountGroups(list).get(k) as Account[]).length < 2);
-      const rest: Account = { ...a };
-      delete rest.primary;
-      return keep.has(a) && !drop.has(a) && !alone ? { ...rest, primary: true as const } : rest;
-    });
+  const groups = accountGroups(accounts);
+  const keep = new Set<Account>();
+  const aside = new Set<Account>();
+  for (const group of groups.values()) {
+    if (group.length < 2 || group[0].platform === 'maxpreps') continue;
+    const open = group.filter((a) => !aside.has(a));
+    const first = group.find((a) => keep.has(a)) ?? open.find((a) => a.primary) ?? open[0];
+    if (first === undefined) continue;
+    keep.add(first);
+    for (const a of group) if (a !== first && !keep.has(a)) aside.add(a);
   }
-  return list;
+  return accounts.map((a) => {
+    const alone = accountKeys(a).every((k) => (groups.get(k) as Account[]).length < 2);
+    const rest: Account = { ...a };
+    delete rest.primary;
+    return keep.has(a) && !aside.has(a) && !alone ? { ...rest, primary: true as const } : rest;
+  });
 }
 
 /**

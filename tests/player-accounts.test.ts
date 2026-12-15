@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, primaryFirst, type Account, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
 import type { PlayersFile } from '../lib/players/registry-schema';
 import { profileLinks } from '../components/teams/roster-view';
 import { rekeyAccounts, settlePrimaries } from '../scripts/build-players';
@@ -204,6 +204,12 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     expect(settlePrimaries([hudl(1), hudl(2, { primary: true })])).toEqual([hudl(1), hudl(2, { primary: true })]);
     expect(settlePrimaries([hudl(1, { primary: true }), hudl(2), hudl(3, { primary: true })])).toEqual([hudl(1, { primary: true }), hudl(2), hudl(3)]);
     expect(settlePrimaries([hudl(1, { primary: true }), ncsa])).toEqual([hudl(1), ncsa]);
+    // A page on two sports: one record's primary A (field hockey) over B (field hockey and lacrosse), the other
+    // record's C (lacrosse). B gives way to A in field hockey, so lacrosse's primary is C, never B.
+    const fh = (n: number, sports: Account['sports'], over: Partial<Account> = {}) => hudl(n, { sports, ...over });
+    const settled = settlePrimaries([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'])]);
+    expect(settled).toEqual([fh(1, ['field-hockey'], { primary: true }), fh(2, ['field-hockey', 'lacrosse']), fh(3, ['lacrosse'], { primary: true })]);
+    expect(primaryIssues(settled)).toEqual([]);
   });
 
   it('never stops a rebuild that finds two records one person: the pages of the id that stayed come first and lead', () => {
