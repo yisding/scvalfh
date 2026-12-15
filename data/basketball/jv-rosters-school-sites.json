@@ -1,10 +1,11 @@
 {
-  "builtBy": "Transcribed by hand. Basketball has one JV list no athletics site publishes: Cupertino's, from the team's own scorebook.",
-  "capturedAt": "2026-11-28",
+  "builtBy": "Transcribed by hand. Basketball has two JV lists no athletics site publishes: Cupertino’s, from the team’s own scorebook, and Mitty’s, from the school’s athletics app.",
+  "capturedAt": "2026-12-15",
   "notes": [
     "A school’s own JV list, transcribed as written: name and number where given, null where not. Nothing is guessed. A name written all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/basketball/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
-    "Cupertino (2026-11-28, corrected the same day): the team’s scorebook page for its 2026-11-27 JV game against Evergreen Valley (MaxPreps: a 24-62 loss; the page’s final, 24, is Cupertino’s), photographed and sent to the site’s owner, lists 14 players by first name and number, as written (#31 \"Siddi\"). The list first entered here (Caleb #0, Chris #1 … Krish #33, 18 players) was the wrong team’s side of the book and is replaced. The owner added Harry, with no number yet. At the owner’s request the list gives first names only, but for the two players MaxPreps’ Cupertino JV roster (read 2026-11-28) names: Nevan Molina (MaxPreps #1, the scorebook’s #2) and Michael Cutsail (#21 on both); MaxPreps’ other eight JV rows are the varsity roster’s players. Looked for the others’ last names, 2026-11-28 and 2026-11-29: the school’s athletics site (chs.fuhsd.org) shows boys basketball’s varsity and JV rosters as \"To be determined\", and its other boys’ and coed rosters (football, water polo, cross country; the winter and spring sports list no one yet) confirm none of them; nor do SI’s (High School On SI) Cupertino boys’ rosters for 2024-25 to 2026-27, track and field’s included, which show at most 24 players a season and no JV or freshman lists. A few share a first name with a player there, which identifies nobody. No public page carries the list, so readUrl and pageUrl are null."
+    "Cupertino (2026-11-28, corrected the same day): the team’s scorebook page for its 2026-11-27 JV game against Evergreen Valley (MaxPreps: a 24-62 loss; the page’s final, 24, is Cupertino’s), photographed and sent to the site’s owner, lists 14 players by first name and number, as written (#31 \"Siddi\"). The list first entered here (Caleb #0, Chris #1 … Krish #33, 18 players) was the wrong team’s side of the book and is replaced. The owner added Harry, with no number yet. At the owner’s request the list gives first names only, but for the two players MaxPreps’ Cupertino JV roster (read 2026-11-28) names: Nevan Molina (MaxPreps #1, the scorebook’s #2) and Michael Cutsail (#21 on both); MaxPreps’ other eight JV rows are the varsity roster’s players. Looked for the others’ last names, 2026-11-28 and 2026-11-29: the school’s athletics site (chs.fuhsd.org) shows boys basketball’s varsity and JV rosters as \"To be determined\", and its other boys’ and coed rosters (football, water polo, cross country; the winter and spring sports list no one yet) confirm none of them; nor do SI’s (High School On SI) Cupertino boys’ rosters for 2024-25 to 2026-27, track and field’s included, which show at most 24 players a season and no JV or freshman lists. A few share a first name with a player there, which identifies nobody. No public page carries the list, so readUrl and pageUrl are null.",
+    "Mitty (2026-12-15): the owner’s screenshots of the school’s athletics app (mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody), so readUrl and pageUrl are null. Transcribed as the app prints it: number, name and class (FR, SO, JR as grades 9 to 11); the app gives no positions. Marco Ortega and Jayvee Mangoba are also on MaxPreps’ varsity roster, in grade 10 there; the app calls both juniors."
   ],
   "teams": [
     {
@@ -136,6 +137,120 @@
       "season": "2026-27",
       "seasonEvidence": "The team’s own scorebook page (Home Team: Cupertino) for its 2026-11-27 JV game against Evergreen Valley, which MaxPreps’ 2026-27 Cupertino JV schedule lists as a 24-62 loss and the school’s 2026-27 boys basketball schedule (chs.fuhsd.org) lists as a home game; the page’s final is 24.",
       "slug": "cupertino"
+    },
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "name": "Crosby Yatson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "name": "Dario Catalano",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "name": "Marco Ortega",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "name": "Logan Schussler",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "10",
+          "name": "Jayvee Mangoba",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Conor Lam",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Luke Heath",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Kenneth Han",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "name": "Luca Boucher",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "name": "Charlie Baker",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "25",
+          "name": "Mason Cheng",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "33",
+          "name": "Michael Peng",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "42",
+          "name": "Tyson Klein",
+          "position": null
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Mens Junior Varsity Basketball” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Marco Ortega and Jayvee Mangoba are on MaxPreps’ 2026-27 Mitty varsity roster (where both are in grade 10; the app calls both juniors, kept as the app prints it).",
+      "slug": "mitty"
     }
   ]
 }

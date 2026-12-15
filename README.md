@@ -1350,6 +1350,20 @@ keeps **no freshman tables** (owner decision, 2026-11-25). On 2026-11-25 MaxPrep
 games for 20 of the 123 schools (the PAL, the WCAL, the WBAL and three SCVAL schools) and 453 boys basketball
 freshman games for 75 of the 133, in every league.
 
+**Freshman rosters (since 2026-12-15).** A school's own freshman list is transcribed into
+`data/<sport>/freshman-rosters-school-sites.json`, in the JV school lists' shape (`lib/jv/jv-site-rosters-schema.ts`,
+`FreshmanSiteRostersFileSchema`) with one field more, `squad`, the team's own name where a school fields two
+("Freshman A", "Freshman B"; null where it fields one). `pnpm build-players` reads each list as it reads a JV list
+(`lib/players/school-lists.ts` `freshmanSchoolList`) and files every listed player under the freshman level in
+`data/players.json`, the observation's source `school-freshman-roster`. No page shows a freshman squad yet: the
+published rosters leave freshman stints out (`lib/players/team-rosters-build.ts`). The first lists are Mitty's, from
+the owner's screenshots of the school's athletics app (mitty.com publishes no roster page): girls soccer's freshman
+team and boys basketball's Freshman A and Freshman B. The same screenshots gave Mitty's girls soccer and boys
+basketball JV lists, in each sport's `jv-rosters-school-sites.json` (soccer's first; basketball's second, after
+Cupertino's scorebook list). A team manager the app lists is left out. A player on a list in two sports is two
+registry records until a person joins them: a name is never joined across sports (`same-name-other-sport` in the
+registry's review list).
+
 The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
 levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
 list's counts) is one module that knows neither level, `components/levels/level-list-view.ts`; each level passes it

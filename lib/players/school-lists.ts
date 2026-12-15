@@ -6,7 +6,9 @@
  *   - a varsity list sits in data/<sport>/rosters-enrichment.json, as the team's `otherRosters` with status
  *     `listed` (first and last name apart, the other fields optional);
  *   - a JV list sits in data/<sport>/jv-rosters-school-sites.json (one name, every field present, its own
- *     season and the page a reader opens).
+ *     season and the page a reader opens);
+ *   - a freshman list sits in data/<sport>/freshman-rosters-school-sites.json, in the JV list's shape with the
+ *     squad's own name where a school fields two ("Freshman A").
  *
  * Nothing about a list depends on which squad it is of: it names the players the school says are on it, with
  * whatever of number, grade, position, height and captaincy its page gives. So the registry
@@ -86,9 +88,13 @@ export interface SchoolListRow {
   identifies: boolean;
 }
 
-export interface SchoolList {
+/** The squads a school's own list can be of. */
+export type SchoolListLevel = 'varsity' | 'jv' | 'freshman';
+
+/** A school's list; by default of a squad a page shows (varsity or JV): only the registry reads a freshman list. */
+export interface SchoolList<L extends SchoolListLevel = 'varsity' | 'jv'> {
   team: string;
-  level: 'varsity' | 'jv';
+  level: L;
   /** The page a reader opens to see the list; null for one no public page carries. */
   url: string | null;
   /** The day the list was read. */
@@ -98,7 +104,7 @@ export interface SchoolList {
   rows: SchoolListRow[];
 }
 
-function listOf(head: Omit<SchoolList, 'rows'>, rows: ReadonlyArray<Omit<SchoolListRow, 'index' | 'identifies'>>): SchoolList {
+function listOf<L extends SchoolListLevel>(head: Omit<SchoolList<L>, 'rows'>, rows: ReadonlyArray<Omit<SchoolListRow, 'index' | 'identifies'>>): SchoolList<L> {
   const numbers = new Map<string, Set<string>>();
   for (const r of rows) {
     const set = numbers.get(nameKey(r.name)) ?? new Set<string>();
@@ -126,10 +132,22 @@ export function varsitySchoolList(team: string, other: z.infer<typeof VarsitySch
   );
 }
 
+/** One school's entry in freshman-rosters-school-sites.json, as far as a list needs it. */
+export const FreshmanSchoolListInput = JvSchoolListInput.extend({ squad: text.nullable() });
+
 /** A school's JV list, from its entry in jv-rosters-school-sites.json. */
-export function jvSchoolList(entry: z.infer<typeof JvSchoolListInput>): SchoolList {
+export function jvSchoolList(entry: z.infer<typeof JvSchoolListInput>): SchoolList<'jv'> {
+  return siteList(entry, 'jv');
+}
+
+/** A school's freshman list (one squad's, where it fields two), from its entry in freshman-rosters-school-sites.json. */
+export function freshmanSchoolList(entry: z.infer<typeof FreshmanSchoolListInput>): SchoolList<'freshman'> {
+  return siteList(entry, 'freshman');
+}
+
+function siteList<L extends 'jv' | 'freshman'>(entry: z.infer<typeof JvSchoolListInput>, level: L): SchoolList<L> {
   return listOf(
-    { team: entry.slug, level: 'jv', url: entry.pageUrl, checkedOn: entry.checkedOn ?? null, season: entry.season },
+    { team: entry.slug, level, url: entry.pageUrl, checkedOn: entry.checkedOn ?? null, season: entry.season },
     entry.players.map((p) => ({
       name: p.name,
       firstName: null,

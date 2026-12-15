@@ -80,6 +80,7 @@ export interface NameChoice {
 const OFFICIAL_SOURCES: readonly ObservationSource[] = [
   'school-roster',
   'school-jv-roster',
+  'school-freshman-roster',
   'enrichment',
   'maxpreps-roster',
   'maxpreps-jv-roster',

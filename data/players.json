@@ -35,16 +35,16 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 229,
+    "classOfConflicts": 228,
     "clubOnly": 5321,
     "multiSeason": 1804,
     "multiSport": 175,
-    "nameOnly": 790,
-    "observations": 33460,
-    "players": 16834,
-    "review": 151,
+    "nameOnly": 861,
+    "observations": 33533,
+    "players": 16905,
+    "review": 157,
     "stintConflicts": 219,
-    "stints": 19852,
+    "stints": 19925,
     "withCareer": 10723
   },
   "notes": [
@@ -6416,27 +6416,15 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
+      "classOf": 2028,
       "classOfConflicts": [
         {
-          "classOf": 2028,
-          "kind": "hudl",
+          "classOf": 2029,
           "level": "varsity",
           "season": "26-27",
           "sport": "basketball",
-          "src": "enrichment",
-          "team": "mitty",
-          "url": "https://www.hudl.com/profile/22703785"
-        },
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "profile",
-          "team": "mitty",
-          "url": "https://www.hudl.com/profile/22703785"
+          "src": "maxpreps-roster",
+          "team": "mitty"
         }
       ],
       "formerIds": [],
@@ -6498,6 +6486,27 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/22703785"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "level": "jv",
+          "name": "Marco Ortega",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "3",
+              "name": "Marco Ortega",
+              "src": "school-jv-roster"
             }
           ],
           "positions": [],
@@ -26601,6 +26610,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p06f3473895",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sofialarocque",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Sofia LaRocque",
+      "nameParts": {
+        "first": "Sofia",
+        "last": "LaRocque",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sofia LaRocque"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "27",
+          "level": "jv",
+          "name": "Sofia LaRocque",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "27",
+              "name": "Sofia LaRocque",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -38233,6 +38290,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p09a86bb6f7",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isaiahsandifer",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Isaiah Sandifer",
+      "nameParts": {
+        "first": "Isaiah",
+        "last": "Sandifer",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isaiah Sandifer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "level": "freshman",
+          "name": "Isaiah Sandifer",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "3",
+              "name": "Isaiah Sandifer",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -40953,6 +41058,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "half-moon-bay"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0a971de486",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elizabethtraverso",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Elizabeth Traverso",
+      "nameParts": {
+        "first": "Elizabeth",
+        "last": "Traverso",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elizabeth Traverso"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "level": "jv",
+          "name": "Elizabeth Traverso",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "24",
+              "name": "Elizabeth Traverso",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -60526,6 +60679,54 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "lincoln-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0f5d136516",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "santanasilva",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Santana Silva",
+      "nameParts": {
+        "first": "Santana",
+        "last": "Silva",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Santana Silva"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "level": "jv",
+          "name": "Santana Silva",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "5",
+              "name": "Santana Silva",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -86996,6 +87197,54 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p1633be1f18",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gabrielsotelo",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Gabriel Sotelo",
+      "nameParts": {
+        "first": "Gabriel",
+        "last": "Sotelo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gabriel Sotelo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "level": "freshman",
+          "name": "Gabriel Sotelo",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "22",
+              "name": "Gabriel Sotelo",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p163c4d2d5d",
       "identifiers": [
         {
@@ -91672,6 +91921,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "lincoln-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p175b79fa49",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "andriaperez",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Andria Perez",
+      "nameParts": {
+        "first": "Andria",
+        "last": "Perez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Andria Perez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "level": "jv",
+          "name": "Andria Perez",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "15",
+              "name": "Andria Perez",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -99864,6 +100161,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "absolute-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p195c2415a0",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kevindikes",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kevin Dikes",
+      "nameParts": {
+        "first": "Kevin",
+        "last": "Dikes",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kevin Dikes"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "level": "freshman",
+          "name": "Kevin Dikes",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "14",
+              "name": "Kevin Dikes",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -111277,6 +111622,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "half-moon-bay"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1be0f2f7cb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "amenmiseker",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Amen Miseker",
+      "nameParts": {
+        "first": "Amen",
+        "last": "Miseker",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Amen Miseker"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "level": "freshman",
+          "name": "Amen Miseker",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "18",
+              "name": "Amen Miseker",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -164389,6 +164782,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p28cc5a83a9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rahmgangaswamy",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Rahm Gangaswamy",
+      "nameParts": {
+        "first": "Rahm",
+        "last": "Gangaswamy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Rahm Gangaswamy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "level": "freshman",
+          "name": "Rahm Gangaswamy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "15",
+              "name": "Rahm Gangaswamy",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -212953,6 +213394,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p35025bd34d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ankitkotla",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Ankit Kotla",
+      "nameParts": {
+        "first": "Ankit",
+        "last": "Kotla",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ankit Kotla"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "level": "freshman",
+          "name": "Ankit Kotla",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "5",
+              "name": "Ankit Kotla",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -243866,6 +244355,54 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "westmoor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3c8458bf21",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mahipathak",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Mahi Pathak",
+      "nameParts": {
+        "first": "Mahi",
+        "last": "Pathak",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mahi Pathak"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "level": "freshman",
+          "name": "Mahi Pathak",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "19",
+              "name": "Mahi Pathak",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -283832,6 +284369,54 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p46637346bb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avafarley",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Ava Farley",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Farley",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Farley"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "level": "jv",
+          "name": "Ava Farley",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "22",
+              "name": "Ava Farley",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p466479e888",
       "identifiers": [
         {
@@ -322080,6 +322665,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5024388850",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "matthewho",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Matthew Ho",
+      "nameParts": {
+        "first": "Matthew",
+        "last": "Ho",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Matthew Ho"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "level": "freshman",
+          "name": "Matthew Ho",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "33",
+              "name": "Matthew Ho",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -329656,6 +330289,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vibe-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p51dfb96f84",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lucaboucher",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Luca Boucher",
+      "nameParts": {
+        "first": "Luca",
+        "last": "Boucher",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Luca Boucher"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "level": "jv",
+          "name": "Luca Boucher",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "22",
+              "name": "Luca Boucher",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -345817,6 +346498,54 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p56129695ce",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "michaelpeng",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Michael Peng",
+      "nameParts": {
+        "first": "Michael",
+        "last": "Peng",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Michael Peng"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "33",
+          "level": "jv",
+          "name": "Michael Peng",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "33",
+              "name": "Michael Peng",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p56147218df",
       "identifiers": [
         {
@@ -360499,6 +361228,54 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p59a10df330",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "stellashaw",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Stella Shaw",
+      "nameParts": {
+        "first": "Stella",
+        "last": "Shaw",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Stella Shaw"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "level": "jv",
+          "name": "Stella Shaw",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "13",
+              "name": "Stella Shaw",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p59a1817fb3",
       "identifiers": [
         {
@@ -362048,6 +362825,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "canyon-hills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5a1ba4e21e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kennethhan",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kenneth Han",
+      "nameParts": {
+        "first": "Kenneth",
+        "last": "Han",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kenneth Han"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "level": "jv",
+          "name": "Kenneth Han",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "21",
+              "name": "Kenneth Han",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -373091,6 +373916,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5cd853900c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ashleyshaughnessy",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Ashley Shaughnessy",
+      "nameParts": {
+        "first": "Ashley",
+        "last": "Shaughnessy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ashley Shaughnessy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "level": "jv",
+          "name": "Ashley Shaughnessy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "6",
+              "name": "Ashley Shaughnessy",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -378631,6 +379504,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5e420ce382",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "charliebaker",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Charlie Baker",
+      "nameParts": {
+        "first": "Charlie",
+        "last": "Baker",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlie Baker"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "level": "jv",
+          "name": "Charlie Baker",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "23",
+              "name": "Charlie Baker",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -384135,6 +385056,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "palo-alto"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5fc240cccb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "crosbyyatson",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Crosby Yatson",
+      "nameParts": {
+        "first": "Crosby",
+        "last": "Yatson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Crosby Yatson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "level": "jv",
+          "name": "Crosby Yatson",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "0",
+              "name": "Crosby Yatson",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -411647,6 +412616,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p666941ff5b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "dariocatalano",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Dario Catalano",
+      "nameParts": {
+        "first": "Dario",
+        "last": "Catalano",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Dario Catalano"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "level": "jv",
+          "name": "Dario Catalano",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "1",
+              "name": "Dario Catalano",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -420474,6 +421491,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "encore-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p68d718e377",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "seansolda",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Sean Solda",
+      "nameParts": {
+        "first": "Sean",
+        "last": "Solda",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sean Solda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "level": "freshman",
+          "name": "Sean Solda",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "1",
+              "name": "Sean Solda",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -458981,6 +460046,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p72b489b5f1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kennedywarner",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kennedy Warner",
+      "nameParts": {
+        "first": "Kennedy",
+        "last": "Warner",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kennedy Warner"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "level": "freshman",
+          "name": "Kennedy Warner",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "20",
+              "name": "Kennedy Warner",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -471912,6 +473025,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p75ac8f4c76",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kimiashirkhodaei",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kimia Shirkhodaei",
+      "nameParts": {
+        "first": "Kimia",
+        "last": "Shirkhodaei",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kimia Shirkhodaei"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "level": "jv",
+          "name": "Kimia Shirkhodaei",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "25",
+              "name": "Kimia Shirkhodaei",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -472262,6 +473423,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "mountain-view"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p75c1ead224",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "siddharthmahesh",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Siddharth Mahesh",
+      "nameParts": {
+        "first": "Siddharth",
+        "last": "Mahesh",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Siddharth Mahesh"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "30",
+          "level": "freshman",
+          "name": "Siddharth Mahesh",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "30",
+              "name": "Siddharth Mahesh",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -504024,6 +505233,54 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p7e1e7abf80",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "graysonfallis",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Grayson Fallis",
+      "nameParts": {
+        "first": "Grayson",
+        "last": "Fallis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Grayson Fallis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "11",
+          "level": "freshman",
+          "name": "Grayson Fallis",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "11",
+              "name": "Grayson Fallis",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p7e213f5c7e",
       "identifiers": [
         {
@@ -518950,6 +520207,54 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p81fcb3472a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "andreasantoyo",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Andrea Santoyo",
+      "nameParts": {
+        "first": "Andrea",
+        "last": "Santoyo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Andrea Santoyo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "level": "freshman",
+          "name": "Andrea Santoyo",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "22",
+              "name": "Andrea Santoyo",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p82069d41fa",
       "identifiers": [
         {
@@ -526722,6 +528027,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p83f27eaf84",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aaravvisakan",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Aarav Visakan",
+      "nameParts": {
+        "first": "Aarav",
+        "last": "Visakan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aarav Visakan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "level": "freshman",
+          "name": "Aarav Visakan",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "3",
+              "name": "Aarav Visakan",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -527572,6 +528925,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vibe-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p842c0e82bf",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sageleitch",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Sage Leitch",
+      "nameParts": {
+        "first": "Sage",
+        "last": "Leitch",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sage Leitch"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "level": "freshman",
+          "name": "Sage Leitch",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "4",
+              "name": "Sage Leitch",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -529717,6 +531118,54 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "mills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p84d35b7fa3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "krishswami",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Krish Swami",
+      "nameParts": {
+        "first": "Krish",
+        "last": "Swami",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Krish Swami"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "0",
+          "level": "freshman",
+          "name": "Krish Swami",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "0",
+              "name": "Krish Swami",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -532669,6 +534118,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vibe-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8563a74d03",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hannahyoung",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Hannah Young",
+      "nameParts": {
+        "first": "Hannah",
+        "last": "Young",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hannah Young"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "level": "freshman",
+          "name": "Hannah Young",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "13",
+              "name": "Hannah Young",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -539289,6 +540786,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "encore-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p86aba89ae4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sydneyvillaron",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Sydney Villaron",
+      "nameParts": {
+        "first": "Sydney",
+        "last": "Villaron",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sydney Villaron"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "level": "freshman",
+          "name": "Sydney Villaron",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "12",
+              "name": "Sydney Villaron",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -551022,6 +552567,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "poway"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8974ba3659",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jaydenrowden",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Jayden Rowden",
+      "nameParts": {
+        "first": "Jayden",
+        "last": "Rowden",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jayden Rowden"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "34",
+          "level": "freshman",
+          "name": "Jayden Rowden",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "34",
+              "name": "Jayden Rowden",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -573817,6 +575410,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8ec95f412f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "carolinefigone",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Caroline Figone",
+      "nameParts": {
+        "first": "Caroline",
+        "last": "Figone",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Caroline Figone"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "level": "jv",
+          "name": "Caroline Figone",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "20",
+              "name": "Caroline Figone",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -577228,6 +578869,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "mills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8f9d4c3a88",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "miadiaz",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Mia Diaz",
+      "nameParts": {
+        "first": "Mia",
+        "last": "Diaz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mia Diaz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "level": "jv",
+          "name": "Mia Diaz",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "23",
+              "name": "Mia Diaz",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -611465,6 +613154,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p98fd012023",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aditgupta",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Adit Gupta",
+      "nameParts": {
+        "first": "Adit",
+        "last": "Gupta",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Adit Gupta"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "level": "freshman",
+          "name": "Adit Gupta",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "13",
+              "name": "Adit Gupta",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -622544,6 +624281,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9c1c7c9edd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "conorlam",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Conor Lam",
+      "nameParts": {
+        "first": "Conor",
+        "last": "Lam",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Conor Lam"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "level": "jv",
+          "name": "Conor Lam",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "11",
+              "name": "Conor Lam",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -630289,6 +632074,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9e23823dd3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lukeheath",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Luke Heath",
+      "nameParts": {
+        "first": "Luke",
+        "last": "Heath",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Luke Heath"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "level": "jv",
+          "name": "Luke Heath",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "13",
+              "name": "Luke Heath",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -630779,6 +632612,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "san-mateo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9e4fd97653",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "harperhyland",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Harper Hyland",
+      "nameParts": {
+        "first": "Harper",
+        "last": "Hyland",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Harper Hyland"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "26",
+          "level": "jv",
+          "name": "Harper Hyland",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "26",
+              "name": "Harper Hyland",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -632496,6 +634377,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9ec1721d80",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "parkerklein",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Parker Klein",
+      "nameParts": {
+        "first": "Parker",
+        "last": "Klein",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Parker Klein"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "00",
+          "level": "jv",
+          "name": "Parker Klein",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "00",
+              "name": "Parker Klein",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -645544,6 +647473,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa285f3db26",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "nataliamarshall",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Natalia Marshall",
+      "nameParts": {
+        "first": "Natalia",
+        "last": "Marshall",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Natalia Marshall"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "level": "freshman",
+          "name": "Natalia Marshall",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "15",
+              "name": "Natalia Marshall",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -655160,6 +657137,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa4f728ee7a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "katecolburn",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kate Colburn",
+      "nameParts": {
+        "first": "Kate",
+        "last": "Colburn",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kate Colburn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "level": "jv",
+          "name": "Kate Colburn",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "18",
+              "name": "Kate Colburn",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -657888,6 +659913,27 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "mitty"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "10",
+          "level": "jv",
+          "name": "Jayvee Mangoba",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "10",
+              "name": "Jayvee Mangoba",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -660252,6 +662298,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "homestead"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa62898bf2d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mateosolorio",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Mateo Solorio",
+      "nameParts": {
+        "first": "Mateo",
+        "last": "Solorio",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mateo Solorio"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "55",
+          "level": "freshman",
+          "name": "Mateo Solorio",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "55",
+              "name": "Mateo Solorio",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -668490,6 +670584,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa868a4b2af",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "giomorantes",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Gio Morantes",
+      "nameParts": {
+        "first": "Gio",
+        "last": "Morantes",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gio Morantes"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "level": "freshman",
+          "name": "Gio Morantes",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "4",
+              "name": "Gio Morantes",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -672962,6 +675104,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "marin-catholic"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa99c16531a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaylapetrovic",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Kayla Petrovic",
+      "nameParts": {
+        "first": "Kayla",
+        "last": "Petrovic",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kayla Petrovic"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "level": "jv",
+          "name": "Kayla Petrovic",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "19",
+              "name": "Kayla Petrovic",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -701186,6 +703376,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb05f54e5a7",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mateoarriaga",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Mateo Arriaga",
+      "nameParts": {
+        "first": "Mateo",
+        "last": "Arriaga",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mateo Arriaga"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "level": "freshman",
+          "name": "Mateo Arriaga",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "10",
+              "name": "Mateo Arriaga",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -705214,6 +707452,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb176e0401e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "bellakennedy",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Bella Kennedy",
+      "nameParts": {
+        "first": "Bella",
+        "last": "Kennedy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Bella Kennedy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "level": "freshman",
+          "name": "Bella Kennedy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "3",
+              "name": "Bella Kennedy",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -708950,6 +711236,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb275d3db95",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alexaperezherrera",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Alexa Perez Herrera",
+      "nameParts": {
+        "first": "Alexa",
+        "last": "Herrera",
+        "middle": "Perez",
+        "nickname": null
+      },
+      "names": [
+        "Alexa Perez Herrera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "freshman",
+          "name": "Alexa Perez Herrera",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "2",
+              "name": "Alexa Perez Herrera",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -710513,6 +712847,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb2e244e0a2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "loganschussler",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Logan Schussler",
+      "nameParts": {
+        "first": "Logan",
+        "last": "Schussler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Logan Schussler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "level": "jv",
+          "name": "Logan Schussler",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "4",
+              "name": "Logan Schussler",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -711290,6 +713672,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "southwest"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb3396018c6",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "paxtonmagto",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Paxton Magto",
+      "nameParts": {
+        "first": "Paxton",
+        "last": "Magto",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Paxton Magto"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "level": "freshman",
+          "name": "Paxton Magto",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "12",
+              "name": "Paxton Magto",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -714451,6 +716881,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "high-tide-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb417dc1594",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "davidvarnava",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "David Varnava",
+      "nameParts": {
+        "first": "David",
+        "last": "Varnava",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "David Varnava"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "level": "freshman",
+          "name": "David Varnava",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "4",
+              "name": "David Varnava",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -731998,6 +734476,54 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "pinewood"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb8f7ade1be",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "massimozinsman",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Massimo Zinsman",
+      "nameParts": {
+        "first": "Massimo",
+        "last": "Zinsman",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Massimo Zinsman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "level": "freshman",
+          "name": "Massimo Zinsman",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "33",
+              "name": "Massimo Zinsman",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -752270,6 +754796,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbe2cde92ef",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "juliabraidish",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Julia Braidish",
+      "nameParts": {
+        "first": "Julia",
+        "last": "Braidish",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Julia Braidish"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "level": "jv",
+          "name": "Julia Braidish",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "3",
+              "name": "Julia Braidish",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -769880,6 +772454,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc281d1c41c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "willludlow",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Will Ludlow",
+      "nameParts": {
+        "first": "Will",
+        "last": "Ludlow",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Will Ludlow"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "freshman",
+          "name": "Will Ludlow",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "2",
+              "name": "Will Ludlow",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -782627,6 +785249,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc5fe1397c5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "timmykennedy",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Timmy Kennedy",
+      "nameParts": {
+        "first": "Timmy",
+        "last": "Kennedy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Timmy Kennedy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "level": "freshman",
+          "name": "Timmy Kennedy",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "5",
+              "name": "Timmy Kennedy",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -789741,6 +792411,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc7f174470e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "angelichairez",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Angeli Chairez",
+      "nameParts": {
+        "first": "Angeli",
+        "last": "Chairez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Angeli Chairez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "level": "jv",
+          "name": "Angeli Chairez",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "21",
+              "name": "Angeli Chairez",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -795266,6 +797984,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "christopher"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc9bd23d6a4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "melissarios",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Melissa Rios",
+      "nameParts": {
+        "first": "Melissa",
+        "last": "Rios",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Melissa Rios"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "level": "jv",
+          "name": "Melissa Rios",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "16",
+              "name": "Melissa Rios",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -808220,6 +810986,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcd114d0eff",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gisellerosas",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Giselle Rosas",
+      "nameParts": {
+        "first": "Giselle",
+        "last": "Rosas",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Giselle Rosas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "level": "jv",
+          "name": "Giselle Rosas",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "17",
+              "name": "Giselle Rosas",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -819015,6 +821829,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcfdee67e5c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "giulianareneejohnson",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Giuliana Renee Johnson",
+      "nameParts": {
+        "first": "Giuliana",
+        "last": "Johnson",
+        "middle": "Renee",
+        "nickname": null
+      },
+      "names": [
+        "Giuliana Renee Johnson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "level": "jv",
+          "name": "Giuliana Renee Johnson",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "11",
+              "name": "Giuliana Renee Johnson",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -837638,6 +840500,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd43f080a26",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rubygeronimo",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Ruby Geronimo",
+      "nameParts": {
+        "first": "Ruby",
+        "last": "Geronimo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ruby Geronimo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "level": "jv",
+          "name": "Ruby Geronimo",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "14",
+              "name": "Ruby Geronimo",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -839048,6 +841958,54 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "aragon"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd4b4afef1f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hannahchow",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Hannah Chow",
+      "nameParts": {
+        "first": "Hannah",
+        "last": "Chow",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hannah Chow"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "level": "freshman",
+          "name": "Hannah Chow",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "6",
+              "name": "Hannah Chow",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -845533,6 +848491,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd66745d233",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "caitlynfletcher",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Caitlyn Fletcher",
+      "nameParts": {
+        "first": "Caitlyn",
+        "last": "Fletcher",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Caitlyn Fletcher"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "level": "freshman",
+          "name": "Caitlyn Fletcher",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "1",
+              "name": "Caitlyn Fletcher",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -849015,6 +852021,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "la-jolla"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd75186a52d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sayatfisseha",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Sayat Fisseha",
+      "nameParts": {
+        "first": "Sayat",
+        "last": "Fisseha",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sayat Fisseha"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "level": "freshman",
+          "name": "Sayat Fisseha",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "10",
+              "name": "Sayat Fisseha",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
         }
       ]
     },
@@ -853418,6 +856472,54 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd89880316b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "masoncheng",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Mason Cheng",
+      "nameParts": {
+        "first": "Mason",
+        "last": "Cheng",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mason Cheng"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "25",
+          "level": "jv",
+          "name": "Mason Cheng",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "25",
+              "name": "Mason Cheng",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -927021,6 +930123,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pebc8580c67",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aubriedershimer",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Aubrie Dershimer",
+      "nameParts": {
+        "first": "Aubrie",
+        "last": "Dershimer",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aubrie Dershimer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "level": "jv",
+          "name": "Aubrie Dershimer",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "8",
+              "name": "Aubrie Dershimer",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -933656,6 +936806,54 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "university-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "ped7867fc61",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jacobmurguia",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Jacob Murguia",
+      "nameParts": {
+        "first": "Jacob",
+        "last": "Murguia",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jacob Murguia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "35",
+          "level": "freshman",
+          "name": "Jacob Murguia",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "35",
+              "name": "Jacob Murguia",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -947700,6 +950898,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf12d5414b3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "tysonklein",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Tyson Klein",
+      "nameParts": {
+        "first": "Tyson",
+        "last": "Klein",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Tyson Klein"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "42",
+          "level": "jv",
+          "name": "Tyson Klein",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "42",
+              "name": "Tyson Klein",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -958435,6 +961681,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf41bc3faba",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "anabellereyes",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Anabelle Reyes",
+      "nameParts": {
+        "first": "Anabelle",
+        "last": "Reyes",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Anabelle Reyes"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "level": "jv",
+          "name": "Anabelle Reyes",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "12",
+              "name": "Anabelle Reyes",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -966625,6 +969919,54 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "lincoln"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf640c7691d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jaxfrederick",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Jax Frederick",
+      "nameParts": {
+        "first": "Jax",
+        "last": "Frederick",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Jax Frederick"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "level": "freshman",
+          "name": "Jax Frederick",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "14",
+              "name": "Jax Frederick",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
         }
       ]
     },
@@ -988425,6 +991767,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfb701d5632",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "clarencetan",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ],
+      "name": "Clarence Tan",
+      "nameParts": {
+        "first": "Clarence",
+        "last": "Tan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Clarence Tan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "level": "freshman",
+          "name": "Clarence Tan",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "12",
+              "name": "Clarence Tan",
+              "src": "school-freshman-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -997346,6 +1000736,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfde2e250bf",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avagracehoward",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ],
+      "name": "Ava-Grace Howard",
+      "nameParts": {
+        "first": "Ava-Grace",
+        "last": "Howard",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava-Grace Howard"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "level": "jv",
+          "name": "Ava-Grace Howard",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "0",
+              "name": "Ava-Grace Howard",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "mitty"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1006020,6 +1009458,104 @@
       ],
       "sport": "volleyball",
       "team": "aptos"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Alexa Perez Herrera"
+      ],
+      "note": "Alexa Perez Herrera (field-hockey) and Alexa Perez Herrera (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p25b97f57bf",
+        "pb275d3db95"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Amen Miseker"
+      ],
+      "note": "Amen Miseker (field-hockey) and Amen Miseker (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p6c00ed7eb4",
+        "p1be0f2f7cb"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Ashley Shaughnessy"
+      ],
+      "note": "Ashley Shaughnessy (field-hockey) and Ashley Shaughnessy (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p0fc2d126ba",
+        "p5cd853900c"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Bella Kennedy"
+      ],
+      "note": "Bella Kennedy (field-hockey) and Bella Kennedy (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p390df21020",
+        "pb176e0401e"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Elizabeth Traverso"
+      ],
+      "note": "Elizabeth Traverso (field-hockey) and Elizabeth Traverso (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p2df1e0b200",
+        "p0a971de486"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Harper Hyland"
+      ],
+      "note": "Harper Hyland (field-hockey) and Harper Hyland (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p92963005dd",
+        "p9e4fd97653"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "mitty"
     },
     {
       "kind": "same-name-other-sport",

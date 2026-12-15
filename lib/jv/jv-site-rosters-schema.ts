@@ -31,26 +31,31 @@ export const JvSiteRosterPlayerSchema = z
   })
   .strict();
 
+/** One school's list, as its file holds it: the fields a JV list and a freshman list share. */
+const SiteRosterFields = {
+  slug: z.string().refine((s) => getTeamBySlug(s) !== undefined, 'not a registry team slug'),
+  /**
+   * The address the list was read from (a 5 Star site's roster fragment, a Google Sheet's JSON, …); null, with
+   * `pageUrl`, for a list the team itself gave that no public page carries (Cupertino basketball's, from the
+   * team's scorebook): `seasonEvidence` then says where it is from, and the page names no address.
+   */
+  readUrl: httpUrl.nullable(),
+  /** The page a reader opens to see the same list (Lick-Wilmerding's serves http only); null as `readUrl` is. */
+  pageUrl: httpUrl.nullable(),
+  /** The build's season as a school year ('2026-27'): a list transcribed for another year is refused. */
+  season: z.literal(seasonSpan(SPORT_ID)),
+  /** One sentence: how the list is known to be this season's. */
+  seasonEvidence: z.string().min(1),
+  checkedOn: dateKey,
+  players: z.array(JvSiteRosterPlayerSchema).min(1),
+};
+
+const addressesTogether = (t: { readUrl: string | null; pageUrl: string | null }) => (t.readUrl === null) === (t.pageUrl === null);
+
 export const JvSiteRosterSchema = z
-  .object({
-    slug: z.string().refine((s) => getTeamBySlug(s) !== undefined, 'not a registry team slug'),
-    /**
-     * The address the list was read from (a 5 Star site's roster fragment, a Google Sheet's JSON, …); null, with
-     * `pageUrl`, for a list the team itself gave that no public page carries (Cupertino basketball's, from the
-     * team's scorebook): `seasonEvidence` then says where it is from, and the page names no address.
-     */
-    readUrl: httpUrl.nullable(),
-    /** The page a reader opens to see the same list (Lick-Wilmerding's serves http only); null as `readUrl` is. */
-    pageUrl: httpUrl.nullable(),
-    /** The build's season as a school year ('2026-27'): a list transcribed for another year is refused. */
-    season: z.literal(seasonSpan(SPORT_ID)),
-    /** One sentence: how the list is known to be this season's. */
-    seasonEvidence: z.string().min(1),
-    checkedOn: dateKey,
-    players: z.array(JvSiteRosterPlayerSchema).min(1),
-  })
+  .object(SiteRosterFields)
   .strict()
-  .refine((t) => (t.readUrl === null) === (t.pageUrl === null), 'readUrl and pageUrl are null together');
+  .refine(addressesTogether, 'readUrl and pageUrl are null together');
 
 export const JvSiteRostersFileSchema = z
   .object({
@@ -62,6 +67,28 @@ export const JvSiteRostersFileSchema = z
   .strict()
   .refine((f) => new Set(f.teams.map((t) => t.slug)).size === f.teams.length, 'one entry per school');
 
+/**
+ * One school's freshman list (data/<sport>/freshman-rosters-school-sites.json): a JV list's fields, and the squad's
+ * own name where the school fields more than one freshman team ("Freshman A", "Freshman B"; null where it fields
+ * one). `pnpm build-players` files each listed player under the freshman level; no page shows a freshman squad yet.
+ */
+export const FreshmanSiteRosterSchema = z
+  .object({ ...SiteRosterFields, squad: z.string().min(1).nullable() })
+  .strict()
+  .refine(addressesTogether, 'readUrl and pageUrl are null together');
+
+export const FreshmanSiteRostersFileSchema = z
+  .object({
+    builtBy: z.string().min(1),
+    capturedAt: dateKey,
+    notes: z.array(z.string().min(1)),
+    teams: z.array(FreshmanSiteRosterSchema),
+  })
+  .strict()
+  .refine((f) => new Set(f.teams.map((t) => `${t.slug} ${t.squad}`)).size === f.teams.length, 'one entry per school squad')
+  .refine((f) => f.teams.every((t) => t.checkedOn <= f.capturedAt), 'no list read after the file was captured');
+
 export type JvSiteRoster = z.infer<typeof JvSiteRosterSchema>;
 export type JvSiteRostersFile = z.infer<typeof JvSiteRostersFileSchema>;
+export type FreshmanSiteRostersFile = z.infer<typeof FreshmanSiteRostersFileSchema>;
 

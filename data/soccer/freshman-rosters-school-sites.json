@@ -1,0 +1,126 @@
+{
+  "builtBy": "Transcribed by hand from a school's own freshman girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
+  "capturedAt": "2026-12-15",
+  "notes": [
+    "A school’s own freshman list, in the shape of jv-rosters-school-sites.json (lib/jv/jv-site-rosters-schema.ts) and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json. No page shows a freshman squad yet (lib/players/team-rosters-build.ts leaves freshman stints out).",
+    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
+    "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
+  ],
+  "teams": [
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Caitlyn Fletcher",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Alexa Perez Herrera",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Bella Kennedy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Sage Leitch",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "name": "Hannah Chow",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Sayat Fisseha",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Sydney Villaron",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "name": "Hannah Young",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Natalia Marshall",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "name": "Amen Miseker",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "name": "Mahi Pathak",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "name": "Kennedy Warner",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "name": "Andrea Santoyo",
+          "position": null
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "squad": null,
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Womens Freshman Soccer” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Alexa Perez Herrera, Bella Kennedy and Amen Miseker are on Mitty’s 2026-27 field hockey JV list, in grade 9 there too.",
+      "slug": "mitty"
+    }
+  ]
+}

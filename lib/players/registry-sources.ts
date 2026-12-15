@@ -36,7 +36,8 @@ import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type 
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import { isShortName, nameKey, type Sighting } from './registry-build';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
-import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
+import { FreshmanSchoolListInput, JvSchoolListInput, VarsitySchoolListInput, freshmanSchoolList, jvSchoolList, varsitySchoolList, type SchoolList, type SchoolListLevel } from './school-lists';
+import type { ObservationSource } from './observation-sources';
 import type { SportId } from '../sports/current';
 
 const text = z.string().min(1);
@@ -116,6 +117,9 @@ export const PlayerStatsInput = z.looseObject({
 /** The schools' own JV lists (data/<sport>/jv-rosters-school-sites.json): each entry is a school list (lib/players/school-lists.ts). */
 export const JvSchoolSitesInput = z.looseObject({ teams: z.array(JvSchoolListInput) });
 
+/** The schools' own freshman lists (data/<sport>/freshman-rosters-school-sites.json), read as the JV lists are. */
+export const FreshmanSchoolSitesInput = z.looseObject({ teams: z.array(FreshmanSchoolListInput) });
+
 const AwardRow = z.looseObject({ player: text, slug: text.nullable().optional(), year: z.number().int().nullable().optional(), position: text.nullable().optional() });
 const AwardList = z.looseObject({
   firstTeam: z.array(AwardRow).optional(),
@@ -150,6 +154,9 @@ export function seasonYearOf(label: string): string {
 
 const HEIGHT = /^\d'\d{1,2}"$/;
 
+/** The observation a school's own list of each level makes. */
+const SCHOOL_LIST_SOURCE: Record<SchoolListLevel, ObservationSource> = { varsity: 'school-roster', jv: 'school-jv-roster', freshman: 'school-freshman-roster' };
+
 // ---------------------------------------------------------------- one season's current files
 
 export interface CurrentSeasonFiles {
@@ -159,6 +166,8 @@ export interface CurrentSeasonFiles {
   enrichment: z.infer<typeof EnrichmentInput> | null;
   playerStats: z.infer<typeof PlayerStatsInput> | null;
   jvSchoolSites: z.infer<typeof JvSchoolSitesInput> | null;
+  /** Absent where a caller reads no freshman lists. */
+  freshmanSchoolSites?: z.infer<typeof FreshmanSchoolSitesInput> | null;
 }
 
 type Row = z.infer<typeof RosterRow>;
@@ -332,7 +341,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   // or not MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name,
   // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
   // business (lib/players/team-rosters-build.ts), not the registry's.
-  const fromSchoolList = (list: SchoolList, file: string, fills: readonly ListedFill[] = []) => {
+  const fromSchoolList = (list: SchoolList<SchoolListLevel>, file: string, fills: readonly ListedFill[] = []) => {
     const fillOf = new Map(fills.map((f) => [nameKey(`${f.firstName} ${f.lastName}`), f.grade] as const));
     for (const row of list.rows) {
       // A name the list gives two players identifies neither, as player-index.json leaves such a name out.
@@ -347,7 +356,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
         ...(row.firstName !== null ? { firstName: row.firstName, lastName: row.lastName } : {}),
         observations: [
           {
-            src: list.level === 'jv' ? 'school-jv-roster' : 'school-roster',
+            src: SCHOOL_LIST_SOURCE[list.level],
             ...(list.url !== null ? { url: list.url } : {}),
             name: row.name,
             ...(row.jersey !== null ? { jersey: row.jersey } : {}),
@@ -390,6 +399,14 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
       continue;
     }
     fromSchoolList(jvSchoolList(team), 'jv-rosters-school-sites');
+  }
+
+  for (const team of files.freshmanSchoolSites?.teams ?? []) {
+    if (seasonYearOf(team.season) !== season) {
+      skipped.push(`${sport} freshman-rosters-school-sites ${team.slug} is for ${team.season}, the rosters for ${season}: left out`);
+      continue;
+    }
+    fromSchoolList(freshmanSchoolList(team), 'freshman-rosters-school-sites');
   }
 
   return { season, sightings: sightings.filter((s) => s.careerIds.length > 0 || s.nameKeys.some((k) => k !== '')), skipped };

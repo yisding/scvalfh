@@ -1,6 +1,207 @@
 {
-  "builtBy": "Nothing yet: no school athletics site has been read for a JV girls soccer roster.",
-  "capturedAt": "2026-11-06",
-  "notes": [],
-  "teams": []
+  "builtBy": "Transcribed by hand from a school's own JV girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
+  "capturedAt": "2026-12-15",
+  "notes": [
+    "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
+    "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
+    "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
+    "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
+    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player."
+  ],
+  "teams": [
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "name": "Ava-Grace Howard",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "00",
+          "name": "Parker Klein",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Julia Braidish",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Santana Silva",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "name": "Ashley Shaughnessy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Aubrie Dershimer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Giuliana Renee Johnson",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "name": "Anabelle Reyes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "name": "Stella Shaw",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "name": "Ruby Geronimo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "name": "Andria Perez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "16",
+          "name": "Melissa Rios",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Giselle Rosas",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Kate Colburn",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "name": "Kayla Petrovic",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "name": "Caroline Figone",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Angeli Chairez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "name": "Ava Farley",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "name": "Mia Diaz",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "24",
+          "name": "Elizabeth Traverso",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "name": "Kimia Shirkhodaei",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "26",
+          "name": "Harper Hyland",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "27",
+          "name": "Sofia LaRocque",
+          "position": null
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Womens Junior Varsity Soccer” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Elizabeth Traverso and Harper Hyland are listed in grade 10, as on Mitty’s 2026-27 field hockey roster.",
+      "slug": "mitty"
+    }
+  ]
 }
