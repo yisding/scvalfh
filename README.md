@@ -955,12 +955,14 @@ roster, where one was found: 48 schools on 2026-11-06 (`lib/jv/jv-rosters.ts`, s
 - `data/field-hockey/jv-rosters.json`: each school's MaxPreps JV roster page (`<team URL>jv/roster/`, the JV sport
   season), read by `pnpm fetch-rosters --level jv` with the varsity parser and the varsity file's contract,
   by hand like the varsity rosters. On 2026-11-06 it lists 508 players for 34 of the 102 schools.
-- `data/field-hockey/jv-rosters-school-sites.json`: the 2026-27 JV lists 28 schools publish on their own athletics
-  sites (or a page the school links as its roster), transcribed on 2026-11-06 with the evidence for each
+- `data/field-hockey/jv-rosters-school-sites.json`: the 2026-27 JV lists 29 schools publish on their own athletics
+  sites (or a page the school links as its roster, or its athletics app), transcribed on 2026-11-06 (Mitty's on 2026-12-15) with the evidence for each
   list's season: Sidearm (Saint Francis, St. Ignatius), 5 Star (Los Gatos, Palo Alto, Helix, Bonita), 14
   homecampus sites (`/lower/field-hockey-junior-varsity/roster/?selected_year=2026`), and one page each
   for Fremont (a Google Sheet), Branham (a Google Doc), Cupertino and Bishop's (Finalsite), Lick-Wilmerding
-  and Marin Catholic (Blackbaud), Great Oak (SportsEngine) and Poway (its program's site). 482 players.
+  and Marin Catholic (Blackbaud), Great Oak (SportsEngine) and Poway (its program's site); Mitty's, which no web page
+  carries, from the owner's screenshots of the school's athletics app (no address, as with Cupertino basketball's
+  scorebook list). 506 players.
 
 A player on the varsity roster the page shows is not repeated on the JV list, which counts them: several
 MaxPreps JV pages carry the whole program (Marin Academy's lists its 18 varsity players with their
