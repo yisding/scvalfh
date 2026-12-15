@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "5830e63fc2d63e1a57d8f38abd7d0816822a317640b214db6383162c0fc369fa",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +2",
+  "contentHash": "a2888c21f905791cfb1723f06d3c48b669ae29d61fed8998132bd7cc1625e92c",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -23,6 +23,13 @@
         "games": 272,
         "leagueGames": 190,
         "teams": 26
+      },
+      "independents": {
+        "backfilled": 0,
+        "finals": 8,
+        "games": 15,
+        "leagueGames": 2,
+        "teams": 2
       },
       "pal": {
         "backfilled": 1,
@@ -74,21 +81,21 @@
         "teams": 6
       }
     },
-    "finals": 291,
-    "games": 1090,
-    "leagueGames": 731,
+    "finals": 293,
+    "games": 1092,
+    "leagueGames": 733,
     "mismatches": 16,
     "pending": 9,
-    "teams": 136
+    "teams": 138
   },
   "crossCheck": {
-    "agreements": 31,
+    "agreements": 32,
     "backfilled": 6,
-    "compared": 77,
+    "compared": 79,
     "conflicts": 2,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-15T11:38:52.416Z",
+  "fetchedAt": "2026-12-15T13:37:05.292Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -170,12 +177,21 @@
       "missingPast": 0,
       "reasons": [],
       "state": "fresh"
+    },
+    {
+      "backfilled": 0,
+      "countedFinals": 2,
+      "finalsDelta": 2,
+      "id": "independents",
+      "missingPast": 0,
+      "reasons": [],
+      "state": "fresh"
     }
   ],
   "officialFixturesUnmatched": 49,
   "officialStandingsPdfUrl": null,
   "requests": {
-    "maxpreps": 173,
+    "maxpreps": 175,
     "official": 11,
     "sblive": 49
   },
@@ -1136,6 +1152,16 @@
       "status": "ok"
     },
     {
+      "label": "luis-valdez schedule",
+      "rowCount": 10,
+      "status": "ok"
+    },
+    {
+      "label": "oakwood schedule",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3758-bval-hamilton scoreboard 2026-12-14",
       "rowCount": 0,
       "status": "ok"
@@ -1356,11 +1382,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive design-tech games",
-      "rowCount": 6,
-      "status": "ok"
-    },
-    {
       "label": "sblive eastside games",
       "rowCount": 2,
       "status": "ok"
@@ -1378,6 +1399,11 @@
     {
       "label": "sblive notre-dame-belmont games",
       "rowCount": 13,
+      "status": "ok"
+    },
+    {
+      "label": "sblive pinewood games",
+      "rowCount": 10,
       "status": "ok"
     },
     {

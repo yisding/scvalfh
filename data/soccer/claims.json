@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T11:38:52.416Z",
+  "fetchedAt": "2026-12-15T13:37:05.292Z",
   "fixtures": [
     {
       "claims": {
@@ -208,7 +208,7 @@
               "name": "Oakwood",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "oakwood",
               "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
             },
             "contestId": "82a396dc-f7fe-4112-89e2-e07bf86339b2",
@@ -1252,6 +1252,72 @@
       "published": [
         {
           "contestId": "99773bdc-dae5-4010-bfc9-85c97c4e76b1"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Luis Valdez Leadership Academy",
+              "result": "T",
+              "score": 5,
+              "slug": "luis-valdez",
+              "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
+            },
+            "contestId": "12512c76-d928-4466-bb22-42e8dbec834f",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-11-30",
+            "dateLocal": "2026-11-30T16:00:00",
+            "dateUtc": "2026-12-01T00:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Morgan Hill",
+              "name": "Oakwood",
+              "result": "T",
+              "score": 5,
+              "slug": "oakwood",
+              "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "ccs-independents",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-15T04:10:00",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/luis-valdez-leadership-academy-san-jose-vs-oakwood-morgan-hill/11-30-2026/?c=12512c76-d928-4466-bb22-42e8dbec834f",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "12512c76-d928-4466-bb22-42e8dbec834f"
+        }
+      },
+      "id": "2026-11-30-luis-valdez-at-oakwood",
+      "published": [
+        {
+          "contestId": "12512c76-d928-4466-bb22-42e8dbec834f"
         }
       ]
     },
@@ -3112,7 +3178,7 @@
               "name": "Oakwood",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "oakwood",
               "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
             },
             "contestId": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
@@ -4571,6 +4637,72 @@
       "published": [
         {
           "contestId": "6a0c188c-6f86-4204-9a16-a78eda426742"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Luis Valdez Leadership Academy",
+              "result": "W",
+              "score": 2,
+              "slug": "luis-valdez",
+              "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
+            },
+            "contestId": "de84b15b-0aec-4b81-bc4a-3989b0b53ce3",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-02",
+            "dateLocal": "2026-12-02T16:00:00",
+            "dateUtc": "2026-12-03T00:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "Morgan Hill",
+              "name": "Oakwood",
+              "result": "L",
+              "score": 0,
+              "slug": "oakwood",
+              "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "ccs-independents",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-15T04:08:05",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/luis-valdez-leadership-academy-san-jose-vs-oakwood-morgan-hill/12-2-2026/?c=de84b15b-0aec-4b81-bc4a-3989b0b53ce3",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "de84b15b-0aec-4b81-bc4a-3989b0b53ce3"
+        }
+      },
+      "id": "2026-12-02-luis-valdez-at-oakwood",
+      "published": [
+        {
+          "contestId": "de84b15b-0aec-4b81-bc4a-3989b0b53ce3"
         }
       ]
     },
@@ -7520,7 +7652,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "f482817e-e911-4013-8000-9c277bcfca61",
@@ -10734,7 +10866,7 @@
               "name": "Oakwood",
               "result": "L",
               "score": 1,
-              "slug": null,
+              "slug": "oakwood",
               "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
             },
             "contestId": "156209e4-d5cb-46a0-95e5-a494d35a758d",
@@ -15951,7 +16083,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": "L",
               "score": 3,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "5ee76682-ac06-471d-90c1-cdec2363eb6a",
@@ -16149,7 +16281,7 @@
               "name": "Oakwood",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "oakwood",
               "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
             },
             "contestId": "bb364e37-94a2-48ac-a516-27ccf92ae401",
@@ -17303,7 +17435,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "6cbda244-745b-4478-85a1-c57de4b674e9",
@@ -21297,7 +21429,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "f4cd647d-4b23-46a6-ae9b-63cb364fb167",
@@ -22089,7 +22221,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "37702771-a2bf-4db1-8835-587e25cdf717",
@@ -24217,7 +24349,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "contestId": "95d1f5f3-fe3b-4519-8928-391ed29a5a6f",
@@ -41480,7 +41612,7 @@
               "name": "Oakwood",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "oakwood",
               "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
             },
             "contestId": "9e77d2c9-b354-4e68-aefb-86ddd38c92c4",
@@ -50651,7 +50783,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "isDateTba": false,
@@ -55056,7 +55188,7 @@
               "name": "Luis Valdez Leadership Academy",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "luis-valdez",
               "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
             },
             "isDateTba": false,

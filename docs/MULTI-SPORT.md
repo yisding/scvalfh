@@ -333,6 +333,11 @@ hockey's LA independents. The AAA is the first league of a second section (`sfs`
 number from each division, which the unbracketed postseason kind now records (`qualifiersByDivision`). Its 2025-26
 standings come from cifsf.org (README, "AAA and CCS independents in the winter builds").
 
+**Soccer's CCS independents (2026-12-15).** The owner asked for Oakwood and Luis Valdez Leadership Academy on the
+soccer site: CCS schools in leagues for other sports, but in no girls soccer league. `lib/league-config/soccer/independents.ts`
+groups the two as the CCS independents, as the basketball build groups its associate members (138 teams). They play the
+build's teams often, so the ratings now count those games (README, "CCS independents in the soccer build").
+
 Not done yet: a refit of the rating constants on a finished basketball season; the new leagues' 2025-26 all-league
 teams; the CCS Basketball Bylaws'
 allocation and MaxPreps' 2027 tournament page; the smoke and axe passes on the

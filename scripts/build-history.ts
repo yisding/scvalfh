@@ -8,8 +8,8 @@
  * own documents in the soccer, basketball and volleyball builds, and the PAL from its own in the soccer and basketball
  * builds (scripts/lib/history-league-documents.ts); the SCCAL, the PCAL and the PSAL publish no standings and are
  * 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings). The AAA (soccer and basketball, added 2026-12-07;
- * volleyball, 2026-12-13) is built from cifsf.org's standings page like the PAL; the CCS independents (basketball and
- * volleyball) are 'unavailable' (ccsIndependentsNoTable). In the volleyball build the PAL is 'unavailable' too
+ * volleyball, 2026-12-13) is built from cifsf.org's standings page like the PAL; the CCS independents (basketball,
+ * volleyball and, since 2026-12-15, soccer) are 'unavailable' (ccsIndependentsNoTable). In the volleyball build the PAL is 'unavailable' too
  * (palVolleyballUnread): its site refused our requests, so its volleyball standings were not read.
  *
  *   SCVAL  the two official scval.com end-of-season PDFs (standings, all-league)
@@ -69,7 +69,7 @@ import { HttpClient } from '../lib/sources/http';
 import { HistorySchema } from '../lib/history/history-schema';
 import { divisionsOf, getLeague } from '../lib/leagues';
 import { isCalendarDate } from '../lib/schema-primitives';
-import { bySport, DATA_DIR, IS_BASKETBALL, IS_FIELD_HOCKEY, IS_VOLLEYBALL, SPORT_ID } from '../lib/sports/current';
+import { bySport, DATA_DIR, IS_FIELD_HOCKEY, IS_VOLLEYBALL, SPORT_ID } from '../lib/sports/current';
 import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
 import { buildBvalSheetHistory, bvalJvNote } from './lib/history-bval-sheet';
@@ -221,6 +221,22 @@ function psalNoStandings() {
  * in none.
  */
 function ccsIndependentsNoTable() {
+  // Soccer's two (added 2026-12-15) are league schools in other sports. Checked 2026-12-15 with MaxPreps' team-context
+  // (lastYearStandingsData): in 2025-26 Luis Valdez was in no league, and Oakwood sat in MaxPreps' "PCAL - Santa Lucia"
+  // table with one game.
+  if (SPORT_ID === 'soccer') {
+    return {
+      status: 'unavailable' as const,
+      league: getLeague('independents').name,
+      checkedOn: '2026-12-15',
+      reason:
+        'The CCS independents are this site’s grouping of two CCS schools whose leagues field no girls soccer team for them, so no 2025-26 table of them was published: MaxPreps listed Luis Valdez Leadership Academy in no league that season, and Oakwood in the PCAL’s Santa Lucia table with a single game. This site added the CCS independents’ girls soccer teams on December 15, 2026.',
+      checked: [
+        'https://www.maxpreps.com/ca/soccer/girls/winter/25-26/league/pcal--santa-lucia/?leagueid=3c9ea12c-a71c-46e9-9d6f-8e0f163af436 (MaxPreps’ 2025-26 PCAL Santa Lucia girls soccer table, where it listed Oakwood)',
+        'https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: neither school is in a girls soccer league)',
+      ],
+    };
+  }
   if (IS_VOLLEYBALL) {
     return {
       status: 'unavailable' as const,
@@ -290,7 +306,7 @@ async function mainOtherSport(args: Args): Promise<number> {
         scval: entry, bval: bval.entry, wcal: documented('wcal'), wbal: documented('wbal'),
         pal: documented('pal'), sccal: sccalNoStandings(), pcal: pcalNoStandings(), psal: psalNoStandings(),
         aaa: documented('aaa'),
-        ...(IS_BASKETBALL ? { independents: ccsIndependentsNoTable() } : {}),
+        independents: ccsIndependentsNoTable(),
       };
   const history = { season: transcription.season, sport: transcription.sport, leagues };
   const json = stableStringify(history);

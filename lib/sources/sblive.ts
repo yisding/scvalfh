@@ -419,6 +419,8 @@ export function sbliveIdFromWebPath(webPath: string | null | undefined): string 
  *   - both sports: Marshall (ours is San Francisco's; Pasadena, Los Angeles), Washington (ours is San Francisco's;
  *     Fremont) and Burton (ours is San Francisco's; Los Angeles). Lincoln (San Francisco's, one of the seven above) was
  *     already listed; every other name returned one team of that name.
+ * The same search under /girls-soccer/ for the soccer build's CCS independents, 2026-12-15: Oakwood (ours is Morgan
+ *   Hill's, 360109; the Oakwood Owls of North Hollywood, 359337), as in basketball; Luis Valdez returned one team.
  *
  * A side with one of these names resolves ONLY by a si.com id, never by name.
  */
@@ -432,6 +434,7 @@ const STATEWIDE_AMBIGUOUS_NAMES: readonly string[] = bySport<readonly string[]>(
     'Santa Clara', 'Mercy', 'Notre Dame', 'El Camino', 'Jefferson',
     'Marina', 'St. Francis', 'Cristo Rey', 'The Nueva School',
     'Marshall', 'Washington', 'Burton',
+    'Oakwood',
   ],
   basketball: [
     'Fremont', 'Independence', 'Lincoln', 'Live Oak', 'Los Altos', 'Mountain View', 'Oak Grove', 'Pioneer',
