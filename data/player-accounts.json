@@ -24210,24 +24210,6 @@
       ]
     },
     {
-      "playerId": "p27b865fba0",
-      "name": "Camilla Ulloa",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/camilla-ulloa/?careerid=7a6tt4m4b58ue",
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
       "playerId": "p27be5e92ba",
       "name": "Pratiksha Saravanan",
       "accounts": [
@@ -69206,7 +69188,20 @@
             }
           ],
           "classOf": 2028,
-          "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2028 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+          "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2028 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs.",
+          "primary": true
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/camilla-ulloa/?careerid=7a6tt4m4b58ue",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
         }
       ]
     },

@@ -27,7 +27,9 @@
  *      NCSA page she left behind; owner decision, 2026-12-15: "allow people to have more than one Hudl or other
  *      recruiting page per site"), and then exactly one of them is `primary`, ideally the one she keeps up (the
  *      newest team or season, the latest activity); a page alone on its platform in every sport it names carries no
- *      mark. One MaxPreps page a person: a career page is shown only on its own career's row.
+ *      mark. A MaxPreps career page is no exception (owner decision, 2026-12-15: "allow multiple claimed MaxPreps
+ *      pages in the same way"): a person MaxPreps gave two careers may have both pages, one of them `primary`. A row
+ *      still shows only the page of its own career (lib/players/rosters.ts pagesForRow).
  *   4. an account names its sports, at least one (the sports the page shows the player in), except a MaxPreps
  *      career page, which covers every sport and names none; a MAX Field Hockey page is a field hockey page,
  *      a PrepSoccer page a soccer page, a Prep Hoops page a basketball page and a Prep Dig page a volleyball page, each
@@ -146,20 +148,17 @@ export function accountGroups<T extends Pick<Account, 'platform' | 'sports'>>(ac
 }
 
 /**
- * Why a person's pages break invariant 3, or [] when they keep it: two MaxPreps pages; several pages on one platform
- * in one sport with no primary, or with two; a primary alone on its platform in every sport it names.
+ * Why a person's pages break invariant 3, or [] when they keep it: several pages on one platform in one sport (a
+ * MaxPreps page's in every sport) with no primary, or with two; a primary alone on its platform in every sport it names.
  */
 export function primaryIssues(accounts: readonly Pick<Account, 'platform' | 'sports' | 'url' | 'primary'>[]): string[] {
   const issues: string[] = [];
   const groups = accountGroups(accounts);
   for (const [key, list] of groups) {
     if (list.length < 2) continue;
-    if (list[0].platform === 'maxpreps') {
-      issues.push('two MaxPreps pages');
-      continue;
-    }
     const primaries = list.filter((a) => a.primary).length;
-    if (primaries !== 1) issues.push(`${list.length} pages on ${key.replace(' ', ' in ')} and ${primaries} marked primary: one of them is`);
+    const on = key.endsWith(' *') ? key.replace(' *', '') : key.replace(' ', ' in ');
+    if (primaries !== 1) issues.push(`${list.length} pages on ${on} and ${primaries} marked primary: one of them is`);
   }
   for (const a of accounts) {
     if (a.primary && accountKeys(a).every((k) => (groups.get(k) as unknown[]).length < 2)) issues.push(`${a.url} is marked primary and is alone on its platform`);

@@ -2519,8 +2519,10 @@ four names with several namesakes in the area, and a beach roster with no class,
 recruiting page per site. Let's make one the primary (ideally the most up to date one)"): a person in
 `data/player-accounts.json` may have several pages on one platform in one sport, and then exactly one of them carries
 `primary: true`, the one she keeps up (the newest team or season, the latest activity); a page alone on its platform
-carries no mark, and a person still has one MaxPreps page, since a career page shows only on its own career's row
-(`lib/players/accounts-schema.ts`, invariant 3). The player indexes list the primary first of its platform
+carries no mark (`lib/players/accounts-schema.ts`, invariant 3). Claimed MaxPreps career pages follow the same rule
+(later that day, the owner: "allow multiple claimed MaxPreps pages in the same way"): a person MaxPreps gave two
+careers keeps both pages, one primary, and a row shows the page of its own career, the other being her other career's
+(`lib/players/rosters.ts` `pagesForRow`; drift only when none of her career pages is the row's). The player indexes list the primary first of its platform
 (`primaryFirst`), and a row shows only the primary, one link a site and sport (later that day, the owner: "we only
 want to display one recruiting page per site. But keep the other ones in our data"; `components/teams/roster-view.ts`
 `profileLinks`); the others stay in `data/player-accounts.json` and the indexes, unshown. When `pnpm build-players` finds two records one person and both
@@ -4129,7 +4131,7 @@ and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soled
 Players are matched on MaxPreps' career id, or on an identical name inside one team, and never on a
 nickname or a near spelling: those, and anything else the rules would not decide alone, are listed under
 `review` in the file. The 87 look-alike pairs of the first build were answered on 2026-11-14 (85 joined, 2
-kept apart); the 28 items left were joins and splits a rule already made, listed to be checked. Adding girls volleyball the same day brought the list to 65, and its schools' own JV lists to 76: those were answered on 2026-11-16, and the questions left by later builds on 2026-11-22, with the cross-sport nickname pairs no rule lists (Kat / Katarina Smith). The questions of the 2026-12-15 build were answered that day by judgment, at the owner's request, each answer saying so; left open are five possible transfers between schools, which no source settles, and Camila / Camilla Ulloa of Cristo Rey San Jose, one player by every sign but with two claimed MaxPreps career pages, where `data/player-accounts.json` holds one a person. The answers go in `data/player-identity.json` (each with its reason), never into
+kept apart); the 28 items left were joins and splits a rule already made, listed to be checked. Adding girls volleyball the same day brought the list to 65, and its schools' own JV lists to 76: those were answered on 2026-11-16, and the questions left by later builds on 2026-11-22, with the cross-sport nickname pairs no rule lists (Kat / Katarina Smith). The questions of the 2026-12-15 build were answered that day by judgment, at the owner's request, each answer saying so; left open are five possible transfers between schools, which no source settles. Camila / Camilla Ulloa of Cristo Rey San Jose, one player by every sign but with two claimed MaxPreps career pages, waited for the owner's later decision that a person may have several ("Several pages on one site"). The answers go in `data/player-identity.json` (each with its reason), never into
 `data/players.json` by hand: `sameAs` for a pair that is one player, `notSame` for a pair that is two.
 Deleting a `sameAs` entry undoes the join on the next build that still reads that season's files. After a
 rollover it does not (a carried-forward season is kept as it was): `docs/DATA-SOURCES.md` §1.1 (m) gives

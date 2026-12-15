@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
+import { AccountSchema, AccountsFileSchema, accountKeys, maxPrepsCareerId, primaryFirst, primaryIssues, type Account, type AccountsFile } from '../lib/players/accounts-schema';
 import type { PlayersFile } from '../lib/players/registry-schema';
 import { profileLinks } from '../components/teams/roster-view';
 import { rekeyAccounts, settlePrimaries } from '../scripts/build-players';
@@ -77,10 +77,13 @@ describe('data/player-accounts.json', () => {
     expect(ok([sr(a, ['lacrosse'], { primary: true }), sr(b, ['lacrosse', 'soccer'], { primary: true })])).toBe(false); // two marked
     expect(ok([sr(a, ['lacrosse'], { primary: true })])).toBe(false); // a page alone is marked nothing
     expect(ok([sr(a, ['lacrosse'], { primary: false })])).toBe(false); // the mark is `true` or absent
-    // Still one MaxPreps page a person: a career page shows only on its own career's row.
+    // Two claimed MaxPreps career pages (owner decision 2026-12-15, later), as on any other site: one is primary.
     const career = (id: string) => page({ platform: 'maxpreps', url: `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, sports: undefined });
-    expect(ok([career('abc1'), career('abc2')])).toBe(false);
-    expect(ok([career('abc1'), { ...career('abc2'), primary: true }])).toBe(false);
+    expect(ok([career('abc1'), career('abc2')])).toBe(false); // none marked
+    expect(ok([career('abc1'), { ...career('abc2'), primary: true }])).toBe(true);
+    expect(ok([{ ...career('abc1'), primary: true }, { ...career('abc2'), primary: true }])).toBe(false); // two marked
+    expect(ok([{ ...career('abc1'), primary: true }])).toBe(false); // a page alone is marked nothing
+    expect(primaryIssues([career('abc1'), career('abc2')] as Account[])).toEqual(['2 pages on maxpreps and 0 marked primary: one of them is']);
     expect(AccountSchema.safeParse(page({ sports: undefined })).success).toBe(false);
     const maxpreps = { platform: 'maxpreps', url: 'https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=abc123', linkedBy: [{ build: 'field-hockey', list: 'varsity' }], classOf: null, note: null };
     expect(AccountSchema.safeParse(maxpreps).success).toBe(true);
@@ -209,6 +212,9 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     // A page in a sport of its own on the site still shows ("Hudl lacrosse profile").
     expect(oneEachSite([page(1, ['field-hockey']), page(2, ['field-hockey']), page(3, ['lacrosse'])])).toEqual([page(1, ['field-hockey']), page(3, ['lacrosse'])]);
     expect(oneEachSite([['ncsa', ncsa.url, ['field-hockey'], null], page(1, ['field-hockey'])])).toHaveLength(2);
+    // Each MaxPreps career page stays: a row shows the one of its own career (lib/players/rosters.ts pagesForRow).
+    const mp = (id: string): [string, string, null, null] => ['maxpreps', `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, null, null];
+    expect(oneEachSite([mp('c1'), mp('c2'), page(1, null), page(2, ['soccer'])])).toEqual([mp('c1'), mp('c2'), page(1, null)]);
   });
 
   it('settles two records\' pages made one person\'s: one primary a platform, the first marked or else the first', () => {
@@ -216,6 +222,10 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
     expect(settlePrimaries([hudl(1), hudl(2, { primary: true })])).toEqual([hudl(1), hudl(2, { primary: true })]);
     expect(settlePrimaries([hudl(1, { primary: true }), hudl(2), hudl(3, { primary: true })])).toEqual([hudl(1, { primary: true }), hudl(2), hudl(3)]);
     expect(settlePrimaries([hudl(1, { primary: true }), ncsa])).toEqual([hudl(1), ncsa]);
+    // Two MaxPreps career pages, as any other site's: the first is primary.
+    const mp = (id: string, over: Partial<Account> = {}): Account =>
+      ({ platform: 'maxpreps', url: `https://www.maxpreps.com/ca/x/y/athletes/a-b/?careerid=${id}`, linkedBy: [{ build: 'volleyball', list: 'varsity' }], classOf: null, note: null, ...over }) as Account;
+    expect(settlePrimaries([mp('c1'), mp('c2'), hudl(1)])).toEqual([mp('c1', { primary: true }), mp('c2'), hudl(1)]);
     // A page on two sports: one record's primary A (field hockey) over B (field hockey and lacrosse), the other
     // record's C (lacrosse). B gives way to A in field hockey, so lacrosse's primary is C, never B.
     const fh = (n: number, sports: Account['sports'], over: Partial<Account> = {}) => hudl(n, { sports, ...over });
@@ -250,7 +260,8 @@ describe('several pages on one platform (owner decision 2026-12-15)', () => {
   it('marks a primary only where a person has several pages on its platform in a sport', () => {
     for (const p of file.players) {
       for (const a of p.accounts.filter((x) => x.primary)) {
-        const others = p.accounts.filter((x) => x !== a && x.platform === a.platform && (x.sports ?? []).some((s) => (a.sports ?? []).includes(s)));
+        // A MaxPreps page names no sport: it covers every sport (accountKeys).
+        const others = p.accounts.filter((x) => x !== a && accountKeys(x).some((k) => accountKeys(a).includes(k)));
         expect(others.length, `${p.name}: ${a.url}`).toBeGreaterThan(0);
       }
     }

@@ -39,12 +39,13 @@ export type IndexAccountTuple = z.infer<typeof IndexAccountSchema>;
  * platform shows her in a sport it shows her in too. The index lists her primary page first of its platform
  * (accounts-schema.ts primaryFirst), so of several pages on a platform in a sport the primary is the one kept, and a
  * page that shares any of its sports with the primary goes with the others. A page whose sports are not given covers
- * every sport.
+ * every sport. A MaxPreps career page is the exception: each is kept, since a row shows only the page of its own
+ * career (lib/players/rosters.ts pagesForRow), so a person with two careers shows each on its own rows.
  */
 export function oneEachSite<T extends Pick<IndexAccountTuple, 0 | 2>>(pages: readonly T[]): T[] {
   const kept: T[] = [];
   const overlaps = (a: T[2], b: T[2]) => a === null || b === null || a.some((x) => b.includes(x));
-  for (const p of pages) if (!kept.some((k) => k[0] === p[0] && overlaps(k[2], p[2]))) kept.push(p);
+  for (const p of pages) if (p[0] === 'maxpreps' || !kept.some((k) => k[0] === p[0] && overlaps(k[2], p[2]))) kept.push(p);
   return kept;
 }
 

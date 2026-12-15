@@ -40,12 +40,12 @@
     "multiSeason": 1825,
     "multiSport": 189,
     "nameOnly": 846,
-    "observations": 33533,
-    "players": 16857,
-    "review": 106,
+    "observations": 33537,
+    "players": 16856,
+    "review": 105,
     "stintConflicts": 221,
     "stints": 19920,
-    "withCareer": 10690
+    "withCareer": 10689
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -31274,6 +31274,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "16",
+              "name": "M. Friend",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -159979,70 +159984,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "gunn"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p27b865fba0",
-      "identifiers": [
-        {
-          "careerId": "7a6tt4m4b58ue",
-          "careerProfileId": "aa0e5745-e9b1-411e-bdca-5300388aa783",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Camilla Ulloa",
-      "nameParts": {
-        "first": "Camilla",
-        "last": "Ulloa",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Camilla Ulloa"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "4",
-          "level": "varsity",
-          "name": "Camilla Ulloa",
-          "observations": [
-            {
-              "athleteId": "067eebd9-a744-4b39-b1b0-f490d707be85",
-              "grade": 11,
-              "jersey": "4",
-              "lastName": "Ulloa",
-              "name": "Camilla Ulloa",
-              "positions": [
-                "OH"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "4",
-              "name": "C. Ulloa",
-              "src": "maxpreps-stats"
-            },
-            {
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/camilla-ulloa/?careerid=7a6tt4m4b58ue"
-            }
-          ],
-          "positions": [
-            "OH"
-          ],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "cristo-rey-san-jose"
         }
       ]
     },
@@ -458717,12 +458658,24 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "spelling",
+          "name": "Camilla Ulloa"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p27b865fba0"
+      ],
       "id": "p7248d85a6b",
       "identifiers": [
+        {
+          "careerId": "7a6tt4m4b58ue",
+          "careerProfileId": "aa0e5745-e9b1-411e-bdca-5300388aa783",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "ngsrjbhfagnff",
           "careerProfileId": "c642f51b-bc1f-4345-8ddc-3b57cb0ba661",
@@ -458737,7 +458690,8 @@
         "nickname": null
       },
       "names": [
-        "Camila Ulloa"
+        "Camila Ulloa",
+        "Camilla Ulloa"
       ],
       "stints": [
         {
@@ -458785,6 +458739,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/camilla-ulloa/?careerid=7a6tt4m4b58ue"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -458798,6 +458757,39 @@
           ],
           "season": "26-27",
           "sport": "soccer",
+          "team": "cristo-rey-san-jose"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Camilla Ulloa",
+          "observations": [
+            {
+              "athleteId": "067eebd9-a744-4b39-b1b0-f490d707be85",
+              "grade": 11,
+              "jersey": "4",
+              "lastName": "Ulloa",
+              "name": "Camilla Ulloa",
+              "positions": [
+                "OH"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "C. Ulloa",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "OH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
           "team": "cristo-rey-san-jose"
         }
       ]
@@ -597549,6 +597541,11 @@
               "lastName": "Rivas",
               "name": "Camilia Rivas",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "26",
+              "name": "C. Rivas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -609253,6 +609250,11 @@
               "lastName": "Banatao",
               "name": "Kayla Banatao",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Banatao",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -731719,6 +731721,11 @@
               "lastName": "Aguilar",
               "name": "Fernanda Aguilar",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "F. Aguilar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1007885,24 +1007892,6 @@
       ],
       "sport": "volleyball",
       "team": "westmoor"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
-        "Camilla Ulloa",
-        "Camila Ulloa"
-      ],
-      "note": "\"Camilla Ulloa\" (26-27) and \"Camila Ulloa\" (25-26, 26-27) may be one player of this team; both wear #4; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "p27b865fba0",
-        "p7248d85a6b"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "volleyball",
-      "team": "cristo-rey-san-jose"
     },
     {
       "kind": "possible-transfer",
