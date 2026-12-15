@@ -268,7 +268,7 @@ export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): Accoun
  * unmarked and the caller's schema check reports it, for a person to settle.
  */
 export function settlePrimaries(accounts: readonly Account[]): Account[] {
-  const groups = [...accountGroups(accounts).values()].filter((g) => g.length > 1 && g[0].platform !== 'maxpreps');
+  const groups = [...accountGroups(accounts).values()].filter((g) => g.length > 1);
   const groupsOf = new Map<Account, Account[][]>();
   for (const g of groups) for (const a of g) groupsOf.set(a, [...(groupsOf.get(a) ?? []), g]);
   // A choice's cost: first the pages already marked primary it unmarks, then how late in the list its pages are.

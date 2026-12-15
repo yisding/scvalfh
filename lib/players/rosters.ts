@@ -390,7 +390,8 @@ export function classYearAgrees(season: string, p: GradedRow, stated: number): b
  * MaxPreps lists on this varsity row: the roster stopped listing the player under that career, or the link was never
  * hers. Both are drift (lib/players/roster-drift.ts), reported and never a failed load, so a roster refresh that
  * drops one player costs that player's link and nothing else. A JV row never shows a career page, which is the rule
- * (SQUADS below) and no drift.
+ * (SQUADS below) and no drift. A person with several career pages (two careers MaxPreps gave her) shows on each row
+ * the page of its own career; the others are her other careers', left out without drift, unless none is this row's.
  */
 export function pagesForRow(a: {
   season: string;
@@ -404,10 +405,13 @@ export function pagesForRow(a: {
 }): { profiles: PlayerProfile[]; drift: RosterDrift[] } {
   const drift: RosterDrift[] = [];
   const leftOut = (what: string) => drift.push({ file: 'player-accounts', teamSlug: a.teamSlug, who: a.row.fullName, key: a.playerId, what, leftOut: 'field' });
+  const ownCareer = (url: string) => a.careers.some((c) => isCareerPage(url, c));
+  const anyOwn = a.accounts.some((x) => x.platform === 'maxpreps' && ownCareer(x.url));
   const profiles = a.accounts.filter((x) => {
     if (x.platform === 'maxpreps') {
       if (a.level === 'jv') return false;
-      if (!a.careers.some((c) => isCareerPage(x.url, c))) {
+      if (!ownCareer(x.url)) {
+        if (anyOwn) return false;
         leftOut(`MaxPreps career page ${maxPrepsCareerId(x.url) ?? x.url} is not a career MaxPreps lists on this roster row`);
         return false;
       }

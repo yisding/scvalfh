@@ -42,6 +42,14 @@ describe('the recruiting pages a roster row shows', () => {
     }
   });
 
+  it('shows of a person\'s several career pages the one of the row\'s own career, the others her other careers\' and no drift', () => {
+    const out = pages({ careers: ['c2'], accounts: [career('c1'), career('c2'), hudl(null)] });
+    expect(out.profiles.map((p) => p.url)).toEqual([career('c2').url, hudl(null).url]);
+    expect(out.drift).toEqual([]);
+    // None of them the row's: each is drift, as a single page is.
+    expect(pages({ careers: ['c3'], accounts: [career('c1'), career('c2')] }).drift).toHaveLength(2);
+  });
+
   it('never shows a career page on a JV row, which is the rule and no drift', () => {
     const out = pages({ level: 'jv', accounts: [career('c1')] });
     expect(out.profiles).toEqual([]);
