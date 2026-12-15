@@ -10,6 +10,7 @@ import {
   getTeams,
   getTeamsGrouped,
   type LeagueSummary,
+  isPlayoffPictureReady,
 } from '../../lib/data';
 import { listWords, plural } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
@@ -112,6 +113,7 @@ export function buildTeamsByLeague(region?: RegionId): TeamsSectionGroup[] {
             standings: getStandings(d.id),
             teams,
             throughDate: getLastLeagueResultDate({ division: d.id }),
+            pictureReady: isPlayoffPictureReady(league.id),
           }),
         ),
       };

@@ -40,7 +40,7 @@ import SectionHeader from '../../../components/ui/SectionHeader';
 import JsonLd from '../../../components/metadata/JsonLd';
 import { OG_BASE } from '../../../components/layout/site';
 import { teamJsonLd } from '../../../components/metadata/structured-data';
-import { getLastLeagueResultDate, getStandings, getTeamSlugs, getTeams } from '../../../lib/data';
+import { getLastLeagueResultDate, getStandings, getTeamSlugs, getTeams, isPlayoffPictureReady } from '../../../lib/data';
 import { byDateThenId, recordString } from '../../../lib/format';
 import { getLeague, regionOf } from '../../../lib/leagues';
 import { HAS_RECRUITING, SPORT, SPORT_AUDIENCE, LISTS_PLAYERS } from '../../../lib/sports/current';
@@ -141,6 +141,7 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
     standings: getStandings(team.division),
     teams: getTeams(),
     throughDate: getLastLeagueResultDate({ division: team.division }),
+    pictureReady: isPlayoffPictureReady(team.league),
   });
   const next = view.nextCard.kind === 'game' ? view.nextCard.game : null;
   const bracketHref = next && gameKind(next) === 'postseason' ? (view.postseasonLine?.href ?? null) : null;

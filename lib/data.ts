@@ -66,6 +66,7 @@ import { outcomesFor, playoffOutcomeLabel } from './standings/ladder';
 import { missingOfficialResults } from './standings/missing';
 import type { MissingOfficialRow } from './standings/missing';
 import { leaguePairings } from './standings/pairings';
+import { PICTURE_NOT_YET_LABEL, playoffPictureReady } from './standings/picture';
 import { getTeamById, getTeamBySlug, teamOfSide } from './teams';
 import type {
   CcsCalendarEvent,
@@ -606,6 +607,23 @@ export function getAllStandings(): Record<DivisionId, Standing[]> {
   return out;
 }
 
+/**
+ * Whether a league's table may speak for its postseason yet (lib/standings/picture.ts): every team in the league
+ * has played a league game, or the median team has played two. Until then no page draws a qualification line, a
+ * projected status, a seed or a crossover opponent from the table: the pairings resolve no seat
+ * (getLeaguePairings), a league tournament seeds nobody (getLeagueTournament), and the standings, /playoffs and
+ * the team card say it is too early instead. The same rule in every sport's build.
+ */
+export function isPlayoffPictureReady(leagueId: LeagueId): boolean {
+  const cached = pictureReady.get(leagueId);
+  if (cached !== undefined) return cached;
+  const divisions = new Set<DivisionId>(getLeague(leagueId).divisions.map((d) => d.id));
+  const ready = playoffPictureReady(snapshot.standings.filter((s) => divisions.has(s.division)).map((s) => s.computed.gp));
+  pictureReady.set(leagueId, ready);
+  return ready;
+}
+const pictureReady = new Map<LeagueId, boolean>();
+
 export function getStandingFor(ref: string): Standing | undefined {
   const team = resolveTeamRef(ref);
   return team ? snapshot.standings.find((s) => s.teamId === team.id) : undefined;
@@ -967,6 +985,8 @@ export function getPlayoffProjection(leagueId: LeagueId, asOf: string = snapshot
     throw new Error(`lib/data.ts: ${leagueId} has no CCS ladder (use getLeagueTournament)`);
   }
   const byDivision: Record<DivisionId, LadderRow[]> = {};
+  // Too early (isPlayoffPictureReady): the rows keep their places, but no row reads a ladder rung.
+  const ready = isPlayoffPictureReady(leagueId);
   for (const d of league.divisions) {
     byDivision[d.id] = getStandings(d.id).map((s) => {
       // The union, not `s.playoffStatus`: a level place spans more than one finishing slot, so a
@@ -978,7 +998,7 @@ export function getPlayoffProjection(leagueId: LeagueId, asOf: string = snapshot
         place: s.computed.place,
         status: statuses[0],
         statuses,
-        label: s.hasReportedResults ? playoffOutcomeLabel(d.id, statuses) : 'No results reported',
+        label: !s.hasReportedResults ? 'No results reported' : ready ? playoffOutcomeLabel(d.id, statuses) : PICTURE_NOT_YET_LABEL,
         shared: s.tiebreak.shared,
       };
     });
@@ -993,9 +1013,15 @@ export function getPlayoffProjection(leagueId: LeagueId, asOf: string = snapshot
   };
 }
 
-/** SCVAL: the 4 crossover pairings; BVAL: the play-in; PCAL, MCAL and EAL: []. */
+/**
+ * SCVAL: the 4 crossover pairings; BVAL: the play-in; PCAL, MCAL and EAL: []. Before the league's picture is ready
+ * (isPlayoffPictureReady) no seat holds a team, as before the league's first result: the dates stand, the
+ * opponents are not projected.
+ */
 export function getLeaguePairings(leagueId: LeagueId): LeaguePairing[] {
-  return leaguePairings(snapshot.standings, snapshot.games, leagueId);
+  if (isPlayoffPictureReady(leagueId)) return leaguePairings(snapshot.standings, snapshot.games, leagueId);
+  const divisions = new Set<DivisionId>(getLeague(leagueId).divisions.map((d) => d.id));
+  return leaguePairings(snapshot.standings.filter((s) => !divisions.has(s.division)), snapshot.games, leagueId);
 }
 
 /** The 16-team CCS field: numbers only. */
@@ -1023,6 +1049,8 @@ export function getLeagueTournament(leagueId: LeagueId, asOf: string = snapshot.
   if (league.postseason.kind !== 'league-tournament') {
     throw new Error(`lib/data.ts: ${leagueId} runs no league tournament (use getPlayoffProjection)`);
   }
-  const rows = league.divisions.flatMap((d) => getStandings(d.id));
+  // Before the league's picture is ready (isPlayoffPictureReady) the tournament seeds nobody, as before its first
+  // result: no projected seed, bracket slot or play-in from a game or two.
+  const rows = isPlayoffPictureReady(leagueId) ? league.divisions.flatMap((d) => getStandings(d.id)) : [];
   return buildLeagueTournament(league, rows, snapshot.games, getSeasonPhase(leagueId, asOf), asOf);
 }

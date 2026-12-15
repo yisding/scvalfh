@@ -234,7 +234,8 @@ export function LeagueTournament({
         // Capped like the table under it (47rem), so the link sits over the table's right edge.
         className="max-w-188"
       />
-      <SeedsTable view={view} leagueShort={leagueShort} />
+      {/* Too early for the table to seed anyone (lib/data.ts isPlayoffPictureReady): the sentence, not a table of seeds. */}
+      {view.pictureNote ? <p className="sx-empty">{view.pictureNote}</p> : <SeedsTable view={view} leagueShort={leagueShort} />}
       {view.playInSentence ? <p className="sx-note">{view.playInSentence}</p> : null}
       {view.notes.map((note) => (
         <p key={note} className="sx-note">

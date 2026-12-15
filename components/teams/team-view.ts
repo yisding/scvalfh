@@ -23,6 +23,7 @@ import {
   type FormGame,
   type StandingContext,
   getLeagueTournament,
+  isPlayoffPictureReady,
 } from '../../lib/data';
 import { getTeamPostseasonLine, type TeamPostseasonLine } from '../playoffs/team-postseason-line';
 import {
@@ -880,7 +881,8 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
   });
 
   const context = getStandingContext(team.division).get(team.id);
-  const outcomes = hasResults && standing ? outcomesFor(standing) : [];
+  // No rung before the league's picture opens (lib/data.ts isPlayoffPictureReady), so no accent either.
+  const outcomes = hasResults && standing && isPlayoffPictureReady(team.league) ? outcomesFor(standing) : [];
   const scopeLabel = heading ?? league.shortName;
 
   return {

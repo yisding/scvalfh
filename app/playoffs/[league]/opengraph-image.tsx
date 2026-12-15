@@ -6,7 +6,7 @@ import { OG, OG_SIZE } from '../../../components/metadata/og-theme';
 import { SITE_NAME } from '../../../components/layout/site';
 import { ROUND_TITLES, type TournamentRoundView } from '../../../components/playoffs/playoff-view';
 import { tournamentLeague, tournamentStaticParams } from '../../../components/playoffs/tournament-league';
-import { getLeagueTournament, getTeamBySlug } from '../../../lib/data';
+import { getLeagueTournament, getTeamBySlug, isPlayoffPictureReady } from '../../../lib/data';
 import { getLeague } from '../../../lib/leagues';
 import { tournamentHeadline } from '../../../lib/postseason/postseason';
 import { listWords, shortDate } from '../../../lib/format';
@@ -37,7 +37,9 @@ export default async function Image({ params }: PageProps<'/playoffs/[league]'>)
   if (!found) notFound();
   const { summary, ps } = found;
   const projection = getLeagueTournament(league);
-  const seeds = projection.seeds.map((s) => ({
+  // Too early for the table to seed anyone (lib/data.ts isPlayoffPictureReady): no seed list, the card says so.
+  const early = projection.status === 'projected' && !isPlayoffPictureReady(league);
+  const seeds = (early ? [] : projection.seeds).map((s) => ({
     seed: s.seed,
     names:
       s.seat.length === 0
@@ -55,7 +57,7 @@ export default async function Image({ params }: PageProps<'/playoffs/[league]'>)
   const headline = tournamentHeadline(projection, getLeague(summary.id));
   const sub = headline.champion
     ? `Champion: ${headline.champion.replace(/\.$/, '')}`
-    : headline.next ?? (projection.status === 'projected' ? 'Seeds if the season ended today' : 'Seeds');
+    : headline.next ?? (projection.status === 'projected' && !early ? 'Seeds if the season ended today' : 'Seeds');
 
   return new ImageResponse(
     (
@@ -80,7 +82,7 @@ export default async function Image({ params }: PageProps<'/playoffs/[league]'>)
 
         <div style={{ display: 'flex', flexWrap: 'wrap' }}>
           {seeds.length === 0 ? (
-            <div style={{ display: 'flex', fontSize: 36, color: OG.TEXT_3 }}>No league results yet</div>
+            <div style={{ display: 'flex', fontSize: 36, color: OG.TEXT_3 }}>{early ? 'Too early to project the seeds' : 'No league results yet'}</div>
           ) : (
             seeds.map((s) => (
               <div key={s.seed} style={{ display: 'flex', width: '50%', paddingTop: 12, fontSize: 36 }}>

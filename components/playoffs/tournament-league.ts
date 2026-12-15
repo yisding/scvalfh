@@ -19,6 +19,7 @@ import {
   getTeamById,
   getTeamBySlug,
   getTournamentLeagueIds,
+  isPlayoffPictureReady,
   type LeagueSummary,
 } from '../../lib/data';
 import type { LeagueConfig, TournamentConfig } from '../../lib/league-config/shape';
@@ -26,6 +27,7 @@ import { getDivision, getLeague } from '../../lib/leagues';
 import { tournamentOutcome, tournamentOutcomeCopy } from '../../lib/postseason/postseason';
 import { schoolAddress } from '../../lib/schools/schools';
 import { outcomesFor, playoffOutcomeLabel } from '../../lib/standings/ladder';
+import { PICTURE_NOT_YET_LABEL, pictureNotYetSentence } from '../../lib/standings/picture';
 import type { LeagueTournamentProjection, Team } from '../../lib/types';
 
 import { buildTournamentView, type TournamentView } from './playoff-view';
@@ -76,6 +78,9 @@ export function titleSentence(projection: LeagueTournamentProjection, ps: Tourna
 /** The tournament's seeds, play-in and bracket as LeagueTournament draws them (both pages call this). */
 export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig): TournamentView {
   const projection = getLeagueTournament(summary.id);
+  // Too early for the table to seed anyone (lib/data.ts isPlayoffPictureReady): no rung in the status column, and the
+  // seeds section says so in place of its table.
+  const early = projection.status === 'projected' && !isPlayoffPictureReady(summary.id);
   const rows = summary.divisions.flatMap((d) => {
     const context = getStandingContext(d.id);
     return getStandings(d.id).flatMap((standing) => {
@@ -84,7 +89,7 @@ export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, con
       const ctx = context.get(standing.teamId);
       // The status column reads the results once the tournament is under way ('In the MCAL final', 'Lost in the
       // semifinal'); the table's ladder rung ('Semifinal bye') only while the picture is projected (DESIGN §24.13).
-      const ladderLabel = playoffOutcomeLabel(d.id, outcomesFor(standing));
+      const ladderLabel = early ? PICTURE_NOT_YET_LABEL : playoffOutcomeLabel(d.id, outcomesFor(standing));
       const label = tournamentOutcomeCopy(tournamentOutcome(projection, team.slug), team.slug, config, { label: ladderLabel, sentence: '' }).label;
       return [
         {
@@ -105,6 +110,7 @@ export function tournamentView(summary: LeagueSummary, ps: TournamentConfig, con
     teamOf: (slug): Team | undefined => getTeamBySlug(slug),
     lastPlace: ps.lastSpot?.place ?? ps.qualifiers,
     ladderLine: division.ladderLine,
+    pictureNote: early ? pictureNotYetSentence(summary.shortName) : null,
     // The site school's own address (lib/schools/table); lib/teams.ts checks the slug is a member. None
     // where the league has published no site (the VAL).
     ...(ps.finalSite ? { finalSite: { ...ps.finalSite, address: schoolAddress(ps.finalSite.slug) } } : {}),

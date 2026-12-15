@@ -29,6 +29,7 @@ import {
   getStandings,
   getTeams,
   type LeagueSummary,
+  isPlayoffPictureReady,
 } from '../../lib/data';
 import { plural, recordString, shortDate } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
@@ -95,6 +96,7 @@ function buildDivisionStandingsView(division: DivisionId): DivisionView {
     throughDate: getLastLeagueResultDate({ division }),
     leagueFinals: divisionGames(division, 'final'),
     pendingLeagueGames: divisionGames(division, 'score-pending'),
+    pictureReady: isPlayoffPictureReady(leagueOfDivision(division).id),
   });
 }
 
@@ -213,6 +215,7 @@ export function buildStandingsOverviewView(): StandingsOverviewView {
         standings: getStandings(division),
         teams,
         throughDate: getLastLeagueResultDate({ division }),
+        pictureReady: isPlayoffPictureReady(leagueOfDivision(division).id),
       }),
   );
   return {
