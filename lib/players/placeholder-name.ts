@@ -15,10 +15,14 @@
  * do; data/field-hockey/rosters-enrichment.json gives it a name where another source ties one to the number. Left
  * unnamed it is never a registry player: the number may be anyone's (Gilroy's "Player #11" and
  * "Player #12" were once joined into one person under "null Player #12").
+ *
+ * A coach who enters a squad's numbers before its names leaves MaxPreps' form text in place: first name
+ * "Player", last name "Name", or "Name B'S" for a second squad (Riordan boys basketball's JV and freshman
+ * pages, 2026-12-15: eight such rows, each with a career page of its own). Those name nobody either.
  */
-export const PLACEHOLDER_NAME = /^player\s*#?\s*(\d*|unknown)$/i;
+export const PLACEHOLDER_NAME = /^player\s*(#?\s*(\d*|unknown)|name(\s+[a-z]+'s)?)$/i;
 
-/** "Player #4", "Player 25", "player": MaxPreps' name for an athlete nobody named. */
+/** "Player #4", "Player 25", "player", "Player Name": MaxPreps' name for an athlete nobody named. */
 export function isPlaceholderName(name: string | null | undefined): boolean {
   return name !== null && name !== undefined && PLACEHOLDER_NAME.test(name.trim());
 }

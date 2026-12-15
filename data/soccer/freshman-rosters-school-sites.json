@@ -1,9 +1,12 @@
 {
-  "builtBy": "Transcribed by hand from a school's own freshman girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
+  "builtBy": "Transcribed by hand from the schools’ own freshman girls soccer lists: one entry per school squad that a school publishes for the build’s season. Mitty’s (2026-12-15) were the first; the schools’ sites were read in a browser on 2026-12-15.",
   "capturedAt": "2026-12-15",
   "notes": [
-    "A school’s own freshman list, in the shape of jv-rosters-school-sites.json (lib/jv/jv-site-rosters-schema.ts) and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json. No page shows a freshman squad yet (lib/players/team-rosters-build.ts leaves freshman stints out).",
+    "A school’s own freshman list, in the shape of jv-rosters-school-sites.json with the squad’s own name where a school fields two (lib/jv/jv-site-rosters-schema.ts), and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json, and the team page shows the fuller of the school’s lists and MaxPreps’ freshman roster (data/soccer/freshman-rosters.json), each counted without the players on the varsity and JV rosters; the school’s on a tie.",
+    "Transcribed as each page prints it: name, and number, grade, position and height where it gives them, null where it does not. Nothing is guessed; a team manager is left out (a manager is not a player).",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
+    "Sacred Heart Cathedral and Saint Francis (2026-12-15): the schools’ Sidearm roster pages for 2026-27, read in a browser, Fr. as grade 9. Sacred Heart Cathedral’s number column reads “gk” for Lilah Franco-Cohen: no number, GK kept as her position.",
+    "Looked for and not found, 2026-12-15: St. Ignatius’ frosh girls soccer page still shows 2025-26; Burlingame’s and Menlo-Atherton’s freshman levels list nobody for 2026-27; Palo Alto, San Mateo, Los Gatos, Aragon, Everett Alvarez, Milpitas, Westmont, Watsonville, Mills and Aptos list only varsity and JV.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
   ],
   "teams": [
@@ -118,9 +121,335 @@
       ],
       "readUrl": null,
       "season": "2026-27",
-      "squad": null,
       "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Womens Freshman Soccer” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Alexa Perez Herrera, Bella Kennedy and Amen Miseker are on Mitty’s 2026-27 field hockey JV list, in grade 9 there too.",
-      "slug": "mitty"
+      "slug": "mitty",
+      "squad": null
+    },
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": "https://shcathletics.com/sports/girls-freshman-soccer/roster/2026-27",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Aine De Barra",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Esme Paris",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Zoe McCloskey",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Mimi Rigopoulos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "6",
+          "name": "Val Giacomo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Caitlin McGovern",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "9",
+          "name": "Sorcha King",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Maggie Walsh",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Maya Ravetch",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Amelia Miles",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "16",
+          "name": "Shoshi Kellerman",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Claire Woo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "name": "Lilah Rodriguez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "name": "Sophia Morelli",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "21",
+          "name": "Gemma Nevarez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "26",
+          "name": "Katie Karner",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "30",
+          "name": "Milana Chukreeff",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "name": "Leah Angella",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "41",
+          "name": "Scout Kasak",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Lilah Franco-Cohen",
+          "position": "GK"
+        }
+      ],
+      "readUrl": "https://shcathletics.com/sports/girls-freshman-soccer/roster/2026-27",
+      "season": "2026-27",
+      "seasonEvidence": "The page’s heading is “2026-27 Girls Soccer (Frosh) Roster”, every player Fr.",
+      "slug": "sacred-heart-cathedral",
+      "squad": null
+    },
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster",
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "0",
+          "name": "Nora Langenfeld",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'9\"",
+          "jersey": "1",
+          "name": "Giavonna Nabielec",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'1\"",
+          "jersey": "2",
+          "name": "Gabi Morimoto",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'2\"",
+          "jersey": "4",
+          "name": "Charlie Nemire",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'1\"",
+          "jersey": "5",
+          "name": "Pascale Swendsen",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'2\"",
+          "jersey": "6",
+          "name": "Lia Malae",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "7",
+          "name": "Akemi Viswanatha",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'4\"",
+          "jersey": "8",
+          "name": "Adina Mayer",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'3\"",
+          "jersey": "9",
+          "name": "Alexis Bonham",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'4\"",
+          "jersey": "10",
+          "name": "Addison Mash",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "12",
+          "name": "Lily Campos",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "13",
+          "name": "Reese Henricks",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'5\"",
+          "jersey": "14",
+          "name": "Bhavya Kidambi",
+          "position": "MID"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "16",
+          "name": "Cara Provencher",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "18",
+          "name": "Hadley Craven",
+          "position": "FWD"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "19",
+          "name": "Maripaz Gonzalez",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "22",
+          "name": "Ava Kalbali",
+          "position": "DEF"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "24",
+          "name": "Sahana Jiandani",
+          "position": "FWD"
+        }
+      ],
+      "readUrl": "https://sfhsathletics.com/sports/freshman-womens-soccer/roster",
+      "season": "2026-27",
+      "seasonEvidence": "The page’s heading is “2026-2027 Women’s Freshman Soccer Roster”, every player Fr.",
+      "slug": "saint-francis",
+      "squad": null
     }
   ]
 }

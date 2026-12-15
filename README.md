@@ -1363,6 +1363,12 @@ Cupertino's scorebook list). A team manager the app lists is left out. A player 
 registry records until a person joins them: a name is never joined across sports (`same-name-other-sport` in the
 registry's review list).
 
+On 2026-12-15 the schools' own athletics sites were read in a browser for the rest. Boys basketball: 20 schools'
+lists, four of them two teams each (Bellarmine, Sacred Heart Cathedral, Saint Francis, St. Ignatius), from Sidearm
+roster pages, Home Campus and 5 Star sites (5 Star's level menu loads a roster fragment, `readUrl`), Hillsdale's
+rosters tab, the CIF-CCS roster Mountain View embeds, Branham's Google Doc and the Santa Cruz boosters' page. Girls
+soccer: Sacred Heart Cathedral's and Saint Francis'. The file's notes name the schools looked at that list nobody.
+
 **MaxPreps' freshman roster pages (since 2026-12-15).** `pnpm fetch-rosters --level freshman` reads every registry
 school's MaxPreps freshman roster page (`<freshman team URL>roster/`, read with the freshman season id, lib/season.ts
 `FRESHMAN_SPORT_SEASON_ID`) into `data/<sport>/freshman-rosters.json`, with the varsity parser and the varsity file's
@@ -1378,7 +1384,9 @@ freshman level, the observation's source `maxpreps-freshman-roster`.
 team of a build that has the level (`data/<sport>/team-rosters.json` `freshman`, `lib/players/team-rosters-build.ts`):
 MaxPreps' freshman page or the school's own list, by the JV rule (the list that names more freshman players, the
 school's on a tie), each less the players on the team's varsity and JV squads, who are counted rather than repeated
-(Oakwood's MaxPreps freshman page lists its whole JV squad). A school's two freshman lists (Mitty's "Freshman A" and
+(Oakwood's MaxPreps freshman page lists its whole JV squad). A MaxPreps JV or freshman row that is only MaxPreps'
+stand-in ("Player #11", or the form text "Player Name" a coach left, Riordan's) and that no source names is left off
+the list: below varsity no stat line joins to it. A school's two freshman lists (Mitty's "Freshman A" and
 "Freshman B") are one list whose lines name their team (`squadName`). `lib/freshman/freshman-rosters.ts` is the read
 API, and the team page shows the list after the JV roster, in the JV roster's section (`components/jv/TeamJvRoster.tsx`,
 `view.level` 'freshman'), under a heading for each of a school's freshman teams where it fields two. Only a school some

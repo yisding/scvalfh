@@ -15,7 +15,8 @@
  *                                          flag works the same (fixtures: jv-roster-<slug>.html)
  *   pnpm fetch-rosters --level freshman    the freshman roster pages (`<freshman team URL>roster/`, the freshman
  *                                          sport season, lib/season.ts FRESHMAN_SPORT_SEASON_ID) into
- *                                          data/<sport>/freshman-rosters.json (fixtures: freshman-roster-<slug>.html).
+ *                                          data/<sport>/freshman-rosters.json (fixtures: freshman-roster-<slug>.html;
+ *                                          a page MaxPreps answered 404 is captured as freshman-roster-<slug>.404).
  *                                          A build with no freshman season (the fall sports, the VAL) writes nothing.
  *
  * A run whose rows equal the previous file's apart from fetchedAt / error text leaves it as it was.
@@ -51,7 +52,7 @@
  * written.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag, parseLeaguesFlag } from '../lib/cli-flags';
@@ -233,14 +234,25 @@ export async function main(argv: readonly string[]): Promise<number> {
       };
       try {
         let html: string;
+        // A page MaxPreps answered with 404 is captured as <prefix>-<slug>.404, its URL inside, and replayed as that 404.
+        const notFound = (dir: string) => path.join(dir, `${filePrefix}-${team.slug}.404`);
         if (args.fixtures) {
+          if (existsSync(notFound(args.fixtures))) {
+            const at = readFileSync(notFound(args.fixtures), 'utf8').trim();
+            throw new MaxPrepsError(`HTTP 404 for ${at} (captured)`, { url: at, httpStatus: 404, retryable: false });
+          }
           html = readFileSync(
             path.join(args.fixtures, `${filePrefix}-${team.slug}.html`),
             'utf8',
           );
         } else {
           if (!url) throw new Error('no MaxPreps team URL in the registry');
-          html = (await client.text(url)).data;
+          try {
+            html = (await client.text(url)).data;
+          } catch (err) {
+            if (capture && err instanceof MaxPrepsError && err.httpStatus === 404) writeFileSync(notFound(capture), `${url}\n`, 'utf8');
+            throw err;
+          }
           if (capture) {
             writeFileSync(path.join(capture, `${filePrefix}-${team.slug}.html`), html, 'utf8');
           }

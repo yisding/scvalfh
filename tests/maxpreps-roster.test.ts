@@ -28,6 +28,7 @@ import {
   rosterUrl,
   withoutNullPart,
 } from '../lib/sources/maxpreps-roster';
+import { isPlaceholderName } from '../lib/players/placeholder-name';
 import { RostersSchema, countRosters } from '../lib/players/rosters-schema';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../lib/season';
 import { TEAMS, getTeamBySlug, teamsInLeague } from '../lib/teams';
@@ -606,6 +607,17 @@ describe('maxpreps roster: the current layout (38 columns, isClaimed)', () => {
     const old = fixture('st-ignatius');
     const inserted = withPageProps(old, (pp) => rows(pp).forEach((r) => r.splice(30, 0, false)));
     expect(parseIt(inserted).players).toEqual(parseIt(old).players);
+  });
+});
+
+describe('isPlaceholderName', () => {
+  it("names nobody for MaxPreps' stand-ins: a bare number's, and the form text a coach left (Riordan basketball, 2026-12-15)", () => {
+    for (const name of ['Player #4', 'Player 25', 'player', 'Player #Unknown', 'Player Name', "Player Name B'S", "player name a's"]) {
+      expect(isPlaceholderName(name), name).toBe(true);
+    }
+    for (const name of ['Player Namey', 'Playerson Name', 'Name Player', 'Player Name Smith', 'Tyler Player']) {
+      expect(isPlaceholderName(name), name).toBe(false);
+    }
   });
 });
 

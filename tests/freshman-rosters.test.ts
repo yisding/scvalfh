@@ -6,14 +6,15 @@
  * TeamJvRoster). A basketball build's registry names the teams, so this file sets the switch before importing
  * anything that reads it.
  */
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { REPO } from './helpers';
+import { REPO, runScript } from './helpers';
 import { textOf } from './ui/html-text';
 
 type View = typeof import('../components/jv/jv-roster-view');
@@ -60,6 +61,26 @@ describe('data/basketball/freshman-rosters.json', () => {
       expect(t.rosterUrl, t.slug).toMatch(/\/basketball\/freshman\/(winter\/)?roster\/$/);
     }
   });
+
+  it('a freshman page MaxPreps answered 404 when it was captured replays as that 404: an empty roster, not a failure', () => {
+    const gunn = teams.getTeamBySlug('gunn')!;
+    const league = teams.TEAMS.filter((t) => t.league === gunn.league);
+    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-404-'));
+    for (const t of league) writeFileSync(path.join(dir, `freshman-roster-${t.slug}.404`), `${url.freshmanRosterUrl(t)}\n`, 'utf8');
+    const out = path.join(dir, 'freshman-rosters.json');
+    const res = runScript(
+      'scripts/fetch-rosters.ts',
+      ['--level', 'freshman', '--fixtures', dir, '--leagues', gunn.league, '--out', out, '--fetched-at', '2026-12-15T00:00:00.000Z'],
+      { env: { ...process.env, SCVAL_SPORT: 'basketball' } },
+    );
+    expect(res.status, res.output).toBe(0);
+    const file = schema.RostersSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
+    for (const t of league) {
+      const row = file.teams.find((r) => r.slug === t.slug)!;
+      expect(row.status, t.slug).toBe('empty');
+      expect(row.warnings, t.slug).toEqual(['MaxPreps has no freshman team page for this school (HTTP 404)']);
+    }
+  });
 });
 
 describe('the freshman squads', () => {
@@ -94,12 +115,12 @@ describe('the team page’s freshman roster section', () => {
   });
 
   it('a MaxPreps list: in its own words, linked', () => {
-    const v = view.buildTeamFreshmanRosterView('leland' as never)!;
+    const v = view.buildTeamFreshmanRosterView('terra-nova' as never)!;
     expect(v).toMatchObject({ level: 'freshman', source: 'maxpreps' });
     expect(v.sections).toHaveLength(1);
     expect(v.sections[0].name).toBeNull();
     expect(v.rows.length).toBeGreaterThan(0);
-    const text = html('leland');
+    const text = html('terra-nova');
     expect(text).toContain('What the coach entered on MaxPreps’ freshman roster as of');
     expect(text).toContain('MaxPreps freshman roster');
   });

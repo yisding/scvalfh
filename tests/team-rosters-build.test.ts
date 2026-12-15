@@ -453,6 +453,17 @@ describe('the freshman squad', () => {
     expect(freshman?.elsewhere).toBe(1);
   });
 
+  it("leaves off MaxPreps' stand-ins no source names, on the freshman and the JV page (Riordan basketball, 2026-12-15)", () => {
+    const { freshman, jv } = build({
+      jv: [row('Player Name', { jersey: '10' }), row('Bea Ortiz', { jersey: '7' })],
+      freshman: [row("Player Name B'S", { jersey: '20' }), row('Player #4', { firstName: null, lastName: 'Player #4', jersey: '4' }), row('Fay Chu', { jersey: '3' })],
+    });
+    expect(jv.players.map((l) => l.name)).toEqual(['Bea Ortiz']);
+    expect(freshman?.players.map((l) => l.name)).toEqual(['Fay Chu']);
+    expect(freshman?.elsewhere).toBe(0);
+    expect(freshman?.lists[0].count).toBe(1);
+  });
+
   it('is a page whose every player is on a squad above: empty, and saying so', () => {
     const { freshman } = build({ jv: [row('Bea Ortiz')], freshman: [row('Bea Ortiz')] });
     expect(freshman).toMatchObject({ record: 'maxpreps', players: [], elsewhere: 1 });

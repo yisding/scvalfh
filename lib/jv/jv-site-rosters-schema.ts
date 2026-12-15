@@ -70,7 +70,8 @@ export const JvSiteRostersFileSchema = z
 /**
  * One school's freshman list (data/<sport>/freshman-rosters-school-sites.json): a JV list's fields, and the squad's
  * own name where the school fields more than one freshman team ("Freshman A", "Freshman B"; null where it fields
- * one). `pnpm build-players` files each listed player under the freshman level; no page shows a freshman squad yet.
+ * one). `pnpm build-players` files each listed player under the freshman level, and the team page's freshman roster
+ * shows the fuller of the school's lists and MaxPreps' freshman page (lib/freshman/freshman-rosters.ts).
  */
 export const FreshmanSiteRosterSchema = z
   .object({ ...SiteRosterFields, squad: z.string().min(1).nullable() })

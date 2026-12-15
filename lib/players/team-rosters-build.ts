@@ -725,6 +725,9 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     // only a row that is nobody the registry knows is compared by name. A MaxPreps career id is not compared:
     // MaxPreps has handed one career to two players (Sacred Heart Cathedral volleyball's JV #2 and varsity #2).
     const lessVarsity = lessThose(new Set(lineKeys(varsity)));
+    // A JV or freshman page's stand-in ("Player Name", "Player #11") that no source names is nobody: no stat line
+    // joins to a row below varsity, so the line would only print MaxPreps' form text (Riordan basketball, 2026-12-15).
+    const nameable = (rows: ListRow[]) => rows.filter((r) => !(r.placeholder && r.placed === null));
     const jvPage = jvByTeam.get(slug);
     // MaxPreps' JV page is a list when it was read (this run, or the one a failed run keeps) and names anyone.
     const jvPageRead = jvPage !== undefined && (jvPage.status === 'ok' || jvPage.status === 'carried-forward') && jvPage.rosterUrl !== null && jvPage.fetchedAt !== null;
@@ -732,7 +735,7 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       info: { source: 'maxpreps', url: jvPage?.rosterUrl ?? null },
       readAt: jvPage?.fetchedAt ?? null,
       ...(jvPage ? { status: jvPage.status } : {}),
-      ...lessVarsity(entriesOf(jvPageRead ? jvPage.players.map((row) => fromCapture(row, 'jv', byAthlete(row.athleteId))) : [])),
+      ...lessVarsity(entriesOf(jvPageRead ? nameable(jvPage.players.map((row) => fromCapture(row, 'jv', byAthlete(row.athleteId)))) : [])),
     };
     const site = sitesByTeam.get(slug);
     const schoolJv: Candidate | null = site ? { ...schoolInfo(site), ...lessVarsity(entriesOf(schoolRows(site))) } : null;
@@ -747,7 +750,7 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       info: { source: 'maxpreps', url: fPage?.rosterUrl ?? null },
       readAt: fPage?.fetchedAt ?? null,
       ...(fPage ? { status: fPage.status } : {}),
-      ...lessAbove(entriesOf(fPageRead ? fPage.players.map((row) => fromCapture(row, 'freshman', byAthlete(row.athleteId))) : [])),
+      ...lessAbove(entriesOf(fPageRead ? nameable(fPage.players.map((row) => fromCapture(row, 'freshman', byAthlete(row.athleteId)))) : [])),
     };
     // A school that fields two freshman teams has a list for each: one list here, each row naming its team. The list
     // is read on the latest day either was, and its page is the first that has one.

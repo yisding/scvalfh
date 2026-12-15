@@ -10,6 +10,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { isPlaceholderName, isPlaceholderRow } from '../../lib/players/placeholder-name';
 import type { SportId } from '../../lib/sports/current';
 import type { Game } from '../../lib/types';
 import { REFRESH_SPORTS } from './sport';
@@ -141,7 +142,9 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     if (!m.current.LISTS_PLAYERS) return;
     const listedOnMaxPreps = (slug: string) => {
       const e = m.captures.readRosterCapture('jv').teams.find((t) => t.slug === slug);
-      return !!e && (e.status === 'ok' || e.status === 'carried-forward') && e.players.length > 0 && !!e.rosterUrl && !!e.fetchedAt;
+      // A row that is only MaxPreps' stand-in ("Player Name", "Player #11") names nobody: the list leaves it off.
+      const named = e?.players.some((p) => !(isPlaceholderRow(p) || isPlaceholderName(p.fullName.replace(/^null\s+/, ''))));
+      return !!e && (e.status === 'ok' || e.status === 'carried-forward') && !!named && !!e.rosterUrl && !!e.fetchedAt;
     };
     const site = new Set(m.captures.readJvSiteRosters().teams.map((t) => t.slug));
     for (const team of m.teams.TEAMS) {
