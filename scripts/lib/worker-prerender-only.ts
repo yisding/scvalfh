@@ -218,7 +218,9 @@ export function stripWorkerAfterPrerender(clientOutDir: string): StripReport {
  * (@vinext/cloudflare's deploy defers the prerender to after the build and calls it there), so this is the one point
  * both reach with every image drawn. Everything else about the adapter is passed through as is.
  */
-export function stripAfterPrerender<A extends { output: { finalizePrerenderOutput: FinalizePrerenderOutput } }>(adapter: A): A {
+export function stripAfterPrerender<A extends { output: { finalizePrerenderOutput: FinalizePrerenderOutput } }>(
+  adapter: A,
+): A & { output: { finalizePrerenderOutput: FinalizePrerenderOutput } } {
   const finalize = adapter.output.finalizePrerenderOutput;
   return {
     ...adapter,
