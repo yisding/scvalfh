@@ -45167,10 +45167,29 @@
             {
               "build": "volleyball",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2027,
-          "note": "NCSA volleyball profile naming Oakwood; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (headless browser, school lists and name lookups) and read twice."
+          "note": "NCSA volleyball profile naming Oakwood; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (headless browser, school lists and name lookups) and read twice. Linked for the soccer build too on 2026-12-15, when Oakwood joined that build as a CCS independent (her girls soccer row is a senior, class of 2027); the page, re-read that day, still names Oakwood and the class of 2027."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25442029",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Oakwood (Hudl's Oakwood High School has no girls soccer or volleyball team), linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entries 'NCVC 17 Orange' (2025) and 'NCVC North Coast 16 Orange' (2024) of North Coast Volleyball Club; volleyball clubs.json membership: North Coast Volleyball Club (North Coast 17 Orange, current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill), also the city of both club teams. Found on 2026-12-15 by Hudl's athlete search for the Oakwood soccer roster, when Oakwood joined the soccer build as a CCS independent, and read twice."
         }
       ]
     },
@@ -110706,10 +110725,14 @@
             {
               "build": "volleyball",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day. Linked for the soccer build too on 2026-12-15 (the same career page, which carries her Oakwood girls soccer season), when Oakwood joined that build as a CCS independent; read twice that day, claimed both times."
         }
       ]
     },
@@ -143619,10 +143642,14 @@
             {
               "build": "volleyball",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": null,
-          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day. Linked for the soccer build too on 2026-12-15 (the same career page, which carries her Oakwood girls soccer season), when Oakwood joined that build as a CCS independent; read twice that day, claimed both times."
         }
       ]
     },

@@ -4257,6 +4257,13 @@ assembler per sport built the files from them with a second read, and they are k
   STEPS California (502), Myto and WC Riptide (403), ClubLax (certificate), SwimSwam (Cloudflare), Serra's and Saint
   Francis' school news (a challenge, 403). Leads left for when their rosters post: Leah McDowell (Sequoia, LMU soccer,
   the Raven Report of Nov 30) and a dozen football signees at roster schools who are on no basketball roster.
+- **The CCS independents, 2026-12-15** (README, "CCS independents in the soccer build"). Oakwood's 16 varsity rows
+  (Luis Valdez has no MaxPreps roster): MaxPreps career pages read twice (2 claimed, both linked; Maria Ti's shows
+  another person's name), Hudl's athlete search by name (Hudl's Oakwood has no girls soccer team; Nalani Goulart's
+  volleyball profile linked under the 2026-12-03 rule, on her tied club's team and Morgan Hill), NCSA by name at the
+  fixed path (bare, 1 and 2; 48 addresses, 2 live, Goulart's volleyball profile and a Colorado Springs namesake),
+  the SportsRecruits probe (100 addresses, 10 live, none passing the rule) and PrepSoccer (16 addresses, all 404).
+  No soccer club tie, no commitment (web searches for the two seniors).
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

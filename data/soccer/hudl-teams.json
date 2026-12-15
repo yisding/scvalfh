@@ -7,7 +7,8 @@
     "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
     "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
     "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl.",
-    "The AAA's teams, added 2026-12-07, were researched the same way that day (the school by its name and the spellings MaxPreps and the AAA use). None has a varsity girls soccer team on Hudl, so none is linked."
+    "The AAA's teams, added 2026-12-07, were researched the same way that day (the school by its name and the spellings MaxPreps and the AAA use). None has a varsity girls soccer team on Hudl, so none is linked.",
+    "The CCS independents' teams, added 2026-12-15, were researched the same way that day (Oakwood by its school record, Luis Valdez Leadership Academy by its name, short name and acronym). Neither has a varsity girls soccer team on Hudl, so neither is linked."
   ],
   "teams": [
     {
@@ -1009,6 +1010,16 @@
       "slug": "sf-international",
       "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
       "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "luis-valdez",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby), under “Luis Valdez”, “Luis Valdez Leadership”, “Luis Valdez Leadership Academy” or “LVLA”.",
+      "checkedOn": "2026-12-15"
+    },
+    {
+      "slug": "oakwood",
+      "why": "On Hudl (Oakwood High School, organization 79598), but with no varsity girls soccer team: its one team is a varsity basketball team.",
+      "checkedOn": "2026-12-15"
     }
   ]
 }

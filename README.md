@@ -4530,7 +4530,26 @@ registry, and they meet each other twice (Nov 30, Dec 2).
   search by name and city. Oakwood has no si.com JV team; Luis Valdez's is 624881. si.com also has the Oakwood Owls of
   North Hollywood, so Oakwood joins soccer's statewide namesakes, as it is in basketball. Luis Valdez's school record
   gained its si.com school id (39446).
-- **Hudl**: not searched for the two.
+- **Hudl** (`data/soccer/hudl-teams.json`, 2026-12-15): neither has a girls soccer team there. Oakwood is Hudl's
+  organization 79598, whose one team is a varsity basketball team. Luis Valdez is not on Hudl under its own name,
+  "Luis Valdez Leadership Academy" or "LVLA".
+- **Recruiting** (2026-12-15, the rules of "Girls soccer and boys basketball: recruiting"). Luis Valdez has no
+  MaxPreps roster yet, varsity or JV, so it had nobody to look up. For Oakwood's 16 varsity players the sweep read
+  their MaxPreps career pages (twice), ran Hudl's athlete search by name, looked up NCSA by name (bare address and
+  suffixes 1 and 2), and probed SportsRecruits (100 addresses) and PrepSoccer (16 addresses, all 404). Neither
+  school's girls soccer page on NCSA lists an athlete. Kept, each read twice: 4 pages for 3 players.
+  - Jocelyn Velasco's and Sophia Wong's claimed MaxPreps career pages and Nalani Goulart's NCSA volleyball profile,
+    which the volleyball build had already linked.
+  - Goulart's Hudl volleyball profile, linked under the 2026-12-03 rule: its North Coast 17 Orange team is her tied
+    volleyball club's, and it is located in Morgan Hill.
+  - Not linked:
+    - SportsRecruits pages that show at most a class year.
+    - A Jocelyn Velasco on NCSA at a Colorado Springs school.
+    - Maria Ti's career page, which shows another person's name.
+  - No soccer club tie was found. The only club entries are volleyball clubs (North Coast, Legacy Sports Academy), and
+    no Oakwood name is on the kept girls soccer club rosters.
+  - No commitment was found: no kept page states one, and web searches for the two seniors (Goulart, Kate
+    Praserthdam) turned up nothing.
 - **Last season**: the card is unavailable. MaxPreps listed Luis Valdez in no league in 2025-26, and Oakwood in its
   PCAL Santa Lucia table with one game (`ccsIndependentsNoTable` in `scripts/build-history.ts`).
 
