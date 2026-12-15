@@ -197,18 +197,59 @@ export function cachedImageCount(clientOutDir: string): number {
  * `clientOutDir` lists no image, which would mean the prerender has not run (or drew nothing) and the renderer is
  * still needed.
  */
-export function stripWorkerAfterPrerender(clientOutDir: string): StripReport {
+export function stripWorkerAfterPrerender(clientOutDir: string, root = process.cwd()): StripReport {
+  const { bundleDir, workerConfigPath } = workerBesideAssets(clientOutDir);
+  const images = cachedImageCount(clientOutDir);
+  if (images === 0) {
+    throw new Error(`worker-prerender-only: the static cache in ${clientOutDir} lists no prerendered image, so next/og stays in the Worker`);
+  }
+  // vinext keeps building when one image's prerender fails or comes out dynamic; the Worker drew such an image on
+  // request before, and would answer it 500 now. Workers Builds deploys without scripts/assert-vinext-prerender.ts, so
+  // the strip itself refuses.
+  const failed = failedImagePrerenders(root);
+  if (failed.length > 0) {
+    throw new Error(`worker-prerender-only: ${failed.length} image(s) were not prerendered, so next/og stays in the Worker: ${failed.slice(0, 5).join('; ')}`);
+  }
+  return stripPrerenderOnly(bundleDir, workerConfigPath);
+}
+
+/** The Worker Build Output beside a Static Assets directory: its `bundle/` and worker.config.json. Throws if absent. */
+function workerBesideAssets(clientOutDir: string): { bundleDir: string; workerConfigPath: string } {
   const workerDir = path.dirname(path.resolve(clientOutDir));
   const workerConfigPath = path.join(workerDir, 'worker.config.json');
   const bundleDir = path.join(workerDir, 'bundle');
   if (!fs.existsSync(workerConfigPath) || !fs.existsSync(bundleDir)) {
     throw new Error(`worker-prerender-only: no Worker Build Output (bundle/ and worker.config.json) beside ${clientOutDir}`);
   }
-  const images = cachedImageCount(clientOutDir);
-  if (images === 0) {
-    throw new Error(`worker-prerender-only: the static cache in ${clientOutDir} lists no prerendered image, so next/og stays in the Worker`);
-  }
-  return stripPrerenderOnly(bundleDir, workerConfigPath);
+  return { bundleDir, workerConfigPath };
+}
+
+/** Whether the bundle's next/og chunk is already the stub: a Worker this file has stripped. */
+export function isStripped(bundleDir: string): boolean {
+  const manifestPath = path.join(bundleDir, '.vite', 'manifest.json');
+  if (!fs.existsSync(manifestPath)) return false;
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as Record<string, ManifestChunk>;
+  return Object.entries(manifest).some(([key, c]) => {
+    if (!OG_ENGINE_SOURCE.test(toPosix(c.src ?? key))) return false;
+    const p = path.join(bundleDir, c.file);
+    return fs.existsSync(p) && fs.readFileSync(p, 'utf8') === OG_ENGINE_STUB;
+  });
+}
+
+/**
+ * The prerender's records (dist/server/vinext-prerender.json under `root`) of an image route that did not render, one
+ * line each. A route the build skips for want of params (`empty-static-params`) has nothing to draw and is not one.
+ */
+export function failedImagePrerenders(root: string): string[] {
+  const recordPath = path.join(root, 'dist', 'server', 'vinext-prerender.json');
+  if (!fs.existsSync(recordPath)) return [`no prerender record at ${recordPath}`];
+  const { routes } = JSON.parse(fs.readFileSync(recordPath, 'utf8')) as {
+    routes: Array<{ route: string; path?: string; status: string; reason?: string }>;
+  };
+  const images = new Set(imageRoutes(path.join(root, 'app')).map((i) => i.route));
+  return routes
+    .filter((r) => images.has(r.route) && r.status !== 'rendered' && r.reason !== 'empty-static-params')
+    .map((r) => `${r.path ?? r.route} (${r.status}${r.reason ? `: ${r.reason}` : ''})`);
 }
 
 /**
@@ -227,8 +268,17 @@ export function stripAfterPrerender<A extends { output: { finalizePrerenderOutpu
     output: {
       ...adapter.output,
       async finalizePrerenderOutput(output: { root: string; clientOutDir: string }) {
+        // A Worker stripped already (`vinext-cloudflare deploy --skip-build` after a build: deploy.js prerenders again,
+        // against the stub) drew no image this time; packaging that prerender would replace the static cache with one
+        // that has none. Stop before the adapter touches it.
+        const { bundleDir } = workerBesideAssets(output.clientOutDir);
+        if (isStripped(bundleDir)) {
+          throw new Error(
+            'worker-prerender-only: this Worker was already stripped of next/og by an earlier build, so this prerender could draw no image; build again (`pnpm deploy:cloudflare` without --skip-build)',
+          );
+        }
         await finalize.call(adapter.output, output);
-        const report = stripWorkerAfterPrerender(output.clientOutDir);
+        const report = stripWorkerAfterPrerender(output.clientOutDir, output.root);
         console.log(
           `  Prerender-only: stubbed ${report.stubbed}, removed ${report.removed.length} .wasm modules (${(report.rawBytes / 1024).toFixed(0)} KB raw)`,
         );
@@ -262,7 +312,8 @@ export function imageRoutes(appDir: string): ImageRoute[] {
   for (const rel of filesUnder(appDir).sort()) {
     const base = path.posix.basename(rel);
     const segments = path.posix.dirname(rel).split('/').filter((s) => s !== '.' && !/^\(.*\)$/.test(s) && !s.startsWith('@'));
-    const page = '/' + segments.map((s) => s.replace(/^\[(.+)\]$/, ':$1')).join('/');
+    // vinext's pattern for a segment: `[id]` is `:id`, `[...slug]` `:slug+`, `[[...slug]]` `:slug*`.
+    const page = '/' + segments.map((s) => s.replace(/^\[\[\.\.\.(.+)\]\]$/, ':$1*').replace(/^\[\.\.\.(.+)\]$/, ':$1+').replace(/^\[([^.[\]]+)\]$/, ':$1')).join('/');
     if (IMAGE_METADATA.test(base)) {
       out.push({ file: rel, route: '/' + [...segments, base.replace(/\.[^.]+$/, '')].join('/'), page });
     } else if (ROUTE_HANDLER.test(base) && DRAWS_IMAGE.test(fs.readFileSync(path.join(appDir, rel), 'utf8'))) {

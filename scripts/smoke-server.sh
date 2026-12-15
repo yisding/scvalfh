@@ -131,9 +131,10 @@ page() {
   local canonical; canonical=$(grep -oE '<link rel="canonical" href="[^"]*"' "$tmp/b" | sed -n '1s/.*href="//; 1s/"$//p' || true)
   [ "$canonical" = "$origin$want" ] || fail "$1" "canonical '$canonical', expected '$origin$want'"
 }
-# png PATH WIDTH HEIGHT [curl args...] — a prerendered image route answering with a real PNG of the declared size.
+# png PATH WIDTH HEIGHT [curl args...] — a prerendered image route answering with a real PNG of the declared size,
+# with the pages' cache rule unless png_cache says otherwise (empty: not checked).
 png() {
-  expect "$1" 200 image/png "$public" "${@:4}"
+  expect "$1" 200 image/png "${png_cache-$public}" "${@:4}"
   from_build "$1"
   local sig size
   sig=$(od -An -tx1 -N8 "$tmp/b" | tr -d ' \n')
@@ -434,13 +435,21 @@ png /icon-192 192 192
 png /icon-512 512 512
 png /opengraph-image 1200 630
 png /standings/opengraph-image 1200 630
-# The same images for a request vinext answers past its shared cache: a header it cannot verify, which anyone can
-# send. The Worker cannot draw an image (scripts/lib/worker-prerender-only.ts), so each must still be the build's
-# (patches/vinext@1.4.5.patch, server/app-route-handler-dispatch.js, for the force-static Route Handlers).
-for spec in '/icon 32 32' '/icon-192 192 192' '/icon-512 512 512' '/opengraph-image 1200 630'; do
-  # shellcheck disable=SC2086 # the spec is three words on purpose
-  png $spec -H 'X-Vinext-Interception-Context: /'
-done
+# The same images for a request vinext answers past its shared cache: an RSC request with an interception context it
+# cannot verify (server/app-rsc-handler.js reads the header only with `RSC: 1`), which anyone can send. vinext first
+# redirects it to the URL with its `_rsc` hash, then answers that privately. The Worker cannot draw an image
+# (scripts/lib/worker-prerender-only.ts), so each must still be the build's: /icon-192 and /icon-512, Route Handlers,
+# rely on patches/vinext@1.4.5.patch (server/app-route-handler-dispatch.js) for that. vinext's routing only.
+if [ "$target" != next ]; then
+  for spec in '/icon 32 32' '/icon-192 192 192' '/icon-512 512 512' '/opengraph-image 1200 630'; do
+    read -r img w h <<< "$spec"
+    bypass=(-H 'RSC: 1' -H 'X-Vinext-Interception-Context: /')
+    expect "$img" 307 '' '' "${bypass[@]}"
+    hashed=$(header location | sed -E 's#^https?://[^/]+##')
+    [[ "$hashed" == "$img?_rsc="* ]] || { fail "$img" "RSC redirect to '$hashed', expected $img?_rsc=…"; continue; }
+    png_cache='' png "$hashed" "$w" "$h" "${bypass[@]}"
+  done
+fi
 # One OG card per generateStaticParams family, for the page the sitemap lists first.
 for family in /game/ /scores/ /teams/ /standings/ /schedule/ /playoffs/; do
   path=$(grep -m1 "^$family" <<< "$paths" || true)

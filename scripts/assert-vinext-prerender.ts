@@ -59,7 +59,7 @@ import { SEEDS_BY_SPORT } from '../lib/schools/sport-seeds';
 import { HAS_CLUB_LEAGUE, LISTS_PLAYERS, SPORT_ID } from '../lib/sports/current';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { LABEL_SHAPE } from '../lib/ncva/club-season';
-import { otherSportsTeamsIn } from './lib/fold-by-sport';
+import { markedTeams, otherSportsTeamsIn } from './lib/fold-by-sport';
 import { imageRoutes, strippedProblems, unrenderedImageProblems } from './lib/worker-prerender-only';
 import { FIXED_PAGES, NOINDEX_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
 
@@ -267,7 +267,9 @@ function checkWorkerHoldsNoImageRenderer(): void {
 
 /**
  * Each sport's Worker carries its own sport's registry and league configs, not the other four sports'
- * (scripts/lib/fold-by-sport.ts): no other sport's team is named in the bundle.
+ * (scripts/lib/fold-by-sport.ts): no other sport's team is named in the bundle, as far as its si.com slug tells
+ * (volleyball's and the VAL's teams have none of their own; the size budgets, scripts/assert-budgets.ts, are the other
+ * guard).
  */
 function checkWorkerHoldsOwnRegistryOnly(): void {
   const bundle = '.cloudflare/output/v0/workers/default/bundle';
@@ -278,7 +280,7 @@ function checkWorkerHoldsOwnRegistryOnly(): void {
     .join('\n');
   const found = otherSportsTeamsIn(text, SPORT_ID, SEEDS_BY_SPORT);
   if (found.length) fail(`the Worker bundle holds ${found.length} other sports' registry teams: ${sample(found)}`);
-  else console.log(`worker bundle: no other sport's registry team (of ${Object.values(SEEDS_BY_SPORT).flat().length} seeds across sports)`);
+  else console.log(`worker bundle: none of the ${markedTeams(SPORT_ID, SEEDS_BY_SPORT).size} other sports' registry teams with an si.com slug of their own`);
 }
 
 /**

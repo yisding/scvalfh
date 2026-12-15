@@ -103,13 +103,20 @@ function bySportNames(program: Node, definesBySport: boolean): Set<string> {
  */
 export function foldBySport(code: string, sport: SportId, { definesBySport = false } = {}): string | null {
   if (!code.includes('bySport')) return null;
-  // `bySport<T>({…})` left in TypeScript parses as JavaScript comparisons, which this fold would not see as calls.
-  if (/\bbySport\s*<[^=]/.test(code)) throw new Error('fold-by-sport: the code still has TypeScript type arguments; run the fold after the types are stripped');
   const program = parseAst(code) as unknown as Node;
   const names = bySportNames(program, definesBySport);
   if (names.size === 0) return null;
   const edits: { start: number; end: number; text: string }[] = [];
   for (const node of walk(program)) {
+    // `bySport<T>({…})` left in TypeScript parses as the comparisons `(bySport < T) > ({…})`, which this fold would
+    // not see as a call.
+    if (node.type === 'BinaryExpression' && node.operator === '>') {
+      const left = node.left as Node;
+      const callee = left.type === 'BinaryExpression' && left.operator === '<' ? (left.left as Node) : null;
+      if (callee?.type === 'Identifier' && names.has(callee.name as string)) {
+        throw new Error('fold-by-sport: the code still has TypeScript type arguments; run the fold after the types are stripped');
+      }
+    }
     if (node.type !== 'CallExpression') continue;
     const callee = node.callee as Node;
     const args = node.arguments as Node[];
@@ -155,8 +162,9 @@ export function foldBySportPlugin(sport: SportId): Plugin {
  * The other sports' registry teams a Worker bundle's text names, one line per team: what the fold keeps out
  * (scripts/assert-vinext-prerender.ts --cloudflare). A team is found by its si.com team slug (`364703-homestead-mustangs`),
  * which is one sport's team, written whole as a string literal; the data files name it only inside longer strings (a
- * URL), so it marks the registry itself. A slug the build's own sport also has (volleyball shares some with soccer)
- * is the build's own. The VAL's registry has no si.com slugs and is not looked for.
+ * URL), so it marks the registry itself. A slug the build's own sport also has is the build's own, and one two other
+ * sports share is reported once. Only teams with a slug of their own can be found: every field hockey and basketball
+ * team, most of soccer's, none of volleyball's or the VAL's (`markedTeams` counts them).
  */
 export function otherSportsTeamsIn(
   text: string,
@@ -164,8 +172,22 @@ export function otherSportsTeamsIn(
   seedsBySport: Readonly<Record<SportId, ReadonlyArray<{ id: string; sbliveSlug?: string }>>>,
 ): string[] {
   const literals = new Set([...text.matchAll(/["'`]([0-9]+-[a-z0-9-]+)["'`]/g)].map((m) => m[1]));
+  const found = new Map<string, string>();
+  for (const [slug, line] of markedTeams(sport, seedsBySport)) if (literals.has(slug)) found.set(slug, line);
+  return [...found.values()];
+}
+
+/** The other sports' teams `otherSportsTeamsIn` can find in `sport`'s Worker, by si.com slug, each with its line. */
+export function markedTeams(
+  sport: SportId,
+  seedsBySport: Readonly<Record<SportId, ReadonlyArray<{ id: string; sbliveSlug?: string }>>>,
+): Map<string, string> {
   const own = new Set(seedsBySport[sport].map((s) => s.sbliveSlug));
-  return SPORT_IDS.filter((id) => id !== sport).flatMap((id) =>
-    seedsBySport[id].filter((s) => s.sbliveSlug && !own.has(s.sbliveSlug) && literals.has(s.sbliveSlug)).map((s) => `${id} ${s.id} (${s.sbliveSlug})`),
-  );
+  const marked = new Map<string, string>();
+  for (const id of SPORT_IDS.filter((other) => other !== sport)) {
+    for (const s of seedsBySport[id]) {
+      if (s.sbliveSlug && !own.has(s.sbliveSlug) && !marked.has(s.sbliveSlug)) marked.set(s.sbliveSlug, `${id} ${s.id} (${s.sbliveSlug})`);
+    }
+  }
+  return marked;
 }

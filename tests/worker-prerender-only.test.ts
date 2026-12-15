@@ -74,6 +74,17 @@ function assets(root: string, entries: Record<string, unknown>): string {
 }
 const IMAGE = { kind: 'route', headers: { 'content-type': 'image/png' } };
 
+/** The app the fixture's prerender drew (one icon) and that prerender's record of it, under `root`. */
+function prerendered(root: string, icon: { status: string; reason?: string } = { status: 'rendered' }): void {
+  mkdirSync(path.join(root, 'app'), { recursive: true });
+  writeFileSync(path.join(root, 'app', 'icon.tsx'), 'export default function Icon() {}');
+  mkdirSync(path.join(root, 'dist', 'server'), { recursive: true });
+  writeFileSync(
+    path.join(root, 'dist', 'server', 'vinext-prerender.json'),
+    JSON.stringify({ routes: [{ route: '/icon', ...icon }, { route: '/playoffs/[league]/opengraph-image', status: 'skipped', reason: 'empty-static-params' }] }),
+  );
+}
+
 describe('worker-prerender-only', () => {
   it('reads a chunk’s exports and every way it names a .wasm module', () => {
     expect(exportedNames(ENGINE)).toEqual(['ImageResponse']);
@@ -122,6 +133,7 @@ describe('worker-prerender-only', () => {
 
   it('runs after the cache adapter has packaged the prerender, and passes the rest of the adapter through', async () => {
     const { root, bundle, config } = fixture();
+    prerendered(root);
     const order: string[] = [];
     const adapter = {
       adapter: '/runtime.js',
@@ -144,6 +156,7 @@ describe('worker-prerender-only', () => {
 
   it('refuses, changing nothing, where the static cache holds no image or there is no Worker beside it', async () => {
     const { root, bundle, config } = fixture();
+    prerendered(root);
     const noImage = stripAfterPrerender({ output: { finalizePrerenderOutput: () => void assets(root, { b: { kind: 'html' } }) } });
     await expect(noImage.output.finalizePrerenderOutput({ root, clientOutDir: path.join(root, 'assets') })).rejects.toThrow(/lists no prerendered image/);
     expect(strippedProblems(bundle, config)).not.toEqual([]);
@@ -151,6 +164,26 @@ describe('worker-prerender-only', () => {
     dirs.push(elsewhere);
     const noWorker = stripAfterPrerender({ output: { finalizePrerenderOutput: () => void assets(elsewhere, { a: IMAGE }) } });
     await expect(noWorker.output.finalizePrerenderOutput({ root, clientOutDir: path.join(elsewhere, 'assets') })).rejects.toThrow(/no Worker Build Output/);
+  });
+
+  it('refuses, changing nothing, where the prerender failed an image', async () => {
+    const { root, bundle, config } = fixture();
+    prerendered(root, { status: 'skipped', reason: 'dynamic' });
+    const wrapped = stripAfterPrerender({ output: { finalizePrerenderOutput: () => void assets(root, { a: IMAGE }) } });
+    await expect(wrapped.output.finalizePrerenderOutput({ root, clientOutDir: path.join(root, 'assets') })).rejects.toThrow(
+      /1 image\(s\) were not prerendered.*\/icon \(skipped: dynamic\)/,
+    );
+    expect(strippedProblems(bundle, config)).not.toEqual([]);
+  });
+
+  it('refuses a Worker stripped already, before the adapter rewrites the static cache (deploy --skip-build)', async () => {
+    const { root, bundle, config } = fixture();
+    prerendered(root);
+    stripPrerenderOnly(bundle, config);
+    let packaged = false;
+    const wrapped = stripAfterPrerender({ output: { finalizePrerenderOutput: () => void (packaged = true) } });
+    await expect(wrapped.output.finalizePrerenderOutput({ root, clientOutDir: path.join(root, 'assets') })).rejects.toThrow(/already stripped/);
+    expect(packaged).toBe(false);
   });
 
   it('reports a missing worker.config.json', () => {
@@ -174,10 +207,12 @@ describe('every image the app draws is prerendered', () => {
     write('(site)/teams/[slug]/opengraph-image.tsx');
     write('icon-192/route.tsx', "import { monogramImage } from '../../components/metadata/monogram-image';");
     write('og/[id]/route.ts', "import { ImageResponse } from 'next/og';");
+    write('cards/[...path]/route.ts', "import { ImageResponse } from 'next/og';");
     write('api/route.ts', "export function GET() { return Response.json({}); }");
     write('teams/[slug]/page.tsx');
     expect(imageRoutes(app).map(({ route, page }) => [route, page])).toEqual([
       ['/teams/[slug]/opengraph-image', '/teams/:slug'],
+      ['/cards/:path+', '/cards/:path+'],
       ['/icon-192', '/icon-192'],
       ['/icon', '/'],
       ['/og/:id', '/og/:id'],

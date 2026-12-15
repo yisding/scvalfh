@@ -9,7 +9,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
-import { foldBySport, otherSportsTeamsIn } from '../scripts/lib/fold-by-sport';
+import { foldBySport, foldBySportPlugin, otherSportsTeamsIn } from '../scripts/lib/fold-by-sport';
 import { SPORT_IDS } from '../lib/sports/current';
 import { REPO as ROOT } from './helpers';
 import { sourceFiles } from './import-graph';
@@ -43,8 +43,11 @@ describe('foldBySport', () => {
     }
   });
 
-  it('refuses TypeScript, whose type arguments would hide a call', () => {
+  it('refuses TypeScript, whose type arguments would hide a call, but not a comment that shows one', () => {
     expect(() => foldBySport(`${IMPORT}x = bySport<number>(${ALL});`, 'soccer')).toThrow(/type arguments/);
+    expect(foldBySport(`${IMPORT}/** e.g. \`bySport<number>({ … })\` */\nx = bySport(${ALL});`, 'soccer')).toBe(
+      `${IMPORT}/** e.g. \`bySport<number>({ … })\` */\nx = (SOCCER);`,
+    );
   });
 
   it('folds a call nested in the chosen value', () => {
@@ -89,6 +92,39 @@ describe('foldBySport', () => {
     const text = 'x=`1-homestead-mustangs`;y="https://si.com/teams/2-homestead-mustangs/games";z=`3-shared`';
     expect(otherSportsTeamsIn(text, 'volleyball', seeds)).toEqual(['soccer a (1-homestead-mustangs)']);
     expect(otherSportsTeamsIn(text, 'soccer', seeds)).toEqual([]);
+    // A slug two other sports share is one team found, not two.
+    expect(otherSportsTeamsIn(text, 'basketball', seeds)).toEqual(['soccer a (1-homestead-mustangs)', 'soccer shared (3-shared)']);
+  });
+});
+
+describe('foldBySportPlugin', () => {
+  type Handler = (code: string, id: string) => { code: string; moduleSideEffects?: boolean } | null;
+  const plugin = (sport: Parameters<typeof foldBySportPlugin>[0]) => {
+    const p = foldBySportPlugin(sport);
+    (p.configResolved as (c: { root: string }) => void)({ root: ROOT });
+    return (p.transform as { handler: Handler }).handler;
+  };
+
+  it('refuses a sport that is not one', () => {
+    expect(() => foldBySportPlugin('hockey' as never)).toThrow(/unknown sport 'hockey'/);
+  });
+
+  it('folds lib/sports/current.ts’s own calls and an importer’s, by path under the root', () => {
+    const run = plugin('volleyball');
+    const own = run(`export function bySport(v) { return v[SPORT_ID]; }\nexport const X = bySport(${ALL});`, path.join(ROOT, 'lib/sports/current.ts'));
+    expect(own?.code).toContain('export const X = ({ a: 1 });');
+    expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(ROOT, 'lib/teams.ts'))?.code).toContain('x = ({ a: 1 });');
+    // Elsewhere, a module of that name is not lib/sports/current.ts.
+    expect(run(`export function bySport(v) { return v; }\nx = bySport(${ALL});`, path.join(ROOT, 'lib/other/current.ts'))).toBeNull();
+    expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(ROOT, 'node_modules/x/lib/teams.ts'))).toBeNull();
+    expect(run(`${IMPORT}x = bySport(${ALL});`, path.join(path.dirname(ROOT), 'elsewhere/lib/teams.ts'))).toBeNull();
+  });
+
+  it('declares the registry and league-config modules free of side effects, and nothing else', () => {
+    const run = plugin('soccer');
+    expect(run('export const A = 1;', path.join(ROOT, 'lib/registry/soccer/pal.ts'))?.moduleSideEffects).toBe(false);
+    expect(run('export const A = 1;', path.join(ROOT, 'lib/league-config/sections.ts'))?.moduleSideEffects).toBe(false);
+    expect(run('export const A = 1;', path.join(ROOT, 'lib/teams.ts'))).toBeNull();
   });
 });
 

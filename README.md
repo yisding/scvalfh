@@ -5748,11 +5748,14 @@ uploaded, so whatever only the prerender needs ships too unless the build takes 
   @vercel/og's `index.edge.js` chunk, an `ImageResponse` that throws if it is ever constructed. It also deletes
   that chunk's 56 WebAssembly modules (resvg, harfbuzz, yoga) and their lines in `worker.config.json`, about
   950 KB of gzip in every sport's Worker. The build fails instead if the chunk cannot be found by its source, is
-  imported statically, exports anything else, or shares a `.wasm` with another module, or if the static cache holds
-  no image. `pnpm assert:vinext --cloudflare` checks the result: every image file and image Route Handler under
+  imported statically, exports anything else, or shares a `.wasm` with another module; if the static cache holds
+  no image; if the prerender's record (`dist/server/vinext-prerender.json`) shows any image that did not render
+  (vinext keeps building past one, and the Worker drew it on request before); or if the Worker was stripped already
+  (`--skip-build`, below). `pnpm assert:vinext --cloudflare` checks the result: every image file and image Route Handler under
   `app/` drawn by the prerender, every staged image listed in the static cache, the stub, and no `.wasm` in the
   bundle. A force-static Route Handler is always answered from the cache, whatever the request's headers (see "The
-  vinext patch"), so `/icon-192` and `/icon-512` never reach the stub.
+  vinext patch"), so `/icon-192` and `/icon-512` never reach the stub. An image the static cache cannot be read for
+  (Static Assets failing for that request) is a 500 now, where it used to be drawn.
 - **One sport's registry and leagues** (`scripts/lib/fold-by-sport.ts`). `bySport({ … })` is folded at build
   time to the build's own value, as the `process.env.SCVAL_SPORT === …` chains already did for the data files. So
   `lib/teams.ts`, `lib/leagues.ts` and the other choices among sports no longer bundle every sport's registry and
@@ -5778,8 +5781,9 @@ prerenders, then runs `cf deploy --prebuilt --mode cloudflare`, which uploads th
 Static Assets (several hundred files) and promotes the new version. `--dry-run` validates the
 setup without building or uploading, by existence and text checks only: `cloudflare.config.ts`
 is there, `cf` and the plugin are installed, and `vite.config.ts` imports and calls
-`cloudflare()` (the config is first parsed by the build); `--skip-build` uploads the existing
-`.cloudflare/output/`. Always deploy through `pnpm deploy:cloudflare` (or pass
+`cloudflare()` (the config is first parsed by the build). `--skip-build` does not work here: it skips the Vite
+build but prerenders again, against the built Worker, whose next/og is already the stub, so it would package a
+static cache with no image, and the build stops it before the cache is touched (see "What the Worker ships"). Always deploy through `pnpm deploy:cloudflare` (or pass
 `--env cloudflare`): a bare `vinext-cloudflare deploy` builds in mode `production`, where
 `vite.config.ts` leaves `cloudflare()` out, and the patched vinext refuses that build rather than
 let `cf deploy` upload a stale `.cloudflare/output/` (see "The vinext patch").
