@@ -29,6 +29,7 @@ import { SCVAL_BASKETBALL_SEEDS } from '../registry/basketball/scval';
 import { WBAL_BASKETBALL_SEEDS } from '../registry/basketball/wbal';
 import { WCAL_BASKETBALL_SEEDS } from '../registry/basketball/wcal';
 import { BVAL_SOCCER_SEEDS } from '../registry/soccer/bval';
+import { CCS_INDEPENDENTS_SOCCER_SEEDS } from '../registry/soccer/independents';
 import { PAL_SOCCER_SEEDS } from '../registry/soccer/pal';
 import { PCAL_SOCCER_SEEDS } from '../registry/soccer/pcal';
 import { AAA_SOCCER_SEEDS } from '../registry/soccer/aaa';
@@ -69,10 +70,11 @@ export const SEEDS_BY_SPORT: Readonly<Record<SportId, readonly Seed[]>> = {
   ],
   // Every league of each winter build (the PAL, the SCCAL, the PCAL and the PSAL since 2026-11-25 here, and the
   // WCAL and the WBAL in basketball; the AAA, and in basketball the CCS independents, since 2026-12-07; all of them in
-  // volleyball since 2026-12-13), so a field hockey PCAL school links its soccer, basketball and volleyball pages.
+  // volleyball since 2026-12-13; soccer's CCS independents since 2026-12-15), so a field hockey PCAL school links its
+  // soccer, basketball and volleyball pages.
   soccer: [
     ...SCVAL_SOCCER_SEEDS, ...BVAL_SOCCER_SEEDS, ...WCAL_SOCCER_SEEDS, ...WBAL_SOCCER_SEEDS, ...PAL_SOCCER_SEEDS,
-    ...SCCAL_SOCCER_SEEDS, ...PCAL_SOCCER_SEEDS, ...PSAL_SOCCER_SEEDS, ...AAA_SOCCER_SEEDS,
+    ...SCCAL_SOCCER_SEEDS, ...PCAL_SOCCER_SEEDS, ...PSAL_SOCCER_SEEDS, ...AAA_SOCCER_SEEDS, ...CCS_INDEPENDENTS_SOCCER_SEEDS,
   ],
   basketball: [
     ...SCVAL_BASKETBALL_SEEDS, ...BVAL_BASKETBALL_SEEDS, ...WCAL_BASKETBALL_SEEDS, ...WBAL_BASKETBALL_SEEDS,

@@ -13,15 +13,16 @@ note, `SITE_SCOPE_NOTE` in `components/layout/site.ts`). A static Next.js site r
 snapshot, refreshed twice a day in season by a scheduled GitHub Actions job. The same source also
 builds and serves on vinext (Vite), on Node and as a Cloudflare Worker; see "Deploy notes".
 
-**Girls soccer (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; and the San Francisco Section's AAA, 2026-27).** The same code builds
+**Girls soccer (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; two CCS independents; and the San Francisco Section's AAA, 2026-27).** The same code builds
 a second site, NorCal High School Girls Soccer, when `SCVAL_SPORT=soccer` is set: the SCVAL's 15 girls soccer teams (De
 Anza 7, El Camino 8), the BVAL's 26 (Mt. Hamilton 8, Santa Teresa 8, West Valley 10), the WCAL's 6, the WBAL's 13
 (Foothill 7, Skyline 6), the PAL's 16 (Bay 7, Ocean 9), the SCCAL's 6, the PCAL's 27 (Gabilan 7, Mission 7, Cypress 6,
-Santa Lucia 7), the PSAL's 14 (Bay 7, Central 7) and the AAA's 13 (Division I 6, Division II 7), 136 teams, winter
-2026-27, from the data under `data/soccer/`. The
+Santa Lucia 7), the PSAL's 14 (Bay 7, Central 7), the AAA's 13 (Division I 6, Division II 7) and two CCS independents,
+Oakwood and Luis Valdez Leadership Academy, 138 teams, winter 2026-27, from the data under `data/soccer/`. The
 WCAL and the WBAL were added on 2026-11-14 (see "WCAL and WBAL in the soccer build"), the PAL and the SCCAL on
 2026-11-21 (see "PAL and SCCAL in the winter builds"), the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the
-winter builds"), the AAA on 2026-12-07 (see "AAA and CCS independents in the winter builds"). It has the recruiting
+winter builds"), the AAA on 2026-12-07 (see "AAA and CCS independents in the winter builds"), the two independents on
+2026-12-15 (see "CCS independents in the soccer build"). It has the recruiting
 pages too (/clubs, /commits, /recruiting), from research
 of 2026-11-21. See "Girls soccer" and "Girls soccer and boys basketball: recruiting" under "Local development" and
 docs/MULTI-SPORT.md.
@@ -4489,7 +4490,8 @@ its aliases never collide with San Jose's Lincoln.
   - no MaxPreps table and no postseason, since the CCS's document names no playoff route for an associate member;
   - not counted as a league.
 
-  None has girls soccer, so the soccer build has no such group.
+  None has girls soccer. The soccer build's own CCS independents, two league schools with no girls soccer league,
+  came later (see "CCS independents in the soccer build").
 - **si.com**: every new team's si.com team id and JV page (`lib/jv/jv-teams.ts`) were read 2026-12-07 through
   si.com's team search by name and city.
   - si.com has no team for Calvary Christian Academy or Chesterton Academy (`noSblive` in `tests/sblive-winter.ts`).
@@ -4506,6 +4508,31 @@ its aliases never collide with San Jose's Lincoln.
   - Its one boys basketball "JV" table repeats varsity records row for row, so no JV table is kept.
   - The CCS independents' 2025-26 card is unavailable: MaxPreps listed seven of them as "Freelance" and Chesterton
     in no league (`ccsIndependentsNoTable` in `scripts/build-history.ts`).
+
+### CCS independents in the soccer build
+
+The soccer build covers two CCS schools whose leagues field no girls soccer team for them, Oakwood (Morgan Hill) and
+Luis Valdez Leadership Academy (San Jose), as the CCS independents (owner request, 2026-12-15), a group like the
+basketball and volleyball builds'. The soccer registry now holds 138 teams. Between them they played 13 games against
+the build's teams by Dec 15 (Oakwood 5, Luis Valdez 8), which the Elo fit left out while they were outside the
+registry, and they meet each other twice (Nov 30, Dec 2).
+
+- **Why independents** (`lib/league-config/soccer/independents.ts`, `lib/registry/soccer/independents.ts`): Oakwood
+  is a PCAL school (Gabilan in basketball, Santa Lucia in volleyball) and Luis Valdez a PSAL school (South in
+  volleyball). But the girls soccer page of the CCS's 2026-27 League Placement places neither in any league, and
+  neither is on its league's girls soccer schedule. MaxPreps puts Luis Valdez in no league. It still lists Oakwood in
+  its "PCAL - Santa Lucia" table and marks Oakwood's games with Marina (Dec 7) and Anzar (Dec 10) as league games, but
+  the PCAL's schedule has neither, so they count for no table here. The PCAL's `maxprepsExtraRows` entry for Oakwood
+  stays.
+- **The table** counts every game between the two inside the CCS's league season (Nov 23 to Feb 17), ordered by this
+  site's 3-1-0 points, as the LA independents' is. No MaxPreps table, no postseason, not counted as a league.
+- **si.com**: Oakwood's girls soccer team is 360109 and Luis Valdez's 487615, read 2026-12-15 through si.com's team
+  search by name and city. Oakwood has no si.com JV team; Luis Valdez's is 624881. si.com also has the Oakwood Owls of
+  North Hollywood, so Oakwood joins soccer's statewide namesakes, as it is in basketball. Luis Valdez's school record
+  gained its si.com school id (39446).
+- **Hudl**: not searched for the two.
+- **Last season**: the card is unavailable. MaxPreps listed Luis Valdez in no league in 2025-26, and Oakwood in its
+  PCAL Santa Lucia table with one game (`ccsIndependentsNoTable` in `scripts/build-history.ts`).
 
 ### WCAL and WBAL in the soccer build
 

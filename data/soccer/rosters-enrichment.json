@@ -4387,6 +4387,24 @@
       "players": [],
       "slug": "sf-international",
       "sources": []
+    },
+    {
+      "slug": "luis-valdez",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-15 as one of the two CCS independents (README, “CCS independents in the soccer build”). Not swept for recruiting pages, clubs or commitments, and no school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
+      ]
+    },
+    {
+      "slug": "oakwood",
+      "sources": [],
+      "players": [],
+      "coaches": [],
+      "notes": [
+        "Added 2026-12-15 as one of the two CCS independents (README, “CCS independents in the soccer build”). Not swept for recruiting pages, clubs or commitments, and no school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
+      ]
     }
   ]
 }
