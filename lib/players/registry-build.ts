@@ -449,7 +449,7 @@ interface Row extends Sighting {
   gone?: boolean;
 }
 
-const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster']);
+const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /** What a build may say beside the file it returns. */
 export interface BuildOptions {

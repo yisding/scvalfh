@@ -1224,6 +1224,35 @@ describe('the sources as sightings', () => {
     expect(read([rosterRow({})]).map((s) => s.observations[0].src)).toEqual(['maxpreps-roster', 'school-roster', 'school-roster']);
   });
 
+  it("a school's own freshman list is a sighting per name at the freshman level, for each squad", () => {
+    const squad = (name: string, squadName: string) => ({
+      slug: 'alpha',
+      pageUrl: null,
+      season: '2026-27',
+      checkedOn: '2026-12-15',
+      squad: squadName,
+      players: [{ name, jersey: '3', grade: 9, position: null, height: null, captain: false }],
+    });
+    const { sightings, skipped } = currentSeasonSightings(
+      {
+        sport: 'basketball',
+        rosters: { season: '26-27', teams: [{ slug: 'alpha', players: [] }] },
+        jvRosters: null,
+        enrichment: null,
+        playerStats: null,
+        jvSchoolSites: null,
+        freshmanSchoolSites: { teams: [squad('Ann Lee', 'Freshman A'), squad('Bo Kim', 'Freshman B'), { ...squad('Cy Park', 'Freshman A'), season: '2025-26' }] },
+      },
+      NO_IDENTITY,
+    );
+    expect(sightings.map((s) => [s.level, s.nameKeys, s.observations])).toEqual([
+      ['freshman', ['annlee'], [{ src: 'school-freshman-roster', name: 'Ann Lee', jersey: '3', grade: 9 }]],
+      ['freshman', ['bokim'], [{ src: 'school-freshman-roster', name: 'Bo Kim', jersey: '3', grade: 9 }]],
+    ]);
+    expect(skipped).toEqual(['basketball freshman-rosters-school-sites alpha is for 2025-26, the rosters for 26-27: left out']);
+    expect(build(sightings).players.map((p) => p.stints.map((s) => s.level).join())).toEqual(['freshman', 'freshman']);
+  });
+
   it('a row a person has split from its career is known by its name', () => {
     const { sightings } = currentSeasonSightings(
       {

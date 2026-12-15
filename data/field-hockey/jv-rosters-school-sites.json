@@ -1,11 +1,12 @@
 {
-  "builtBy": "Read on 2026-11-06 from each school’s own athletics site or the page it links as its roster (readUrl), transformed by a script and checked against the page by hand: one entry per school whose site publishes a current-season JV field hockey roster.",
-  "capturedAt": "2026-11-06",
+  "builtBy": "Read on 2026-11-06 from each school’s own athletics site or the page it links as its roster (readUrl), and on 2026-12-15 Mitty’s from the owner’s screenshots of its athletics app, transformed by a script and checked against the page by hand: one entry per school whose site publishes a current-season JV field hockey roster.",
+  "capturedAt": "2026-12-15",
   "notes": [
     "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
-    "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
+    "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
+    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address, as Cupertino basketball’s does not: mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody. Transcribed as the app prints it (number, name, position and grade; 24 players, numbers 1 to 26 with 5 and 20 unused)."
   ],
   "teams": [
     {
@@ -4143,6 +4144,208 @@
       "season": "2026-27",
       "seasonEvidence": "The JV roster page has “2026-27” selected in its season picker.",
       "slug": "glendora"
+    },
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Gia Varney",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": "2",
+          "name": "Annabella Billante",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Emma Withrow",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Jade Hammond",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "name": "Katherine Colburn",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "7",
+          "name": "Cataleya Rocha Ortiz",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "8",
+          "name": "Eliza Boozer",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "9",
+          "name": "Caelyn Boughton",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "name": "Daniella Haddad",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "11",
+          "name": "Hadley Brewer",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Elise Tersigni",
+          "position": "GK"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "name": "Aadhya Pradeep",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Alexa Perez Herrera",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Genevieve Margherone-Everett",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "16",
+          "name": "Kate Skarbek",
+          "position": "D,M"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Bella Kennedy",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "18",
+          "name": "Annie Machado",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "name": "Amen Miseker",
+          "position": "D"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
+          "name": "Jordyn Faylor",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "name": "Penelope Pulles",
+          "position": "F, M"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "name": "Giuliana Tonelli",
+          "position": "F"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "name": "Ashley Shaughnessy",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "name": "Charlotte Macall",
+          "position": "M"
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "26",
+          "name": "Sophia Vivas",
+          "position": "D"
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Womens Junior Varsity Field Hockey” roster in the Archbishop Mitty Athletics app, which mitty.com/athletics/field-hockey names as where rosters are (no web page carries the list); Penelope Pulles, on Mitty’s 2025-26 JV roster in grade 9, is listed in grade 10.",
+      "slug": "mitty"
     }
   ]
 }

@@ -1,0 +1,225 @@
+{
+  "builtBy": "Transcribed by hand from a school’s own freshman boys basketball lists: one entry per school squad that a school publishes for the build’s season. Mitty’s two (2026-12-15) are the first.",
+  "capturedAt": "2026-12-15",
+  "notes": [
+    "A school’s own freshman list, in the shape of jv-rosters-school-sites.json with the squad’s own name where a school fields two (lib/jv/jv-site-rosters-schema.ts), and read the same way (lib/players/school-lists.ts): `pnpm build-players` files each listed player under the freshman level in data/players.json. No page shows a freshman squad yet (lib/players/team-rosters-build.ts leaves freshman stints out).",
+    "Mitty (2026-12-15): the owner’s screenshots of the school’s athletics app, which lists two freshman teams, “Mens Freshman A Basketball” (13 players) and “Mens Freshman B Basketball” (11, the whole list, the owner confirmed), so readUrl and pageUrl are null. Transcribed as the app prints it: number, name and class (every player FR, grade 9); the app gives no positions.",
+    "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read."
+  ],
+  "teams": [
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "0",
+          "name": "Krish Swami",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "1",
+          "name": "Sean Solda",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Will Ludlow",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Isaiah Sandifer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "Gio Morantes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Timmy Kennedy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Mateo Arriaga",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "11",
+          "name": "Grayson Fallis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Paxton Magto",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "name": "Adit Gupta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Jax Frederick",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "name": "Matthew Ho",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "55",
+          "name": "Mateo Solorio",
+          "position": null
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Mens Freshman A Basketball” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); the app lists the school’s current teams, and its JV list of the same day names two players on MaxPreps’ 2026-27 Mitty varsity roster.",
+      "slug": "mitty",
+      "squad": "Freshman A"
+    },
+    {
+      "checkedOn": "2026-12-15",
+      "pageUrl": null,
+      "players": [
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "name": "Aarav Visakan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "4",
+          "name": "David Varnava",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "5",
+          "name": "Ankit Kotla",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "12",
+          "name": "Clarence Tan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "14",
+          "name": "Kevin Dikes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "name": "Rahm Gangaswamy",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "name": "Gabriel Sotelo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "30",
+          "name": "Siddharth Mahesh",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "name": "Massimo Zinsman",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "34",
+          "name": "Jayden Rowden",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "35",
+          "name": "Jacob Murguia",
+          "position": null
+        }
+      ],
+      "readUrl": null,
+      "season": "2026-27",
+      "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Mens Freshman B Basketball” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); the app lists the school’s current teams, and its JV list of the same day names two players on MaxPreps’ 2026-27 Mitty varsity roster.",
+      "slug": "mitty",
+      "squad": "Freshman B"
+    }
+  ]
+}

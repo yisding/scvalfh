@@ -27325,12 +27325,12 @@
       "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list; her NCSA profile, which names her school, lists the club in its dated Club Information; her SportsRecruits volleyball profile, which names her school, lists the club in its script-drawn CLUB/TEAMS block. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
     },
     {
-      "playerId": "pb94b27c0c4",
-      "name": "Addy Moeller",
+      "playerId": "p18ae54eba3",
+      "name": "Addison Moeller",
       "club": "red-rock-volleyball",
       "clubTeam": "Red Rock Girls RWC 17-1",
-      "status": "unknown",
-      "asOf": "2025",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -27340,9 +27340,25 @@
           "statedSchool": "Menlo-Atherton High School",
           "statedClassYear": 2027,
           "sourceDate": "2025"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/245931/roster",
+          "kind": "league-roster",
+          "quote": "Red Rock 17 Salomon - Redwood City (17s) | Moeller, Addison",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/20233977",
+          "kind": "hudl",
+          "quote": "Girls Freshman Volleyball, Menlo-Atherton High School (2023); class of 2027",
+          "statedSchool": "Menlo-Atherton High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. Joined on 2026-12-15 with the tie filed under her other record (Addison Moeller): Red Rock's 2025-26 league roster lists her on Red Rock 17 Salomon - Redwood City (17s), so the tie is current as of 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "pdfd00e49b3",
@@ -27677,12 +27693,12 @@
       "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; the page gives the club season, so the status is past."
     },
     {
-      "playerId": "pe089c3a6cf",
-      "name": "Gabby Lowe",
+      "playerId": "p35d59a79b5",
+      "name": "Gabriella Lowe",
       "club": "norstar-volleyball",
       "clubTeam": "NorStar 15-1",
-      "status": "unknown",
-      "asOf": "2025",
+      "status": "current",
+      "asOf": "2025-26",
       "confidence": "high",
       "sources": [
         {
@@ -27692,9 +27708,17 @@
           "statedSchool": "Menlo-Atherton High School",
           "statedClassYear": 2028,
           "sourceDate": "2025"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/247791/roster",
+          "kind": "league-roster",
+          "quote": "NorStar 15-1 (15s) | Lowe, Gabriella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown."
+      "basis": "Found by the 2026-12-13 sweep of the 100 volleyball teams added that day: her Hudl profile, on the school's own volleyball team, lists this club team in its team list. Each page was read twice and the entries agree; no source gives a 2026 club season, so the status is unknown. Joined on 2026-12-15 with the tie filed under her other record (Gabriella Lowe): NorStar's 2025-26 league roster lists her on NorStar 15-1 (15s), so the tie is current as of 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "p1f2b0da58d",
@@ -36984,7 +37008,7 @@
     },
     {
       "playerId": "p16a84c5c09",
-      "name": "Ysabela Rius",
+      "name": "Ysabella Rius",
       "club": "imua-volleyball-club",
       "clubTeam": "IMUA 14 National Sina",
       "status": "current",
@@ -36997,7 +37021,8 @@
           "quote": "IMUA 14 National Sina (14s) | Rius, Ysabela",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": "2025-26"
+          "sourceDate": "2025-26",
+          "rosterName": "Ysabela Rius"
         },
         {
           "url": "https://tm2sign.com/api/public/scheduler-teams/273749/roster",
@@ -37005,10 +37030,11 @@
           "quote": "IMUA 16 National Veronica (16s) | Rius, Ysabela",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": "2026-27"
+          "sourceDate": "2026-27",
+          "rosterName": "Ysabela Rius"
         }
       ],
-      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): IMUA 14 National Sina (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The club's league roster lists her too (2026-27 IMUA 16 National Veronica): Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Veronica (16s) lists a player of this name; its age group's own classes (2028 and 2029) are older than hers: her class of 2030 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day."
+      "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-13 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), in the sweep of the 100 teams added that day: 2026 NCVA Girls Power League (the 2025-26 club season): IMUA 14 National Sina (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. The club's league roster lists her too (2026-27 IMUA 16 National Veronica): Found 2026-12-14 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json): 2027 NCVA Girls Power League (the 2026-27 club season): IMUA 16 National Veronica (16s) lists a player of this name; its age group's own classes (2028 and 2029) are older than hers: her class of 2030 is one class younger, a player who played up on it, which the age group admits (up to two classes younger; the owner's decision of 2026-12-14, after Washington's Samira Zamora Espinoza, the class of 2028 on SF Tremors' 2025-26 17s). No other tracked school has a player of the name and no other club's roster that season lists one (rules 3 and 4). Re-read on the live roster the same day. The league roster writes her name \"Ysabela Rius\", as Stevenson's JV list does; her varsity listing writes \"Ysabella\" (the two joined on 2026-12-15)."
     },
     {
       "playerId": "pcfae8e065f",
@@ -39468,34 +39494,6 @@
       "basis": "Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26): Lynbrook's lists her (2023-24 JV (So.), 2024-25 varsity (Jr.), 2025-26 varsity (Sr.); MaxPreps career k0gi5299ojoqa, hers in the registry), so her class is 2026, and Panda Volleyball Club's league roster lists a player of her name (2025-26 Panda 18-1 (18s)), a class its age group admits (two younger at most, for a player playing up). No other tracked school has a player of the name, on its lists this season or on the past rosters read (rules 3 and 4). The comparison of league rosters reads only this season's lists, which do not name her (owner's request of 2026-12-14, after Mitty's Mia Porcella). Both pages re-read the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
-      "playerId": "p18ae54eba3",
-      "name": "Addison Moeller",
-      "club": "red-rock-volleyball",
-      "clubTeam": "Red Rock 17 Salomon - Redwood City",
-      "status": "current",
-      "asOf": "2025-26",
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://tm2sign.com/api/public/scheduler-teams/245931/roster",
-          "kind": "league-roster",
-          "quote": "Red Rock 17 Salomon - Redwood City (17s) | Moeller, Addison",
-          "statedSchool": null,
-          "statedClassYear": null,
-          "sourceDate": "2025-26"
-        },
-        {
-          "url": "https://www.hudl.com/profile/20233977",
-          "kind": "hudl",
-          "quote": "Girls Freshman Volleyball, Menlo-Atherton High School (2023); class of 2027",
-          "statedSchool": "Menlo-Atherton High School",
-          "statedClassYear": 2027,
-          "sourceDate": null
-        }
-      ],
-      "basis": "Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26): Menlo-Atherton's lists her (2023-24 freshman (Fr.), 2024-25 JV (So.), 2025-26 varsity (Jr.); MaxPreps career nmk235us475ff, hers in the registry), so her class is 2027, and Red Rock Volleyball Club's league roster lists a player of her name (2025-26 Red Rock 17 Salomon - Redwood City (17s)), a class its age group admits (two younger at most, for a player playing up). No other tracked school has a player of the name, on its lists this season or on the past rosters read (rules 3 and 4). The comparison of league rosters reads only this season's lists, which do not name her (owner's request of 2026-12-14, after Mitty's Mia Porcella). Both pages re-read the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie). Her own pages, filed under that row's club person by the 2026-12-14 club round before this tie made the row hers, name Menlo-Atherton High School and the class of 2027, as her school's list does; they are kept here as sources."
-    },
-    {
       "playerId": "p2095015656",
       "name": "Chelsea Li",
       "club": "vision-volleyball-club",
@@ -40395,26 +40393,6 @@
         }
       ],
       "basis": "Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26): Sacred Heart Cathedral's lists her (2024-25 varsity (Jr.), 2025-26 varsity (Sr.); MaxPreps career ooka6jt0g3o77, hers in the registry), so her class is 2026, and SF Elite Volleyball Club's league roster lists a player of her name (2025-26 SF Elite 18 Gold (18s)), a class its age group admits (two younger at most, for a player playing up). No other tracked school has a player of the name, on its lists this season or on the past rosters read (rules 3 and 4). The comparison of league rosters reads only this season's lists, which do not name her (owner's request of 2026-12-14, after Mitty's Mia Porcella). Both pages re-read the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
-    },
-    {
-      "playerId": "p35d59a79b5",
-      "name": "Gabriella Lowe",
-      "club": "norstar-volleyball",
-      "clubTeam": "NorStar 15-1",
-      "status": "current",
-      "asOf": "2025-26",
-      "confidence": "medium",
-      "sources": [
-        {
-          "url": "https://tm2sign.com/api/public/scheduler-teams/247791/roster",
-          "kind": "league-roster",
-          "quote": "NorStar 15-1 (15s) | Lowe, Gabriella",
-          "statedSchool": null,
-          "statedClassYear": null,
-          "sourceDate": "2025-26"
-        }
-      ],
-      "basis": "Found 2026-12-14 by reading the past MaxPreps volleyball rosters of the schools this site covers (freshman, JV and varsity, 2023-24 to 2025-26): Menlo-Atherton's lists her (2024-25 JV (Fr.), 2025-26 varsity (So.); MaxPreps career m9i7ko2avei55, hers in the registry), so her class is 2028, and NorStar Volleyball's league roster lists a player of her name (2025-26 NorStar 15-1 (15s)), a class its age group admits (two younger at most, for a player playing up). No other tracked school has a player of the name, on its lists this season or on the past rosters read (rules 3 and 4). The comparison of league rosters reads only this season's lists, which do not name her (owner's request of 2026-12-14, after Mitty's Mia Porcella). Both pages re-read the same day. A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     },
     {
       "playerId": "p83ba11424e",

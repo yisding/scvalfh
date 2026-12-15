@@ -1,7 +1,8 @@
 /**
  * A school's own list of a squad, in one shape whichever file holds it (lib/players/school-lists.ts): the varsity
  * lists of data/<sport>/rosters-enrichment.json (`otherRosters` `listed`) and the JV lists of
- * data/<sport>/jv-rosters-school-sites.json, read alike and held to the same rule.
+ * data/<sport>/jv-rosters-school-sites.json and the freshman lists of freshman-rosters-school-sites.json, read alike
+ * and held to the same rule.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -9,7 +10,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList } from '../lib/players/school-lists';
+import { FreshmanSchoolListInput, JvSchoolListInput, VarsitySchoolListInput, freshmanSchoolList, jvSchoolList, varsitySchoolList } from '../lib/players/school-lists';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
 import { publishedRosters, REPO } from './helpers';
 
@@ -73,6 +74,21 @@ describe('one shape for a school list', () => {
     expect(varsityTwo.rows.map((r) => r.identifies)).toEqual([false, false]);
   });
 
+  it('a freshman list reads as a JV list does, at the freshman level, whichever squad it is of', () => {
+    const entry = {
+      slug: 'mitty',
+      pageUrl: null,
+      season: '2026-27',
+      checkedOn: '2026-12-15',
+      squad: 'Freshman B',
+      players: [{ name: 'Ann Lee', jersey: '1', grade: 9, position: null, height: null, captain: false }],
+    };
+    const freshman = freshmanSchoolList(FreshmanSchoolListInput.parse(entry));
+    expect(freshman).toMatchObject({ team: 'mitty', level: 'freshman', url: null, checkedOn: '2026-12-15', season: '2026-27' });
+    expect(freshman.rows).toEqual(jvSchoolList(JvSchoolListInput.parse(entry)).rows);
+    expect(FreshmanSchoolListInput.safeParse({ ...entry, squad: undefined }).success).toBe(false);
+  });
+
   it('keeps only a height written as feet and inches', () => {
     const list = varsitySchoolList('mitty', { status: 'listed', players: [{ firstName: 'Ann', lastName: 'Lee', position: null, height: '168 cm' }] })!;
     expect(list.rows[0].height).toBeNull();
@@ -103,6 +119,32 @@ describe('the committed lists, read through the one shape', () => {
         const squad = published.get(list.team)![list.level];
         const named = squad.lists.find((l) => l.source === 'school');
         expect(named, where).toMatchObject({ source: 'school', url: list.url, readAt: list.checkedOn });
+      }
+    });
+  }
+});
+
+describe('the committed freshman lists', () => {
+  const read = (rel: string): unknown => (existsSync(path.join(REPO, rel)) ? JSON.parse(readFileSync(path.join(REPO, rel), 'utf8')) : null);
+  const registry = read('data/players.json') as {
+    players: Array<{ id: string; stints: Array<{ sport: string; team: string; season: string; level: string; observations: Array<{ src: string; name?: string }> }> }>;
+  };
+
+  for (const sport of SPORT_IDS.filter((s) => SPORT_LISTS_PLAYERS[s])) {
+    it(`${sport}: every freshman list's players are freshman stints in the registry, read from the list`, () => {
+      const file = read(`data/${sport}/freshman-rosters-school-sites.json`) as { teams: unknown[] } | null;
+      for (const entry of file?.teams ?? []) {
+        const list = freshmanSchoolList(FreshmanSchoolListInput.parse(entry));
+        expect(list.rows.length, list.team).toBeGreaterThan(0);
+        for (const row of list.rows.filter((r) => r.identifies)) {
+          const stint = registry.players
+            .flatMap((p) => p.stints)
+            .find(
+              (s) =>
+                s.sport === sport && s.team === list.team && s.level === 'freshman' && s.observations.some((o) => o.src === 'school-freshman-roster' && o.name === row.name),
+            );
+          expect(stint, `${sport} ${list.team} ${row.name}`).toBeDefined();
+        }
       }
     });
   }

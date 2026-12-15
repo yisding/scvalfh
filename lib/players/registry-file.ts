@@ -28,6 +28,7 @@ import {
 import {
   EnrichmentInput,
   HistoryInput,
+  FreshmanSchoolSitesInput,
   JvSchoolSitesInput,
   PlayerStatsInput,
   PriorPlayersInput,
@@ -102,7 +103,7 @@ export function readPlayerIdentity(root: string): PlayerIdentity {
 }
 
 /** The sources only a season's live files carry: a past season that has them was seen live. */
-const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'enrichment', 'school-roster', 'school-jv-roster']);
+const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'enrichment', 'school-roster', 'school-jv-roster', 'school-freshman-roster']);
 
 /**
  * Everything the build needs, read from the repository at `root`: each sport's current files in
@@ -135,6 +136,7 @@ export function readBuildInput(root: string, builtBy: string, overrides: FileOve
           enrichment: readJson(root, `${dir}/rosters-enrichment.json`, EnrichmentInput, overrides),
           playerStats: readJson(root, `${dir}/player-stats.json`, PlayerStatsInput),
           jvSchoolSites: readJson(root, `${dir}/jv-rosters-school-sites.json`, JvSchoolSitesInput, overrides),
+          freshmanSchoolSites: readJson(root, `${dir}/freshman-rosters-school-sites.json`, FreshmanSchoolSitesInput, overrides),
         },
         identity,
         people,
