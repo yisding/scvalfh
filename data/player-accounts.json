@@ -687,6 +687,44 @@
       ]
     },
     {
+      "playerId": "p015dace41f",
+      "name": "Jocelyn Olivera",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178743",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31512784",
+          "sports": [
+            "soccer",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - King City Mustangs (Volleyball, 2026 - Present); King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "p0169f1f51a",
       "name": "Lauren Dener",
       "accounts": [
@@ -5287,6 +5325,27 @@
           ],
           "classOf": 2027,
           "note": "NCSA page (Madison Dolter '27) names Bonita High School, La Verne, CA, Field Hockey (defender); class 2027 is in the accepted range because the roster row has no grade."
+        }
+      ]
+    },
+    {
+      "playerId": "p090e30da9e",
+      "name": "Janai Chavez-Zavala",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33396709",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -14851,6 +14910,21 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19010771",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school). Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Red Rock Volleyball - Red Rock 14-2 Nicki (Volleyball, 2022 - 2023); graduationYear: None”)."
         }
       ]
     },
@@ -15800,6 +15874,27 @@
           ],
           "classOf": 2027,
           "note": "NCSA field hockey page headed 'MOLLISON BODEN '27 RECRUITING PROFILE', Escondido High School, Escondido, CA; class year agrees with the roster."
+        }
+      ]
+    },
+    {
+      "playerId": "p1a42e051dd",
+      "name": "Kai Tsukamaki",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/16930014",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Cruz High School - Girls Varsity Soccer (Soccer, 2026 - Present); San Lorenzo Valley High School - Womens Varsity Soccer (Soccer, 2025 - Present); Santa Cruz High School - Boys' Varsity Football (Football, 2022); Santa Cruz High School - Boys' JV ”)."
         }
       ]
     },
@@ -18926,6 +19021,28 @@
       ]
     },
     {
+      "playerId": "p1f3158dc97",
+      "name": "Dahlia Schroeder",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079592",
+          "sports": [
+            "lacrosse",
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Varsity Lacrosse (Lacrosse, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p1f37fd398f",
       "name": "Amiya Mendonca- Williams",
       "accounts": [
@@ -19693,6 +19810,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p20698ab01f",
+      "name": "Leah Chavez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31213403",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -25353,6 +25491,28 @@
       ]
     },
     {
+      "playerId": "p29e4dbbc87",
+      "name": "Ashley Rylander",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23625887",
+          "sports": [
+            "soccer",
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Womens Varsity Track (Track & Field, 2021); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p29fed17f26",
       "name": "Greta Kautzman",
       "accounts": [
@@ -26664,7 +26824,23 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl profile with no team of Lynbrook in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2026 - Present)'. Name on the page: Ellie Luz Torres-Guiang. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+          "note": "Hudl profile with no team of Lynbrook in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2026 - Present)'. Name on the page: Ellie Luz Torres-Guiang. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29292808",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school). Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Almaden FC - AFC U16 GA (Soccer, 2026 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -30053,6 +30229,24 @@
       ]
     },
     {
+      "playerId": "p31995eecd2",
+      "name": "Karla Chirinos",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/karla-chirinos/?careerid=bvcc5a89191g0",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Karla Chirinos | Latino College Preparatory Academy (San Jose, CA) | Plays Volleyball | Class Year Freshman • 2030 | Latino College Preparatory Academy JV Volleyball”)."
+        }
+      ]
+    },
+    {
       "playerId": "p31aa9cd503",
       "name": "Vanessa Diaz",
       "accounts": [
@@ -32612,7 +32806,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Menlo-Atherton High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/16973813",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo-Atherton High School - Girls JV Volleyball (Volleyball, 2024 - Present); Academy Volleyball - Academy West 11 HP Taylor (Volleyball, 2021 - 2024); Academy Volleyball - Academy West 12 HP Keba (Volleyball, 2022 - 2024); Academy Volleyball - Academy”)."
         }
       ]
     },
@@ -34558,6 +34768,24 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3911825e17",
+      "name": "Yuleika Pantoja",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/yuleika-pantoja/?careerid=f1mm43rfltn66",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Yuleika Pantoja | North Salinas (Salinas, CA) | Plays Soccer, Flag Football | Class Year Senior • 2027 | North Salinas Varsity Soccer #4 • D • Captain”)."
         }
       ]
     },
@@ -41619,6 +41847,27 @@
       ]
     },
     {
+      "playerId": "p43d0cc359e",
+      "name": "Harper Finn",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079611",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p43d121a2d3",
       "name": "Leslie Jeronimo",
       "accounts": [
@@ -42465,6 +42714,27 @@
       ]
     },
     {
+      "playerId": "p44c3ec42da",
+      "name": "Jordyn Faylor",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/jordyn_faylor",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jordyn Faylor | class 2029 | lacrosse | hometown Santa Clara, CA, CA 95050”)."
+        }
+      ]
+    },
+    {
       "playerId": "p44e12f773a",
       "name": "Nora Whelan",
       "accounts": [
@@ -43250,6 +43520,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA volleyball profile naming Sequoia High School - Redwood City; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (headless browser, school lists and name lookups) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p46637346bb",
+      "name": "Ava Farley",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32070770",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school). Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: De Anza Force - Force (CA) ECNL G2011/12 (Soccer, 2026 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -45648,6 +45939,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (Red Rock Girls East 16 Ruth; Red Rock Volleyball); class of 2028. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 16 Ruth - Walnut Creek). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p4a27d25204",
+      "name": "Litzy Garcia",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/litzy-garcia-alvarado",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Litzy Garcia Alvarado '29 Recruiting Profile | North Salinas High School | Salinas, CA | Women's Soccer”)."
         }
       ]
     },
@@ -49410,6 +49722,27 @@
       ]
     },
     {
+      "playerId": "p518b679e12",
+      "name": "Heidi Ortiz-Garcia",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178748",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p518c4088ed",
       "name": "Natalie Hammer",
       "accounts": [
@@ -49601,6 +49934,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p51dfb96f84",
+      "name": "Luca Boucher",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29005515",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -51933,6 +52287,27 @@
       ]
     },
     {
+      "playerId": "p56129695ce",
+      "name": "Michael Peng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29218205",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p56147218df",
       "name": "Siena Bertolucci",
       "accounts": [
@@ -53246,6 +53621,42 @@
       ]
     },
     {
+      "playerId": "p57c14577e9",
+      "name": "Melody Sanchez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178751",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2029”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/king-city/king-city-high-school/melody-sanchez8",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Melody Sanchez '29 Recruiting Profile | King City High School | King City, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p57c50f90d7",
       "name": "Cloe Morrow",
       "accounts": [
@@ -54503,6 +54914,28 @@
       ]
     },
     {
+      "playerId": "p5a1ba4e21e",
+      "name": "Kenneth Han",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27289115",
+          "sports": [
+            "basketball",
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - Boys JV Lacrosse (Lacrosse, 2025 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p5a1c5a0fa2",
       "name": "Ann Schrumpf",
       "accounts": [
@@ -54559,6 +54992,43 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (G14 Red; Girls 15 Red; Mountain View Volleyball Club); class of 2029. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 15 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p5a30349ca7",
+      "name": "Yamilet Rivas",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22676133",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Flag Football (Football, 2024 - Present); King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2027”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178750",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”).",
+          "primary": true
         }
       ]
     },
@@ -56915,6 +57385,42 @@
       ]
     },
     {
+      "playerId": "p5e420ce382",
+      "name": "Charlie Baker",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27002336",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - AMHS Varsity Football (Football, 2026 - Present); Archbishop Mitty High School - AMHS JV Football (Football, 2026 - Present); Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/charlie_baker3",
+          "sports": [
+            "baseball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Charlie Baker | class 2029 | baseball | hometown San Jose, CA 95125 | High School: Archbishop Mitty High School (San Jose)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p5e4976ece8",
       "name": "Norah Scheible",
       "accounts": [
@@ -57690,6 +58196,27 @@
           ],
           "classOf": null,
           "note": "NCSA pages answer a bot challenge, so this was matched on the search result: its title and the school in the URL path; it states no class year."
+        }
+      ]
+    },
+    {
+      "playerId": "p5fc240cccb",
+      "name": "Crosby Yatson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28748000",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2025 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -60047,6 +60574,43 @@
       ]
     },
     {
+      "playerId": "p63728ebcbb",
+      "name": "Ana Mosqueda",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178742",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29182223",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "p638477854c",
       "name": "Aanya Wason",
       "accounts": [
@@ -61959,6 +62523,57 @@
       ]
     },
     {
+      "playerId": "p666941ff5b",
+      "name": "Dario Catalano",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26593271",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - AMHS Varsity Football (Football, 2026 - Present); Archbishop Mitty High School - AMHS JV Football (Football, 2026 - Present); Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/dario_catalano",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Dario Catalano | class 2029 | basketball | hometown Monte Sereno, CA 95030 | High School: Archbishop Mitty (San Jose)”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/archbishop-mitty-high-school/dario-catalano",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Dario Catalano '29 Recruiting Profile | Archbishop Mitty High School | San Jose, CA | Men's Basketball”)."
+        }
+      ]
+    },
+    {
       "playerId": "p66929b521a",
       "name": "Liliana Klingler",
       "accounts": [
@@ -63495,6 +64110,27 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p6933eb6cac",
+      "name": "Irene Mandujano",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33357170",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -65336,6 +65972,27 @@
           ],
           "classOf": 2030,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-12-12 (twice)."
+        }
+      ]
+    },
+    {
+      "playerId": "p6c1683cb48",
+      "name": "Kim Aldape-Palomares",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178737",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -68541,6 +69198,27 @@
       ]
     },
     {
+      "playerId": "p71370934d2",
+      "name": "Giuliana Tonelli",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-jose/archbishop-mitty-high-school/giuliana-tonelli",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Giuliana Tonelli '29 Recruiting Profile | Archbishop Mitty High School | San Jose, CA | Field Hockey”)."
+        }
+      ]
+    },
+    {
       "playerId": "p715961eba3",
       "name": "Adrian Nolasco",
       "accounts": [
@@ -71418,6 +72096,27 @@
       ]
     },
     {
+      "playerId": "p75ac8f4c76",
+      "name": "Kimia Shirkhodaei",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/kimia_shirkhodaei",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Kimia shirkhodaei | class 2029 | lacrosse | hometown Campbell, CA 95008”)."
+        }
+      ]
+    },
+    {
       "playerId": "p75b423cd15",
       "name": "Adam Nguyen",
       "accounts": [
@@ -71600,6 +72299,27 @@
           ],
           "classOf": 2030,
           "note": "Her SportsRecruits volleyball profile names her club (15 Black; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Black). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p762cf8d22a",
+      "name": "Elise Tersigni",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elise_tersigni",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Elise Tersigni | class 2030 | softball | hometown San Jose, CA 95125 | High School: Archbishop Mitty High School (San Jose)”)."
         }
       ]
     },
@@ -72984,6 +73704,24 @@
           ],
           "classOf": 2029,
           "note": "The page names Menlo Atherton High School (Menlo Park, CA) and class of 2029, which agrees with the roster. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree; found by the 2026-12-13 sweep of the 100 volleyball teams added that day (address probe)."
+        }
+      ]
+    },
+    {
+      "playerId": "p789bdc0d2b",
+      "name": "Jocelyn Perez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/everett-alvarez-eagles/athletes/jocelyn-perez/?careerid=c43g2cju7a1sc",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jocelyn Perez | Everett Alvarez (Salinas, CA) | Plays Soccer | Class Year Junior • 2028 | Everett Alvarez Varsity Soccer #16”)."
         }
       ]
     },
@@ -77598,6 +78336,27 @@
       ]
     },
     {
+      "playerId": "p8084a65909",
+      "name": "Maggie Vasquez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20466788",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); King City High School - Girls Flag Football (Football, 2023); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "p809bc5fdaf",
       "name": "Allyson Huynh",
       "accounts": [
@@ -81255,6 +82014,27 @@
       ]
     },
     {
+      "playerId": "p8669e8063b",
+      "name": "Sage Valencia Price",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-cruz/santa-cruz-high-school1/sage-price",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Sage Price '28 Recruiting Profile | Santa Cruz High School | Santa Cruz, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p8682e6cca6",
       "name": "Antonella Eduardo",
       "accounts": [
@@ -81878,6 +82658,24 @@
           ],
           "classOf": 2027,
           "note": "Hudl page names Escondido High School - Girls Field Hockey, Class of 2027, Escondido, CA; class year agrees with the roster."
+        }
+      ]
+    },
+    {
+      "playerId": "p878ab9b05f",
+      "name": "Maya Lizama",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/maya-lizama/?careerid=5taeo6mru30o8",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Maya Lizama | Verified | North Salinas (Salinas, CA) | Junior • 2028 | V. Soccer | Club Teams | united | U15 | El Camino FC”)."
         }
       ]
     },
@@ -83483,6 +84281,27 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (NorCal 13-1 Black; NorCal Volleyball Club); class of 2031. On NorCal Volleyball Club's league roster (2025-26 NorCal 13-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p8a2ef83b29",
+      "name": "Olivia Mayfield",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25070834",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2024 - 2025); graduationYear: 2028”)."
         }
       ]
     },
@@ -87178,6 +87997,27 @@
       ]
     },
     {
+      "playerId": "p909333495b",
+      "name": "Maya Gomez-Solis",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/everett-alvarez-high-school/maya-gomezsolis",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Maya Gomez-Solis '29 Recruiting Profile | Everett Alvarez High School | Salinas, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p90989339e9",
       "name": "Sofia Ward",
       "accounts": [
@@ -87856,6 +88696,28 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (14 Slate; Marin Volleyball Club); class of 2030. On Marin Volleyball Club's league roster (2025-26 MARIN 14 Slate). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p91a903433d",
+      "name": "Sophia Mann",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079599",
+          "sports": [
+            "lacrosse",
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Varsity Lacrosse (Lacrosse, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2028”)."
         }
       ]
     },
@@ -92762,6 +93624,27 @@
       ]
     },
     {
+      "playerId": "p9a6402b46e",
+      "name": "Noemi Ramos",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/noemi-ramos2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Noemi Ramos '30 Recruiting Profile | North Salinas High School | Salinas, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p9a679f338b",
       "name": "Kate Stracke",
       "accounts": [
@@ -93726,6 +94609,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (Red Rock 17-2 Eric; Red Rock Girls RWC 16-1; Red Rock Volleyball); class of 2028. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 16 Christian - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p9c1c7c9edd",
+      "name": "Conor Lam",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29006849",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -95172,6 +96076,27 @@
           ],
           "classOf": null,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p9e23823dd3",
+      "name": "Luke Heath",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26585561",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - AMHS JV Football (Football, 2026 - Present); Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - AMHS Freshmen Football (Football, 2025); Archbishop Mitty High Sch”)."
         }
       ]
     },
@@ -101934,6 +102859,43 @@
       ]
     },
     {
+      "playerId": "pa99c16531a",
+      "name": "Kayla Petrovic",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28168925",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school); class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: De Anza Force - Force (CA) ECNL G2011/12 (Soccer, 2025 - Present); graduationYear: 2030”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28725848",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school); class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: De Anza Force - Force (CA) ECNL G2011/12 (Soccer, 2025 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pa99d3e7fa3",
       "name": "Carina Vora",
       "accounts": [
@@ -105170,6 +106132,28 @@
       ]
     },
     {
+      "playerId": "paea8f19403",
+      "name": "Saniya Muneyb",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079594",
+          "sports": [
+            "lacrosse",
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Varsity Lacrosse (Lacrosse, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "paec9af8cb6",
       "name": "Akshay Ganesh",
       "accounts": [
@@ -107338,6 +108322,27 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (13 Blue 25-26; Girls 14 Red; Mountain View Volleyball Club; Vision Volleyball Club); class of 2031. On Vision Volleyball Club's league roster (2025-26 Vision 13 Blue). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pb2e244e0a2",
+      "name": "Logan Schussler",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29006911",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty High School - Boys Freshman Basketball (Basketball, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -113181,6 +114186,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA Women's Soccer profile naming Archbishop Mitty High School (San Jose, CA); class of 2029 agrees with the roster. Found and read 2026-12-15."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27194572",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school); class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: De Anza Force - Force (CA) ECNL G2010/11 (Soccer, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -117908,6 +118928,27 @@
       ]
     },
     {
+      "playerId": "pc52e7e93af",
+      "name": "Alexa Aldape-Palomares",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178738",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "pc53cc616f9",
       "name": "Lalita Solis",
       "accounts": [
@@ -119677,6 +120718,27 @@
       ]
     },
     {
+      "playerId": "pc8fd014514",
+      "name": "Michelle Wang",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/michelle-wang/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page’s own block reads \"Player Claimed: This player is currently claimed\"). It names Castilleja School (its school link leads to the team page titled \"Castilleja School Soccer | Palo Alto, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
+        }
+      ]
+    },
+    {
       "playerId": "pc90e2555a3",
       "name": "Uma Rendic",
       "accounts": [
@@ -121312,6 +122374,27 @@
       ]
     },
     {
+      "playerId": "pcbdfa462c3",
+      "name": "Mackenzie Bennett",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/mackenzie-bennett24",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Mackenzie Bennett '29 Recruiting Profile | North Salinas High School | Salinas, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pcbe0c0fdfd",
       "name": "Blake Rigel",
       "accounts": [
@@ -122037,6 +123120,24 @@
           ],
           "classOf": 2030,
           "note": "On Crystal Springs Uplands School's own volleyball team on Hudl (Crystal Springs Uplands School - Girls' Varsity Volleyball); class of 2030 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "pcd09bfa450",
+      "name": "Leileen Mejia",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/leileen-mejia/?careerid=grm2hi1re3k33",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Leileen Mejia | North Salinas (Salinas, CA) | Plays Soccer, Flag Football | Class Year Junior • 2028 | North Salinas Varsity Soccer #19 • MF, GK”)."
         }
       ]
     },
@@ -123509,6 +124610,27 @@
           ],
           "classOf": 2029,
           "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2029, Los Angeles, CA; roster class 2029. Jersey #21."
+        }
+      ]
+    },
+    {
+      "playerId": "pcfdee67e5c",
+      "name": "Giuliana Renee Johnson",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/giuliana-johnson2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Giuliana Johnson '29 Recruiting Profile | Archbishop Mitty High School | San Jose, CA | Women's Soccer”)."
         }
       ]
     },
@@ -126631,6 +127753,27 @@
       ]
     },
     {
+      "playerId": "pd51b3726d9",
+      "name": "Jaylin Perez",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/jaylin-perez3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jaylin Perez '30 Recruiting Profile | North Salinas High School | Salinas, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd5296700a2",
       "name": "Yana Jeleva",
       "accounts": [
@@ -128501,6 +129644,27 @@
       ]
     },
     {
+      "playerId": "pd89880316b",
+      "name": "Mason Cheng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33110915",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd8a76fc78e",
       "name": "Brooklynn Collier",
       "accounts": [
@@ -128677,6 +129841,42 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (16u Oliver; BAE 17 Mariah; Bay Area Eagles Volleyball Club); class of 2028. On Bay Area Eagles Volleyball Club's league roster (2025-26 Bay Area Eagles 17U Mariah). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pd8d23bae09",
+      "name": "Alondra Herrejon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178744",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2029”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/king-city/king-city-high-school/alondra-herrejon2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Alondra Herrejon '29 Recruiting Profile | King City High School | King City, CA | Women's Soccer”)."
         }
       ]
     },
@@ -131312,6 +132512,27 @@
       ]
     },
     {
+      "playerId": "pdcbd000e85",
+      "name": "Mayte Sarabia",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20380057",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); King City High School - Girls Flag Football (Football, 2023); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pdcc6566ae7",
       "name": "Abigail Bedolla",
       "accounts": [
@@ -131969,6 +133190,27 @@
           ],
           "classOf": 2028,
           "note": "On Christopher High School's own boys basketball team on Hudl (Christopher High School Boys Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pde3a27cc41",
+      "name": "Eva Zhao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33393878",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -133648,6 +134890,27 @@
       ]
     },
     {
+      "playerId": "pe147817faa",
+      "name": "Yazmin Reyes-Ramirez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178741",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe14d248c72",
       "name": "Stella Krimmel",
       "accounts": [
@@ -134618,6 +135881,27 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pe32ac8c5a4",
+      "name": "Chloe Heo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079607",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023); graduationYear: 2027”)."
         }
       ]
     },
@@ -138803,6 +140087,27 @@
       ]
     },
     {
+      "playerId": "pea0b8b895e",
+      "name": "Sophia Abbassi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25070831",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "pea0cb86244",
       "name": "Erica Borenstein",
       "accounts": [
@@ -139273,6 +140578,27 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "peab707d9eb",
+      "name": "Emma Siegel",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24079609",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Castilleja School - Girls Flag Football (Football, 2023 - 2025); graduationYear: 2027”)."
         }
       ]
     },
@@ -140190,6 +141516,43 @@
           ],
           "classOf": 2028,
           "note": "On Valley Christian High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pec2a75a317",
+      "name": "Jaslene Merino",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26979967",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2029”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27019904",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Flag Football (Football, 2025); King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2029”).",
+          "primary": true
         }
       ]
     },
@@ -141784,6 +143147,58 @@
       ]
     },
     {
+      "playerId": "pef30045cb5",
+      "name": "Anya Dalal",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18675534",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); Palo Alto Soccer Club - SVSA 08G GA (Soccer, 2022 - 2024); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25070835",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); graduationYear: 2027”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/anya_dalal",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Anya Dalal | class 2027 | soccer | hometown None, None | High School: Castilleja School (Palo Alto)”)."
+        }
+      ]
+    },
+    {
       "playerId": "pef30912d0d",
       "name": "Vivienne Wong",
       "accounts": [
@@ -142797,6 +144212,39 @@
       ]
     },
     {
+      "playerId": "pf10beae9fc",
+      "name": "Yocelin Guerrero",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/everett-alvarez-eagles/athletes/yocelin-guerrero/?careerid=3u8ksp3brekrb",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Yocelin Guerrero | Everett Alvarez (Salinas, CA) | Plays Soccer | Class Year Junior • 2028 | Everett Alvarez Varsity Soccer #1”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-golf-recruiting/california/salinas/everett-alvarez-high-school/yocelin-guerrero",
+          "sports": [
+            "golf"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Yocelin Guerrero '28 Recruiting Profile | Everett Alvarez High School | Salinas, CA | Women's Golf”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf11b460900",
       "name": "Alex Karris",
       "accounts": [
@@ -142872,6 +144320,27 @@
           ],
           "classOf": 2029,
           "note": "On Los Altos High School's own volleyball team on Hudl (Los Altos High School - Girls Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pf12d5414b3",
+      "name": "Tyson Klein",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26765676",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Archbishop Mitty High School - AMHS Varsity Football (Football, 2026 - Present); Archbishop Mitty High School - AMHS JV Football (Football, 2026 - Present); Archbishop Mitty High School - Boys JV Basketball (Basketball, 2026 - Present); Archbishop Mitty”)."
         }
       ]
     },
@@ -143316,6 +144785,27 @@
           ],
           "classOf": 2029,
           "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls Frosh Volleyball); class of 2029 agrees with the JV list. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "pf1f9480589",
+      "name": "America Olivo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/america-olivo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“America Olivo '27 Recruiting Profile | North Salinas High School | Salinas, CA | Women's Soccer”)."
         }
       ]
     },
@@ -144979,6 +146469,27 @@
       ]
     },
     {
+      "playerId": "pf4fa959bd5",
+      "name": "Isabella Hernandez-Swift",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178747",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf50f422a6e",
       "name": "Annalise Boles",
       "accounts": [
@@ -146219,6 +147730,27 @@
       ]
     },
     {
+      "playerId": "pf720e3d3ad",
+      "name": "Karen Torrez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33355013",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf745965efa",
       "name": "Brooke Bond",
       "accounts": [
@@ -146417,6 +147949,27 @@
           ],
           "classOf": 2028,
           "note": "On Soledad High School's own girls soccer team on Hudl (SHS Womens - Soccer, 2025-2026; SHS Girls' JV Soccer, 2024-2026); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pf79c3d283d",
+      "name": "Janessa Correa",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178754",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -146897,6 +148450,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Castilleja School (Palo Alto, CA); class of 2027 agrees with the roster. Found and read 2026-12-15."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25070833",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -147833,6 +149401,52 @@
           ],
           "classOf": 2028,
           "note": "NCSA Women's Soccer profile naming Castilleja School (Palo Alto, CA); class of 2028 agrees with the roster. Found and read 2026-12-15."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25070830",
+          "sports": [
+            "soccer",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Castilleja School - Womens Varsity Volleyball (Volleyball, 2025 - Present); Castilleja School - Womens Varsity Soccer (Soccer, 2024 - Present); graduationYear: 2028”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/avery_feitelberg",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Avery Feitelberg | class 2028 | soccer | hometown Burlingame, CA 94010 | High School: Castilleja School (Palo Alto)”)."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/avery-feitelberg/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page’s own block reads \"Player Claimed: This player is currently claimed\"). It names Castilleja School (its school link leads to the team page titled \"Castilleja School Soccer | Palo Alto, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
         }
       ]
     },

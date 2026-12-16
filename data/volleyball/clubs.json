@@ -41579,6 +41579,26 @@
         }
       ],
       "basis": "Found 2026-12-16 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16): 2027 NCVA Girls Power League (the 2026-27 club season): MORGAN HILL 15 BLACK (15s; the classes of 2029 and 2030 its age group admits) lists a player of this name; her class of 2030 is one of them. The club is in Morgan Hill, within reach of Oakwood (Morgan Hill). No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day. A league roster alone, which names no school: medium confidence. Status current, 2026-27: the 2026-27 league roster is this season's. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "p35d59a79b5",
+      "name": "Gabriella Lowe",
+      "club": "academy-volleyball",
+      "clubTeam": "Academy West 11 National-Gabriel",
+      "status": "past",
+      "asOf": "2023-24",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/16973813",
+          "kind": "hudl",
+          "quote": "AV Academy West 11 National-Gabriel (Redwood City, CA, Volleyball, 2023-2024) - Academy Volleyball",
+          "statedSchool": "Menlo-Atherton High School",
+          "statedClassYear": null,
+          "sourceDate": "2023-2024"
+        }
+      ],
+      "basis": "Her Hudl page, on Menlo-Atherton High School’s own volleyball team, lists Academy Volleyball’s Academy West teams of 2021 to 2024 (Academy West 11 HP Taylor, 12 HP Keba, 11 National-Gabriel, 14 National). High: the page names the school. Status past: her NorStar tie (2025) is the later one. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     }
   ],
   "notSame": [

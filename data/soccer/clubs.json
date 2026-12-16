@@ -16193,9 +16193,17 @@
           "statedClassYear": 2029,
           "sourceDate": "2026-27",
           "rosterName": "Ellie Luz Torres-Guiang"
+        },
+        {
+          "url": "https://www.hudl.com/profile/29292808",
+          "kind": "hudl",
+          "quote": "AFC AFC U16 GA (San Jose, CA, Soccer, 2026) - Almaden FC",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026"
         }
       ],
-      "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). The club's Girls Academy team roster on Hudl for the 2026-2027 season: AFC U16 GA (the GA U16 team, born 2010/2011; class of 2029) lists 'Ellie Luz Torres-Guiang': the roster adds a middle name ('Luz'); the first and last names are the row's. The class year compared is the one the high school roster's grade gives (2029). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in San Jose (the South Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team's roster page as displayed in Chromium). The club team is named as the GotSport page names the same team (GA 10/11, Hudl's AFC U16 GA), which gives its birth years."
+      "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). The club's Girls Academy team roster on Hudl for the 2026-2027 season: AFC U16 GA (the GA U16 team, born 2010/2011; class of 2029) lists 'Ellie Luz Torres-Guiang': the roster adds a middle name ('Luz'); the first and last names are the row's. The class year compared is the one the high school roster's grade gives (2029). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in San Jose (the South Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team's roster page as displayed in Chromium). The club team is named as the GotSport page names the same team (GA 10/11, Hudl's AFC U16 GA), which gives its birth years. Her Hudl pages list Almaden FC’s AFC U16 GA (2026) and AFC U17 GA (2024-2026), class of 2029. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p44f8661b30",
@@ -21124,9 +21132,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/avery-feitelberg/",
+          "kind": "other",
+          "quote": "plays club soccer for FC Bay Area Surf ECNL",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL RL Girls Golden State 2026-27: Bay Area Surf - ECNL RL G2008/09 (class year 2028, First Team Player) lists 'Avery Feitelberg'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. Her own NCSA page (read 2026-12-15) names Castilleja, the class of 2028 and Bay Area Surf: high. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls Golden State 2026-27: Bay Area Surf - ECNL RL G2008/09 (class year 2028, First Team Player) lists 'Avery Feitelberg'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. Her own NCSA page (read 2026-12-15) names Castilleja, the class of 2028 and Bay Area Surf: high. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her claimed PrepSoccer page, which names Castilleja School, says she “plays club soccer for FC Bay Area Surf ECNL”. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pe32ac8c5a4",
@@ -21183,7 +21199,7 @@
       "clubTeam": "MVLA ECNL G2011/12",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
@@ -21192,9 +21208,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/michelle-wang/",
+          "kind": "other",
+          "quote": "plays club soccer for MVLA ECNL",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2030,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Michelle Wang'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Michelle Wang'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her claimed PrepSoccer page, which names Castilleja School and the class of 2030, says she “plays club soccer for MVLA ECNL”: a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pbd6cf34dd7",
@@ -21723,7 +21747,7 @@
       "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
@@ -21732,9 +21756,17 @@
           "statedSchool": null,
           "statedClassYear": 2029,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/king-city/king-city-high-school/melody-sanchez8",
+          "kind": "ncsa",
+          "quote": "2024 EL Camino Futbol Club (NPL)",
+          "statedSchool": "King City High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2024"
         }
       ],
-      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2029, First Team Player) lists 'Melody Sanchez'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2029, First Team Player) lists 'Melody Sanchez'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her NCSA page, which names King City High School and the class of 2029, lists “2024 EL Camino Futbol Club (NPL)” in its Club Information: a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p878ab9b05f",
@@ -21743,7 +21775,7 @@
       "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
@@ -21753,9 +21785,17 @@
           "statedClassYear": 2027,
           "sourceDate": "2026-27",
           "classYearDiffers": true
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/maya-lizama/bio/?careerid=5taeo6mru30o8",
+          "kind": "maxpreps-career",
+          "quote": "Club Teams | united | U15 | El Camino FC | Soccer | Jersey #14 | Position D | Year Joined 2025 | Location Salinas, CA | Head Coach abraham garcia",
+          "statedSchool": "North Salinas",
+          "statedClassYear": 2028,
+          "sourceDate": "2025"
         }
       ],
-      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2027, First Team Player) lists 'Maya Lizama'. The roster's class year, 2027, is one off the class of 2028 her grade gives; the source is marked classYearDiffers under the owner's decision of 2026-12-14 (one year off is still the same player when she is very likely the same: a distinctive name, on this one club's rosters, at a club in the school's own city). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2027, First Team Player) lists 'Maya Lizama'. The roster's class year, 2027, is one off the class of 2028 her grade gives; the source is marked classYearDiffers under the owner's decision of 2026-12-14 (one year off is still the same player when she is very likely the same: a distinctive name, on this one club's rosters, at a club in the school's own city). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her own MaxPreps career page (/bio/, the row’s own career, North Salinas, class of 2028) lists El Camino FC (united U15, joined 2025, Salinas): a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pbe2cde92ef",
@@ -21898,9 +21938,25 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28168925",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2025-2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28725848",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2025-2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Kayla Petrovic'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Kayla Petrovic'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her Hudl pages list De Anza Force’s Force (CA) ECNL G2011/12 (2025-2026), class of 2030. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p8ec95f412f",
@@ -21946,9 +22002,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/32070770",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026"
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Ava Farley'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Ava Farley'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her Hudl page lists De Anza Force’s Force (CA) ECNL G2011/12 (2026), class of 2030 not stated. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p8f9d4c3a88",
@@ -22026,9 +22090,57 @@
           "statedSchool": "Archbishop Mitty High School",
           "statedClassYear": 2029,
           "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/27194572",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2010/11 (San Mateo, CA, Soccer, 2025) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025"
         }
       ],
-      "basis": "The player's own NCSA page names the school and its city (rule (a)); its dated club line is quoted. Past: a newer line or this season's club roster names another club. The parenthetical is the league the page gives, not a team label. Read 2026-12-15."
+      "basis": "The player's own NCSA page names the school and its city (rule (a)); its dated club line is quoted. Past: a newer line or this season's club roster names another club. The parenthetical is the league the page gives, not a team label. Read 2026-12-15. Her Hudl page lists De Anza Force’s Force (CA) ECNL G2010/11 (2025), class of 2029. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
+    },
+    {
+      "playerId": "pd51b3726d9",
+      "name": "Jaylin Perez",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "NPL",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/jaylin-perez3",
+          "kind": "ncsa",
+          "quote": "2026 El Camino (NPL)",
+          "statedSchool": "North Salinas High School",
+          "statedClassYear": 2030,
+          "sourceDate": "2026"
+        }
+      ],
+      "basis": "Her NCSA page names North Salinas High School and the class of 2030, which agrees with the roster, and lists “2026 El Camino (NPL)” in its dated Club Information: El Camino FC Salinas, in the school’s own city. High: the page names the school. Status current: the line is 2026. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
+    },
+    {
+      "playerId": "pef30045cb5",
+      "name": "Anya Dalal",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "SVSA 08G GA",
+      "status": "past",
+      "asOf": "2023-24",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18675534",
+          "kind": "hudl",
+          "quote": "PA/SV SVSA 08G GA (Palo Alto, CA, Soccer, 2022-2024) - Palo Alto Soccer Club",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2027,
+          "sourceDate": "2022-2024"
+        }
+      ],
+      "basis": "Her Hudl page, on Castilleja School’s team, class of 2027, lists Palo Alto Soccer Club’s PA/SV SVSA 08G GA (Palo Alto, 2022-2024). High: the page names the school. Status past: the entry ends in 2024 and her current tie is MVLA’s. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     }
   ],
   "notSame": [
