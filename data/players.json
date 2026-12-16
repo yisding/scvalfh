@@ -35,17 +35,17 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 231,
+    "classOfConflicts": 230,
     "clubOnly": 5373,
     "multiSeason": 1849,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34338,
-    "players": 17454,
-    "review": 125,
-    "stintConflicts": 226,
-    "stints": 20571,
-    "withCareer": 10992
+    "observations": 34355,
+    "players": 17474,
+    "review": 123,
+    "stintConflicts": 221,
+    "stints": 20591,
+    "withCareer": 11012
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -24912,14 +24912,14 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "47",
+          "jersey": "2",
           "level": "varsity",
           "name": "Alyssa Tiopan",
           "observations": [
             {
               "athleteId": "ca76d934-4e5d-4d56-861a-ef4a22a63e20",
               "grade": 12,
-              "jersey": "47",
+              "jersey": "2",
               "lastName": "Tiopan",
               "name": "Alyssa Tiopan",
               "src": "maxpreps-roster"
@@ -38172,6 +38172,59 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "city-beach-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0970120afa",
+      "identifiers": [
+        {
+          "careerId": "u4k3m3nv1mgk4",
+          "careerProfileId": "ea6153d6-2540-4658-8927-d3644f5d8092",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Danika Valenzuela",
+      "nameParts": {
+        "first": "Danika",
+        "last": "Valenzuela",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Danika Valenzuela"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Danika Valenzuela",
+          "observations": [
+            {
+              "athleteId": "a6e00058-3ea6-4dfb-8c19-dc74ad363d71",
+              "grade": 11,
+              "lastName": "Valenzuela",
+              "name": "Danika Valenzuela",
+              "positions": [
+                "MF"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "MF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -57503,6 +57556,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0e2526c595",
+      "identifiers": [
+        {
+          "careerId": "9bicrk6ku4444",
+          "careerProfileId": "ced6c5d1-1ffb-4b46-8ee8-758c08b98dbc",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Sage Castro",
+      "nameParts": {
+        "first": "Sage",
+        "last": "Castro",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sage Castro"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Sage Castro",
+          "observations": [
+            {
+              "athleteId": "6feca9ed-3bf1-4c0d-ada3-29bc2e38c732",
+              "grade": 11,
+              "jersey": "3",
+              "lastName": "Castro",
+              "name": "Sage Castro",
+              "positions": [
+                "MF"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "MF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -74112,12 +74219,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "nickname",
-          "name": "Sam Alvarado-Castillo"
-        }
-      ],
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [
@@ -74129,11 +74231,6 @@
           "careerId": "1fosa1ranuuk4",
           "careerProfileId": "2568d8eb-b099-4156-9141-21c4daeae489",
           "kind": "maxpreps-career"
-        },
-        {
-          "careerId": "nqs4036ctjuff",
-          "careerProfileId": "58f2d566-ec16-47c1-a716-6d2737a9d015",
-          "kind": "maxpreps-career"
         }
       ],
       "name": "Samantha Alvarado-Castillo",
@@ -74141,11 +74238,10 @@
         "first": "Samantha",
         "last": "Alvarado-Castillo",
         "middle": null,
-        "nickname": "Sam"
+        "nickname": null
       },
       "names": [
-        "Samantha Alvarado-Castillo",
-        "Sam Alvarado-Castillo"
+        "Samantha Alvarado-Castillo"
       ],
       "stints": [
         {
@@ -74153,23 +74249,16 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "33",
+          "jersey": "18",
           "level": "varsity",
           "name": "Samantha Alvarado-Castillo",
           "observations": [
             {
               "athleteId": "9bcf46a8-0d24-4fa7-a395-af680a7a9b50",
               "grade": 11,
-              "jersey": "33",
+              "jersey": "18",
               "lastName": "Alvarado-Castillo",
               "name": "Samantha Alvarado-Castillo",
-              "src": "maxpreps-roster"
-            },
-            {
-              "athleteId": "af88c91f-79ae-4e99-896f-39f2faee7ef7",
-              "grade": 11,
-              "lastName": "Alvarado-Castillo",
-              "name": "Sam Alvarado-Castillo",
               "src": "maxpreps-roster"
             },
             {
@@ -82923,6 +83012,62 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "norcal-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p14713a8435",
+      "identifiers": [
+        {
+          "careerId": "eoodt2f56c922",
+          "careerProfileId": "5b443647-5ffc-4cc7-a02f-642e1df838e0",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Lupita Avalos",
+      "nameParts": {
+        "first": "Lupita",
+        "last": "Avalos",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lupita Avalos"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "level": "varsity",
+          "name": "Lupita Avalos",
+          "observations": [
+            {
+              "athleteId": "81a97254-d1a8-46a2-a62c-8d3724d97ad0",
+              "grade": 10,
+              "jersey": "20",
+              "lastName": "Avalos",
+              "name": "Lupita Avalos",
+              "positions": [
+                "D",
+                "FORW"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D",
+            "FORW"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -106924,6 +107069,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1a095c0820",
+      "identifiers": [
+        {
+          "careerId": "l74moo59ial55",
+          "careerProfileId": "14ed2717-1325-462a-93d0-64ff20b9b356",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Karla Gonzales",
+      "nameParts": {
+        "first": "Karla",
+        "last": "Gonzales",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Karla Gonzales"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Karla Gonzales",
+          "observations": [
+            {
+              "athleteId": "d1222f5a-640d-4bc3-b672-b95e5347e470",
+              "grade": 9,
+              "lastName": "Gonzales",
+              "name": "Karla Gonzales",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "greenfield"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -111462,6 +111655,7 @@
         {
           "captain": false,
           "conflicts": [],
+          "gone": true,
           "grade": 12,
           "height": null,
           "jersey": null,
@@ -124091,6 +124285,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1e0975d0b8",
+      "identifiers": [
+        {
+          "careerId": "0mkjbvqtngv00",
+          "careerProfileId": "fbf30236-6138-415f-827a-d320fa57729d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Yamileth Rodriguez",
+      "nameParts": {
+        "first": "Yamileth",
+        "last": "Rodriguez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yamileth Rodriguez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "Yamileth Rodriguez",
+          "observations": [
+            {
+              "athleteId": "9d20c4fb-892f-4d99-b631-724064f39852",
+              "grade": 11,
+              "jersey": "22",
+              "lastName": "Rodriguez",
+              "name": "Yamileth Rodriguez",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -134783,6 +135031,60 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p20a7feeda4",
+      "identifiers": [
+        {
+          "careerId": "rkbkm4jlsupo8",
+          "careerProfileId": "8bb40170-0b52-4b63-bce9-2e34e58f0872",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Yuli Corona",
+      "nameParts": {
+        "first": "Yuli",
+        "last": "Corona",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yuli Corona"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Yuli Corona",
+          "observations": [
+            {
+              "athleteId": "27f62a29-c98f-44e6-bf55-6c567b8f68a6",
+              "grade": 10,
+              "jersey": "4",
+              "lastName": "Corona",
+              "name": "Yuli Corona",
+              "positions": [
+                "MF"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "MF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -153223,12 +153525,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "variant",
-          "name": "Sofia Madrid Posada"
-        }
-      ],
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -153238,22 +153535,16 @@
           "careerId": "3u07ihbel20j3",
           "careerProfileId": "87ab60e1-1c4e-4175-a37d-0b6b24c861fa",
           "kind": "maxpreps-career"
-        },
-        {
-          "careerId": "9f3hvg5cldstd",
-          "careerProfileId": "b9f7642c-30fa-4ff3-9655-425da82d2e66",
-          "kind": "maxpreps-career"
         }
       ],
-      "name": "Sofia Madrid-Posada",
+      "name": "Sofia Madrid Posada",
       "nameParts": {
         "first": "Sofia",
-        "last": "Madrid-Posada",
+        "last": "Madrid Posada",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "Sofia Madrid-Posada",
         "Sofia Madrid Posada"
       ],
       "stints": [
@@ -153262,23 +153553,16 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "43",
+          "jersey": "15",
           "level": "varsity",
           "name": "Sofia Madrid Posada",
           "observations": [
             {
               "athleteId": "88abe327-39b6-4a1b-a92a-76055cd440cd",
               "grade": 12,
-              "jersey": "43",
+              "jersey": "15",
               "lastName": "Madrid Posada",
               "name": "Sofia Madrid Posada",
-              "src": "maxpreps-roster"
-            },
-            {
-              "athleteId": "cc69b778-5d64-42a5-bf35-3e492a03f9f1",
-              "grade": 12,
-              "lastName": "Madrid-Posada",
-              "name": "Sofia Madrid-Posada",
               "src": "maxpreps-roster"
             }
           ],
@@ -187097,6 +187381,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2cf1030a2a",
+      "identifiers": [
+        {
+          "careerId": "a2n7muh43bqj3",
+          "careerProfileId": "d4b19ca4-47a2-4518-a134-a158b2cdc0b0",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Yesenia Orozco",
+      "nameParts": {
+        "first": "Yesenia",
+        "last": "Orozco",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yesenia Orozco"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "21",
+          "level": "varsity",
+          "name": "Yesenia Orozco",
+          "observations": [
+            {
+              "athleteId": "f67c671e-9bc2-400c-9954-87b293523223",
+              "grade": 9,
+              "jersey": "21",
+              "lastName": "Orozco",
+              "name": "Yesenia Orozco",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -192449,14 +192787,14 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "34",
+          "jersey": "9",
           "level": "varsity",
           "name": "Ixiim De Luna",
           "observations": [
             {
               "athleteId": "6e5dc114-bc96-4f82-8bcb-0d9321b4d795",
               "grade": 11,
-              "jersey": "34",
+              "jersey": "9",
               "lastName": "De Luna",
               "name": "Ixiim De Luna",
               "src": "maxpreps-roster"
@@ -225665,14 +226003,14 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "53",
+          "jersey": "21",
           "level": "varsity",
           "name": "Averi Mendonsa",
           "observations": [
             {
               "athleteId": "66d1faea-7668-4dfd-9f32-7a375768a59c",
               "grade": 11,
-              "jersey": "53",
+              "jersey": "21",
               "lastName": "Mendonsa",
               "name": "Averi Mendonsa",
               "src": "maxpreps-roster"
@@ -246160,14 +246498,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "24",
+          "jersey": "14",
           "level": "varsity",
           "name": "Claire Lovejoy",
           "observations": [
             {
               "athleteId": "86dced36-8400-4302-8e40-609c37ac2aef",
               "grade": 10,
-              "jersey": "24",
+              "jersey": "14",
               "lastName": "Lovejoy",
               "name": "Claire Lovejoy",
               "src": "maxpreps-roster"
@@ -280844,6 +281182,60 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p432ccf38b3",
+      "identifiers": [
+        {
+          "careerId": "37f2085t5p722",
+          "careerProfileId": "978f4dab-3907-4468-a8d0-3bcd43b77d8a",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Yasmin Orozco",
+      "nameParts": {
+        "first": "Yasmin",
+        "last": "Orozco",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Yasmin Orozco"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Yasmin Orozco",
+          "observations": [
+            {
+              "athleteId": "695596f2-5f31-4058-b237-b87682dc08a6",
+              "grade": 11,
+              "jersey": "10",
+              "lastName": "Orozco",
+              "name": "Yasmin Orozco",
+              "positions": [
+                "FORW"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "FORW"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -302745,14 +303137,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "26",
+          "jersey": "8",
           "level": "varsity",
           "name": "Louise Olsen",
           "observations": [
             {
               "athleteId": "3353f9f7-7414-4e97-83a3-861277dc613d",
               "grade": 10,
-              "jersey": "26",
+              "jersey": "8",
               "lastName": "Olsen",
               "name": "Louise Olsen",
               "src": "maxpreps-roster"
@@ -316188,6 +316580,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4b476eb5cc",
+      "identifiers": [
+        {
+          "careerId": "61gaomctcmph1",
+          "careerProfileId": "8a3be199-350b-4a9a-b4e3-8797d55d071c",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Crystal Montoya",
+      "nameParts": {
+        "first": "Crystal",
+        "last": "Montoya",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Crystal Montoya"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Crystal Montoya",
+          "observations": [
+            {
+              "athleteId": "ee410ce7-ffc0-4fa2-85fb-5ba2891082c3",
+              "grade": 11,
+              "lastName": "Montoya",
+              "name": "Crystal Montoya",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "greenfield"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -316232,6 +316672,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "cov-team-fb"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4b4c97f0a9",
+      "identifiers": [
+        {
+          "careerId": "8nl4p10oh1co8",
+          "careerProfileId": "d308c97a-b9bd-4c85-9c45-56014558b9cf",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Anjalee Seagraves",
+      "nameParts": {
+        "first": "Anjalee",
+        "last": "Seagraves",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Anjalee Seagraves"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Anjalee Seagraves",
+          "observations": [
+            {
+              "athleteId": "1443ff58-c78f-4f77-87dd-7d6902410073",
+              "grade": 10,
+              "jersey": "1",
+              "lastName": "Seagraves",
+              "name": "Anjalee Seagraves",
+              "positions": [
+                "GK"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -317028,6 +317522,60 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "mills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4b8352616c",
+      "identifiers": [
+        {
+          "careerId": "l4umgnd31rmbb",
+          "careerProfileId": "4581b641-a98c-44bc-a74c-d64480173d0b",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Nicole Viorato",
+      "nameParts": {
+        "first": "Nicole",
+        "last": "Viorato",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Nicole Viorato"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "25",
+          "level": "varsity",
+          "name": "Nicole Viorato",
+          "observations": [
+            {
+              "athleteId": "feb69404-cf32-49dc-a8fd-1bea42e1f8ff",
+              "grade": 9,
+              "jersey": "25",
+              "lastName": "Viorato",
+              "name": "Nicole Viorato",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -329157,24 +329705,17 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "jersey",
-              "kept": "46",
-              "other": "3",
-              "src": "maxpreps-stats"
-            }
-          ],
+          "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "46",
+          "jersey": "3",
           "level": "varsity",
           "name": "Alana Tiopan",
           "observations": [
             {
               "athleteId": "d30ade27-c436-4d8c-8fd3-379e64071ebb",
               "grade": 12,
-              "jersey": "46",
+              "jersey": "3",
               "lastName": "Tiopan",
               "name": "Alana Tiopan",
               "src": "maxpreps-roster"
@@ -336679,7 +337220,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p50aee68513",
@@ -336704,7 +337245,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
+          "grade": 10,
           "height": null,
           "jersey": "3",
           "level": "varsity",
@@ -336712,7 +337253,7 @@
           "observations": [
             {
               "athleteId": "bbb260d2-db36-48ab-81ee-59ec6279b3cd",
-              "grade": 9,
+              "grade": 10,
               "jersey": "3",
               "lastName": "Reid",
               "name": "Soraya Reid",
@@ -338170,6 +338711,54 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "kipp-san-jose"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p51006d611a",
+      "identifiers": [
+        {
+          "careerId": "13sqskm51ij66",
+          "careerProfileId": "9db38936-fc71-4bb9-bbe0-4f56d94069bb",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Keilanni Argueta",
+      "nameParts": {
+        "first": "Keilanni",
+        "last": "Argueta",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Keilanni Argueta"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Keilanni Argueta",
+          "observations": [
+            {
+              "athleteId": "5dae6758-10dd-4562-a08c-dc11c2a95c8f",
+              "grade": 10,
+              "lastName": "Argueta",
+              "name": "Keilanni Argueta",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "greenfield"
         }
       ]
     },
@@ -417369,14 +417958,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "19",
+          "jersey": "4",
           "level": "varsity",
           "name": "Devinn Chiala",
           "observations": [
             {
               "athleteId": "3274a795-ca2c-4bed-a594-4a07d4884c3e",
               "grade": 10,
-              "jersey": "19",
+              "jersey": "4",
               "lastName": "Chiala",
               "name": "Devinn Chiala",
               "src": "maxpreps-roster"
@@ -423058,24 +423647,17 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "jersey",
-              "kept": "9",
-              "other": "6",
-              "src": "maxpreps-stats"
-            }
-          ],
+          "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "9",
+          "jersey": "6",
           "level": "varsity",
           "name": "Ava Humphreys",
           "observations": [
             {
               "athleteId": "139696e9-99c1-41dc-9cfc-b5daa81e85d4",
               "grade": 9,
-              "jersey": "9",
+              "jersey": "6",
               "lastName": "Humphreys",
               "name": "Ava Humphreys",
               "src": "maxpreps-roster"
@@ -438418,14 +439000,14 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "48",
+          "jersey": "5",
           "level": "varsity",
           "name": "Mayah Arreola",
           "observations": [
             {
               "athleteId": "a560d4f9-f5fe-4f6c-ad61-9e7a566cc046",
               "grade": 11,
-              "jersey": "48",
+              "jersey": "5",
               "lastName": "Arreola",
               "name": "Mayah Arreola",
               "src": "maxpreps-roster"
@@ -441368,6 +441950,60 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "eastlake"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p69f5cb945c",
+      "identifiers": [
+        {
+          "careerId": "7g4epdgrvrr22",
+          "careerProfileId": "32f2d507-d222-4277-9f7e-040456f0d8b4",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Odalyss Rincon",
+      "nameParts": {
+        "first": "Odalyss",
+        "last": "Rincon",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Odalyss Rincon"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Odalyss Rincon",
+          "observations": [
+            {
+              "athleteId": "bab1d834-4891-4efd-ac48-87f927ef7707",
+              "grade": 11,
+              "jersey": "12",
+              "lastName": "Rincon",
+              "name": "Odalyss Rincon",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -447305,6 +447941,62 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6b9145315b",
+      "identifiers": [
+        {
+          "careerId": "em9siu41fkcsc",
+          "careerProfileId": "1dc3bbae-5c7b-4585-88b3-65469c955f48",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Valeria Barreras",
+      "nameParts": {
+        "first": "Valeria",
+        "last": "Barreras",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Valeria Barreras"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Valeria Barreras",
+          "observations": [
+            {
+              "athleteId": "4bc84789-25b6-4249-9623-c15715d6779b",
+              "grade": 10,
+              "jersey": "7",
+              "lastName": "Barreras",
+              "name": "Valeria Barreras",
+              "positions": [
+                "D",
+                "MF"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D",
+            "MF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -449948,6 +450640,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6c2597917f",
+      "identifiers": [
+        {
+          "careerId": "junit9716j088",
+          "careerProfileId": "2c95c555-d086-4e1b-9c81-fea413689899",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Camila Zepeda",
+      "nameParts": {
+        "first": "Camila",
+        "last": "Zepeda",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Camila Zepeda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Camila Zepeda",
+          "observations": [
+            {
+              "athleteId": "2fe08fbf-946e-4e93-b285-e116f326806b",
+              "grade": 9,
+              "jersey": "24",
+              "lastName": "Zepeda",
+              "name": "Camila Zepeda",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -452062,7 +452808,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p6cba9d2a58",
@@ -452087,7 +452833,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -452095,7 +452841,7 @@
           "observations": [
             {
               "athleteId": "84b63cc2-c69f-4753-9a6f-4e243c141b68",
-              "grade": 9,
+              "grade": 10,
               "lastName": "Vallesteros",
               "name": "Yoseline Vallesteros",
               "src": "maxpreps-jv-roster"
@@ -520504,7 +521250,7 @@
       ],
       "stints": [
         {
-          "captain": false,
+          "captain": true,
           "conflicts": [],
           "grade": 12,
           "height": null,
@@ -520514,6 +521260,7 @@
           "observations": [
             {
               "athleteId": "7459e710-44f1-4703-81d0-1c7ac8be605d",
+              "captain": true,
               "grade": 12,
               "jersey": "6",
               "lastName": "Norton",
@@ -531824,14 +532571,14 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "40",
+          "jersey": "16",
           "level": "varsity",
           "name": "Camila Chavez",
           "observations": [
             {
               "athleteId": "3ab586b7-bbf4-4778-bbb6-40e1b3c532bb",
               "grade": 12,
-              "jersey": "40",
+              "jersey": "16",
               "lastName": "Chavez",
               "name": "Camila Chavez",
               "src": "maxpreps-roster"
@@ -546595,14 +547342,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "31",
+          "jersey": "00",
           "level": "varsity",
           "name": "Ally Solano",
           "observations": [
             {
               "athleteId": "69307389-05ab-40a7-b845-cc0c926833b8",
               "grade": 10,
-              "jersey": "31",
+              "jersey": "00",
               "lastName": "Solano",
               "name": "Ally Solano",
               "src": "maxpreps-roster"
@@ -608015,76 +608762,42 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "variant",
-          "name": "Jaslynn Delong"
-        }
-      ],
-      "classOf": 2027,
-      "classOfConflicts": [
-        {
-          "classOf": 2028,
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "soccer",
-          "src": "maxpreps-roster",
-          "team": "hollister"
-        }
-      ],
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "p91d7ba8a80",
       "identifiers": [
-        {
-          "careerId": "eeorgje9a9ubb",
-          "careerProfileId": "7aebc771-90ce-484a-a35f-3e547cd8e0d2",
-          "kind": "maxpreps-career"
-        },
         {
           "careerId": "hnsvqm2p9so00",
           "careerProfileId": "c708ac45-56ed-488e-8dbe-f91ebb9404a4",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Jaslynn DeLong",
+      "name": "Jaslynn Delong",
       "nameParts": {
         "first": "Jaslynn",
-        "last": "DeLong",
+        "last": "Delong",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "Jaslynn DeLong",
         "Jaslynn Delong"
       ],
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "12",
-              "other": "11",
-              "src": "maxpreps-roster"
-            }
-          ],
-          "grade": 12,
+          "conflicts": [],
+          "grade": 11,
           "height": null,
-          "jersey": "35",
+          "jersey": "1",
           "level": "varsity",
-          "name": "Jaslynn DeLong",
+          "name": "Jaslynn Delong",
           "observations": [
-            {
-              "athleteId": "0d8bb09d-bf41-493f-b070-d7643ca1f0a3",
-              "grade": 12,
-              "lastName": "DeLong",
-              "name": "Jaslynn DeLong",
-              "src": "maxpreps-roster"
-            },
             {
               "athleteId": "a940da60-a07a-4756-8376-b1c6231b94e0",
               "grade": 11,
-              "jersey": "35",
+              "jersey": "1",
               "lastName": "Delong",
               "name": "Jaslynn Delong",
               "src": "maxpreps-roster"
@@ -644714,14 +645427,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "21",
+          "jersey": "13",
           "level": "varsity",
           "name": "Kylie Drew",
           "observations": [
             {
               "athleteId": "ca8c8bba-f51f-4d3d-a73e-10b148b33319",
               "grade": 10,
-              "jersey": "21",
+              "jersey": "13",
               "lastName": "Drew",
               "name": "Kylie Drew",
               "src": "maxpreps-roster"
@@ -646312,24 +647025,17 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "jersey",
-              "kept": "29",
-              "other": "10",
-              "src": "maxpreps-stats"
-            }
-          ],
+          "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "29",
+          "jersey": "10",
           "level": "varsity",
           "name": "Jazlyn Saucedo",
           "observations": [
             {
               "athleteId": "e4dd66df-94b7-4bad-a0aa-079135606857",
               "grade": 10,
-              "jersey": "29",
+              "jersey": "10",
               "lastName": "Saucedo",
               "name": "Jazlyn Saucedo",
               "src": "maxpreps-roster"
@@ -687044,6 +687750,53 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pa6c5927177",
+      "identifiers": [
+        {
+          "careerId": "dibc8fu98q0sc",
+          "careerProfileId": "23dbfbea-dd33-414f-9375-e3266b6276e8",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Nevaeh Rodarte",
+      "nameParts": {
+        "first": "Nevaeh",
+        "last": "Rodarte",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Nevaeh Rodarte"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Nevaeh Rodarte",
+          "observations": [
+            {
+              "athleteId": "da7fe9fb-68ef-4be0-a116-229f4a5815c2",
+              "lastName": "Rodarte",
+              "name": "Nevaeh Rodarte",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "balboa-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pa6c9999988",
       "identifiers": [
         {
@@ -715353,14 +716106,14 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "44",
+          "jersey": "17",
           "level": "varsity",
           "name": "Lianni Preciado",
           "observations": [
             {
               "athleteId": "f05149f2-1a50-4708-b24e-724631031326",
               "grade": 12,
-              "jersey": "44",
+              "jersey": "17",
               "lastName": "Preciado",
               "name": "Lianni Preciado",
               "src": "maxpreps-roster"
@@ -783516,6 +784269,54 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "valley-volleyball-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbf4b616222",
+      "identifiers": [
+        {
+          "careerId": "5dn8pekp8t5o8",
+          "careerProfileId": "12a2d929-e6d0-4a28-8c42-a9c353e70b22",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Melissa Tapia",
+      "nameParts": {
+        "first": "Melissa",
+        "last": "Tapia",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Melissa Tapia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Melissa Tapia",
+          "observations": [
+            {
+              "athleteId": "97d30f2b-e889-4b07-bcd9-bd0b58149e1c",
+              "grade": 11,
+              "lastName": "Tapia",
+              "name": "Melissa Tapia",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "greenfield"
         }
       ]
     },
@@ -851767,14 +852568,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "28",
+          "jersey": "23",
           "level": "varsity",
           "name": "Manaya Rivera",
           "observations": [
             {
               "athleteId": "42efa8cd-18a3-4f05-ac84-a22c53ba11fe",
               "grade": 10,
-              "jersey": "28",
+              "jersey": "23",
               "lastName": "Rivera",
               "name": "Manaya Rivera",
               "src": "maxpreps-roster"
@@ -909595,7 +910396,7 @@
       ],
       "stints": [
         {
-          "captain": false,
+          "captain": true,
           "conflicts": [],
           "grade": 11,
           "height": null,
@@ -909605,6 +910406,7 @@
           "observations": [
             {
               "athleteId": "e8b4ee84-3c1d-45df-8e71-0ca8a19e7df0",
+              "captain": true,
               "grade": 11,
               "jersey": "2",
               "lastName": "Johnson",
@@ -913374,6 +914176,54 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pe04b5c155c",
+      "identifiers": [
+        {
+          "careerId": "agcufla6fj1ff",
+          "careerProfileId": "7c509a87-bba0-4854-9848-87d9b58e0c09",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Crystal De Jesus",
+      "nameParts": {
+        "first": "Crystal",
+        "last": "De Jesus",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Crystal De Jesus"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "jv",
+          "name": "Crystal De Jesus",
+          "observations": [
+            {
+              "athleteId": "4b4f8bf8-e2d3-487c-9564-aa7eac0feff7",
+              "grade": 12,
+              "lastName": "De Jesus",
+              "name": "Crystal De Jesus",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "greenfield"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pe04ccd58fb",
       "identifiers": [
         {
@@ -915810,7 +916660,7 @@
       ],
       "stints": [
         {
-          "captain": false,
+          "captain": true,
           "conflicts": [],
           "grade": 10,
           "height": null,
@@ -915820,6 +916670,7 @@
           "observations": [
             {
               "athleteId": "ff62e9d9-147c-4703-9d3d-66fd1c2ccbbc",
+              "captain": true,
               "grade": 10,
               "jersey": "13",
               "lastName": "Tran",
@@ -951214,14 +952065,14 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "41",
+          "jersey": "7",
           "level": "varsity",
           "name": "Madeleine Damm",
           "observations": [
             {
               "athleteId": "bb4ba0d6-6fa4-4cca-a61b-c6000fd2678a",
               "grade": 12,
-              "jersey": "41",
+              "jersey": "7",
               "lastName": "Damm",
               "name": "Madeleine Damm",
               "src": "maxpreps-roster"
@@ -970111,6 +970962,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pee401bcaa4",
+      "identifiers": [
+        {
+          "careerId": "1rbgdckouug22",
+          "careerProfileId": "859ecaab-004c-47ca-9579-d4b4be7d7b4c",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Kaylee Grossen",
+      "nameParts": {
+        "first": "Kaylee",
+        "last": "Grossen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaylee Grossen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Kaylee Grossen",
+          "observations": [
+            {
+              "athleteId": "beb9096e-2e11-489c-ad2d-7812bee87709",
+              "grade": 11,
+              "jersey": "5",
+              "lastName": "Grossen",
+              "name": "Kaylee Grossen",
+              "positions": [
+                "FORW"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "FORW"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -982059,24 +982964,17 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "jersey",
-              "kept": "42",
-              "other": "11",
-              "src": "maxpreps-stats"
-            }
-          ],
+          "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "42",
+          "jersey": "11",
           "level": "varsity",
           "name": "Ana Kaplansky",
           "observations": [
             {
               "athleteId": "e41a0448-8942-4a19-aab5-4bed0deb3d13",
               "grade": 12,
-              "jersey": "42",
+              "jersey": "11",
               "lastName": "Kaplansky",
               "name": "Ana Kaplansky",
               "src": "maxpreps-roster"
@@ -1004668,14 +1005566,14 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "36",
+          "jersey": "12",
           "level": "varsity",
           "name": "Grace Garman",
           "observations": [
             {
               "athleteId": "37a4be59-622a-4bae-bde4-3aa5f8da9759",
               "grade": 11,
-              "jersey": "36",
+              "jersey": "12",
               "lastName": "Garman",
               "name": "Grace Garman",
               "src": "maxpreps-roster"
@@ -1010425,6 +1011323,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "union-volleyball-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf8779874fd",
+      "identifiers": [
+        {
+          "careerId": "gt463gtkseo99",
+          "careerProfileId": "3040dfd2-16cc-4f7d-9bc0-71d357f88dea",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Kailyn Plascensia",
+      "nameParts": {
+        "first": "Kailyn",
+        "last": "Plascensia",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kailyn Plascensia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Kailyn Plascensia",
+          "observations": [
+            {
+              "athleteId": "8f78d353-52ff-4d4a-a016-66e19cfad577",
+              "grade": 9,
+              "jersey": "2",
+              "lastName": "Plascensia",
+              "name": "Kailyn Plascensia",
+              "positions": [
+                "D"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "anzar"
         }
       ]
     },
@@ -1041808,38 +1042760,6 @@
       ],
       "sport": "field-hockey",
       "team": "willow-glen"
-    },
-    {
-      "kind": "same-name-two-careers",
-      "names": [
-        "Jaslynn DeLong",
-        "Jaslynn Delong"
-      ],
-      "note": "MaxPreps careers eeorgje9a9ubb and hnsvqm2p9so00 are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
-      "players": [
-        "p91d7ba8a80"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "hollister"
-    },
-    {
-      "kind": "same-name-two-careers",
-      "names": [
-        "Sofia Madrid Posada",
-        "Sofia Madrid-Posada"
-      ],
-      "note": "MaxPreps careers 3u07ihbel20j3 and 9f3hvg5cldstd are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
-      "players": [
-        "p24d259b323"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "hollister"
     },
     {
       "kind": "same-name-two-careers",

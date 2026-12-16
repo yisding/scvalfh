@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T07:08:27.408Z",
+  "fetchedAt": "2026-12-16T14:57:48.058Z",
   "fixtures": [
     {
       "claims": {
@@ -4282,26 +4282,7 @@
             }
           },
           "ref": "ea0e0c99-7b5c-4425-995a-5f813176ab98"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "ea0e0c99-7b5c-4425-995a-5f813176ab98",
-              "published": {
-                "away": 0,
-                "home": 2
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 0-2 (Westmoor–South San Francisco); si.com reports 0-3. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 0,
-                  "home": 3
-                }
-              }
-            },
-            "ref": "contest:ea0e0c99-7b5c-4425-995a-5f813176ab98"
-          }
-        ]
+        }
       },
       "id": "2026-12-01-westmoor-at-south-san-francisco",
       "published": [
@@ -16253,7 +16234,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T19:56:50",
+              "maxprepsModifiedOn": "2026-12-16T12:49:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -20833,7 +20814,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T06:30:14",
+              "maxprepsModifiedOn": "2026-12-16T11:12:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -20899,7 +20880,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T04:22:04",
+              "maxprepsModifiedOn": "2026-12-16T09:09:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -20965,7 +20946,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T04:07:45",
+              "maxprepsModifiedOn": "2026-12-16T08:30:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -20978,7 +20959,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "San Jose High Academy"
             }
           },
           "ref": "8f559b6f-3f9d-49c6-88e2-c2012827052f"
@@ -21026,6 +21007,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Gunderson",
+              "result": null,
+              "score": null,
+              "slug": "gunderson",
+              "teamId": "aa94942a-3659-42ea-8c1a-463de8693f1f"
+            },
+            "contestId": "e4d4b22c-8252-4756-b824-293bac6202bc",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-15",
+            "dateLocal": "2026-12-15T18:00:00",
+            "dateUtc": "2026-12-16T02:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Independence",
+              "result": null,
+              "score": null,
+              "slug": "independence",
+              "teamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "west-valley",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-16T08:29:28",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "score-pending",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/gunderson-san-jose-vs-independence-san-jose/12-15-2026/?c=e4d4b22c-8252-4756-b824-293bac6202bc",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/independence-high-school-san-jose-ca/gamde50b789c3?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+            },
+            "venue": {
+              "text": "Independence High School-San Jose"
+            }
+          },
+          "ref": "e4d4b22c-8252-4756-b824-293bac6202bc"
+        },
         "official": {
           "fixture": {
             "awayName": "Gunderson",
@@ -21039,10 +21076,84 @@
             "source": "bval-docx",
             "time": "18:00"
           },
+          "lastMatch": {
+            "contestId": "e4d4b22c-8252-4756-b824-293bac6202bc",
+            "stamp": {
+              "division": "west-valley",
+              "fixtureId": "west-valley:2026-12-15:gunderson@independence",
+              "pass": "same-date",
+              "scheduledDate": "2026-12-15",
+              "source": "bval-docx"
+            }
+          },
           "ref": "west-valley:2026-12-15:gunderson@independence"
-        }
+        },
+        "sblive": [
+          {
+            "fill": {
+              "contestId": "e4d4b22c-8252-4756-b824-293bac6202bc",
+              "published": {
+                "away": {
+                  "result": "L",
+                  "score": 0
+                },
+                "backfill": {
+                  "maxpreps": null,
+                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
+                  "rule": "score-pending",
+                  "sbliveGameId": "6855663"
+                },
+                "decider": "REG",
+                "forfeitBy": null,
+                "home": {
+                  "result": "W",
+                  "score": 4
+                },
+                "isForfeit": false,
+                "isOt": false,
+                "otPeriods": 0,
+                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6855663-gunderson-vs-independence"
+              },
+              "rule": "score-pending"
+            },
+            "ref": "6855663",
+            "row": {
+              "dateIso": "2026-12-15T18:00:00.000-08:00",
+              "dateKey": "2026-12-15",
+              "gameTypeLabel": null,
+              "isFinal": true,
+              "isScored": true,
+              "origin": "scoreboard",
+              "sbliveGameId": "6855663",
+              "sides": [
+                {
+                  "name": "Gunderson",
+                  "sbliveSchoolId": "12978",
+                  "sbliveTeamId": null,
+                  "score": 0,
+                  "slug": "gunderson",
+                  "via": "school-id"
+                },
+                {
+                  "name": "Independence",
+                  "sbliveSchoolId": "10739",
+                  "sbliveTeamId": null,
+                  "score": 4,
+                  "slug": "independence",
+                  "via": "school-id"
+                }
+              ],
+              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6855663-gunderson-vs-independence"
+            }
+          }
+        ]
       },
-      "id": "2026-12-15-gunderson-at-independence"
+      "id": "2026-12-15-gunderson-at-independence~2",
+      "published": [
+        {
+          "contestId": "e4d4b22c-8252-4756-b824-293bac6202bc"
+        }
+      ]
     },
     {
       "claims": {
@@ -21084,7 +21195,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T05:52:13",
+              "maxprepsModifiedOn": "2026-12-16T08:29:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21097,7 +21208,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Mt. Pleasant High School"
             }
           },
           "ref": "55953e4d-a7c7-4bad-bb48-70a121238074"
@@ -21426,8 +21537,8 @@
             },
             "countsFor": null,
             "dateKey": "2026-12-15",
-            "dateLocal": "2026-12-15T17:00:00",
-            "dateUtc": "2026-12-16T01:00:00Z",
+            "dateLocal": "2026-12-15T16:00:00",
+            "dateUtc": "2026-12-16T00:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -21447,7 +21558,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T21:30:33",
+              "maxprepsModifiedOn": "2026-12-16T08:29:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21579,7 +21690,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T04:34:50",
+              "maxprepsModifiedOn": "2026-12-16T08:29:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21645,7 +21756,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T06:06:21",
+              "maxprepsModifiedOn": "2026-12-16T11:12:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21658,7 +21769,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/andrew-hill-high-school-san-jose-ca/gameeb4ee9cab?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
-              "text": null
+              "text": "Andrew Hill High School"
             }
           },
           "ref": "07199c2f-7c88-4473-893c-e1c985c0dba5"
@@ -21810,7 +21921,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T07:04:40",
+              "maxprepsModifiedOn": "2026-12-16T08:29:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -32989,7 +33100,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T22:30:17",
+              "maxprepsModifiedOn": "2026-12-16T10:32:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
