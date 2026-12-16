@@ -69,6 +69,7 @@ describe('soccerClubTeamWords', () => {
       'NV/SJ United 2009/10G Storm': 'Storm G2009/10',
       // An age group is not a birth year and is left out, as is "Girls".
       'AFC U16 GA': 'GA',
+      'AFC U15GA': 'GA',
       'High School Girls': 'High School',
       'Panthers Black U17G': 'Panthers Black',
       'Sunnyvale U19G Red 08/09': 'Red G2008/09',
