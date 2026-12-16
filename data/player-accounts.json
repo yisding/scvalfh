@@ -1193,6 +1193,27 @@
       ]
     },
     {
+      "playerId": "p0250d6593c",
+      "name": "Adriana Diaz",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/adriana_diaz4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC '(G11) Burlingame SC ECNL RL G11' (~7 mi from South San Francisco). No class year (G11 fits 2029). No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p0253981f46",
       "name": "Lucia Mariscal",
       "accounts": [
@@ -4210,6 +4231,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (2027 18-Oliveira; Girls 15-Den Hartog; Girls 16-Adams; VVA 17-DeRuiter; Valley Volleyball Academy); class of 2027. On Valley Volleyball Academy's league roster (2025-26 VVA 17-DeRuiter). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p072d0df993",
+      "name": "Lexie Scundi",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/lexie-scundi/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2029 agrees with grade 10; club MVLA ECNL, the club clubs.json ties her to (MVLA ECNL G2010/11); text says she attends 'Mountain View in California'. Lacks: the school link goes to team/ca/mountain-view/ (Mountain View High School, El Monte, CA) instead of ours (team/ca/mountain-view-1/, Mountain View, CA) - a mislinked look-alike. School link: https://prepsoccer.com/team/ca/mountain-view/ (Mountain View High School Soccer | El Monte, CA | Prep Soccer)); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Lexie Scundi is a 5'3\" Defender in the 2029 class. Scundi attends Mountain View in California and plays club soccer for MVLA ECNL . Scundi's Player Profile was created on September 23, 2025.”)."
         }
       ]
     },
@@ -19297,6 +19339,27 @@
       ]
     },
     {
+      "playerId": "p1e6ab53b1f",
+      "name": "Mabel Larson",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mabel_larson",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page team 'SF United U15G Azul'; clubs.json has her on the ECNL RL G2009/10 team); class of 2030 (row has no grade)); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p1e6c9d56fb",
       "name": "Shea Weckesser",
       "accounts": [
@@ -26415,6 +26478,43 @@
       ]
     },
     {
+      "playerId": "p294f1751af",
+      "name": "Kaavya Raman",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kaavya_raman",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Palo Alto SC (tie ECNL RL G2008/09); class of 2028 agrees. A second page kaavya_raman2 gives zip 94087 (Sunnyvale = Fremont HS's city) and no class; both point at her); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”).",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kaavya_raman2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: hometown in the school's city: zip 94087 (Sunnyvale); only California page of the name besides kaavya_raman (Palo Alto SC, class 2028), which is also hers. Page gives no class year, club or school). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“hometown: (zip 94087)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p2985953bd2",
       "name": "Maddie Owings",
       "accounts": [
@@ -27608,6 +27708,27 @@
       ]
     },
     {
+      "playerId": "p2b9c5bd6ed",
+      "name": "Sapna Kumar",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sapna_kumar",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: De Anza Force (San Jose); class of 2028 agrees. No tie in clubs.json); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p2ba8fa4bb8",
       "name": "Alexis Musselwhite",
       "accounts": [
@@ -28643,6 +28764,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/erin_sweeney7",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: De Anza Force (tie Force (CA) ECNL RL G2009/10); class of 2028 agrees); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
         }
       ]
     },
@@ -30249,6 +30385,27 @@
       ]
     },
     {
+      "playerId": "p2f4f327028",
+      "name": "Aanya Palaniappan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/aanya_palaniappan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2009/10; page '(G10) Burlingame SC ECNL RL G10'). No class year on page (G10 fits 2028)). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p2f5324a0ab",
       "name": "Rui Ortiz",
       "accounts": [
@@ -31267,6 +31424,27 @@
           ],
           "classOf": 2029,
           "note": "On Live Oak High School's own boys basketball team on Hudl (Live Oak JV Boys Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p313c02a622",
+      "name": "Aubrey Stubson",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/aubrey_stubson",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2011G Gold (~10 mi from Atherton). No class year (2011G fits 2029). No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
         }
       ]
     },
@@ -44067,6 +44245,27 @@
       ]
     },
     {
+      "playerId": "p4471478156",
+      "name": "Ava Chanthyasack",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ava_chanthyasack",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: San Francisco Elite Academy (page teams 2009/10G and 2010/11G ECNL RL); class of 2030 agrees); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p448121f4c8",
       "name": "Julia Auldridge",
       "accounts": [
@@ -45035,6 +45234,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names no club; its class of 2027 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2027. On Lakas Volleyball Club's league roster (2025-26 Lakas 17 Elite). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p461e17c0ef",
+      "name": "MacKenzie Quan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mackenzie_quan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page 'SF United U16G ECNL RL'); class of 2029 (row has no grade)); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029”)."
         }
       ]
     },
@@ -49505,6 +49725,27 @@
       ]
     },
     {
+      "playerId": "p4e163e798f",
+      "name": "Carmen Bazan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/carmen_bazan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: De Anza Force (tie Force (CA) ECNL RL G2009/10); class of 2028 agrees); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p4e30c2bd2c",
       "name": "Ethan Simon",
       "accounts": [
@@ -49585,6 +49826,27 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits softball profile: class of 2027, San Jose, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "p4e4987e3f8",
+      "name": "Layla Marin-Valencia",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/layla_marin",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names the row’s school; class of 2029 agrees with the roster. The page names her Layla Marin. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“High school: ICA, San Francisco, CA; classYear 2029; hometown: (zip 94124)”)."
         }
       ]
     },
@@ -49771,6 +50033,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (G15 Red; G16 Black; Girls 17 Black; Mountain View Volleyball Club); class of 2027. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 17 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p4ecdd50143",
+      "name": "Hannah Winger",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/hannah_winger",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (tie ECNL RL G2011/12; page 'SF United U15G ECNL RL'); class of 2030 agrees); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
         }
       ]
     },
@@ -50867,6 +51150,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p50b651506b",
+      "name": "Fiona Fitzpatrick",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/fiona_fitzpatrick2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2009/10; page '(G10) Burlingame SC ECNL RL G10'). No class year on page. A lacrosse page fiona_fitzpatrick (no class, no club, no place) not linked). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
         }
       ]
     },
@@ -58864,6 +59168,27 @@
           ],
           "classOf": 2029,
           "note": "On Mountain View High School's own volleyball team on Hudl (Mountain View High School - Girls Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p5d90ec31f3",
+      "name": "Natalia Hernandez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/natalia_hernandez6",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2009/10; page '(G10) Burlingame SC ECNL RL G10'). No class year on page. The other California natalia_hernandez* pages are Southern California volleyball players with other schools named, so not competing candidates). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
         }
       ]
     },
@@ -75301,6 +75626,27 @@
       ]
     },
     {
+      "playerId": "p77e4443518",
+      "name": "Maya Amlani",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maya_amlani",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2011G Gold (Burlingame borders Hillsborough). No class year (2011G fits 2029-30). No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p77e5f67ad6",
       "name": "Iris Li",
       "accounts": [
@@ -75690,6 +76036,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (OMNI Girl's 16 National; OMNI Volleyball Club); class of 2028. On OMNI's league roster (2025-26 OMNI 16 National). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p786072dbb4",
+      "name": "Pooja Nandigam",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/pooja_nandigam",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030; hometown: Palo Alto, CA (zip 94306)”)."
         }
       ]
     },
@@ -77374,6 +77741,27 @@
       ]
     },
     {
+      "playerId": "p7b6aa00430",
+      "name": "Miya Steinbach",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/miya_steinbach",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2009/10; page '(G10) Burlingame SC ECNL RL G10'). No class year on page). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p7b73965ba0",
       "name": "Tashi Perkins",
       "accounts": [
@@ -77903,6 +78291,27 @@
       ]
     },
     {
+      "playerId": "p7c8bf3f027",
+      "name": "Sofia Mezvrishvili",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sofia_mezvrishvili",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page 'SF United U17G ECNL RL'); class of 2028 (row has no grade); state CA; only California page of the name); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p7c8c520177",
       "name": "Kendall Lichtenstein",
       "accounts": [
@@ -78265,6 +78674,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p7d34334749",
+      "name": "Livy Niederjohn",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/livy_niederjohn",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“High school: Presentation High School, San Jose, CA; classYear 2028; hometown: San Jose, CA (zip 95124)”)."
         }
       ]
     },
@@ -79152,6 +79582,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (NorCal 15-3 White; NorCal Volleyball Club); class of 2029. On NorCal Volleyball Club's league roster (2025-26 NorCal 15-3 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p7e4a6f10d2",
+      "name": "Elena Florensa",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elena_florensa",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: San Francisco Elite Academy (tie ECNL RL G2010/11; page '2010/11G ECNL RL (U16)' and other SFEA teams); class of 2030 agrees); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
         }
       ]
     },
@@ -80457,6 +80908,27 @@
       ]
     },
     {
+      "playerId": "p8070b0d8c5",
+      "name": "Lyla Vaughn",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lyla_vaughn",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2011G White (~8 mi from Pacifica). No class year. No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p8084a65909",
       "name": "Maggie Vasquez",
       "accounts": [
@@ -81653,6 +82125,27 @@
       ]
     },
     {
+      "playerId": "p82c4954f2e",
+      "name": "Micah McNally",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/micah_mcnally",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: hometown near the school: Brisbane, CA (~6 mi; in Oceana's district, Jefferson Union HSD); class of 2029 agrees; club Burlingame Soccer Club ECNL-RL 2010-2011); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029; hometown: Brisbane, CA (zip 9400)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p82c6366f6b",
       "name": "Michelle Vallejo Banuelos",
       "accounts": [
@@ -82384,6 +82877,27 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (13 National North; Academy Volleyball); class of 2031. On Academy Volleyball Club's league roster (2025-26 Academy North 13 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p83d90a0f3f",
+      "name": "Finley Rauseo",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/finley_rauseo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: San Francisco Elite Academy (tie ECNL RL G2009/10; page '2009/10G ECNL RL (U17)'); class of 2029 (row has no grade)); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029”)."
         }
       ]
     },
@@ -84015,6 +84529,27 @@
           ],
           "classOf": 2028,
           "note": "On Los Gatos High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p85f0565181",
+      "name": "Bianca Hlousek",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/bianca_hlousek",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030; hometown: (zip 94404)”)."
         }
       ]
     },
@@ -87709,6 +88244,27 @@
           ],
           "classOf": 2029,
           "note": "On Soledad High School's own volleyball team on Hudl; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8c1c71299b",
+      "name": "Mabel Sclafani",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mabel_sclafani",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: De Anza Force (tie G2009/10 Elite); class of 2029 agrees); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029”)."
         }
       ]
     },
@@ -93942,6 +94498,27 @@
       ]
     },
     {
+      "playerId": "p965bfc4a26",
+      "name": "Camille Martichoux",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/camille_martichoux",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2011G White (Burlingame borders San Mateo). No class year. No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p96665a69b7",
       "name": "Juliette Benadon",
       "accounts": [
@@ -95628,6 +96205,27 @@
       ]
     },
     {
+      "playerId": "p997473f2c9",
+      "name": "Liv Portolan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/liv_portolan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: hometown near the school: San Bruno, CA 94066 (~5 mi from Burlingame); class of 2027 agrees); class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027; hometown: San Bruno, CA (zip 94066)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p997fd91379",
       "name": "Addison Monnastes",
       "accounts": [
@@ -97013,6 +97611,27 @@
       ]
     },
     {
+      "playerId": "p9bda2bd254",
+      "name": "Gaurika Handa",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/gaurika_handa",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2009G Gold (Burlingame borders San Mateo). No class year on page (2009G fits 2027). No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "p9bf491f379",
       "name": "Brooke Ledwith",
       "accounts": [
@@ -97282,6 +97901,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Geneva Chan '27 Recruiting Profile | Terra Nova High School | Pacifica, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/geneva_chan2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“High school: Terra Nova High School, Pacifica, CA; classYear 2027; hometown: Pacifica, CA (zip 94044)”)."
         }
       ]
     },
@@ -101417,6 +102051,27 @@
       ]
     },
     {
+      "playerId": "pa2565955bc",
+      "name": "Lana Leung",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lana_leung",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: San Francisco Elite Academy (tie ECNL RL G2011/12; page '2011/12G ECNL RL (U15)'); class of 2030 agrees); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pa262413d67",
       "name": "Brooke Reedy",
       "accounts": [
@@ -104045,6 +104700,27 @@
       ]
     },
     {
+      "playerId": "pa69eee1f3b",
+      "name": "Kyla Margolin",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kyla_margolin",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2009G Gold (Burlingame borders San Mateo). No class year on page; a 2009 birth year fits class 2028 only for a late-2009 birthday (else 2027). No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "pa6a0c68abe",
       "name": "Amaya Fujii",
       "accounts": [
@@ -106414,6 +107090,27 @@
       ]
     },
     {
+      "playerId": "paa905835a9",
+      "name": "Lara Rezende",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lara_rezende",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2009/10; page '(G10) Burlingame SC ECNL RL G10'). No class year on page). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "paa926d55d5",
       "name": "Alba Fiorentini",
       "accounts": [
@@ -106653,6 +107350,27 @@
           ],
           "classOf": 2027,
           "note": "On St. Ignatius' varsity field hockey team on Hudl (SICP Women's Field Hockey Varsity); the profile also lists soccer."
+        }
+      ]
+    },
+    {
+      "playerId": "pab0f484e54",
+      "name": "Vivian Pratt",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/vivian_pratt",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: De Anza Force (San Jose); class of 2028 agrees. No tie in clubs.json); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
         }
       ]
     },
@@ -110361,6 +111079,27 @@
       ]
     },
     {
+      "playerId": "pb158308164",
+      "name": "Grace Ward",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/grace_ward7",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2011/12; page 'Burlingame SC 2011G Gold'). No class year on page). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "pb169b9001e",
       "name": "Madison MacAloney",
       "accounts": [
@@ -111841,6 +112580,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (17 Lynda; Union Volleyball Academy); class of 2027. On Union Volleyball Academy's league roster (2025-26 UVA 17 Lynda). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pb3dff12512",
+      "name": "Coral McIntyre",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/coral_mcintyre",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: SF United FC 'SF United U16G Azul' (San Francisco); class of 2029 agrees. No tie in clubs.json); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029”)."
         }
       ]
     },
@@ -114212,6 +114972,27 @@
       ]
     },
     {
+      "playerId": "pb8d26b75f5",
+      "name": "Madison Munoz",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/madison_munoz4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“High school: Sacred Heart Cathedral Women's Soccer; classYear 2028; hometown: San Francisco, CA (zip 94122)”)."
+        }
+      ]
+    },
+    {
       "playerId": "pb8ffe20e9a",
       "name": "Madison Gensler",
       "accounts": [
@@ -114286,6 +115067,27 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names no club; its class of 2030 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2030. On Absolute Volleyball Club's league roster (2025-26 Absolute 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pb91fad1ebf",
+      "name": "Xochitl Dye",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/xochitl_dye",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: De Anza Force SC-Girls, 09G ECNL-RL (a San Jose/Cupertino club; Del Mar is in San Jose); class of 2027 agrees. No tie in clubs.json); class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027”)."
         }
       ]
     },
@@ -114538,6 +115340,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (NorCal 13-2 Blue; NorCal Volleyball Club); no class year. On NorCal Volleyball Club's league roster (2025-26 NorCal 13-2 Blue). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pb963372c0a",
+      "name": "Mya Martinez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mya_martinez7",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029; hometown: (zip 95132)”)."
         }
       ]
     },
@@ -119783,6 +120606,27 @@
       ]
     },
     {
+      "playerId": "pc11f1c9e16",
+      "name": "Siri Patel",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/siri_patel",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to in clubs.json: Burlingame SC (tie: ECNL RL G2008/09; page team '(G09) Burlingame SC ECNL RL G09'). Page states no class year (G09 fits 2027)). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "pc1219b9f68",
       "name": "Cooper Christensen",
       "accounts": [
@@ -123495,6 +124339,27 @@
           ],
           "classOf": 2027,
           "note": "Hudl profile lists \"Girls' Varsity Field Hockey\" (La Jolla Country Day School, 2021 - 2026), class of 2027, La Jolla, CA, jersey 3; page name \"Lillia Howe\"."
+        }
+      ]
+    },
+    {
+      "playerId": "pc7bfbb16c5",
+      "name": "Kimaaya Mehta",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kimaaya_mehta",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027; hometown: San Francisco, CA (zip 94122)”)."
         }
       ]
     },
@@ -127238,6 +128103,27 @@
       ]
     },
     {
+      "playerId": "pce94889d9e",
+      "name": "Jenna Johst",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/jenna_johst",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: De Anza Force (tie Force (CA) ECNL RL G2009/10); class of 2028 agrees); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "pce95e74fa4",
       "name": "Kailah O’Doherty",
       "accounts": [
@@ -130810,6 +131696,27 @@
       ]
     },
     {
+      "playerId": "pd45c236be2",
+      "name": "Teya Beliso",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/teya_beliso",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC 2011G Gold (Burlingame borders Millbrae). No class year. No tie in clubs.json). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd46663e546",
       "name": "Addison Lenz",
       "accounts": [
@@ -131343,6 +132250,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Sofia Hofman '27 Recruiting Profile | Presentation High School | San Jose, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sofia_hofman2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: De Anza Force (San Jose); class of 2027 agrees. A second, team-created page sofia_hofman (De Anza Force SC-Girls 09G ECNL-RL, no class year) is very likely the same girl; not linked separately); class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027”)."
         }
       ]
     },
@@ -135716,6 +136638,27 @@
       ]
     },
     {
+      "playerId": "pdbea85e2a1",
+      "name": "Olivia Madsen",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/olivia_madsen4",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: San Jose Express Water Polo (her water polo page); class of 2030 agrees. clubs.json ties her to Los Gatos United (soccer). Another page olivia_madsen3 (volleyball, Aspire NW, Oregon) is someone else); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pdbf3a9a5a6",
       "name": "Olivia Eastburn",
       "accounts": [
@@ -138974,6 +139917,27 @@
       ]
     },
     {
+      "playerId": "pe1e2f408eb",
+      "name": "Haia Kamoroff",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/haia_kamoroff",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page 'SF United U16G ECNL RL'); class of 2029 (row has no grade)); class of 2029 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe1ef5e4865",
       "name": "McKenna Parker",
       "accounts": [
@@ -139114,6 +140078,27 @@
           ],
           "classOf": 2028,
           "note": "On Leigh High School's own girls soccer team on Hudl (Womens Varsity Soccer (2026 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pe23e48aa5c",
+      "name": "Isabella Ramirez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isabella_ramirez26",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page: it states the row’s class year and a hometown in the school’s area; class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2030; hometown: (zip 95110)”)."
         }
       ]
     },
@@ -139931,6 +140916,27 @@
       ]
     },
     {
+      "playerId": "pe37977306f",
+      "name": "Elia Mas",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/elia-mas/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2027 (row has no grade); 'attends in California'; the only PrepSoccer page of the name (no -2) and no SportsRecruits page of the name, so the only one in California. Lacks: no school, no club (clubs.json ties her to Santa Cruz United FC), no city. Weaker); class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Elia Mas is a Defender in the 2027 class. Mas attends in California. Mas's Player Profile was created on November 29, 2024.”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe37e0f4f4d",
       "name": "Talia Ballout",
       "accounts": [
@@ -140222,6 +141228,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (15 National North; Academy Volleyball; Red Rock 12-1 Gil; Red Rock Volleyball); class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 15 National). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pe3e0a7afcb",
+      "name": "Quinn Berube",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/quinn_berube",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: De Anza Force (San Jose/Cupertino, ~12 mi from Milpitas); class of 2028 agrees. No tie in clubs.json); class of 2028 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2028”)."
         }
       ]
     },
@@ -146636,6 +147663,27 @@
       ]
     },
     {
+      "playerId": "pee75129550",
+      "name": "Rinka Okamoto",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/rinka_okamoto",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page 'SF United U19G ECNL RL'); class of 2027 (row has no grade)); class of 2027 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pee76dd5dc0",
       "name": "Barrett Bruel",
       "accounts": [
@@ -150788,6 +151836,27 @@
       ]
     },
     {
+      "playerId": "pf592d01874",
+      "name": "Stella Yerena",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/stella-yerena/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2030 agrees with grade 9; 'attends in California'; the only PrepSoccer page of the name and no SportsRecruits page of it, so the only one in California; club Almaden FC (San Jose, ~35 mi from Watsonville, so not near). Lacks: no school, no city. No club tie in clubs.json); class of 2030 agrees with the roster. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Stella Yerena is a Midfielder/Forward in the 2030 class. Yerena attends in California and plays club soccer for Almaden FC . Yerena's Player Profile was created on October 30, 2025.”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf598ff21dc",
       "name": "Julia Cai",
       "accounts": [
@@ -153782,6 +154851,27 @@
       ]
     },
     {
+      "playerId": "pfac24b46f4",
+      "name": "Reina Chen",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/reina_chen",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: Burlingame SC (tie ECNL RL G2010/11; page '(G11) Burlingame SC ECNL RL G11'). No class year on page (G11 fits 2029)). Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“”)."
+        }
+      ]
+    },
+    {
       "playerId": "pfac8d44afa",
       "name": "Aoife O'Connor",
       "accounts": [
@@ -154424,6 +155514,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (Red Rock Alameda 16 Ashia; Red Rock Volleyball); class of 2028. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 16 Ashia - Alameda). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pfbeb64773c",
+      "name": "Avril Arevalo Esparza",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/avril_arevalo2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club she is tied to: SF United FC (page 'SF United U19G ECNL RL'); class of 2027 (row has no grade)); class of 2027 agrees with the roster. The page names her Avril Arevalo. Found by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“classYear 2027”)."
         }
       ]
     },

@@ -40,7 +40,7 @@
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34620,
+    "observations": 34674,
     "players": 17441,
     "review": 123,
     "stintConflicts": 229,
@@ -8886,6 +8886,11 @@
               "lastName": "Diaz",
               "name": "Adriana Diaz",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/adriana_diaz4"
             }
           ],
           "positions": [],
@@ -28537,6 +28542,12 @@
               "jersey": "12",
               "name": "L. Scundi",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/lexie-scundi/"
             }
           ],
           "positions": [
@@ -126364,7 +126375,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p1e6ab53b1f",
@@ -126401,6 +126412,12 @@
               "lastName": "Larson",
               "name": "Mabel Larson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mabel_larson"
             }
           ],
           "positions": [],
@@ -173649,6 +173666,17 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kaavya_raman"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kaavya_raman2"
             }
           ],
           "positions": [
@@ -182533,6 +182561,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sapna_kumar"
             }
           ],
           "positions": [
@@ -188873,6 +188907,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23233017"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/erin_sweeney7"
             }
           ],
           "positions": [],
@@ -198284,6 +198324,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/aanya_palaniappan"
             }
           ],
           "positions": [
@@ -206368,6 +206413,11 @@
               "lastName": "Stubson",
               "name": "Aubrey Stubson",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/aubrey_stubson"
             }
           ],
           "positions": [],
@@ -287879,6 +287929,12 @@
                 "D"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/ava_chanthyasack"
             }
           ],
           "positions": [
@@ -294463,7 +294519,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p461e17c0ef",
@@ -294505,6 +294561,12 @@
               "jersey": "19",
               "name": "M. Quan",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mackenzie_quan"
             }
           ],
           "positions": [],
@@ -327627,6 +327689,12 @@
               "lastName": "Bazan",
               "name": "Carmen Bazan",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/carmen_bazan"
             }
           ],
           "positions": [],
@@ -328278,7 +328346,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4e4987e3f8",
@@ -328318,6 +328386,12 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/layla_marin"
             }
           ],
           "positions": [
@@ -330191,6 +330265,12 @@
                 "STRK"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/hannah_winger"
             }
           ],
           "positions": [
@@ -337828,6 +337908,11 @@
               "lastName": "Fitzpatrick",
               "name": "Fiona Fitzpatrick",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/fiona_fitzpatrick2"
             }
           ],
           "positions": [],
@@ -391164,6 +391249,11 @@
               "lastName": "Hernandez",
               "name": "Natalia Hernandez",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/natalia_hernandez6"
             }
           ],
           "positions": [],
@@ -498990,6 +499080,11 @@
               "lastName": "Amlani",
               "name": "Maya Amlani",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maya_amlani"
             }
           ],
           "positions": [],
@@ -501494,6 +501589,12 @@
               "lastName": "Nandigam",
               "name": "Pooja Nandigam",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://iwlca.sportsrecruits.com/athlete/pooja_nandigam"
             }
           ],
           "positions": [],
@@ -513337,6 +513438,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/miya_steinbach"
             }
           ],
           "positions": [
@@ -517388,7 +517494,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p7c8bf3f027",
@@ -517433,6 +517539,12 @@
               "jersey": "24",
               "name": "S. Mezvrishvili",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sofia_mezvrishvili"
             }
           ],
           "positions": [
@@ -519949,6 +520061,12 @@
               "lastName": "Niederjohn",
               "name": "Livy Niederjohn",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/livy_niederjohn"
             }
           ],
           "positions": [],
@@ -524236,6 +524354,12 @@
                 "FORW"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/elena_florensa"
             }
           ],
           "positions": [
@@ -532966,6 +533090,11 @@
               "lastName": "Vaughn",
               "name": "Lyla Vaughn",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lyla_vaughn"
             }
           ],
           "positions": [],
@@ -541748,6 +541877,12 @@
               "jersey": "3",
               "name": "M. McNally",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/micah_mcnally"
             }
           ],
           "positions": [],
@@ -546566,7 +546701,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p83d90a0f3f",
@@ -546608,6 +546743,12 @@
               "jersey": "13",
               "name": "F. Rauseo",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/finley_rauseo"
             }
           ],
           "positions": [],
@@ -556584,6 +556725,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/bianca_hlousek"
             }
           ],
           "positions": [
@@ -582933,6 +583080,12 @@
               "lastName": "Sclafani",
               "name": "Mabel Sclafani",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mabel_sclafani"
             }
           ],
           "positions": [],
@@ -625330,6 +625483,11 @@
               "lastName": "Martichoux",
               "name": "Camille Martichoux",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/camille_martichoux"
             }
           ],
           "positions": [],
@@ -636592,6 +636750,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/liv_portolan"
             }
           ],
           "positions": [
@@ -644455,6 +644619,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/gaurika_handa"
             }
           ],
           "positions": [
@@ -646586,6 +646755,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pacifica/terra-nova-high-school/geneva-chan"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/geneva_chan2"
             }
           ],
           "positions": [
@@ -669333,6 +669508,12 @@
               "jersey": "29",
               "name": "L. Leung",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lana_leung"
             }
           ],
           "positions": [
@@ -687100,6 +687281,11 @@
               "jersey": "14",
               "name": "K. Margolin",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kyla_margolin"
             }
           ],
           "positions": [
@@ -702016,6 +702202,11 @@
               "lastName": "Rezende",
               "name": "Lara Rezende",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lara_rezende"
             }
           ],
           "positions": [],
@@ -704015,6 +704206,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/vivian_pratt"
             }
           ],
           "positions": [
@@ -731116,6 +731313,11 @@
               "lastName": "Ward",
               "name": "Grace Ward",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/grace_ward7"
             }
           ],
           "positions": [],
@@ -740057,6 +740259,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/coral_mcintyre"
             }
           ],
           "positions": [
@@ -758578,6 +758786,12 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/madison_munoz4"
             }
           ],
           "positions": [
@@ -759911,6 +760125,12 @@
               "jersey": "10",
               "name": "X. Dye",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/xochitl_dye"
             }
           ],
           "positions": [],
@@ -761137,6 +761357,12 @@
               "lastName": "Martinez",
               "name": "Mya Martinez",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mya_martinez7"
             }
           ],
           "positions": [],
@@ -793081,6 +793307,11 @@
               "lastName": "Patel",
               "name": "Siri Patel",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/siri_patel"
             }
           ],
           "positions": [],
@@ -817685,7 +817916,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc7bfbb16c5",
@@ -817730,6 +817961,12 @@
               "jersey": "9",
               "name": "K. Mehta",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kimaaya_mehta"
             }
           ],
           "positions": [
@@ -843733,6 +843970,12 @@
               "lastName": "Johst",
               "name": "Jenna Johst",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/jenna_johst"
             }
           ],
           "positions": [],
@@ -868538,6 +868781,11 @@
                 "HB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/teya_beliso"
             }
           ],
           "positions": [
@@ -872271,6 +872519,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/sofia-hofman"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sofia_hofman2"
             }
           ],
           "positions": [],
@@ -898482,6 +898736,12 @@
               "lastName": "Madsen",
               "name": "Olivia Madsen",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/olivia_madsen4"
             }
           ],
           "positions": [],
@@ -920155,7 +920415,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe1e2f408eb",
@@ -920192,6 +920452,12 @@
               "lastName": "Kamoroff",
               "name": "Haia Kamoroff",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/haia_kamoroff"
             }
           ],
           "positions": [],
@@ -921411,6 +921677,12 @@
               "lastName": "Ramirez",
               "name": "Isabella Ramirez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isabella_ramirez26"
             }
           ],
           "positions": [],
@@ -927101,7 +927373,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe37977306f",
@@ -927137,6 +927409,12 @@
               "lastName": "Mas",
               "name": "Elia Mas",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/elia-mas/"
             }
           ],
           "positions": [],
@@ -928688,6 +928966,12 @@
               "lastName": "Berube",
               "name": "Quinn Berube",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/quinn_berube"
             }
           ],
           "positions": [],
@@ -972259,7 +972543,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pee75129550",
@@ -972304,6 +972588,12 @@
               "jersey": "21",
               "name": "R. Okamoto",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/rinka_okamoto"
             }
           ],
           "positions": [
@@ -999955,6 +1000245,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/stella-yerena/"
             }
           ],
           "positions": [
@@ -1021838,6 +1022134,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/reina_chen"
             }
           ],
           "positions": [
@@ -1026731,7 +1027032,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pfbeb64773c",
@@ -1026767,6 +1027068,12 @@
               "lastName": "Arevalo Esparza",
               "name": "Avril Arevalo Esparza",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/avril_arevalo2"
             }
           ],
           "positions": [],
