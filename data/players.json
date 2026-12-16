@@ -35,15 +35,15 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 230,
+    "classOfConflicts": 242,
     "clubOnly": 5340,
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34516,
+    "observations": 34528,
     "players": 17441,
     "review": 123,
-    "stintConflicts": 221,
+    "stintConflicts": 227,
     "stints": 20554,
     "withCareer": 11012
   },
@@ -54130,7 +54130,28 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/29182303"
+        },
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/29182303"
+        }
+      ],
       "formerIds": [],
       "id": "p0d620e2136",
       "identifiers": [
@@ -54153,7 +54174,16 @@
       "stints": [
         {
           "captain": true,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "hudl",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29182303"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "8",
@@ -54171,6 +54201,20 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 11,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29182303"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29182303"
             }
           ],
           "positions": [
@@ -82650,7 +82694,28 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "mercy-burlingame",
+          "url": "https://www.hudl.com/profile/29178154"
+        },
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "mercy-burlingame",
+          "url": "https://www.hudl.com/profile/29178154"
+        }
+      ],
       "formerIds": [],
       "id": "p14518712e9",
       "identifiers": [
@@ -82673,7 +82738,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "hudl",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29178154"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "22",
@@ -82687,6 +82761,14 @@
               "lastName": "Oca",
               "name": "Maya Oca",
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 11,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29178154"
             },
             {
               "jersey": "22",
@@ -82704,6 +82786,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/burlingame/mercy-bears/athletes/maya-oca/?careerid=c5u4fm057hdg0"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29178154"
             }
           ],
           "positions": [],
@@ -118473,7 +118561,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "piedmont-hills",
+          "url": "https://www.hudl.com/profile/31823284"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "piedmont-hills",
+          "url": "https://www.hudl.com/profile/31823284"
+        }
+      ],
       "formerIds": [],
       "id": "p1c8fe64fb2",
       "identifiers": [
@@ -118496,7 +118605,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/31823284"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "8",
@@ -118512,6 +118630,14 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/31823284"
+            },
+            {
               "jersey": "8",
               "name": "N. Lopes",
               "src": "maxpreps-stats"
@@ -118521,6 +118647,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/natalia_lopes"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31823284"
             }
           ],
           "positions": [],
@@ -152652,7 +152784,28 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "scotts-valley",
+          "url": "https://www.hudl.com/profile/31770431"
+        },
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "scotts-valley",
+          "url": "https://www.hudl.com/profile/31770431"
+        }
+      ],
       "formerIds": [],
       "id": "p24964797b6",
       "identifiers": [
@@ -152675,7 +152828,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "hudl",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/31770431"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "8",
@@ -152689,6 +152851,14 @@
               "lastName": "Lesniak",
               "name": "Brooke Lesniak",
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 11,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/31770431"
             },
             {
               "lastName": "Lesniak",
@@ -152712,6 +152882,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/32689309"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31770431"
             }
           ],
           "positions": [],
@@ -438718,7 +438894,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "hollister",
+          "url": "https://www.hudl.com/profile/26620110"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "hollister",
+          "url": "https://www.hudl.com/profile/26620110"
+        }
+      ],
       "formerIds": [],
       "id": "p6928ce103e",
       "identifiers": [
@@ -438741,7 +438938,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/26620110"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "5",
@@ -438755,6 +438961,20 @@
               "lastName": "Arreola",
               "name": "Mayah Arreola",
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/26620110"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26620110"
             }
           ],
           "positions": [],
@@ -716824,7 +717044,28 @@
     {
       "aliases": [],
       "classOf": 2029,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/29227017"
+        },
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/29227017"
+        }
+      ],
       "formerIds": [],
       "id": "pae2da398d1",
       "identifiers": [
@@ -716847,7 +717088,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "hudl",
+              "other": "11",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29227017"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "2",
@@ -716866,10 +717116,24 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
+              "grade": 11,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29227017"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/alma-morales/?careerid=do6u9s8tm4dff"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29227017"
             }
           ],
           "positions": [

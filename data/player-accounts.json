@@ -7887,6 +7887,27 @@
       ]
     },
     {
+      "playerId": "p0d620e2136",
+      "name": "Melissa Velasco",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29182303",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Seaside High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p0d64133c96",
       "name": "Nolan Nieto",
       "accounts": [
@@ -12369,7 +12390,8 @@
             }
           ],
           "classOf": 2029,
-          "note": "On Mercy High School's own girls soccer team on Hudl (Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+          "note": "On Mercy High School's own girls soccer team on Hudl (Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs.",
+          "primary": true
         },
         {
           "platform": "maxpreps",
@@ -12382,6 +12404,22 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (Mercy High School; the page's isClaimed is true), the career the row itself links; graduating class 2029 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29178154",
+          "sports": [
+            "soccer",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Mercy High School - Varsity Flag Football (Football, 2025); Mercy High School - Varsity Soccer (Soccer, 2025); graduationYear: 2028”)."
         }
       ]
     },
@@ -17791,6 +17829,21 @@
           ],
           "classOf": 2028,
           "note": "SportsRecruits page that names Piedmont Hills High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31823284",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; its class of 2027 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (11), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Piedmont Hills High School - Women's Varsity Flag Football (Football, 2025); graduationYear: 2027”)."
         }
       ]
     },
@@ -22881,7 +22934,23 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2029”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31770431",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -65058,6 +65127,27 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p6928ce103e",
+      "name": "Mayah Arreola",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26620110",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; its class of 2027 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (11), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -107333,6 +107423,21 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (Seaside (CA); Girls Soccer (Varsity, Sophomore), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29227017",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Seaside High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },

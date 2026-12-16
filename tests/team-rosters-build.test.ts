@@ -365,6 +365,23 @@ describe('what a line shows', () => {
     expect(unmarked.unplaced).toEqual(["Ana Lima: rosterBehind says MaxPreps shows last season's grade, but MaxPreps shows no grade"]);
   });
 
+  it("a school's list of record with no grades: the grade MaxPreps fills may be the one a page shows is behind (Scotts Valley, 2026-12-16)", () => {
+    const r = row('Ana Lima', { jersey: '4', grade: 10 });
+    const behind = record(r, { conflicts: [cite({ field: 'grade', other: '11', rosterBehind: true })] });
+    const { varsity } = build({
+      varsity: [r, row('Cy Park')],
+      listed: [{ firstName: 'Ana', lastName: 'Lima', position: null }, { firstName: 'Cy', lastName: 'Park', position: null }],
+      listOfRecord: { varsity: 'school', basis: 'the school lists this season\'s team' },
+      records: [behind],
+    });
+    expect(varsity.record).toBe('school');
+    const ana = varsity.players[0];
+    expect(ana.grade).toBe(11);
+    expect(ana.from.grade).toEqual({ src: 'enrichment', kind: 'news', url: NEWS, preferred: true });
+    // MaxPreps' grade is the one disagreement, once, and names MaxPreps' roster, not the school's list.
+    expect(ana.conflicts.filter((c) => c.field === 'grade')).toEqual([{ field: 'grade', kept: '11', other: '10', src: 'maxpreps-roster', url: 'https://www.maxpreps.com/alpha/varsity/roster/', listBehind: true }]);
+  });
+
   it("a value a person marked as right is shown in place of the list's, which becomes the disagreement, while the list shows what it was marked against", () => {
     const r = row('Ana Lima', { jersey: '4', positions: ['F'], grade: 11 });
     const prefer = (over: Record<string, unknown> = {}) =>

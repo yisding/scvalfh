@@ -11,7 +11,8 @@
     "Second reader at assembly (2026-11-21): a separate script re-read every page accepted under the stale-grade rule and a fixed random sample of 40 of the 234 other kept Hudl and SportsRecruits pages (name, class year, school), and a separate sample of 15 of the 84 kept NCSA pages (the header's name, class year, school, city and sport); every one confirmed.",
     "Counts as written: 394 varsity profiles for 285 players at 32 schools (76 NCSA, 42 SportsRecruits, 164 Hudl, 112 claimed MaxPreps); JV profiles are in data/soccer/jv-profiles.json.",
     "2026-12-03, PrepSoccer (owner decision that day: a PrepSoccer player page is linked as a profile where the page says the player has claimed it; it is a scouting site's page, written for any player it covers, so an unclaimed one is not the player's own). An address probe of prepsoccer.com/player/<first-last>[-N]/ for every varsity and JV row under every name the registry has for the person (2,352 addresses, one request at a time; 141 live, 72 claimed). Linked when the page's own block reads \"Player Claimed: This player is currently claimed\", its school link leads to the team page of the row's own school in its own city, and its class year agrees with the roster (or the row has no grade): 33 pages (data/player-accounts.json, platform prepsoccer), 32 varsity players' and one JV player's, each read twice that day. Jessica Lashgari's (Valley Christian) is at the full name Bay Area Surf's roster lists, jessica-ariana-lashgari.",
-    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found was read again, twice, and a few teams without one were looked at once more (45 teams’ schoolRoster records re-checked; 28 pages now list players for the season they show). Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site; high confidence from a season-dated roster, medium from a Home Campus player profile, whose grade is not dated to a season): 28 grades, 11 positions and one number for 38 players at 6 schools. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (6 grades, 11 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are. Sacred Heart Cathedral’s listed players also gained the class, number and height its page gives. Positions keep the page’s text in the note (“source text: …”)."
+    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found was read again, twice, and a few teams without one were looked at once more (45 teams’ schoolRoster records re-checked; 28 pages now list players for the season they show). Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site; high confidence from a season-dated roster, medium from a Home Campus player profile, whose grade is not dated to a season): 28 grades, 11 positions and one number for 38 players at 6 schools. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (6 grades, 11 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are. Sacred Heart Cathedral’s listed players also gained the class, number and height its page gives. Positions keep the page’s text in the note (“source text: …”).",
+    "2026-12-16 (owner’s word): six more rows whose own Hudl page, on the school’s girls’ flag football team, states a class year exactly one year earlier than MaxPreps’ 2026-27 grade gives: each row’s grade conflict is marked rosterBehind and the page linked. Natalia Lopes (Piedmont Hills), Maya Oca (Mercy Burlingame), Brooke Lesniak (Scotts Valley, whose list of record is the school’s, without grades: the grade shown was MaxPreps’, lib/players/team-rosters-build.ts), Melissa Velasco and Alma Morales (Seaside) and Mayah Arreola (Hollister). Not linked: Mercy’s Kenady Sainz and Capuchino’s Ashlyn Guerin, seniors whose pages say class of 2026 (a grade above 12 is no grade; Ashlyn Guerin’s other Hudl page says 2027, the roster’s), and Menlo JV’s Sophie McGrath, the overlay holding varsity rows only."
   ],
   "season": "26-27",
   "teams": [
@@ -1232,7 +1233,32 @@
       "notes": [
         "MaxPreps lists no 2026-27 girls soccer roster yet (status empty), so there are no rows to enrich."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "edc956fd-bd3b-42e4-83d7-1158cea49ee5",
+          "playerId": "p1c8fe64fb2",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/31823284",
+              "note": "Her Hudl profile (on Piedmont Hills High School’s own girls’ flag football team) states class of 2027: she is in grade 12, one grade above the 11 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Natalia Lopes",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "piedmont-hills",
       "sources": [],
       "schoolRoster": {
@@ -2389,7 +2415,32 @@
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 15 linked for 13 of the 22 players (13 Hudl, 2 claimed MaxPreps).",
         "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "f3fda038-956e-4479-92f5-ebfca97a5ec2",
+          "playerId": "p14518712e9",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29178154",
+              "note": "Her Hudl profile (on Mercy High School’s own girls’ flag football team) states class of 2028: she is in grade 11, one grade above the 10 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Maya Oca",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "mercy-burlingame",
       "sources": [],
       "schoolRoster": {
@@ -3090,7 +3141,32 @@
         "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21).",
         "2026-12-05: the school’s varsity list is the team’s list of record (listOfRecord, owner’s decision). MaxPreps’ 19 rows are the same 19 players: 16 under the same name, and Isabella Agnone, Jessica Dunn and Kensingtyn Horn are the school’s Bella Agnone, Jessi Dunn and Kensi Horn (data/player-identity.json sameAs)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "9b01e702-a4da-480a-a153-a2134c68dcf8",
+          "playerId": "p24964797b6",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/31770431",
+              "note": "Her Hudl profile (on Scotts Valley High School’s own girls’ flag football team) states class of 2028: she is in grade 11, one grade above the 10 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Brooke Lesniak",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "scotts-valley",
       "sources": [],
       "otherRosters": {
@@ -3293,7 +3369,32 @@
       "notes": [
         "No roster is enriched by hand for the soccer build yet (PCAL and PSAL teams added 2026-11-25)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "a560d4f9-f5fe-4f6c-ad61-9e7a566cc046",
+          "playerId": "p6928ce103e",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/26620110",
+              "note": "Her Hudl profile (on Hollister High School’s own girls’ flag football team) states class of 2027: she is in grade 12, one grade above the 11 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Mayah Arreola",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "hollister",
       "sources": [],
       "schoolRoster": {
@@ -3765,7 +3866,56 @@
       "notes": [
         "No roster is enriched by hand for the soccer build yet (PCAL and PSAL teams added 2026-11-25)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "e921bd0d-dd57-4d6c-95af-4a5b8b20e55f",
+          "playerId": "p0d620e2136",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29182303",
+              "note": "Her Hudl profile (on Seaside High School’s own girls’ flag football team) states class of 2028: she is in grade 11, one grade above the 10 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Melissa Velasco",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "15f1184e-6b09-4892-968c-9c92251b2d70",
+          "playerId": "pae2da398d1",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "other": "11",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29227017",
+              "note": "Her Hudl profile (on Seaside High School’s own girls’ flag football team) states class of 2028: she is in grade 11, one grade above the 10 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Alma Morales",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "seaside",
       "sources": [],
       "schoolRoster": {
