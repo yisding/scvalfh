@@ -1,13 +1,13 @@
 {
   "counts": {
     "errors": 0,
-    "finals": 3,
+    "finals": 4,
     "games": 55,
     "sbliveRows": 0,
     "teams": 11,
     "teamsWithGames": 11
   },
-  "fetchedAt": "2026-12-16T17:26:32.386Z",
+  "fetchedAt": "2026-12-16T22:54:42.930Z",
   "games": [
     {
       "away": {
@@ -46,7 +46,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -106,7 +106,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -166,7 +166,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -226,7 +226,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -253,8 +253,8 @@
       "away": {
         "city": "San Jose",
         "name": "Miller",
-        "result": null,
-        "score": null,
+        "result": "L",
+        "score": 0,
         "slug": "miller",
         "teamId": "val-miller"
       },
@@ -267,13 +267,13 @@
       "dateKey": "2026-12-15",
       "dateLocal": "2026-12-15T16:00:00",
       "dateUtc": "2026-12-16T00:00:00Z",
-      "decider": null,
+      "decider": "REG",
       "forfeitBy": null,
       "home": {
         "city": "Los Altos",
         "name": "Egan",
-        "result": null,
-        "score": null,
+        "result": "W",
+        "score": 7,
         "slug": "egan",
         "teamId": "val-egan"
       },
@@ -286,13 +286,13 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
       "shootout": null,
       "site": "home",
-      "status": "scheduled",
+      "status": "final",
       "urls": {
         "goFan": null,
         "maxpreps": null,
@@ -346,7 +346,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -406,7 +406,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -466,7 +466,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -526,7 +526,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -586,7 +586,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -646,7 +646,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -706,7 +706,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -766,7 +766,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -826,7 +826,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -886,7 +886,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -946,7 +946,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1006,7 +1006,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1066,7 +1066,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1126,7 +1126,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1186,7 +1186,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1246,7 +1246,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1306,7 +1306,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1366,7 +1366,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1426,7 +1426,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1486,7 +1486,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1546,7 +1546,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1606,7 +1606,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1666,7 +1666,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1726,7 +1726,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1786,7 +1786,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1846,7 +1846,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1906,7 +1906,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1966,7 +1966,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2026,7 +2026,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2086,7 +2086,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2146,7 +2146,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2206,7 +2206,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2266,7 +2266,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2326,7 +2326,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2386,7 +2386,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2446,7 +2446,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2506,7 +2506,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2566,7 +2566,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2626,7 +2626,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2686,7 +2686,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2746,7 +2746,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2806,7 +2806,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2866,7 +2866,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2926,7 +2926,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2986,7 +2986,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3046,7 +3046,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3106,7 +3106,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3166,7 +3166,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3226,7 +3226,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3286,7 +3286,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-16T17:26:32.386Z",
+        "fetchedAt": "2026-12-16T22:54:42.930Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3312,7 +3312,7 @@
   ],
   "league": {
     "error": null,
-    "fetchedAt": "2026-12-16T17:26:32.386Z",
+    "fetchedAt": "2026-12-16T22:54:42.930Z",
     "rowCount": 60,
     "status": "ok",
     "url": "https://valleyal.org/schedule/731408/0/1/6th7th-grade"
