@@ -34,6 +34,7 @@ import {
 } from '../../components/recruiting/recruiting-view';
 import { buildRosterView } from '../../components/teams/roster-view';
 import { getClubsFile } from '../../lib/players/clubs';
+import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { getCommitsFile } from '../../lib/players/commits';
 import { getTeamsGrouped } from '../../lib/data';
 import { getLeague } from '../../lib/leagues';
@@ -57,16 +58,26 @@ describe('buildRecruitingView', () => {
   const leagues = view.regions.flatMap((r) => r.leagues);
   const schools = leagues.flatMap((l) => l.schools);
 
-  it('lists each school’s roster rows that have a profile, a club or a commitment, in roster order', () => {
+  it('lists each school’s roster rows that have a profile, a club or a commitment, alphabetical by last name', () => {
     for (const s of schools) {
       const roster = buildRosterView(s.slug)!;
       // The varsity rows; the JV rows after them are tests/jv-profiles.test.ts'. A school MaxPreps lists nobody for
       // shows the rows of its own list, which are roster rows like any other.
       const varsityRows = s.rows.filter((r) => !r.jv);
       expect(
-        varsityRows.map((r) => r.key),
+        [...varsityRows.map((r) => r.key)].sort(),
         s.slug,
-      ).toEqual(roster.rows.filter(listed).map((r) => r.key));
+      ).toEqual(roster.rows.filter(listed).map((r) => r.key).sort());
+      // Alphabetical by last name, then full name (owner's request, 2026-12-16), not the roster's jersey order.
+      const people = new Map((getEnrichedTeamRoster(s.slug)?.players ?? []).map((p) => [p.key, p]));
+      const sortKeys = varsityRows.map((r) => {
+        const p = people.get(r.key)!;
+        return [p.lastName ?? p.fullName, p.fullName] as const;
+      });
+      for (let i = 1; i < sortKeys.length; i++) {
+        const [a, b] = [sortKeys[i - 1], sortKeys[i]];
+        expect(a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]), `${s.slug}: ${a[1]} before ${b[1]}`).toBeLessThanOrEqual(0);
+      }
       for (const row of varsityRows) {
         const rosterRow = roster.rows.find((r) => r.key === row.key)!;
         expect(row.commitment, `${s.slug} / ${row.name}`).toEqual(rosterRow.commitment);
