@@ -40,7 +40,7 @@
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34399,
+    "observations": 34412,
     "players": 17441,
     "review": 123,
     "stintConflicts": 221,
@@ -32044,6 +32044,12 @@
               "jersey": "24",
               "name": "K. Orth",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/kelly-orth/?careerid=5she43d70n288"
             }
           ],
           "positions": [
@@ -84513,6 +84519,12 @@
               "jersey": "4",
               "name": "M. DeAnda",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33365907"
             }
           ],
           "positions": [
@@ -345859,6 +345871,11 @@
               "name": "Hana Feng",
               "src": "school-roster",
               "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31880875"
             }
           ],
           "positions": [],
@@ -537071,6 +537088,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27702627"
             }
           ],
           "positions": [
@@ -553040,6 +553063,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/miila-hassan/?careerid=kpsomqkaft0j3"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/millbrae/mills-high-school/kamiila-hassan"
             }
           ],
           "positions": [
@@ -595555,6 +595584,12 @@
               "jersey": "3",
               "name": "D. Calderon",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20062120"
             }
           ],
           "positions": [
@@ -775556,6 +775591,12 @@
               "jersey": "13",
               "name": "B. Lin",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/benjamin-lin/?careerid=bmo7n1v1mtecc"
             }
           ],
           "positions": [
@@ -782671,6 +782712,12 @@
               "lastName": "Alanen",
               "name": "Benjamin Alanen",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28951414"
             }
           ],
           "positions": [],
@@ -876150,6 +876197,12 @@
               "jersey": "1",
               "name": "N. Jung",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/noah-jung/?careerid=78tlgavk7m2o8"
             }
           ],
           "positions": [
@@ -884200,6 +884253,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/king-city/king-city-high-school/alondra-herrejon2"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26709054"
             }
           ],
           "positions": [
@@ -900323,6 +900382,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20380057"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26566241"
             }
           ],
           "positions": [
@@ -938288,6 +938353,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33174427"
             }
           ],
           "positions": [
@@ -1013757,6 +1013828,11 @@
             {
               "name": "D. Carriere",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31124970"
             }
           ],
           "positions": [],

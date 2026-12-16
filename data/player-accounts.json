@@ -15939,7 +15939,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/16930014",
           "sports": [
-            "soccer"
+            "soccer",
+            "football"
           ],
           "linkedBy": [
             {
@@ -19083,7 +19084,8 @@
           "url": "https://www.hudl.com/profile/24079592",
           "sports": [
             "lacrosse",
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -41908,7 +41910,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/24079611",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -50721,6 +50724,27 @@
       ]
     },
     {
+      "playerId": "p52d0b60125",
+      "name": "Hana Feng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31880875",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”), kept since the owner’s word that day that flag football pages are shown like any other sport’s, and read twice, 2026-12-16 (“teams: Castilleja School - Girls Flag Football (Football, 2025); graduationYear: None”)."
+        }
+      ]
+    },
+    {
       "playerId": "p52d454f844",
       "name": "Olivia Labia",
       "accounts": [
@@ -55042,7 +55066,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/22676133",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -57431,7 +57456,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/27002336",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -62548,7 +62574,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/26593271",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -78319,7 +78346,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/20466788",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -79035,7 +79063,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/27702627",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -81258,6 +81287,21 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/millbrae/mills-high-school/kamiila-hassan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA Women's Soccer profile (center back) naming Mills High School (Millbrae, CA); class of 2027 agrees with the roster. The page names her Kamiila Hassan, of which the roster's Miila Hassan is the short form: linked on the owner's word, 2026-12-16. Two separate loads agree, 2026-12-16."
         }
       ]
     },
@@ -84289,7 +84333,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/25070834",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -85931,8 +85976,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/29102994",
           "sports": [
-            "football",
-            "volleyball"
+            "volleyball",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -87222,7 +87267,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/20062120",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -88726,7 +88772,8 @@
           "url": "https://www.hudl.com/profile/24079599",
           "sports": [
             "lacrosse",
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -96105,7 +96152,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/26585561",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -106215,7 +106263,8 @@
           "url": "https://www.hudl.com/profile/24079594",
           "sports": [
             "lacrosse",
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -113505,8 +113554,8 @@
           "url": "https://www.hudl.com/profile/27312589",
           "sports": [
             "basketball",
-            "football",
-            "volleyball"
+            "volleyball",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -127317,7 +127366,8 @@
           "url": "https://www.hudl.com/profile/26450224",
           "sports": [
             "soccer",
-            "football"
+            "football",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -130009,6 +130059,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Alondra Herrejon '29 Recruiting Profile | King City High School | King City, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26709054",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”), kept since the owner’s word that day that flag football pages are shown like any other sport’s, and read twice, 2026-12-16 (“teams: King City High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -132651,7 +132716,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/20380057",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -132660,7 +132726,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); King City High School - Girls Flag Football (Football, 2023); graduationYear: 2027”)."
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: King City High School - Girls Varsity Soccer (Soccer, 2025 - Present); King City High School - Girls Flag Football (Football, 2023); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26566241",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”), kept since the owner’s word that day that flag football pages are shown like any other sport’s, and read twice, 2026-12-16 (“teams: King City High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -132744,8 +132826,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/23589586",
           "sports": [
-            "football",
-            "volleyball"
+            "volleyball",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -136024,7 +136106,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/24079607",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -136975,8 +137058,8 @@
           "url": "https://www.hudl.com/profile/22216512",
           "sports": [
             "basketball",
-            "football",
-            "volleyball"
+            "volleyball",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -140109,7 +140192,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/27198760",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -140742,7 +140826,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/24079609",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -141695,7 +141780,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/27019904",
           "sports": [
-            "soccer"
+            "soccer",
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -144484,7 +144570,8 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/26765676",
           "sports": [
-            "basketball"
+            "basketball",
+            "football"
           ],
           "linkedBy": [
             {
@@ -148843,6 +148930,27 @@
           ],
           "classOf": 2027,
           "note": "On King City High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pf96c5c6390",
+      "name": "Diem Carriere",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31124970",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”), kept since the owner’s word that day that flag football pages are shown like any other sport’s, and read twice, 2026-12-16 (“teams: Harbor High School - Varsity Girls Flag Football (Football, 2026 - Present); graduationYear: None”)."
         }
       ]
     },
