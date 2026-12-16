@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +2",
-  "contentHash": "a2888c21f905791cfb1723f06d3c48b669ae29d61fed8998132bd7cc1625e92c",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "9965ea9947cd013cf35d9a5e98f275994832c2f0cbc1d60497accded5dde6b9f",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,8 +20,8 @@
       "bval": {
         "backfilled": 1,
         "finals": 81,
-        "games": 272,
-        "leagueGames": 190,
+        "games": 273,
+        "leagueGames": 191,
         "teams": 26
       },
       "independents": {
@@ -32,14 +32,14 @@
         "teams": 2
       },
       "pal": {
-        "backfilled": 1,
-        "finals": 59,
+        "backfilled": 0,
+        "finals": 60,
         "games": 171,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
-        "backfilled": 3,
+        "backfilled": 2,
         "finals": 88,
         "games": 238,
         "leagueGames": 124,
@@ -68,34 +68,34 @@
       },
       "wbal": {
         "backfilled": 2,
-        "finals": 63,
+        "finals": 64,
         "games": 145,
         "leagueGames": 62,
         "teams": 13
       },
       "wcal": {
-        "backfilled": 1,
+        "backfilled": 0,
         "finals": 26,
-        "games": 59,
-        "leagueGames": 19,
+        "games": 61,
+        "leagueGames": 21,
         "teams": 6
       }
     },
-    "finals": 293,
-    "games": 1092,
-    "leagueGames": 733,
-    "mismatches": 16,
-    "pending": 9,
+    "finals": 294,
+    "games": 1095,
+    "leagueGames": 736,
+    "mismatches": 13,
+    "pending": 8,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 32,
-    "backfilled": 6,
-    "compared": 79,
-    "conflicts": 2,
+    "agreements": 34,
+    "backfilled": 4,
+    "compared": 80,
+    "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-15T13:37:05.292Z",
+  "fetchedAt": "2026-12-16T01:28:40.162Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -181,14 +181,14 @@
     {
       "backfilled": 0,
       "countedFinals": 2,
-      "finalsDelta": 2,
+      "finalsDelta": 0,
       "id": "independents",
       "missingPast": 0,
       "reasons": [],
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 49,
+  "officialFixturesUnmatched": 48,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
@@ -443,7 +443,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -453,7 +453,7 @@
     },
     {
       "label": "mt-pleasant schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -528,7 +528,7 @@
     },
     {
       "label": "sacred-heart-cathedral schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -538,12 +538,12 @@
     },
     {
       "label": "st-ignatius schedule",
-      "rowCount": 11,
+      "rowCount": 13,
       "status": "ok"
     },
     {
       "label": "valley-christian schedule",
-      "rowCount": 22,
+      "rowCount": 23,
       "status": "ok"
     },
     {
@@ -1278,7 +1278,7 @@
     },
     {
       "label": "sblive 3912-scval-de-anza scoreboard 2026-12-14",
-      "rowCount": 1,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1408,7 +1408,7 @@
     },
     {
       "label": "cifsshome.org Central Coast Section field hockey",
-      "rowCount": 95,
+      "rowCount": 96,
       "status": "ok"
     },
     {
@@ -1423,12 +1423,12 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 197,
+      "rowCount": 196,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1189,
+      "rowCount": 1190,
       "status": "ok"
     },
     {
@@ -1448,7 +1448,7 @@
     }
   ],
   "today": "2026-12-15",
-  "warnings": 66,
+  "warnings": 65,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
