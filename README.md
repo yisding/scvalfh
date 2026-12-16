@@ -3061,6 +3061,23 @@ and for any claimed Prep Hoops page to be linked.
   tracks. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng
   Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele.
 
+**2026-12-15 (owner's request): the new rosters' clubs, recruiting pages and commitments.** The soccer varsity and JV
+players added since the round of 2026-12-12: Castilleja, Santa Cruz, King City, Everett Alvarez, North Salinas, Oakwood
+and Anzar, Mitty's JV list, and single additions elsewhere (DATA-SOURCES §1.15, last entry).
+
+- **Club ties**, from `pnpm compare-club-rosters` over the kept copy read on 2026-12-12: Santa Cruz's players at Santa
+  Cruz United; Castilleja's at MVLA, Bay Area Surf and Silicon Valley Soccer Academy; Mitty JV's at De Anza Force, Los
+  Gatos United and MVLA; Everett Alvarez's, King City's and North Salinas' at El Camino FC Salinas; and Harbor's Diem
+  Carriere, Santa Teresa's Valeria Medrano and Woodside's Olivia Wollenberger Oviedo. All medium but Avery Feitelberg's
+  and Julia Braidish's, whose own NCSA pages name the school and the club. The roster pages were not opened again.
+- **Recruiting pages**: three NCSA pages, Castilleja's Avery Feitelberg and Hana Osman and Mitty JV's Julia Braidish;
+  each also gave an earlier club.
+- **Commitments**: none found, from web searches and those three pages.
+- **Not reached**: Hudl, SportsRecruits, PrepSoccer and MaxPreps' claimed flags. NCSA's school lists also name King
+  City's Melody Sanchez, North Salinas' Jaylin Perez, Litzy Garcia Alvarado and Mackenzie Bennett, and Mitty's Giuliana
+  Johnson; their own pages were not read, so none is linked. Mitty's new basketball and field hockey JV players got the
+  club comparison only, which made no tie.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**

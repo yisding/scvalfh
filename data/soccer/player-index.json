@@ -9,11 +9,13 @@
   "jvResearch": {
     "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
     "capturedAt": "2026-12-03",
+    "addedOn": "2026-12-15",
     "notes": [
       "The JV players' own recruiting pages, linked by the rule of data/soccer/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. The stale-grade marker is varsity-only: a JV page whose class year disagrees with the JV list is not linked. Recall is partial.",
       "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl).",
       "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
-      "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen)."
+      "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen).",
+      "2026-12-15, a partial search: NCSA's school page for Mitty, whose new JV list was the only one looked at; one page linked (Julia Braidish). No other JV player's page was looked for or read again, so capturedAt stays 2026-12-03 (README, the 2026-12-15 entry)."
     ]
   },
   "accountColumns": [
@@ -632,6 +634,7 @@
     "pbcbe4d4135": [["maxpreps","https://www.maxpreps.com/ca/morgan-hill/live-oak-acorns/athletes/allison-urbina/?careerid=ppn9r4d7c8un7",null,null]],
     "pbd4a8e6236": [["sportsrecruits","https://my.sportsrecruits.com/athlete/everleigh_porter",["soccer"],2028],["ncsa","https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/everleigh-porter",["soccer"],2028],["hudl","https://www.hudl.com/profile/26792874",["soccer"],null],["prepsoccer","https://prepsoccer.com/player/everleigh-porter/",["soccer"],2028]],
     "pbdc5a9a555": [["maxpreps","https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/morgan-nguyen/?careerid=2smfnaae60mrb",null,2030]],
+    "pbe2cde92ef": [["ncsa","https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/julia-braidish",["soccer"],2029]],
     "pbe5abaf196": [["hudl","https://www.hudl.com/profile/29172209",["soccer"],null]],
     "pbe70385b60": [["sportsrecruits","https://my.sportsrecruits.com/athlete/allison_wylie2",["soccer"],2028],["ncsa","https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/allison-wylie2",["soccer"],2028]],
     "pbee61329d9": [["hudl","https://www.hudl.com/profile/25415742",["soccer"],2028]],
@@ -840,10 +843,12 @@
     "pf791b38b74": [["hudl","https://www.hudl.com/profile/24807428",["soccer"],2028]],
     "pf7c4159dfd": [["maxpreps","https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/kaley-huynh/?careerid=mv6t158ndoe55",null,null],["sportsrecruits","https://my.sportsrecruits.com/athlete/kaley_huynh",["soccer"],2028]],
     "pf7e08ed54a": [["prepsoccer","https://prepsoccer.com/player/lynn-byun/",["soccer"],2028],["hudl","https://www.hudl.com/profile/25395758",["soccer"],2028]],
+    "pf8dee75736": [["ncsa","https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/hana-osman",["soccer"],2027]],
     "pf932071848": [["hudl","https://www.hudl.com/profile/28169746",["soccer"],2030]],
     "pf946e01578": [["maxpreps","https://www.maxpreps.com/ca/san-jose/presentation-panthers/athletes/jacinda-bateman/?careerid=lst6p1e3o8jm6",null,2028]],
     "pf9fcbe0094": [["prepsoccer","https://prepsoccer.com/player/caelyn-dyer/",["soccer"],2027]],
     "pfa43040e8e": [["hudl","https://www.hudl.com/profile/33482537",["soccer"],2030]],
+    "pfa78ac3dce": [["ncsa","https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/avery-feitelberg",["soccer"],2028]],
     "pfa799dc562": [["maxpreps","https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/natalie-suresh/?careerid=35nu6bk3s2kh1",null,null]],
     "pfa9279a1ac": [["hudl","https://www.hudl.com/profile/28751915",["soccer"],2027]],
     "pfc2764387b": [["maxpreps","https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/rebecca-noriega/?careerid=nkprdqi9ili44",null,2028]],

@@ -77,6 +77,8 @@ export interface TeamJvRosterView {
   profilePlatforms: string[];
   /** When the JV profiles were looked for: "Nov 6, 2026". null for a freshman list, which no round has searched. */
   profilesCheckedOn: string | null;
+  /** A later day some JV profiles were added without a full round, or null. */
+  profilesAddedOn: string | null;
 }
 
 /** The JV roster section for a registry school, or null when no source lists its JV players. */
@@ -93,6 +95,7 @@ function squadView(slug: TeamSlug, level: TeamJvRosterView['level'], roster: JvR
   const team = getTeamBySlug(slug);
   if (!team || !roster) return null;
   const jv = level === 'jv';
+  const { addedOn } = getJvProfilesFile();
   const levelWord = jv ? 'JV' : 'freshman';
   // Each of the school's teams at the level in the order its list names them first, then by number when most
   // players have one (the varsity roster's rule), else by last name.
@@ -137,5 +140,6 @@ function squadView(slug: TeamSlug, level: TeamJvRosterView['level'], roster: JvR
     onVarsity: roster.onVarsity,
     profilePlatforms: profilePlatformWords(roster.players.flatMap((p) => p.profiles.map((x) => x.platform))),
     profilesCheckedOn: jv ? dateWithYear(`${getJvProfilesFile().capturedAt}T12:00:00`) : null,
+    profilesAddedOn: jv && addedOn !== null ? dateWithYear(`${addedOn}T12:00:00`) : null,
   };
 }

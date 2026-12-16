@@ -200,6 +200,8 @@ export const JvResearchSchema = z
   .object({
     builtBy: text,
     capturedAt: calendarDateKey,
+    /** A later day a page or two was added without looking for every JV player's again; the footnote says so. */
+    addedOn: calendarDateKey.optional(),
     notes: z.array(text),
   })
   .strict();
