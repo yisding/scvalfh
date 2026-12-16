@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 71,
+    "agreements": 72,
     "cifssOnlyScored": 0,
-    "compared": 72,
+    "compared": 73,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "65a20de16cb8f7858ea2ced79b1c271e9cac55304bcc70b880caddb7df0a6e35",
+  "contentHash": "457a047f6e1a45dda33c18c4c40328a1e6406d325d77fcb2fe0bd26c13724793",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,8 +19,8 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 138,
-        "games": 360,
+        "finals": 139,
+        "games": 361,
         "leagueGames": 138,
         "teams": 26
       },
@@ -40,15 +40,15 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 112,
-        "games": 335,
+        "finals": 113,
+        "games": 336,
         "leagueGames": 155,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
         "finals": 95,
-        "games": 290,
+        "games": 291,
         "leagueGames": 104,
         "teams": 23
       },
@@ -68,21 +68,21 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 50,
-        "games": 136,
+        "finals": 51,
+        "games": 137,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
         "finals": 41,
-        "games": 120,
+        "games": 119,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 505,
-    "games": 1693,
+    "finals": 507,
+    "games": 1695,
     "leagueGames": 836,
     "mismatches": 6,
     "pending": 16,
@@ -95,7 +95,7 @@
     "conflicts": 2,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-15T11:57:43.678Z",
+  "fetchedAt": "2026-12-16T02:11:44.212Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -453,7 +453,7 @@
     },
     {
       "label": "andrew-hill schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -593,7 +593,7 @@
     },
     {
       "label": "eastside schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -933,7 +933,7 @@
     },
     {
       "label": "pacific-collegiate schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1078,7 +1078,7 @@
     },
     {
       "label": "pescadero schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -1283,7 +1283,7 @@
     },
     {
       "label": "sblive 2128-bval-west-valley scoreboard 2026-12-14",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1373,7 +1373,7 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-14",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1493,7 +1493,7 @@
     },
     {
       "label": "sblive eastside games",
-      "rowCount": 9,
+      "rowCount": 10,
       "status": "ok"
     },
     {
@@ -1508,7 +1508,7 @@
     },
     {
       "label": "sblive los-altos games",
-      "rowCount": 30,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -1523,7 +1523,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 396,
+      "rowCount": 399,
       "status": "ok"
     },
     {
@@ -1533,17 +1533,17 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 267,
+      "rowCount": 266,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1153,
+      "rowCount": 1164,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 560,
+      "rowCount": 564,
       "status": "ok"
     },
     {
