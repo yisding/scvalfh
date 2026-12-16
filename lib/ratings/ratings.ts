@@ -19,8 +19,12 @@
  *
  * holds best over the whole season, by least squares with each margin capped at MARGIN_CAP (so a
  * score run up past five goals earns nothing more). The home edge applies only where a game has a
- * host (`site: 'home'`), never at a neutral site. One linear solve, in a fixed order, so a given
- * snapshot always builds the same numbers. Elo fits goals, so a shootout win MaxPreps records as a
+ * host (`site: 'home'`), never at a neutral site, and it is never less than MIN_HOME_EDGE_ELO: a
+ * handful of early road wins can fit a negative edge (VAL girls soccer, 2026-12-16: −75 Elo over its
+ * first four finals, two of them road wins), which reads a tie at home as the host's better result,
+ * while every sport here with a season behind it fits a positive one (+30 to +70 Elo). When the
+ * free fit falls below the floor, the strengths are solved again with the edge held at it. One or
+ * two linear solves, in a fixed order, so a given snapshot always builds the same numbers. Elo fits goals, so a shootout win MaxPreps records as a
  * level score (an EAL 1 v 1 game, a San Diego Section shootout: decider 'SO') is level there, though
  * the standings count it as a win.
  *
@@ -74,6 +78,8 @@ export const MARGIN_CAP = SPORT.ratings.marginCap;
 export const START_WEIGHT = SPORT.ratings.startWeight;
 /** The share of last season's strength a team starts this season with. */
 export const CARRYOVER = SPORT.ratings.carryover;
+/** The least home edge the fit allows, in Elo points (owner decision, 2026-12-16; see the header). */
+export const MIN_HOME_EDGE_ELO = 2;
 
 export interface TeamRating {
   teamId: TeamId;
@@ -92,7 +98,7 @@ export interface RatingTable {
    * (equal ratings by slug).
    */
   ratings: TeamRating[];
-  /** The fitted home edge, in whole Elo points. */
+  /** The fitted home edge, in whole Elo points: at least MIN_HOME_EDGE_ELO when a counted final had a host, else 0. */
   homeEdge: number;
   /** This season's finals counted. */
   games: number;
@@ -159,25 +165,45 @@ const capped = (margin: number) => Math.max(-MARGIN_CAP, Math.min(MARGIN_CAP, ma
 
 /**
  * The least-squares strengths (goals) of `ids` over `rows`, each pulled toward `start` (0 when
- * absent) with START_WEIGHT, and the home edge, pulled toward 0 the same way. `ids` must be in a
- * fixed order (slug order), so every caller's solve runs the same arithmetic.
+ * absent) with START_WEIGHT, and the home edge, pulled toward 0 the same way but never below
+ * MIN_HOME_EDGE_ELO while any row has a host. `ids` must be in a fixed order (slug order), so every
+ * caller's solve runs the same arithmetic.
  */
 function fit(
   ids: readonly TeamId[],
   rows: readonly FitRow[],
   start: ReadonlyMap<TeamId, number>,
 ): { strength: Map<TeamId, number>; homeEdge: number } {
+  const free = solveFit(ids, rows, start, null);
+  const floor = MIN_HOME_EDGE_ELO / ELO_PER_GOAL;
+  if (free.homeEdge >= floor || !rows.some((r) => r.hosted)) return free;
+  return solveFit(ids, rows, start, floor);
+}
+
+/**
+ * One least-squares solve for `fit`: with `fixedEdge` null the home edge is a fitted unknown;
+ * otherwise it is held at `fixedEdge` (goals), taken off each hosted margin, and only the strengths
+ * are fitted.
+ */
+function solveFit(
+  ids: readonly TeamId[],
+  rows: readonly FitRow[],
+  start: ReadonlyMap<TeamId, number>,
+  fixedEdge: number | null,
+): { strength: Map<TeamId, number>; homeEdge: number } {
   const index = new Map(ids.map((id, i) => [id, i]));
-  const n = ids.length + 1;
-  const edge = n - 1;
+  const n = fixedEdge === null ? ids.length + 1 : ids.length;
+  const edge = ids.length;
   const a = Array.from({ length: n }, () => new Float64Array(n));
   const b = new Float64Array(n);
   for (const r of rows) {
-    // The row of this game: +1 for the home side, −1 for the away side, +1 for the edge if hosted.
+    // The row of this game: +1 for the home side, −1 for the away side, +1 for the edge if hosted
+    // and fitted; a held edge comes off the margin instead.
     const row: Array<[number, number]> = [[index.get(r.home)!, 1], [index.get(r.away)!, -1]];
-    if (r.hosted) row.push([edge, 1]);
+    if (r.hosted && fixedEdge === null) row.push([edge, 1]);
+    const margin = r.hosted && fixedEdge !== null ? r.margin - fixedEdge : r.margin;
     for (const [i, xi] of row) {
-      b[i] += xi * r.margin;
+      b[i] += xi * margin;
       for (const [j, xj] of row) a[i][j] += xi * xj;
     }
   }
@@ -186,7 +212,7 @@ function fit(
     if (i < ids.length) b[i] += START_WEIGHT * (start.get(ids[i]) ?? 0);
   }
   const x = ids.length > 0 ? solve(a, b) : new Float64Array(n);
-  return { strength: new Map(ids.map((id, i) => [id, x[i]])), homeEdge: x[edge] };
+  return { strength: new Map(ids.map((id, i) => [id, x[i]])), homeEdge: fixedEdge ?? x[edge] };
 }
 
 /** Last season's fit, centred on its average team and scaled by CARRYOVER: each team's start. */
