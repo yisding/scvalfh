@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "8992ee3e56944173141c054aa7077ff82e3fbae349e54aa769b1f5fd4a63b27b",
+  "contentHash": "0ba243a86a1dc75f755ed55e9c7a224bb0da5ae1410111f75ef963212c94fb41",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -18,7 +18,7 @@
         "teams": 13
       },
       "bval": {
-        "backfilled": 2,
+        "backfilled": 1,
         "finals": 89,
         "games": 274,
         "leagueGames": 192,
@@ -26,7 +26,7 @@
       },
       "independents": {
         "backfilled": 0,
-        "finals": 8,
+        "finals": 9,
         "games": 15,
         "leagueGames": 2,
         "teams": 2
@@ -47,7 +47,7 @@
       },
       "psal": {
         "backfilled": 1,
-        "finals": 26,
+        "finals": 27,
         "games": 115,
         "leagueGames": 76,
         "teams": 14
@@ -81,21 +81,21 @@
         "teams": 6
       }
     },
-    "finals": 306,
+    "finals": 307,
     "games": 1096,
     "leagueGames": 737,
-    "mismatches": 15,
-    "pending": 11,
+    "mismatches": 13,
+    "pending": 10,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 37,
-    "backfilled": 5,
-    "compared": 89,
+    "agreements": 38,
+    "backfilled": 4,
+    "compared": 90,
     "conflicts": 0,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-16T16:16:03.826Z",
+  "fetchedAt": "2026-12-16T22:18:59.515Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -107,7 +107,7 @@
       "state": "fresh"
     },
     {
-      "backfilled": 1,
+      "backfilled": 0,
       "countedFinals": 20,
       "finalsDelta": 0,
       "id": "bval",
@@ -1423,12 +1423,12 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 283,
+      "rowCount": 289,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Northern Section field hockey",
-      "rowCount": 11,
+      "rowCount": 12,
       "status": "ok"
     },
     {
