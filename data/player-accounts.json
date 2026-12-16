@@ -928,6 +928,21 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28391549",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Carlmont High School - Girls Varsity Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -1153,6 +1168,27 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-12-12 (twice)."
+        }
+      ]
+    },
+    {
+      "playerId": "p0253981f46",
+      "name": "Lucia Mariscal",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26690305",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -4522,6 +4558,27 @@
       ]
     },
     {
+      "playerId": "p07a978f521",
+      "name": "Lola Young",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26852721",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p07b2b90c9d",
       "name": "Samara Nazzal",
       "accounts": [
@@ -6534,6 +6591,21 @@
           ],
           "classOf": 2030,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31544547",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Evergreen Valley High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -7239,6 +7311,27 @@
       ]
     },
     {
+      "playerId": "p0c2015c69b",
+      "name": "Lihie Moskowitz",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31085056",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Fremont High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p0c5e32491c",
       "name": "Ruvi Rajapaksha",
       "accounts": [
@@ -7523,6 +7616,21 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2029 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27449021",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Watsonville High School - Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -9325,6 +9433,27 @@
       ]
     },
     {
+      "playerId": "p0f87b18de4",
+      "name": "Camila Munoz",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30707028",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Camilia Munoz, another form of the row’s Camila Munoz."
+        }
+      ]
+    },
+    {
       "playerId": "p0f8accd959",
       "name": "Grace Basaldua",
       "accounts": [
@@ -10790,6 +10919,21 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2028 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26739664",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -12113,6 +12257,27 @@
       ]
     },
     {
+      "playerId": "p140065b638",
+      "name": "Olivia Steinhauer",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31773995",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Flag Football Varsity (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p141f84f16c",
       "name": "Gabrielle Martin",
       "accounts": [
@@ -12298,6 +12463,43 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p149ba3a353",
+      "name": "Gigi Richert",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26894043",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2025 - Present); graduationYear: 2029”). The page names her Giulana \"Gigi\" Richert, another form of the row’s Gigi Richert.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27874663",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Girls Flag Football JV (Football, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -13423,6 +13625,27 @@
       ]
     },
     {
+      "playerId": "p166299ab93",
+      "name": "Anna Hayes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971599",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p166bbee482",
       "name": "Marea Hayes",
       "accounts": [
@@ -14020,6 +14243,38 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18381818",
+          "sports": [
+            "soccer",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls Varsity Flag Football (Football, 2026 - Present); Santa Clara Sporting - Santa Clara Sporting 10G GA (Soccer, 2021); graduationYear: 2028”). The page names her Kalli Flora, another form of the row’s Kalliana Flora.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24089243",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls Varsity Flag Football (Football, 2024 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -15334,6 +15589,21 @@
           ],
           "classOf": 2028,
           "note": "On Carlmont High School's own girls soccer team on Hudl (Girls  Freshman Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27335363",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Carlmont High School - Girls Varsity Flag Football (Football, 2026 - Present); Carlmont High School - Girls JV Flag Football (Football, 2025); graduationYear: 2028”)."
         }
       ]
     },
@@ -15802,6 +16072,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        }
+      ]
+    },
+    {
+      "playerId": "p19f41a7e66",
+      "name": "Olivia Steinmetz",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26620123",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -20197,6 +20488,27 @@
       ]
     },
     {
+      "playerId": "p20bb0e8624",
+      "name": "Jordan Katz",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971578",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p20cbd6f7ad",
       "name": "Adam Maldonado",
       "accounts": [
@@ -20250,6 +20562,21 @@
           ],
           "classOf": 2027,
           "note": "On Capuchino High School's own girls soccer team on Hudl (Womens Varsity Soccer (2026 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23559228",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Capuchino High School - Girls Varsity Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -20317,6 +20644,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p20e5b4d269",
+      "name": "McKinley Harding",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23088990",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -21164,6 +21512,28 @@
       ]
     },
     {
+      "playerId": "p224581a169",
+      "name": "Sofia Mateos-Acevedo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29337627",
+          "sports": [
+            "basketball",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls Varsity Flag Football (Football, 2026 - Present); Santa Clara High School - Girls JV Basketball (Basketball, 2025 - Present); graduationYear: 2028”). The page names her Sofia Mateos, another form of the row’s Sofia Mateos-Acevedo."
+        }
+      ]
+    },
+    {
       "playerId": "p225bec6d98",
       "name": "Dillon Rice",
       "accounts": [
@@ -21223,6 +21593,38 @@
           ],
           "classOf": 2029,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls JV Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31746852",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Flag Football Varsity (Football, 2026 - Present); graduationYear: 2029”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27795928",
+          "sports": [
+            "soccer",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Soccer Varsity (Soccer, 2026 - Present); Branham High School - Girls Soccer JV (Soccer, 2025 - Present); Branham High School - Girls Flag Football Varsity (Football, 2025); graduationYear: 2029”).",
+          "primary": true
         }
       ]
     },
@@ -21718,6 +22120,21 @@
           ],
           "classOf": 2029,
           "note": "On Mercy High School's own girls soccer team on Hudl (Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31727315",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Mercy High School - Womens Junior Varsity Football (Football, 2026 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -22450,6 +22867,21 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2029 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32689309",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -22612,6 +23044,21 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits page that names Piedmont Hills High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31842088",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Piedmont Hills High School - Women's Varsity Flag Football (Football, 2025); graduationYear: 2027”)."
         }
       ]
     },
@@ -23394,6 +23841,27 @@
       ]
     },
     {
+      "playerId": "p262d0fbf04",
+      "name": "Chloe Molina",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28131163",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls JV Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p26316470ba",
       "name": "Jordan Flores",
       "accounts": [
@@ -24084,6 +24552,28 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p26dcabe2bf",
+      "name": "Jenny Rubin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19967991",
+          "sports": [
+            "soccer",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); Palo Alto Soccer Club - 11G, GA & NPL (Soccer, 2022 - 2024); graduationYear: 2030”). The page names her Jennifer Rubin, another form of the row’s Jenny Rubin."
         }
       ]
     },
@@ -25493,6 +25983,27 @@
       ]
     },
     {
+      "playerId": "p29c91bbf34",
+      "name": "Mira Shah",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28294986",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: San Mateo High School - Girls Flag Football (Football, 2025); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p29df04e201",
       "name": "Lillian Gruter",
       "accounts": [
@@ -25838,6 +26349,43 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (16u Hank; Bay Area Eagles Volleyball Club); class of 2028. On Bay Area Eagles Volleyball Club's league roster (2025-26 Bay Area Eagles 16U Hank). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p2aa2f1017c",
+      "name": "Taylor Ramirez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26980098",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27668742",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -26740,6 +27288,22 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20324255",
+          "sports": [
+            "track-and-field",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: San Mateo High School - Girls Flag Football (Football, 2023 - Present); San Mateo High School - Coed Varsity Track (Track & Field, 2023); graduationYear: 2027”)."
         }
       ]
     },
@@ -27245,6 +27809,27 @@
       ]
     },
     {
+      "playerId": "p2cedea8cbe",
+      "name": "Gabriella De Santana",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30880230",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Aragon High School - Womens Varsity Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Gabriella Rendon De Santana, another form of the row’s Gabriella De Santana."
+        }
+      ]
+    },
+    {
       "playerId": "p2cf011a7c1",
       "name": "Jeremy Tao",
       "accounts": [
@@ -27493,6 +28078,27 @@
           ],
           "classOf": null,
           "note": "Listed as Genevieve (Evie) Ferrini. NCSA pages answer a bot challenge, so this was matched on the search result: its title and the school in the URL path."
+        }
+      ]
+    },
+    {
+      "playerId": "p2d2ed98510",
+      "name": "Erin Sweeney",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23233017",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -28249,6 +28855,27 @@
           ],
           "classOf": 2028,
           "note": "On Pioneer High School's own volleyball team on Hudl (Pioneer High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p2e2da6ce3b",
+      "name": "Ixiim De Luna",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26666559",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -30456,6 +31083,21 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23127380",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2024 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -31148,6 +31790,21 @@
           ],
           "classOf": 2028,
           "note": "On Soledad High School's own girls soccer team on Hudl (SHS Womens - Soccer, 2024-2026); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23930237",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Soledad High School - Girls' Flag Football (Football, 2024 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -31611,6 +32268,28 @@
       ]
     },
     {
+      "playerId": "p338a240e9b",
+      "name": "Graysen Flores",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24345929",
+          "sports": [
+            "soccer",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2025 - Present); San Lorenzo Valley High School - Womens Varsity Soccer (Soccer, 2024 - 2025); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p33984ada15",
       "name": "Katelyn Edwards",
       "accounts": [
@@ -31742,6 +32421,27 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p33c91222e9",
+      "name": "Yamilet Hernandez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27305960",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -32233,6 +32933,27 @@
           ],
           "classOf": 2028,
           "note": "On Pacific Grove High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p34a30921e8",
+      "name": "Paige Feichtmeir",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30821411",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Gatos High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -33699,6 +34420,27 @@
       ]
     },
     {
+      "playerId": "p37417a5d00",
+      "name": "Alina Nava",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31675752",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Greenfield High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "p37457c1c53",
       "name": "Ayelet Ron",
       "accounts": [
@@ -33855,6 +34597,27 @@
       ]
     },
     {
+      "playerId": "p3797ee77d6",
+      "name": "Scarlett Rankine",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31746773",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Gatos High School - Girls JV Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p3797f8782e",
       "name": "Faith Huang",
       "accounts": [
@@ -33962,6 +34725,27 @@
           ],
           "classOf": 2029,
           "note": "On Leigh High School's own girls soccer team on Hudl (Womens Varsity Soccer (2026 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p37cde043dc",
+      "name": "Emma Hauck",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23127423",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2024 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -36992,6 +37776,22 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo School (its school link leads to the team page titled \"Menlo School Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster. The page gives her name as \"Addison “Addi” Bruni\". The owner's pointer of 2026-12-03, reached again by that day's address probe, and read twice, 2026-12-03."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23080755",
+          "sports": [
+            "lacrosse",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); Menlo School - Girls' Varsity Lacrosse (Lacrosse, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -38055,6 +38855,21 @@
           ],
           "classOf": null,
           "note": "On Aragon High School's own girls soccer team on Hudl (Girls' Varsity Soccer (2026 - Present)); the page shows no class year. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26654275",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Aragon High School - Womens Junior Varsity Football (Football, 2025 - Present); Aragon High School - Womens Varsity Football (Football, 2025 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -39734,6 +40549,27 @@
       ]
     },
     {
+      "playerId": "p414e16f3d4",
+      "name": "Ashlyn Arata",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31746699",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Gatos High School - Girls JV Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p415b2565f5",
       "name": "Celeste Diaz",
       "accounts": [
@@ -41227,6 +42063,21 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27356865",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Monta Vista High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -42509,6 +43360,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA page that names Harbor High School Santa (Cruz, CA); class of 2027 agrees with the roster. Found by the 2026-12-12 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31124722",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Harbor High School - Varsity Girls Flag Football (Football, 2026 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -53159,6 +54025,43 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own boys basketball team on Hudl (Boys JV Basketball, 2025 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p56ec938d91",
+      "name": "Emily Guerra",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26894028",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2025 - Present); graduationYear: 2029”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27874491",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Girls Flag Football JV (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -64275,6 +65178,21 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27825739",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls JV Flag Football (Football, 2025 - Present); graduationYear: 2028”). The page names her Litzy Vazquez Anaya, another form of the row’s Litzy Vazquez."
         }
       ]
     },
@@ -65861,6 +66779,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p6befbd5f92",
+      "name": "Sophia Mendes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23274650",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -67928,6 +68867,22 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21981324",
+          "sports": [
+            "lacrosse",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Milpitas High School - Girls Flag Football (Football, 2026 - Present); Amador Valley High School - Girls JV Lacrosse (Lacrosse, 2023 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -70434,6 +71389,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31544165",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Evergreen Valley High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -71828,6 +72798,28 @@
       ]
     },
     {
+      "playerId": "p755bbf64c3",
+      "name": "Kaitlyn Dhaliwal",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26852812",
+          "sports": [
+            "lacrosse",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Girls' Varsity Lacrosse (Lacrosse, 2025 - Present); Menlo School - Womens Varsity Flag Football (Football, 2025 - Present); graduationYear: 2029”). The page names her Katelyn Dhaliwal, another form of the row’s Kaitlyn Dhaliwal."
+        }
+      ]
+    },
+    {
       "playerId": "p755ccdae77",
       "name": "Junali Dutta",
       "accounts": [
@@ -72839,6 +73831,43 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club ('27 16 Pink; 15 Pink; Absolute 12 Black; Absolute 13 Black; Absolute 14 Pink; Absolute Volleyball Club); class of 2029. On Absolute Volleyball Club's league roster (2025-26 Absolute 15 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p7717fdd987",
+      "name": "Anina Molter",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23127492",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2024 - Present); graduationYear: 2027”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23184263",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2025 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -74533,6 +75562,27 @@
       ]
     },
     {
+      "playerId": "p7a49f0690d",
+      "name": "Maya Stern",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32150067",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Altos High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p7a4de6a551",
       "name": "Luciene Oneil-Dunne",
       "accounts": [
@@ -74808,6 +75858,27 @@
           ],
           "classOf": 2029,
           "note": "NCSA page names Granite Hills High School (El Cajon), El Cajon, CA, field hockey, class of 2029; roster has no grade (2029 accepted)."
+        }
+      ]
+    },
+    {
+      "playerId": "p7b0503a00c",
+      "name": "Aubrey Nualart",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32102756",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -78638,6 +79709,27 @@
       ]
     },
     {
+      "playerId": "p810abfbbc6",
+      "name": "Evelyn Beebe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971585",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "p8129f1609b",
       "name": "Ivan Le",
       "accounts": [
@@ -79492,6 +80584,27 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (17 National 1; 17-1 Girls Pilot; 17s Adidas; OMNI Girl's 18 National; OMNI Volleyball Club; Sac Performance Volleyball Club; SynergyForce Volleyball Club); class of 2026. On OMNI's league roster (2025-26 OMNI 18 National). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p82c6366f6b",
+      "name": "Michelle Vallejo Banuelos",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27804661",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: San Mateo High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -81690,6 +82803,21 @@
           ],
           "classOf": 2027,
           "note": "On Carlmont High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2027 agrees with the roster. The page's name is \"Samantha Tow\"; the roster's is \"Sam Tow\" (another form of the same name, kept because the school and class year agree). Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24961473",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Carlmont High School - Girls Varsity Flag Football (Football, 2025 - Present); graduationYear: 2027”). The page names her Samantha Tow, another form of the row’s Sam Tow."
         }
       ]
     },
@@ -82477,6 +83605,21 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (14 Katie 23-24; Monterey Girls 17 Black; Sand City Volleyball Club); class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 17-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26620130",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2028”). The page names her Isabelle Rodriguez, another form of the row’s Izabella Rodriguez."
         }
       ]
     },
@@ -84019,6 +85162,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (15 Green; 16 Black; 16 Green; 17 Black; 2027 Marin 18 Black; Marin Volleyball Club); class of 2027. On Marin Volleyball Club's league roster (2025-26 MARIN 17 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p8993326001",
+      "name": "Ailyn Salazar",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32304783",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Greenfield High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -85693,6 +86857,27 @@
       ]
     },
     {
+      "playerId": "p8c86034ffb",
+      "name": "Nathalie Castro Ortega",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26709476",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p8c883865f4",
       "name": "Chloe Zeng",
       "accounts": [
@@ -86920,6 +88105,21 @@
           ],
           "classOf": 2029,
           "note": "As \"Annie Kelly\", #3, on Mountain View High School's own girls JV soccer team on Hudl (MVHS Girl's JV Soccer, 2025-2026, on its 2025 and 2026 rosters); class of 2029. The JV list gives Annabelle Kelly with no grade; no other Kelly is on Mountain View's lists, so the short name is taken as hers (owner's decision, 2026-11-25: a row with no grade may take a page on a high school class year with no grade to confirm it). Found by the 2026-11-25 Hudl team-roster sweep of the rows with no grade; read from the data in the server's HTML."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27681589",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Mountain View High School - Varsity Girls Flag Football (Football, 2025 - Present); Mountain View High School - JV Girls Flag Football (Football, 2025 - Present); graduationYear: 2029”). The page names her Annie Kelly, another form of the row’s Annabelle Kelly."
         }
       ]
     },
@@ -90404,6 +91604,27 @@
       ]
     },
     {
+      "playerId": "p9439c6a7a8",
+      "name": "Camilia Rivas",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971566",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Camelia Rivas, another form of the row’s Camilia Rivas."
+        }
+      ]
+    },
+    {
       "playerId": "p94471a8066",
       "name": "Liliana Sanger",
       "accounts": [
@@ -92352,6 +93573,28 @@
       ]
     },
     {
+      "playerId": "p97f4094edc",
+      "name": "Kayla Banatao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26852630",
+          "sports": [
+            "lacrosse",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2025 - Present); Menlo School - Girls' Varsity Lacrosse (Lacrosse, 2025 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p97f63ed521",
       "name": "Tobby Lim",
       "accounts": [
@@ -92931,6 +94174,21 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23639913",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo-Atherton High School - Girls JV Flag Football (Football, 2024 - Present); graduationYear: 2027”)."
         }
       ]
     },
@@ -92973,6 +94231,27 @@
           ],
           "classOf": 2028,
           "note": "As \"Leo Zavala\", On Alisal High School's own boys basketball team on Hudl (AHS Boys' Varsity Basketball, 2025-2026); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "p9911d5e762",
+      "name": "Taylor Laughter",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31774023",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Flag Football Varsity (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -93342,6 +94621,22 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20110871",
+          "sports": [
+            "track-and-field",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: San Mateo High School - Girls Flag Football (Football, 2023 - Present); San Mateo High School - Coed Varsity Track (Track & Field, 2023); graduationYear: 2027”)."
         }
       ]
     },
@@ -99638,6 +100933,27 @@
       ]
     },
     {
+      "playerId": "pa35b878c89",
+      "name": "Maggie Bunt",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971559",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Maggy Bunt, another form of the row’s Maggie Bunt."
+        }
+      ]
+    },
+    {
       "playerId": "pa36d7ac1f9",
       "name": "Brooklyn Lopez",
       "accounts": [
@@ -101082,6 +102398,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (14-Black; City Beach Volleyball Club; Girls 15 Red; Mountain View Volleyball Club); class of 2029. On Mountain View Volleyball Club's league roster (2025-26 MVVC G 15 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pa6197f0440",
+      "name": "Kinsey Uhl",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23455786",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Los Gatos High School - Girls Varsity Flag Football (Football, 2023 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -103663,6 +105000,28 @@
           ],
           "classOf": 2029,
           "note": "On Santa Clara High School's own girls soccer team on Hudl (Soccer - Girls Varsity); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "paa7700697b",
+      "name": "Tallulah Evans",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23088945",
+          "sports": [
+            "lacrosse",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); Menlo School - Girls' Varsity Lacrosse (Lacrosse, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -106882,6 +108241,27 @@
       ]
     },
     {
+      "playerId": "pb011c8463f",
+      "name": "Gwynie Reyes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30670084",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Fremont High School - Varsity Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "pb013a204ec",
       "name": "Dylan Dela Cruz",
       "accounts": [
@@ -107975,6 +109355,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA Women's Soccer profile naming Carlmont High School (Belmont, CA); class of 2029 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27334315",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Carlmont High School - Girls Varsity Flag Football (Football, 2026 - Present); Carlmont High School - Girls JV Flag Football (Football, 2025); graduationYear: 2029”)."
         }
       ]
     },
@@ -108350,6 +109745,27 @@
           ],
           "classOf": 2028,
           "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2026 - Present); Burlingame High School Boys' JV Basketball (2025 - Present); Burlingame High School JV Football (2024 - 2025); Burlingame High School Freshman Football (2024); SF Champions  2028 Circuit Elite  (2022 - 2023). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pb2a691489e",
+      "name": "Gennesis De Leon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30717449",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -109272,6 +110688,27 @@
       ]
     },
     {
+      "playerId": "pb46297baaa",
+      "name": "Yazmin Vasquez Silva",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31686053",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Greenfield High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”). The page names her Yazmin Vasquez, another form of the row’s Yazmin Vasquez Silva."
+        }
+      ]
+    },
+    {
       "playerId": "pb46a57ae24",
       "name": "Dash Baker",
       "accounts": [
@@ -109637,6 +111074,21 @@
           ],
           "classOf": null,
           "note": "Claimed MaxPreps career page (Greenfield (CA); Girls Soccer (JV, ), Girls Flag Football (JV, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31180274",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Greenfield High School - Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -117120,6 +118572,27 @@
       ]
     },
     {
+      "playerId": "pc1cb05c58f",
+      "name": "Chloe Mendez Fernandez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27709256",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2026 - Present); graduationYear: 2028”). The page names her Chloe Mendez, another form of the row’s Chloe Mendez Fernandez."
+        }
+      ]
+    },
+    {
       "playerId": "pc1e49ccb24",
       "name": "Brianna Nguyen",
       "accounts": [
@@ -120245,6 +121718,27 @@
       ]
     },
     {
+      "playerId": "pc7403e77a3",
+      "name": "Parker Sunwoo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23089904",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "pc745b3cf65",
       "name": "Parker Bufalini",
       "accounts": [
@@ -120898,6 +122392,27 @@
           ],
           "classOf": 2030,
           "note": "PrepSoccer player page the player has claimed (the page’s own block reads \"Player Claimed: This player is currently claimed\"). It names Castilleja School (its school link leads to the team page titled \"Castilleja School Soccer | Palo Alto, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
+        }
+      ]
+    },
+    {
+      "playerId": "pc90b7b5e13",
+      "name": "Christina Ivester",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30670053",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Fremont High School - Varsity Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -122459,6 +123974,27 @@
       ]
     },
     {
+      "playerId": "pcbba0e3641",
+      "name": "Sela Saba",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30880336",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Aragon High School - Womens Varsity Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pcbd9c16bab",
       "name": "Clare Brandler",
       "accounts": [
@@ -123727,6 +125263,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pcdd452204c",
+      "name": "Ximena Joya",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31231509",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -125341,6 +126898,21 @@
           ],
           "classOf": 2030,
           "note": "Hudl profile with no team of Menlo School in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2010/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28600974",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
         }
       ]
     },
@@ -125476,6 +127048,37 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (Hollister (CA); Girls Soccer (Varsity, Sophomore), Girls Flag Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26732786",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: None”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27135067",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2029”). The page names her Manaya J Rivera, another form of the row’s Manaya Rivera."
         }
       ]
     },
@@ -126578,6 +128181,27 @@
       ]
     },
     {
+      "playerId": "pd2a05b3506",
+      "name": "Aiylee Blair",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23961260",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2024 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd2a8f9ad4e",
       "name": "Arianne Paulsen",
       "accounts": [
@@ -127635,6 +129259,27 @@
       ]
     },
     {
+      "playerId": "pd479858dec",
+      "name": "Peyton Keinath",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30888717",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Fremont High School - Varsity Flag Football (Football, 2025 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd47eb07d04",
       "name": "Ruby Gibson",
       "accounts": [
@@ -128235,6 +129880,27 @@
           ],
           "classOf": 2029,
           "note": "On Burlingame High School's own volleyball team on Hudl; class of 2029 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pd5b8606af9",
+      "name": "Natalie Sickler",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27981232",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Flag Football Varsity (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -129955,6 +131621,27 @@
       ]
     },
     {
+      "playerId": "pd8c04fbb28",
+      "name": "Kaitlyn Ng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971546",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd8c2fa4e66",
       "name": "Ava Duran",
       "accounts": [
@@ -130512,6 +132199,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (Red Rock Girls East 15 Alissa; Red Rock Volleyball); class of 2028. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 15 Alissa - Martinez). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pd9667669d0",
+      "name": "Olivia Wallace",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28193709",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: San Mateo High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -132801,6 +134509,27 @@
       ]
     },
     {
+      "playerId": "pdcf3f8f8fe",
+      "name": "Naya Hales-Tzoutzova",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30730554",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Naya Hales - Tzoutzova, another form of the row’s Naya Hales-Tzoutzova."
+        }
+      ]
+    },
+    {
       "playerId": "pdd109f52ec",
       "name": "Leiana Reyes",
       "accounts": [
@@ -132836,7 +134565,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "On Salinas High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+          "note": "On Salinas High School's own volleyball team on Hudl; class of 2028 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23529650",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -132906,6 +134651,21 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Menlo School (Atherton, CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23089104",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -135065,6 +136825,27 @@
       ]
     },
     {
+      "playerId": "pe1239b0979",
+      "name": "Gianna Moreno",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29153270",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe127ff8184",
       "name": "Chayse Strother",
       "accounts": [
@@ -135205,6 +136986,27 @@
           ],
           "classOf": 2028,
           "note": "The page names St. Ignatius College Preparatory Girl's Volleyball and class of 2028, which agrees with the roster. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree."
+        }
+      ]
+    },
+    {
+      "playerId": "pe167e53f07",
+      "name": "Kelsey Maletis",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26852798",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
         }
       ]
     },
@@ -135680,6 +137482,27 @@
       ]
     },
     {
+      "playerId": "pe25cc7ce5b",
+      "name": "Malia Madrigal",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27730598",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: St. Francis High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe271b515c2",
       "name": "Brianna Zepeda",
       "accounts": [
@@ -135719,6 +137542,27 @@
           ],
           "classOf": 2027,
           "note": "Hudl profile on Newport Harbor High School's Womens Varsity FieldHockey (team 756723); class of 2027."
+        }
+      ]
+    },
+    {
+      "playerId": "pe2a2166354",
+      "name": "Kensington Schenck",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26683201",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Aragon High School - Womens Varsity Football (Football, 2025 - Present); Aragon High School - Womens Junior Varsity Football (Football, 2025 - Present); graduationYear: 2029”). The page names her Kensie Schenck, another form of the row’s Kensington Schenck."
         }
       ]
     },
@@ -137411,6 +139255,27 @@
           ],
           "classOf": 2029,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pe5852f05ce",
+      "name": "Bella Porten",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23089670",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -142932,6 +144797,21 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25939035",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls Varsity Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },
@@ -146938,6 +148818,27 @@
       ]
     },
     {
+      "playerId": "pf534a4d8e4",
+      "name": "Xitlaly Meza",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27113847",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf549342776",
       "name": "Riva Malhotra",
       "accounts": [
@@ -147949,6 +149850,27 @@
       ]
     },
     {
+      "playerId": "pf6ff7c711b",
+      "name": "Grace Garman",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26620086",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf704610865",
       "name": "Caitlyn Hing",
       "accounts": [
@@ -148068,6 +149990,27 @@
           ],
           "classOf": 2028,
           "note": "On Pacific Grove High School's own girls soccer team on Hudl (PGHS Girls Varsity Soccer, 2024-2026); class of 2028. The roster row has no grade, so the class year is checked only as a high school class this season (owner's decision, 2026-11-25). Found by the 2026-11-25 Hudl team-roster sweep of the rows with no grade; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pf769a2fdd3",
+      "name": "Lina Maiwald",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26683040",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "field-hockey",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names the row’s school. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: None”)."
         }
       ]
     },
@@ -149083,6 +151026,28 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (Tyrants 14-Girls Black; Tyrants Volleyball Club); class of 2030. On Tyrants Volleyball Club's league roster (2025-26 Tyrants 14 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pf9ae694a95",
+      "name": "Keira Grio",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27730590",
+          "sports": [
+            "basketball",
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: St. Francis High School - Flag Football (Football, 2025 - Present); St. Francis High School - Girls Varsity Basketball (Basketball, 2025 - Present); graduationYear: 2028”)."
         }
       ]
     },

@@ -22162,6 +22162,46 @@
         }
       ],
       "basis": "ECNL RL Girls NorCal 2026-27: Burlingame SC ECNL RL G2008/09 (class year 2027, First Team Player) lists ‘Nevaeh Rodarte’. Balboa’s row, added by the roster refresh of 2026-12-16, has no grade yet, so the class cannot be checked against it (the owner’s decision of 2026-12-08 for AAA rows with no grade on a nearby club’s roster; Burlingame is on the Peninsula, next to San Francisco). No other tracked school has a player of the name, which is distinctive. No page names the school: medium. Status current: the season’s roster lists her. Found 2026-12-16 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p174eb7f9ff",
+      "name": "Kalliana Flora",
+      "club": "santa-clara-sporting-club",
+      "clubTeam": "Santa Clara Sporting 10G GA",
+      "status": "past",
+      "asOf": "2021",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18381818",
+          "kind": "hudl",
+          "quote": "Santa Clara Sporting - Santa Clara Sporting 10G GA (Soccer, 2021)",
+          "statedSchool": "Santa Clara High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl profile (on the school’s own girls’ flag football team, so it names the school, under the name Kalli Flora) lists this club team in its team list; read twice on 2026-12-16 by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p26dcabe2bf",
+      "name": "Jenny Rubin",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "11G, GA & NPL",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/19967991",
+          "kind": "hudl",
+          "quote": "Palo Alto Soccer Club - 11G, GA & NPL (Soccer, 2022 - 2024)",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl profile (on the school’s own girls’ flag football team, so it names the school, under the name Jennifer Rubin) lists this club team in its team list; read twice on 2026-12-16 by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”)."
     }
   ],
   "notSame": [
