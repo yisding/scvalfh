@@ -4634,7 +4634,7 @@ Corning, …", "eight Southern Section schools"), and the page has no section he
 
 ### 25.2 The same rows as the team pages
 
-A player row is a row of `buildRosterView` (varsity only, the roster's spelling and order) with at
+A player row is a row of `buildRosterView` (varsity only, the roster's spelling) with at
 least one of a commitment, a club or a profile, and its three lines are drawn by the roster's own
 components (`Commitment`, `Clubs`, `Profiles`, exported from `components/teams/TeamRoster.tsx`), so the
 two pages can never word a player apart. The facts (grade, position, height) are plain text: the †
@@ -4642,6 +4642,11 @@ for a value from another source is explained on the team page, which each school
 The privacy posture of §17.2 and §21.2 holds unchanged: nothing a data file keeps but never renders
 reaches a view type, `assert:copy` counts `/recruiting` among the pages built from both files, and the
 metadata names no player.
+
+**Players alphabetical (owner's request, 2026-12-16).** A school's rows run by last name, then full name
+(the roster's own `byName`), not in the roster's jersey order: the varsity rows first, then the JV rows,
+each alphabetical. The team page keeps its jersey order. `/commits` keeps its order too: by class, then
+school, then last name (§21.1; the owner confirmed it that day).
 
 ### 25.3 Links in, not nav
 

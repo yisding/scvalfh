@@ -3107,7 +3107,9 @@ volleyball, 5 basketball). DATA-SOURCES §1.15, last entry, says what was read.
   addresses (and the JV rows' as far as grade 10; 263 JV grade-9 rows were not reached), and searched Hudl for every
   row's names (1,841 searches, 469 Northern California profiles read). Kept: 54 SportsRecruits and PrepSoccer pages
   and 84 NCSA and Hudl pages; 43 club ties, high where the page names the school, medium where it is a page linked as
-  likely hers (below), of unknown status where it gives no dates.
+  likely hers (below), of unknown status where it gives no dates or says only "Present" with no season roster behind
+  it (17 ties first called current for 2026-27, corrected the same day after review). A page's class year on a row
+  whose roster gives no grade is noted as unchecked (31 notes, corrected the same day).
 - **Flag football (owner decision, 2026-12-16): its recruiting pages are shown like any other sport's.** Hudl files a
   girls' flag football team under "Football", so earlier rounds dropped pages whose only team was one. Such a page now
   names `flag-football` ("Hudl flag football profile"), and a page that also shows the build's sport says so too (24

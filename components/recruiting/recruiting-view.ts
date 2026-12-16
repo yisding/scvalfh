@@ -10,7 +10,7 @@
  *
  * What it promises, and this module enforces:
  *   - the same rows and the same words as the team pages: every row here is a row of
- *     components/teams/roster-view.ts buildRosterView (the varsity roster's own spelling and order),
+ *     components/teams/roster-view.ts buildRosterView (the varsity roster's own spelling; alphabetical, not the roster's order),
  *     so its commitment line, club line and profile links are the ones the school's page shows, with
  *     nothing the data files keep but never render (a quote, a basis, a confidence). For a school MaxPreps lists
  *     nobody for, the rows are those of the school's own list the team page shows (otherRosters `listed`), with
@@ -39,7 +39,8 @@ import { getTeamsGrouped } from '../../lib/data';
 import { dateWithYear, listWords } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
 import { leagueHeading } from '../../lib/leagues';
-import { getRosterEnrichment, getRosters } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster, getRosterEnrichment, getRosters } from '../../lib/players/rosters';
+import { getJvRoster } from '../../lib/jv/jv-rosters';
 import type { RegionId, TeamSlug } from '../../lib/types';
 import { buildTeamJvRosterView, type JvRosterRow } from '../jv/jv-roster-view';
 import { buildRosterView, type RosterRow } from '../teams/roster-view';
@@ -206,7 +207,25 @@ export function ledeWords(trackedTeams: number, c: RecruitingCounts): string {
   return `${opening} ${plural(c.players, 'player')} from ${plural(c.schools, 'school')} ${c.players === 1 ? 'is' : 'are'} listed: ${breakdownWords(c)}.`;
 }
 
-/** `/recruiting`: region → league → school, each school's listed players in the roster's order. */
+/**
+ * A school's listed players in alphabetical order, by last name and then full name (the roster's byName,
+ * lib/players/rosters.ts sortedPlayers), not the roster's jersey order (owner's request, 2026-12-16). A row whose
+ * person the rosters do not hold by its key sorts by its shown name's last word.
+ */
+function alphabetical<R extends { key: string; name: string }>(rows: readonly R[], people: ReadonlyMap<string, { lastName: string | null; fullName: string }>): R[] {
+  const keyOf = (r: R): [string, string] => {
+    const p = people.get(r.key);
+    if (p) return [p.lastName ?? p.fullName, p.fullName];
+    const plain = r.name.replace(/\s*"[^"]*"\s*/g, ' ').trim();
+    return [plain.split(/\s+/).at(-1) ?? plain, plain];
+  };
+  return rows
+    .map((r) => ({ r, k: keyOf(r) }))
+    .sort((a, b) => a.k[0].localeCompare(b.k[0]) || a.k[1].localeCompare(b.k[1]))
+    .map(({ r }) => r);
+}
+
+/** `/recruiting`: region → league → school, each school's listed players alphabetical (varsity, then JV). */
 export function buildRecruitingView(): RecruitingView {
   const trackedTeams = getRosters().teams.length;
   const all: RecruitingRow[] = [];
@@ -224,9 +243,14 @@ export function buildRecruitingView(): RecruitingView {
         const schools: RecruitingSchool[] = [];
         for (const team of teams) {
           const view = buildRosterView(team.slug);
+          const varsity = new Map((getEnrichedTeamRoster(team.slug)?.players ?? []).map((p) => [p.key, p]));
+          const jv = new Map((getJvRoster(team.slug)?.players ?? []).map((p) => [p.key, p]));
           const rows = [
-            ...(view?.rows ?? []).filter(hasAny).map(recruitingRow),
-            ...(buildTeamJvRosterView(team.slug)?.rows ?? []).filter((r) => r.profiles.length > 0 || r.clubs.length > 0).map(jvRecruitingRow),
+            ...alphabetical((view?.rows ?? []).filter(hasAny), varsity).map(recruitingRow),
+            ...alphabetical(
+              (buildTeamJvRosterView(team.slug)?.rows ?? []).filter((r) => r.profiles.length > 0 || r.clubs.length > 0),
+              jv,
+            ).map(jvRecruitingRow),
           ];
           if (rows.length === 0) continue;
           const href = `/teams/${team.slug}#roster`;
