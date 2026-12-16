@@ -4265,6 +4265,12 @@ assembler per sport built the files from them with a second read, and they are k
   fixed path (bare, 1 and 2; 48 addresses, 2 live, Goulart's volleyball profile and a Colorado Springs namesake),
   the SportsRecruits probe (100 addresses, 10 live, none passing the rule) and PrepSoccer (16 addresses, all 404).
   No soccer club tie, no commitment (web searches for the two seniors).
+- **The new rosters, 2026-12-15** (README "Girls soccer and boys basketball: recruiting", the 2026-12-15 entry). Club
+  ties from `pnpm compare-club-rosters` over `data/soccer/club-rosters.json` as read on 2026-12-12; no browser could load
+  Athlete One's or GotSport's script-drawn pages that day, so no roster page was opened again. NCSA's school pages
+  (`/womens-soccer-recruiting/california/<city>/<school-slug>`) list names without class years or links; read for
+  Castilleja, Santa Cruz, Mitty, Oakwood, Everett Alvarez, King City and North Salinas, and three athlete pages read.
+  `prepsoccer.com` returned an error; Hudl, SportsRecruits and MaxPreps career pages were not read.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

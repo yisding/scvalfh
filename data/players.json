@@ -40,7 +40,7 @@
     "multiSeason": 1825,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34217,
+    "observations": 34220,
     "players": 17398,
     "review": 124,
     "stintConflicts": 225,
@@ -776058,6 +776058,12 @@
               "jersey": "3",
               "name": "Julia Braidish",
               "src": "school-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/julia-braidish"
             }
           ],
           "positions": [],
@@ -1008112,6 +1008118,12 @@
               "name": "Hana Osman",
               "src": "school-roster",
               "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/hana-osman"
             }
           ],
           "positions": [],
@@ -1014767,6 +1014779,12 @@
               ],
               "src": "school-roster",
               "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/avery-feitelberg"
             }
           ],
           "positions": [

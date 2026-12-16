@@ -113162,6 +113162,27 @@
       ]
     },
     {
+      "playerId": "pbe2cde92ef",
+      "name": "Julia Braidish",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/julia-braidish",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA Women's Soccer profile naming Archbishop Mitty High School (San Jose, CA); class of 2029 agrees with the roster. Found and read 2026-12-15."
+        }
+      ]
+    },
+    {
       "playerId": "pbe5abaf196",
       "name": "Genevieve Forte",
       "accounts": [
@@ -146857,6 +146878,27 @@
       ]
     },
     {
+      "playerId": "pf8dee75736",
+      "name": "Hana Osman",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/hana-osman",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA Women's Soccer profile naming Castilleja School (Palo Alto, CA); class of 2027 agrees with the roster. Found and read 2026-12-15."
+        }
+      ]
+    },
+    {
       "playerId": "pf8dfc1dd5c",
       "name": "Kendall Shinzato",
       "accounts": [
@@ -147768,6 +147810,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (Absolute 12 Black; Absolute Volleyball Club; NorCal 14-1 Black; NorCal Volleyball Club); no class year. On NorCal Volleyball Club's league roster (2025-26 NorCal 14-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pfa78ac3dce",
+      "name": "Avery Feitelberg",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/castilleja-school/avery-feitelberg",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA Women's Soccer profile naming Castilleja School (Palo Alto, CA); class of 2028 agrees with the roster. Found and read 2026-12-15."
         }
       ]
     },
