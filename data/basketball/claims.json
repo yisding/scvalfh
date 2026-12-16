@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T07:22:31.944Z",
+  "fetchedAt": "2026-12-16T14:19:50.564Z",
   "fixtures": [
     {
       "claims": {
@@ -34089,7 +34089,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T18:59:21",
+              "maxprepsModifiedOn": "2026-12-16T10:03:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35230,7 +35230,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T02:59:30",
+              "maxprepsModifiedOn": "2026-12-16T07:35:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35677,8 +35677,8 @@
             "away": {
               "city": "Castroville",
               "name": "North Monterey County",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 33,
               "slug": "north-monterey-county",
               "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
             },
@@ -35691,13 +35691,13 @@
             "dateKey": "2026-12-15",
             "dateLocal": "2026-12-15T19:30:00",
             "dateUtc": "2026-12-16T03:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Aptos",
               "name": "Aptos",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 62,
               "slug": "aptos",
               "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
             },
@@ -35710,13 +35710,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T05:09:15",
+              "maxprepsModifiedOn": "2026-12-16T10:00:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7162353?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aptos-vs-north-monterey-county-castroville/12-15-2026/?c=bc047831-b29b-47f9-9699-47dc52f7fd8c",
@@ -37216,7 +37216,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-16T07:22:31.944Z",
+          "builtAt": "2026-12-16T14:19:50.564Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -42079,7 +42079,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T05:07:17",
+              "maxprepsModifiedOn": "2026-12-16T08:32:54",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48548,7 +48548,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-13T01:28:50",
+              "maxprepsModifiedOn": "2026-12-16T08:30:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50099,7 +50099,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T08:32:52",
+              "maxprepsModifiedOn": "2026-12-16T08:33:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -53135,7 +53135,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T09:46:07",
+              "maxprepsModifiedOn": "2026-12-16T08:31:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -63812,7 +63812,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T19:31:13",
+              "maxprepsModifiedOn": "2026-12-16T10:32:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

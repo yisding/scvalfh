@@ -13,6 +13,7 @@ import {
   ELO_BASE,
   ELO_PER_GOAL,
   MARGIN_CAP,
+  MIN_HOME_EDGE_ELO,
   computeRatings,
   getRatings,
   ratingGames,
@@ -75,6 +76,18 @@ describe('computeRatings', () => {
       neutral({ home: 'saratoga', away: 'homestead', hs: 1, as: 0, date: '2026-09-09' }),
     ]);
     expect(atNeutral.homeEdge).toBe(0);
+  });
+
+  it(`holds the home edge at ${MIN_HOME_EDGE_ELO} Elo when road wins would fit it lower`, () => {
+    // Two road wins and a tie at home: the free fit's edge is negative, which would read the tie as
+    // the host's better result. With the edge held at the floor, the visitor that tied rates higher.
+    const t = computeRatings(TEAMS, [
+      game({ home: 'fremont', away: 'los-gatos', hs: 0, as: 3, date: '2026-09-01' }),
+      game({ home: 'cupertino', away: 'lynbrook', hs: 0, as: 4, date: '2026-09-02' }),
+      game({ home: 'homestead', away: 'saratoga', hs: 0, as: 0, date: '2026-09-03' }),
+    ]);
+    expect(t.homeEdge).toBe(MIN_HOME_EDGE_ELO);
+    expect(eloOf(t, 'saratoga')!).toBeGreaterThan(eloOf(t, 'homestead')!);
   });
 
   it('credits a win over a strong team more than the same win over a weak one', () => {
