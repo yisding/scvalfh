@@ -4729,6 +4729,24 @@
       ]
     },
     {
+      "playerId": "p07d8eacc26",
+      "name": "Kelly Orth",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/kelly-orth/?careerid=5she43d70n288",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Kelly Orth | Verified | Pacific Bay Christian (Pacifica, CA) | 1 | Followers | Junior • 2028 | 5'11\" | V. Basketball | #24 • F | V. Volleyball | #24”)."
+        }
+      ]
+    },
+    {
       "playerId": "p07d9b60638",
       "name": "Shanaya Shah",
       "accounts": [
@@ -12340,6 +12358,27 @@
           ],
           "classOf": 2028,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (SF TREMORS 15 WOLVERINES); class of 2028. On SF Tremors' league roster (2025-26 SF TREMORS 16 WOLVERINES). Found by a web search in the 2026-12-14 round of the top 25 teams of each age group and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p14c2b02959",
+      "name": "Max DeAnda",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33365907",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Soledad High School - Boys Varsity Basketball / SG / Class of 2027 / Soledad, CA”)."
         }
       ]
     },
@@ -78989,6 +79028,27 @@
       ]
     },
     {
+      "playerId": "p81d093beaa",
+      "name": "Asher Fiel",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27702627",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Sequoia High School - Boys Varsity Football (Football, 2026 - Present); Sequoia High School - Boys JV Basketball (Basketball, 2025 - Present); overview: Sequoia High School, Redwood City, CA, graduationYear 2029”)."
+        }
+      ]
+    },
+    {
       "playerId": "p81de408ab8",
       "name": "Regina Palomares",
       "accounts": [
@@ -87151,6 +87211,27 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Junior), Boys Baseball (Freshman, ), Boys Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8ee4df0e16",
+      "name": "Daniel Calderon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20062120",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Soledad High School - Boys Varsity Basketball / PG, SG / Class of 2028 / Soledad, CA; teams: Soledad HS Boys Varsity Basketball 2026, Boys' JV Basketball 2025-2026, Boys' JV Football 2024-2026, Boys Varsity Football 2025; Soledad Warriors - Midget (Football, 2”)."
         }
       ]
     },
@@ -113943,6 +114024,24 @@
       ]
     },
     {
+      "playerId": "pbd516586f7",
+      "name": "Benjamin Lin",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/benjamin-lin/?careerid=bmo7n1v1mtecc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Benjamin Lin | Verified | Pacific Bay Christian (Pacifica, CA) | 2 | Followers | Sophomore • 2029 | 5'8\" | V. Basketball | #13 • G, PG | V. Volleyball | #3”)."
+        }
+      ]
+    },
+    {
       "playerId": "pbd9189edf8",
       "name": "Charlize de Luna",
       "accounts": [
@@ -114726,6 +114825,27 @@
           ],
           "classOf": 2029,
           "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pbf32cd1ee0",
+      "name": "Benjamin Alanen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28951414",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Stratford Preparatory School - Boys Varsity Basketball / Class of 2029 / San Jose, CA”)."
         }
       ]
     },
@@ -128714,6 +128834,24 @@
       ]
     },
     {
+      "playerId": "pd6a15191db",
+      "name": "Noah Jung",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/noah-jung/?careerid=78tlgavk7m2o8",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "MaxPreps career page the player has claimed: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Noah Jung | Verified | Pacific Bay Christian (Pacifica, CA) | 2 | Followers | Senior • 2027 | 5'6\" • 135 lbs | V. Basketball | #1 • G, PG”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd6a44f4c8b",
       "name": "Karen Ibarra",
       "accounts": [
@@ -137987,6 +138125,27 @@
           ],
           "classOf": 2028,
           "note": "MAX Field Hockey athlete page: class of 2028, midfield, hometown San Diego, CA; high school Bishop's School, club HTC-CA, committed to University of Michigan. It names the school (Bishop's School), and the class year agrees with the roster. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        }
+      ]
+    },
+    {
+      "playerId": "pe6b45f8515",
+      "name": "Michael Gonzales",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33174427",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Soledad High School - Boys Varsity Basketball / PF / Class of 2028 / Soledad, CA”)."
         }
       ]
     },
