@@ -5178,7 +5178,9 @@ at once, at every build, starting from last season's:
 
 - **The fit.** The strengths for which `home − away + home edge ≈ goal margin` holds best over the
   whole season, by least squares, with each margin capped at 5 goals (a score run up past five
-  earns nothing more). The home edge applies only where a game has a host. Because the season is
+  earns nothing more). The home edge applies only where a game has a host, and it is never less
+  than +2 Elo: a few early road wins can otherwise fit a negative one, which reads a tie at home
+  as the host's better result. Because the season is
   fitted as a whole, a win over a strong team counts for more than the same win over a weak one,
   and a team's rating can move on a day it did not play, when an opponent's later results show it
   was stronger or weaker than it looked.
