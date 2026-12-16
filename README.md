@@ -1815,7 +1815,9 @@ rest.
 
 **The round of 2026-12-13, all four sports** (DATA-SOURCES §1.15, last entry) went over every row of the four
 builds, varsity and JV (11,357 rows), in every sport. Four new commitments: Sophia Norton (Piedmont Hills, soccer) to
-Cincinnati (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26); Molly Ogden (Torrey Pines,
+UC Riverside (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26; the round wrote Cincinnati,
+which the page's older scouting notes still name, and the record was corrected on 2026-12-16 on the owner's word, both
+pages then naming UC Riverside); Molly Ogden (Torrey Pines,
 field hockey) to Bentley in lacrosse (her own SportsRecruits page, 12/7/2026); Sabina Sutaria (Menlo School, soccer)
 signed with UC Irvine in water polo (UC Irvine's release of Nov 23 and Menlo School's own story of Nov 11); Apollonia
 Cortese (Thomas More, volleyball) to Denver in lacrosse (Prep Girls Lacrosse's page and list, both naming Thomas
@@ -1825,7 +1827,7 @@ with Carlmont, so hers is high now too). USC's release of Dec 2 says Jace Cannon
 Serra's basketball roster no longer lists him, so his record is roster drift and stays as it was (`pnpm roster-drift`
 holds a change to it). Shyla Paredes (Valley Christian) is high:
 Stick Together's NCFH.net awards post of Dec 8 names her school with her Cal Baptist softball commitment.
-Cincinnati, Bentley and Denver are new colleges, and UC Irvine has a water polo program. Not added: Zuri Brandt's
+Bentley and Denver are new colleges, UC Irvine has a water polo program and (since 2026-12-16) UC Riverside a soccer program. Not added: Zuri Brandt's
 Washington commitment, removed on 2026-11-25, as MaxPreps' Mitty roster still does not list her; Wyatt Vonblanco
 (Serra), committed in Prep Hoops' class of 2026 and on Cal State San Marcos' 2026-27 roster, a graduate's row.
 SportsRecruits' commits feed was read whole (88,891 records), and its name-and-class matches outside the file were
