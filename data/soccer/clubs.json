@@ -37,7 +37,8 @@
     "The AAA's rows left for want of a grade, 2026-12-08 (owner's decision: link them). The 17 San Francisco AAA rows of the note of 2026-12-07 that pnpm compare-club-rosters left as no-grade (no grade on MaxPreps yet, and no class year on the club roster) are tied, medium, current for 2026-27, every cited roster read again live that day: at SF United FC, Balboa's Mara Dorsey, Lowell's MacKenzie Quan, Rinka Okamoto and Sofia Mezvrishvili, Washington's Haia Kamoroff and Mabel Larson, and Mission's Sydney Schaefer; at SF Aftershocks FC, Lowell's Ella Fong, Mia Vallejo and Chardonnay To; at SF Glens, Lowell's Sophia Sempere, Kelilah Spirn and Simone Becker and Washington's Annarelly Contreras; at SF Seals, Lowell's Hanna Becker and Ziv Metlitzky and Washington's Chloe Gensler. Each name is on no other tracked school's rows and every roster row of it is at a club in the school's own city. Not tied: Rosalie Porter's and Leslie Jeronimo's namesakes on Silicon Valley Soccer Academy's GA 08/09 (both are tied to Palo Alto SC, whose rosters give their class year) and ICA's Sofia Valle (Elk Grove Soccer, no record, another form of the name). When MaxPreps posts the rows' grades the comparison checks the class years these ties could not.",
     "The round of 2026-12-12, after MaxPreps' roster refresh of 2026-12-11 (1,872 varsity players on 136 teams), under the owner's decisions of that day (link club ties by best judgment; never drop a tie because its club roster was emptied). pnpm compare-club-rosters, with and without --all, over 1,936 varsity and 693 JV rows, listed the matches clubs.json did not cite (24 under the players' own names and 5 under other forms of them with a class year that agrees, and rows with no grade); every cited roster was read again live that day (AthleteOne team pages through the leagues' own pages, GotSport Rankings rosters) and every row was there as kept. Tied from the comparison, 30, all medium and current for 2026-27 (the nine earlier 'not linked' rows below among them): Gilroy 8 (Alexia Ceja, Santa Clara Sporting; Delaney Heinemann and Hannah Mason, OV Toros; Lea Kim, Itzel Bocanegra, Marley Tubach and Joselyn Guerrero, Sentinels' 2009 Sentinels Girls, Guerrero as the roster's Joseelyn; Roslyn Hernandez, Bay Area Surf), Lincoln (San Jose) 8 (Jayda Mesina and Valentina Flanagan, MVLA; Diana Granados Ortega and Sophie Eugenio, Bay Area Surf; Andrea Lobato-Jacobo, Santa Clara Sporting; Lena Kella and Mabel Sclafani, De Anza Force; Daniela Gonzalez, Alum Rock FC, a common name whose class year agrees, on the owner's decision), Leland's Morgan Hattery (Almaden FC), Harbor's Maisie McAlister (Santa Cruz United) and Athena Forbus (Los Gatos United), Lowell JV's Vida Monterrosa (De Anza Force) and Hannah Winger (SF United FC). Earlier 'not linked' entries the owner's decision resolved: Nueva's Ellie Kim (Burlingame SC's Eleanor Kim, left 2026-12-06: same class year, a club on the same Peninsula); Pacific Collegiate's Kaia Stinson (SVSLV N1 G2008 White; left 2026-11-24 for want of a grade), Grace Furr and Elia Mas (Santa Cruz United, in the school's own city); Sacred Heart Cathedral's Kali Ventura, Eleanor Borek, Sophia Wilson and Madison Munoz (SF Glens' GA 08/09 and 09/10, in the school's own city), rows with no grade, under the decisions of 2026-12-08 and 2026-12-12 (Ventura's and Wilson's own Hudl pages give the classes of 2027 and 2028, which the teams' birth years agree with); and Sacred Heart Cathedral's Contessa Carrizalez, at Bay Area Surf on three ECNL and ECNL RL rosters, about 45 miles from the school, linked as a distinctive name at one club whose G2010/11 teams agree with the class of 2029 her own Hudl page gives (medium). Two ties from the players' own Hudl pages (high, status unknown, 'Present' with no season roster behind it): Gilroy's Avery Longanbach (OV Toros U19GA) and Lincoln's Claudia Miller (Almaden FC AFC U17 GA, whose 2026-27 roster does not list her). Removed: three ties of Los Gatos JV persons the registry had split (Camille Clark, Josslin Martinez and Fiona Reierson): each is the same tie to Los Gatos United already held by the person on this season's rows, with no account or commitment left on the old one. Kept: KIPP San Jose's Jiayue Xu, whose row MaxPreps now gives grade 11 (class of 2028) where both rosters cited give 2029: her two sources are marked classYearDiffers under the owner's decisions of 2026-11-25 and 2026-11-28. Still not linked: Ayla Aslanian-Ryon (Pacific Collegiate) to SVSLV's N1 G2008 (her own Santa Cruz United roster gives the class of 2028); Branham's Taylor Williams (Marin FC), Evergreen Valley JV's Alexia Ramirez (Mustang), Monterey's Johanna Hernandez (Almaden FC) and Santa Catalina's Sophie Thompson (Pleasanton Rage's Sophia), common names at clubs far from the school; Lowell JV's Maria Lopez (Force's Marisa Lopez); Gilroy's Kathy Carrillo (El Camino FC's Katherine Montero Carrillo: another surname); Galileo's Gabriela Pereira and 70 other rows whose class year disagrees; Lincoln's Isabella Gonzalez and other names at two tracked schools; rows on several clubs' rosters at once; and rows at clubs with no record (1974 Newark FC's GA 10/11 lists Santa Clara's Tsehai Melendez and Valley Christian's Tatum Hadfield; Lamorinda SC, Solano Surf, South Valley United, Santa Rosa United, Stanislaus Surf, Elk Grove Soccer, Association FC).",
     "Ties missed, 2026-12-14 (the owner's request: \"check for ties we may have missed in soccer also\", by best judgment, after the day's decision on volleyball that a class year one off can still be linked). pnpm compare-club-rosters, with the rule of 2026-12-13 that reads a second surname left out as another form of a name (Hispanic double surnames, which no soccer round had yet been compared under), listed 19 matches under another form of a name and 6 under the players' own names that clubs.json did not cite, 78 rows whose class year disagrees and 29 with no grade. Every cited roster was read again live that day (Athlete One's three ECNL events in full through the leagues' own pages, GotSport's members API for ten rosters, Almaden FC's AFC U16 GA on Hudl in Chromium); every row was there as kept. Tied, 31, all current for 2026-27 and medium but one: under another form of the name with a class year that agrees, 15 (Gilroy's April Herrera, OV Toros, and Eva Vargas, Sentinels; Piedmont Hills' Linette Gonzalez, Yerba Buena's Ashley Moreno, Del Mar's Giselle Herrera and ACE Charter's Dahra Ramos, Santa Clara Sporting; Silver Creek's Ximena Quiroz, Silicon Valley Eagles, and Kimberly Hernandez, Bay Area Surf; Crystal Springs' Kaily Perez, Burlingame SC; Woodside's Genesis Garcia Ulloa, Stanford Strikers; San Lorenzo Valley's Natalia Rocha, SVSLV; Watsonville's Alexa Molina and Soledad's Jeannette Valdez, El Camino FC Salinas; Cristo Rey San Jose's Giselle Hernandez, Alum Rock FC; Piedmont Hills JV's Cristy Iniguez, NV/SJ United); a class year one off, each roster source marked classYearDiffers, 12 (Gilroy's Imani Galvan and Salinas' Jenifer Molina, El Camino FC Salinas; Leigh's Alisha Sharma, Los Gatos United; Lincoln's Charlotte Gardiner, Santa Clara Sporting; Santa Teresa's Katara Sotelo, Almaden FC, and McKenzy Hernandez-Vargas, MVLA; Menlo's Anna Kossow and Jazlyn Romero, Stanford Strikers; Mercy Burlingame's Maya Oca, SF Aftershocks; Galileo's Gabriela Pereira, Marin FC, left out on 2026-12-07 with nothing else behind it; Menlo-Atherton JV's Emily Cisco, De Anza Force; and Burlingame's Haley Winter, Burlingame SC, high: her own SportsRecruits page names Burlingame High School, the class of 2027 and the club's ECNL RL G09 team); rows with no grade whose every roster row is at a club in or beside the school's city, 4 (ICA's Lesly Lara, San Bruno Lowen 83; Burton's Ashley Telon, SF United FC; Leland JV's Olivia Rai and Nitya Chaparala, Almaden FC). Still not linked: common names at clubs far from the school (Branham's Taylor Williams, Monterey's Johanna Hernandez, Evergreen Valley JV's Alexia Ramirez, Santa Catalina's Sophie Thompson, Everett Alvarez's Samantha Garcia Diaz at San Mateo County FC; the Hudl pages of the first and of Saratoga's Sofia Gonzalez, read the same day, name only the school's team); Lowell JV's Maria Lopez (Force's Marisa Lopez); common names a class year off (Sofia Gonzalez, Jocelyn Rocha, Adriana Diaz, Emily Garcia, Emma Garcia, Camila Avalos Reyes as El Camino FC's Camila Reyes); rows two or more years off; Balboa's Rosalie Porter, ICA's Leslie Jeronimo and Pacific Collegiate's Amelie Pan, each tied to Palo Alto SC, on Silicon Valley Soccer Academy's GA 08/09, a GotSport roster that keeps everyone it has carried; rows on several clubs' rosters (Lowell's Camila Gibson, Leland JV's Shea Murphy); and clubs with no record. Then, the same day, on the owner's word: the five Menlo-Atherton JV players on Stanford Strikers' ECNL RL G2011/12 (Cleo Pribula, Soraya Roll, Eva Rice, Emma Lopez and Sienna Teng, the roster's Siena), whose roster gives the class of 2028 though the team's birth years admit only their class of 2030 and not 2028, are tied (medium, current), each source giving the team's birth years (teamBirthYears, lib/players/clubs-schema.ts, which lib/players/roster-join.ts reads in place of the roster's class year); Gilroy's Kathy Carrillo is tied to El Camino FC Salinas as the N1 G2008/09's Katherine Montero Carrillo (medium, current); and Hollister's 'Sam' and 'Samantha' Alvarado-Castillo, two MaxPreps careers of one player, are one person in the registry (data/player-identity.json), whose Pajaro Valley tie stands.",
-    "New rosters, 2026-12-15 (the owner's request: club ties, recruiting pages and commitments for Castilleja and the other new players). The varsity and JV players added since the round of 2026-12-12: Castilleja, Santa Cruz, King City, Everett Alvarez, North Salinas, Oakwood and Anzar, Mitty's JV list, and single additions elsewhere. pnpm compare-club-rosters over the kept copy read on 2026-12-12 gave the current ties, medium unless the player's own NCSA page names the school and the club. The roster pages were not opened again: this session could not load the leagues' script-drawn pages, so the copy's reading stands for them. Maya Lizama (North Salinas; El Camino FC Salinas) is a class year off and is marked classYearDiffers. Woodside's Olivia Wollenberger Oviedo, on MVLA's roster with a hyphen, was not in an earlier round and is tied too. Three NCSA pages gave an earlier club each. Not linked: Everett Alvarez's Samantha Garcia Diaz (San Mateo County FC's Samantha Garcia) and Isabella Gutierrez (MVLA; the name is at two schools), common names at clubs far from the school; Cassandra Cardona (Madera United's Cassandra Corona, another surname); and the matches earlier notes left out, for the reasons they give. Names on NCSA's school lists whose own pages were not read, so nothing is linked from them: King City's Melody Sanchez, North Salinas' Jaylin Perez, Litzy Garcia (as Litzy Garcia Alvarado) and Mackenzie Bennett, and Mitty JV's Giuliana Johnson (her page did not load). PrepSoccer did not answer; Hudl, SportsRecruits and MaxPreps' claimed flags were not read. No commitment was found for any of these players, from web searches and the three NCSA pages alone."
+    "New rosters, 2026-12-15 (the owner's request: club ties, recruiting pages and commitments for Castilleja and the other new players). The varsity and JV players added since the round of 2026-12-12: Castilleja, Santa Cruz, King City, Everett Alvarez, North Salinas, Oakwood and Anzar, Mitty's JV list, and single additions elsewhere. pnpm compare-club-rosters over the kept copy read on 2026-12-12 gave the current ties, medium unless the player's own NCSA page names the school and the club. The roster pages were not opened again: this session could not load the leagues' script-drawn pages, so the copy's reading stands for them. Maya Lizama (North Salinas; El Camino FC Salinas) is a class year off and is marked classYearDiffers. Woodside's Olivia Wollenberger Oviedo, on MVLA's roster with a hyphen, was not in an earlier round and is tied too. Three NCSA pages gave an earlier club each. Not linked: Everett Alvarez's Samantha Garcia Diaz (San Mateo County FC's Samantha Garcia) and Isabella Gutierrez (MVLA; the name is at two schools), common names at clubs far from the school; Cassandra Cardona (Madera United's Cassandra Corona, another surname); and the matches earlier notes left out, for the reasons they give. Names on NCSA's school lists whose own pages were not read, so nothing is linked from them: King City's Melody Sanchez, North Salinas' Jaylin Perez, Litzy Garcia (as Litzy Garcia Alvarado) and Mackenzie Bennett, and Mitty JV's Giuliana Johnson (her page did not load). PrepSoccer did not answer; Hudl, SportsRecruits and MaxPreps' claimed flags were not read. No commitment was found for any of these players, from web searches and the three NCSA pages alone.",
+    "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters over the kept copy (read 2026-12-12) reported, besides the matches earlier rounds left out on purpose (Branham’s Taylor Williams, Monterey’s Johanna Hernandez, Evergreen Valley JV’s Alexia Ramirez, Santa Catalina’s Sophie Thompson, Everett Alvarez’s Samantha Garcia Diaz, Lowell JV’s Maria Lopez, and Rosalie Porter’s and Leslie Jeronimo’s namesakes on Silicon Valley Soccer Academy’s GA 08/09), one new: Balboa’s Nevaeh Rodarte, added by that day’s roster refresh, on Burlingame SC ECNL RL G2008/09 (medium). The sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) read the players’ own pages for club entries: Jaylin Perez (North Salinas) is tied to El Camino FC Salinas on her NCSA page (high) and Anya Dalal (Castilleja) to Palo Alto SC, past, on her Hudl page; Maya Lizama’s and Melody Sanchez’s El Camino ties, Michelle Wang’s MVLA tie and Avery Feitelberg’s Bay Area Surf tie gain a page that names the school (high), and Ava Farley’s, Kayla Petrovic’s, Julia Braidish’s and Ellie Torres-Guiang’s ties their Hudl club pages. Left out: Cal North ODP (a state program, not a club) on Avery Feitelberg’s pages; lacrosse and softball clubs on SportsRecruits pages of Mitty JV players. Later that day: the schools’ girls’ flag football rosters on Hudl gave two past ties (Kalliana Flora at Santa Clara Sporting, Jenny Rubin at Palo Alto SC, each on a page naming the school), and the NCSA and Hudl pass over every soccer row gave 27 more: high where the player’s NCSA page names the school and dates the club (Sydney Ward at MVLA, current, and Almaden FC and Los Gatos United before; Emerson Kosmynka at Almaden FC; Geneva Chan at San Francisco Elite Academy; Kayden Aguilera at Monterey Surf; Miley Rodrigues at El Camino FC), and medium where the club team is on a Hudl page linked as likely hers under the owner’s rule of 2026-12-16 (no school team on the page; a club near the school and the page’s location point to her): Almaden FC’s girls’ academy teams for Emma Middleton, Sophie Reily, Audrey Avila, Sol’e Campos, Elah Vilchis, Ella Claveran, Eve Bengtson and Zoe Vijay, OV Toros’ for Mila Linares, Jenna Verches, Luna Abbas, Demi Legaspi, Charlotte Plaza and Remy Deckowski, De Anza Force’s for Yi Yang and Shriya Hangud, and, past, Palo Alto SC for Natalie Chu, Ellie Sala and Caroline Fu and Santa Clara Sporting for Nanami Kai. Not tied: clubs with no record here (SF Aftershocks, San Francisco Glens, ECFC United Salinas, East Side Athletic League, the Liverpool FC program, South San Jose Youth Soccer League), water polo and volleyball clubs, and Sobrato’s Keren Peng’s Almaden 07/06G team, of an older class than hers. The SportsRecruits and PrepSoccer pass over the soccer rows gave 16 ties of unknown status (the pages give no dates): high for Livy Niederjohn (De Anza Force; her page names Presentation) and Kimaaya Mehta (SF United; class and a San Francisco hometown), medium for the rest, each on a SportsRecruits page linked as likely hers: De Anza Force for Xochitl Dye, Sofia Hofman, Sapna Kumar, Quinn Berube and Vivian Pratt; Burlingame SC for Gaurika Handa, Kyla Margolin, Adriana Diaz, Maya Amlani, Teya Beliso, Aubrey Stubson, Lyla Vaughn and Camille Martichoux; SF United for Coral McIntyre. Not tied: Stella Yerena’s Almaden FC (her PrepSoccer page, linked as the one of her name in California, gives a club 35 miles from Monte Vista Christian), and water polo and lacrosse clubs."
   ],
   "clubs": [
     {
@@ -9998,6 +9999,14 @@
           "statedSchool": null,
           "statedClassYear": 2029,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/kayden-aguilera",
+          "kind": "ncsa",
+          "quote": "2026 Bay Area Surf (ECNL-RL); 2025 Bay Area Surf (ECNL- RL)",
+          "statedSchool": "Salinas High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
         }
       ],
       "basis": "League-roster rule (lib/players/club-rosters.ts): the leagues' own 2026-27 rosters (ECNL Girls Northern Cal 2026-27: Bay Area Surf - ECNL G2011/12, Bay Area Surf ECNL G2010/11; ECNL RL Girls Golden State 2026-27: Bay Area Surf ECNL RL G2010/11) list a player of this name with class year 2029, which agrees with the roster grade. No page names the school: the match rests on the name, the class year and the club's location (San Jose). The name is on one tracked school's rosters and, at that class year, on one club's rosters. Read from the kept copy (data/soccer/club-rosters.json; the class year is in the data the team page loads) and again on the team page's Roster dialog as displayed, 2026-11-25. Medium."
@@ -16193,9 +16202,17 @@
           "statedClassYear": 2029,
           "sourceDate": "2026-27",
           "rosterName": "Ellie Luz Torres-Guiang"
+        },
+        {
+          "url": "https://www.hudl.com/profile/29292808",
+          "kind": "hudl",
+          "quote": "AFC AFC U16 GA (San Jose, CA, Soccer, 2026) - Almaden FC",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026"
         }
       ],
-      "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). The club's Girls Academy team roster on Hudl for the 2026-2027 season: AFC U16 GA (the GA U16 team, born 2010/2011; class of 2029) lists 'Ellie Luz Torres-Guiang': the roster adds a middle name ('Luz'); the first and last names are the row's. The class year compared is the one the high school roster's grade gives (2029). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in San Jose (the South Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team's roster page as displayed in Chromium). The club team is named as the GotSport page names the same team (GA 10/11, Hudl's AFC U16 GA), which gives its birth years."
+      "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). The club's Girls Academy team roster on Hudl for the 2026-2027 season: AFC U16 GA (the GA U16 team, born 2010/2011; class of 2029) lists 'Ellie Luz Torres-Guiang': the roster adds a middle name ('Luz'); the first and last names are the row's. The class year compared is the one the high school roster's grade gives (2029). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in San Jose (the South Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team's roster page as displayed in Chromium). The club team is named as the GotSport page names the same team (GA 10/11, Hudl's AFC U16 GA), which gives its birth years. Her Hudl pages list Almaden FC’s AFC U16 GA (2026) and AFC U17 GA (2024-2026), class of 2029. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p44f8661b30",
@@ -16256,6 +16273,14 @@
           "statedClassYear": 2030,
           "sourceDate": "2026-27",
           "rosterName": "Ishanvi Shinde"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/silver-creek-high-school6/ishanvi-shinde",
+          "kind": "ncsa",
+          "quote": "2026 Almaden FC (Girls Academy)",
+          "statedSchool": "Silver Creek High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
         }
       ],
       "basis": "Another form of the name, found 2026-12-03 by pnpm compare-club-rosters, which since that day also compares a row with the roster rows named another form of it (lib/players/club-rosters.ts isAnotherFormOf; the owner's decision of 2026-11-28 that such a roster ties the player when everything else the league-roster rule asks agrees). The club's Girls Academy team roster on Hudl for the 2026-2027 season: AFC U15 GA (the GA U15 team, born 2011/2012; class of 2030) lists 'Ishanvi Shinde': the last names 'Shande' and 'Shinde' are one letter apart, the first name the same. The class year compared is the one the high school roster's grade gives (2030). No other tracked school has a player of either name, varsity or JV, and every agreeing roster row of the name is at this club (rules 3 and 4); the club is based in San Jose (the South Bay). No page names the school: medium. Status current for 2026-27: the season's roster lists the player. Read from the kept copy (data/soccer/club-rosters.json) and again live on 2026-12-03 (the team's roster page as displayed in Chromium). The club team is named as the GotSport page names the same team (GA 11/12, Hudl's AFC U15 GA), which gives its birth years."
@@ -20357,6 +20382,14 @@
           "statedClassYear": 2027,
           "sourceDate": "2026-27",
           "classYearDiffers": true
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/mckenzy-hernandezvargas1",
+          "kind": "ncsa",
+          "quote": "2028 MVLA (ECNL RL)",
+          "statedSchool": "Santa Teresa High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
       "basis": "Found 2026-12-14 by pnpm compare-club-rosters (the owner's request that day to check soccer for ties missed, by best judgment). ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2009/10 (class year 2027, First Team Player) lists 'McKenzy Hernandez-Vargas'. The roster's class year, 2027, is one off the class of 2028 the high school roster's grade gives; the source is marked classYearDiffers under the owner's decisions of 2026-11-25, 2026-11-28 and 2026-12-14 (a class year one off is still the same player when she is very likely the same: the name is on no other tracked school's rows and on this one club's rosters). The club is based in Los Altos. No page names the school: medium. Status current for 2026-27: the season's roster lists her. Every cited roster read again live 2026-12-14 (the ECNL team pages' own data through the leagues' pages; GotSport's members API; Hudl's roster as displayed in Chromium) and unchanged."
@@ -20915,6 +20948,14 @@
           "statedClassYear": null,
           "sourceDate": null,
           "rosterName": "Katherine Montero Carrillo"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/gilroy/gilroy-high-school/katherine-montero-carrillo",
+          "kind": "ncsa",
+          "quote": "2026 El Camino F.C. Salinas (NPL)",
+          "statedSchool": "Gilroy High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
       "basis": "Found 2026-12-11 by pnpm compare-club-rosters and left out on 2026-12-12 (a nickname and another surname); tied on the owner's word of 2026-12-14 that it looks like a correct match. NorCal N1 League 2026-27 on GotSport Rankings: N1 G2008/09 (CA) (born 2008/2009, which admit the class of 2027; the page gives no class year or date) lists 'Katherine Montero Carrillo': 'Kathy' is a short form of 'Katherine' (lib/players/nicknames.ts), and Carrillo is the last of her two surnames, the one Gilroy's roster gives (lib/players/club-rosters.ts isAnotherFormOf). No other tracked school has a player of either name, varsity or JV, and the name is on this one club's rosters; the club is based in Salinas (the Central Coast), and its N1 G2008/09 lists Watsonville's Alexa Molina too. No page names the school: medium. Status current for 2026-27: the season's roster lists her. The roster read again live on 2026-12-14 (GotSport's members API) and unchanged."
@@ -21124,9 +21165,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/avery-feitelberg/",
+          "kind": "other",
+          "quote": "plays club soccer for FC Bay Area Surf ECNL",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL RL Girls Golden State 2026-27: Bay Area Surf - ECNL RL G2008/09 (class year 2028, First Team Player) lists 'Avery Feitelberg'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. Her own NCSA page (read 2026-12-15) names Castilleja, the class of 2028 and Bay Area Surf: high. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls Golden State 2026-27: Bay Area Surf - ECNL RL G2008/09 (class year 2028, First Team Player) lists 'Avery Feitelberg'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. Her own NCSA page (read 2026-12-15) names Castilleja, the class of 2028 and Bay Area Surf: high. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her claimed PrepSoccer page, which names Castilleja School, says she “plays club soccer for FC Bay Area Surf ECNL”. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pe32ac8c5a4",
@@ -21183,7 +21232,7 @@
       "clubTeam": "MVLA ECNL G2011/12",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
@@ -21192,9 +21241,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/michelle-wang/",
+          "kind": "other",
+          "quote": "plays club soccer for MVLA ECNL",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2030,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Michelle Wang'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Michelle Wang'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her claimed PrepSoccer page, which names Castilleja School and the class of 2030, says she “plays club soccer for MVLA ECNL”: a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pbd6cf34dd7",
@@ -21723,7 +21780,7 @@
       "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
@@ -21732,9 +21789,17 @@
           "statedSchool": null,
           "statedClassYear": 2029,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/king-city/king-city-high-school/melody-sanchez8",
+          "kind": "ncsa",
+          "quote": "2024 EL Camino Futbol Club (NPL)",
+          "statedSchool": "King City High School",
+          "statedClassYear": 2029,
+          "sourceDate": "2024"
         }
       ],
-      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2029, First Team Player) lists 'Melody Sanchez'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2029, First Team Player) lists 'Melody Sanchez'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her NCSA page, which names King City High School and the class of 2029, lists “2024 EL Camino Futbol Club (NPL)” in its Club Information: a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p878ab9b05f",
@@ -21743,7 +21808,7 @@
       "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
@@ -21753,9 +21818,17 @@
           "statedClassYear": 2027,
           "sourceDate": "2026-27",
           "classYearDiffers": true
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/maya-lizama/bio/?careerid=5taeo6mru30o8",
+          "kind": "maxpreps-career",
+          "quote": "Club Teams | united | U15 | El Camino FC | Soccer | Jersey #14 | Position D | Year Joined 2025 | Location Salinas, CA | Head Coach abraham garcia",
+          "statedSchool": "North Salinas",
+          "statedClassYear": 2028,
+          "sourceDate": "2025"
         }
       ],
-      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2027, First Team Player) lists 'Maya Lizama'. The roster's class year, 2027, is one off the class of 2028 her grade gives; the source is marked classYearDiffers under the owner's decision of 2026-12-14 (one year off is still the same player when she is very likely the same: a distinctive name, on this one club's rosters, at a club in the school's own city). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10 (class year 2027, First Team Player) lists 'Maya Lizama'. The roster's class year, 2027, is one off the class of 2028 her grade gives; the source is marked classYearDiffers under the owner's decision of 2026-12-14 (one year off is still the same player when she is very likely the same: a distinctive name, on this one club's rosters, at a club in the school's own city). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her own MaxPreps career page (/bio/, the row’s own career, North Salinas, class of 2028) lists El Camino FC (united U15, joined 2025, Salinas): a page naming the school, so the tie is high. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "pbe2cde92ef",
@@ -21898,9 +21971,25 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28168925",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2025-2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28725848",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2025-2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Kayla Petrovic'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Kayla Petrovic'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her Hudl pages list De Anza Force’s Force (CA) ECNL G2011/12 (2025-2026), class of 2030. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p8ec95f412f",
@@ -21946,9 +22035,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/32070770",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2011/12 (San Mateo, CA, Soccer, 2026) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026"
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Ava Farley'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2011/12 (class year 2030, Club Player Pool); ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09 (class year 2030, First Team Player) list 'Ava Farley'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-15 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day. Her Hudl page lists De Anza Force’s Force (CA) ECNL G2011/12 (2026), class of 2030 not stated. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
     },
     {
       "playerId": "p8f9d4c3a88",
@@ -22026,9 +22123,1009 @@
           "statedSchool": "Archbishop Mitty High School",
           "statedClassYear": 2029,
           "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/27194572",
+          "kind": "hudl",
+          "quote": "DAF Force (CA) ECNL G2010/11 (San Mateo, CA, Soccer, 2025) - De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025"
         }
       ],
-      "basis": "The player's own NCSA page names the school and its city (rule (a)); its dated club line is quoted. Past: a newer line or this season's club roster names another club. The parenthetical is the league the page gives, not a team label. Read 2026-12-15."
+      "basis": "The player's own NCSA page names the school and its city (rule (a)); its dated club line is quoted. Past: a newer line or this season's club roster names another club. The parenthetical is the league the page gives, not a team label. Read 2026-12-15. Her Hudl page lists De Anza Force’s Force (CA) ECNL G2010/11 (2025), class of 2029. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
+    },
+    {
+      "playerId": "pd51b3726d9",
+      "name": "Jaylin Perez",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "NPL",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/north-salinas-high-school/jaylin-perez3",
+          "kind": "ncsa",
+          "quote": "2026 El Camino (NPL)",
+          "statedSchool": "North Salinas High School",
+          "statedClassYear": 2030,
+          "sourceDate": "2026"
+        }
+      ],
+      "basis": "Her NCSA page names North Salinas High School and the class of 2030, which agrees with the roster, and lists “2026 El Camino (NPL)” in its dated Club Information: El Camino FC Salinas, in the school’s own city. High: the page names the school. Status current: the line is 2026. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
+    },
+    {
+      "playerId": "pef30045cb5",
+      "name": "Anya Dalal",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "SVSA 08G GA",
+      "status": "past",
+      "asOf": "2023-24",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18675534",
+          "kind": "hudl",
+          "quote": "PA/SV SVSA 08G GA (Palo Alto, CA, Soccer, 2022-2024) - Palo Alto Soccer Club",
+          "statedSchool": "Castilleja School",
+          "statedClassYear": 2027,
+          "sourceDate": "2022-2024"
+        }
+      ],
+      "basis": "Her Hudl page, on Castilleja School’s team, class of 2027, lists Palo Alto Soccer Club’s PA/SV SVSA 08G GA (Palo Alto, 2022-2024). High: the page names the school. Status past: the entry ends in 2024 and her current tie is MVLA’s. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); the page read twice that day."
+    },
+    {
+      "playerId": "pa6c5927177",
+      "name": "Nevaeh Rodarte",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108490/41213",
+          "kind": "league-roster",
+          "quote": "Burlingame SC ECNL RL G2008/09 | Rodarte, Nevaeh | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Burlingame SC ECNL RL G2008/09 (class year 2027, First Team Player) lists ‘Nevaeh Rodarte’. Balboa’s row, added by the roster refresh of 2026-12-16, has no grade yet, so the class cannot be checked against it (the owner’s decision of 2026-12-08 for AAA rows with no grade on a nearby club’s roster; Burlingame is on the Peninsula, next to San Francisco). No other tracked school has a player of the name, which is distinctive. No page names the school: medium. Status current: the season’s roster lists her. Found 2026-12-16 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12); the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p174eb7f9ff",
+      "name": "Kalliana Flora",
+      "club": "santa-clara-sporting-club",
+      "clubTeam": "Santa Clara Sporting 10G GA",
+      "status": "past",
+      "asOf": "2021",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18381818",
+          "kind": "hudl",
+          "quote": "Santa Clara Sporting - Santa Clara Sporting 10G GA (Soccer, 2021)",
+          "statedSchool": "Santa Clara High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl profile (on the school’s own girls’ flag football team, so it names the school, under the name Kalli Flora) lists this club team in its team list; read twice on 2026-12-16 by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p26dcabe2bf",
+      "name": "Jenny Rubin",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "11G, GA & NPL",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/19967991",
+          "kind": "hudl",
+          "quote": "Palo Alto Soccer Club - 11G, GA & NPL (Soccer, 2022 - 2024)",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl profile (on the school’s own girls’ flag football team, so it names the school, under the name Jennifer Rubin) lists this club team in its team list; read twice on 2026-12-16 by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p00b8fea8c6",
+      "name": "Sydney Ward",
+      "club": "mvla-soccer-club",
+      "clubTeam": "NPL",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sydney-ward25",
+          "kind": "ncsa",
+          "quote": "2026 Mountain View Los Altos (MVLA) (NPL)",
+          "statedSchool": "Santa Teresa High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p00b8fea8c6",
+      "name": "Sydney Ward",
+      "club": "almaden-fc",
+      "clubTeam": "NPL",
+      "status": "past",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sydney-ward25",
+          "kind": "ncsa",
+          "quote": "2025 Almaden Futbol Club (NPL); 2024 Almaden Futbol Club (Premier )",
+          "statedSchool": "Santa Teresa High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p00b8fea8c6",
+      "name": "Sydney Ward",
+      "club": "los-gatos-united-soccer-club",
+      "clubTeam": "NorCal Premier Team II",
+      "status": "past",
+      "asOf": "2021",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sydney-ward25",
+          "kind": "ncsa",
+          "quote": "2021 Los Gatos United  (NorCal Premier Team II)",
+          "statedSchool": "Santa Teresa High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p74b10c846b",
+      "name": "Emerson Kosmynka",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/emerson-kosmynka",
+          "kind": "ncsa",
+          "quote": "2024 Almaden FC (Girls Academy)",
+          "statedSchool": "Presentation High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/22961804",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p9c3dc4c9c9",
+      "name": "Geneva Chan",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "Girls Academy",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pacifica/terra-nova-high-school/geneva-chan",
+          "kind": "ncsa",
+          "quote": "2024 San Francisco Elite Academy  (Girls Academy); 2023 San Francisco Elite Academy (Girls Academy)",
+          "statedSchool": "Terra Nova High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pbf0ed47217",
+      "name": "Kayden Aguilera",
+      "club": "monterey-surf-soccer-club",
+      "clubTeam": null,
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/kayden-aguilera",
+          "kind": "ncsa",
+          "quote": "2024 Monterey Surf",
+          "statedSchool": "Salinas High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p8c944de37c",
+      "name": "Miley Rodrigues",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "NPL",
+      "status": "past",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/miley-rodrigues",
+          "kind": "ncsa",
+          "quote": "2025 El Camino F.C Salinas (NPL)",
+          "statedSchool": "Salinas High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s NCSA page names her school and lists this club among its dated club entries; read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pa3696168ac",
+      "name": "Emma Middleton",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23625813",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/26940522",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p2e5c33ea92",
+      "name": "Nanami Kai",
+      "club": "santa-clara-sporting-club",
+      "clubTeam": "Santa Clara Sporting 10G GA",
+      "status": "past",
+      "asOf": "2021",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/18381837",
+          "kind": "hudl",
+          "quote": "Santa Clara Sporting 10G GA - Santa Clara Sporting (2021)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p16c36f1deb",
+      "name": "Yi Yang",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/28173609",
+          "kind": "hudl",
+          "quote": "Force (CA) ECNL G2011/12 - De Anza Force (2025 - Present)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p1626ed0636",
+      "name": "Shriya Hangud",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/28169891",
+          "kind": "hudl",
+          "quote": "Force (CA) ECNL G2011/12 - De Anza Force (2025 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pd1aa20981d",
+      "name": "Sophie Reily",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U15 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23713877",
+          "kind": "hudl",
+          "quote": "AFC U15 GA  - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p22663ac2fd",
+      "name": "Mila Linares",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros FC U15GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/26518641",
+          "kind": "hudl",
+          "quote": "OV Toros FC U15GA - OV Toros FC (2026 - Present); OV Toros FC U15B Red - OV Toros FC (2024 - Present); OV Toros FC U15G Black - OV Toros FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pa30590456f",
+      "name": "Audrey Avila",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U16 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/26970626",
+          "kind": "hudl",
+          "quote": "AFC U16 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p8b7c9abcbc",
+      "name": "Sol'e Campos",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/17828485",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pa9fdebdfff",
+      "name": "Jenna Verches",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros U19GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22172912",
+          "kind": "hudl",
+          "quote": "OV Toros U19GA - OV Toros FC (2026 - Present); OV Toros FC U16GA - OV Toros FC (2023 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pc7ad1292b0",
+      "name": "Luna Abbas",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros FC U15GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/26196978",
+          "kind": "hudl",
+          "quote": "OV Toros FC U15GA - OV Toros FC (2026 - Present); OV Toros FC U15B Red - OV Toros FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pd65e7c1456",
+      "name": "Demi Legaspi",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros FC U15GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/26196977",
+          "kind": "hudl",
+          "quote": "OV Toros FC U15GA - OV Toros FC (2026 - Present); OV Toros FC U15B Red - OV Toros FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p658288f2e3",
+      "name": "Charlotte Plaza",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros FC U15GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22172938",
+          "kind": "hudl",
+          "quote": "OV Toros FC U15B Red - OV Toros FC (2023 - Present); OV Toros FC U15GA - OV Toros FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p615471d625",
+      "name": "Remy Deckowski",
+      "club": "ov-toros-fc",
+      "clubTeam": "OV Toros FC U16GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22172986",
+          "kind": "hudl",
+          "quote": "OV Toros FC U15GA - OV Toros FC (2023 - Present); OV Toros FC U16GA - OV Toros FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/30101877",
+          "kind": "hudl",
+          "quote": "OV Toros FC U16GA - OV Toros FC (2026 - Present); OV Toros FC U15GA - OV Toros FC (2025 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p85b6797bdf",
+      "name": "Elah Vilchis",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/31129316",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2026 - Present)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p321616168c",
+      "name": "Ella Claveran",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23618342",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pf6e0a19837",
+      "name": "Eve Bengtson",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23421681",
+          "kind": "hudl",
+          "quote": "AFC U17 GA - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p246fc483d0",
+      "name": "Zoe Vijay",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U15 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23712055",
+          "kind": "hudl",
+          "quote": "AFC U15 GA  - Almaden FC (2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p4b1387799f",
+      "name": "Natalie Chu",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "11G, GA & NPL",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/19972764",
+          "kind": "hudl",
+          "quote": "11G, GA & NPL - Palo Alto Soccer Club (2022 - 2024)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "peb427d70c6",
+      "name": "Ellie Sala",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "SVSA 10G GA",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/23851714",
+          "kind": "hudl",
+          "quote": "SVSA 10G GA - Palo Alto Soccer Club (2024)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.hudl.com/profile/23852405",
+          "kind": "hudl",
+          "quote": "SVSA 10G GA - Palo Alto Soccer Club (2024)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p0f9a1dc6c8",
+      "name": "Caroline Fu",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "SVSA 10G GA",
+      "status": "past",
+      "asOf": "2024",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27012331",
+          "kind": "hudl",
+          "quote": "SVSA 10G GA - Palo Alto Soccer Club (2024)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player’s Hudl page, linked as likely hers under the owner’s rule of 2026-12-16 (it shows no team of the school; a club near the school and the page’s location point to her), lists this club team. Medium: the page names no school. Read twice on 2026-12-16 by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p7d34334749",
+      "name": "Livy Niederjohn",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/livy_niederjohn",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls",
+          "statedSchool": "Presentation High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits page (it names her school) lists the club in its TEAMS block; the page gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pc7bfbb16c5",
+      "name": "Kimaaya Mehta",
+      "club": "sf-united-fc",
+      "clubTeam": "Avalanche",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kimaaya_mehta",
+          "kind": "sportsrecruits",
+          "quote": "Avalanche, SF United",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits page (it gives her class year and a hometown in the school’s area) lists the club in its TEAMS block; the page gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pb91fad1ebf",
+      "name": "Xochitl Dye",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/xochitl_dye",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls; De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pd55aa1fc1e",
+      "name": "Sofia Hofman",
+      "club": "de-anza-force",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/sofia_hofman2",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p9bda2bd254",
+      "name": "Gaurika Handa",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2009G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/gaurika_handa",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2009G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p2b9c5bd6ed",
+      "name": "Sapna Kumar",
+      "club": "de-anza-force",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/sapna_kumar",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pe3e0a7afcb",
+      "name": "Quinn Berube",
+      "club": "de-anza-force",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/quinn_berube",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pa69eee1f3b",
+      "name": "Kyla Margolin",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2009G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kyla_margolin",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2009G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pab0f484e54",
+      "name": "Vivian Pratt",
+      "club": "de-anza-force",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/vivian_pratt",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p0250d6593c",
+      "name": "Adriana Diaz",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G11) Burlingame SC ECNL RL G11",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/adriana_diaz4",
+          "kind": "sportsrecruits",
+          "quote": "(G11) Burlingame SC ECNL RL G11, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pb3dff12512",
+      "name": "Coral McIntyre",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United U16G Azul",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/coral_mcintyre",
+          "kind": "sportsrecruits",
+          "quote": "SF United U16G Azul, SF United FC Girls",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p77e4443518",
+      "name": "Maya Amlani",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2011G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/maya_amlani",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2011G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "pd45c236be2",
+      "name": "Teya Beliso",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2011G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/teya_beliso",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2011G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p313c02a622",
+      "name": "Aubrey Stubson",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2011G Gold",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/aubrey_stubson",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2011G Gold, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p8070b0d8c5",
+      "name": "Lyla Vaughn",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2011G White",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/lyla_vaughn",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2011G White, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
+    },
+    {
+      "playerId": "p965bfc4a26",
+      "name": "Camille Martichoux",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC 2011G White",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/camille_martichoux",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC 2011G White, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits page linked as likely hers under the owner’s rule of 2026-12-16 (no school or hometown on it; the club, near her school, and her class point to her) lists the club in its TEAMS block. Medium: the page names no school; it gives no season or date, so the status is unknown. Read twice on 2026-12-16 by the 2026-12-16 SportsRecruits and PrepSoccer pass over the soccer rows (README, “The 2026-12-16 round”)."
     }
   ],
   "notSame": [

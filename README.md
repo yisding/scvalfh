@@ -1815,7 +1815,9 @@ rest.
 
 **The round of 2026-12-13, all four sports** (DATA-SOURCES §1.15, last entry) went over every row of the four
 builds, varsity and JV (11,357 rows), in every sport. Four new commitments: Sophia Norton (Piedmont Hills, soccer) to
-Cincinnati (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26); Molly Ogden (Torrey Pines,
+UC Riverside (her own claimed PrepSoccer page and PrepSoccer's California list, 12/10/26; the round wrote Cincinnati,
+which the page's older scouting notes still name, and the record was corrected on 2026-12-16 on the owner's word, both
+pages then naming UC Riverside); Molly Ogden (Torrey Pines,
 field hockey) to Bentley in lacrosse (her own SportsRecruits page, 12/7/2026); Sabina Sutaria (Menlo School, soccer)
 signed with UC Irvine in water polo (UC Irvine's release of Nov 23 and Menlo School's own story of Nov 11); Apollonia
 Cortese (Thomas More, volleyball) to Denver in lacrosse (Prep Girls Lacrosse's page and list, both naming Thomas
@@ -1825,7 +1827,7 @@ with Carlmont, so hers is high now too). USC's release of Dec 2 says Jace Cannon
 Serra's basketball roster no longer lists him, so his record is roster drift and stays as it was (`pnpm roster-drift`
 holds a change to it). Shyla Paredes (Valley Christian) is high:
 Stick Together's NCFH.net awards post of Dec 8 names her school with her Cal Baptist softball commitment.
-Cincinnati, Bentley and Denver are new colleges, and UC Irvine has a water polo program. Not added: Zuri Brandt's
+Bentley and Denver are new colleges, UC Irvine has a water polo program and (since 2026-12-16) UC Riverside a soccer program. Not added: Zuri Brandt's
 Washington commitment, removed on 2026-11-25, as MaxPreps' Mitty roster still does not list her; Wyatt Vonblanco
 (Serra), committed in Prep Hoops' class of 2026 and on Cal State San Marcos' 2026-27 roster, a graduate's row.
 SportsRecruits' commits feed was read whole (88,891 records), and its name-and-class matches outside the file were
@@ -3078,14 +3080,80 @@ and Anzar, Mitty's JV list, and single additions elsewhere (DATA-SOURCES §1.15,
   Johnson; their own pages were not read, so none is linked. Mitty's new basketball and field hockey JV players got the
   club comparison only, which made no tie.
 
+**2026-12-16 (owner's requests): more clubs, recruiting pages and commitments; flag football; pages likely the
+player's.** The owner asked for another club, recruiting page and commitment search, rows that should have pages and
+teams not yet searched first; for the rosters to be refreshed (Pacific Bay Christian's full roster was new on MaxPreps);
+and, during the round, for flag football pages to be shown like any other sport's, for pages a year ahead of the
+roster to be linked, and for a page that does not name the school to be linked when it is likely the player's. In all,
+**350 new recruiting pages for 302 players** (314 on soccer rows, 23 basketball, 7 volleyball, 6 field hockey: 235
+Hudl, 60 SportsRecruits, 40 NCSA, 9 claimed MaxPreps, 6 claimed PrepSoccer) and **82 club ties** (48 soccer, 29
+volleyball, 5 basketball). DATA-SOURCES §1.15, last entry, says what was read.
+
+- **The refreshes.** The basketball and soccer data workflows were run on `main`: Pacific Bay Christian's 10 varsity
+  players and 15 rows in all for basketball, 20 for soccer (Anzar, Greenfield JV, Balboa's Nevaeh Rodarte).
+- **Club comparisons** (`pnpm compare-club-rosters` in each sport, every cited roster re-read live): volleyball, 28 ties
+  on NCVA Power League rosters (the 2027 league's new White Stone, IMUA, Apex, Morgan Hill and Main Beach rosters, and
+  other forms of a name on 2026 ones) and nine ties gaining a newer roster; basketball, five under another form of the
+  name, each on the player's own Passport record; soccer, Nevaeh Rodarte at Burlingame SC. Mills JV's Bella Liang was
+  not tied: Red Rock 16 Christian's Isabella Liang is Saint Francis', class of 2028. Each `clubs.json` has the
+  round's note.
+- **The rows new since 2026-12-13** (176, most of them soccer's: Castilleja, Santa Cruz, King City, Everett Alvarez,
+  North Salinas, Anzar, Mitty JV) and the refreshes' rows: claimed MaxPreps flags, Hudl, NCSA, SportsRecruits and
+  PrepSoccer, each kept page read twice. 91 pages, among them the five NCSA leads of 2026-12-15, and three soccer ties
+  (Jaylin Perez at El Camino FC, Anya Dalal at Palo Alto SC, past; Gabby Lowe at Academy Volleyball, past).
+- **Every soccer row, on every site.** The rounds of 2026-12-12 had stopped part way (SportsRecruits at 600 of 2,248
+  names, NCSA at 400 of 2,036). This round probed all 1,802 rows on SportsRecruits (10,604 addresses, 1,498 live) and
+  PrepSoccer (1,886 addresses, 21 claimed pages), read every school's NCSA list and probed every varsity row's NCSA
+  addresses (and the JV rows' as far as grade 10; 263 JV grade-9 rows were not reached), and searched Hudl for every
+  row's names (1,841 searches, 469 Northern California profiles read). Kept: 54 SportsRecruits and PrepSoccer pages
+  and 84 NCSA and Hudl pages; 43 club ties, high where the page names the school, medium where it is a page linked as
+  likely hers (below), of unknown status where it gives no dates.
+- **Flag football (owner decision, 2026-12-16): its recruiting pages are shown like any other sport's.** Hudl files a
+  girls' flag football team under "Football", so earlier rounds dropped pages whose only team was one. Such a page now
+  names `flag-football` ("Hudl flag football profile"), and a page that also shows the build's sport says so too (24
+  pages corrected, among them five girls' pages that had said "football"; Ella Uribe's also lists a boys' JV football
+  team). A pass over the girls' flag football rosters on Hudl of 145 schools (91 have a team, 21 of them empty)
+  matched 97 girls' rows in soccer, volleyball and field hockey: **104 pages**, each naming the school and agreeing on
+  class year, read twice. In all 108 of the round's pages show flag football alone. Kailannie Argueta's (Greenfield) is
+  private, so the Greenfield JV row "Keilanni Argueta" (MaxPreps' career page also says "Leilani") has nothing to link.
+- **A year ahead of the roster (owner, 2026-12-16).** Eight varsity rows whose own Hudl page names the school and states
+  a class year exactly one year earlier than MaxPreps' grade gives have that grade conflict marked `rosterBehind`, and
+  the page linked: Natalia Lopes (Piedmont Hills), Maya Oca (Mercy Burlingame), Brooke Lesniak (Scotts Valley), Melissa
+  Velasco, Alma Morales and Irene Rodriguez (Seaside), Mayah Arreola (Hollister) and Lizette Gomez-Perez (Woodside).
+  Scotts Valley's list of record is the school's, which gives no grades, so the grade shown was MaxPreps': since this
+  round a `rosterBehind` grade applies to that grade too (`lib/players/team-rosters-build.ts`). Not linked: seniors
+  whose pages say class of 2026 (Mercy's Kenady Sainz, Capuchino's Ashlyn Guerin, whose other Hudl page says 2027,
+  Pacific Grove's Simone Misawa-Salzmann), and JV rows (Menlo's Sophie McGrath, Hollister field hockey's Taylor Evans),
+  the overlay holding varsity rows only.
+- **Pages likely the player's (owner decision, 2026-12-16).** A page that does not name the school is linked when it
+  is likely the row's player: the same name (or a plain other form of it), no class year that disagrees, and at least
+  one more thing pointing at her: a club she is tied to, or a club or hometown near the school, or the page being the
+  one of the name in California. Not likely: another state, a class year that disagrees, two pages of the name, a
+  school that is someone else's. Each such page's `note` says "likely hers" and gives the evidence. **81 pages**: club
+  pages on Hudl and SportsRecruits (Almaden FC, OV Toros, De Anza Force, Burlingame SC, SF United, San Francisco Elite
+  Academy, Palo Alto SC), three claimed PrepSoccer pages (Lexie Scundi's links El Monte's Mountain View High, not hers;
+  Elia Mas and Stella Yerena, the one page of each name in California), and Julia Braidish's claimed PrepSoccer page,
+  linked to Los Gatos, the school beside hers. Left out as too weak: a page with only a name and class year (Isla Ryono,
+  Irene Mandujano, Kayla Cheng and others), a club team of another age (Sobrato's Keren Peng on Almaden's 07/06G team),
+  Aragon JV players known only by an Encore volleyball team's Redwood City location, and four the pass itself marked
+  weaker. Seven Scotts Valley players of the class of 2027 are on a Hudl "San Lorenzo Valley Womens Varsity Soccer" team
+  located in Felton: not linked, the team perhaps mislabelled.
+- **Miila Hassan (Mills)**: her NCSA page names her Kamiila Hassan; linked on the owner's word.
+- **Commitments**: Sophia Norton (Piedmont Hills) is committed to UC Riverside, not Cincinnati (owner's word; her
+  claimed PrepSoccer page, PrepSoccer's California list and its Dec 14 article all say so now). No other new commitment
+  in any sport, from TopDrawerSoccer, SoccerWire's tracker, the Prep Network's California lists (soccer, hoops, girls
+  hoops, volleyball, softball, lacrosse) and posts since Dec 11, Prep Redzone, VerbalCommits (seniors), PrepVolleyball
+  and MAX Field Hockey, nor from the pages read this round (none states one).
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
-  - NCSA: suffix 2 of the athlete address was not tried for 202 varsity names whose first two addresses were
-    missing, and 399 of the 704 JV rows were not looked up (time).
+  - NCSA: since the round of 2026-12-16 every varsity row has been looked up; 263 grade-9 JV rows were not (time).
   - Hudl: Notre Dame San Jose is not on Hudl; Homestead, Cupertino, Milpitas, Prospect and Terra Nova have no girls
-    soccer team there and nine schools only empty rosters; 79 matched players' profiles are private.
-  - SportsRecruits: suffix 1 and suffixes above 30 were not probed; most live pages show at most a class year.
+    soccer team there and nine schools only empty rosters; 79 matched players' profiles are private, and 55 on the
+    girls' flag football rosters (2026-12-16). A page under a name none of the row's forms gives is not found.
+  - SportsRecruits: every row probed on 2026-12-16 (suffixes to the stop rule); most live pages show at most a class
+    year, and a page with only a name and class year is not linked.
   - Clubs: the Central Coast outside Santa Cruz County was not searched; Cal North District 1's list was not read
     (ECNL's member clubs were read on 2026-11-22 from the leagues' own team lists, "Girls soccer: club rosters").
     Clubs named on a player's page with no record, so the tie is not shown: El Camino FC, Hawaii

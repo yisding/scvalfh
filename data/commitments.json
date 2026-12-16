@@ -594,28 +594,6 @@
       "checkedOn": "2026-11-21"
     },
     {
-      "slug": "cincinnati",
-      "name": "University of Cincinnati",
-      "shortName": "Cincinnati",
-      "city": "Cincinnati",
-      "state": "OH",
-      "programs": [
-        {
-          "sport": "soccer",
-          "division": "ncaa-d1",
-          "conference": "Big 12 Conference",
-          "url": "https://gobearcats.com/sports/womens-soccer"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://gobearcats.com/sports/womens-soccer",
-          "what": "University of Cincinnati Athletics' women's soccer page (HTTP 200, read 2026-12-13), titled 'Home Page - Women's Soccer - University of Cincinnati Athletics - Official Athletics Website', with the Big 12 in its links. Cincinnati is an NCAA Division I member in Cincinnati, OH."
-        }
-      ],
-      "checkedOn": "2026-12-13"
-    },
-    {
       "slug": "claremont-mudd-scripps",
       "name": "Claremont-Mudd-Scripps",
       "shortName": "CMS",
@@ -2073,6 +2051,12 @@
           "division": "ncaa-d1",
           "conference": "Big West Conference",
           "url": "https://gohighlanders.com/sports/womens-volleyball"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big West Conference",
+          "url": "https://gohighlanders.com/sports/womens-soccer"
         }
       ],
       "sources": [
@@ -2083,9 +2067,13 @@
         {
           "url": "https://bigwest.org/sports/wvball",
           "what": "The Big West's women's volleyball page lists UC Riverside."
+        },
+        {
+          "url": "https://gohighlanders.com/sports/womens-soccer",
+          "what": "UC Riverside Athletics’ women’s soccer page (HTTP 200, read 2026-12-16), titled ‘Women’s Soccer - UC Riverside Athletics’, with the Big West in its links."
         }
       ],
-      "checkedOn": "2026-11-14"
+      "checkedOn": "2026-12-16"
     },
     {
       "slug": "uc-san-diego",
@@ -6088,7 +6076,7 @@
     {
       "playerId": "p7da9edd9d2",
       "name": "Sophia Norton",
-      "college": "cincinnati",
+      "college": "uc-riverside",
       "sport": "soccer",
       "status": "committed",
       "asOf": "2026-12-10",
@@ -6097,7 +6085,7 @@
         {
           "url": "https://prepsoccer.com/player/sophia-norton-8/",
           "kind": "other",
-          "quote": "Norton attends Piedmont Hills in California and plays club soccer for De Anza Force . … Recruiting School Offer? Visit Offer graphic Cincinnati Committed",
+          "quote": "Norton attends Piedmont Hills in California and plays club soccer for De Anza Force . … Recruiting School Offer? Visit Offer graphic UC-Riverside Committed",
           "statedSchool": "Piedmont Hills",
           "statedClassYear": 2027,
           "sourceDate": null
@@ -6109,9 +6097,17 @@
           "statedSchool": "Piedmont Hills",
           "statedClassYear": 2027,
           "sourceDate": "2026-12-10"
+        },
+        {
+          "url": "https://prepsoccer.com/2026/12/top-level-ecnl-players-compete-on-their-high-school-teams/",
+          "kind": "news",
+          "quote": "The outstanding play by Senior midfielder Sophia Norton, the newly UC Riverside commit and defensive stops by sophomore Megan Tran were the players who stood out for the Pirates.",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-12-14"
         }
       ],
-      "basis": "Her own claimed PrepSoccer page, already linked on her row, names Piedmont Hills (its school link is PrepSoccer's San Jose Piedmont Hills team page), class of 2027 (the roster's grade 12) and De Anza Force (her club tie in clubs.json), and its recruiting table reads 'Cincinnati Committed'; PrepSoccer's California commitments list has her at the top, Piedmont Hills, 'COMMITTED 12/10/26', with Cincinnati's logo (the college is the logo's title). Prep Network dates are the list entry's. Found by the 2026-12-13 round's profile re-read and its soccer list pass, both pages read twice and again at assembly. Not yet on TopDrawerSoccer's or SoccerWire's lists. No signing."
+      "basis": "Her own claimed PrepSoccer page, already linked on her row, names Piedmont Hills (its school link is PrepSoccer’s San Jose Piedmont Hills team page), class of 2027 (the roster’s grade 12) and De Anza Force (her club tie in clubs.json), and its recruiting table reads ‘UC-Riverside Committed’ (the offer graphic titled UC-Riverside); PrepSoccer’s California commitments list has her at the top, Piedmont Hills, ‘COMMITTED 12/10/26’, with UC Riverside’s logo (alt ‘UC-Riverside logo’). Prep Network dates are the list entry’s. Found by the 2026-12-13 round, which wrote Cincinnati: corrected 2026-12-16 on the owner’s word (‘Sophia Norton committed to UC Riverside’), both pages read again twice that day and naming UC Riverside; the page’s older scouting notes still call her a Cincinnati commit, which the recruiting table and the list supersede. PrepSoccer’s story of Dec 14 on Piedmont Hills’ game calls her ‘the newly UC Riverside commit’. Not yet on TopDrawerSoccer’s or SoccerWire’s lists. No signing."
     },
     {
       "playerId": "pe70875a4df",

@@ -22,7 +22,8 @@
     "The round of 2026-12-12 (the owner asked for another club and recruiting page search). pnpm compare-club-rosters:basketball over the copy re-read that day (The Passport and Circuit Stats; emptied teams carried forward, owner decision of 2026-12-12), every cited roster and each player's own Passport record and team history read again live the same day. Ties that gained a roster, 30: ties other pages or rosters had made, whose player the re-read copy lists on a further team of the same club (mostly the 3Stripes Gold West sessions of May and July 2026: San Jose Spartans' 15U, 16U and 17U 300 Elite, South Bay H2G's 15U and 16U, Bay City Basketball's 15U 3SGB); the roster is added as a source and the basis says so. New ties, 23 (16 of the 17 matches the comparison listed as new, Tyler Chang's being left out below; two for Arush Pal, whom it listed on two clubs' rosters; and 5 matches earlier rounds had left out). High, 5, the record naming the row's school (rule (a)): Hollister's Rudy Lopez (South Bay H2G), Hillsdale JV's Dominic Mack (Bay Area Impact), El Camino JV's Jayden Peterson, Noah Cabato and Eddie Ornelas (NorCal Rush 15U, four El Camino JV players on one team). Medium, 18, on a hometown in the Bay Area or on the Central Coast (rule (b)) or the owner's decision below: Balboa's Sterling Sanders (Evolve Performance), Silicon Valley International's Rowan Chao (Team Esface), Wilcox JV's Jonah Dupre, Arjan Grewal and Arush Pal (HoopRight 14U matt; Arush Pal also Ballerz United, both on his record), Gilroy JV's Keanu Antonio and Jayden Hall-Perez (MBA Triple Threat) and Eli Mojica (SBB Rebels), Hillsdale JV's Henry Kelly (Bay Area Impact), El Camino JV's Jamir Francisco (NorCal Rush) and Austin Ngo (Flight Academy), Summit Shasta JV's Dylan Lee (Top Flight Elite), and the five below. The owner's decision of 2026-12-12 ('Go ahead and link club ties using your best judgment'), applied to matches earlier rounds left out: linked, medium, each basis saying what was weighed: MacDonald's Belal Ali and Monta Vista's Ethan Liu ('Ethan J Liu') to All-In-Elite (left out on 2026-12-07 as records with no hometown; All-In-Elite 16U and 16U Premier are Bay Area teams, their other players tied South Bay players, and the class years agree); Gilroy's Caleb Bolanos Lopez to MBA Triple Threat ('Calebnoel Bolaños Lopez', Gilroy hometown, Gilroy teammates; the comparison had listed it as a name at two schools because Branham JV has a Caleb Lopez, who is not tied); Oakwood JV's Chase Hall to SBB Rebels ('Chase R Hall', class of 2030, Gilroy hometown, the team of his Oakwood teammates; Monte Vista Christian's JV Chase Hall is of the class of 2028 and is not tied); BASIS Silicon Valley's Matthew Chen to HoopRight ('MATTHEW L CHEN', class of 2029, Cupertino hometown; Team Just Respect's Matthew Cheng, class of 2030, is another player). Still not linked, the evidence pointing to another person: South San Francisco's Tyler Chang (BAAS Dragons' 'Tyler Chan', another surname, a record with no hometown and a Skyler J Chan on the same roster); Valley Christian's Trey Coleman (All-In-Elite's 'Trey Colmon', another surname); Lowell JV's Preston Wang (the roster's Preston Yang, of Santa Clara); Harker's Tyler Wang (Bay Area Impact's Tyler Dang, a Mills player); the rows whose class year disagrees with the roster's (pnpm compare-club-rosters lists them). Not linked for want of a club record: Sterne's Andrew Jones (JavStep), Serra's Cayden Carlos and Rylan Cruz (Bay Area Kidlat), St. Ignatius' Jack Loevner (All In Elite UAA 16U, a team of the club's other circuit, already tied to Peninsula Gold), Palo Alto JV's Ben Wang (Leverage Bulldogs), Cupertino JV's Nevan Molina (209 Ballerz), Hollister JV's Raymond Montoya (Elev8 16u, 2025, on his NCSA page's Club Information line) and Pinewood JV's Enzo Shimada (King Academy, a school); and the clubs away from the schools as before. Hillsdale JV's Estevao Freitas' MaxPreps page lists a volleyball club (Tyrants VBC), not a basketball one, and nothing is tied for it here. Three more, high (rule (a), the player's own Passport record naming the row's school and class year), found after the rest at assembly the same day: Monte Vista Christian's Jerry Arceo Jr. and Soledad's Pedro Morales Jr. at Salinas Valley Kings 17U (the roster's 'Jerry Arceo' and 'Pedro Morales'; the comparison now reads a trailing Jr., Sr., II, III or IV as no part of the surname, which Hollister's Rudy Lopez Jr. first called for), and Everett Alvarez's Jared Gil at F.O.A 17U (a player the school's own roster page first gave the registry this round).",
     "Damian Arellano (Archbishop Mitty), 2026-12-13 (the owner pointed out that he played for the Silicon Valley Soldiers, and asked why no round found it): tied, medium, to Silicon Valley Soldiers 17U Elite from BallerTV's pages for Hi-Top Hoops' Buzzer Beater (2026), July 9-12, 2026, his name on a roster of a San Jose club and no other tracked school's (the rule of 2026-12-08). No earlier round could have found it: the event is not on The Passport and BallerTV is no source of the kept club rosters (this club's only kept Passport team is 13U, too young to list), and his own pages name no club (his Prep Hoops page, at the address damien-arellano where the probes tried damian-arellano, says only that he attends Archbishop Mitty; his Hudl page lists only Mitty's teams, and his unclaimed MaxPreps page an empty club-teams block). The same BallerTV roster lists Mountain View's Nico O'Sullivan and Homestead's Ashton Tam (tied to TM Basketball from The Passport); neither is tied to the Soldiers here.",
     "Silicon Valley Soldiers' 15U, 16U and 17U rosters, 2026-12-13 (the owner asked to fill them out in any way, and pointed to EHA Connect). Neither The Passport (one 13U team kept) nor Circuit Stats carries the club's older teams; two sources do. EHA Connect (ehaconnect.com), the Elite Hoops Association's league site, whose team pages are server-rendered and give each player's class year and school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects (at /teams/silicon-valley-soldiers-soldiers-camo-17u), 17U Select and an Oakland Soldiers Camo 16U (initials only), each read twice. BallerTV, whose public API (api/ballertv_web/v1: autocomplete, event_team_profiles/<id>/roster) gives the event rosters it streamed, names only: Hi-Top Hoops' Buzzer Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select rosters; its other Soldiers teams of 15U to 17U are of 2021 and 2022 or list no names. Tied: 13 new, high, on an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez, Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan, Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio); 2 new, medium (King's Academy JV's Victor Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster alone). Damian Arellano's tie is high on EHA's 17U Prospects roster; Daren Frei's and Colton Dirks' ties gain EHA's rosters and are now current. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele; and players of schools outside the build (Washington of Fremont, GSP Prep, Mission College Prep, Fresno).",
-    "Claimed Prep Hoops pages, 2026-12-13, second pass (the owner asked to link the pages that name a school without its city, and to use best judgment on the rest, searching other sources). Club ties from the pages that name a club: Oakland Soldiers for Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute and Lincoln's Friedrich Fuentes; San Jose Spartans for Valley Christian's Misha Azarov (the page's Mikhail); Peninsula Gold for Burlingame's Scott Cornelius (Scotty); All In Elite for King's Academy's Hezekiah Sires, all high. Three clubs an earlier note lists with no record (no club-owned site or circuit directory entry was found then) now have one, each named on a claimed page of a rostered player: Roadrunners Sports Club of East Palo Alto (the City of East Palo Alto lists it; Valley Christian's Isaac Devlin), Seattle Rotary Style (Nike EYBL, its Prep Hoops program page listing King's Academy's Boss Mhoon) and Vegas Elite (Nike EYBL; St. Ignatius' Alexander Moore). Left out: Aragon's Ishan Mookerjee's 'Evolution Basketball', whose program link leads to a Wisconsin club, while the Evolution Basketball Club near Aragon, in Belmont, has only directory listings; Valley Christian's Jordan Conrad (the page gives the class of 2029) and Palma's Tai Suich (2027), whose MaxPreps careers both give 2028, the roster's class, so their pages and the clubs they name are left out."
+    "Claimed Prep Hoops pages, 2026-12-13, second pass (the owner asked to link the pages that name a school without its city, and to use best judgment on the rest, searching other sources). Club ties from the pages that name a club: Oakland Soldiers for Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute and Lincoln's Friedrich Fuentes; San Jose Spartans for Valley Christian's Misha Azarov (the page's Mikhail); Peninsula Gold for Burlingame's Scott Cornelius (Scotty); All In Elite for King's Academy's Hezekiah Sires, all high. Three clubs an earlier note lists with no record (no club-owned site or circuit directory entry was found then) now have one, each named on a claimed page of a rostered player: Roadrunners Sports Club of East Palo Alto (the City of East Palo Alto lists it; Valley Christian's Isaac Devlin), Seattle Rotary Style (Nike EYBL, its Prep Hoops program page listing King's Academy's Boss Mhoon) and Vegas Elite (Nike EYBL; St. Ignatius' Alexander Moore). Left out: Aragon's Ishan Mookerjee's 'Evolution Basketball', whose program link leads to a Wisconsin club, while the Evolution Basketball Club near Aragon, in Belmont, has only directory listings; Valley Christian's Jordan Conrad (the page gives the class of 2029) and Palma's Tai Suich (2027), whose MaxPreps careers both give 2028, the roster's class, so their pages and the clubs they name are left out.",
+    "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan)."
   ],
   "clubs": [
     {
@@ -15647,6 +15648,151 @@
         }
       ],
       "basis": "Two Prep Hoops player pages of his (server HTML), both 6'5\", class of 2028: prephoops.com/player/hezekiah-sires-2/, unclaimed, says he attends The King's Academy (its school link leads to the team page titled \"The King’s Academy Basketball | Sunnyvale, CA | Prep Hoops\") and \"plays club basketball for All In Elite\"; hezekiah-sires-3, which he has claimed (linked as his profile), names Willow Glen and \"Allin elite\". The class year agrees with the roster's grade and the first page names the row's school, so rule (a); high. Neither page dates the club line, so the status is unknown. Found 2026-12-13 by the Prep Hoops round (the owner asked that day for club ties by best judgment); both pages were read twice the same day."
+    },
+    {
+      "playerId": "p5f0f20f391",
+      "name": "Diego Lorenzo Lima",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 16U (16U) | Diego Lorenzo | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Diego Lorenzo"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87838",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Sunnyvale, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 16U (16U, class of 2028) lists 'Diego Lorenzo'. The player's own Passport record (players/by-player-number/87838) names no school but gives the class of 2028, which the roster's grade agrees with, and a hometown of Sunnyvale, CA, where Fremont is. Medium: class year and hometown in the school's own city (rule (b)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "pdb8635c3d4",
+      "name": "Tomas Jimenez Borbon",
+      "club": "san-jose-spartans",
+      "clubTeam": "San Jose Spartans 17U 300 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11340/teams/45030/roster",
+          "kind": "league-roster",
+          "quote": "San Jose Spartans 17U 300 Elite (17U) | Tomas Jimenez | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Tomas Jimenez"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/77514",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Bellarmine College Preparatory'; graduationYear 2028; address San Jose, CA",
+          "statedSchool": "Bellarmine College Preparatory",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: 3Stripes Gold West Championships/The Stage Final Act 2026 (2026-07-09, Anaheim / Ladera Ranch): San Jose Spartans 17U 300 Elite (17U, class of 2028) lists 'Tomas Jimenez'. The player's own Passport record (players/by-player-number/77514) names the school ('Bellarmine College Preparatory'), the class of 2028, which the roster's grade agrees with, and a hometown of San Jose, CA. High: the player's own record names the school (rule (a)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "p3eb46904dc",
+      "name": "Eric Zhang",
+      "club": "tm-basketball",
+      "clubTeam": "TM Basketball Club 17U TM Dragon 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11221/teams/43804/roster",
+          "kind": "league-roster",
+          "quote": "TM Basketball Club 17U TM Dragon 17U (17U) | Guiqing Eric Zhang | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26",
+          "rosterName": "Guiqing Eric Zhang"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/52433",
+          "kind": "other",
+          "quote": "academicInfo.school: 'The Harker School, San Jose, CA'; graduationYear 2029; address San Jose, CA",
+          "statedSchool": "The Harker School, San Jose, CA",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: G365 The Mayhem 2026 (2026-03-14, Oakland): TM Basketball Club 17U TM Dragon 17U (17U, class of 2029) lists 'Guiqing Eric Zhang'. The player's own Passport record (players/by-player-number/52433) names the school ('The Harker School, San Jose, CA'), the class of 2029, which the roster's grade agrees with, and a hometown of San Jose, CA. High: the player's own record names the school (rule (a)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "pdab762ac6f",
+      "name": "Marcus Lee",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 17U",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52789/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 17U (17U) | Marcus Lee Millbrae | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27",
+          "rosterName": "Marcus Lee Millbrae"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/72832",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Millbrae, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 17U (17U, class of 2028) lists 'Marcus Lee Millbrae' (the record's surname field carries the player's town, Millbrae, after his name). The player's own Passport record (players/by-player-number/72832) names no school but gives the class of 2028, which the roster's grade agrees with, and a hometown of Millbrae, CA, where Mills is. Medium: class year and hometown in the school's own city (rule (b)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "p3946362631",
+      "name": "Marcelo Mendoza",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 15U Ballerz United HS",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11268/teams/44921/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 15U Ballerz United HS (15U) | Marcelo Mendoza Higareda | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26",
+          "rosterName": "Marcelo Mendoza Higareda"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/114456",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Branham High School'; graduationYear 2029; address San Jose, CA",
+          "statedSchool": "Branham High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: For the Love of the Game Hoppin Hoops NorCal 2026 (2026-04-03, Oakland): Ballerz United 15U Ballerz United HS (15U, class of 2029) lists 'Marcelo Mendoza Higareda'. The player's own Passport record (players/by-player-number/114456) names the school ('Branham High School'), the class of 2029, which the roster's grade agrees with, and a hometown of San Jose, CA. High: the player's own record names the school (rule (a)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
     }
   ],
   "notSame": [

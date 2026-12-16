@@ -4271,6 +4271,30 @@ assembler per sport built the files from them with a second read, and they are k
   (`/womens-soccer-recruiting/california/<city>/<school-slug>`) list names without class years or links; read for
   Castilleja, Santa Cruz, Mitty, Oakwood, Everett Alvarez, King City and North Salinas, and three athlete pages read.
   `prepsoccer.com` returned an error; Hudl, SportsRecruits and MaxPreps career pages were not read.
+- **The 2026-12-16 round** (README "Girls soccer and boys basketball: recruiting", the 2026-12-16 entry).
+  - Club rosters: `pnpm compare-club-rosters` in each sport over the kept copies; every TM2Sign roster cited
+    (`tm2sign.com/api/public/scheduler-teams/<id>/roster`) and every Passport roster and player record
+    (`players/by-player-number`) re-read live, one request at a time.
+  - Hudl's public GraphQL (`www.hudl.com/api/public/graphql/query`, the queries the fan site sends:
+    `teamHeadersForSchool`, `teamHeader`, `roster`, `fanSearch`), about 1.1 s apart: the girls' flag football teams of
+    145 schools (247 season rosters of 2024 to 2026; a team is a girls' one by its gender or a name with Flag, Girls or
+    Women, since Saint Francis' and Newport Harbor's are filed as men's), and Hudl's athlete search by every soccer row's
+    names (1,841 searches). A profile (`www.hudl.com/profile/<id>`) was read from the data in its HTML; private ones
+    answer 404 (55 on the flag football rosters, Kailannie Argueta's among them). 32 Northern California schools have no
+    Hudl organization that the search finds (Lowell, Notre Dame San Jose, Cristo Rey San Jose, the KIPP schools, ...).
+  - NCSA: the women's soccer city and school pages of 99 of the 100 soccer schools (ACE Charter has none; 612 athletes
+    listed) and the athlete-address probe (`palo-alto/x/<first-last>`, bare and suffix 1, suffixes 2 and 3 where both
+    were another's): every varsity row, the JV rows as far as grade 10 (263 grade-9 JV rows not probed; three
+    addresses answered 502 and were not retried).
+  - SportsRecruits: every soccer row's name stems (2,338) with suffixes to the stop rule, 10,604 addresses, 1,498 live,
+    each read through the `athlete-profile:basics` JSON; 987 page-row pairs refused on class year. PrepSoccer: 1,886
+    addresses, 60 live, 21 claimed.
+  - Commitments: TopDrawerSoccer's California search (2027, 2028) and articles since Dec 12, SoccerWire's tracker search
+    (its December list is still a 404), the Prep Network's California commitment lists and December posts (soccer, hoops,
+    girls hoops, volleyball as Prep Dig, softball, lacrosse), Prep Redzone, VerbalCommits' senior search (in a browser;
+    its API wants a session), PrepVolleyball's California database and MAX Field Hockey's table. The one change is
+    Sophia Norton's (UC Riverside).
+  - Every kept page was read twice, the two reads agreeing.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

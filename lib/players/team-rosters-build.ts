@@ -42,7 +42,8 @@
  * One statement decides before all three: a grade a person marked as the right one because the page it is on
  * shows the list of record still carries last season's (the overlay's `rosterBehind`). It is shown, as the
  * overlay's, when the list of record's grade is exactly the one below it, and the list's own grade becomes the
- * conflict (`listBehind`). Once the list catches up it is settled like any other; if the list moves anywhere
+ * conflict (`listBehind`). Where a school's list of record gives no grade, the grade shown is MaxPreps' roster's,
+ * and the same holds of it (since 2026-12-16). Once the list catches up it is settled like any other; if the list moves anywhere
  * else it is an ordinary conflict again, since the page no longer explains what the list shows.
  * A captain is a captain where any list marks one.
  */
@@ -414,13 +415,19 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
   const preferred = new Map<Observation, Set<LineField>>();
   const prefer = (field: LineField, o: Observation, value: string, how: 'listBehind' | 'listOverruled') => {
     const listValue = shown[field] as string;
+    const was = from[field];
     take(field, value, { ...citeOf(o), preferred: true }, o.positions);
     preferred.set(o, (preferred.get(o) ?? new Set()).add(field));
-    conflicts.push({ field, kept: value, other: listValue, src: recordSrc, ...(record.url ? { url: record.url } : {}), [how]: true });
+    // The list the replaced value came from: the list of record's, or (a grade only) MaxPreps' under a school's list.
+    const listCite = was && was.src !== recordSrc ? { src: was.src, ...(was.url ? { url: was.url } : {}) } : { src: recordSrc, ...(record.url ? { url: record.url } : {}) };
+    conflicts.push({ field, kept: value, other: listValue, ...listCite, [how]: true });
   };
-  // A grade: the list of record still shows last season's (the overlay's `rosterBehind`).
+  // A grade: the list it came from still shows last season's (the overlay's `rosterBehind`). That is the list of
+  // record's, or MaxPreps' own roster of this level where a school's list of record gives no grade (owner,
+  // 2026-12-16: Scotts Valley's list names its players without grades, so the grade shown is MaxPreps').
   const behind = observations.find((o) => o.src === 'enrichment' && o.behind === true && o.grade !== undefined);
-  const listGrade = from.grade?.src === recordSrc ? Number(shown.grade) : null;
+  const gradeSrc = from.grade?.src;
+  const listGrade = gradeSrc === recordSrc || gradeSrc === PAGE_SRC.maxpreps[level] ? Number(shown.grade) : null;
   if (behind?.grade !== undefined && listGrade !== null && behind.grade === listGrade + 1) prefer('grade', behind, String(behind.grade), 'listBehind');
   // Any field: the page is right and the list is not (the overlay's `preferred`), while the list shows a value of its own.
   for (const o of observations) {
@@ -436,6 +443,8 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
   const seen = new Set<string>();
   const disagree = (field: LineField, other: string, cite: Cite) => {
     if (other === shown[field]) return;
+    // The list's own value a person's statement replaced (above) is that conflict already, not a second one.
+    if (conflicts.some((x) => x.field === field && x.other === other && x.src === cite.src && (x.listBehind === true || x.listOverruled === true))) return;
     const c: LineConflict = { field, kept: shown[field], other, src: cite.src, ...(cite.kind ? { kind: cite.kind } : {}), ...(cite.url ? { url: cite.url } : {}) };
     const k = JSON.stringify(c);
     if (seen.has(k)) return;

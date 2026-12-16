@@ -72,7 +72,8 @@ const titled = (s: string) => s.replace(/(^|\s)(\p{Ll})/gu, (_, sp: string, c: s
  * removed where it stands as whole words, longest first.
  */
 export function soccerClubTeamWords(clubTeam: string, clubNames: readonly string[]): string | null {
-  let s = ` ${clubTeam} `;
+  // An age group written against its league ("OV Toros FC U15GA", "U19GA"): two words, so each is read as itself.
+  let s = ` ${clubTeam} `.replace(/\b(U-?\d{2})(GA)\b/gi, '$1 $2');
 
   // Leagues first, before any club name goes: some aliases carry one ("MVLA ECNL", "Force ECNL").
   // Kept in the order the source wrote them ("Girls Academy, ECNL RL" reads "GA and ECNL RL").
