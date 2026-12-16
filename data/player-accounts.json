@@ -9225,6 +9225,21 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29387563",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her Hudl profile names her club (Monterey Girls 16 Black; Sand City Volleyball Club); class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 16-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -44843,6 +44858,27 @@
       ]
     },
     {
+      "playerId": "p486ef18594",
+      "name": "Jordan Mejia Villalobos",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25352322",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (14 Navy Wolfpack; Encore 13 Navy; Encore 15 White; Encore Volleyball); no class year. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 Navy Wolfpack). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "p486f8135ab",
       "name": "Kennedy Hagan",
       "accounts": [
@@ -51800,42 +51836,6 @@
           ],
           "classOf": 2028,
           "note": null
-        }
-      ]
-    },
-    {
-      "playerId": "p5526b9dc9a",
-      "name": "Langley Vassallo",
-      "accounts": [
-        {
-          "platform": "sportsrecruits",
-          "url": "https://my.sportsrecruits.com/athlete/langley_vassallo",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Her SportsRecruits volleyball profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Academy Volleyball Club's league roster (2025-26 Academy West 16 HP-1). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
-        },
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/21009996",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (Academy Volleyball; Academy West 15 HP Mike; Academy West 15 HP Wies); no class year. On Academy Volleyball Club's league roster (2025-26 Academy West 16 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -60628,27 +60628,6 @@
           ],
           "classOf": 2027,
           "note": "NCSA field hockey recruiting profile naming Leigh High School, San Jose, CA; class of 2027 agrees with the roster (Sr.). No positions or height listed. Read with WebFetch on 2026-10-03."
-        }
-      ]
-    },
-    {
-      "playerId": "p638cd27afc",
-      "name": "Ariana Khan",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/17022020",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2027,
-          "note": "Her Hudl profile names her club (Academy Volleyball; Academy West 13 HP Stephen; Red Rock Girls RWC 17-1; Red Rock Volleyball); class of 2027. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 17 Salomon - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -74038,27 +74017,6 @@
       ]
     },
     {
-      "playerId": "p796e6f0f64",
-      "name": "Gwyneth Dominguez",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29387563",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": 2028,
-          "note": "Her Hudl profile names her club (Monterey Girls 16 Black; Sand City Volleyball Club); class of 2028. On Sand City Volleyball Club's league roster (2025-26 SAND 16-Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
-        }
-      ]
-    },
-    {
       "playerId": "p7971c2c46b",
       "name": "Kayleigh Bautista",
       "accounts": [
@@ -78221,27 +78179,6 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
-        }
-      ]
-    },
-    {
-      "playerId": "p80425e6f87",
-      "name": "Jordan Mejia",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/25352322",
-          "sports": [
-            "volleyball"
-          ],
-          "linkedBy": [
-            {
-              "build": "volleyball",
-              "list": "club"
-            }
-          ],
-          "classOf": null,
-          "note": "Her Hudl profile names her club (14 Navy Wolfpack; Encore 13 Navy; Encore 15 White; Encore Volleyball); no class year. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 Navy Wolfpack). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
@@ -98957,6 +98894,42 @@
       ]
     },
     {
+      "playerId": "pa2b9964937",
+      "name": "Langley Vasallo",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/langley_vassallo",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her SportsRecruits volleyball profile names no club; its class of 2028 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2028. On Academy Volleyball Club's league roster (2025-26 Academy West 16 HP-1). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21009996",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": null,
+          "note": "Her Hudl profile names her club (Academy Volleyball; Academy West 15 HP Mike; Academy West 15 HP Wies); no class year. On Academy Volleyball Club's league roster (2025-26 Academy West 16 HP-1). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
       "playerId": "pa2bca50261",
       "name": "Gabrielle Moll",
       "accounts": [
@@ -101226,6 +101199,27 @@
           ],
           "classOf": 2029,
           "note": "On Soquel High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa684603146",
+      "name": "Arianna Khan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/17022020",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "club"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Her Hudl profile names her club (Academy Volleyball; Academy West 13 HP Stephen; Red Rock Girls RWC 17-1; Red Rock Volleyball); class of 2027. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 17 Salomon - Redwood City). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
         }
       ]
     },
