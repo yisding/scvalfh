@@ -35,15 +35,15 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 242,
+    "classOfConflicts": 247,
     "clubOnly": 5340,
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34534,
+    "observations": 34620,
     "players": 17441,
     "review": 123,
-    "stintConflicts": 227,
+    "stintConflicts": 229,
     "stints": 20554,
     "withCareer": 11012
   },
@@ -3332,6 +3332,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sydney-ward25"
             }
           ],
           "positions": [
@@ -31725,6 +31731,12 @@
               "jersey": "7",
               "name": "K. Carrillo",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/gilroy/gilroy-high-school/katherine-montero-carrillo"
             }
           ],
           "positions": [
@@ -36068,6 +36080,11 @@
               "jersey": "19",
               "name": "E. Keely",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28169595"
             }
           ],
           "positions": [
@@ -52680,6 +52697,12 @@
               "lastName": "Grigolia",
               "name": "Sofia Grigolia",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25546926"
             }
           ],
           "positions": [],
@@ -54150,6 +54173,16 @@
           "src": "profile",
           "team": "seaside",
           "url": "https://www.hudl.com/profile/29182303"
+        },
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/29182028"
         }
       ],
       "formerIds": [],
@@ -54215,6 +54248,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29182303"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29182028"
             }
           ],
           "positions": [
@@ -64412,6 +64451,12 @@
               "lastName": "Fu",
               "name": "Caroline Fu",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27012331"
             }
           ],
           "positions": [],
@@ -77064,6 +77109,12 @@
               "lastName": "Fogg",
               "name": "Georgia Fogg",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31920697"
             }
           ],
           "positions": [],
@@ -80452,6 +80503,18 @@
               "jersey": "10",
               "name": "J. Valdez",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/soledad/soledad-high-school1/jeannette-valdez-fausto"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28753119"
             }
           ],
           "positions": [],
@@ -81727,7 +81790,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p140c5bc8af",
@@ -81767,6 +81830,18 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/lowell-high-school3/ella-fong3"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/lowell-high-school3/ella-fong4"
             }
           ],
           "positions": [
@@ -90362,6 +90437,11 @@
               "jersey": "5",
               "name": "S. Hangud",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28169891"
             }
           ],
           "positions": [],
@@ -91814,6 +91894,12 @@
               "lastName": "Parmacek",
               "name": "Julia Parmacek",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-lacrosse-recruiting/california/los-altos/los-altos-high-school-los-altos/julia-parmacek"
             }
           ],
           "positions": [],
@@ -92755,6 +92841,12 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28173609"
             }
           ],
           "positions": [],
@@ -94593,6 +94685,12 @@
               "lastName": "Nord",
               "name": "Madeline Nord",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30327986"
             }
           ],
           "positions": [],
@@ -100480,6 +100578,18 @@
               "jersey": "11",
               "name": "I. Shinde",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/silver-creek-high-school6/ishanvi-shinde"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26945159"
             }
           ],
           "positions": [
@@ -122514,6 +122624,12 @@
               "lastName": "Elkes",
               "name": "Tessa Elkes",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30971408"
             }
           ],
           "positions": [],
@@ -124029,6 +124145,12 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33335666"
             }
           ],
           "positions": [
@@ -128023,6 +128145,12 @@
               "lastName": "Duarte",
               "name": "Colette Duarte",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23647353"
             }
           ],
           "positions": [],
@@ -142942,6 +143070,11 @@
               "lastName": "Linares",
               "name": "Mila Linares",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26518641"
             }
           ],
           "positions": [],
@@ -151984,6 +152117,11 @@
               "lastName": "Vijay",
               "name": "Zoe Vijay",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23712055"
             }
           ],
           "positions": [],
@@ -159977,6 +160115,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/28131163"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/santa-clara-high-school1/chloe-molina"
             }
           ],
           "positions": [],
@@ -189105,6 +189249,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/half-moon-bay/half-moon-bay-high-school1/edith-gunderson"
             }
           ],
           "positions": [
@@ -194122,6 +194272,11 @@
               "kind": "school-site",
               "src": "enrichment",
               "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/18381837"
             }
           ],
           "positions": [],
@@ -209737,6 +209892,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23618342"
             }
           ],
           "positions": [
@@ -216024,6 +216184,12 @@
               "lastName": "Deleon",
               "name": "Jocelyn Deleon",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30697713"
             }
           ],
           "positions": [],
@@ -246875,6 +247041,12 @@
               "lastName": "Van Zante",
               "name": "Riley Van Zante",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/los-gatos/los-gatos-high-school1/riley-van-zante"
             }
           ],
           "positions": [],
@@ -290028,6 +290200,12 @@
               "jersey": "13",
               "name": "A. Cho",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27042693"
             }
           ],
           "positions": [],
@@ -290311,6 +290489,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29080499"
             }
           ],
           "positions": [
@@ -298891,7 +299075,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "woodside",
+          "url": "https://www.hudl.com/profile/25379723"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "woodside",
+          "url": "https://www.hudl.com/profile/25379723"
+        }
+      ],
       "formerIds": [],
       "id": "p471a8632ac",
       "identifiers": [
@@ -298914,7 +299119,16 @@
       "stints": [
         {
           "captain": true,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/25379723"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "25",
@@ -298934,9 +299148,23 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/25379723"
+            },
+            {
               "jersey": "25",
               "name": "L. Gomez-Perez",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25379723"
             }
           ],
           "positions": [
@@ -315598,6 +315826,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19972764"
             }
           ],
           "positions": [
@@ -335603,6 +335836,12 @@
               "lastName": "Scilingo",
               "name": "Mia Scilingo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/santa-clara-high-school1/mia-scilingo"
             }
           ],
           "positions": [],
@@ -350082,6 +350321,11 @@
               "lastName": "Cisco",
               "name": "Emily Cisco",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32070738"
             }
           ],
           "positions": [],
@@ -353664,6 +353908,18 @@
               ],
               "src": "school-roster",
               "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30090910"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29124422"
             }
           ],
           "positions": [
@@ -406010,6 +406266,16 @@
               "lastName": "Deckowski",
               "name": "Remy Deckowski",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172986"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30101877"
             }
           ],
           "positions": [],
@@ -423574,6 +423840,11 @@
               "lastName": "Plaza",
               "name": "Charlotte Plaza",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172938"
             }
           ],
           "positions": [],
@@ -432485,6 +432756,12 @@
                 "MF"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31024877"
             }
           ],
           "positions": [
@@ -485266,6 +485543,11 @@
               "lastName": "De La Torre",
               "name": "Xienna De La Torre",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26196976"
             }
           ],
           "positions": [],
@@ -485949,6 +486231,23 @@
               "lastName": "Kosmynka",
               "name": "Emerson Kosmynka",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/emerson-kosmynka"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-water-polo-recruiting/california/san-jose/presentation-high-school/emerson-kosmynka1"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961804"
             }
           ],
           "positions": [],
@@ -487719,6 +488018,12 @@
                 "GK"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/evergreen-valley-high-school/roha-shahid"
             }
           ],
           "positions": [
@@ -506055,6 +506360,12 @@
               "lastName": "Hao",
               "name": "Angela Hao",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27502515"
             }
           ],
           "positions": [],
@@ -554864,6 +555175,12 @@
               "jersey": "5",
               "name": "E. Vilchis",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31129316"
             }
           ],
           "positions": [],
@@ -568183,7 +568500,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "enrichment",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/28050290"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "seaside",
+          "url": "https://www.hudl.com/profile/28050290"
+        }
+      ],
       "formerIds": [],
       "id": "p88a920dca5",
       "identifiers": [
@@ -568206,7 +568544,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/28050290"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "6",
@@ -568223,6 +568570,20 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "behind": true,
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/28050290"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28050290"
             }
           ],
           "positions": [
@@ -580469,6 +580830,11 @@
                 "FB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/17828485"
             }
           ],
           "positions": [
@@ -584914,6 +585280,12 @@
                 "MF"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/miley-rodrigues"
             }
           ],
           "positions": [
@@ -603289,6 +603661,12 @@
               "lastName": "Petrocelli",
               "name": "Sora Petrocelli",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26285953"
             }
           ],
           "positions": [],
@@ -630341,6 +630719,12 @@
               "lastName": "Monaco",
               "name": "Izzy Monaco",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27772922"
             }
           ],
           "positions": [],
@@ -640732,6 +641116,12 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/castroville/north-monterey-county-high-school/danae-pena"
             }
           ],
           "positions": [
@@ -646190,6 +646580,12 @@
               "jersey": "19",
               "name": "G. Chan",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pacifica/terra-nova-high-school/geneva-chan"
             }
           ],
           "positions": [
@@ -656926,7 +657322,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p9f1a6f096b",
@@ -656962,6 +657358,12 @@
               "lastName": "Catalan",
               "name": "Jade-Alecia Catalan",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30582749"
             }
           ],
           "positions": [],
@@ -672113,6 +672515,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26970626"
             }
           ],
           "positions": [
@@ -673632,6 +674039,17 @@
               "lastName": "Middleton",
               "name": "Emma Middleton",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23625813"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26940522"
             }
           ],
           "positions": [],
@@ -683819,6 +684237,12 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33371929"
             }
           ],
           "positions": [
@@ -699677,6 +700101,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172912"
             }
           ],
           "positions": [
@@ -716524,6 +716953,12 @@
                 "FORW"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/tatiana-ochoa8"
             }
           ],
           "positions": [
@@ -748137,6 +748572,12 @@
               "lastName": "Olivo",
               "name": "Jasmine Olivo",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/jasmine-olivo-aguilar"
             }
           ],
           "positions": [],
@@ -767878,6 +768319,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/mckenzy-hernandezvargas1"
             }
           ],
           "positions": [
@@ -770882,7 +771329,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pbbdfebf0b9",
@@ -770918,6 +771365,12 @@
               "lastName": "Lao",
               "name": "Addison Lao",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/wilcox-hign-school/addison-lao"
             }
           ],
           "positions": [],
@@ -776393,6 +776846,18 @@
               "lastName": "Tie",
               "name": "Alice Tie",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28999422"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29790301"
             }
           ],
           "positions": [],
@@ -783085,6 +783550,12 @@
               "lastName": "Aguilera",
               "name": "Kayden Aguilera",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/kayden-aguilera"
             }
           ],
           "positions": [],
@@ -816975,6 +817446,11 @@
               "lastName": "Abbas",
               "name": "Luna Abbas",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26196978"
             }
           ],
           "positions": [],
@@ -840579,6 +841055,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/31231509"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30840251"
             }
           ],
           "positions": [],
@@ -856461,6 +856943,11 @@
               "lastName": "Reily",
               "name": "Sophie Reily",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23713877"
             }
           ],
           "positions": [],
@@ -871778,6 +872265,12 @@
               "lastName": "Hofman",
               "name": "Sofia Hofman",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/sofia-hofman"
             }
           ],
           "positions": [],
@@ -875780,6 +876273,11 @@
               "lastName": "Legaspi",
               "name": "Demi Legaspi",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26196977"
             }
           ],
           "positions": [],
@@ -876187,6 +876685,12 @@
               "lastName": "Armstrong",
               "name": "Darcy Armstrong",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22065733"
             }
           ],
           "positions": [],
@@ -907576,6 +908080,12 @@
               "lastName": "Nguyen",
               "name": "Teagan Nguyen",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26101112"
             }
           ],
           "positions": [],
@@ -916844,6 +917354,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29153270"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30592045"
             }
           ],
           "positions": [],
@@ -944440,6 +944956,12 @@
               "lastName": "Ling",
               "name": "Cassie Ling",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hillsborough/the-nueva-upper-school/cassidy-ling1"
             }
           ],
           "positions": [],
@@ -947647,6 +948169,12 @@
               "lastName": "Escher",
               "name": "Sloane Escher",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26101115"
             }
           ],
           "positions": [],
@@ -958041,6 +958569,17 @@
               "jersey": "16",
               "name": "E. Sala",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23851714"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23852405"
             }
           ],
           "positions": [
@@ -1004237,6 +1004776,17 @@
               "lastName": "Bengtson",
               "name": "Eve Bengtson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27771782"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23421681"
             }
           ],
           "positions": [],
@@ -1006984,6 +1007534,12 @@
               "lastName": "Ramirez",
               "name": "Adele Ramirez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23718128"
             }
           ],
           "positions": [],
@@ -1016062,7 +1016618,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pf9d1d0143b",
@@ -1016098,6 +1016654,18 @@
               "lastName": "Sifuentes",
               "name": "Jyzzellah Sifuentes",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/morgan-hill/live-oak-high-school2/jyzzellah-sifuentes"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-track-recruiting/california/morgan-hill/live-oak-high-school2/jyzzellah-sifuentes1"
             }
           ],
           "positions": [],

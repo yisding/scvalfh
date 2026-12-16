@@ -2754,7 +2754,32 @@
       "notes": [
         "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "94022a0e-3196-4e25-9eca-278d211ce658",
+          "playerId": "p471a8632ac",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/25379723",
+              "note": "Her Hudl profile (naming Woodside High School) states class of 2027: she is in grade 12, one grade above the 11 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Lizette Gomez-Perez",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "woodside",
       "sources": [],
       "schoolRoster": {
@@ -3906,6 +3931,30 @@
             }
           ],
           "fullName": "Alma Morales",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "73e2783c-706e-4037-a4bb-55d1e9f0e1c7",
+          "playerId": "p88a920dca5",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/28050290",
+              "note": "Her Hudl profile (naming Seaside High School) states class of 2027: she is in grade 12, one grade above the 11 MaxPreps’ 2026-27 roster still shows (owner’s word, 2026-12-16).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Irene Rodriguez",
           "grade": null,
           "height": null,
           "jersey": null,

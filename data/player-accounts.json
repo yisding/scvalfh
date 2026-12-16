@@ -411,6 +411,27 @@
       ]
     },
     {
+      "playerId": "p00b8fea8c6",
+      "name": "Sydney Ward",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sydney-ward25",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Sydney Ward '29 Recruiting Profile | Santa Teresa High School | San Jose, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p00bba48444",
       "name": "Lorenza Sanchez Trillas",
       "accounts": [
@@ -4765,6 +4786,27 @@
       ]
     },
     {
+      "playerId": "p07c657c0d5",
+      "name": "Kathy Carrillo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/gilroy/gilroy-high-school/katherine-montero-carrillo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. The page names her Katherine Montero Carrillo. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Katherine Montero Carrillo '27 Recruiting Profile | Gilroy High School | Gilroy, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p07c6d1cd45",
       "name": "Sidney Palmeri",
       "accounts": [
@@ -5328,6 +5370,27 @@
           ],
           "classOf": 2027,
           "note": "On ICA Cristo Rey Academy's own volleyball team on Hudl; class of 2027 agrees with the roster. Found by the 2026-12-13 sweep of the 100 volleyball teams added that day (Hudl's public team rosters) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p08e828d779",
+      "name": "Ella Keely",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28169595",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club De Anza Force is a club she is tied to in clubs.json; page location San Mateo, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Mateo, CA; teams: Force (CA) ECNL G2011/12 (De Anza Force, Soccer, 2025 - Present); search record: De Anza Force, San Mateo”)."
         }
       ]
     },
@@ -7794,6 +7857,27 @@
       ]
     },
     {
+      "playerId": "p0d0a556351",
+      "name": "Sofia Grigolia",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25546926",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls Flag Football (Monta Vista High School, Football, 2026 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p0d114d17ea",
       "name": "Victoria Jin",
       "accounts": [
@@ -7904,6 +7988,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Seaside High School - Girls Varsity Flag Football (Football, 2026 - Present); graduationYear: 2028”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29182028",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; its class of 2028 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (10), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. The page names her Melisa Velasco. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls Varsity Soccer (Seaside High School, Soccer, 2025 - Present); Girls' JV Soccer (Seaside High School, Soccer, 2025 - Present)”)."
         }
       ]
     },
@@ -9534,6 +9633,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (17 - Nationals (Boys); Absolute 15 White; Absolute Volleyball Club; OMNI Coach's Account; OMNI Volleyball Club); class of 2028. On Absolute Volleyball Club's league roster (2025-26 Absolute 16 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p0f9a1dc6c8",
+      "name": "Caroline Fu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27012331",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club (Palo Alto) is near the school; page location Palo Alto, CA (Hudl's, from her team or account) is in the school's area); class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; location Palo Alto, CA; teams: SVSA 10G GA (Palo Alto Soccer Club, Soccer, 2024); search record: Palo Alto Soccer Club, Palo Alto”)."
         }
       ]
     },
@@ -11596,6 +11716,27 @@
       ]
     },
     {
+      "playerId": "p12da7bcea2",
+      "name": "Georgia Fogg",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31920697",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; teams: Girls Freshman Volleyball (Stevenson School, Volleyball, 2026 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p12e3ff8cd8",
       "name": "Alexis Maa",
       "accounts": [
@@ -12160,6 +12301,42 @@
       ]
     },
     {
+      "playerId": "p13b8f74d50",
+      "name": "Jeannette Valdez",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/soledad/soledad-high-school1/jeannette-valdez-fausto",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. The page names her Jeannette Valdez Fausto. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jeannette Valdez Fausto '29 Recruiting Profile | Soledad High School | Soledad, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28753119",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. The page names her Jeannette Valdez Fausto. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Womens - Soccer (Soledad High School, Soccer, 2025 - Present); Girls' JV Soccer (Soledad High School, Soccer, 2025 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p13c256f780",
       "name": "Anthony Espino",
       "accounts": [
@@ -12316,6 +12493,43 @@
           ],
           "classOf": 2030,
           "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Branham High School - Girls Flag Football Varsity (Football, 2026 - Present); graduationYear: 2030”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p140c5bc8af",
+      "name": "Ella Fong",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/lowell-high-school3/ella-fong3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Ella Fong '29 Recruiting Profile | Lowell High School | San Francisco, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/lowell-high-school3/ella-fong4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Ella Fong '29 Recruiting Profile | Lowell High School | San Francisco, CA | Women's Soccer”).",
+          "primary": true
         }
       ]
     },
@@ -13606,6 +13820,27 @@
       ]
     },
     {
+      "playerId": "p1626ed0636",
+      "name": "Shriya Hangud",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28169891",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club De Anza Force (south-bay) is near the school). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Mateo, CA; teams: Force (CA) ECNL G2011/12 (De Anza Force, Soccer, 2025 - Present); search record: De Anza Force, Cupertino”)."
+        }
+      ]
+    },
+    {
       "playerId": "p163c6186df",
       "name": "Olive Ip",
       "accounts": [
@@ -13722,6 +13957,27 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros U19GA (2024 - Present)'; clubs.json membership: OV TOROS FC (N1 G2008/09 Academy (CA), current) ; (a) page team entry 'OV Toros FC OV Toros FC U16B Black (2023 - Present)'; clubs.json membership: OV TOROS FC (N1 G2008/09 Academy (CA), current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros U19GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p167f2088b9",
+      "name": "Julia Parmacek",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-lacrosse-recruiting/california/los-altos/los-altos-high-school-los-altos/julia-parmacek",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Julia Parmacek '29 Recruiting Profile | Los Altos High School (Los Altos) | Los Altos, CA | Women's Lacrosse”)."
         }
       ]
     },
@@ -13963,6 +14219,27 @@
           ],
           "classOf": 2030,
           "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (Boys JV basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p16c36f1deb",
+      "name": "Yi Yang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28173609",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club De Anza Force (south-bay) is near the school); class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; location San Mateo, CA; teams: Force (CA) ECNL G2011/12 (De Anza Force, Soccer, 2025 - Present); search record: De Anza Force, Cupertino”)."
         }
       ]
     },
@@ -14248,6 +14525,27 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (NorCal 16-1 Black; NorCal 17-1 Black; NorCal 17-2 Blue; NorCal 18-1 Black; NorCal Volleyball Club); class of 2026. On NorCal Volleyball Club's league roster (2025-26 NorCal 18-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p1744f6ee5b",
+      "name": "Madeline Nord",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30327986",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Girls Varsity Lacrosse (Mountain View High School, Lacrosse, 2025 - Present)”)."
         }
       ]
     },
@@ -15112,6 +15410,42 @@
           ],
           "classOf": 2027,
           "note": "On Castilleja School's own volleyball team on Hudl (Castilleja School - Womens Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p188a25a0d5",
+      "name": "Ishanvi Shinde",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/silver-creek-high-school6/ishanvi-shinde",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Ishanvi Shinde '30 Recruiting Profile | Silver Creek High School | San Jose, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26945159",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; club Almaden FC is a club she is tied to in clubs.json; page location San Jose, CA (Hudl's, from her team or account) is in the school's area; the only Hudl page of this name in California in the athlete search); class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; location San Jose, CA; teams: AFC U15 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
         }
       ]
     },
@@ -18335,6 +18669,27 @@
       ]
     },
     {
+      "playerId": "p1d8d8d59d3",
+      "name": "Tessa Elkes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30971408",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; teams: Womens Varsity Flag Football (Menlo School, Football, 2026 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p1d98a8a898",
       "name": "Aalijah Hart",
       "accounts": [
@@ -18571,6 +18926,27 @@
           ],
           "classOf": 2030,
           "note": "On Monta Vista High School's own girls soccer team on Hudl (Girls Varsity Soccer (2026 - Present)); class of 2030 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p1de0e8f455",
+      "name": "Allyson Alanis",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33335666",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; teams: Girls Varsity Soccer (Monte Vista Christian High School, Soccer, 2026 - Present)”)."
         }
       ]
     },
@@ -19230,6 +19606,27 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Basketball (Varsity, Sophomore), Boys Volleyball (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p1ed93a2fc4",
+      "name": "Colette Duarte",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23647353",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Water Polo (Stevenson School, Water Polo, 2024 - Present)”)."
         }
       ]
     },
@@ -21703,6 +22100,27 @@
       ]
     },
     {
+      "playerId": "p22663ac2fd",
+      "name": "Mila Linares",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26518641",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15GA (OV Toros FC, Soccer, 2026 - Present); OV Toros FC U15B Red (OV Toros FC, Soccer, 2024 - Present); OV Toros FC U15G Black (OV Toros FC, Soccer, 2024 - Present); search record: OV Toros FC,”)."
+        }
+      ]
+    },
+    {
       "playerId": "p227ef46f82",
       "name": "Linnaea Moore",
       "accounts": [
@@ -22867,6 +23285,27 @@
       ]
     },
     {
+      "playerId": "p246fc483d0",
+      "name": "Zoe Vijay",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23712055",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U15 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "p247fb59d0b",
       "name": "Sasha Vassar",
       "accounts": [
@@ -23948,6 +24387,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Santa Clara High School - Girls JV Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/santa-clara-high-school1/chloe-molina",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Chloe Molina '28 Recruiting Profile | Santa Clara High School (Santa Clara) | Santa Clara, CA | Women's Soccer”)."
         }
       ]
     },
@@ -26459,8 +26913,7 @@
             }
           ],
           "classOf": 2027,
-          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”).",
-          "primary": true
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
         },
         {
           "platform": "hudl",
@@ -26475,7 +26928,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”)."
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Salinas High School - Flag Football (Football, 2025 - Present); graduationYear: 2027”).",
+          "primary": true
         }
       ]
     },
@@ -28307,6 +28761,27 @@
       ]
     },
     {
+      "playerId": "p2d3da66f84",
+      "name": "Edith Gunderson",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/half-moon-bay/half-moon-bay-high-school1/edith-gunderson",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Edith Gunderson '28 Recruiting Profile | Half Moon Bay High School | Half Moon Bay, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p2d525172fe",
       "name": "Piya Vangeti",
       "accounts": [
@@ -29143,6 +29618,27 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p2e5c33ea92",
+      "name": "Nanami Kai",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18381837",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Santa Clara Sporting (Santa Clara) is near the school; page location Santa Clara, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Santa Clara, CA; teams: Santa Clara Sporting 10G GA (Santa Clara Sporting, Soccer, 2021); search record: Santa Clara Sporting, Santa Clara”)."
         }
       ]
     },
@@ -31421,6 +31917,27 @@
       ]
     },
     {
+      "playerId": "p321616168c",
+      "name": "Ella Claveran",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23618342",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "p32249e7f05",
       "name": "Abiah Valenzuela",
       "accounts": [
@@ -32397,6 +32914,27 @@
           ],
           "classOf": 2029,
           "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Scotts Valley High School - Varsity Flag Football (Football, 2025 - Present); San Lorenzo Valley High School - Womens Varsity Soccer (Soccer, 2024 - 2025); graduationYear: 2029”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p338f053f05",
+      "name": "Jocelyn Deleon",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30697713",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; club Almaden FC is a club she is tied to in clubs.json; page location San Jose, CA (Hudl's, from her team or account) is in the school's area); class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; location San Jose, CA; teams: AFC U16 GA (Almaden FC, Soccer, 2026 - Present); AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
         }
       ]
     },
@@ -36967,6 +37505,27 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (Hollister (CA); Girls Soccer (Varsity, Sophomore), Girls Volleyball (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3b1e37a43a",
+      "name": "Riley Van Zante",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/los-gatos/los-gatos-high-school1/riley-van-zante",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Riley Van Zante '28 Recruiting Profile | Los Gatos High School | Los Gatos, CA | Women's Soccer”)."
         }
       ]
     },
@@ -43826,6 +44385,48 @@
       ]
     },
     {
+      "playerId": "p44f8661b30",
+      "name": "Ashley Haejin Cho",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27042693",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; club Almaden FC is a club she is tied to in clubs.json; page location San Jose, CA (Hudl's, from her team or account) is in the school's area); class of 2030 agrees with the roster. The page names her Ashley Cho. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; location San Jose, CA; teams: AFC U15 GA (Almaden FC, Soccer, 2024 - Present); AFC U16 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p4515ac5f65",
+      "name": "Joselyn Guerrero",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29080499",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. The page names her Joseelyn Guerrero. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Soccer (Gilroy High School, Soccer, 2025 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p4517388834",
       "name": "Chizara Ibeawuchi",
       "accounts": [
@@ -45216,6 +45817,27 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (14 White; Encore Volleyball); class of 2030. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p471a8632ac",
+      "name": "Lizette Gomez-Perez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25379723",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; its class of 2027 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (11), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Soccer (Woodside High School, Soccer, 2024 - Present)”)."
         }
       ]
     },
@@ -47545,6 +48167,27 @@
           ],
           "classOf": 2029,
           "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls JV Volleyball); class of 2029 agrees with the JV list. The page spells her name 'Chelsie Chin', a variant of the roster's. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p4b1387799f",
+      "name": "Natalie Chu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19972764",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club (Palo Alto) is near the school; page location Palo Alto, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Palo Alto, CA; teams: 11G, GA & NPL (Palo Alto Soccer Club, Soccer, 2022 - 2024); search record: Palo Alto Soccer Club, Palo Alto”)."
         }
       ]
     },
@@ -49885,6 +50528,27 @@
       ]
     },
     {
+      "playerId": "p50563a03d7",
+      "name": "Mia Scilingo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/santa-clara-high-school1/mia-scilingo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Mia Scilingo '29 Recruiting Profile | Santa Clara High School (Santa Clara) | Santa Clara, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p505a1fb5d6",
       "name": "Belmira Iong",
       "accounts": [
@@ -52127,6 +52791,27 @@
       ]
     },
     {
+      "playerId": "p53b8c6ff55",
+      "name": "Emily Cisco",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32070738",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club De Anza Force is a club she is tied to in clubs.json; page location San Mateo, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Mateo, CA; teams: Force (CA) ECNL G2011/12 (De Anza Force, Soccer, 2026 - Present); search record: De Anza Force, San Mateo”)."
+        }
+      ]
+    },
+    {
       "playerId": "p53d54534f6",
       "name": "Sam McReynolds",
       "accounts": [
@@ -52495,6 +53180,43 @@
           ],
           "classOf": 2028,
           "note": "On Silver Creek High School's own volleyball team on Hudl (Silver Creek High School - Girls Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p549d4dfb07",
+      "name": "Kaylie Giusti",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30090910",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls Varsity Soccer (Saint Francis High School, Soccer, 2026 - Present)”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29124422",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. The page names her Kaylie Giusti (Class of '28). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls Varsity Soccer (Saint Francis High School, Soccer, 2025 - Present)”)."
         }
       ]
     },
@@ -54156,8 +54878,7 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2025 - Present); graduationYear: 2029”).",
-          "primary": true
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Flag Football (Football, 2025 - Present); graduationYear: 2029”)."
         },
         {
           "platform": "hudl",
@@ -54172,7 +54893,8 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Girls Flag Football JV (Football, 2025 - Present); graduationYear: 2029”)."
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Palma High School - Girls Flag Football JV (Football, 2025 - Present); graduationYear: 2029”).",
+          "primary": true
         }
       ]
     },
@@ -60231,6 +60953,43 @@
       ]
     },
     {
+      "playerId": "p615471d625",
+      "name": "Remy Deckowski",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172986",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15GA (OV Toros FC, Soccer, 2023 - Present); OV Toros FC U16GA (OV Toros FC, Soccer, 2024 - Present); search record: OV Toros FC, Morgan Hill”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30101877",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U16GA (OV Toros FC, Soccer, 2026 - Present); OV Toros FC U15GA (OV Toros FC, Soccer, 2025 - Present); search record: OV Toros FC, Morgan Hill”).",
+          "primary": true
+        }
+      ]
+    },
+    {
       "playerId": "p615dab2c94",
       "name": "Ilyn Covarrubias",
       "accounts": [
@@ -62972,6 +63731,27 @@
       ]
     },
     {
+      "playerId": "p658288f2e3",
+      "name": "Charlotte Plaza",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172938",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15B Red (OV Toros FC, Soccer, 2023 - Present); OV Toros FC U15GA (OV Toros FC, Soccer, 2024 - Present); OV Toros FC U9B Pre-MLS Next (OV Toros FC, Soccer, 2024 - Present); search record: OV Tor”)."
+        }
+      ]
+    },
+    {
       "playerId": "p658570cb9a",
       "name": "Ava Humphreys",
       "accounts": [
@@ -64295,6 +65075,27 @@
           ],
           "classOf": 2029,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Willow Glen (its school link leads to the team page titled \"Willow Glen High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        }
+      ]
+    },
+    {
+      "playerId": "p67b6dd2749",
+      "name": "Zoe Lutton",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31024877",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; teams: Varsity Flag Football (Fremont High School, Football, 2026 - Present)”)."
         }
       ]
     },
@@ -72441,6 +73242,27 @@
       ]
     },
     {
+      "playerId": "p74802b757f",
+      "name": "Xienna De La Torre",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26196976",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; club OV Toros FC is a club she is tied to in clubs.json; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15B Red (OV Toros FC, Soccer, 2024 - Present); search record: OV Toros FC, Morgan Hill”)."
+        }
+      ]
+    },
+    {
       "playerId": "p74865d4de2",
       "name": "Josemiguel Romero-Alvarez",
       "accounts": [
@@ -72512,6 +73334,57 @@
           ],
           "classOf": 2029,
           "note": "On Temecula Valley High School's own girls lacrosse team on Hudl (Girls' Varsity Lacrosse, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p74b10c846b",
+      "name": "Emerson Kosmynka",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/emerson-kosmynka",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Emerson Kosmynka '28 Recruiting Profile | Presentation High School | San Jose, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-water-polo-recruiting/california/san-jose/presentation-high-school/emerson-kosmynka1",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Emerson Kosmynka '28 Recruiting Profile | Presentation High School | San Jose, CA | Women's Water Polo”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961804",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
         }
       ]
     },
@@ -72758,6 +73631,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (15 Green; Marin Volleyball Club); class of 2029. On Marin Volleyball Club's league roster (2025-26 MARIN 15 Green). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p7503c2ebbb",
+      "name": "Roha Shahid",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/evergreen-valley-high-school/roha-shahid",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Roha Shahid '29 Recruiting Profile | Evergreen Valley High School | San Jose, CA | Women's Soccer”)."
         }
       ]
     },
@@ -75432,6 +76326,27 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (Red Rock Girls East 14 Destiny; Red Rock Volleyball); class of 2030. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 14 Destiny - Martinez). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p79d2797917",
+      "name": "Angela Hao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27502515",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Water Polo (Stevenson School, Water Polo, 2025 - Present)”)."
         }
       ]
     },
@@ -82794,6 +83709,27 @@
       ]
     },
     {
+      "playerId": "p85b6797bdf",
+      "name": "Elah Vilchis",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31129316",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area); class of 2028 agrees with the roster. The page names her Elah Vilchis Martinez. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2026 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "p85b92bbd5b",
       "name": "Daisy Retuta",
       "accounts": [
@@ -84725,6 +85661,28 @@
       ]
     },
     {
+      "playerId": "p88a920dca5",
+      "name": "Irene Rodriguez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28050290",
+          "sports": [
+            "soccer",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; its class of 2027 is a year ahead of the grade MaxPreps’ 2026-27 roster shows (11), which is last season’s: linked on the owner’s word of 2026-12-16, the row’s grade conflict marked rosterBehind. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Soccer (Seaside High School, Soccer, 2025 - Present); Boys Varsity Football (Seaside High School, Football, 2025 - Present); JV Football Team (Seaside High School, Football, 2025 - Present); Girls' JV Soccer (Seaside H”)."
+        }
+      ]
+    },
+    {
       "playerId": "p88b406f505",
       "name": "Aleshia Thorpe",
       "accounts": [
@@ -86401,6 +87359,27 @@
       ]
     },
     {
+      "playerId": "p8b7c9abcbc",
+      "name": "Sol'e Campos",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/17828485",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). The page names her Sole Campos. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "p8b9c1e2796",
       "name": "Madison Chau",
       "accounts": [
@@ -87087,6 +88066,27 @@
           ],
           "classOf": 2029,
           "note": "On Santa Clara High School's own girls basketball team on Hudl (Girls JV Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8c944de37c",
+      "name": "Miley Rodrigues",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/miley-rodrigues",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. The page names her Miley Mirelle Rodrigues. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Miley Mirelle Rodrigues '27 Recruiting Profile | Salinas High School | Salinas, CA | Women's Soccer”)."
         }
       ]
     },
@@ -89464,6 +90464,27 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Santa Teresa in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC 09 NPL (2023)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC 09 NPL (2023)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p9098f242b9",
+      "name": "Sora Petrocelli",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26285953",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Softball (Stevenson School, Softball, 2024 - Present)”)."
         }
       ]
     },
@@ -93778,6 +94799,27 @@
       ]
     },
     {
+      "playerId": "p97fd4948e1",
+      "name": "Izzy Monaco",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27772922",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Varsity Flag Football (Presentation High School, Football, 2025)”)."
+        }
+      ]
+    },
+    {
       "playerId": "p98071a08b4",
       "name": "Maria Busalacchi",
       "accounts": [
@@ -95455,6 +96497,27 @@
       ]
     },
     {
+      "playerId": "p9ac8476e01",
+      "name": "Danae Pena",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/castroville/north-monterey-county-high-school/danae-pena",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Danae Pena '27 Recruiting Profile | North Monterey County High School | Castroville, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "p9ad73c8f5d",
       "name": "Greg Kozakov",
       "accounts": [
@@ -96198,6 +97261,27 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (NorCal 14-1 Black; NorCal Volleyball Club); class of 2030. On NorCal Volleyball Club's league roster (2025-26 NorCal 14-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p9c3dc4c9c9",
+      "name": "Geneva Chan",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pacifica/terra-nova-high-school/geneva-chan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Geneva Chan '27 Recruiting Profile | Terra Nova High School | Pacifica, CA | Women's Soccer”)."
         }
       ]
     },
@@ -98380,6 +99464,27 @@
           ],
           "classOf": 2027,
           "note": "On Half Moon Bay High School's own boys basketball team on Hudl (Half Moon Bay High School Boys Freshmen Basketball (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p9f1a6f096b",
+      "name": "Jade-Alecia Catalan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30582749",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Girls Flag Football (Wilcox High School, Football, 2026 - Present)”)."
         }
       ]
     },
@@ -100867,6 +101972,27 @@
       ]
     },
     {
+      "playerId": "pa30590456f",
+      "name": "Audrey Avila",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26970626",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U16 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "pa30cb9fab1",
       "name": "Ellison Williams",
       "accounts": [
@@ -101100,6 +102226,43 @@
           ],
           "classOf": 2030,
           "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2026 - Present); graduationYear: 2030”). The page names her Maggy Bunt, another form of the row’s Maggie Bunt."
+        }
+      ]
+    },
+    {
+      "playerId": "pa3696168ac",
+      "name": "Emma Middleton",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23625813",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26940522",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area); class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”).",
+          "primary": true
         }
       ]
     },
@@ -102473,6 +103636,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read twice on 2026-12-13 by the 2026-12-13 sweep of the 100 volleyball teams added that day."
+        }
+      ]
+    },
+    {
+      "playerId": "pa5ef344716",
+      "name": "Ruthie Latterman",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33371929",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls Varsity Soccer (Sacred Heart Cathedral High School, Soccer, 2026 - Present)”)."
         }
       ]
     },
@@ -104835,6 +106019,27 @@
           ],
           "classOf": 2028,
           "note": "On Carlmont High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pa9fdebdfff",
+      "name": "Jenna Verches",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172912",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros U19GA (OV Toros FC, Soccer, 2026 - Present); OV Toros FC U16GA (OV Toros FC, Soccer, 2023 - Present); search record: OV Toros FC, Morgan Hill”)."
         }
       ]
     },
@@ -107380,6 +108585,27 @@
           ],
           "classOf": 2029,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls JV Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "padf5f55d78",
+      "name": "Tatiana Ochoa",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/tatiana-ochoa8",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Tatiana Ochoa '30 Recruiting Profile | Salinas High School | Salinas, CA | Women's Soccer”)."
         }
       ]
     },
@@ -111435,6 +112661,27 @@
       ]
     },
     {
+      "playerId": "pb6474dbe5c",
+      "name": "Jasmine Olivo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/jasmine-olivo-aguilar",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. The page names her Jasmine Olivo Aguilar. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jasmine Olivo Aguilar '27 Recruiting Profile | Salinas High School | Salinas, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pb64b252359",
       "name": "Jasnoor Kaur",
       "accounts": [
@@ -114452,6 +115699,27 @@
       ]
     },
     {
+      "playerId": "pbb03d33678",
+      "name": "McKenzy Hernandez-Vargas",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/mckenzy-hernandezvargas1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“McKenzy Hernandez-Vargas '28 Recruiting Profile | Santa Teresa High School | San Jose, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pbb13e0fa36",
       "name": "Yuju Kim",
       "accounts": [
@@ -114916,6 +116184,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pbbdfebf0b9",
+      "name": "Addison Lao",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-clara/wilcox-hign-school/addison-lao",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Addison Lao '30 Recruiting Profile | Wilcox High School | Santa Clara, CA | Women's Soccer”)."
         }
       ]
     },
@@ -115708,6 +116997,42 @@
       ]
     },
     {
+      "playerId": "pbd51c63c00",
+      "name": "Alice Tie",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28999422",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Womens Varsity Basketball (Monta Vista High School, Basketball, 2025)”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29790301",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Girls JV Soccer (Monta Vista High School, Soccer, 2026 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "pbd9189edf8",
       "name": "Charlize de Luna",
       "accounts": [
@@ -116488,6 +117813,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pbf0ed47217",
+      "name": "Kayden Aguilera",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/kayden-aguilera",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Kayden Aguilera '29 Recruiting Profile | Salinas High School | Salinas, CA | Women's Soccer”)."
         }
       ]
     },
@@ -122096,6 +123442,27 @@
       ]
     },
     {
+      "playerId": "pc7ad1292b0",
+      "name": "Luna Abbas",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26196978",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15GA (OV Toros FC, Soccer, 2026 - Present); OV Toros FC U15B Red (OV Toros FC, Soccer, 2024 - Present); search record: OV Toros FC, Morgan Hill”)."
+        }
+      ]
+    },
+    {
       "playerId": "pc7ada514ec",
       "name": "Lillia Howe",
       "accounts": [
@@ -125463,7 +126830,23 @@
             }
           ],
           "classOf": 2030,
-          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2030”)."
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2030”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30840251",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl page: it names the row’s school; class of 2030 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2030; teams: Girls Flag Football (Wilcox High School, Football, 2026 - Present)”)."
         }
       ]
     },
@@ -127917,6 +129300,27 @@
       ]
     },
     {
+      "playerId": "pd1aa20981d",
+      "name": "Sophie Reily",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23713877",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U15 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd1aa38c4af",
       "name": "Jazmin Lopez",
       "accounts": [
@@ -129922,6 +131326,27 @@
       ]
     },
     {
+      "playerId": "pd55aa1fc1e",
+      "name": "Sofia Hofman",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/presentation-high-school/sofia-hofman",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Sofia Hofman '27 Recruiting Profile | Presentation High School | San Jose, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd55f306796",
       "name": "Mia Vergara",
       "accounts": [
@@ -130631,6 +132056,27 @@
       ]
     },
     {
+      "playerId": "pd65e7c1456",
+      "name": "Demi Legaspi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26196977",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club OV Toros FC (Morgan Hill) is near the school; page location Morgan Hill, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Morgan Hill, CA; teams: OV Toros FC U15GA (OV Toros FC, Soccer, 2026 - Present); OV Toros FC U15B Red (OV Toros FC, Soccer, 2024 - Present); search record: OV Toros FC, Morgan Hill”)."
+        }
+      ]
+    },
+    {
       "playerId": "pd667ef8d72",
       "name": "Riyaa Giridhar",
       "accounts": [
@@ -130669,6 +132115,27 @@
           ],
           "classOf": 2028,
           "note": "On Monte Vista Christian High School's own boys basketball team on Hudl (MVC Boys' Varsity Basketball, 2025-2026; MVC Boys Middle School Basketball, 2022-2025); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pd66afbb989",
+      "name": "Darcy Armstrong",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22065733",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls Varsity Lacrosse (Los Gatos High School, Lacrosse, 2023 - Present)”)."
         }
       ]
     },
@@ -135522,6 +136989,27 @@
       ]
     },
     {
+      "playerId": "pde891a0d39",
+      "name": "Teagan Nguyen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26101112",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls JV Lacrosse (Stevenson School, Lacrosse, 2024 - Present)”)."
+        }
+      ]
+    },
+    {
       "playerId": "pde961e48cf",
       "name": "London Harvey",
       "accounts": [
@@ -137057,7 +138545,23 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2029”)."
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Wilcox High School - Girls Flag Football (Football, 2026 - Present); graduationYear: 2029”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30592045",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Girls Flag Football (Wilcox High School, Football, 2026 - Present)”)."
         }
       ]
     },
@@ -141204,6 +142708,27 @@
       ]
     },
     {
+      "playerId": "pe809ebc22d",
+      "name": "Cassie Ling",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hillsborough/the-nueva-upper-school/cassidy-ling1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. The page names her Cassidy Ling. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Cassidy Ling '28 Recruiting Profile | The Nueva Upper School | Hillsborough, CA | Women's Soccer”)."
+        }
+      ]
+    },
+    {
       "playerId": "pe81b7b8cd4",
       "name": "Kaye Zilinskas",
       "accounts": [
@@ -141737,6 +143262,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (Red Rock Girls East 15 Halsey; Red Rock Volleyball); class of 2029. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 15 Halsey - Walnut Creek). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pe8d3917749",
+      "name": "Sloane Escher",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26101115",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2027; teams: Girls JV Lacrosse (Stevenson School, Lacrosse, 2024 - Present)”)."
         }
       ]
     },
@@ -143250,6 +144796,43 @@
           ],
           "classOf": 2029,
           "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "peb427d70c6",
+      "name": "Ellie Sala",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23851714",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club (Palo Alto) is near the school; page location Palo Alto, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location Palo Alto, CA; teams: SVSA 10G GA (Palo Alto Soccer Club, Soccer, 2024); search record: Palo Alto Soccer Club, Palo Alto”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23852405",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Palo Alto Soccer Club (Palo Alto) is near the school; page location Palo Alto, CA (Hudl's, from her team or account) is in the school's area); class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; location Palo Alto, CA; teams: SVSA 10G GA (Palo Alto Soccer Club, Soccer, 2024); search record: Palo Alto Soccer Club, Palo Alto”).",
+          "primary": true
         }
       ]
     },
@@ -149913,6 +151496,42 @@
       ]
     },
     {
+      "playerId": "pf6e0a19837",
+      "name": "Eve Bengtson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27771782",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2029; teams: Varsity Flag Football (Presentation High School, Football, 2025)”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23421681",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club Almaden FC (San Jose) is near the school; page location San Jose, CA (Hudl's, from her team or account) is in the school's area). Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear None; location San Jose, CA; teams: AFC U17 GA (Almaden FC, Soccer, 2024 - Present); search record: Almaden FC, San Jose”)."
+        }
+      ]
+    },
+    {
       "playerId": "pf6e7009503",
       "name": "Christina Mai",
       "accounts": [
@@ -150206,6 +151825,27 @@
           ],
           "classOf": 2028,
           "note": "On Pacific Grove High School's own girls soccer team on Hudl (PGHS Girls Varsity Soccer, 2024-2026); class of 2028. The roster row has no grade, so the class year is checked only as a high school class this season (owner's decision, 2026-11-25). Found by the 2026-11-25 Hudl team-roster sweep of the rows with no grade; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pf7630aa64a",
+      "name": "Adele Ramirez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23718128",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“graduationYear 2028; teams: Girls' JV Volleyball (Santa Catalina, Volleyball, 2024 - 2025)”)."
         }
       ]
     },
@@ -151321,6 +152961,42 @@
           ],
           "classOf": 2030,
           "note": "SportsRecruits lacrosse profile: class of 2030, Greenbrae, CA; it gives a hometown in the school's own area. Found by the 2026-11-06 address probe and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pf9d1d0143b",
+      "name": "Jyzzellah Sifuentes",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/morgan-hill/live-oak-high-school2/jyzzellah-sifuentes",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jyzzellah Sifuentes '28 Recruiting Profile | Live Oak High School | Morgan Hill, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-track-recruiting/california/morgan-hill/live-oak-high-school2/jyzzellah-sifuentes1",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 NCSA and Hudl pass over the soccer rows (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Jyzzellah Sifuentes '28 Recruiting Profile | Live Oak High School | Morgan Hill, CA | Men's Track”)."
         }
       ]
     },
