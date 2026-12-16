@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 52,
+    "agreements": 53,
     "cifssOnlyScored": 0,
-    "compared": 52,
+    "compared": 53,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "9965ea9947cd013cf35d9a5e98f275994832c2f0cbc1d60497accded5dde6b9f",
+  "commitSummary": "SCVAL +0 finals · BVAL +4 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "00a4681e19083e6fb7437742bdb6792c730301080d5e53c49e475c4b8ab7f6be",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,7 +19,7 @@
       },
       "bval": {
         "backfilled": 1,
-        "finals": 81,
+        "finals": 88,
         "games": 273,
         "leagueGames": 191,
         "teams": 26
@@ -40,21 +40,21 @@
       },
       "pcal": {
         "backfilled": 2,
-        "finals": 88,
+        "finals": 92,
         "games": 238,
         "leagueGames": 124,
         "teams": 27
       },
       "psal": {
         "backfilled": 1,
-        "finals": 25,
+        "finals": 26,
         "games": 115,
         "leagueGames": 76,
         "teams": 14
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 30,
+        "finals": 31,
         "games": 75,
         "leagueGames": 30,
         "teams": 6
@@ -75,27 +75,27 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 26,
+        "finals": 27,
         "games": 61,
         "leagueGames": 21,
         "teams": 6
       }
     },
-    "finals": 294,
+    "finals": 305,
     "games": 1095,
     "leagueGames": 736,
     "mismatches": 13,
-    "pending": 8,
+    "pending": 11,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 34,
+    "agreements": 39,
     "backfilled": 4,
-    "compared": 80,
+    "compared": 78,
     "conflicts": 1,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-16T01:28:40.162Z",
+  "fetchedAt": "2026-12-16T07:08:27.408Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -108,8 +108,8 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 15,
-      "finalsDelta": 0,
+      "countedFinals": 19,
+      "finalsDelta": 4,
       "id": "bval",
       "missingPast": 0,
       "reasons": [],
