@@ -9190,6 +9190,27 @@
       ]
     },
     {
+      "playerId": "p0f5d136516",
+      "name": "Santana Silva",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26954186",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page with no school team and no class year (“Palo Alto Soccer Club - SVSA 12G GA (2025)”; Palo Alto, CA). Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): a girls’ team of her birth year (12G, the class of 2030, Mitty JV’s grade 9) at a Bay Area club, and the one Santana Silva Hudl’s search found in the area. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
+        }
+      ]
+    },
+    {
       "playerId": "p0f65352192",
       "name": "Callie Yulo",
       "accounts": [
@@ -28766,6 +28787,27 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (13 Black; Absolute 11 Black; Absolute Volleyball Club); class of 2031. On Absolute Volleyball Club's league roster (2025-26 Absolute 13 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p2df1e0b200",
+      "name": "Elizabeth Traverso",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://nfhca.sportsrecruits.com/athlete/elizabeth_traverso",
+          "sports": [
+            "field-hockey"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits field hockey page (“Elizabeth Traverso | class 2029 | field hockey | TEAMS: club Norcal Impact - San Jose,CA”) naming no school or hometown. Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): her class, and Norcal Impact, the San Jose club her field hockey tie in clubs.json names. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
         }
       ]
     },
@@ -80255,7 +80297,25 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Sequoia High School - Boys Varsity Football (Football, 2026 - Present); Sequoia High School - Boys JV Basketball (Basketball, 2025 - Present); overview: Sequoia High School, Redwood City, CA, graduationYear 2029”)."
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows that day's roster refresh added (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Sequoia High School - Boys Varsity Football (Football, 2026 - Present); Sequoia High School - Boys JV Basketball (Basketball, 2025 - Present); overview: Sequoia High School, Redwood City, CA, graduationYear 2029”).",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21640649",
+          "sports": [
+            "basketball",
+            "football",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page with no school team and no class year (“Team Esface Basketball - 2029 15U College Prep (Basketball, 2023 - 2025); Menlo Atherton Vikings 14U (Purple) (Football, 2024); Red Rock Volleyball - Red Rock 16-1 Quinn (Volleyball, 2023 - 2024)”; San Carlos, CA). Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): Team Esface’s 2029 team is his class, and Team Esface (Redwood City) and the Menlo-Atherton youth team are Sequoia’s area. His other Hudl page, on Sequoia’s own JV team, is the one shown. Found by the 2026-12-16 sweep of the 2026-12-16 basketball rows and read twice, 2026-12-16."
         }
       ]
     },
@@ -115900,6 +115960,21 @@
           ],
           "classOf": 2029,
           "note": "Hudl page: it shows no team of the school, only a club team of the club she is tied to in clubs.json (the owner’s decision of 2026-12-03 on Hudl pages that name no team of the school); class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: De Anza Force - Force (CA) ECNL G2010/11 (Soccer, 2025); graduationYear: 2029”)."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/julia-braidish/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed PrepSoccer player page (“Player Claimed: This player is currently claimed”): Defender/Forward, class of 2029, which agrees with Mitty’s JV list. Its school link is Los Gatos (“Braidish attends Los Gatos in California”), not Mitty, where her NCSA page and Mitty’s own JV list place her: likely her school before a move, Los Gatos being next to San Jose. Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): the one Julia Braidish on PrepSoccer, her class, and the school beside hers. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”); read twice, 2026-12-16."
         }
       ]
     },
@@ -126456,6 +126531,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“Giuliana Johnson '29 Recruiting Profile | Archbishop Mitty High School | San Jose, CA | Women's Soccer”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/giuliana_johnson",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits soccer page (“Giuliana Johnson | class 2029 | soccer | TEAMS: club De Anza Force”) naming no school or hometown. Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): her class, and De Anza Force, a Cupertino club near Mitty (her NCSA page names Mitty; her tie in clubs.json is MVLA). Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
         }
       ]
     },
@@ -129222,6 +129312,27 @@
           ],
           "classOf": 2030,
           "note": "On Saint Francis High School's own volleyball team on Hudl (Saint Francis High School - Girls JV Volleyball); class of 2030 agrees with the JV list. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "pd43f080a26",
+      "name": "Ruby Geronimo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23616854",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl page with no school team and no class year (“Almaden FC - AFC U17 GA (2024-2026)”; San Jose, CA). Linked as likely hers under the owner’s rule of 2026-12-16 (a page that does not name the school is linked when it is likely the row’s player): Almaden FC is a San Jose club, Mitty’s city, and she is the one Ruby Geronimo Hudl’s search found in the area; a U17 team is older than her grade (10), so she plays up or the team’s name is older than its players. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
         }
       ]
     },

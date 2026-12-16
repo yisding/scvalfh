@@ -40,7 +40,7 @@
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34528,
+    "observations": 34534,
     "players": 17441,
     "review": 123,
     "stintConflicts": 227,
@@ -63062,6 +63062,11 @@
               "jersey": "5",
               "name": "Santana Silva",
               "src": "school-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26954186"
             }
           ],
           "positions": [],
@@ -192007,6 +192012,12 @@
               "jersey": "24",
               "name": "E. Traverso",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://nfhca.sportsrecruits.com/athlete/elizabeth_traverso"
             }
           ],
           "positions": [
@@ -537665,6 +537676,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27702627"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21640649"
             }
           ],
           "positions": [
@@ -779250,6 +779266,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27194572"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/julia-braidish/"
             }
           ],
           "positions": [],
@@ -848533,6 +848555,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/giuliana-johnson2"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/giuliana_johnson"
             }
           ],
           "positions": [],
@@ -867747,6 +867775,11 @@
               "jersey": "14",
               "name": "Ruby Geronimo",
               "src": "school-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23616854"
             }
           ],
           "positions": [],
