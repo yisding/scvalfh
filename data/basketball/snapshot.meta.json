@@ -7,54 +7,54 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "457a047f6e1a45dda33c18c4c40328a1e6406d325d77fcb2fe0bd26c13724793",
+  "contentHash": "d046d2a9d3db77c7c63099110492b6d3d6b4905033dd830ab40bece6ec2c0791",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 71,
+        "finals": 72,
         "games": 182,
         "leagueGames": 86,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 139,
+        "finals": 141,
         "games": 361,
         "leagueGames": 138,
         "teams": 26
       },
       "independents": {
         "backfilled": 0,
-        "finals": 25,
+        "finals": 26,
         "games": 82,
         "leagueGames": 20,
         "teams": 8
       },
       "pal": {
         "backfilled": 0,
-        "finals": 80,
+        "finals": 81,
         "games": 246,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 113,
+        "finals": 119,
         "games": 336,
         "leagueGames": 155,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 95,
+        "finals": 99,
         "games": 291,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 40,
+        "finals": 42,
         "games": 98,
         "leagueGames": 29,
         "teams": 6
@@ -68,34 +68,34 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 51,
-        "games": 137,
-        "leagueGames": 40,
+        "finals": 55,
+        "games": 140,
+        "leagueGames": 41,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 41,
+        "finals": 42,
         "games": 119,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 507,
-    "games": 1695,
-    "leagueGames": 836,
+    "finals": 520,
+    "games": 1698,
+    "leagueGames": 837,
     "mismatches": 6,
-    "pending": 16,
+    "pending": 19,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 60,
+    "agreements": 69,
     "backfilled": 0,
-    "compared": 150,
-    "conflicts": 2,
-    "sbliveOnlyScored": 3
+    "compared": 155,
+    "conflicts": 4,
+    "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-16T02:11:44.212Z",
+  "fetchedAt": "2026-12-16T07:22:31.944Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -593,7 +593,7 @@
     },
     {
       "label": "eastside schedule",
-      "rowCount": 24,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -608,7 +608,7 @@
     },
     {
       "label": "menlo schedule",
-      "rowCount": 31,
+      "rowCount": 32,
       "status": "ok"
     },
     {
@@ -618,7 +618,7 @@
     },
     {
       "label": "priory schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1492,11 +1492,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive eastside games",
-      "rowCount": 10,
-      "status": "ok"
-    },
-    {
       "label": "sblive el-camino-ssf games",
       "rowCount": 24,
       "status": "ok"
@@ -1509,6 +1504,11 @@
     {
       "label": "sblive los-altos games",
       "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "sblive north-monterey-county games",
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -1558,7 +1558,7 @@
     }
   ],
   "today": "2026-12-15",
-  "warnings": 28,
+  "warnings": 30,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
