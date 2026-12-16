@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "beb87e57fe19fab38fdf1525f0ad2e51a41bef45f1910a386e7c60e6dcc8e83e",
+  "contentHash": "fcc42df147344de66603ddbad306d2d3787a8a59f0c3011b423b0c2bdf9b4032",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -40,7 +40,7 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 120,
+        "finals": 121,
         "games": 336,
         "leagueGames": 155,
         "teams": 31
@@ -81,11 +81,11 @@
         "teams": 8
       }
     },
-    "finals": 521,
+    "finals": 522,
     "games": 1698,
     "leagueGames": 837,
     "mismatches": 6,
-    "pending": 18,
+    "pending": 17,
     "teams": 158
   },
   "crossCheck": {
@@ -93,9 +93,9 @@
     "backfilled": 0,
     "compared": 155,
     "conflicts": 4,
-    "sbliveOnlyScored": 5
+    "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-16T14:19:50.564Z",
+  "fetchedAt": "2026-12-16T17:00:44.503Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1538,7 +1538,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1163,
+      "rowCount": 1164,
       "status": "ok"
     },
     {

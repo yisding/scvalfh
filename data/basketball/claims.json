@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T14:19:50.564Z",
+  "fetchedAt": "2026-12-16T17:00:44.503Z",
   "fixtures": [
     {
       "claims": {
@@ -19758,7 +19758,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -30293,11 +30293,11 @@
           "game": {
             "away": {
               "city": "San Francisco",
-              "name": "Wallenberg",
-              "result": "L",
-              "score": 52,
-              "slug": "wallenberg",
-              "teamId": "feef61ab-6a43-442c-8d86-75512d7fadf6"
+              "name": "Marshall",
+              "result": "W",
+              "score": 53,
+              "slug": "marshall-sf",
+              "teamId": "5d645474-afc8-430b-8723-3dad06ef8854"
             },
             "contestId": "9d9be81f-d773-41c9-b21f-b81e3d1ec9c8",
             "contestTypes": {
@@ -30312,11 +30312,11 @@
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
-              "name": "Marshall",
-              "result": "W",
-              "score": 53,
-              "slug": "marshall-sf",
-              "teamId": "5d645474-afc8-430b-8723-3dad06ef8854"
+              "name": "Wallenberg",
+              "result": "L",
+              "score": 52,
+              "slug": "wallenberg",
+              "teamId": "feef61ab-6a43-442c-8d86-75512d7fadf6"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -30327,7 +30327,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T05:02:20",
+              "maxprepsModifiedOn": "2026-12-16T15:24:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -34452,8 +34452,8 @@
             "away": {
               "city": "Salinas",
               "name": "North Salinas",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 64,
               "slug": "north-salinas",
               "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
             },
@@ -34466,13 +34466,13 @@
             "dateKey": "2026-12-14",
             "dateLocal": "2026-12-14T19:00:00",
             "dateUtc": "2026-12-15T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Castroville",
               "name": "North Monterey County",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 66,
               "slug": "north-monterey-county",
               "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
             },
@@ -34485,13 +34485,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T13:51:41",
+              "maxprepsModifiedOn": "2026-12-16T16:45:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7158749?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/north-monterey-county-castroville-vs-north-salinas/12-14-2026/?c=1b30b9e0-a5e6-4140-b442-19b4f5d1289d",
@@ -34551,7 +34551,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T20:04:29",
+              "maxprepsModifiedOn": "2026-12-16T16:47:40",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35096,26 +35096,7 @@
             }
           },
           "ref": "837e98ba-b313-4d87-a320-08bb76c96e91"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "837e98ba-b313-4d87-a320-08bb76c96e91",
-              "published": {
-                "away": null,
-                "home": null
-              },
-              "scoreConflict": {
-                "note": "si.com reports Lincoln 65, Yerba Buena 35; MaxPreps has not published a score, so this game stays unreported. si.com has not marked it final.",
-                "sblive": {
-                  "away": 65,
-                  "home": 35
-                }
-              }
-            },
-            "ref": "contest:837e98ba-b313-4d87-a320-08bb76c96e91"
-          }
-        ]
+        }
       },
       "id": "2026-12-15-lincoln-at-yerba-buena",
       "published": [
@@ -37216,7 +37197,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-16T14:19:50.564Z",
+          "builtAt": "2026-12-16T17:00:44.503Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -39967,7 +39948,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T22:01:53",
+              "maxprepsModifiedOn": "2026-12-16T15:04:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48548,7 +48529,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T08:30:36",
+              "maxprepsModifiedOn": "2026-12-16T15:11:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -77029,7 +77010,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T18:34:13",
+              "maxprepsModifiedOn": "2026-12-16T16:49:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -115500,7 +115481,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },
@@ -116296,8 +116277,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-12",
-            "dateLocal": "2027-02-12T19:45:00",
-            "dateUtc": "2027-02-13T03:45:00Z",
+            "dateLocal": "2027-02-12T19:30:00",
+            "dateUtc": "2027-02-13T03:30:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -116317,7 +116298,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-27T13:58:07",
+              "maxprepsModifiedOn": "2026-12-16T16:16:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
