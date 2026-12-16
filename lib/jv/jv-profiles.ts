@@ -25,6 +25,8 @@ export interface JvProfilesView {
   builtBy: string;
   /** When the JV lists' pages were looked for (data/player-accounts.json jvResearch), else the overlay's date. */
   capturedAt: string;
+  /** A later day some pages were added without a full round, or null. */
+  addedOn: string | null;
   notes: string[];
   season: string;
   /** Only the schools with a JV player who has a profile. */
@@ -42,6 +44,7 @@ function load(): JvProfilesView {
   return {
     builtBy: research?.builtBy ?? 'No JV round of its own: the JV lists show what the varsity rounds found.',
     capturedAt: research?.capturedAt ?? getRosterEnrichment().capturedAt,
+    addedOn: research?.addedOn ?? null,
     notes: research?.notes ?? [],
     season: getRosterSeason(),
     teams,

@@ -9,11 +9,13 @@
   "jvResearch": {
     "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
     "capturedAt": "2026-12-03",
+    "addedOn": "2026-12-15",
     "notes": [
       "The JV players' own recruiting pages, linked by the rule of data/soccer/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. The stale-grade marker is varsity-only: a JV page whose class year disagrees with the JV list is not linked. Recall is partial.",
       "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl).",
       "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
-      "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen)."
+      "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen).",
+      "2026-12-15, a partial search: NCSA's school page for Mitty, whose new JV list was the only one looked at; one page linked (Julia Braidish). No other JV player's page was looked for or read again, so capturedAt stays 2026-12-03 (README, the 2026-12-15 entry)."
     ]
   },
   "accountColumns": [

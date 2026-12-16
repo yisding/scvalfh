@@ -34,6 +34,16 @@ describe('the JV lists\u2019 recruiting pages', () => {
     expect(file.season).toBe(getRosterEnrichment().season);
   });
 
+  it('say in the footnote when a later, partial search added to them, and nothing when none did', () => {
+    const view = buildTeamJvRosterView(entries[0].slug)!;
+    const footnote = (profilesAddedOn: string | null) =>
+      textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: { ...view, profilesAddedOn } })));
+    expect(footnote('Dec 15, 2026')).toContain(
+      `by hand on ${view.profilesCheckedOn} (a later, partial search on Dec 15, 2026 added to them), and recall is partial`,
+    );
+    expect(footnote(null)).toContain(`by hand on ${view.profilesCheckedOn}, and recall is partial`);
+  });
+
   it('show on a player on the JV list the team page shows, never a varsity player', () => {
     for (const e of entries) {
       const roster = getJvRoster(e.slug);
