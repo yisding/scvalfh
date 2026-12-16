@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 72,
+    "agreements": 73,
     "cifssOnlyScored": 0,
-    "compared": 73,
+    "compared": 74,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "fcc42df147344de66603ddbad306d2d3787a8a59f0c3011b423b0c2bdf9b4032",
+  "contentHash": "47b90c249899e1fdbc0ad033e8d573339d0e791a35eec9a88f516533e2a72296",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,7 +20,7 @@
       "bval": {
         "backfilled": 0,
         "finals": 141,
-        "games": 361,
+        "games": 362,
         "leagueGames": 138,
         "teams": 26
       },
@@ -40,7 +40,7 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 121,
+        "finals": 123,
         "games": 336,
         "leagueGames": 155,
         "teams": 31
@@ -48,7 +48,7 @@
       "psal": {
         "backfilled": 0,
         "finals": 99,
-        "games": 291,
+        "games": 292,
         "leagueGames": 104,
         "teams": 23
       },
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 522,
-    "games": 1698,
+    "finals": 524,
+    "games": 1699,
     "leagueGames": 837,
-    "mismatches": 6,
-    "pending": 17,
+    "mismatches": 7,
+    "pending": 15,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 57,
+    "agreements": 55,
     "backfilled": 0,
-    "compared": 155,
-    "conflicts": 4,
+    "compared": 140,
+    "conflicts": 2,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-16T17:00:44.503Z",
+  "fetchedAt": "2026-12-16T22:35:55.600Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -378,7 +378,7 @@
     },
     {
       "label": "santa-teresa schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -433,7 +433,7 @@
     },
     {
       "label": "oak-grove schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -933,7 +933,7 @@
     },
     {
       "label": "pacific-collegiate schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -1078,7 +1078,7 @@
     },
     {
       "label": "pescadero schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -1507,11 +1507,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive north-monterey-county games",
-      "rowCount": 25,
-      "status": "ok"
-    },
-    {
       "label": "sblive prospect games",
       "rowCount": 20,
       "status": "ok"
@@ -1523,7 +1518,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 403,
+      "rowCount": 414,
       "status": "ok"
     },
     {
@@ -1538,7 +1533,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1164,
+      "rowCount": 1165,
       "status": "ok"
     },
     {
@@ -1558,7 +1553,7 @@
     }
   ],
   "today": "2026-12-16",
-  "warnings": 30,
+  "warnings": 28,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
