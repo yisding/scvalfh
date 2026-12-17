@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "a3e38f9fe746df448b13315ee146b4c134ed4c6d70e3ff4be04459b08a461d1a",
+  "contentHash": "d91a59e9fe1d58ea26a2e6e6b95c3ba6136fd874e51af385aa561b432d2cd0eb",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -39,7 +39,7 @@
         "teams": 16
       },
       "pcal": {
-        "backfilled": 3,
+        "backfilled": 2,
         "finals": 93,
         "games": 240,
         "leagueGames": 125,
@@ -47,7 +47,7 @@
       },
       "psal": {
         "backfilled": 1,
-        "finals": 27,
+        "finals": 29,
         "games": 117,
         "leagueGames": 76,
         "teams": 14
@@ -62,13 +62,13 @@
       "scval": {
         "backfilled": 0,
         "finals": 68,
-        "games": 175,
-        "leagueGames": 93,
+        "games": 178,
+        "leagueGames": 96,
         "teams": 15
       },
       "wbal": {
         "backfilled": 2,
-        "finals": 65,
+        "finals": 66,
         "games": 145,
         "leagueGames": 62,
         "teams": 13
@@ -76,26 +76,26 @@
       "wcal": {
         "backfilled": 0,
         "finals": 27,
-        "games": 63,
-        "leagueGames": 21,
+        "games": 65,
+        "leagueGames": 23,
         "teams": 6
       }
     },
-    "finals": 310,
-    "games": 1101,
-    "leagueGames": 738,
-    "mismatches": 15,
-    "pending": 11,
+    "finals": 312,
+    "games": 1106,
+    "leagueGames": 743,
+    "mismatches": 13,
+    "pending": 9,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 29,
-    "backfilled": 5,
+    "agreements": 30,
+    "backfilled": 4,
     "compared": 83,
     "conflicts": 0,
-    "sbliveOnlyScored": 3
+    "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-17T11:52:34.426Z",
+  "fetchedAt": "2026-12-17T19:14:34.901Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -188,12 +188,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 46,
+  "officialFixturesUnmatched": 43,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -258,12 +258,12 @@
     },
     {
       "label": "cupertino schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
       "label": "fremont schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -278,7 +278,7 @@
     },
     {
       "label": "milpitas schedule",
-      "rowCount": 18,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -293,7 +293,7 @@
     },
     {
       "label": "wilcox schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -523,17 +523,17 @@
     },
     {
       "label": "riordan schedule",
-      "rowCount": 13,
-      "status": "ok"
-    },
-    {
-      "label": "sacred-heart-cathedral schedule",
       "rowCount": 14,
       "status": "ok"
     },
     {
+      "label": "sacred-heart-cathedral schedule",
+      "rowCount": 15,
+      "status": "ok"
+    },
+    {
       "label": "saint-francis schedule",
-      "rowCount": 11,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -1382,11 +1382,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive eastside games",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
       "label": "sblive greenfield games",
       "rowCount": 11,
       "status": "ok"
@@ -1423,7 +1418,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 305,
+      "rowCount": 304,
       "status": "ok"
     },
     {
@@ -1458,10 +1453,10 @@
     }
   ],
   "today": "2026-12-17",
-  "warnings": 66,
+  "warnings": 65,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
-    "lastGame": "2027-02-17T18:30:00",
-    "lastLeagueGame": "2027-02-17T18:30:00"
+    "lastGame": "2027-02-17T18:00:00",
+    "lastLeagueGame": "2027-02-17T18:00:00"
   }
 }
