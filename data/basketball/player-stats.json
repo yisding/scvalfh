@@ -2,11 +2,11 @@
   "counts": {
     "errors": 0,
     "goalkeepers": 0,
-    "players": 743,
+    "players": 744,
     "teams": 158,
     "teamsWithStats": 68
   },
-  "fetchedAt": "2026-12-16T22:48:54.713Z",
+  "fetchedAt": "2026-12-17T13:03:04.128Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -24,7 +24,7 @@
   "teams": [
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "bc239f20-79b3-42db-a2f0-0a8ec0ec0821",
       "name": "Gunn",
@@ -45,7 +45,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "738a2432-7acb-4ad6-b041-115ec0f331c2",
       "name": "Homestead",
@@ -66,7 +66,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "23889b2a-a60c-48dc-b7d8-b67318a508ae",
@@ -2063,7 +2063,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
       "name": "Lynbrook",
@@ -2084,7 +2084,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8ff5a211-5896-4289-9596-760a8179c34d",
       "name": "Milpitas",
@@ -2105,7 +2105,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "cc4ab298-42c6-4e86-a2a6-013ae9db665c",
@@ -2817,7 +2817,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
       "name": "Palo Alto",
@@ -2838,7 +2838,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "70230df5-3f54-4158-95bc-769df9d15537",
@@ -3373,7 +3373,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1f75d87e-27ea-47e1-982d-5afeffa84b97",
@@ -4858,7 +4858,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0279f2de-d5ce-484d-b210-2286ded42058",
       "name": "Los Altos",
@@ -4879,7 +4879,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "00571397-b698-4005-9ace-0e83e2ebe78f",
@@ -6814,7 +6814,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
       "name": "Monta Vista",
@@ -6835,7 +6835,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "59f9e33d-6513-40b6-ba7e-0283ebf63a37",
@@ -8698,7 +8698,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
       "name": "Saratoga",
@@ -8719,7 +8719,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee",
       "name": "Wilcox",
@@ -8740,7 +8740,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "b62a4107-a1b6-466d-88f8-c49530534da7",
@@ -9348,7 +9348,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "554a6e7c-06b6-473a-9461-9f155294d249",
       "name": "Evergreen Valley",
@@ -9369,8 +9369,241 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
+        {
+          "contestId": "53c6c574-ba03-4e9b-988d-18ecd5337588",
+          "players": [
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 1
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Marco Cabezas"
+            },
+            {
+              "field": {
+                "assists": 3,
+                "blocks": 0,
+                "defensiveRebounds": 4,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 4,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 4
+              },
+              "goalkeeping": null,
+              "jersey": "2",
+              "name": "Evan Samsalovic"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 1,
+                "defensiveRebounds": 4,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 9,
+                "rebounds": 4,
+                "steals": 1,
+                "threePointAttempts": 6,
+                "threePointsMade": 3,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "11",
+              "name": "Kaden Ma"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 2,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Kevin Cross"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 14,
+                "fieldGoalsMade": 9,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 22,
+                "rebounds": 0,
+                "steals": 1,
+                "threePointAttempts": 7,
+                "threePointsMade": 4,
+                "turnovers": 4
+              },
+              "goalkeeping": null,
+              "jersey": "22",
+              "name": "Eli Basilio"
+            },
+            {
+              "field": {
+                "assists": 3,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "points": 0,
+                "rebounds": 3,
+                "steals": 0,
+                "threePointAttempts": 2,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "10",
+              "name": "Ian Lee"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 2,
+                "personalFouls": 0,
+                "points": 4,
+                "rebounds": 4,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "0",
+              "name": "Sahr Joe"
+            },
+            {
+              "field": {
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "points": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0
+              },
+              "goalkeeping": null,
+              "jersey": "32",
+              "name": "William Ryken"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 11,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 6,
+                "freeThrowsMade": 4,
+                "offensiveRebounds": 0,
+                "personalFouls": 4,
+                "points": 12,
+                "rebounds": 0,
+                "steals": 0,
+                "threePointAttempts": 5,
+                "threePointsMade": 0,
+                "turnovers": 4
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Deniz Dikici"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 0,
+                "points": 0,
+                "rebounds": 0,
+                "steals": 1,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "20",
+              "name": "Loris Ulrych"
+            }
+          ],
+          "rowKey": "6ece02d2",
+          "tracked": {
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": []
+        },
         {
           "contestId": "54ddbd82-df38-472a-97c1-3ecd4eb552f5",
           "players": [
@@ -10702,7 +10935,7 @@
           "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-15T16:26:09",
+      "lastUpdated": "2026-12-16T20:12:07",
       "maxprepsTeamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
       "name": "Leigh",
       "players": [
@@ -10713,21 +10946,21 @@
           "field": {
             "assists": 8,
             "blocks": 1,
-            "defensiveRebounds": 5,
-            "fieldGoalAttempts": 21,
+            "defensiveRebounds": 6,
+            "fieldGoalAttempts": 23,
             "fieldGoalsMade": 6,
             "freeThrowAttempts": 2,
             "freeThrowsMade": 1,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 3,
             "personalFouls": 9,
             "points": 21,
-            "rebounds": 8,
+            "rebounds": 9,
             "steals": 5,
-            "threePointAttempts": 15,
+            "threePointAttempts": 16,
             "threePointsMade": 3,
-            "turnovers": 6
+            "turnovers": 7
           },
           "fullName": "Marco Cabezas",
           "goalkeeping": null,
@@ -10747,13 +10980,13 @@
             "fieldGoalsMade": 4,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": 2,
             "personalFouls": 1,
             "points": 9,
             "rebounds": 5,
-            "steals": 2,
+            "steals": 3,
             "threePointAttempts": 5,
             "threePointsMade": 1,
             "turnovers": 1
@@ -10769,23 +11002,23 @@
           "careerId": "ahpajrtfmtp44",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/evan-samsalovic/?careerid=ahpajrtfmtp44",
           "field": {
-            "assists": 6,
+            "assists": 9,
             "blocks": 3,
-            "defensiveRebounds": 11,
-            "fieldGoalAttempts": 21,
+            "defensiveRebounds": 15,
+            "fieldGoalAttempts": 22,
             "fieldGoalsMade": 11,
-            "freeThrowAttempts": 10,
+            "freeThrowAttempts": 12,
             "freeThrowsMade": 4,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 3,
-            "personalFouls": 10,
+            "personalFouls": 11,
             "points": 33,
-            "rebounds": 14,
+            "rebounds": 18,
             "steals": 3,
-            "threePointAttempts": 10,
+            "threePointAttempts": 11,
             "threePointsMade": 5,
-            "turnovers": 8
+            "turnovers": 12
           },
           "fullName": "Evan Samsalovic",
           "goalkeeping": null,
@@ -10799,21 +11032,21 @@
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/kaden-ma/?careerid=mg1tae41j1uff",
           "field": {
             "assists": 2,
-            "blocks": 3,
-            "defensiveRebounds": 8,
-            "fieldGoalAttempts": 19,
-            "fieldGoalsMade": 7,
+            "blocks": 4,
+            "defensiveRebounds": 12,
+            "fieldGoalAttempts": 25,
+            "fieldGoalsMade": 10,
             "freeThrowAttempts": 11,
             "freeThrowsMade": 8,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 9,
             "personalFouls": 5,
-            "points": 31,
-            "rebounds": 17,
-            "steals": 4,
-            "threePointAttempts": 9,
-            "threePointsMade": 3,
+            "points": 40,
+            "rebounds": 21,
+            "steals": 5,
+            "threePointAttempts": 15,
+            "threePointsMade": 6,
             "turnovers": 4
           },
           "fullName": "Kaden Ma",
@@ -10834,7 +11067,7 @@
             "fieldGoalsMade": 2,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "minutes": null,
             "offensiveRebounds": 0,
             "personalFouls": 0,
@@ -10856,18 +11089,18 @@
           "careerId": "948il8jkn5qg0",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/kevin-cross/?careerid=948il8jkn5qg0",
           "field": {
-            "assists": 2,
+            "assists": 3,
             "blocks": 2,
             "defensiveRebounds": 11,
-            "fieldGoalAttempts": 14,
-            "fieldGoalsMade": 5,
+            "fieldGoalAttempts": 16,
+            "fieldGoalsMade": 6,
             "freeThrowAttempts": 2,
             "freeThrowsMade": 1,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 4,
             "personalFouls": 2,
-            "points": 17,
+            "points": 19,
             "rebounds": 15,
             "steals": 2,
             "threePointAttempts": 1,
@@ -10885,23 +11118,23 @@
           "careerId": "6isqscu0vkq88",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/eli-basilio/?careerid=6isqscu0vkq88",
           "field": {
-            "assists": 19,
+            "assists": 21,
             "blocks": 1,
             "defensiveRebounds": 6,
-            "fieldGoalAttempts": 38,
-            "fieldGoalsMade": 16,
+            "fieldGoalAttempts": 52,
+            "fieldGoalsMade": 25,
             "freeThrowAttempts": 8,
             "freeThrowsMade": 7,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 1,
             "personalFouls": 9,
-            "points": 54,
+            "points": 76,
             "rebounds": 7,
-            "steals": 9,
-            "threePointAttempts": 21,
-            "threePointsMade": 7,
-            "turnovers": 8
+            "steals": 10,
+            "threePointAttempts": 28,
+            "threePointsMade": 11,
+            "turnovers": 12
           },
           "fullName": "Eli Basilio",
           "goalkeeping": null,
@@ -10914,23 +11147,23 @@
           "careerId": "8lhkagnfjg2vf",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/ian-lee/?careerid=8lhkagnfjg2vf",
           "field": {
-            "assists": 8,
+            "assists": 11,
             "blocks": 0,
-            "defensiveRebounds": 7,
-            "fieldGoalAttempts": 21,
+            "defensiveRebounds": 9,
+            "fieldGoalAttempts": 24,
             "fieldGoalsMade": 11,
             "freeThrowAttempts": 1,
             "freeThrowsMade": 1,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
-            "offensiveRebounds": 1,
-            "personalFouls": 2,
+            "offensiveRebounds": 2,
+            "personalFouls": 3,
             "points": 40,
-            "rebounds": 8,
+            "rebounds": 11,
             "steals": 8,
-            "threePointAttempts": 6,
+            "threePointAttempts": 8,
             "threePointsMade": 3,
-            "turnovers": 6
+            "turnovers": 8
           },
           "fullName": "Ian Lee",
           "goalkeeping": null,
@@ -10943,21 +11176,21 @@
           "careerId": "frq3seilg9oo8",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/sahr-joe/?careerid=frq3seilg9oo8",
           "field": {
-            "assists": 7,
+            "assists": 8,
             "blocks": 1,
-            "defensiveRebounds": 4,
-            "fieldGoalAttempts": 18,
-            "fieldGoalsMade": 9,
+            "defensiveRebounds": 6,
+            "fieldGoalAttempts": 21,
+            "fieldGoalsMade": 11,
             "freeThrowAttempts": 4,
             "freeThrowsMade": 3,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
-            "offensiveRebounds": 4,
+            "offensiveRebounds": 6,
             "personalFouls": 7,
-            "points": 26,
-            "rebounds": 8,
+            "points": 30,
+            "rebounds": 12,
             "steals": 5,
-            "threePointAttempts": 8,
+            "threePointAttempts": 9,
             "threePointsMade": 3,
             "turnovers": 5
           },
@@ -10975,11 +11208,11 @@
             "assists": 1,
             "blocks": 1,
             "defensiveRebounds": 7,
-            "fieldGoalAttempts": 11,
+            "fieldGoalAttempts": 13,
             "fieldGoalsMade": 4,
             "freeThrowAttempts": 4,
             "freeThrowsMade": 4,
-            "gamesPlayed": 6,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 5,
             "personalFouls": 8,
@@ -11001,23 +11234,23 @@
           "careerId": "10d7qpaoh9m66",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/deniz-dikici/?careerid=10d7qpaoh9m66",
           "field": {
-            "assists": 4,
+            "assists": 5,
             "blocks": 2,
             "defensiveRebounds": 27,
-            "fieldGoalAttempts": 66,
-            "fieldGoalsMade": 24,
-            "freeThrowAttempts": 16,
-            "freeThrowsMade": 12,
-            "gamesPlayed": 6,
+            "fieldGoalAttempts": 77,
+            "fieldGoalsMade": 28,
+            "freeThrowAttempts": 22,
+            "freeThrowsMade": 16,
+            "gamesPlayed": 7,
             "minutes": null,
             "offensiveRebounds": 4,
-            "personalFouls": 12,
-            "points": 92,
+            "personalFouls": 16,
+            "points": 104,
             "rebounds": 31,
             "steals": 1,
-            "threePointAttempts": 24,
+            "threePointAttempts": 29,
             "threePointsMade": 9,
-            "turnovers": 21
+            "turnovers": 25
           },
           "fullName": "Deniz Dikici",
           "goalkeeping": null,
@@ -11061,22 +11294,22 @@
       "teamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
       "totals": {
         "field": {
-          "assists": 57,
-          "blocks": 16,
-          "defensiveRebounds": 90,
-          "fieldGoalAttempts": 245,
-          "fieldGoalsMade": 99,
-          "freeThrowAttempts": 58,
-          "freeThrowsMade": 41,
-          "gamesPlayed": 6,
-          "offensiveRebounds": 36,
-          "personalFouls": 65,
-          "points": 342,
-          "rebounds": 126,
-          "steals": 41,
-          "threePointAttempts": 106,
-          "threePointsMade": 37,
-          "turnovers": 65
+          "assists": 68,
+          "blocks": 17,
+          "defensiveRebounds": 103,
+          "fieldGoalAttempts": 289,
+          "fieldGoalsMade": 118,
+          "freeThrowAttempts": 66,
+          "freeThrowsMade": 45,
+          "gamesPlayed": 7,
+          "offensiveRebounds": 39,
+          "personalFouls": 71,
+          "points": 391,
+          "rebounds": 142,
+          "steals": 44,
+          "threePointAttempts": 129,
+          "threePointsMade": 44,
+          "turnovers": 80
         },
         "goalkeeping": {}
       },
@@ -11105,7 +11338,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "dd1fc5bd-c075-4fe3-86dc-70112b7e6217",
       "name": "Pioneer",
@@ -11126,7 +11359,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fa386930-cf18-4a7d-8b90-1dbddfd399da",
       "name": "Santa Teresa",
@@ -11147,7 +11380,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
       "name": "Westmont",
@@ -11168,7 +11401,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "07955867-db6d-44f7-8966-4b58a1f9fb45",
@@ -11873,7 +12106,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "27328c93-e4d5-4d6d-982c-aacd25ca46bc",
@@ -12806,7 +13039,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6",
       "name": "Independence",
@@ -12827,7 +13060,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "00486712-aace-4c3c-b16a-50397c431948",
@@ -14865,7 +15098,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "151d2d20-3cb2-432b-9914-439baea3a63b",
@@ -16603,7 +16836,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "30d65e43-1478-45b5-90de-fd69689344f8",
       "name": "Silver Creek",
@@ -16624,7 +16857,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
       "name": "Ann Sobrato",
@@ -16645,7 +16878,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
       "name": "Gilroy",
@@ -16666,7 +16899,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "23723b27-4092-4f9b-8f32-892896c67a84",
       "name": "Lincoln",
@@ -16687,7 +16920,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "4763ac5f-78ea-4af0-beca-4a26bd17f7ad",
@@ -17282,7 +17515,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1827dc2d-4cfe-46a7-a562-6fd0451b715c",
@@ -17391,6 +17624,57 @@
             }
           ],
           "rowKey": "46d832f9",
+          "tracked": {
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "threePointsMade",
+              "freeThrowsMade",
+              "freeThrowAttempts"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": []
+        },
+        {
+          "contestId": "e5b7082c-d727-4868-884a-b90c22c7149a",
+          "players": [
+            {
+              "field": {
+                "fieldGoalsMade": 2,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "points": 5
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Andres Barajas"
+            },
+            {
+              "field": {
+                "fieldGoalsMade": 8,
+                "freeThrowAttempts": 6,
+                "freeThrowsMade": 4,
+                "points": 24,
+                "threePointsMade": 4
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Mikah Tillmon"
+            },
+            {
+              "field": {
+                "fieldGoalsMade": 6,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 2,
+                "points": 14
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Mesihas Julian-Tillmon"
+            }
+          ],
+          "rowKey": "fd82a4fa",
           "tracked": {
             "field": [
               "points",
@@ -17550,7 +17834,7 @@
           "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-11T22:08:05",
+      "lastUpdated": "2026-12-16T21:56:11",
       "maxprepsTeamId": "e1adcbbb-7b19-4e93-976e-5b963ed5f866",
       "name": "Overfelt",
       "players": [
@@ -17563,14 +17847,14 @@
             "blocks": null,
             "defensiveRebounds": null,
             "fieldGoalAttempts": null,
-            "fieldGoalsMade": 15,
-            "freeThrowAttempts": 17,
-            "freeThrowsMade": 20,
-            "gamesPlayed": 4,
+            "fieldGoalsMade": 17,
+            "freeThrowAttempts": 19,
+            "freeThrowsMade": 21,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 55,
+            "points": 60,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -17592,18 +17876,18 @@
             "blocks": null,
             "defensiveRebounds": null,
             "fieldGoalAttempts": null,
-            "fieldGoalsMade": 22,
-            "freeThrowAttempts": 11,
-            "freeThrowsMade": 10,
-            "gamesPlayed": 4,
+            "fieldGoalsMade": 30,
+            "freeThrowAttempts": 17,
+            "freeThrowsMade": 14,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 59,
+            "points": 83,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
-            "threePointsMade": 5,
+            "threePointsMade": 9,
             "turnovers": null
           },
           "fullName": "Mikah Tillmon",
@@ -17679,14 +17963,14 @@
             "blocks": null,
             "defensiveRebounds": null,
             "fieldGoalAttempts": null,
-            "fieldGoalsMade": 33,
-            "freeThrowAttempts": 6,
-            "freeThrowsMade": 6,
-            "gamesPlayed": 4,
+            "fieldGoalsMade": 39,
+            "freeThrowAttempts": 8,
+            "freeThrowsMade": 8,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 86,
+            "points": 100,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -17735,12 +18019,12 @@
       "teamId": "e1adcbbb-7b19-4e93-976e-5b963ed5f866",
       "totals": {
         "field": {
-          "fieldGoalsMade": 90,
-          "freeThrowAttempts": 39,
-          "freeThrowsMade": 38,
-          "gamesPlayed": 6,
-          "points": 255,
-          "threePointsMade": 37
+          "fieldGoalsMade": 106,
+          "freeThrowAttempts": 49,
+          "freeThrowsMade": 45,
+          "gamesPlayed": 8,
+          "points": 298,
+          "threePointsMade": 41
         },
         "goalkeeping": {}
       },
@@ -17759,7 +18043,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "00571397-b698-4005-9ace-0e83e2ebe78f",
@@ -18756,7 +19040,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f",
       "name": "Prospect",
@@ -18777,7 +19061,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1827dc2d-4cfe-46a7-a562-6fd0451b715c",
@@ -20248,7 +20532,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8c56113f-9229-43a2-a56e-4f8443494857",
       "name": "Del Mar",
@@ -20269,7 +20553,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aa94942a-3659-42ea-8c1a-463de8693f1f",
       "name": "Gunderson",
@@ -20290,7 +20574,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0fce34f-ad2a-43af-9d22-3672ae34f237",
       "name": "James Lick",
@@ -20311,7 +20595,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "e6c54b41-b14e-4d49-b6f8-6658981527d3",
@@ -20480,7 +20764,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "7152b514-2886-4654-9b68-eb1a2443ff71",
@@ -20579,9 +20863,62 @@
             "goalkeeping": []
           },
           "warnings": []
+        },
+        {
+          "contestId": "e5b7082c-d727-4868-884a-b90c22c7149a",
+          "players": [
+            {
+              "field": {
+                "points": 8
+              },
+              "goalkeeping": null,
+              "jersey": "2",
+              "name": "Kristoff M"
+            },
+            {
+              "field": {
+                "points": 6
+              },
+              "goalkeeping": null,
+              "jersey": "0",
+              "name": "Oscar G"
+            },
+            {
+              "field": {
+                "points": 12
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Kyle N"
+            },
+            {
+              "field": {
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "13",
+              "name": "Ishmeet S"
+            },
+            {
+              "field": {
+                "points": 22
+              },
+              "goalkeeping": null,
+              "jersey": "12",
+              "name": "Santiago P"
+            }
+          ],
+          "rowKey": "581b0980",
+          "tracked": {
+            "field": [
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-12T18:30:06",
+      "lastUpdated": "2026-12-16T22:30:07",
       "maxprepsTeamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62",
       "name": "San Jose",
       "players": [
@@ -20597,11 +20934,11 @@
             "fieldGoalsMade": null,
             "freeThrowAttempts": null,
             "freeThrowsMade": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 32,
+            "points": 40,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -20626,11 +20963,11 @@
             "fieldGoalsMade": null,
             "freeThrowAttempts": null,
             "freeThrowsMade": null,
-            "gamesPlayed": 1,
+            "gamesPlayed": 2,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 2,
+            "points": 8,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -20684,11 +21021,11 @@
             "fieldGoalsMade": null,
             "freeThrowAttempts": null,
             "freeThrowsMade": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 30,
+            "points": 42,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -20731,6 +21068,35 @@
           "shortName": "F. C"
         },
         {
+          "athleteId": "b809c5f0-4d7c-4a56-9bda-49d3b86d850a",
+          "careerId": "p8qri264abgi2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/san-jose-bulldogs/athletes/angelo-b/?careerid=p8qri264abgi2",
+          "field": {
+            "assists": null,
+            "blocks": null,
+            "defensiveRebounds": null,
+            "fieldGoalAttempts": null,
+            "fieldGoalsMade": null,
+            "freeThrowAttempts": null,
+            "freeThrowsMade": null,
+            "gamesPlayed": 1,
+            "minutes": null,
+            "offensiveRebounds": null,
+            "personalFouls": null,
+            "points": 2,
+            "rebounds": null,
+            "steals": null,
+            "threePointAttempts": null,
+            "threePointsMade": null,
+            "turnovers": null
+          },
+          "fullName": "Ishmeet S",
+          "goalkeeping": null,
+          "jersey": "13",
+          "onRoster": true,
+          "shortName": "A. B"
+        },
+        {
           "athleteId": "cf5080b9-f031-4d1e-bafc-61a0d1dd7ebd",
           "careerId": "sbp11itsb5pbb",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/san-jose-bulldogs/athletes/santiago-p/?careerid=sbp11itsb5pbb",
@@ -20742,11 +21108,11 @@
             "fieldGoalsMade": null,
             "freeThrowAttempts": null,
             "freeThrowsMade": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": null,
             "personalFouls": null,
-            "points": 97,
+            "points": 119,
             "rebounds": null,
             "steals": null,
             "threePointAttempts": null,
@@ -20795,8 +21161,8 @@
       "teamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62",
       "totals": {
         "field": {
-          "gamesPlayed": 8,
-          "points": 127
+          "gamesPlayed": 9,
+          "points": 177
         },
         "goalkeeping": {}
       },
@@ -20808,12 +21174,12 @@
         "goalkeeping": []
       },
       "warnings": [
-        "player points: players add up to 193, above MaxPreps' team total of 127; both as published"
+        "player points: players add up to 243, above MaxPreps' team total of 177; both as published"
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "63788746-c9f5-4b24-964a-32c083a653a2",
@@ -21525,7 +21891,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
       "name": "Archbishop Mitty",
@@ -21546,7 +21912,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
       "name": "Archbishop Riordan",
@@ -21567,7 +21933,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
       "name": "Bellarmine College Prep",
@@ -21588,7 +21954,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "16e16363-66d8-45af-b777-7820b3256850",
       "name": "Junípero Serra",
@@ -21609,7 +21975,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "5ffd842a-568c-4c18-ba81-4da4443fdeea",
@@ -22487,7 +22853,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "28bf2b77-d063-409d-b59b-fe935535a66f",
@@ -24380,7 +24746,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
       "name": "St. Ignatius",
@@ -24401,7 +24767,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8a8c04d2-5606-44cf-9993-34db55474240",
       "name": "Valley Christian",
@@ -24422,7 +24788,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939",
       "name": "Crystal Springs Uplands",
@@ -24443,7 +24809,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aabdd1c5-8378-485d-91d3-75827048bf70",
       "name": "Eastside College Prep",
@@ -24464,7 +24830,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0712bbeb-ed36-45fb-a5de-ef471116be86",
@@ -25953,7 +26319,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "4e37e5f4-4374-470d-abd4-6d3fab95b019",
@@ -26202,7 +26568,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-03T10:07:16",
+      "lastUpdated": "2026-12-16T20:27:12",
       "maxprepsTeamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
       "name": "The King’s Academy",
       "players": [
@@ -26242,7 +26608,7 @@
           "field": {
             "assists": 2,
             "blocks": 1,
-            "defensiveRebounds": 6,
+            "defensiveRebounds": 8,
             "fieldGoalAttempts": 19,
             "fieldGoalsMade": 8,
             "freeThrowAttempts": 2,
@@ -26252,7 +26618,7 @@
             "offensiveRebounds": 0,
             "personalFouls": 0,
             "points": 18,
-            "rebounds": 6,
+            "rebounds": 8,
             "steals": 0,
             "threePointAttempts": 6,
             "threePointsMade": 1,
@@ -26269,7 +26635,7 @@
           "careerId": "nthq29fp69166",
           "careerUrl": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/trey-sherman/?careerid=nthq29fp69166",
           "field": {
-            "assists": 4,
+            "assists": 5,
             "blocks": 0,
             "defensiveRebounds": 7,
             "fieldGoalAttempts": 2,
@@ -26298,7 +26664,7 @@
           "careerId": "bvo8n1vvs6sj3",
           "careerUrl": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/micah-huang/?careerid=bvo8n1vvs6sj3",
           "field": {
-            "assists": 1,
+            "assists": 3,
             "blocks": 0,
             "defensiveRebounds": 6,
             "fieldGoalAttempts": 9,
@@ -26385,7 +26751,7 @@
           "careerId": "ebgjca7urd333",
           "careerUrl": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/derek-myung/?careerid=ebgjca7urd333",
           "field": {
-            "assists": 3,
+            "assists": 4,
             "blocks": 0,
             "defensiveRebounds": 2,
             "fieldGoalAttempts": 8,
@@ -26414,7 +26780,7 @@
           "careerId": "u932em59n2f55",
           "careerUrl": "https://www.maxpreps.com/ca/sunnyvale/kings-academy-knights/athletes/dylan-salinas/?careerid=u932em59n2f55",
           "field": {
-            "assists": 2,
+            "assists": 3,
             "blocks": 0,
             "defensiveRebounds": 1,
             "fieldGoalAttempts": 8,
@@ -26510,7 +26876,7 @@
           "fieldGoalsMade": 31,
           "freeThrowAttempts": 7,
           "freeThrowsMade": 1,
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "offensiveRebounds": 13,
           "personalFouls": 21,
           "points": 77,
@@ -26547,7 +26913,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1844c022-7e52-47d5-abf7-dc421eb827e0",
@@ -28950,7 +29316,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "3fc5b6df-558f-4592-92d9-86711259a6a6",
@@ -30661,7 +31027,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "19b68497-d436-4dca-a305-add5dd1026cb",
@@ -33460,7 +33826,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1f7c8093-617f-4a04-8bae-15c3647ada67",
@@ -34068,7 +34434,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9",
       "name": "Aragon",
@@ -34089,7 +34455,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "42d8645f-fbb6-4be3-8e8f-c1e1586840c5",
@@ -36193,7 +36559,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb",
       "name": "Carlmont",
@@ -36214,7 +36580,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
       "name": "Half Moon Bay",
@@ -36235,7 +36601,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6",
       "name": "Hillsdale",
@@ -36256,7 +36622,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
       "name": "Menlo-Atherton",
@@ -36277,7 +36643,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1",
       "name": "Sequoia",
@@ -36298,7 +36664,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a35649f4-23d3-4986-bf27-8b517521d021",
       "name": "Woodside",
@@ -36319,7 +36685,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0ac01de9-ba00-4fcf-8492-1864cb6fa6d1",
@@ -38030,7 +38396,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189",
       "name": "El Camino",
@@ -38051,7 +38417,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a",
       "name": "Jefferson",
@@ -38072,7 +38438,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "34c29eed-ed0c-4ca4-bd39-dc2b42f2c4d6",
@@ -39437,7 +39803,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1057e178-015b-4b6a-9218-e19ba270afbe",
@@ -40771,7 +41137,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3",
       "name": "South San Francisco",
@@ -40792,7 +41158,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34",
       "name": "Terra Nova",
@@ -40813,7 +41179,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "437e1ae9-bf87-4c46-b06f-84f9803ce670",
@@ -42559,7 +42925,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "01565713-341b-4b88-9057-e30616de7924",
@@ -44084,7 +44450,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
       "name": "Harbor",
@@ -44105,7 +44471,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0b4a30e7-158c-4662-9402-4879b4d5607d",
@@ -44946,7 +45312,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "8cde47bc-c5ed-483e-beac-b003ea985127",
@@ -45450,7 +45816,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0e04a26b-ecd2-458e-9166-698199f0d883",
@@ -45829,7 +46195,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "07955867-db6d-44f7-8966-4b58a1f9fb45",
@@ -47525,7 +47891,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "91994f1e-57af-4fda-9fe0-45c923078af6",
       "name": "Carmel",
@@ -47546,7 +47912,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0e04a26b-ecd2-458e-9166-698199f0d883",
@@ -49023,7 +49389,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
       "name": "Monterey",
@@ -49044,7 +49410,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "24e9c9a3-0568-4ab4-977f-4467f9ef4ae8",
@@ -50798,7 +51164,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
       "name": "Palma",
@@ -50819,7 +51185,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4",
       "name": "Salinas",
@@ -50840,7 +51206,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "62faebc0-582b-469f-a3b7-8473c55b124a",
@@ -52873,7 +53239,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "4a619c01-752c-4abd-9b02-753159e91c95",
@@ -55668,7 +56034,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a474e593-af4b-4140-92d5-ec9221920834",
       "name": "Marina",
@@ -55689,7 +56055,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "164cd9e8-eb09-41f3-8a90-7cb42d11253d",
@@ -57521,7 +57887,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34",
       "name": "North Salinas",
@@ -57542,7 +57908,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "df328832-de09-4e7a-b24a-aff523ff6aa5",
       "name": "Rancho San Juan",
@@ -57563,7 +57929,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "24e9c9a3-0568-4ab4-977f-4467f9ef4ae8",
@@ -58382,7 +58748,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0e7ecbdf-b39b-45b9-97cb-c888c5e6df18",
@@ -59676,7 +60042,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "c7b0a3c5-a352-4881-8c2a-444d46daf7b4",
@@ -60271,7 +60637,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "783e6de8-bd47-447c-9a87-3923e84f99e0",
       "name": "Everett Alvarez",
@@ -60292,7 +60658,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2",
       "name": "Gonzales",
@@ -60313,7 +60679,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0bb5dbd8-6792-415b-8118-196ee0132b56",
       "name": "Greenfield",
@@ -60334,7 +60700,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8",
       "name": "King City",
@@ -60355,7 +60721,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "03d12475-a2f6-44c3-9332-0f682de3a31f",
       "name": "North Monterey County",
@@ -60376,7 +60742,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d",
       "name": "Pajaro Valley",
@@ -60397,7 +60763,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "3e2b9f7a-d7dc-4045-9ebf-e026b48fea1e",
@@ -61038,6 +61404,187 @@
           "warnings": []
         },
         {
+          "contestId": "b5267973-0fd6-433b-9dfb-18e3ca522e24",
+          "players": [
+            {
+              "field": {
+                "blocks": 2,
+                "defensiveRebounds": 6,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 3,
+                "offensiveRebounds": 3,
+                "personalFouls": 3,
+                "points": 6,
+                "rebounds": 9,
+                "steals": 1,
+                "turnovers": 3
+              },
+              "goalkeeping": null,
+              "jersey": "23",
+              "name": "Caine Villanueva"
+            },
+            {
+              "field": {
+                "fieldGoalAttempts": 3,
+                "fieldGoalsMade": 2,
+                "points": 5,
+                "threePointAttempts": 2,
+                "threePointsMade": 1
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Christopher Mattei"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "points": 0,
+                "rebounds": 1,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Brayan Zavaleta-Aguilar"
+            },
+            {
+              "field": {
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 6,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "personalFouls": 1,
+                "points": 4,
+                "rebounds": 1,
+                "threePointAttempts": 5,
+                "threePointsMade": 1,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Bryan Arizmendi"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 1,
+                "offensiveRebounds": 2,
+                "points": 2,
+                "rebounds": 3,
+                "turnovers": 1
+              },
+              "goalkeeping": null,
+              "jersey": "22",
+              "name": "Jakarire Joseph"
+            },
+            {
+              "field": {
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "points": 0
+              },
+              "goalkeeping": null,
+              "jersey": "10",
+              "name": "Christian Ombeni"
+            },
+            {
+              "field": {
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "points": 0,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "13",
+              "name": "Noe Espinola-Lopez"
+            },
+            {
+              "field": {
+                "assists": 3,
+                "defensiveRebounds": 6,
+                "fieldGoalAttempts": 11,
+                "fieldGoalsMade": 4,
+                "freeThrowAttempts": 3,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 3,
+                "personalFouls": 2,
+                "points": 10,
+                "rebounds": 9,
+                "steals": 2,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "14",
+              "name": "Donovan Roth"
+            },
+            {
+              "field": {
+                "defensiveRebounds": 4,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "points": 3,
+                "rebounds": 4,
+                "threePointAttempts": 1,
+                "threePointsMade": 1,
+                "turnovers": 3
+              },
+              "goalkeeping": null,
+              "jersey": "12",
+              "name": "Anthony Espinola-Lopez"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "defensiveRebounds": 1,
+                "rebounds": 1
+              },
+              "goalkeeping": null,
+              "jersey": "2",
+              "name": "Emmanuel Basaldu"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "blocks": 2,
+                "defensiveRebounds": 1,
+                "offensiveRebounds": 1,
+                "rebounds": 2,
+                "turnovers": 3
+              },
+              "goalkeeping": null,
+              "jersey": "11",
+              "name": "Ben McColluch"
+            }
+          ],
+          "rowKey": "0d16460e",
+          "tracked": {
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": []
+        },
+        {
           "contestId": "fd47a9f4-d5c9-4f5f-8f5f-77c67ee5bda3",
           "players": [
             {
@@ -61240,7 +61787,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-14T21:10:14",
+      "lastUpdated": "2026-12-16T22:35:08",
       "maxprepsTeamId": "c8520624-627b-4936-a892-fdc7ccdefea7",
       "name": "Seaside",
       "players": [
@@ -61249,23 +61796,23 @@
           "careerId": "vgsqbdinuahk4",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/caine-villanueva/?careerid=vgsqbdinuahk4",
           "field": {
-            "assists": 1,
-            "blocks": 3,
-            "defensiveRebounds": 20,
-            "fieldGoalAttempts": 15,
-            "fieldGoalsMade": 8,
+            "assists": 3,
+            "blocks": 5,
+            "defensiveRebounds": 26,
+            "fieldGoalAttempts": 21,
+            "fieldGoalsMade": 11,
             "freeThrowAttempts": 2,
             "freeThrowsMade": 1,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "minutes": null,
-            "offensiveRebounds": 15,
-            "personalFouls": 6,
-            "points": 17,
-            "rebounds": 35,
-            "steals": 3,
+            "offensiveRebounds": 18,
+            "personalFouls": 9,
+            "points": 23,
+            "rebounds": 44,
+            "steals": 4,
             "threePointAttempts": 0,
             "threePointsMade": 0,
-            "turnovers": 5
+            "turnovers": 8
           },
           "fullName": "Caine Villanueva",
           "goalkeeping": null,
@@ -61281,19 +61828,19 @@
             "assists": 2,
             "blocks": 1,
             "defensiveRebounds": 1,
-            "fieldGoalAttempts": 19,
-            "fieldGoalsMade": 5,
+            "fieldGoalAttempts": 22,
+            "fieldGoalsMade": 7,
             "freeThrowAttempts": 4,
             "freeThrowsMade": 3,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": 3,
             "personalFouls": 7,
-            "points": 16,
+            "points": 21,
             "rebounds": 4,
             "steals": 1,
-            "threePointAttempts": 12,
-            "threePointsMade": 3,
+            "threePointAttempts": 14,
+            "threePointsMade": 4,
             "turnovers": 17
           },
           "fullName": "Christopher Mattei",
@@ -61314,7 +61861,7 @@
             "fieldGoalsMade": 5,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": 3,
             "personalFouls": 1,
@@ -61336,19 +61883,19 @@
           "careerId": "tkp74rdvh9edd",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/emmanuel-basaldu/?careerid=tkp74rdvh9edd",
           "field": {
-            "assists": 0,
+            "assists": 2,
             "blocks": 0,
-            "defensiveRebounds": 1,
+            "defensiveRebounds": 2,
             "fieldGoalAttempts": 5,
             "fieldGoalsMade": 3,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": 2,
             "personalFouls": 3,
             "points": 8,
-            "rebounds": 3,
+            "rebounds": 4,
             "steals": 2,
             "threePointAttempts": 3,
             "threePointsMade": 2,
@@ -61365,23 +61912,23 @@
           "careerId": "eo8338obbus77",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/brayan-zavaleta-aguilar/?careerid=eo8338obbus77",
           "field": {
-            "assists": 9,
+            "assists": 10,
             "blocks": 0,
-            "defensiveRebounds": 1,
-            "fieldGoalAttempts": 5,
+            "defensiveRebounds": 2,
+            "fieldGoalAttempts": 7,
             "fieldGoalsMade": 4,
             "freeThrowAttempts": 2,
             "freeThrowsMade": 1,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "minutes": null,
             "offensiveRebounds": 0,
             "personalFouls": 2,
             "points": 12,
-            "rebounds": 1,
+            "rebounds": 2,
             "steals": 5,
             "threePointAttempts": 3,
             "threePointsMade": 3,
-            "turnovers": 4
+            "turnovers": 6
           },
           "fullName": "Brayan Zavaleta-Aguilar",
           "goalkeeping": null,
@@ -61396,21 +61943,21 @@
           "field": {
             "assists": 4,
             "blocks": 0,
-            "defensiveRebounds": 2,
-            "fieldGoalAttempts": 36,
-            "fieldGoalsMade": 13,
-            "freeThrowAttempts": 2,
-            "freeThrowsMade": 0,
-            "gamesPlayed": 4,
+            "defensiveRebounds": 3,
+            "fieldGoalAttempts": 42,
+            "fieldGoalsMade": 14,
+            "freeThrowAttempts": 4,
+            "freeThrowsMade": 1,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": 1,
-            "personalFouls": 2,
-            "points": 36,
-            "rebounds": 4,
+            "personalFouls": 3,
+            "points": 40,
+            "rebounds": 5,
             "steals": 4,
-            "threePointAttempts": 28,
-            "threePointsMade": 10,
-            "turnovers": 11
+            "threePointAttempts": 33,
+            "threePointsMade": 11,
+            "turnovers": 13
           },
           "fullName": "Bryan Arizmendi",
           "goalkeeping": null,
@@ -61423,23 +61970,23 @@
           "careerId": "1c396prm97099",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/jakarire-joseph/?careerid=1c396prm97099",
           "field": {
-            "assists": 1,
+            "assists": 2,
             "blocks": 0,
-            "defensiveRebounds": 11,
-            "fieldGoalAttempts": 9,
-            "fieldGoalsMade": 4,
+            "defensiveRebounds": 12,
+            "fieldGoalAttempts": 10,
+            "fieldGoalsMade": 5,
             "freeThrowAttempts": 3,
             "freeThrowsMade": 1,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "minutes": null,
-            "offensiveRebounds": 4,
+            "offensiveRebounds": 6,
             "personalFouls": 0,
-            "points": 9,
-            "rebounds": 15,
+            "points": 11,
+            "rebounds": 18,
             "steals": 0,
             "threePointAttempts": 0,
             "threePointsMade": 0,
-            "turnovers": 6
+            "turnovers": 7
           },
           "fullName": "Jakarire Joseph",
           "goalkeeping": null,
@@ -61455,11 +62002,11 @@
             "assists": 0,
             "blocks": 0,
             "defensiveRebounds": 2,
-            "fieldGoalAttempts": 7,
+            "fieldGoalAttempts": 8,
             "fieldGoalsMade": 4,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": 2,
             "personalFouls": 0,
@@ -61481,23 +62028,23 @@
           "careerId": "hl6p5bhmua5ff",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/ben-mccolluch/?careerid=hl6p5bhmua5ff",
           "field": {
-            "assists": 3,
-            "blocks": 0,
-            "defensiveRebounds": 2,
+            "assists": 5,
+            "blocks": 2,
+            "defensiveRebounds": 3,
             "fieldGoalAttempts": 1,
             "fieldGoalsMade": 1,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "minutes": null,
-            "offensiveRebounds": 1,
+            "offensiveRebounds": 2,
             "personalFouls": 3,
             "points": 3,
-            "rebounds": 3,
+            "rebounds": 5,
             "steals": 2,
             "threePointAttempts": 1,
             "threePointsMade": 1,
-            "turnovers": 7
+            "turnovers": 10
           },
           "fullName": "Ben McColluch",
           "goalkeeping": null,
@@ -61513,11 +62060,11 @@
             "assists": 1,
             "blocks": 0,
             "defensiveRebounds": 2,
-            "fieldGoalAttempts": 4,
+            "fieldGoalAttempts": 5,
             "fieldGoalsMade": 1,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "minutes": null,
             "offensiveRebounds": 1,
             "personalFouls": 0,
@@ -61526,7 +62073,7 @@
             "steals": 2,
             "threePointAttempts": 1,
             "threePointsMade": 0,
-            "turnovers": 1
+            "turnovers": 3
           },
           "fullName": "Noe Espinola-Lopez",
           "goalkeeping": null,
@@ -61539,23 +62086,23 @@
           "careerId": "6k442v2vds6aa",
           "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/donovan-roth/?careerid=6k442v2vds6aa",
           "field": {
-            "assists": 6,
+            "assists": 11,
             "blocks": 1,
-            "defensiveRebounds": 9,
-            "fieldGoalAttempts": 32,
-            "fieldGoalsMade": 11,
-            "freeThrowAttempts": 16,
-            "freeThrowsMade": 7,
-            "gamesPlayed": 4,
+            "defensiveRebounds": 15,
+            "fieldGoalAttempts": 43,
+            "fieldGoalsMade": 15,
+            "freeThrowAttempts": 19,
+            "freeThrowsMade": 9,
+            "gamesPlayed": 5,
             "minutes": null,
-            "offensiveRebounds": 18,
-            "personalFouls": 6,
-            "points": 29,
-            "rebounds": 27,
-            "steals": 2,
+            "offensiveRebounds": 21,
+            "personalFouls": 8,
+            "points": 39,
+            "rebounds": 36,
+            "steals": 4,
             "threePointAttempts": 0,
             "threePointsMade": 0,
-            "turnovers": 8
+            "turnovers": 13
           },
           "fullName": "Donovan Roth",
           "goalkeeping": null,
@@ -61571,19 +62118,19 @@
             "assists": 0,
             "blocks": 0,
             "defensiveRebounds": 0,
-            "fieldGoalAttempts": 1,
-            "fieldGoalsMade": 1,
+            "fieldGoalAttempts": 4,
+            "fieldGoalsMade": 2,
             "freeThrowAttempts": 0,
             "freeThrowsMade": 0,
-            "gamesPlayed": 1,
+            "gamesPlayed": 2,
             "minutes": null,
             "offensiveRebounds": 0,
             "personalFouls": 0,
-            "points": 2,
+            "points": 5,
             "rebounds": 0,
-            "steals": 0,
-            "threePointAttempts": 0,
-            "threePointsMade": 0,
+            "steals": 1,
+            "threePointAttempts": 3,
+            "threePointsMade": 1,
             "turnovers": 0
           },
           "fullName": "Steven Varela-Espinola",
@@ -61628,21 +62175,21 @@
           "field": {
             "assists": 6,
             "blocks": 0,
-            "defensiveRebounds": 6,
-            "fieldGoalAttempts": 20,
-            "fieldGoalsMade": 4,
+            "defensiveRebounds": 10,
+            "fieldGoalAttempts": 22,
+            "fieldGoalsMade": 5,
             "freeThrowAttempts": 2,
             "freeThrowsMade": 1,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "minutes": null,
             "offensiveRebounds": 9,
             "personalFouls": 6,
-            "points": 11,
-            "rebounds": 15,
+            "points": 14,
+            "rebounds": 23,
             "steals": 4,
-            "threePointAttempts": 8,
-            "threePointsMade": 2,
-            "turnovers": 9
+            "threePointAttempts": 9,
+            "threePointsMade": 3,
+            "turnovers": 12
           },
           "fullName": "Anthony Espinola-Lopez",
           "goalkeeping": null,
@@ -61715,22 +62262,22 @@
       "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7",
       "totals": {
         "field": {
-          "assists": 35,
-          "blocks": 3,
-          "defensiveRebounds": 61,
-          "fieldGoalAttempts": 168,
-          "fieldGoalsMade": 65,
-          "freeThrowAttempts": 25,
-          "freeThrowsMade": 11,
-          "gamesPlayed": 4,
-          "offensiveRebounds": 55,
-          "personalFouls": 24,
-          "points": 162,
-          "rebounds": 118,
-          "steals": 29,
-          "threePointAttempts": 61,
-          "threePointsMade": 21,
-          "turnovers": 95
+          "assists": 44,
+          "blocks": 7,
+          "defensiveRebounds": 82,
+          "fieldGoalAttempts": 201,
+          "fieldGoalsMade": 77,
+          "freeThrowAttempts": 30,
+          "freeThrowsMade": 14,
+          "gamesPlayed": 5,
+          "offensiveRebounds": 64,
+          "personalFouls": 30,
+          "points": 192,
+          "rebounds": 148,
+          "steals": 32,
+          "threePointAttempts": 69,
+          "threePointsMade": 24,
+          "turnovers": 116
         },
         "goalkeeping": {}
       },
@@ -61756,23 +62303,26 @@
         "goalkeeping": []
       },
       "warnings": [
-        "player points: players add up to 165, above MaxPreps' team total of 162; both as published",
-        "player fieldGoalAttempts: players add up to 171, above MaxPreps' team total of 168; both as published",
-        "player freeThrowsMade: players add up to 14, above MaxPreps' team total of 11; both as published",
-        "player freeThrowAttempts: players add up to 31, above MaxPreps' team total of 25; both as published",
-        "player offensiveRebounds: players add up to 61, above MaxPreps' team total of 55; both as published",
-        "player defensiveRebounds: players add up to 69, above MaxPreps' team total of 61; both as published",
-        "player rebounds: players add up to 133, above MaxPreps' team total of 118; both as published",
-        "player assists: players add up to 37, above MaxPreps' team total of 35; both as published",
-        "player steals: players add up to 33, above MaxPreps' team total of 29; both as published",
-        "player blocks: players add up to 5, above MaxPreps' team total of 3; both as published",
-        "player turnovers: players add up to 101, above MaxPreps' team total of 95; both as published",
-        "player personalFouls: players add up to 36, above MaxPreps' team total of 24; both as published"
+        "player points: players add up to 198, above MaxPreps' team total of 192; both as published",
+        "player fieldGoalsMade: players add up to 78, above MaxPreps' team total of 77; both as published",
+        "player fieldGoalAttempts: players add up to 207, above MaxPreps' team total of 201; both as published",
+        "player threePointsMade: players add up to 25, above MaxPreps' team total of 24; both as published",
+        "player threePointAttempts: players add up to 72, above MaxPreps' team total of 69; both as published",
+        "player freeThrowsMade: players add up to 17, above MaxPreps' team total of 14; both as published",
+        "player freeThrowAttempts: players add up to 36, above MaxPreps' team total of 30; both as published",
+        "player offensiveRebounds: players add up to 70, above MaxPreps' team total of 64; both as published",
+        "player defensiveRebounds: players add up to 90, above MaxPreps' team total of 82; both as published",
+        "player rebounds: players add up to 167, above MaxPreps' team total of 148; both as published",
+        "player assists: players add up to 50, above MaxPreps' team total of 44; both as published",
+        "player steals: players add up to 37, above MaxPreps' team total of 32; both as published",
+        "player blocks: players add up to 9, above MaxPreps' team total of 7; both as published",
+        "player turnovers: players add up to 122, above MaxPreps' team total of 116; both as published",
+        "player personalFouls: players add up to 42, above MaxPreps' team total of 30; both as published"
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4",
       "name": "Stevenson",
@@ -61793,7 +62343,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "340cc25b-8dce-4532-a929-4b8358283933",
       "name": "Anzar",
@@ -61814,7 +62364,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7fc8780b-014e-4870-a43f-e2f444a853bc",
       "name": "Monterey Bay Academy",
@@ -61835,7 +62385,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a",
       "name": "Pacific Collegiate",
@@ -61856,7 +62406,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "6ea97e33-32f0-4650-a53f-4df5a78424cf",
@@ -62465,7 +63015,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2c2fa8ba-a22b-4979-bfa9-0321cae496cd",
       "name": "Ceiba College Preparatory Academy",
@@ -62486,7 +63036,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7183d93f-3632-41bb-8d10-f158f2eb0889",
       "name": "Chartwell",
@@ -62507,7 +63057,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "088e6def-4977-42da-91ba-695cc0f5eb4f",
@@ -63055,7 +63605,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "26f0097c-22b7-4836-820d-1208b38022d5",
@@ -63795,21 +64345,21 @@
       "teamId": "bc77f6b7-1674-4bf9-b06e-812926f746ad",
       "totals": {
         "field": {
-          "assists": 13,
-          "blocks": 5,
-          "defensiveRebounds": 48,
-          "fieldGoalAttempts": 111,
-          "fieldGoalsMade": 24,
-          "freeThrowAttempts": 33,
-          "freeThrowsMade": 15,
+          "assists": 26,
+          "blocks": 6,
+          "defensiveRebounds": 60,
+          "fieldGoalAttempts": 154,
+          "fieldGoalsMade": 43,
+          "freeThrowAttempts": 37,
+          "freeThrowsMade": 16,
           "gamesPlayed": 4,
-          "offensiveRebounds": 32,
+          "offensiveRebounds": 42,
           "personalFouls": 16,
-          "points": 69,
-          "rebounds": 80,
-          "steals": 30,
-          "threePointAttempts": 44,
-          "threePointsMade": 6,
+          "points": 110,
+          "rebounds": 102,
+          "steals": 34,
+          "threePointAttempts": 56,
+          "threePointsMade": 8,
           "turnovers": 28
         },
         "goalkeeping": {}
@@ -63835,25 +64385,11 @@
         ],
         "goalkeeping": []
       },
-      "warnings": [
-        "player points: players add up to 110, above MaxPreps' team total of 69; both as published",
-        "player fieldGoalsMade: players add up to 43, above MaxPreps' team total of 24; both as published",
-        "player fieldGoalAttempts: players add up to 154, above MaxPreps' team total of 111; both as published",
-        "player threePointsMade: players add up to 8, above MaxPreps' team total of 6; both as published",
-        "player threePointAttempts: players add up to 56, above MaxPreps' team total of 44; both as published",
-        "player freeThrowsMade: players add up to 16, above MaxPreps' team total of 15; both as published",
-        "player freeThrowAttempts: players add up to 37, above MaxPreps' team total of 33; both as published",
-        "player offensiveRebounds: players add up to 42, above MaxPreps' team total of 32; both as published",
-        "player defensiveRebounds: players add up to 60, above MaxPreps' team total of 48; both as published",
-        "player rebounds: players add up to 102, above MaxPreps' team total of 80; both as published",
-        "player assists: players add up to 26, above MaxPreps' team total of 13; both as published",
-        "player steals: players add up to 34, above MaxPreps' team total of 30; both as published",
-        "player blocks: players add up to 6, above MaxPreps' team total of 5; both as published"
-      ]
+      "warnings": []
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "d73d77aa-1edd-4be4-bd0a-6fcadd5e2973",
@@ -64192,7 +64728,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "208ac51c-3ef5-4683-bdb7-6cafc10ed734",
@@ -65124,7 +65660,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
       "name": "Summit Shasta",
@@ -65145,7 +65681,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0826446e-0135-4aba-8bc2-f9442a43d747",
@@ -65413,6 +65949,293 @@
             }
           ],
           "rowKey": "1faa8a7a",
+          "tracked": {
+            "field": [
+              "points",
+              "fieldGoalsMade",
+              "fieldGoalAttempts",
+              "threePointsMade",
+              "threePointAttempts",
+              "freeThrowsMade",
+              "freeThrowAttempts",
+              "offensiveRebounds",
+              "defensiveRebounds",
+              "rebounds",
+              "assists",
+              "steals",
+              "blocks",
+              "turnovers",
+              "personalFouls"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": []
+        },
+        {
+          "contestId": "092ab209-9110-436a-8fe7-6907332a5e4d",
+          "players": [
+            {
+              "field": {
+                "assists": 3,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 8,
+                "fieldGoalsMade": 5,
+                "freeThrowAttempts": 3,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 3,
+                "personalFouls": 4,
+                "points": 13,
+                "rebounds": 3,
+                "steals": 3,
+                "threePointAttempts": 2,
+                "threePointsMade": 1,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "2",
+              "name": "Conrad Schaper"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 0,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 3,
+                "personalFouls": 0,
+                "points": 1,
+                "rebounds": 5,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "44",
+              "name": "Piers DeTar"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 1,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 14,
+                "fieldGoalsMade": 7,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 1,
+                "personalFouls": 4,
+                "points": 18,
+                "rebounds": 3,
+                "steals": 2,
+                "threePointAttempts": 4,
+                "threePointsMade": 1,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Declan Selway"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 0,
+                "personalFouls": 5,
+                "points": 1,
+                "rebounds": 1,
+                "steals": 0,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Mathias Tuttle"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 1,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 1,
+                "steals": 1,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "0",
+              "name": "Marek Schaper"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 2,
+                "offensiveRebounds": 1,
+                "personalFouls": 4,
+                "points": 4,
+                "rebounds": 2,
+                "steals": 4,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 0
+              },
+              "goalkeeping": null,
+              "jersey": "21",
+              "name": "Giuseppe Cortese"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 0,
+                "fieldGoalAttempts": 10,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 0,
+                "personalFouls": 3,
+                "points": 7,
+                "steals": 0,
+                "threePointAttempts": 6,
+                "threePointsMade": 1,
+                "turnovers": 1
+              },
+              "goalkeeping": null,
+              "jersey": "30",
+              "name": "Owen Selway"
+            },
+            {
+              "field": {
+                "assists": 4,
+                "blocks": 0,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 7,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 2,
+                "personalFouls": 3,
+                "points": 9,
+                "rebounds": 3,
+                "steals": 3,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 3
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Jason Schaper"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 2,
+                "fieldGoalAttempts": 5,
+                "fieldGoalsMade": 3,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 1,
+                "offensiveRebounds": 3,
+                "personalFouls": 3,
+                "points": 8,
+                "rebounds": 5,
+                "steals": 3,
+                "threePointAttempts": 3,
+                "threePointsMade": 1,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Vincenzo Selway"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "blocks": 1,
+                "defensiveRebounds": 1,
+                "fieldGoalAttempts": 13,
+                "fieldGoalsMade": 5,
+                "freeThrowAttempts": 4,
+                "freeThrowsMade": 3,
+                "offensiveRebounds": 6,
+                "personalFouls": 1,
+                "points": 13,
+                "rebounds": 7,
+                "steals": 11,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 5
+              },
+              "goalkeeping": null,
+              "jersey": "33",
+              "name": "Jacob Bumb"
+            },
+            {
+              "field": {
+                "assists": 0,
+                "blocks": 0,
+                "defensiveRebounds": 3,
+                "fieldGoalAttempts": 2,
+                "fieldGoalsMade": 1,
+                "freeThrowAttempts": 2,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 2,
+                "points": 2,
+                "rebounds": 4,
+                "steals": 0,
+                "threePointAttempts": 0,
+                "threePointsMade": 0,
+                "turnovers": 2
+              },
+              "goalkeeping": null,
+              "jersey": "35",
+              "name": "Luke Harris"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "blocks": 0,
+                "defensiveRebounds": 5,
+                "fieldGoalAttempts": 1,
+                "fieldGoalsMade": 0,
+                "freeThrowAttempts": 0,
+                "freeThrowsMade": 0,
+                "offensiveRebounds": 1,
+                "personalFouls": 1,
+                "rebounds": 6,
+                "steals": 1,
+                "threePointAttempts": 1,
+                "threePointsMade": 0,
+                "turnovers": 3
+              },
+              "goalkeeping": null,
+              "jersey": "14",
+              "name": "Kolbe Bowdish"
+            }
+          ],
+          "rowKey": "a363560f",
           "tracked": {
             "field": [
               "points",
@@ -67675,7 +68498,7 @@
           "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-15T19:37:11",
+      "lastUpdated": "2026-12-16T20:17:08",
       "maxprepsTeamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b",
       "name": "Thomas More",
       "players": [
@@ -67684,23 +68507,23 @@
           "careerId": "vmrcneg5259n7",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/conrad-schaper/?careerid=vmrcneg5259n7",
           "field": {
-            "assists": 11,
+            "assists": 14,
             "blocks": 2,
             "defensiveRebounds": 8,
-            "fieldGoalAttempts": 48,
-            "fieldGoalsMade": 17,
-            "freeThrowAttempts": 9,
-            "freeThrowsMade": 4,
-            "gamesPlayed": 7,
+            "fieldGoalAttempts": 56,
+            "fieldGoalsMade": 22,
+            "freeThrowAttempts": 12,
+            "freeThrowsMade": 6,
+            "gamesPlayed": 8,
             "minutes": 44,
-            "offensiveRebounds": 12,
-            "personalFouls": 10,
-            "points": 39,
-            "rebounds": 20,
-            "steals": 13,
-            "threePointAttempts": 6,
-            "threePointsMade": 1,
-            "turnovers": 20
+            "offensiveRebounds": 15,
+            "personalFouls": 14,
+            "points": 52,
+            "rebounds": 23,
+            "steals": 16,
+            "threePointAttempts": 8,
+            "threePointsMade": 2,
+            "turnovers": 22
           },
           "fullName": "Conrad Schaper",
           "goalkeeping": null,
@@ -67715,17 +68538,17 @@
           "field": {
             "assists": 2,
             "blocks": 0,
-            "defensiveRebounds": 5,
+            "defensiveRebounds": 7,
             "fieldGoalAttempts": 10,
             "fieldGoalsMade": 5,
-            "freeThrowAttempts": 6,
-            "freeThrowsMade": 2,
-            "gamesPlayed": 6,
+            "freeThrowAttempts": 8,
+            "freeThrowsMade": 3,
+            "gamesPlayed": 7,
             "minutes": 23,
-            "offensiveRebounds": 5,
+            "offensiveRebounds": 8,
             "personalFouls": 3,
-            "points": 12,
-            "rebounds": 10,
+            "points": 13,
+            "rebounds": 15,
             "steals": 1,
             "threePointAttempts": 0,
             "threePointsMade": 0,
@@ -67742,23 +68565,23 @@
           "careerId": "a9d4kbbh2jg33",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/declan-selway/?careerid=a9d4kbbh2jg33",
           "field": {
-            "assists": 12,
-            "blocks": 3,
-            "defensiveRebounds": 25,
-            "fieldGoalAttempts": 91,
-            "fieldGoalsMade": 31,
-            "freeThrowAttempts": 32,
-            "freeThrowsMade": 22,
-            "gamesPlayed": 9,
+            "assists": 13,
+            "blocks": 4,
+            "defensiveRebounds": 27,
+            "fieldGoalAttempts": 105,
+            "fieldGoalsMade": 38,
+            "freeThrowAttempts": 36,
+            "freeThrowsMade": 25,
+            "gamesPlayed": 10,
             "minutes": 110,
-            "offensiveRebounds": 12,
-            "personalFouls": 12,
-            "points": 96,
-            "rebounds": 37,
-            "steals": 20,
-            "threePointAttempts": 46,
-            "threePointsMade": 12,
-            "turnovers": 18
+            "offensiveRebounds": 13,
+            "personalFouls": 16,
+            "points": 114,
+            "rebounds": 40,
+            "steals": 22,
+            "threePointAttempts": 50,
+            "threePointsMade": 13,
+            "turnovers": 23
           },
           "fullName": "Declan Selway",
           "goalkeeping": null,
@@ -67773,21 +68596,21 @@
           "field": {
             "assists": 14,
             "blocks": 0,
-            "defensiveRebounds": 15,
-            "fieldGoalAttempts": 42,
+            "defensiveRebounds": 16,
+            "fieldGoalAttempts": 44,
             "fieldGoalsMade": 12,
-            "freeThrowAttempts": 12,
-            "freeThrowsMade": 8,
-            "gamesPlayed": 9,
+            "freeThrowAttempts": 14,
+            "freeThrowsMade": 9,
+            "gamesPlayed": 10,
             "minutes": 78,
             "offensiveRebounds": 12,
-            "personalFouls": 15,
-            "points": 36,
-            "rebounds": 27,
+            "personalFouls": 20,
+            "points": 37,
+            "rebounds": 28,
             "steals": 12,
-            "threePointAttempts": 20,
+            "threePointAttempts": 21,
             "threePointsMade": 4,
-            "turnovers": 22
+            "turnovers": 27
           },
           "fullName": "Mathias Tuttle",
           "goalkeeping": null,
@@ -67800,23 +68623,23 @@
           "careerId": "iml5s1aqr2kee",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/marek-schaper/?careerid=iml5s1aqr2kee",
           "field": {
-            "assists": 14,
+            "assists": 15,
             "blocks": 0,
             "defensiveRebounds": 12,
-            "fieldGoalAttempts": 50,
+            "fieldGoalAttempts": 51,
             "fieldGoalsMade": 9,
-            "freeThrowAttempts": 6,
+            "freeThrowAttempts": 7,
             "freeThrowsMade": 4,
-            "gamesPlayed": 9,
+            "gamesPlayed": 10,
             "minutes": 94,
             "offensiveRebounds": 12,
-            "personalFouls": 6,
+            "personalFouls": 7,
             "points": 26,
             "rebounds": 24,
-            "steals": 15,
+            "steals": 16,
             "threePointAttempts": 27,
             "threePointsMade": 4,
-            "turnovers": 16
+            "turnovers": 18
           },
           "fullName": "Marek Schaper",
           "goalkeeping": null,
@@ -67829,21 +68652,21 @@
           "careerId": "678td6dpm6qh1",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/giuseppe-cortese/?careerid=678td6dpm6qh1",
           "field": {
-            "assists": 10,
+            "assists": 12,
             "blocks": 0,
-            "defensiveRebounds": 6,
-            "fieldGoalAttempts": 37,
-            "fieldGoalsMade": 9,
-            "freeThrowAttempts": 10,
-            "freeThrowsMade": 2,
-            "gamesPlayed": 9,
+            "defensiveRebounds": 7,
+            "fieldGoalAttempts": 39,
+            "fieldGoalsMade": 10,
+            "freeThrowAttempts": 14,
+            "freeThrowsMade": 4,
+            "gamesPlayed": 10,
             "minutes": 88,
-            "offensiveRebounds": 7,
-            "personalFouls": 9,
-            "points": 22,
-            "rebounds": 13,
-            "steals": 17,
-            "threePointAttempts": 22,
+            "offensiveRebounds": 8,
+            "personalFouls": 13,
+            "points": 26,
+            "rebounds": 15,
+            "steals": 21,
+            "threePointAttempts": 23,
             "threePointsMade": 2,
             "turnovers": 12
           },
@@ -67861,20 +68684,20 @@
             "assists": 4,
             "blocks": 0,
             "defensiveRebounds": 5,
-            "fieldGoalAttempts": 28,
-            "fieldGoalsMade": 7,
-            "freeThrowAttempts": 2,
+            "fieldGoalAttempts": 38,
+            "fieldGoalsMade": 10,
+            "freeThrowAttempts": 4,
             "freeThrowsMade": 1,
-            "gamesPlayed": 9,
+            "gamesPlayed": 10,
             "minutes": 66,
             "offensiveRebounds": 5,
-            "personalFouls": 14,
-            "points": 18,
+            "personalFouls": 17,
+            "points": 25,
             "rebounds": 10,
             "steals": 11,
-            "threePointAttempts": 14,
-            "threePointsMade": 3,
-            "turnovers": 3
+            "threePointAttempts": 20,
+            "threePointsMade": 4,
+            "turnovers": 4
           },
           "fullName": "Owen Selway",
           "goalkeeping": null,
@@ -67887,23 +68710,23 @@
           "careerId": "r5iic9s959q66",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/jason-schaper/?careerid=r5iic9s959q66",
           "field": {
-            "assists": 25,
+            "assists": 29,
             "blocks": 9,
-            "defensiveRebounds": 25,
-            "fieldGoalAttempts": 48,
-            "fieldGoalsMade": 30,
-            "freeThrowAttempts": 13,
-            "freeThrowsMade": 6,
-            "gamesPlayed": 8,
+            "defensiveRebounds": 26,
+            "fieldGoalAttempts": 55,
+            "fieldGoalsMade": 33,
+            "freeThrowAttempts": 17,
+            "freeThrowsMade": 9,
+            "gamesPlayed": 9,
             "minutes": 126,
-            "offensiveRebounds": 29,
-            "personalFouls": 18,
-            "points": 66,
-            "rebounds": 54,
-            "steals": 16,
+            "offensiveRebounds": 31,
+            "personalFouls": 21,
+            "points": 75,
+            "rebounds": 57,
+            "steals": 19,
             "threePointAttempts": 5,
             "threePointsMade": 0,
-            "turnovers": 23
+            "turnovers": 26
           },
           "fullName": "Jason Schaper",
           "goalkeeping": null,
@@ -67916,23 +68739,23 @@
           "careerId": "l1nd5173259rb",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/vincenzo-selway/?careerid=l1nd5173259rb",
           "field": {
-            "assists": 12,
+            "assists": 14,
             "blocks": 0,
-            "defensiveRebounds": 23,
-            "fieldGoalAttempts": 78,
-            "fieldGoalsMade": 22,
-            "freeThrowAttempts": 2,
-            "freeThrowsMade": 1,
-            "gamesPlayed": 9,
+            "defensiveRebounds": 25,
+            "fieldGoalAttempts": 83,
+            "fieldGoalsMade": 25,
+            "freeThrowAttempts": 4,
+            "freeThrowsMade": 2,
+            "gamesPlayed": 10,
             "minutes": 110,
-            "offensiveRebounds": 9,
-            "personalFouls": 13,
-            "points": 56,
-            "rebounds": 32,
-            "steals": 18,
-            "threePointAttempts": 55,
-            "threePointsMade": 11,
-            "turnovers": 15
+            "offensiveRebounds": 12,
+            "personalFouls": 16,
+            "points": 64,
+            "rebounds": 37,
+            "steals": 21,
+            "threePointAttempts": 58,
+            "threePointsMade": 12,
+            "turnovers": 17
           },
           "fullName": "Vincenzo Selway",
           "goalkeeping": null,
@@ -67945,23 +68768,23 @@
           "careerId": "ku8ddrj0c1jj3",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/jacob-bumb/?careerid=ku8ddrj0c1jj3",
           "field": {
-            "assists": 21,
-            "blocks": 10,
-            "defensiveRebounds": 20,
-            "fieldGoalAttempts": 72,
-            "fieldGoalsMade": 35,
-            "freeThrowAttempts": 15,
-            "freeThrowsMade": 8,
-            "gamesPlayed": 9,
+            "assists": 22,
+            "blocks": 11,
+            "defensiveRebounds": 21,
+            "fieldGoalAttempts": 85,
+            "fieldGoalsMade": 40,
+            "freeThrowAttempts": 19,
+            "freeThrowsMade": 11,
+            "gamesPlayed": 10,
             "minutes": 106,
-            "offensiveRebounds": 31,
-            "personalFouls": 21,
-            "points": 81,
-            "rebounds": 51,
-            "steals": 28,
-            "threePointAttempts": 13,
+            "offensiveRebounds": 37,
+            "personalFouls": 22,
+            "points": 94,
+            "rebounds": 58,
+            "steals": 39,
+            "threePointAttempts": 14,
             "threePointsMade": 3,
-            "turnovers": 11
+            "turnovers": 16
           },
           "fullName": "Jacob Bumb",
           "goalkeeping": null,
@@ -67976,21 +68799,21 @@
           "field": {
             "assists": 1,
             "blocks": 4,
-            "defensiveRebounds": 11,
-            "fieldGoalAttempts": 24,
-            "fieldGoalsMade": 11,
-            "freeThrowAttempts": 0,
+            "defensiveRebounds": 14,
+            "fieldGoalAttempts": 26,
+            "fieldGoalsMade": 12,
+            "freeThrowAttempts": 2,
             "freeThrowsMade": 0,
-            "gamesPlayed": 9,
+            "gamesPlayed": 10,
             "minutes": 57,
-            "offensiveRebounds": 9,
-            "personalFouls": 11,
-            "points": 22,
-            "rebounds": 20,
+            "offensiveRebounds": 10,
+            "personalFouls": 13,
+            "points": 24,
+            "rebounds": 24,
             "steals": 4,
             "threePointAttempts": 9,
             "threePointsMade": 0,
-            "turnovers": 8
+            "turnovers": 10
           },
           "fullName": "Luke Harris",
           "goalkeeping": null,
@@ -68003,23 +68826,23 @@
           "careerId": "gn8mtp394a144",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/kolbe-bowdish/?careerid=gn8mtp394a144",
           "field": {
-            "assists": 4,
+            "assists": 6,
             "blocks": 0,
-            "defensiveRebounds": 18,
-            "fieldGoalAttempts": 41,
+            "defensiveRebounds": 23,
+            "fieldGoalAttempts": 42,
             "fieldGoalsMade": 12,
             "freeThrowAttempts": 3,
             "freeThrowsMade": 0,
-            "gamesPlayed": 8,
+            "gamesPlayed": 9,
             "minutes": 62,
-            "offensiveRebounds": 11,
-            "personalFouls": 9,
+            "offensiveRebounds": 12,
+            "personalFouls": 10,
             "points": 33,
-            "rebounds": 29,
-            "steals": 5,
-            "threePointAttempts": 25,
+            "rebounds": 35,
+            "steals": 6,
+            "threePointAttempts": 26,
             "threePointsMade": 9,
-            "turnovers": 8
+            "turnovers": 11
           },
           "fullName": "Kolbe Bowdish",
           "goalkeeping": null,
@@ -68063,23 +68886,23 @@
       "teamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b",
       "totals": {
         "field": {
-          "assists": 130,
-          "blocks": 28,
-          "defensiveRebounds": 174,
-          "fieldGoalAttempts": 571,
-          "fieldGoalsMade": 200,
-          "freeThrowAttempts": 110,
-          "freeThrowsMade": 58,
-          "gamesPlayed": 9,
+          "assists": 146,
+          "blocks": 30,
+          "defensiveRebounds": 192,
+          "fieldGoalAttempts": 636,
+          "fieldGoalsMade": 228,
+          "freeThrowAttempts": 140,
+          "freeThrowsMade": 74,
+          "gamesPlayed": 10,
           "minutes": 967,
-          "offensiveRebounds": 156,
-          "personalFouls": 141,
-          "points": 507,
-          "rebounds": 330,
-          "steals": 160,
-          "threePointAttempts": 243,
-          "threePointsMade": 49,
-          "turnovers": 160
+          "offensiveRebounds": 177,
+          "personalFouls": 172,
+          "points": 583,
+          "rebounds": 369,
+          "steals": 188,
+          "threePointAttempts": 262,
+          "threePointsMade": 53,
+          "turnovers": 190
         },
         "goalkeeping": {}
       },
@@ -68109,7 +68932,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6934218c-981b-42db-97e7-887e6ea8457d",
       "name": "BASIS Independent Silicon Valley",
@@ -68130,7 +68953,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "164cd9e8-eb09-41f3-8a90-7cb42d11253d",
@@ -69407,7 +70230,7 @@
           "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-10T12:38:12",
+      "lastUpdated": "2026-12-16T18:31:32",
       "maxprepsTeamId": "42f5c2a4-6e6d-4acf-af58-1e7516c28a34",
       "name": "University Prep Academy",
       "players": [
@@ -69860,7 +70683,7 @@
           "fieldGoalsMade": 154,
           "freeThrowAttempts": 31,
           "freeThrowsMade": 21,
-          "gamesPlayed": 6,
+          "gamesPlayed": 7,
           "offensiveRebounds": 49,
           "points": 388,
           "rebounds": 216,
@@ -69895,7 +70718,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "29b99a4b-701e-454b-a718-954520fcbbb7",
@@ -71283,7 +72106,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "4763ac5f-78ea-4af0-beca-4a26bd17f7ad",
@@ -72690,7 +73513,7 @@
           "warnings": []
         }
       ],
-      "lastUpdated": "2026-12-15T15:06:08",
+      "lastUpdated": "2026-12-16T18:31:31",
       "maxprepsTeamId": "1d8a7dd7-de9b-48f0-8ac9-69bdef86e0f3",
       "name": "KIPP San Jose Collegiate",
       "players": [
@@ -73124,7 +73947,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e",
       "name": "The Nueva School",
@@ -73145,7 +73968,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "847bfd13-6e4f-4e24-a4e7-359ddefde51f",
@@ -73679,7 +74502,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5a1f56a0-bb6d-40b1-9965-fb377989ed00",
       "name": "North Valley Baptist",
@@ -73700,7 +74523,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "19cfdeff-c42f-4107-9dde-76e3f8505a6e",
@@ -74484,7 +75307,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "3445256e-23d5-4243-b1e3-c622e17152f5",
@@ -74906,7 +75729,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fdc893f7-899d-4fef-87c7-225a20013de7",
       "name": "Summit Preparatory",
@@ -74927,7 +75750,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "434d1771-6d42-49b4-b1e7-e328501d3a83",
@@ -75936,7 +76759,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7480e790-84cc-48ce-bf55-4126dac053f1",
       "name": "Pescadero",
@@ -75957,7 +76780,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "923d1847-1ccb-4125-9e0c-2a1b3cb0ce51",
       "name": "San Francisco Christian",
@@ -75978,7 +76801,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "4ecefd51-4600-46ff-b189-8834fedf6857",
@@ -76568,7 +77391,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "8526647d-ae51-484b-a224-5ca89aac2a6b",
@@ -77020,7 +77843,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": "2026-12-14T09:47:04",
       "maxprepsTeamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3",
       "name": "Summit Tahoma",
@@ -77073,7 +77896,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "95ced4cf-1cce-4eea-aacf-dd046216df07",
       "name": "East Palo Alto Academy",
@@ -77094,7 +77917,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "85da5937-39fe-414d-84ad-951a2c35af16",
@@ -78157,7 +78980,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6c1116b7-c57c-42cd-8510-57529b2fac23",
       "name": "Stratford Prep",
@@ -78178,7 +79001,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
@@ -78199,7 +79022,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5",
       "name": "Galileo",
@@ -78220,7 +79043,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990",
       "name": "KIPP SF College Prep",
@@ -78241,7 +79064,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
       "name": "Lincoln (San Francisco)",
@@ -78262,7 +79085,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "1f7c8093-617f-4a04-8bae-15c3647ada67",
@@ -79078,7 +79901,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
@@ -79099,7 +79922,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
@@ -79120,7 +79943,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
@@ -79141,7 +79964,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feef61ab-6a43-442c-8d86-75512d7fadf6",
       "name": "Wallenberg",
@@ -79162,7 +79985,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0e9f9e3b-9c92-40a4-979b-d7679d79c351",
@@ -81255,7 +82078,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
@@ -81276,7 +82099,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
@@ -81297,7 +82120,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "063c0f68-fce6-455b-bd26-13251f13afe0",
       "name": "June Jordan School of Equity",
@@ -81318,7 +82141,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "024e9d08-45ac-4150-b8fa-e29902c7c7f5",
       "name": "Lycee Francais",
@@ -81339,7 +82162,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
       "name": "Ruth Asawa San Francisco School of the Arts",
@@ -81360,7 +82183,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",
@@ -81381,7 +82204,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "54bcf628-a49d-49fb-96e8-7f304e042938",
       "name": "Sterne",
@@ -81402,7 +82225,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "0c1081ac-1c2a-4a84-bb75-407b99d0bbc3",
@@ -84020,7 +84843,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea5f0f8b-7935-41f4-be70-a9e6f3c4df8f",
       "name": "Calvary Christian Academy",
@@ -84041,7 +84864,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4e07b2b9-5d0d-42b0-954c-71f020c41f63",
       "name": "Chesterton Academy of St. James",
@@ -84062,7 +84885,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "9068ff30-e14a-40f0-95be-13545927a78b",
       "name": "Granada Islamic School",
@@ -84083,7 +84906,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0bb457ed-1498-43b1-a989-e6306fe873b5",
       "name": "Hillbrook",
@@ -84104,7 +84927,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "lastUpdated": null,
       "maxprepsTeamId": "88e2a958-bac3-4eed-92d6-1c3f1e021d8b",
       "name": "Khan Lab",
@@ -84125,7 +84948,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "6a5e6397-b00f-4899-a708-156924bb1576",
@@ -84359,7 +85182,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-16T22:48:54.713Z",
+      "fetchedAt": "2026-12-17T13:03:04.128Z",
       "games": [
         {
           "contestId": "657e6d16-5c72-455f-8547-577924dbfdf7",
