@@ -4314,6 +4314,17 @@ assembler per sport built the files from them with a second read, and they are k
   2026-12-16 tried suffix 2 only when the bare address and suffix 1 were both another athlete's, so a bare address
   that answers 404 (Alisson Soto's) stopped it.
 
+- **The club reverse search, 2026-12-18** (README, the 2026-12-18 club entry). The 58 held-back roster matches of
+  `pnpm compare-club-rosters[:basketball] --json` whose club has a record not yet tied to the player. One request at a
+  time, about 1.1 s apart, no 403 or 429. *The Passport* (`api.the-passport.com/api/`): `players/by-player-number/<n>`
+  (address, academicInfo, featuredTeamName), `events/<e>/teams/<t>/roster` and `players/<playerNumber>/team-history`
+  (the Mongo id answers 500), about 75 requests, each read twice; team endpoints answer 401 without a token. *NCSA*:
+  five athlete pages in Chromium. *Hudl*: the public GraphQL athlete search (`Web_Fan_FanSearch_r1`, type ATHLETE) for
+  32 names, 16 Northern California profiles read from their HTML (3 answer 404). *SportsRecruits*: 108 addresses for 32
+  names, 41 profiles, existence judged by `data-user-id` (a missing address answers 200 with "Page Not Found"),
+  stopping after two misses. *MaxPreps* career blocks (`clubOrganizationName`) as already read. 9 basketball ties, no
+  soccer tie; 49 cases not tied, each listed in the README entry's groups.
+
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
 USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,
