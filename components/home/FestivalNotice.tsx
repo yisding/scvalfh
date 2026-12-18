@@ -1,7 +1,7 @@
 import { AWARDS_NOTICE_SHOWN } from './AwardsNotice';
 import { BUILD_INSTANT } from '../layout/build-instant';
 import { SectionHeader } from '../ui/SectionHeader';
-import { FESTIVAL_EVENTS, getFestival, type FestivalEventId, type FestivalTournament } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, getFestival, type FestivalEventId, type FestivalTournament } from '../../lib/festival/festival';
 import { FOLLOW_CONFIG } from '../festival/follow-script';
 import { monthDay } from '../../lib/format';
 import { HAS_FESTIVAL } from '../../lib/sports/current';
@@ -79,7 +79,8 @@ export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDa
  * it has no finals. The first notice shown takes the first-section spacing (`data-first`): the awards notice's when it
  * is up (AwardsNotice.tsx, above these), else the festival's, else Shooting Star's; and once the reader's clock takes
  * the festival's down (`data-fest-over`), app/globals.css gives Shooting Star's that spacing too, unless the awards
- * notice is above it.
+ * notice is above it. The National Indoor Tournament Qualifier's (DESIGN §49), `data-nitq-notice` under
+ * `<html data-nitq-over>`, comes after both; its crossovers are no finals, so it too says "Results and pool tables".
  */
 export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
@@ -87,8 +88,11 @@ export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; e
   if (!festivalNoticeShown(now, tournament)) return null;
   const info = FESTIVAL_EVENTS[event];
   const hook = { [FOLLOW_CONFIG[event].noticeAttr]: '' };
-  const finals = games.some((g) => g.kind === 'placement');
-  const first = !AWARDS_NOTICE_SHOWN && (event === 'festival' || !festivalNoticeShown(now, getFestival().tournament));
+  // "Brackets" only where the placement games are finals: the NITQ's crossovers decide no title (DESIGN §49).
+  const finals = info.placementWord === 'finals' && games.some((g) => g.kind === 'placement');
+  // First when no event before it in the registry's order shows its notice now.
+  const earlier = FESTIVAL_EVENT_IDS.slice(0, FESTIVAL_EVENT_IDS.indexOf(event));
+  const first = !AWARDS_NOTICE_SHOWN && earlier.every((e) => !festivalNoticeShown(now, getFestival(e).tournament));
   return (
     <section className="sx-section" data-first={first ? '' : undefined} {...hook}>
       <SectionHeader

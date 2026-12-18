@@ -2,7 +2,8 @@
 /**
  * Print the cron lines .github/workflows/update-data-festival.yml must carry for the committed
  * data/field-hockey/festival.json (lib/festival/festival-crons.ts), as YAML ready to paste under `schedule:`; with
- * `--event shootingstar`, the lines update-data-shootingstar.yml must carry for shootingstar.json (DESIGN §37).
+ * `--event shootingstar`, the lines update-data-shootingstar.yml must carry for shootingstar.json (DESIGN §37);
+ * with `--event nitq`, update-data-nitq.yml's for nitq.json (DESIGN §49).
  *
  *   pnpm festival-crons
  *   pnpm festival-crons --event shootingstar
@@ -24,7 +25,7 @@ export function main(argv: readonly string[]): number {
     return argv.includes('--help') ? 0 : 1;
   }
   const id = event as FestivalEventId;
-  const lines = festivalCrons(festivalSlots(getFestival(id), FESTIVAL_EVENTS[id].scheduleGameMinutes));
+  const lines = festivalCrons(festivalSlots(getFestival(id), FESTIVAL_EVENTS[id].scheduleGameMinutes), FESTIVAL_EVENTS[id].cronClearHoursUtc);
   if (lines.length === 0) {
     console.log('festival-crons: this build has no festival games (field hockey only); nothing to schedule.');
     return 0;

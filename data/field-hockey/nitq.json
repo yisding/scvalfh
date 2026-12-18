@@ -1,0 +1,2854 @@
+{
+  "divisions": [
+    {
+      "bracketUrl": "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h20261210104552317114ec94fb4a946&IDDivision=h20261210104552322bd80185d1d3046",
+      "format": "Indoor",
+      "key": 1,
+      "name": "U-16 Girls",
+      "pools": [
+        {
+          "id": "h20261210104552322bd80185d1d3046-a",
+          "name": "Pool A",
+          "teamIds": [
+            "h20261210104747867dc37d639a59f4b",
+            "h202612101047478695ba89548256648",
+            "h202612101047478696d8f9fb5237749",
+            "h202612101047478698e5d14be9cca4e"
+          ]
+        },
+        {
+          "id": "h20261210104552322bd80185d1d3046-b",
+          "name": "Pool B",
+          "teamIds": [
+            "h202612101047478692822c6c2ad7249",
+            "h2026121010474786971b84a587c2b40",
+            "h20261210104747869c88bc7a564a64f",
+            "h20261210104747869c8d9331b25674d"
+          ]
+        },
+        {
+          "id": "h20261210104552322bd80185d1d3046-c",
+          "name": "Pool C",
+          "teamIds": [
+            "h20261210104747869ad58323742614c",
+            "h20261210104747869c577bd9b32af4c",
+            "h20261210104747869e0307de7d07d47"
+          ]
+        },
+        {
+          "id": "h20261210104552322bd80185d1d3046-d",
+          "name": "Pool D",
+          "teamIds": [
+            "h2026121010474786911396ef1bdc740",
+            "h202612101047478698c1c2937d8b94a",
+            "h20261210104747869b0c149c2e5cd43"
+          ]
+        },
+        {
+          "id": "h20261210104552322bd80185d1d3046-e",
+          "name": "Pool E",
+          "teamIds": [
+            "h202612101047478691a108817215642",
+            "h202612101047478693fa5e51a4f5746",
+            "h202612101047478696251d701e54b46",
+            "h20261210104747869da0c52f557a346"
+          ]
+        },
+        {
+          "id": "h20261210104552322bd80185d1d3046-f",
+          "name": "Pool F",
+          "teamIds": [
+            "h202612101047478691c82a4ec5f4b45",
+            "h202612101047478692c2ff915b2614b",
+            "h2026121010474786936d8f1cd52e746",
+            "h2026121010474787045adda25b71f40"
+          ]
+        }
+      ],
+      "short": "U16",
+      "slug": "u16"
+    },
+    {
+      "bracketUrl": "https://tourneymachine.com/Public/Results/Division.aspx?IDTournament=h20261210104552317114ec94fb4a946&IDDivision=h202612101045523229c7f5a32d33c4b",
+      "format": "Indoor",
+      "key": 2,
+      "name": "U-19 Girls",
+      "pools": [
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-a",
+          "name": "Pool A",
+          "teamIds": [
+            "h202612120016376913a26b465dcfb4a",
+            "h20261212001637692a6c96600121544",
+            "h20261212001637692d093432fd2bf4a"
+          ]
+        },
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-b",
+          "name": "Pool B",
+          "teamIds": [
+            "h2026121200163769206f308295b8d47",
+            "h202612120016376922995badcf6a340",
+            "h202612120016376925918bf3d63da4b"
+          ]
+        },
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-c",
+          "name": "Pool C",
+          "teamIds": [
+            "h2026121200163769286b1b1e29f0a44",
+            "h20261212001637692901e0d6648324f",
+            "h20261212001637692e7bec1d48dd546"
+          ]
+        },
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-d",
+          "name": "Pool D",
+          "teamIds": [
+            "h202612120016376920ad00ab3d0e945",
+            "h202612120016376928a5e994aa23a41",
+            "h202612120016376929d3486acfb9147",
+            "h20261212001637692a51863d614a940"
+          ]
+        },
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-e",
+          "name": "Pool E",
+          "teamIds": [
+            "h202612120016376920881aedf1e3848",
+            "h20261212001637693e791a5ca4ead42",
+            "h20261212001637693fcadaa9e67784b"
+          ]
+        },
+        {
+          "id": "h202612101045523229c7f5a32d33c4b-f",
+          "name": "Pool F",
+          "teamIds": [
+            "h202612120016376930ff7b89f2bfd47",
+            "h202612120016376935eaf63fd5fc048",
+            "h20261212001637693a562642b5f324b"
+          ]
+        }
+      ],
+      "short": "U19",
+      "slug": "u19"
+    }
+  ],
+  "fetchedAt": "2026-12-18T04:54:50.808Z",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "Field 1",
+      "number": 1
+    },
+    {
+      "id": "field-2",
+      "name": "Field 2",
+      "number": 2
+    }
+  ],
+  "games": [
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10021,
+      "kind": "pool",
+      "layout": null,
+      "number": "P21",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride Red",
+          "source": null,
+          "teamId": "h20261210104747867dc37d639a59f4b"
+        },
+        {
+          "label": "Pinnacle Indigo",
+          "source": null,
+          "teamId": "h202612101047478695ba89548256648"
+        }
+      ],
+      "start": "2026-12-19T08:00:00",
+      "startUtc": "2026-12-19T13:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10022,
+      "kind": "pool",
+      "layout": null,
+      "number": "P22",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL White",
+          "source": null,
+          "teamId": "h202612101047478698e5d14be9cca4e"
+        },
+        {
+          "label": "IFHCK Phoenix",
+          "source": null,
+          "teamId": "h202612101047478696d8f9fb5237749"
+        }
+      ],
+      "start": "2026-12-19T08:00:00",
+      "startUtc": "2026-12-19T13:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10007,
+      "kind": "pool",
+      "layout": null,
+      "number": "P7",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Blizzard",
+          "source": null,
+          "teamId": "h2026121010474786936d8f1cd52e746"
+        },
+        {
+          "label": "Gateway Stripes U16",
+          "source": null,
+          "teamId": "h2026121010474787045adda25b71f40"
+        }
+      ],
+      "start": "2026-12-19T08:30:00",
+      "startUtc": "2026-12-19T13:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10008,
+      "kind": "pool",
+      "layout": null,
+      "number": "P8",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Sky",
+          "source": null,
+          "teamId": "h202612101047478692c2ff915b2614b"
+        },
+        {
+          "label": "FDL U16 Sequoia",
+          "source": null,
+          "teamId": "h202612101047478691c82a4ec5f4b45"
+        }
+      ],
+      "start": "2026-12-19T08:30:00",
+      "startUtc": "2026-12-19T13:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10012,
+      "kind": "pool",
+      "layout": null,
+      "number": "P12",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Indigo",
+          "source": null,
+          "teamId": "h202612101047478695ba89548256648"
+        },
+        {
+          "label": "FHL White",
+          "source": null,
+          "teamId": "h202612101047478698e5d14be9cca4e"
+        }
+      ],
+      "start": "2026-12-19T09:00:00",
+      "startUtc": "2026-12-19T14:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10011,
+      "kind": "pool",
+      "layout": null,
+      "number": "P11",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK Phoenix",
+          "source": null,
+          "teamId": "h202612101047478696d8f9fb5237749"
+        },
+        {
+          "label": "Texas Pride Red",
+          "source": null,
+          "teamId": "h20261210104747867dc37d639a59f4b"
+        }
+      ],
+      "start": "2026-12-19T09:00:00",
+      "startUtc": "2026-12-19T14:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10018,
+      "kind": "pool",
+      "layout": null,
+      "number": "P18",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "Gateway Stripes U16",
+          "source": null,
+          "teamId": "h2026121010474787045adda25b71f40"
+        },
+        {
+          "label": "Pinnacle Sky",
+          "source": null,
+          "teamId": "h202612101047478692c2ff915b2614b"
+        }
+      ],
+      "start": "2026-12-19T09:30:00",
+      "startUtc": "2026-12-19T14:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10017,
+      "kind": "pool",
+      "layout": null,
+      "number": "P17",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U16 Sequoia",
+          "source": null,
+          "teamId": "h202612101047478691c82a4ec5f4b45"
+        },
+        {
+          "label": "Windy City Blizzard",
+          "source": null,
+          "teamId": "h2026121010474786936d8f1cd52e746"
+        }
+      ],
+      "start": "2026-12-19T09:30:00",
+      "startUtc": "2026-12-19T14:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10001,
+      "kind": "pool",
+      "layout": null,
+      "number": "P1",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride Red",
+          "source": null,
+          "teamId": "h20261210104747867dc37d639a59f4b"
+        },
+        {
+          "label": "FHL White",
+          "source": null,
+          "teamId": "h202612101047478698e5d14be9cca4e"
+        }
+      ],
+      "start": "2026-12-19T10:00:00",
+      "startUtc": "2026-12-19T15:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10002,
+      "kind": "pool",
+      "layout": null,
+      "number": "P2",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK Phoenix",
+          "source": null,
+          "teamId": "h202612101047478696d8f9fb5237749"
+        },
+        {
+          "label": "Pinnacle Indigo",
+          "source": null,
+          "teamId": "h202612101047478695ba89548256648"
+        }
+      ],
+      "start": "2026-12-19T10:00:00",
+      "startUtc": "2026-12-19T15:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10027,
+      "kind": "pool",
+      "layout": null,
+      "number": "P27",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Blizzard",
+          "source": null,
+          "teamId": "h2026121010474786936d8f1cd52e746"
+        },
+        {
+          "label": "Pinnacle Sky",
+          "source": null,
+          "teamId": "h202612101047478692c2ff915b2614b"
+        }
+      ],
+      "start": "2026-12-19T10:30:00",
+      "startUtc": "2026-12-19T15:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10028,
+      "kind": "pool",
+      "layout": null,
+      "number": "P28",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U16 Sequoia",
+          "source": null,
+          "teamId": "h202612101047478691c82a4ec5f4b45"
+        },
+        {
+          "label": "Gateway Stripes U16",
+          "source": null,
+          "teamId": "h2026121010474787045adda25b71f40"
+        }
+      ],
+      "start": "2026-12-19T10:30:00",
+      "startUtc": "2026-12-19T15:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11010,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 3
+      },
+      "number": "B10",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool A 4th Place",
+          "source": {
+            "place": 4,
+            "poolId": "h20261210104552322bd80185d1d3046-a"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool F 4th Place",
+          "source": {
+            "place": 4,
+            "poolId": "h20261210104552322bd80185d1d3046-f"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T11:00:00",
+      "startUtc": "2026-12-19T16:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 11001,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 0
+      },
+      "number": "B1",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool A 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-a"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool F 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-f"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T11:00:00",
+      "startUtc": "2026-12-19T16:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11002,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 1
+      },
+      "number": "B2",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool A 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-a"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool F 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-f"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T11:30:00",
+      "startUtc": "2026-12-19T16:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 11003,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 2
+      },
+      "number": "B3",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool F 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-f"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool A 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-a"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T11:30:00",
+      "startUtc": "2026-12-19T16:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10016,
+      "kind": "pool",
+      "layout": null,
+      "number": "P16",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL Red",
+          "source": null,
+          "teamId": "h20261210104747869c88bc7a564a64f"
+        },
+        {
+          "label": "IFHCK Pegasus",
+          "source": null,
+          "teamId": "h2026121010474786971b84a587c2b40"
+        }
+      ],
+      "start": "2026-12-19T12:00:00",
+      "startUtc": "2026-12-19T17:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10015,
+      "kind": "pool",
+      "layout": null,
+      "number": "P15",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "Aim Orange U16",
+          "source": null,
+          "teamId": "h202612101047478692822c6c2ad7249"
+        },
+        {
+          "label": "Pinnacle Blue",
+          "source": null,
+          "teamId": "h20261210104747869c8d9331b25674d"
+        }
+      ],
+      "start": "2026-12-19T12:00:00",
+      "startUtc": "2026-12-19T17:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10010,
+      "kind": "pool",
+      "layout": null,
+      "number": "P10",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride White",
+          "source": null,
+          "teamId": "h202612101047478696251d701e54b46"
+        },
+        {
+          "label": "Gateway Stars U16",
+          "source": null,
+          "teamId": "h20261210104747869da0c52f557a346"
+        }
+      ],
+      "start": "2026-12-19T12:30:00",
+      "startUtc": "2026-12-19T17:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10009,
+      "kind": "pool",
+      "layout": null,
+      "number": "P9",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U16 Cypress",
+          "source": null,
+          "teamId": "h202612101047478693fa5e51a4f5746"
+        },
+        {
+          "label": "SF Hawks U16",
+          "source": null,
+          "teamId": "h202612101047478691a108817215642"
+        }
+      ],
+      "start": "2026-12-19T12:30:00",
+      "startUtc": "2026-12-19T17:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10005,
+      "kind": "pool",
+      "layout": null,
+      "number": "P5",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK Pegasus",
+          "source": null,
+          "teamId": "h2026121010474786971b84a587c2b40"
+        },
+        {
+          "label": "Aim Orange U16",
+          "source": null,
+          "teamId": "h202612101047478692822c6c2ad7249"
+        }
+      ],
+      "start": "2026-12-19T13:00:00",
+      "startUtc": "2026-12-19T18:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10006,
+      "kind": "pool",
+      "layout": null,
+      "number": "P6",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Blue",
+          "source": null,
+          "teamId": "h20261210104747869c8d9331b25674d"
+        },
+        {
+          "label": "FHL Red",
+          "source": null,
+          "teamId": "h20261210104747869c88bc7a564a64f"
+        }
+      ],
+      "start": "2026-12-19T13:00:00",
+      "startUtc": "2026-12-19T18:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10019,
+      "kind": "pool",
+      "layout": null,
+      "number": "P19",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Gateway Stars U16",
+          "source": null,
+          "teamId": "h20261210104747869da0c52f557a346"
+        },
+        {
+          "label": "FDL U16 Cypress",
+          "source": null,
+          "teamId": "h202612101047478693fa5e51a4f5746"
+        }
+      ],
+      "start": "2026-12-19T13:30:00",
+      "startUtc": "2026-12-19T18:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10020,
+      "kind": "pool",
+      "layout": null,
+      "number": "P20",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "SF Hawks U16",
+          "source": null,
+          "teamId": "h202612101047478691a108817215642"
+        },
+        {
+          "label": "Texas Pride White",
+          "source": null,
+          "teamId": "h202612101047478696251d701e54b46"
+        }
+      ],
+      "start": "2026-12-19T13:30:00",
+      "startUtc": "2026-12-19T18:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10025,
+      "kind": "pool",
+      "layout": null,
+      "number": "P25",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL Red",
+          "source": null,
+          "teamId": "h20261210104747869c88bc7a564a64f"
+        },
+        {
+          "label": "Aim Orange U16",
+          "source": null,
+          "teamId": "h202612101047478692822c6c2ad7249"
+        }
+      ],
+      "start": "2026-12-19T14:00:00",
+      "startUtc": "2026-12-19T19:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10026,
+      "kind": "pool",
+      "layout": null,
+      "number": "P26",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Blue",
+          "source": null,
+          "teamId": "h20261210104747869c8d9331b25674d"
+        },
+        {
+          "label": "IFHCK Pegasus",
+          "source": null,
+          "teamId": "h2026121010474786971b84a587c2b40"
+        }
+      ],
+      "start": "2026-12-19T14:00:00",
+      "startUtc": "2026-12-19T19:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10029,
+      "kind": "pool",
+      "layout": null,
+      "number": "P29",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride White",
+          "source": null,
+          "teamId": "h202612101047478696251d701e54b46"
+        },
+        {
+          "label": "FDL U16 Cypress",
+          "source": null,
+          "teamId": "h202612101047478693fa5e51a4f5746"
+        }
+      ],
+      "start": "2026-12-19T14:30:00",
+      "startUtc": "2026-12-19T19:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 10030,
+      "kind": "pool",
+      "layout": null,
+      "number": "P30",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "SF Hawks U16",
+          "source": null,
+          "teamId": "h202612101047478691a108817215642"
+        },
+        {
+          "label": "Gateway Stars U16",
+          "source": null,
+          "teamId": "h20261210104747869da0c52f557a346"
+        }
+      ],
+      "start": "2026-12-19T14:30:00",
+      "startUtc": "2026-12-19T19:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11011,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 3
+      },
+      "number": "B11",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool B 4th Place",
+          "source": {
+            "place": 4,
+            "poolId": "h20261210104552322bd80185d1d3046-b"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool E 4th Place",
+          "source": {
+            "place": 4,
+            "poolId": "h20261210104552322bd80185d1d3046-e"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T15:00:00",
+      "startUtc": "2026-12-19T20:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 11004,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 0
+      },
+      "number": "B4",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool B 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-b"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool E 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-e"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T15:00:00",
+      "startUtc": "2026-12-19T20:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11005,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 1
+      },
+      "number": "B5",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool B 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-b"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool E 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-e"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T15:30:00",
+      "startUtc": "2026-12-19T20:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 11006,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 2
+      },
+      "number": "B6",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool E 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-e"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool B 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-b"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T15:30:00",
+      "startUtc": "2026-12-19T20:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10023,
+      "kind": "pool",
+      "layout": null,
+      "number": "P23",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Frost",
+          "source": null,
+          "teamId": "h20261210104747869c577bd9b32af4c"
+        },
+        {
+          "label": "FDL U16 Aspen",
+          "source": null,
+          "teamId": "h20261210104747869ad58323742614c"
+        }
+      ],
+      "start": "2026-12-19T16:00:00",
+      "startUtc": "2026-12-19T21:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10024,
+      "kind": "pool",
+      "layout": null,
+      "number": "P24",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Cobalt",
+          "source": null,
+          "teamId": "h20261210104747869b0c149c2e5cd43"
+        },
+        {
+          "label": "IFHCK Spirit",
+          "source": null,
+          "teamId": "h202612101047478698c1c2937d8b94a"
+        }
+      ],
+      "start": "2026-12-19T16:30:00",
+      "startUtc": "2026-12-19T21:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10003,
+      "kind": "pool",
+      "layout": null,
+      "number": "P3",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride Blue",
+          "source": null,
+          "teamId": "h20261210104747869e0307de7d07d47"
+        },
+        {
+          "label": "Windy City Frost",
+          "source": null,
+          "teamId": "h20261210104747869c577bd9b32af4c"
+        }
+      ],
+      "start": "2026-12-19T17:00:00",
+      "startUtc": "2026-12-19T22:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10004,
+      "kind": "pool",
+      "layout": null,
+      "number": "P4",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL Blue",
+          "source": null,
+          "teamId": "h2026121010474786911396ef1bdc740"
+        },
+        {
+          "label": "Pinnacle Cobalt",
+          "source": null,
+          "teamId": "h20261210104747869b0c149c2e5cd43"
+        }
+      ],
+      "start": "2026-12-19T17:30:00",
+      "startUtc": "2026-12-19T22:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10013,
+      "kind": "pool",
+      "layout": null,
+      "number": "P13",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U16 Aspen",
+          "source": null,
+          "teamId": "h20261210104747869ad58323742614c"
+        },
+        {
+          "label": "Texas Pride Blue",
+          "source": null,
+          "teamId": "h20261210104747869e0307de7d07d47"
+        }
+      ],
+      "start": "2026-12-19T18:00:00",
+      "startUtc": "2026-12-19T23:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 10014,
+      "kind": "pool",
+      "layout": null,
+      "number": "P14",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK Spirit",
+          "source": null,
+          "teamId": "h202612101047478698c1c2937d8b94a"
+        },
+        {
+          "label": "FHL Blue",
+          "source": null,
+          "teamId": "h2026121010474786911396ef1bdc740"
+        }
+      ],
+      "start": "2026-12-19T18:30:00",
+      "startUtc": "2026-12-19T23:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11007,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 0
+      },
+      "number": "B7",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool C 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-c"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool D 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h20261210104552322bd80185d1d3046-d"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T19:00:00",
+      "startUtc": "2026-12-20T00:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 11008,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 1
+      },
+      "number": "B8",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool C 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-c"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool D 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-d"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T19:30:00",
+      "startUtc": "2026-12-20T00:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 1,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 11009,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 2
+      },
+      "number": "B9",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool D 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h20261210104552322bd80185d1d3046-d"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool C 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h20261210104552322bd80185d1d3046-c"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-19T19:30:00",
+      "startUtc": "2026-12-20T00:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20008,
+      "kind": "pool",
+      "layout": null,
+      "number": "P8",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Graphite",
+          "source": null,
+          "teamId": "h20261212001637692a6c96600121544"
+        },
+        {
+          "label": "Texas Pride Red",
+          "source": null,
+          "teamId": "h202612120016376913a26b465dcfb4a"
+        }
+      ],
+      "start": "2026-12-20T08:00:00",
+      "startUtc": "2026-12-20T13:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20014,
+      "kind": "pool",
+      "layout": null,
+      "number": "P14",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL U19 White",
+          "source": null,
+          "teamId": "h20261212001637693a562642b5f324b"
+        },
+        {
+          "label": "FDL U19 Orange",
+          "source": null,
+          "teamId": "h202612120016376930ff7b89f2bfd47"
+        }
+      ],
+      "start": "2026-12-20T08:00:00",
+      "startUtc": "2026-12-20T13:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20016,
+      "kind": "pool",
+      "layout": null,
+      "number": "P16",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "Aim Orange",
+          "source": null,
+          "teamId": "h202612120016376925918bf3d63da4b"
+        },
+        {
+          "label": "FHL U19 Red",
+          "source": null,
+          "teamId": "h2026121200163769206f308295b8d47"
+        }
+      ],
+      "start": "2026-12-20T08:30:00",
+      "startUtc": "2026-12-20T13:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20010,
+      "kind": "pool",
+      "layout": null,
+      "number": "P10",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Flame",
+          "source": null,
+          "teamId": "h20261212001637693e791a5ca4ead42"
+        },
+        {
+          "label": "Pinnacle Black",
+          "source": null,
+          "teamId": "h202612120016376920881aedf1e3848"
+        }
+      ],
+      "start": "2026-12-20T08:30:00",
+      "startUtc": "2026-12-20T13:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20021,
+      "kind": "pool",
+      "layout": null,
+      "number": "P21",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Ice",
+          "source": null,
+          "teamId": "h202612120016376935eaf63fd5fc048"
+        },
+        {
+          "label": "FHL U19 White",
+          "source": null,
+          "teamId": "h20261212001637693a562642b5f324b"
+        }
+      ],
+      "start": "2026-12-20T09:00:00",
+      "startUtc": "2026-12-20T14:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20015,
+      "kind": "pool",
+      "layout": null,
+      "number": "P15",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK THUNDER",
+          "source": null,
+          "teamId": "h20261212001637692d093432fd2bf4a"
+        },
+        {
+          "label": "Pinnacle Graphite",
+          "source": null,
+          "teamId": "h20261212001637692a6c96600121544"
+        }
+      ],
+      "start": "2026-12-20T09:00:00",
+      "startUtc": "2026-12-20T14:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20003,
+      "kind": "pool",
+      "layout": null,
+      "number": "P3",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride White",
+          "source": null,
+          "teamId": "h20261212001637693fcadaa9e67784b"
+        },
+        {
+          "label": "Windy City Flame",
+          "source": null,
+          "teamId": "h20261212001637693e791a5ca4ead42"
+        }
+      ],
+      "start": "2026-12-20T09:30:00",
+      "startUtc": "2026-12-20T14:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20009,
+      "kind": "pool",
+      "layout": null,
+      "number": "P9",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U19 Blue",
+          "source": null,
+          "teamId": "h202612120016376922995badcf6a340"
+        },
+        {
+          "label": "Aim Orange",
+          "source": null,
+          "teamId": "h202612120016376925918bf3d63da4b"
+        }
+      ],
+      "start": "2026-12-20T09:30:00",
+      "startUtc": "2026-12-20T14:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20001,
+      "kind": "pool",
+      "layout": null,
+      "number": "P1",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride Red",
+          "source": null,
+          "teamId": "h202612120016376913a26b465dcfb4a"
+        },
+        {
+          "label": "IFHCK THUNDER",
+          "source": null,
+          "teamId": "h20261212001637692d093432fd2bf4a"
+        }
+      ],
+      "start": "2026-12-20T10:00:00",
+      "startUtc": "2026-12-20T15:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20007,
+      "kind": "pool",
+      "layout": null,
+      "number": "P7",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U19 Orange",
+          "source": null,
+          "teamId": "h202612120016376930ff7b89f2bfd47"
+        },
+        {
+          "label": "Windy City Ice",
+          "source": null,
+          "teamId": "h202612120016376935eaf63fd5fc048"
+        }
+      ],
+      "start": "2026-12-20T10:00:00",
+      "startUtc": "2026-12-20T15:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20002,
+      "kind": "pool",
+      "layout": null,
+      "number": "P2",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL U19 Red",
+          "source": null,
+          "teamId": "h2026121200163769206f308295b8d47"
+        },
+        {
+          "label": "FDL U19 Blue",
+          "source": null,
+          "teamId": "h202612120016376922995badcf6a340"
+        }
+      ],
+      "start": "2026-12-20T10:30:00",
+      "startUtc": "2026-12-20T15:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20017,
+      "kind": "pool",
+      "layout": null,
+      "number": "P17",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Black",
+          "source": null,
+          "teamId": "h202612120016376920881aedf1e3848"
+        },
+        {
+          "label": "Texas Pride White",
+          "source": null,
+          "teamId": "h20261212001637693fcadaa9e67784b"
+        }
+      ],
+      "start": "2026-12-20T10:30:00",
+      "startUtc": "2026-12-20T15:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 21001,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 0
+      },
+      "number": "B1",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool A 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-a"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool F 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-f"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T11:00:00",
+      "startUtc": "2026-12-20T16:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 21004,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 0
+      },
+      "number": "B4",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool B 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-b"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool E 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-e"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T11:00:00",
+      "startUtc": "2026-12-20T16:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 21002,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 1
+      },
+      "number": "B2",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool A 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-a"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool F 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-f"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T11:30:00",
+      "startUtc": "2026-12-20T16:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 21003,
+      "kind": "placement",
+      "layout": {
+        "column": 0,
+        "row": 2
+      },
+      "number": "B3",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool F 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-f"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool A 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-a"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T11:30:00",
+      "startUtc": "2026-12-20T16:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 21005,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 1
+      },
+      "number": "B5",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool B 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-b"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool E 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-e"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T12:00:00",
+      "startUtc": "2026-12-20T17:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 21006,
+      "kind": "placement",
+      "layout": {
+        "column": 1,
+        "row": 2
+      },
+      "number": "B6",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool E 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-e"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool B 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-b"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T12:00:00",
+      "startUtc": "2026-12-20T17:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20011,
+      "kind": "pool",
+      "layout": null,
+      "number": "P11",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "SF Hawks U19",
+          "source": null,
+          "teamId": "h2026121200163769286b1b1e29f0a44"
+        },
+        {
+          "label": "IFHCK WARRIORS",
+          "source": null,
+          "teamId": "h20261212001637692901e0d6648324f"
+        }
+      ],
+      "start": "2026-12-20T12:30:00",
+      "startUtc": "2026-12-20T17:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20012,
+      "kind": "pool",
+      "layout": null,
+      "number": "P12",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Freeze",
+          "source": null,
+          "teamId": "h202612120016376928a5e994aa23a41"
+        },
+        {
+          "label": "Pinnacle Charcoal",
+          "source": null,
+          "teamId": "h20261212001637692a51863d614a940"
+        }
+      ],
+      "start": "2026-12-20T13:00:00",
+      "startUtc": "2026-12-20T18:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20013,
+      "kind": "pool",
+      "layout": null,
+      "number": "P13",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "FHL U19 Blue",
+          "source": null,
+          "teamId": "h202612120016376920ad00ab3d0e945"
+        },
+        {
+          "label": "FDL U19 White",
+          "source": null,
+          "teamId": "h202612120016376929d3486acfb9147"
+        }
+      ],
+      "start": "2026-12-20T13:00:00",
+      "startUtc": "2026-12-20T18:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20018,
+      "kind": "pool",
+      "layout": null,
+      "number": "P18",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "Texas Pride Blue",
+          "source": null,
+          "teamId": "h20261212001637692e7bec1d48dd546"
+        },
+        {
+          "label": "SF Hawks U19",
+          "source": null,
+          "teamId": "h2026121200163769286b1b1e29f0a44"
+        }
+      ],
+      "start": "2026-12-20T13:30:00",
+      "startUtc": "2026-12-20T18:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20006,
+      "kind": "pool",
+      "layout": null,
+      "number": "P6",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "Pinnacle Charcoal",
+          "source": null,
+          "teamId": "h20261212001637692a51863d614a940"
+        },
+        {
+          "label": "FHL U19 Blue",
+          "source": null,
+          "teamId": "h202612120016376920ad00ab3d0e945"
+        }
+      ],
+      "start": "2026-12-20T14:00:00",
+      "startUtc": "2026-12-20T19:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20005,
+      "kind": "pool",
+      "layout": null,
+      "number": "P5",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U19 White",
+          "source": null,
+          "teamId": "h202612120016376929d3486acfb9147"
+        },
+        {
+          "label": "Windy City Freeze",
+          "source": null,
+          "teamId": "h202612120016376928a5e994aa23a41"
+        }
+      ],
+      "start": "2026-12-20T14:00:00",
+      "startUtc": "2026-12-20T19:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20004,
+      "kind": "pool",
+      "layout": null,
+      "number": "P4",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "score": null,
+      "sides": [
+        {
+          "label": "IFHCK WARRIORS",
+          "source": null,
+          "teamId": "h20261212001637692901e0d6648324f"
+        },
+        {
+          "label": "Texas Pride Blue",
+          "source": null,
+          "teamId": "h20261212001637692e7bec1d48dd546"
+        }
+      ],
+      "start": "2026-12-20T14:30:00",
+      "startUtc": "2026-12-20T19:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 20019,
+      "kind": "pool",
+      "layout": null,
+      "number": "P19",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "Windy City Freeze",
+          "source": null,
+          "teamId": "h202612120016376928a5e994aa23a41"
+        },
+        {
+          "label": "FHL U19 Blue",
+          "source": null,
+          "teamId": "h202612120016376920ad00ab3d0e945"
+        }
+      ],
+      "start": "2026-12-20T15:00:00",
+      "startUtc": "2026-12-20T20:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 20020,
+      "kind": "pool",
+      "layout": null,
+      "number": "P20",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "score": null,
+      "sides": [
+        {
+          "label": "FDL U19 White",
+          "source": null,
+          "teamId": "h202612120016376929d3486acfb9147"
+        },
+        {
+          "label": "Pinnacle Charcoal",
+          "source": null,
+          "teamId": "h20261212001637692a51863d614a940"
+        }
+      ],
+      "start": "2026-12-20T15:00:00",
+      "startUtc": "2026-12-20T20:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 21007,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 0
+      },
+      "number": "B7",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool C 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-c"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool D 1st Place",
+          "source": {
+            "place": 1,
+            "poolId": "h202612101045523229c7f5a32d33c4b-d"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T15:30:00",
+      "startUtc": "2026-12-20T20:30:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-1",
+      "key": 21008,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 1
+      },
+      "number": "B8",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool C 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-c"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool D 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-d"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T16:00:00",
+      "startUtc": "2026-12-20T21:00:00Z",
+      "status": "scheduled"
+    },
+    {
+      "divisionKey": 2,
+      "exhibition": false,
+      "fieldId": "field-2",
+      "key": 21009,
+      "kind": "placement",
+      "layout": {
+        "column": 2,
+        "row": 2
+      },
+      "number": "B9",
+      "poolId": null,
+      "score": null,
+      "sides": [
+        {
+          "label": "Pool D 2nd Place",
+          "source": {
+            "place": 2,
+            "poolId": "h202612101045523229c7f5a32d33c4b-d"
+          },
+          "teamId": null
+        },
+        {
+          "label": "Pool C 3rd Place",
+          "source": {
+            "place": 3,
+            "poolId": "h202612101045523229c7f5a32d33c4b-c"
+          },
+          "teamId": null
+        }
+      ],
+      "start": "2026-12-20T16:00:00",
+      "startUtc": "2026-12-20T21:00:00Z",
+      "status": "scheduled"
+    }
+  ],
+  "sourceVersion": "v6_12/12/2026 4:01:39 AM",
+  "teams": [
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478692822c6c2ad7249",
+      "name": "Aim Orange U16",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-aim-orange"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869ad58323742614c",
+      "name": "FDL U16 Aspen",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fdl-aspen"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478693fa5e51a4f5746",
+      "name": "FDL U16 Cypress",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fdl-cypress"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478691c82a4ec5f4b45",
+      "name": "FDL U16 Sequoia",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fdl-sequoia"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h2026121010474786911396ef1bdc740",
+      "name": "FHL Blue",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fhl-blue"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869c88bc7a564a64f",
+      "name": "FHL Red",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fhl-red"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478698e5d14be9cca4e",
+      "name": "FHL White",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-fhl-white"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869da0c52f557a346",
+      "name": "Gateway Stars U16",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-gateway-stars"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h2026121010474787045adda25b71f40",
+      "name": "Gateway Stripes U16",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-gateway-stripes"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h2026121010474786971b84a587c2b40",
+      "name": "IFHCK Pegasus",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-ifhck-pegasus"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478696d8f9fb5237749",
+      "name": "IFHCK Phoenix",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-ifhck-phoenix"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478698c1c2937d8b94a",
+      "name": "IFHCK Spirit",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-ifhck-spirit"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869c8d9331b25674d",
+      "name": "Pinnacle Blue",
+      "poolId": "h20261210104552322bd80185d1d3046-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-pinnacle-blue"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869b0c149c2e5cd43",
+      "name": "Pinnacle Cobalt",
+      "poolId": "h20261210104552322bd80185d1d3046-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-pinnacle-cobalt"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478695ba89548256648",
+      "name": "Pinnacle Indigo",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-pinnacle-indigo"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478692c2ff915b2614b",
+      "name": "Pinnacle Sky",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-pinnacle-sky"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478691a108817215642",
+      "name": "SF Hawks U16",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-sf-hawks"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869e0307de7d07d47",
+      "name": "Texas Pride Blue",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-texas-pride-blue"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747867dc37d639a59f4b",
+      "name": "Texas Pride Red",
+      "poolId": "h20261210104552322bd80185d1d3046-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-texas-pride-red"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h202612101047478696251d701e54b46",
+      "name": "Texas Pride White",
+      "poolId": "h20261210104552322bd80185d1d3046-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-texas-pride-white"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h2026121010474786936d8f1cd52e746",
+      "name": "Windy City Blizzard",
+      "poolId": "h20261210104552322bd80185d1d3046-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-windy-city-blizzard"
+    },
+    {
+      "divisionKey": 1,
+      "id": "h20261210104747869c577bd9b32af4c",
+      "name": "Windy City Frost",
+      "poolId": "h20261210104552322bd80185d1d3046-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u16-windy-city-frost"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376925918bf3d63da4b",
+      "name": "Aim Orange",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-aim-orange"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376922995badcf6a340",
+      "name": "FDL U19 Blue",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fdl-blue"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376930ff7b89f2bfd47",
+      "name": "FDL U19 Orange",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fdl-orange"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376929d3486acfb9147",
+      "name": "FDL U19 White",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fdl-white"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376920ad00ab3d0e945",
+      "name": "FHL U19 Blue",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fhl-blue"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h2026121200163769206f308295b8d47",
+      "name": "FHL U19 Red",
+      "poolId": "h202612101045523229c7f5a32d33c4b-b",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fhl-red"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637693a562642b5f324b",
+      "name": "FHL U19 White",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-fhl-white"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637692d093432fd2bf4a",
+      "name": "IFHCK THUNDER",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-ifhck-thunder"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637692901e0d6648324f",
+      "name": "IFHCK WARRIORS",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-ifhck-warriors"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376920881aedf1e3848",
+      "name": "Pinnacle Black",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-pinnacle-black"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637692a51863d614a940",
+      "name": "Pinnacle Charcoal",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-pinnacle-charcoal"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637692a6c96600121544",
+      "name": "Pinnacle Graphite",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-pinnacle-graphite"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h2026121200163769286b1b1e29f0a44",
+      "name": "SF Hawks U19",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-sf-hawks"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637692e7bec1d48dd546",
+      "name": "Texas Pride Blue",
+      "poolId": "h202612101045523229c7f5a32d33c4b-c",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-texas-pride-blue"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376913a26b465dcfb4a",
+      "name": "Texas Pride Red",
+      "poolId": "h202612101045523229c7f5a32d33c4b-a",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-texas-pride-red"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637693fcadaa9e67784b",
+      "name": "Texas Pride White",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-texas-pride-white"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h20261212001637693e791a5ca4ead42",
+      "name": "Windy City Flame",
+      "poolId": "h202612101045523229c7f5a32d33c4b-e",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-windy-city-flame"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376928a5e994aa23a41",
+      "name": "Windy City Freeze",
+      "poolId": "h202612101045523229c7f5a32d33c4b-d",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-windy-city-freeze"
+    },
+    {
+      "divisionKey": 2,
+      "id": "h202612120016376935eaf63fd5fc048",
+      "name": "Windy City Ice",
+      "poolId": "h202612101045523229c7f5a32d33c4b-f",
+      "record": {
+        "ga": 0,
+        "gd": 0,
+        "gf": 0,
+        "l": 0,
+        "pts": 0,
+        "t": 0,
+        "w": 0
+      },
+      "slug": "u19-windy-city-ice"
+    }
+  ],
+  "tournament": {
+    "endDate": "2026-12-20",
+    "id": "h20261210104552317114ec94fb4a946",
+    "infoUrl": "https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq",
+    "name": "2026 Legacy Center Sports Complex NITQ",
+    "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
+    "startDate": "2026-12-19",
+    "timeZone": "America/New_York",
+    "utcOffset": "-05:00",
+    "venue": {
+      "address": "9299 Goble Dr",
+      "city": "Brighton",
+      "name": "Legacy Center",
+      "state": "MI",
+      "zip": "48116"
+    }
+  }
+}

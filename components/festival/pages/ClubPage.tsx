@@ -14,7 +14,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import ExternalLink from '../../ui/ExternalLink';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalClubSlugs, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -44,7 +44,7 @@ export function clubMetadata(event: FestivalEventId, club: string): Metadata {
   const info = FESTIVAL_EVENTS[event];
   const hasFinals = festivalModel(event).file.games.some((g) => g.kind === 'placement');
   const title = `${view.name} at the ${info.short}`;
-  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams.length, 'team')} (${view.meta[1]}), every game by day and time, pool tables${hasFinals ? ' and finals' : ''}, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
+  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams.length, 'team')} (${view.meta[1]}), every game by day and time, pool tables${hasFinals ? ` and ${placementNouns(info).many}` : ''}, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
     title,
     description,
@@ -197,7 +197,7 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
           <FestivalPoolTable pool={pool} showClub={false} />
           {hasFinals ? (
             <>
-              <h3 className="mt-4 mb-1 text-lead text-ink">Finals</h3>
+              <h3 className="mt-4 mb-1 text-lead text-ink">{placementNouns(m.event).title}</h3>
               <PlacementPath path={path} teamName={card.team.name} />
             </>
           ) : null}

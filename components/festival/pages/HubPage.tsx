@@ -11,7 +11,7 @@ import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../layout/site'
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalTeamSlugs, type FestivalEventId } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalTeamSlugs, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { pastEditionForPage } from '../../../lib/past-results/past-results';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
 import { editionHref } from '../../past-results/past-results-view';
@@ -42,7 +42,7 @@ export function hubMetadata(event: FestivalEventId): Metadata {
   const info = FESTIVAL_EVENTS[event];
   const PAGE_TITLE = info.title;
   const view = buildHubView(festivalModel(event));
-  const what = view.divisions.some((d) => d.hasBracket) ? 'Scores, pool tables and finals' : 'Scores and pool tables';
+  const what = view.divisions.some((d) => d.hasBracket) ? `Scores, pool tables and ${placementNouns(info).many}` : 'Scores and pool tables';
   const california = view.california.length > 0 ? 'Follow your teams; California teams first.' : 'Follow your teams.';
   const description = `${what} of the ${view.name}, ${view.place}, ${view.dates}: ${plural(view.teams, 'team')}, ${view.finals} of ${plural(view.games, 'game')} final, from TourneyMachine. ${california} Unofficial.`;
   return {
@@ -152,7 +152,7 @@ export function HubPage({ event }: { event: FestivalEventId }) {
               </span>{' '}
               {d.hasBracket ? (
                 <Link href={`${d.href}#bracket`} prefetch={false} className="sx-action ml-auto">
-                  Finals
+                  {placementNouns(m.event).title}
                   <span className="sr-only"> &mdash; {d.short}</span>
                 </Link>
               ) : (
@@ -224,6 +224,8 @@ export function HubPage({ event }: { event: FestivalEventId }) {
               staff are the ones to trust.
             </p>
             </>
+          ) : event === 'nitq' ? (
+            <NitqAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} />
           ) : (
             <ShootingStarAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} hasFinals={hasFinals} />
           )}
@@ -234,6 +236,47 @@ export function HubPage({ event }: { event: FestivalEventId }) {
         </div>
       </section>
     </div>
+  );
+}
+
+/**
+ * The National Indoor Tournament Qualifier's "About these results" (DESIGN §49): where the results come from (the
+ * tournament's TourneyMachine pages: its JSON feed is closed), what the qualifier is (USA Field Hockey's NITQ page) and
+ * USA Field Hockey's indoor regulations as they bear on the pages: game length (E.b), points and the tiebreak order
+ * (D.a, D.b), a crossover level at the end (D.b.viii). Nothing on how a team goes on to the NIT beyond the page's "Only
+ * the top 12 teams advance": no source says how the sites' results are compared.
+ */
+function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; infoUrl: string; rulesUrl: string | null }) {
+  return (
+    <>
+      <p className="m-0">
+        Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
+        where USA Field Hockey posts them. This is one of USA Field Hockey’s regional{' '}
+        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink>, for U-16 and U-19 girls’
+        teams to qualify for the National Indoor Tournament in February (“Only the top 12 teams advance to the NIT”,
+        across all the qualifiers). U-16 plays on Saturday and U-19 on Sunday. Times are the venue’s, Eastern (ET), with
+        Pacific (PT) beside each time slot. Indoor games are two 12.5-minute halves.
+      </p>
+      <p className="m-0">
+        Each division plays pools, then crossovers: paired pools meet by place as TourneyMachine draws them (1st v 1st,
+        2nd v 3rd, 3rd v 2nd, 4th v 4th). A crossover level at the end goes straight to a shoot-out; TourneyMachine
+        does not post shoot-outs, so such a game shows “Tied — shoot-out” here, with no winner.
+      </p>
+      <p>
+        Pool tables are in TourneyMachine’s order. USA Field Hockey’s{' '}
+        {rulesUrl ? <ExternalLink href={rulesUrl}>indoor regulations</ExternalLink> : 'indoor regulations'} give 3 points
+        for a win, 1 for a tie and 0 for a loss, and break a tie on points by matches won, then goal difference, then
+        goals for, then the head-to-head result, then a shoot-out (D.b). TourneyMachine posts no head-to-head result or
+        shoot-out to separate teams level on the first four, so here they share a rank (“=1”), and the crossover their
+        place feeds is not settled until the event staff fill it in.
+      </p>
+      <p>
+        While games are on, this page is checked for new scores every 10 minutes, and a new result appears here a few
+        minutes after the check that finds it. TourneyMachine’s pages do not say when a game is under way, so a game
+        shows here only as to come or final. Scores at the courts are often entered late. These results are unofficial:
+        TourneyMachine and the event staff are the ones to trust.
+      </p>
+    </>
   );
 }
 

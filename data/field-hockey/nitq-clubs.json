@@ -1,0 +1,265 @@
+{
+  "checkedOn": "2026-12-18",
+  "clubs": [
+    {
+      "california": false,
+      "description": null,
+      "evidence": [
+        {
+          "quote": "Aim St. Louis, Mo. 10",
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams"
+        },
+        {
+          "quote": "Aim St. Louis, Mo. 10",
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams"
+        },
+        {
+          "quote": "Aim Blue Aim Field Hockey MO",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Aim was the first program in St. Louis to offer year-round select Club teams.",
+          "url": "https://aimfieldhockey.com/club-info-teams/"
+        }
+      ],
+      "match": [
+        "aim"
+      ],
+      "name": "Aim",
+      "norCal": false,
+      "region": "St. Louis, Mo.",
+      "siteClub": null,
+      "slug": "aim",
+      "website": "https://aimfieldhockey.com/"
+    },
+    {
+      "california": false,
+      "description": "Ann Arbor club, founded in 2009, offering a year-round Elite travel club and a seasonal Academy of clinics, leagues and training.",
+      "evidence": [
+        {
+          "quote": "FDL FHC was established by Maren and Ryan Langford in 2009 to provide field hockey players with more opportunities to play locally. Three years later, we expanded our club to travel in order to answer the demand in Ann Arbor.",
+          "url": "https://fdlfhc.com/"
+        },
+        {
+          "quote": "Looking to just play seasonally/occasionally, through clinics, leagues and training?",
+          "url": "https://fdlfhc.com/"
+        },
+        {
+          "quote": "Shooting Star Thanksgiving 2026",
+          "url": "https://fdlfhc.com/shooting-star-2026"
+        }
+      ],
+      "match": [
+        "fdl"
+      ],
+      "name": "FDL FHC",
+      "norCal": false,
+      "region": "Ann Arbor, Mich.",
+      "siteClub": null,
+      "slug": "fdl-fhc",
+      "website": "https://fdlfhc.com/"
+    },
+    {
+      "california": false,
+      "description": "Field Hockey Life runs leagues, travel teams, camps and clinics for elementary-age players through adults in Cincinnati, Cleveland and Columbus, Ohio.",
+      "evidence": [
+        {
+          "quote": "FHL\nOxford, Ohio",
+          "url": "https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams"
+        },
+        {
+          "quote": "We train in three major cities in Ohio - Columbus, Cincinnati, and Cleveland.",
+          "url": "https://fieldhockeylife.com/our-mission/"
+        },
+        {
+          "quote": "s premier field hockey club... offers field hockey programs in Cincinnati, Cleveland, and Columbus.\" Its social handle is @fhlifeclub, matching USA Field Hockey",
+          "url": "https://fieldhockeylife.com/"
+        }
+      ],
+      "match": [
+        "fhl"
+      ],
+      "name": "FHL",
+      "norCal": false,
+      "region": "Oxford, Ohio",
+      "siteClub": null,
+      "slug": "fhl",
+      "website": "https://fieldhockeylife.com/"
+    },
+    {
+      "california": false,
+      "description": "Founded in 1984, Gateway runs leagues, camps, lessons and year-round club teams from U8 to U19 for players in the St. Louis area.",
+      "evidence": [
+        {
+          "quote": "Since 1984, Gateway Field Hockey has paved the way for thousands of athletes in the St. Louis area to grow their love of the game.",
+          "url": "https://gatewayfieldhockey.com/"
+        },
+        {
+          "quote": "We offer Elite Club in U8, U10, U12, U14, U16, and U19.",
+          "url": "https://gatewayfieldhockey.com/elite-club/"
+        },
+        {
+          "quote": "Gateway Field Hockey (225556)",
+          "url": "https://gatewayfieldhockey.com/"
+        }
+      ],
+      "match": [
+        "gateway"
+      ],
+      "name": "Gateway",
+      "norCal": false,
+      "region": "St. Louis, Mo.",
+      "siteClub": null,
+      "slug": "gateway",
+      "website": "https://gatewayfieldhockey.com/"
+    },
+    {
+      "california": false,
+      "description": "A Louisville club offering travel and non-travel programs, small-group lessons and tournaments for players from U8 through U19.",
+      "evidence": [
+        {
+          "quote": "600 N. English Station Road Louisville, KY 40223",
+          "url": "https://ifhckfieldhockey.com/about-us"
+        },
+        {
+          "quote": "We provide comprehensive development from U8 through U19",
+          "url": "https://ifhckfieldhockey.com/about-us"
+        },
+        {
+          "quote": "IFHCK (225503)",
+          "url": "https://ifhckfieldhockey.com/"
+        }
+      ],
+      "match": [
+        "ifhck"
+      ],
+      "name": "IFHCK",
+      "norCal": false,
+      "region": "Louisville, Ky.",
+      "siteClub": null,
+      "slug": "ifhck",
+      "website": "https://ifhckfieldhockey.com/"
+    },
+    {
+      "california": false,
+      "description": "A Michigan club, founded in 2009, offering seasonal training programs and travel teams for players in the Ann Arbor and Grand Rapids areas.",
+      "evidence": [
+        {
+          "quote": "FIELD HOCKEY CLUB IN ANN ARBOR AND GRAND RAPIDS, MI",
+          "url": "https://pinnaclefieldhockey.com/"
+        },
+        {
+          "quote": "Since our founding in 2009, Pinnacle has proudly served the Michigan field hockey community ... Our Pinnacle Travel teams, anchored in Ann Arbor and Grand Rapids",
+          "url": "https://pinnaclefieldhockey.com/about-us/"
+        },
+        {
+          "quote": "Pinnacle Field Hockey",
+          "url": "https://pinnaclefieldhockey.com/"
+        }
+      ],
+      "match": [
+        "pinnacle"
+      ],
+      "name": "Pinnacle Field Hockey",
+      "norCal": false,
+      "region": "Ann Arbor, Mich.",
+      "siteClub": null,
+      "slug": "pinnacle-field-hockey",
+      "website": "https://pinnaclefieldhockey.com/"
+    },
+    {
+      "california": true,
+      "description": "A San Francisco youth club with fall, winter and spring seasons and summer camps, in age groups from U06 to U19.",
+      "evidence": [
+        {
+          "quote": "December 19 – U16 Girls National Indoor Tournament Qualifier, Brighton MI December 20 – U19 Girls National Indoor Tournament Qualifier, Brighton MI",
+          "url": "https://sfyouthfieldhockey.com/winter-teams/"
+        },
+        {
+          "quote": "offer year-round opportunities to play: Fall, Winter, and Spring Seasons and Summer Camps.",
+          "url": "https://sfyouthfieldhockey.com/program-overview/"
+        },
+        {
+          "quote": "U06, U08, U10 practice 1x/week (fall, winter, spring) U12, U14 practice 2x/week (fall, winter, spring) U16, U19 practice 3x",
+          "url": "https://sfyouthfieldhockey.com/program-overview/"
+        }
+      ],
+      "match": [
+        "sf hawks"
+      ],
+      "name": "San Francisco Hawks",
+      "norCal": true,
+      "region": "San Francisco, Calif.",
+      "siteClub": "sf-hawks",
+      "slug": "san-francisco-hawks"
+    },
+    {
+      "california": false,
+      "description": "Year-round Houston club offering leagues, camps and U8 to U19 travel teams, training players from as young as 3 until they enter college.",
+      "evidence": [
+        {
+          "quote": "2415 McAllister Road Houston, TX 77092",
+          "url": "https://txpridefh.com/"
+        },
+        {
+          "quote": "We will foster not only skill development from as young as 3 years old",
+          "url": "https://txpridefh.com/why-we-got-started.html"
+        },
+        {
+          "quote": "Texas Pride Field Hockey - Home",
+          "url": "https://txpridefh.com"
+        }
+      ],
+      "match": [
+        "texas pride"
+      ],
+      "name": "Texas Pride",
+      "norCal": false,
+      "region": "Houston, Texas",
+      "siteClub": null,
+      "slug": "texas-pride",
+      "website": "https://txpridefh.com"
+    },
+    {
+      "california": false,
+      "description": "Chicago-area club, founded in 1991, offering travel, indoor, academy and camp programs for girls and boys from age five through college.",
+      "evidence": [
+        {
+          "quote": "Northbrook IL 60062",
+          "url": "https://www.windycityfieldhockey.com/page/our-mission"
+        },
+        {
+          "quote": "We offer activities for girls and boys from five year old's through college.",
+          "url": "https://www.windycityfieldhockey.com/page/our-mission"
+        },
+        {
+          "quote": "Our Mission -- Windy City Field Hockey",
+          "url": "https://www.windycityfieldhockey.com"
+        }
+      ],
+      "match": [
+        "windy city"
+      ],
+      "name": "Windy City",
+      "norCal": false,
+      "region": "Northbrook, Ill.",
+      "siteClub": null,
+      "slug": "windy-city",
+      "website": "https://www.windycityfieldhockey.com"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
+      "what": "TourneyMachine’s team names, which the match prefixes are written against"
+    },
+    {
+      "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
+      "what": "USA Field Hockey’s 2026 Festival participating clubs: the display names of the clubs both events share"
+    },
+    {
+      "url": "https://sfyouthfieldhockey.com/winter-teams/",
+      "what": "San Francisco Youth Field Hockey Club’s winter teams: the Brighton qualifier, U16 and U19"
+    }
+  ]
+}

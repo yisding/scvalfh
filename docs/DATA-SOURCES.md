@@ -5166,6 +5166,49 @@ which settled the bullets marked "2026-12-12".
   bundled transcription plus a hash check is the honest equivalent (§1.3a).
 
 
+### 1.16d NATIONAL INDOOR TOURNAMENT QUALIFIER — TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, `data/field-hockey/nitq-clubs.json`)
+
+USA Field Hockey's 2026-27 National Indoor Tournament Qualifier at the Legacy Center, 9299 Goble Dr, Brighton, MI 48116
+(Sat Dec 19 U-16 girls, Sun Dec 20 U-19 girls; `/nitq`, DESIGN §49). Found 2026-12-18 through TourneyMachine's public
+search, `https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, which listed three 2026-27 NITQ sites
+(Collegeville, Brighton, Ithaca); Brighton is SF Hawks' (`club-events.json` `nitq-2026-27`, from their winter teams
+page: "December 19 – U16 Girls National Indoor Tournament Qualifier, Brighton MI December 20 – U19 Girls National
+Indoor Tournament Qualifier, Brighton MI"). Tournament `h20261210104552317114ec94fb4a946`, "2026 Legacy Center Sports
+Complex NITQ", divisions "U-16 Girls" (`h20261210104552322bd80185d1d3046`) and "U-19 Girls"
+(`h202612101045523229c7f5a32d33c4b`).
+
+- **The feed is closed.** `Public/Service/JSON/TournamentResults.aspx?IDTournament=…&nofile=true` answered a 302 to an
+  error page on 2026-12-18 for Brighton and for the other two NITQ sites, while Shooting Star's (§1.16a) still
+  answered. `TournamentResultsLastUpdated.aspx` does answer (`"v6_12\/12\/2026 4:01:39 AM"`), so the version check
+  of §1.16 is unchanged.
+- **The HTML pages.** `Public/Results/Tournament.aspx?IDTournament=…` (about 60 KB: the name, "Dec 19 - 20, 2026",
+  each division's name and hex id) and `Public/Results/Division.aspx?IDTournament=…&IDDivision=…` (about 215-260 KB:
+  the pool tables in TourneyMachine's order with W, L, T, P, GD and GS, every game row with its number, day, time,
+  "Legacy Center - Field 1", sides with `data-teamid` once named, and scores once posted, and the bracket drawing,
+  whose `game selectable` boxes give each crossover's left/top). Read by `scripts/fetch-festival.ts` (`--event nitq`,
+  `source: 'pages'`) through `lib/sources/tourneymachine-pages.ts`; the pages as read on 2026-12-18 are
+  `tests/fixtures/nitq/` (`tests/nitq-normalize.test.ts`). They hold no coordinates, no game state but the score,
+  no pool or game keys, and, once a crossover side is filled, no word of the pool place it came from (DESIGN §49.1).
+- **Structure on 2026-12-18.** Six pools per division (U-16: 4, 4, 3, 3, 4, 4 teams; U-19: 3, 3, 3, 4, 3, 3), every
+  pool a round robin on Field 1 and Field 2, then "B" crossovers drawn as "Pools A and F Crossovers" and so on: 1st v
+  1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th where both pools have a 4th. 71 games, 20 of them crossovers; every game
+  starts on the half hour (8 AM to 7:30 PM Saturday, 8 AM to 4 PM Sunday).
+- **The rules.** USA Field Hockey's indoor regulations, "1 November 2026 - USA Field Hockey Indoor Regulations"
+  (`lib/festival/events.ts` `rulesUrl`, read 2026-12-18): NITQ games are "two 12.5-minute halves with a 2-minute
+  halftime" (E.b); a win 3 points, a tie 1, a loss 0 (D.a); ties in a pool broken by points, matches won, goal
+  differential, goals for, head to head, then a shoot-out (D.b); and in crossover play a tie goes "directly to the
+  designated court" for a shoot-out (D.b.viii). The qualifiers page (`infoUrl`): "The NITQs are regionally held
+  tournaments, for teams in the U-16 Girls and U-19 Girls divisions to qualify for the NIT", and "Only the top 12
+  teams advance to the NIT."
+
+**Clubs (`data/field-hockey/nitq-clubs.json`), by hand on 2026-12-18.** Nine clubs cover all 41 teams, every one a
+club of the festival's or Shooting Star's clubs files, copied with their quoted sources: Aim, FDL FHC, FHL, Gateway,
+IFHCK, Pinnacle Field Hockey, San Francisco Hawks (site club `sf-hawks`, Northern California; the winter teams quote
+above), Texas Pride and Windy City.
+
+**Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each day of play: the 30-byte
+version check each time, the three pages (about 540 KB) only when it moved.
+
 ## 2. Verified constants for 2026-27
 
 ```ts

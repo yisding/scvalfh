@@ -123,8 +123,9 @@ export function cronList(values: Iterable<number>): string {
  * day; within a day, the hours that share the same minutes share a line. For today's file:
  *   '7,17,27,37,47,57 14-22 26 11 *', '7,17,27,37,47,57 14-23 27 11 *', '7,17,27,37,47,57 0,14-20 28 11 *',
  *   '10 0 27 11 *', '10 2,22 28 11 *'.
+ * `clearHoursUtc` leaves out every run in those UTC hours (the NITQ's: 13, the NCVA refresh's morning hour).
  */
-export function festivalCrons(slots: readonly SlotTimes[]): string[] {
+export function festivalCrons(slots: readonly SlotTimes[], clearHoursUtc: readonly number[] = []): string[] {
   const lines: string[] = [];
   for (const kind of ['slot', 'catch-up'] as const) {
     // UTC day ('MM-DD', which sorts as the days do within a year) → hour → minutes.
@@ -132,6 +133,9 @@ export function festivalCrons(slots: readonly SlotTimes[]): string[] {
     for (const run of festivalRuns(slots)) {
       if (run.kind !== kind) continue;
       const d = new Date(run.at);
+      // An hour kept clear for another workflow (lib/festival/events.ts cronClearHoursUtc): its runs are left out, and
+      // the next hour's runs read what they would have.
+      if (clearHoursUtc.includes(d.getUTCHours())) continue;
       const day = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
       const hours = days.get(day) ?? new Map<number, Set<number>>();
       days.set(day, hours);

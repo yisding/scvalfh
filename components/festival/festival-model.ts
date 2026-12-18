@@ -4,6 +4,7 @@ import {
   festivalClubs,
   festivalSlots,
   getFestival,
+  placementNouns,
   type FestivalClub,
   type FestivalEventId,
   type FestivalEventInfo,
@@ -495,6 +496,8 @@ export interface GameRowModel {
   teamSlugs: string[];
   /** A placement game's place on its division page. */
   bracketHref: string | null;
+  /** The link's word: 'Finals', or the NITQ's 'Crossovers' (lib/festival/events.ts placementNouns). */
+  placementTitle: string;
 }
 
 /**
@@ -508,7 +511,7 @@ export function crossoverLabel(m: FestivalModel, game: FestivalGame): string {
 /** What a game row says it is beside its division: its pool, its crossover pools, or its final. */
 function stageLabel(m: FestivalModel, game: FestivalGame, poolName: string | null): string {
   if (poolName) return poolName;
-  return game.kind === 'crossover' ? crossoverLabel(m, game) : finalLabel(game);
+  return game.kind === 'crossover' ? crossoverLabel(m, game) : finalLabel(game, m.event.placementWord);
 }
 
 export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
@@ -544,6 +547,7 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
     note,
     teamSlugs: gameTeamSlugs(sides),
     bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}` : null,
+    placementTitle: placementNouns(m.event).title,
   };
 }
 
@@ -650,6 +654,8 @@ export interface TeamGameModel {
   /** 'Tied — shoot-out', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
   note: string | null;
   bracketHref: string | null;
+  /** The link's word: 'Finals', or the NITQ's 'Crossovers' (lib/festival/events.ts placementNouns). */
+  placementTitle: string;
 }
 
 export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): TeamGameModel {
@@ -663,7 +669,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
   if (game.status === 'final' && game.score) chip = own.result === 'won' ? 'W' : own.result === 'lost' ? 'L' : 'T';
   const division = m.divisionByKey.get(game.divisionKey)!;
   const note = [
-    game.kind === 'placement' ? `${finalLabel(game)} · ${game.number}` : null,
+    game.kind === 'placement' ? `${finalLabel(game, m.event.placementWord)} · ${game.number}` : null,
     game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
     isShootoutTie(game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
@@ -686,6 +692,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
     score: game.score && game.status !== 'scheduled' ? `${game.score[i]}${EN_DASH}${game.score[1 - i]}` : null,
     note: note || null,
     bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}` : null,
+    placementTitle: placementNouns(m.event).title,
   };
 }
 
@@ -701,8 +708,11 @@ export function teamGames(m: FestivalModel, teamId: string): TeamGameModel[] {
  * places of a single pool): the same place of two pools → '1st-place final', '2nd-place final'; 1st v 2nd of one
  * pool → 'Final: 1st v 2nd'; any other pair → '3rd v 4th'.
  */
-export function finalLabel(game: Pick<FestivalGame, 'sides'>): string {
+export function finalLabel(game: Pick<FestivalGame, 'sides'>, word: FestivalEventInfo['placementWord'] = 'finals'): string {
   const [a, b] = game.sides.map((s) => s.source?.place ?? 0);
+  // The NITQ's crossovers (DESIGN §49) pair 1st v 1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th: no place is a final, so
+  // each says only which places meet, in the sides' order ('2nd v 3rd crossover').
+  if (word === 'crossovers') return a && b ? `${ordinal(a)} v ${ordinal(b)} crossover` : 'Crossover';
   if (!a || !b) return 'Final';
   if (a === b) return `${ordinal(a)}-place final`;
   const [lo, hi] = a < b ? [a, b] : [b, a];
@@ -737,7 +747,7 @@ export function placementGame(m: FestivalModel, game: FestivalGame): PlacementGa
     when: whenET(game.startUtc),
     field: fieldName(m, game.fieldId),
     sides: sidesOf(m, game),
-    label: finalLabel(game),
+    label: finalLabel(game, m.event.placementWord),
     note: isShootoutTie(game) ? SHOOTOUT_WORDS : null,
   };
 }
@@ -816,6 +826,8 @@ export interface PlacementPathModel {
   /** One entry per place its pool feeds into a placement game, in place order. Empty: the pool feeds none. */
   entries: PathEntryModel[];
   bracketHref: string;
+  /** The link's word: 'Finals', or the NITQ's 'Crossovers' (lib/festival/events.ts placementNouns). */
+  placementTitle: string;
 }
 
 /**
@@ -839,7 +851,7 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
       const opponent = sides[1 - i];
       push(byPlace, side.source.place, {
         number: g.number,
-        label: finalLabel(g),
+        label: finalLabel(g, m.event.placementWord),
         href: `${divisionHref(division.slug, m.base)}#${gameAnchor(g.number)}`,
         when: whenET(g.startUtc),
         field: fieldName(m, g.fieldId),
@@ -867,6 +879,7 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
         return { place: p, placeWord: ordinal(p), current, nowWords, games };
       }),
     bracketHref: `${divisionHref(division.slug, m.base)}#bracket`,
+    placementTitle: placementNouns(m.event).title,
   };
 }
 

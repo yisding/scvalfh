@@ -36,6 +36,9 @@
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
+ * | `/nitq`, `/nitq/schedule`, `/nitq/clubs` HTML gzip (field hockey, DESIGN §49) | ≤ NITQ_HUB ×, NITQ_SCHEDULE ×, NITQ_CLUBS × baseline `schedule` |
+ * | largest `/nitq/<division>`, `/nitq/clubs/<club>`, `/nitq/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
+ * | first-load JS of the same five `/nitq` routes | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
@@ -166,6 +169,20 @@ const KB = 1024;
  * 2026-11-10 moved the Next lines' allowance.
  */
 const VINEXT_RUNTIME = 33 * KB;
+
+/**
+ * The National Indoor Tournament Qualifier's pages (/nitq, DESIGN §49.6), each a multiple of the baseline `schedule`
+ * page's HTML gzip, by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal) from the larger of two
+ * builds: the committed file (no game played) and the same file with every game final and every crossover side named.
+ * Measured 2026-12-18 (next 16.4.6), baseline `schedule` 117.6 KB: hub 27.3 / 28.9 KB, schedule 24.5 / 25.7, clubs
+ * 20.0 / 20.2, largest division 27.2 / 29.2 (u16), club 26.9 / 28.4 (pinnacle-field-hockey), team 18.5 / 18.8.
+ */
+const NITQ_HUB = 0.3;
+const NITQ_SCHEDULE = 0.3;
+const NITQ_CLUBS = 0.2;
+const NITQ_DIVISION = 0.3;
+const NITQ_CLUB = 0.3;
+const NITQ_TEAM = 0.2;
 
 interface Weights { html: number; htmlGzip: number; rsc: number; rscGzip: number; firstLoadJs: number }
 type BaselineName = 'index' | 'standings' | 'schedule' | 'playoffs' | 'teams';
@@ -324,6 +341,10 @@ if (!workerOnly) {
     check('/shootingstar HTML gzip', gz(file('shootingstar.html')), 0.9 * sched, '0.9 × schedule');
     check('/shootingstar/schedule HTML gzip', gz(file('shootingstar/schedule.html')), 1.2 * sched, '1.2 × schedule');
     check('/shootingstar/clubs HTML gzip', gz(file('shootingstar/clubs.html')), 0.5 * sched, '0.5 × schedule');
+    // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): 71 games, 41 teams (NITQ_* above).
+    check('/nitq HTML gzip', gz(file('nitq.html')), NITQ_HUB * sched, `${NITQ_HUB} × schedule`);
+    check('/nitq/schedule HTML gzip', gz(file('nitq/schedule.html')), NITQ_SCHEDULE * sched, `${NITQ_SCHEDULE} × schedule`);
+    check('/nitq/clubs HTML gzip', gz(file('nitq/clubs.html')), NITQ_CLUBS * sched, `${NITQ_CLUBS} × schedule`);
     // The largest page of each family, by name. festival/schedule.html and festival/clubs.html share the
     // division pages' folder and are not division pages.
     for (const [family, what, times] of [
@@ -333,10 +354,13 @@ if (!workerOnly) {
       ['shootingstar', 'division', 0.7],
       ['shootingstar/clubs', 'club', 0.5],
       ['shootingstar/teams', 'team', 0.3],
+      ['nitq', 'division', NITQ_DIVISION],
+      ['nitq/clubs', 'club', NITQ_CLUB],
+      ['nitq/teams', 'team', NITQ_TEAM],
     ] as const) {
       const dir = path.join(APP, family);
       const pages = existsSync(dir)
-        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar') && (f === 'schedule.html' || f === 'clubs.html')))
+        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar' || family === 'nitq') && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
         failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
@@ -489,6 +513,11 @@ if (!workerOnly) {
             '/shootingstar/[division]',
             '/shootingstar/clubs/[club]',
             '/shootingstar/teams/[team]',
+            '/nitq',
+            '/nitq/schedule',
+            '/nitq/[division]',
+            '/nitq/clubs/[club]',
+            '/nitq/teams/[team]',
           ].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )

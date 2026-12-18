@@ -38,7 +38,7 @@ export const FEST_FOLLOW_RESTAMP = '__sxFest';
  * each event's stale-slug cleanup (FestivalFollowSync) never drops the other's follows. The festival's are the
  * constants above, unchanged.
  */
-export type FollowEventId = 'festival' | 'shootingstar';
+export type FollowEventId = 'festival' | 'shootingstar' | 'nitq';
 
 export interface FollowConfig {
   key: string;
@@ -64,6 +64,14 @@ export const FOLLOW_CONFIG: Readonly<Record<FollowEventId, FollowConfig>> = {
     restamp: '__sxStar',
     overAttr: 'data-star-over',
     noticeAttr: 'data-star-notice',
+  },
+  // The National Indoor Tournament Qualifier (DESIGN §49): its slugs ('u16-sf-hawks') overlap the others' too.
+  nitq: {
+    key: 'scvalfh.nitqTeams',
+    attr: 'data-nitq-follow',
+    restamp: '__sxNitq',
+    overAttr: 'data-nitq-over',
+    noticeAttr: 'data-nitq-notice',
   },
 };
 

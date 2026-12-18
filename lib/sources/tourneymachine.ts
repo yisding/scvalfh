@@ -241,8 +241,9 @@ function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['
   const named = /\b(\d+)\s*v\s*(\d+)\b/i.exec(name);
   // A division whose name gives no format takes the event's stated one (Shooting Star's "U16 Team Division": the
   // organizer lists "U19 11v11, U16 11v11, U14 11v11"); a name that gives another format still fails.
+  // The NITQ's "U-16 Girls" names none and is indoor hockey (lib/festival/events.ts defaultFormat 'Indoor').
   const format = named ? `${named[1]}v${named[2]}` : defaultFormat;
-  if (format === null || !['11v11', '7v7'].includes(format)) {
+  if (format === null || !(named ? ['11v11', '7v7'] : ['11v11', '7v7', 'Indoor']).includes(format)) {
     throw new Error(`tourneymachine: division ${key} (${name}) names no 11v11 or 7v7 format`);
   }
   if (!age && !/\badult/i.test(name)) throw new Error(`tourneymachine: division ${key} (${name}) names no age group`);
@@ -257,7 +258,7 @@ function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['
 
 /** A division's qualifier when its age group has more than one: Co-Ed, else the format. */
 const qualifier = (d: DivisionFacts): { slug: string; label: string } =>
-  d.coed ? { slug: 'coed', label: 'Co-Ed' } : { slug: d.format, label: d.format };
+  d.coed ? { slug: 'coed', label: 'Co-Ed' } : { slug: d.format.toLowerCase(), label: d.format };
 
 /** Display order: youngest first and adults last; within an age, Co-Ed, then 7v7, then 11v11. */
 function byDivisionOrder(a: DivisionFacts, b: DivisionFacts): number {
@@ -352,7 +353,7 @@ export interface NormalizeOptions {
   /** Read a game between two pools of a division as a crossover game (lib/festival/events.ts crossoverGames). */
   crossoverGames?: boolean;
   /** The format of a division whose name gives none (lib/festival/events.ts defaultFormat). */
-  defaultFormat?: '11v11' | '7v7' | null;
+  defaultFormat?: FestivalDivision['format'] | null;
   /** A complex's name as printed beside its fields, when there is more than one (lib/festival/events.ts siteNames). */
   siteNames?: Readonly<Record<string, string>>;
 }

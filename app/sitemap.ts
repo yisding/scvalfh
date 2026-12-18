@@ -104,6 +104,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const festivalClubsStamp = new Date(Math.max(festivalStamp.getTime(), Date.parse(getFestivalClubsFile().checkedOn)));
   const starStamp = new Date(getFestival('shootingstar').fetchedAt);
   const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
+  const nitqStamp = new Date(getFestival('nitq').fetchedAt);
+  const nitqClubsStamp = new Date(Math.max(nitqStamp.getTime(), Date.parse(getFestivalClubsFile('nitq').checkedOn)));
 
   // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
   const leagues = leagueEntries();
@@ -304,6 +306,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
+  // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): the same family under /nitq.
+  const nitqRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
+    ? [
+        { url: url('/nitq'), lastModified: nitqStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
+        { url: url('/nitq/schedule'), lastModified: nitqStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        { url: url('/nitq/clubs'), lastModified: nitqClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        ...festivalDivisionSlugs('nitq').map((division) => ({
+          url: url(`/nitq/${division}`),
+          lastModified: nitqStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.5,
+        })),
+        ...festivalClubSlugs('nitq').map((club) => ({
+          url: url(`/nitq/clubs/${club}`),
+          lastModified: nitqClubsStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+        ...festivalTeamSlugs('nitq').map((team) => ({
+          url: url(`/nitq/teams/${team}`),
+          lastModified: nitqStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+      ]
+    : [];
+
   // The January 2027 events before their schedules are out (DESIGN §38): one page each, stamped with the day its
   // facts were last read.
   const upcomingRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
@@ -380,6 +409,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     ...festivalRoutes,
     ...shootingStarRoutes,
+    ...nitqRoutes,
     ...upcomingRoutes,
     ...pastRoutes,
     ...leagueRoutes,

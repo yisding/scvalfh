@@ -231,3 +231,26 @@ export function parseTmDivisionPage(html: string): TmPageDivision {
     : null;
   return { champion, pools: parsePools(html), games: parseGames(html) };
 }
+
+export interface TmPageBracketBox {
+  /** The game's number, "B9". */
+  number: string;
+  /** The box's place in TourneyMachine's drawing, in pixels. */
+  left: number;
+  top: number;
+}
+
+/**
+ * The division page's bracket drawing: one `div.game` box per placement game, absolutely placed (`left`, `top`), its
+ * game named in a span's title ("B9 - Sat 12/19 7:30PM Legacy Center - Field 2"). The live NITQ (DESIGN §49) reads
+ * its crossover layout from it, as the JSON feed's LP and TP give the festival's.
+ */
+export function parseTmBracketBoxes(html: string): TmPageBracketBox[] {
+  const boxes: TmPageBracketBox[] = [];
+  const re = /<div id='[^']*' class="game selectable" style='[^']*left:\s*(\d+)px;\s*top:\s*(\d+)px;?'>([\s\S]*?)(?=<div id='[^']*' class="(?:game|note) selectable"|$)/g;
+  for (const m of html.matchAll(re)) {
+    const title = must(/title='([A-Z]+\d+) - /.exec(m[3]), 'bracket box game number');
+    boxes.push({ number: title[1], left: Number(m[1]), top: Number(m[2]) });
+  }
+  return boxes;
+}

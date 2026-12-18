@@ -7242,3 +7242,85 @@ scores, the leaderboards, the commitments, a club's player list, a club team's r
 lines of a tracked school. A name no registry row stands behind (a club league roster's row of no tracked player)
 has any nickname it carries written in quotes (`lib/players/name-display.ts`); parentheses that hold no nickname
 stay as typed.
+
+## 49. National Indoor Tournament Qualifier (2026-12-18)
+
+Owner ask, 2026-12-18: "Can we add a tournament page for the national indoor qualifier?" USA Field Hockey's 2026-27
+National Indoor Tournament Qualifiers are regional indoor events for U-16 and U-19 girls' teams; SF Hawks enter the one
+at the Legacy Center, Brighton, Mich. (U-16 Saturday Dec 19, U-19 Sunday Dec 20; data/field-hockey/club-events.json
+`nitq-2026-27`). Its schedule is on TourneyMachine (41 teams, 12 pools, 71 games on two courts), so it joins the
+`/festival` family as §38.3 describes, as a third event under `/nitq`: §35 and §37 hold for it except where this
+section says otherwise. It is built the day before play starts, with no game played.
+
+### 49.1 The pages source
+
+TourneyMachine's JSON feed answers a 302 for this tournament (DATA-SOURCES §1.16d), so the event reads the HTML pages
+instead (`source: 'pages'` in `lib/festival/events.ts`): `lib/sources/tourneymachine-pages.ts` turns the tournament page
+and its two division pages (parsed by `lib/sources/tourneymachine-html.ts`, which also reads the bracket drawing's game
+boxes) into the same `FestivalFile`. What the pages lack the event supplies or the normalizer derives:
+
+- **Venue.** None on the pages: the event's `venue` (the Legacy Center's address from USA Field Hockey's page). The
+  schema's venue `lat`/`lng` became optional; no page reads them.
+- **Keys.** Divisions are keyed 1, 2 in page order; a pool is `<IDDivision>-<letter>`; a game is division × 10,000
+  (+ 1,000 for a "B" game) + its number.
+- **Live state.** None: a game with a score is final, one without is to come. The hub says so.
+- **Crossover sources.** A side reads "Pool A 1st Place" until the staff fill it with a team's name, after which the
+  page no longer says which place it came from. The committed file's source for that game is kept; with none, the
+  team's own pool and place in TourneyMachine's table.
+- **Format.** The divisions name no 11v11 or 7v7; the schema's format enum gains `'Indoor'` (`defaultFormat`).
+
+### 49.2 Crossovers, not finals
+
+Every "B" game is fed from pool places: paired pools meet by place (Pool A v Pool F: 1st v 1st, 2nd v 3rd both ways,
+4th v 4th; B v E; C v D), as TourneyMachine draws them. They are the schema's `placement` games, so the bracket,
+placement path and "If 1st in Pool E" lines are §35's; only the words differ. `placementWord: 'crossovers'`
+(`placementNouns` in `lib/festival/events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
+"1st v 1st crossover", and the division's summary `crossoversSummary` (components/festival/division-view.ts). Nothing
+says champion or finals: USA Field Hockey takes "the top 12 teams" to the NIT across all the qualifiers, and no source
+says how a qualifier's results count, so the pages do not guess. The home notice's "finals" line is the festival's
+only (`placementWord === 'finals'`).
+
+### 49.3 Rules
+
+From USA Field Hockey's indoor regulations (1 November 2026; `rulesUrl`): two 12.5-minute halves with a 2-minute
+halftime (E.b; `statedGameWords`, on the division pages), 3/1/0 points (D.a), the tiebreak order points, matches won,
+goal difference, goals for, head-to-head, shoot-out (D.b; `tiebreak: 'usafh'`, the festival's), and a crossover level
+at the end going straight to a shoot-out (D.b.viii). "About these results" says each, with the regulations linked. The
+division page's note does not repeat the festival's "TourneyMachine lists them alphabetically": the NITQ's pages list
+level teams in their own order (Pool A at 0-0 starts with Texas Pride Red), so it says that order settles nothing.
+
+### 49.4 Routes, surfacing, following
+
+The six routes under `/nitq` (divisions `u16`, `u19`), prerendered and in every registry as §37.2. An "Indoor qualifier"
+row after "Shooting Star" in the More sheet, and a home notice ("National Indoor Tournament Qualifier in Brighton",
+"Brighton, Mich. · Dec 19–20") below the other two, with its own over-stamp (`<html data-nitq-over>`). SF Hawks
+(`san-francisco-hawks`, site club `sf-hawks`) is a Northern California club, so the hub draws the California section,
+and the site's SF Hawks club page links "At the National Indoor Tournament Qualifier". Follows: key
+`scvalfh.nitqTeams`, `<html data-nitq-follow>`, restamp `__sxNitq`; the head script with the third row is 862 B,
+under its 896 B line.
+
+### 49.5 Refresh
+
+`.github/workflows/update-data-nitq.yml`, §37.5's job with `--event nitq`, the NITQ tests (`tests/nitq-file.test.ts`)
+and copy check (`tests/ui/nitq-pages.test.ts`). Games start every 30 minutes and are scheduled as 27 (`scheduleGameMinutes`),
+so the derived runs are every 10 minutes through each day. The derivation's first runs fall in UTC hour 13, which the
+NCVA refresh keeps clear of every other workflow, so the event lists it in `cronClearHoursUtc` and
+`festivalCrons(slots, clearHoursUtc)` leaves those runs out; the 9:09 AM ET run reads the first games. The job fires
+only once the file is on `main`.
+
+### 49.6 Budgets
+
+By §37.7's rule (measured × 1.12 over the `schedule` baseline, 117.6 KB, rounded up to 0.1), from the larger of the
+committed file and the same file with every game final and every crossover side named, built 2026-12-18:
+
+| Page (HTML gzip) | Committed | All final | Limit (multiplier) |
+|---|---|---|---|
+| `/nitq` | 27.3 KB | 28.9 KB | 0.3 × |
+| `/nitq/schedule` | 24.5 KB | 25.7 KB | 0.3 × |
+| `/nitq/clubs` | 20.0 KB | 20.2 KB | 0.2 × |
+| Largest division (U16) | 27.2 KB | 29.2 KB | 0.3 × |
+| Largest club (Pinnacle) | 26.9 KB | 28.4 KB | 0.3 × |
+| Largest team | 18.5 KB | 18.8 KB | 0.2 × |
+
+First-load JS is held to `standings` + 24 KB like the other events' (475–479 KB). The data files are 69 KB and 9 KB
+raw, small beside Shooting Star's.

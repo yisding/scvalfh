@@ -36,11 +36,16 @@ class FakeHtml {
 
 /**
  * The script the root layout ships (app/layout.tsx), built the same way: the festival's follow stamp and notice
- * close, then Shooting Star Thanksgiving's (DESIGN §37), from the committed files.
+ * close, then Shooting Star Thanksgiving's (DESIGN §37) and the National Indoor Tournament Qualifier's (DESIGN §49),
+ * from the committed files.
  */
 const CLOSES = festivalNoticeCloses(getFestival().tournament);
 const STAR_CLOSES = festivalNoticeCloses(getFestival('shootingstar').tournament);
-const HEAD_SCRIPT = festivalHeadScript(CLOSES, [{ event: 'shootingstar', closesMs: STAR_CLOSES }]);
+const NITQ_CLOSES = festivalNoticeCloses(getFestival('nitq').tournament);
+const HEAD_SCRIPT = festivalHeadScript(CLOSES, [
+  { event: 'shootingstar', closesMs: STAR_CLOSES },
+  { event: 'nitq', closesMs: NITQ_CLOSES },
+]);
 const STAR = FOLLOW_CONFIG.shootingstar;
 
 function run(
@@ -76,7 +81,8 @@ describe('the head script', () => {
   // Measured 489 B on 2026-11-26, and 591 B with the notice's close stamp (festivalHeadScript). With Shooting
   // Star's list (DESIGN §37) it is one loop over both events' configs, 779 B on 2026-11-28 (two copies would have
   // been 1,190 B); the line is that measure × 1.12 rounded up to 128 B. It runs on every page of the field hockey
-  // site, before first paint, so it stays small: no slug list, no known-slug check (the client's).
+  // site, before first paint, so it stays small: no slug list, no known-slug check (the client's). The National Indoor
+  // Tournament Qualifier's row (DESIGN §49) adds 83 B: 862 B on 2026-12-18, under the same line.
   it('stays within 896 B, as the layout ships it', () => {
     expect(Buffer.byteLength(HEAD_SCRIPT, 'utf8')).toBeLessThanOrEqual(896);
   });
