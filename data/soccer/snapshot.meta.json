@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +4 · WCAL +0 · WBAL +0 · PAL +1 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "5563eeda2ab1c5fcc3b3c9ba07a3fd33fc5dc504c675708c31fb957a323e0632",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "34ee13d02d2d549f421919c976a42902707d0885b43eccb7bc0550fe3b91e7f3",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -18,7 +18,7 @@
         "teams": 13
       },
       "bval": {
-        "backfilled": 4,
+        "backfilled": 3,
         "finals": 97,
         "games": 275,
         "leagueGames": 192,
@@ -32,17 +32,17 @@
         "teams": 2
       },
       "pal": {
-        "backfilled": 2,
+        "backfilled": 1,
         "finals": 63,
         "games": 170,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
-        "backfilled": 4,
+        "backfilled": 2,
         "finals": 98,
         "games": 240,
-        "leagueGames": 125,
+        "leagueGames": 126,
         "teams": 27
       },
       "psal": {
@@ -60,7 +60,7 @@
         "teams": 6
       },
       "scval": {
-        "backfilled": 1,
+        "backfilled": 0,
         "finals": 70,
         "games": 178,
         "leagueGames": 96,
@@ -83,19 +83,19 @@
     },
     "finals": 329,
     "games": 1107,
-    "leagueGames": 743,
-    "mismatches": 23,
-    "pending": 12,
+    "leagueGames": 744,
+    "mismatches": 19,
+    "pending": 11,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 34,
-    "backfilled": 11,
-    "compared": 93,
+    "agreements": 30,
+    "backfilled": 7,
+    "compared": 79,
     "conflicts": 0,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-18T11:33:38.695Z",
+  "fetchedAt": "2026-12-18T19:12:40.880Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -109,7 +109,7 @@
     {
       "backfilled": 1,
       "countedFinals": 24,
-      "finalsDelta": 4,
+      "finalsDelta": 0,
       "id": "bval",
       "missingPast": 1,
       "reasons": [],
@@ -134,9 +134,9 @@
       "state": "fresh"
     },
     {
-      "backfilled": 1,
+      "backfilled": 0,
       "countedFinals": 19,
-      "finalsDelta": 1,
+      "finalsDelta": 0,
       "id": "pal",
       "missingPast": 0,
       "reasons": [],
@@ -188,12 +188,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 43,
+  "officialFixturesUnmatched": 42,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 51
+    "sblive": 49
   },
   "sources": [
     {
@@ -793,7 +793,7 @@
     },
     {
       "label": "gabilan reported standings",
-      "rowCount": 7,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -883,7 +883,7 @@
     },
     {
       "label": "greenfield schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -898,7 +898,7 @@
     },
     {
       "label": "north-salinas schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -1382,11 +1382,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive greenfield games",
-      "rowCount": 11,
-      "status": "ok"
-    },
-    {
       "label": "sblive james-lick games",
       "rowCount": 18,
       "status": "ok"
@@ -1412,13 +1407,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive seaside games",
-      "rowCount": 18,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
-      "rowCount": 109,
+      "rowCount": 108,
       "status": "ok"
     },
     {
@@ -1458,7 +1448,7 @@
     }
   ],
   "today": "2026-12-18",
-  "warnings": 65,
+  "warnings": 66,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
