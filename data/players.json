@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 247,
-    "clubOnly": 5340,
+    "clubOnly": 5337,
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34674,
-    "players": 17441,
+    "observations": 34686,
+    "players": 17438,
     "review": 123,
     "stintConflicts": 229,
-    "stints": 20554,
+    "stints": 20551,
     "withCareer": 11012
   },
   "notes": [
@@ -6081,6 +6081,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "N. Crawford",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -71417,6 +71422,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "J. P",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -83544,6 +83554,10 @@
               "lastName": "Sevilla",
               "name": "Violeta Sevilla",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "V. Sevilla",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -108238,7 +108252,9 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pe12a2db2cf"
+      ],
       "id": "p1a2e5fc584",
       "identifiers": [
         {
@@ -201111,6 +201127,10 @@
               "src": "maxpreps-roster"
             },
             {
+              "name": "C. Goyette",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -202906,6 +202926,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "N. Limarga",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -221935,6 +221960,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "K. Chang",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -255976,7 +256006,9 @@
       "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pe016006468"
+      ],
       "id": "p3cfc7c08a4",
       "identifiers": [
         {
@@ -440602,6 +440634,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "D. Aguilar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -493211,6 +493248,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Yang",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -544337,6 +544379,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "J. Desai",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -546076,7 +546123,9 @@
       "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p86f1c6efa2"
+      ],
       "id": "p83a1d1499b",
       "identifiers": [
         {
@@ -561458,55 +561507,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "galileo"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p86f1c6efa2",
-      "identifiers": [
-        {
-          "club": "imua-volleyball-club",
-          "kind": "club-roster",
-          "name": "hannakapadia",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Hanna Kapadia",
-      "nameParts": {
-        "first": "Hanna",
-        "last": "Kapadia",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Hanna Kapadia"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "12",
-          "level": "club",
-          "name": "Hanna Kapadia",
-          "observations": [
-            {
-              "jersey": "12",
-              "lastName": "Kapadia",
-              "name": "Hanna Kapadia",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/273749/roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "imua-volleyball-club"
         }
       ]
     },
@@ -583080,6 +583080,11 @@
               "lastName": "Sclafani",
               "name": "Mabel Sclafani",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "37",
+              "name": "M. Sclafani",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -646991,6 +646996,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "M. Blascovich",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -674504,6 +674514,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "V. Reddy",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -705209,11 +705224,6 @@
               "lastName": "Kawecki",
               "name": "Kristian Kawecki",
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "1",
-              "name": "K. Kawecki",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -766998,6 +767008,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "23",
+              "name": "M. Wong",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/cupertino/cupertino-pioneers/athletes/michael-wong/?careerid=1go8fn1vusvk4"
@@ -826432,7 +826447,7 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "16",
           "level": "varsity",
           "name": "Kate Maggio",
           "observations": [
@@ -826444,6 +826459,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "16",
               "name": "K. Maggio",
               "src": "maxpreps-stats"
             }
@@ -874652,6 +874668,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Pajas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -886511,6 +886532,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "A. B",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -914071,55 +914097,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pe016006468",
-      "identifiers": [
-        {
-          "club": "imua-volleyball-club",
-          "kind": "club-roster",
-          "name": "ilenecortina",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Ilene Cortina",
-      "nameParts": {
-        "first": "Ilene",
-        "last": "Cortina",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Ilene Cortina"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "17",
-          "level": "club",
-          "name": "Ilene Cortina",
-          "observations": [
-            {
-              "jersey": "17",
-              "lastName": "Cortina",
-              "name": "Ilene Cortina",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/273747/roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "volleyball",
-          "team": "imua-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -917730,55 +917707,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pe12a2db2cf",
-      "identifiers": [
-        {
-          "club": "main-beach-volleyball-club",
-          "kind": "club-roster",
-          "name": "abigailjohnson",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Abigail Johnson",
-      "nameParts": {
-        "first": "Abigail",
-        "last": "Johnson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Abigail Johnson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "21",
-          "level": "club",
-          "name": "Abigail Johnson",
-          "observations": [
-            {
-              "jersey": "21",
-              "lastName": "Johnson",
-              "name": "Abigail Johnson",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/246776/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "main-beach-volleyball-club"
         }
       ]
     },
@@ -943508,6 +943436,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "A. Martinez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
