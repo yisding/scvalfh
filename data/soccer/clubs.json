@@ -23212,9 +23212,9 @@
       "playerId": "pa2e38cade6",
       "name": "Johanna Hernandez",
       "club": "almaden-fc",
-      "clubTeam": "Girls Academy",
+      "clubTeam": "AFC U16 GA",
       "status": "current",
-      "asOf": "2026",
+      "asOf": "2026-27",
       "confidence": "high",
       "sources": [
         {
@@ -23224,9 +23224,17 @@
           "statedSchool": "Monterey High School",
           "statedClassYear": 2030,
           "sourceDate": null
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U16 GA (Almaden FC), Season 2026-2027 | Johanna Hernandez | D, M | #33 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
         }
       ],
-      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2026, so current. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2026, so current. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing. The club's Girls Academy U16 team roster on Hudl (season 2026-2027, kept in club-rosters.json) lists her with the class of 2030, as her row's grade gives; read live on 2026-12-18, so current for 2026-27 and the team is the roster's."
     },
     {
       "playerId": "p3d46c839ad",
