@@ -3225,6 +3225,23 @@ a tracked school who are on no roster stay off the site.**
   read); three Hudl profiles answering 404 (Alessandra Huerta of Half Moon Bay, Kaylee Hernandez of Gunn, a second
   Ella Michon); SportsRecruits has no name search, and the address probe stops after two misses, which covers common
   names (Garcia, Hernandez, Gonzalez) poorly.
+- **Follow-up the same day (owner's word): 8 more players, 10 ties.** The owner reported that Stella Yerena is Monte
+  Vista Christian's, with her own Instagram profile ("MVCS 30’ -Varsity | Santa Cruz United ECNL RL | Almaden FC GA"),
+  and ruled that **social media is never cited but may verify a match**; the other cases were left to best judgment.
+  Stella is tied to Santa Cruz United and Almaden FC (high), the club rosters the sources. Ally Solano (Hollister, already
+  at Hollister Tremors) is on the same two clubs' teams of her birth years, as Stella is, and is tied to both (medium).
+  Five basketball rows whose club roster gives a class one year off are tied, marked `classYearDiffers` (medium): Ian
+  Klauer (Hollister; record of Hollister, jersey #1 on both) at Cali Legends; Tyler Dang (jersey #2 on both) and
+  Michael Kwan (Mills; both records of Millbrae, and Michael's Perfect Game baseball page a 2028 grad of Millbrae) and Nezar Alawdi (Mills JV) at Bay Area Impact; Hunor Korompay
+  (Priory) at PVBC Mavericks, of Portola Valley, a name on no other roster. Rancho San Juan's Kaylee Hernandez (Salinas, class
+  of 2027, a striker) is tied to El Camino FC Salinas' ECNL RL forward of the name and class (medium; the other row of the
+  name is Gunn's JV, 70 miles away). The rest stand: a page naming another
+  school, another form of the name, a hometown far from the school, or, in soccer, common names a class off and team
+  birth years that do not admit the row's class (Symphony Ceballos, Alessandra Huerta, a Half Moon Bay freshman).
+  Web searches in the extended mode, not limited to social media, found the players' MaxPreps pages and confirmed two
+  more rejections (Lakeshow's Arya Gupta is Livermore's, his MaxPreps page naming the club; Genesis Burgos Hernandez is
+  Kehillah's); the standard mode found nothing for these names. Instagram refused further reads (429), so no other
+  profile was read.
 
 What the research did not reach, so that an absence here says little:
 

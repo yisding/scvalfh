@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 247,
-    "clubOnly": 5337,
+    "clubOnly": 5336,
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34779,
-    "players": 17438,
+    "observations": 34778,
+    "players": 17437,
     "review": 123,
     "stintConflicts": 229,
-    "stints": 20551,
+    "stints": 20550,
     "withCareer": 11012
   },
   "notes": [
@@ -109022,55 +109022,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "absolute-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p1a5405e18b",
-      "identifiers": [
-        {
-          "club": "slainte-volleyball-club",
-          "kind": "club-roster",
-          "name": "daisyyu",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Daisy Yu",
-      "nameParts": {
-        "first": "Daisy",
-        "last": "Yu",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Daisy Yu"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "1",
-          "level": "club",
-          "name": "Daisy Yu",
-          "observations": [
-            {
-              "jersey": "1",
-              "lastName": "Yu",
-              "name": "Daisy Yu",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248668/roster"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "slainte-volleyball-club"
         }
       ]
     },
@@ -750040,6 +749991,7 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [
+        "p1a5405e18b",
         "pcc4534e2a5"
       ],
       "id": "pb688bf4fcc",
