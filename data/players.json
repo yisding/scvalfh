@@ -37,15 +37,15 @@
   "counts": {
     "classOfConflicts": 247,
     "clubOnly": 5336,
-    "multiSeason": 1845,
+    "multiSeason": 1846,
     "multiSport": 195,
-    "nameOnly": 1089,
-    "observations": 34778,
-    "players": 17437,
-    "review": 123,
-    "stintConflicts": 229,
-    "stints": 20550,
-    "withCareer": 11012
+    "nameOnly": 1102,
+    "observations": 34816,
+    "players": 17455,
+    "review": 124,
+    "stintConflicts": 235,
+    "stints": 20570,
+    "withCareer": 11017
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -89260,6 +89260,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p15cd86b332",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "remisnead",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Remi Snead",
+      "nameParts": {
+        "first": "Remi",
+        "last": "Snead",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Remi Snead"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Remi Snead",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Snead",
+              "name": "Remi Snead",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -131752,6 +131801,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1fce319def",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "alexandraefstratis",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Alexandra Efstratis",
+      "nameParts": {
+        "first": "Alexandra",
+        "last": "Efstratis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Alexandra Efstratis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Alexandra Efstratis",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Efstratis",
+              "name": "Alexandra Efstratis",
+              "positions": [
+                "Midfield, Defense, Forward"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [
+            "Midfield, Defense, Forward"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -156105,7 +156208,7 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "18",
           "level": "varsity",
           "name": "Kylee Williams",
           "observations": [
@@ -156121,6 +156224,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "18",
               "name": "K. Williams",
               "src": "maxpreps-stats"
             }
@@ -178313,6 +178417,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "T. Ramirez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -179109,6 +179218,11 @@
               "lastName": "Pruett",
               "name": "Carter Pruett",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "C. Pruett",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -209436,6 +209550,55 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "wilcox"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p31ec74fad1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mazzybarker",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Mazzy Barker",
+      "nameParts": {
+        "first": "Mazzy",
+        "last": "Barker",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mazzy Barker"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Mazzy Barker",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Barker",
+              "name": "Mazzy Barker",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -255088,7 +255251,7 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "49",
           "level": "varsity",
           "name": "Lesly Zarazua Martinez",
           "observations": [
@@ -255104,6 +255267,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "49",
               "name": "L. Zarazua Martinez",
               "src": "maxpreps-stats"
             }
@@ -258433,6 +258597,55 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "monta-vista"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3d87d5d5d4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ameliaisabellasinphanich",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Amelia Isabella Sinphanich",
+      "nameParts": {
+        "first": "Amelia",
+        "last": "Sinphanich",
+        "middle": "Isabella",
+        "nickname": null
+      },
+      "names": [
+        "Amelia Isabella Sinphanich"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Amelia Isabella Sinphanich",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Sinphanich",
+              "name": "Amelia Isabella Sinphanich",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -287784,6 +287997,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4462a5bb67",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elenasaintmartinditmartinon",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Elena Saint Martin dit Martinon",
+      "nameParts": {
+        "first": "Elena",
+        "last": "Saint Martin dit Martinon",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elena Saint Martin dit Martinon"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Elena Saint Martin dit Martinon",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "8",
+              "lastName": "Saint Martin dit Martinon",
+              "name": "Elena Saint Martin dit Martinon",
+              "positions": [
+                "Defense"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [
+            "Defense"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -307635,6 +307903,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "10",
+              "name": "M. Martinez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -319999,6 +320272,11 @@
               "lastName": "Dunbar",
               "name": "Jordan Dunbar",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "32",
+              "name": "J. Dunbar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -400193,6 +400471,11 @@
               "lastName": "Fan",
               "name": "Zachary Fan",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "Z. Fan",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -503379,6 +503662,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p78da9e9b59",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "islajohnson",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Isla Johnson",
+      "nameParts": {
+        "first": "Isla",
+        "last": "Johnson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isla Johnson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isla Johnson",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Johnson",
+              "name": "Isla Johnson",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -560011,7 +560343,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "30",
+              "other": "12",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "30",
@@ -560025,6 +560364,11 @@
               "lastName": "Figuerora",
               "name": "Paul Figuerora",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "P. Figuerora",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -560914,6 +561258,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "piedmont-hills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p86beca5d1a",
+      "identifiers": [
+        {
+          "careerId": "vuse86dmnljee",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "V. Saxena",
+      "nameParts": {
+        "first": "V.",
+        "last": "Saxena",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "V. Saxena"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "41",
+          "level": "varsity",
+          "name": "V. Saxena",
+          "observations": [
+            {
+              "jersey": "41",
+              "name": "V. Saxena",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "branham"
         }
       ]
     },
@@ -566438,6 +566828,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "tyrants-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p87fb8330c1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lolamalloy",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Lola Malloy",
+      "nameParts": {
+        "first": "Lola",
+        "last": "Malloy",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lola Malloy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Lola Malloy",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Malloy",
+              "name": "Lola Malloy",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -577678,6 +578117,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8abc008c9e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sadiefranklin",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Sadie Franklin",
+      "nameParts": {
+        "first": "Sadie",
+        "last": "Franklin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sadie Franklin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sadie Franklin",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Franklin",
+              "name": "Sadie Franklin",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -588049,6 +588537,40 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
+          "height": null,
+          "jersey": "33",
+          "level": "varsity",
+          "name": "Bryce Killion",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "33",
+              "lastName": "Killion",
+              "name": "Bryce Killion",
+              "positions": [
+                "Midfield"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/bryce_killion4"
+            }
+          ],
+          "positions": [
+            "Midfield"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
           "height": "5'5\"",
           "jersey": "17",
           "level": "varsity",
@@ -588076,12 +588598,6 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/bryce_killion2"
-            },
-            {
-              "classOf": 2028,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/bryce_killion4"
             },
             {
               "classOf": 2028,
@@ -588944,6 +589460,52 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8d34175d52",
+      "identifiers": [
+        {
+          "careerId": "v5a5pds4hksrb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "R. Ortiz",
+      "nameParts": {
+        "first": "R.",
+        "last": "Ortiz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "R. Ortiz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "R. Ortiz",
+          "observations": [
+            {
+              "jersey": "5",
+              "name": "R. Ortiz",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "greenfield"
         }
       ]
     },
@@ -593667,7 +594229,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "21",
+              "other": "11",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "21",
@@ -593692,6 +594261,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/25061056"
+            },
+            {
+              "jersey": "11",
+              "name": "A. Avila",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -641635,6 +642209,11 @@
               "lastName": "Castro",
               "name": "Jereny Castro",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Castro",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -644315,6 +644894,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "bay-area-eagles-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9ba315b5fc",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ceciliagarrett",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Cecilia Garrett",
+      "nameParts": {
+        "first": "Cecilia",
+        "last": "Garrett",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cecilia Garrett"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Cecilia Garrett",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Garrett",
+              "name": "Cecilia Garrett",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -734972,6 +735600,55 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pb2318d2857",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "taylorhartnett",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Taylor Hartnett",
+      "nameParts": {
+        "first": "Taylor",
+        "last": "Hartnett",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Taylor Hartnett"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Taylor Hartnett",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Hartnett",
+              "name": "Taylor Hartnett",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pb235d7fc24",
       "identifiers": [
         {
@@ -745372,6 +746049,11 @@
               "lastName": "He",
               "name": "Conner He",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "C. He",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -768699,6 +769381,11 @@
               "lastName": "Sanchez",
               "name": "Nathalie Sanchez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "N. Sanchez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -774730,6 +775417,51 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbc9996e42e",
+      "identifiers": [
+        {
+          "careerId": "a2bdgfc92sivf",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "S. Forbus",
+      "nameParts": {
+        "first": "S.",
+        "last": "Forbus",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "S. Forbus"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "S. Forbus",
+          "observations": [
+            {
+              "name": "S. Forbus",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -777948,6 +778680,51 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "canyon-crest-academy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbd83942aae",
+      "identifiers": [
+        {
+          "careerId": "utav03i9ag911",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "L. Heitmann",
+      "nameParts": {
+        "first": "L.",
+        "last": "Heitmann",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "L. Heitmann"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "L. Heitmann",
+          "observations": [
+            {
+              "name": "L. Heitmann",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
         }
       ]
     },
@@ -784151,6 +784928,11 @@
               "lastName": "Aguilera",
               "name": "Kayden Aguilera",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Aguilera",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -804459,7 +805241,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "12",
+              "other": "41",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "12",
@@ -804473,6 +805262,11 @@
               "lastName": "Vegas",
               "name": "Santana Vegas",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "41",
+              "name": "S. Vegas",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -810214,6 +811008,11 @@
               "lastName": "Kella",
               "name": "Lena Kella",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "L. Kella",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -831826,6 +832625,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcb77cdd8fc",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avaabadou",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Ava Abadou",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Abadou",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Abadou"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ava Abadou",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Abadou",
+              "name": "Ava Abadou",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -834222,6 +835070,11 @@
               "lastName": "Isabeles",
               "name": "Christopher Isabeles",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "C. Isabeles",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -844979,6 +845832,51 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "monterey"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcead1f4664",
+      "identifiers": [
+        {
+          "careerId": "c62ubv47q27o8",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "E. Dawson",
+      "nameParts": {
+        "first": "E.",
+        "last": "Dawson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "E. Dawson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "E. Dawson",
+          "observations": [
+            {
+              "name": "E. Dawson",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
         }
       ]
     },
@@ -856436,6 +857334,11 @@
               "lastName": "Oliver",
               "name": "Isaiah Oliver",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "28",
+              "name": "I. Oliver",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -872017,6 +872920,28 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "st-ignatius"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Keira Bromwell",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Bromwell",
+              "name": "Keira Bromwell",
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -881222,7 +882147,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "32",
+              "other": "35",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": "5'11\"",
           "jersey": "32",
@@ -881240,6 +882172,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "35",
+              "name": "S. Pizano",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -905491,6 +906428,61 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pddb2c2e223",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "quinnsheehan",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Quinn Sheehan",
+      "nameParts": {
+        "first": "Quinn",
+        "last": "Sheehan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Quinn Sheehan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "18",
+          "level": "varsity",
+          "name": "Quinn Sheehan",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "18",
+              "lastName": "Sheehan",
+              "name": "Quinn Sheehan",
+              "positions": [
+                "Forward"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [
+            "Forward"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pddb2f5887c",
       "identifiers": [
         {
@@ -909760,6 +910752,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "academy-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdeb7f388a9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gabriellacolant",
+          "sport": "soccer",
+          "team": "st-ignatius"
+        }
+      ],
+      "name": "Gabriella Colant",
+      "nameParts": {
+        "first": "Gabriella",
+        "last": "Colant",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gabriella Colant"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Gabriella Colant",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "3",
+              "lastName": "Colant",
+              "name": "Gabriella Colant",
+              "positions": [
+                "Midfield, Defense, Forward"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            }
+          ],
+          "positions": [
+            "Midfield, Defense, Forward"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "st-ignatius"
         }
       ]
     },
@@ -953372,7 +954419,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "13",
+              "other": "16",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "13",
@@ -953392,7 +954446,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "13",
+              "jersey": "16",
               "name": "E. Chao",
               "src": "maxpreps-stats"
             },
@@ -972592,7 +973646,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "35",
+              "other": "30",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": "6'1\"",
           "jersey": "35",
@@ -972609,7 +973670,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "35",
+              "jersey": "30",
               "name": "J. Short",
               "src": "maxpreps-stats"
             }
@@ -999325,6 +1000386,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "M. Padilla",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -1002120,6 +1003186,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "R. Huie",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -1043415,6 +1044486,23 @@
       ],
       "sport": "field-hockey",
       "team": "saint-francis"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Gabriella Colant"
+      ],
+      "note": "Gabriella Colant (field-hockey) and Gabriella Colant (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "pcae7735de2",
+        "pdeb7f388a9"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "field-hockey",
+      "team": "st-ignatius"
     },
     {
       "kind": "same-name-two-careers",

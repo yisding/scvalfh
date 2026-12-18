@@ -2084,7 +2084,8 @@
     {
       "coaches": [],
       "notes": [
-        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still shows 2025-26 as its newest season, so nothing from it is used; MaxPreps lists nobody for 2026-27."
+        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still shows 2025-26 as its newest season, so nothing from it is used; MaxPreps lists nobody for 2026-27.",
+        "2026-12-18, SportsRecruits team roster (owner’s word that day: build the roster where 10 or more players are found with high probability): the team’s own SportsRecruits page lists 15 returning varsity players, each confirmed on her own profile, and is otherRosters listed. The Sidearm 2025-26 roster corroborates every name; it is still not a source of this season’s players."
       ],
       "players": [],
       "slug": "st-ignatius",
@@ -2097,6 +2098,108 @@
         "seasonEvidence": "2025-26 Women's Soccer (Varsity) Roster",
         "listsPlayers": true,
         "note": "siprep.org athletics points to siwildcats.com (Sidearm). Women's soccer roster selector's newest season is '2025-26 Women's Soccer (Varsity) Roster'; no 2026-27 roster. Re-read 2026-12-12 (twice): the newest season in the selector is still 2025-26."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-18",
+        "source": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer",
+        "summary": "The team's own SportsRecruits page (St. Ignatius College Preparatory Girls Soccer, team Girls Varsity Soccer, a paid school organization) lists 15 athletes with class years, read twice 2026-12-18, the two reads agreeing. Every one of the 15 is on the school's own 2025-26 varsity roster (siwildcats.com, a junior or sophomore there) and none of that roster's 13 seniors, the class of 2026, is on the page, so the list is the team after last season's graduation: this season's returning varsity. Each player's own SportsRecruits profile, read through the JSON the page loads, names the school and the team and gives the page's class year; numbers (Colant 3, Saint Martin dit Martinon 8, Sheehan 18, Killion 33) and positions where a profile gives them, and the numbers agree with the school's 2025-26 roster. Grades are the class years for 2026-27. Not on it: the 2025-26 roster's freshman goalkeeper Olivia Oppenheim and any player new to varsity this season, so the list is short of the full squad. MaxPreps lists nobody for 2026-27.",
+        "players": [
+          {
+            "firstName": "Ava",
+            "lastName": "Abadou",
+            "position": null,
+            "grade": 11
+          },
+          {
+            "firstName": "Mazzy",
+            "lastName": "Barker",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Keira",
+            "lastName": "Bromwell",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Gabriella",
+            "lastName": "Colant",
+            "position": "Midfield, Defense, Forward",
+            "jersey": "3",
+            "grade": 12
+          },
+          {
+            "firstName": "Alexandra",
+            "lastName": "Efstratis",
+            "position": "Midfield, Defense, Forward",
+            "grade": 12
+          },
+          {
+            "firstName": "Sadie",
+            "lastName": "Franklin",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Cecilia",
+            "lastName": "Garrett",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Taylor",
+            "lastName": "Hartnett",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Isla",
+            "lastName": "Johnson",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Bryce",
+            "lastName": "Killion",
+            "position": "Midfield",
+            "jersey": "33",
+            "grade": 11
+          },
+          {
+            "firstName": "Lola",
+            "lastName": "Malloy",
+            "position": null,
+            "grade": 11
+          },
+          {
+            "firstName": "Elena",
+            "lastName": "Saint Martin dit Martinon",
+            "position": "Defense",
+            "jersey": "8",
+            "grade": 12
+          },
+          {
+            "firstName": "Quinn",
+            "lastName": "Sheehan",
+            "position": "Forward",
+            "jersey": "18",
+            "grade": 12
+          },
+          {
+            "firstName": "Amelia Isabella",
+            "lastName": "Sinphanich",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Remi",
+            "lastName": "Snead",
+            "position": null,
+            "grade": 12
+          }
+        ]
       }
     },
     {
@@ -2379,6 +2482,11 @@
         "status": "none",
         "checkedOn": "2026-11-28",
         "note": "shschools.org 'SHP Girls Soccer Varsity 2026 - 2027' team detail page shows head coach and schedule only; no roster."
+      },
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-12-18",
+        "note": "Searched 2026-12-18 for a roster to build (owner's word that day: build one where 10 or more players are found with high probability); 3 to 5 found, so none is built. shschools.org's team pages for varsity and JV (2026-27 and 2025-26) show schedules only; MaxPreps lists nobody for 2026-27 or 2025-26; Hudl's Girls Varsity Soccer roster (team 276768) is a carried-over list, 21 of its 23 entries graduates or with no class year, and the JV and freshman teams are empty; SportsRecruits has no organization page for the school; NCSA's school page lists three athletes of the class of 2021. A Hudl athlete search of the 972 untied players of the Bay Area clubs' league rosters (classes of 2027-2030) found one profile on the school's soccer team (Aris Yu, 2028). Current players with a high probability: Aris Yu (2028) and Marie Djacga (2027), each on a Hudl profile on the school's girls varsity soccer team through 2026, and Brooke Klemens (2029, the school's flag football on Hudl), all three 2025-26 all-league; with less, Layla Pine (2029 on Mustang's ECNL roster) and Averie Sui (a 2010-born GA team), 2025-26 all-league with nothing else placing them at the school. The other 2025-26 all-league players (Lauryn Masetti, Nava Ammari, Talia Samuels) are of the class of 2026."
       }
     },
     {

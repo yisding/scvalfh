@@ -835,7 +835,11 @@ kept in the team's notes, as a listed player has no field for them, and its coac
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
-Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out); Overfelt basketball's four names are
+Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-18 St. Ignatius' girls
+soccer, from the team's own SportsRecruits page (owner's word that day: build a roster where 10 or more players are
+found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
+profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
+recruiting"); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
@@ -3242,6 +3246,33 @@ a tracked school who are on no roster stay off the site.**
   more rejections (Lakeshow's Arya Gupta is Livermore's, his MaxPreps page naming the club; Genesis Burgos Hernandez is
   Kehillah's); the standard mode found nothing for these names. Instagram refused further reads (429), so no other
   profile was read.
+
+**2026-12-18 (owner's word): rosters for St. Ignatius and Sacred Heart Prep from other sources.** Neither team has a
+MaxPreps roster at any level, this season or last. The owner asked for a search, and for a roster to be built where 10
+or more players are found with high probability.
+
+- **St. Ignatius: built, 15 players** (`otherRosters` listed, the list of record while MaxPreps lists nobody). The
+  team's own SportsRecruits page (organization `stignatiuscollegepreparatorygirlssoccer`, team Girls Varsity Soccer)
+  lists 15 athletes with class years (12 of 2027, 3 of 2028). Every one is on the school's own 2025-26 varsity roster
+  (siwildcats.com, still the newest season there) as a junior or sophomore, and none of that roster's 13 seniors is on
+  the page, so it is this season's returning varsity. Each player's own profile names the school and the team and
+  gives the same class; numbers and positions are taken where a profile gives them (four numbers, each the 2025-26
+  roster's). Not on it, so the roster is short of the full squad: the 2025-26 freshman goalkeeper Olivia Oppenheim
+  and anyone new to varsity this season (Jordyn Bellotti, class of 2028, is on Hudl's SI soccer team but not on the
+  page). Hudl's SI "Women's Soccer Varsity" roster was not used: it mixes in the school's field hockey and lacrosse
+  players.
+- **Sacred Heart Prep: not built, 3 to 5 found** (`otherRosters` none, the search in its note). High probability:
+  Aris Yu (2028) and Marie Djacga (2027), each on a Hudl profile on the school's varsity soccer team through 2026, and
+  Brooke Klemens (2029, on the school's flag football team on Hudl), all three 2025-26 all-league. With less: Layla
+  Pine (2029) and Averie Sui, 2025-26 all-league, placed only by their club rosters' class years. The school's site
+  shows schedules only, Hudl's team roster is a carried-over list of graduates, SportsRecruits has no SHP page and
+  NCSA's lists the class of 2021.
+- **The reverse search.** The 972 players of the Bay Area clubs' league rosters (ECNL, ECNL RL, GA, N1, NorCal;
+  classes of 2027-2030) not on any tracked 2026-27 roster were searched by name on Hudl's public athlete search, each
+  California profile of the name read (582 profiles, 462 naming a school or club). One names SHP's soccer team (Aris
+  Yu). For SI, it found three players now on the built roster at their clubs (Keira Bromwell and Alexandra Efstratis at
+  Marin FC, Bryce Killion at SF Glens), not yet tied. A SportsRecruits address probe of the same players was stopped
+  after 68 (about 3 a minute; of 35 live profiles, one named a high school).
 
 What the research did not reach, so that an absence here says little:
 

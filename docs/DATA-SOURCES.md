@@ -4331,6 +4331,25 @@ assembler per sport built the files from them with a second read, and they are k
   standard mode found nothing for these names) for alternate athlete pages: MaxPreps careers, NFHS Network rosters, a
   Perfect Game profile (read twice with curl); 10 more ties (README).
 
+- **St. Ignatius and Sacred Heart Prep girls soccer, 2026-12-18** (README, the 2026-12-18 St. Ignatius and Sacred
+  Heart Prep entry). One request at a time, about 1 a second, no 403 or 429. *SportsRecruits*: St. Ignatius' team page
+  (`sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer`) read twice, the
+  15 athlete links agreeing; each profile's data through the JSON the page loads
+  (`api.sportsrecruits.com/api/v2/resources/athletes/<data-user-id>?query[include][@fragments][]=athlete-profile:basics`:
+  name, `classYear`, positions, the high school organization and its team, the team's jersey number). Seven guessed
+  organization slugs for Sacred Heart Prep all answer the site's not-found page. An address probe
+  (`sportsrecruits.com/athlete/<first>_<last>[N]`, stopping after two misses) of 68 club players, stopped for its
+  pace. *The schools*: siwildcats.com's women's soccer roster (Sidearm; newest season 2025-26); shschools.org's
+  `z-2021-hpr-shp-team-detail?Team=144882` and `144881` (varsity, JV) for 2026-27 and 2025-26, schedules only.
+  *MaxPreps*: both teams' 2025-26 varsity roster pages (and SHP's JV), parsed with `lib/sources/maxpreps-roster.ts` at
+  the season the page serves: no players. *Hudl* (`hudl.com/api/public/graphql/query`): `teamHeader(teamId)` with the
+  team id base64 `Team<id>`, `school(internalSchoolId){teamHeaders}`, and `roster(input: {teamId, seasonId})`
+  (`firstName lastName graduationYear jersey position height`) for every girls soccer team of both schools,
+  2024-2026; `fanSearch(input: {searchTerm, types: ATHLETE, resultStartIndex, resultSize, organizationClassificationIds:
+  []}) { athlete { id name city state } }` for the 972 untied players of the club rosters, then each California
+  profile of the same name read from `www.hudl.com/profile/<id>` (its description line and `about.overview`: school,
+  class, teams with years). *NCSA*: SHP's women's soccer school page and its three athletes' pages.
+
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
 USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,
