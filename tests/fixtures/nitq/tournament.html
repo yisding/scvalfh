@@ -19,271 +19,37 @@
 <link href="../../css/public.css?v=2025-09-16" rel="stylesheet" media="screen,print">
 <link href="../../css/components/se-play-chip.css?v=2025-03-17" rel="Stylesheet" type="text/css" />
 
-<script type='text/javascript' src='../jquery/jquery-1.5.2.min.js'></script>
 
 
 
-<script async='async' src='https://securepubads.g.doubleclick.net/tag/js/gpt.js'></script>
-<script>
-    var googletag = googletag || {};
-    googletag.cmd = googletag.cmd || [];
-</script>
-
-<script>
-    // Declare any slots initially present on the page that would not be dynamic
-    googletag.cmd.push(function() {
-        googletag.pubads().enableSingleRequest();
-        googletag.pubads().disableInitialLoad();
-        googletag.pubads().setTargeting("Tournament_ID", "h20261210104552317114ec94fb4a946");googletag.pubads().setTargeting("Sport", "Field Hockey");
-        googletag.enableServices();
-    });
-
-    googletag.cmd.push(function() {
-        var map1 = googletag.sizeMapping()
-            .addSize([980, 0], [[970, 90], [728, 90], [468, 60]])
-            .addSize([738, 0], [[728, 90], [468, 60]])
-            .addSize([478, 0], [468, 60])
-            .addSize([320, 0], [[320, 100], [320, 50], [300, 250], [336, 228]])
-            .addSize([0, 0], [])
-            .build();
-
-        var slot1 = googletag.defineSlot('/5727661/Desktop/tourneymachine', [[728, 90], [970, 90], [468, 60]], 'headerAd')
-            .defineSizeMapping(map1)
-            .set('sizeMap', map1)
-            .addService(googletag.pubads());
-        var slot2 = googletag.defineSlot('/5727661/Desktop/tourneymachine', [[320, 50], [300, 50], [300, 250], [336, 228]], 'footerAd')
-            .defineSizeMapping(map1)
-            .set('sizeMap', map1)
-            .addService(googletag.pubads());
-        googletag.display('headerAd');
-        googletag.display('footerAd');
-
-        // travelAdSlot#
-        // attractionsAdSlot#
-        // mealsAdSlot#
-        // # = 1 -> 6
-        var adSlots = [];
-        for (var i = 1; i <= 6; i++) {
-            var travelSlot = googletag.defineSlot('/5727661/Desktop/tourneymachine', [[728, 90], [970, 90], [468, 60]], "travelAdSlot" + i)
-                .defineSizeMapping(map1)
-                .set('sizeMap', map1)
-                .addService(googletag.pubads());
-            // travel gets 1 - 6
-            adSlots[i] = travelSlot;
-            googletag.display("travelAdSlot" + i);
-
-            var attractionsSlot = googletag.defineSlot('/5727661/Desktop/tourneymachine', [[728, 90], [970, 90], [468, 60]], "attractionsAdSlot" + i)
-                .defineSizeMapping(map1)
-                .set('sizeMap', map1)
-                .addService(googletag.pubads());
-            // attractions gets 7 - 12
-            adSlots[i + 6] = attractionsSlot;
-            googletag.display("attractionsAdSlot" + i);
-
-            var mealsSlot = googletag.defineSlot('/5727661/Desktop/tourneymachine', [[728, 90], [970, 90], [468, 60]], "mealsAdSlot" + i)
-                .defineSizeMapping(map1)
-                .set('sizeMap', map1)
-                .addService(googletag.pubads());
-            // meals gets 13 - 18
-            adSlots[i + 12] = mealsSlot;
-            googletag.display("mealsAdSlot" + i);
-        }
-    });
-    (function() {
-        var prebidConf = document.createElement("script");
-        prebidConf.type = "text/javascript";
-        prebidConf.async = true;
-        var isHttps = 'https:' === document.location.protocol;
-        prebidConf.src = "//storage.googleapis.com/didna_hb/sports_engine/tourneymachine/prebid_config.js";
-        var prebidConfTargetEl = document.getElementsByTagName("head")[0];
-        prebidConfTargetEl.insertBefore(prebidConf, prebidConfTargetEl.firstChild);
-    })();
-</script>
 
 
 
-<script type="text/javascript">
 
-    function showClub(idClub) {
 
-        if (idClub != '') {
-            $("[id$='ui_Date_DropDownList']").val('');
-            showDate('');
-            $("[id$='ui_Team_DropDownList']").val('');
-            showTeam('');
-        }
-        if (idClub == '') {
-            $('.schedule_row').show();
-            $('.schedule_header_row').show();
-            $('.schedule_row_date').hide();
-        } else {
-            $('.schedule_row').hide();
-            $('.club_' + idClub).show();
-            $('.schedule_header_row').hide();
-            $('.schedule_row_date').show();
-        }
-    }
 
-    function showTeam(idTeam) {
-        if (idTeam != '') {
-            $("[id$='ui_Date_DropDownList']").val('');
-            showDate('');
-            $("[id$='ui_Club_DropDownList']").val('');
-            showClub('');
-        }
 
-        $('.printScheduleLink').attr('href', printScheduleLinkTemplate.replace("&IDTeam=", "&IDTeam=" + idTeam));
-        $('.printPoolAndScheduleLink')
-            .attr('href', printPoolAndScheduleLinkTemplate.replace("&IDTeam=", "&IDTeam=" + idTeam));
 
-        if (idTeam == '') {
-            $('.schedule_row').show();
-            $('.schedule_header_row').show();
-            $('.schedule_row_date').hide();
-        } else {
-            $('.schedule_row').hide();
-            $('.team_' + idTeam).show();
-            $('.schedule_header_row').hide();
-            $('.schedule_row_date').show();
-        }
-    }
 
-    function showDate(dateClass) {
-        if (dateClass != '') {
-            $("[id$='ui_Team_DropDownList']").val('');
-            showTeam('');
-            $("[id$='ui_Club_DropDownList']").val('');
-            showClub('');
-        }
-
-        $('.printScheduleLink').attr('href', printScheduleLinkTemplate.replace("&Date=", "&Date=" + dateClass));
-        $('.printPoolAndScheduleLink')
-            .attr('href', printPoolAndScheduleLinkTemplate.replace("&Date=", "&Date=" + dateClass));
-
-        if (dateClass == '') {
-            $('.schedule_row').show();
-            $('.schedule_header_row').show();
-        } else {
-            $('.schedule_row').hide();
-            $('.schedule_header_row').hide();
-            $('.' + dateClass).show();
-        }
-    }
-</script>
     <link rel="icon" href="https://assets.tourneymachine.com/images/favicons/favicon.ico" sizes="any" /><!-- 16,32,48,64,128 -->
 <link rel="apple-touch-icon" href="https://assets.tourneymachine.com/images/favicons/app-icon-180x180.png" />
 <link rel="manifest" href="https://assets.tourneymachine.com/images/favicons/site.webmanifest" crossorigin />
 
 
 
-<script type="text/javascript">
-    $(function () {
-        if ($('[data-toggle="tooltip"]').length > 0) {
-            $('[data-toggle="tooltip"]').tooltip();
-        }
-    })
-</script>
 
 
-<script type="text/javascript">
 
-    var _gaq = _gaq || [];
-    _gaq.push(['_setAccount', 'UA-29582147-1']);
-    _gaq.push(['_trackPageview']);
 
-    (function () {
-        var ga = document.createElement('script');
-        ga.type = 'text/javascript';
-        ga.async = true;
-        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
-            '.google-analytics.com/ga.js';
-        var s = document.getElementsByTagName('script')[0];
-        s.parentNode.insertBefore(ga, s);
-    })();
-</script>
 
 <!-- Google Tag Manager -->
-<script>
-    (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start':
-                new Date().getTime(),
-            event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s),
-            dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-TZLR4S3');
-</script>
+
 <!--End Google Tag Manager-->
 <!-- Google tag (gtag.js) -->
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    //gtag('js', new Date());
 
-    gtag('config', 'UA-29582147-1');
-</script>
 
 <!-- OneTrust Cookies Consent Notice start for http://tourneymachine.com  -->
-    <script>
-        if (window.self === window.top) {
-            try {
-
-                var otSDKSscript = document.createElement('script');
-                otSDKSscript.async = true;
-                otSDKSscript.id = "otSDKSscript";
-                otSDKSscript.src = 'https://cdn.cookielaw.org/consent/01a0d5a1-e185-74e7-8544-9983e4b75413/otSDKStub.js';
-                otSDKSscript.setAttribute('type', 'text/javascript');
-                otSDKSscript.setAttribute('charset', 'UTF-8');
-                otSDKSscript.setAttribute('data-domain-script', '01a0d5a1-e185-74e7-8544-9983e4b75413');
-                otSDKSscript.setAttribute('integrity', 'sha384-dwIVyntEVROYouft4VnhWG0ZwdgVuWdm+jjMznuVj7dT78+Cl1OMjSpCruL06qHc');
-                otSDKSscript.setAttribute('crossorigin', 'anonymous');
-                document.head.appendChild(otSDKSscript);
-
-                function OptanonWrapper() {
-                    if (typeof OneTrust !== 'undefined' && typeof OneTrust.Initialize === 'function') {
-                        OneTrust.Initialize();// Ensures OneTrust uses updated dataSubjectParams and preferences.
-                        console.log('OneTrust.Initialize() called from OptanonWrapper');
-                    } else {
-                        console.warn('OneTrust not ready when OptanonWrapper ran');
-                    }
-
-                    if (typeof OneTrust != 'undefined'
-                        && typeof OneTrust.getGeolocationData == 'function'
-                        && OneTrust.getGeolocationData().country == 'US') {
-
-                    $('#ot-sdk-img').show();
-                    }
-                }
-
-                window.OnetrustActiveGroups = window.OnetrustActiveGroups || '';
-
-                var otCCPAiscript = document.createElement('script');
-                otCCPAiscript.async = true;
-                otCCPAiscript.src = 'https://cdn.cookielaw.org/opt-out/otCCPAiab.js';
-                otCCPAiscript.id = 'privacyCookie';
-                otCCPAiscript.setAttribute('type', 'text/javascript');
-                otCCPAiscript.setAttribute('charset', 'UTF-8');
-                otCCPAiscript.setAttribute('ccpa-opt-out-ids', 'USP');
-                otCCPAiscript.setAttribute('ccpa-opt-out-geo', 'US');
-                otCCPAiscript.setAttribute('ccpa-opt-out-lspa', 'false');
-                document.head.appendChild(otCCPAiscript);
-
-                document.getElementById("otSDKSscript").addEventListener("load", function() {
-                    document.head.appendChild(otCCPAiscript);
-                });
-
-            } catch (err) {
-                console.error("GTM OneTrust script error:", err);
-            }
-        }
-    </script>
+    
 <!-- OneTrust Cookies Consent Notice end for Tourney Machine - Tournament & League Management Software, Scheduling & Communication  -->
 
 </head>
@@ -297,13 +63,7 @@
 <!-- End Google Tag Manager (noscript) -->
 
 
-<script type="text/javascript">
-    if (window.self === window.top) {
 
-    } else {
-        document.location.href = document.location.href.replace("Tournament.aspx", "TournamentEmbed.aspx");
-    }
-</script>
 
 <form name="form1" method="post" action="./Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946" id="form1">
 <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="vl0GODak3p2xE9xhp+H/oeEP51rt2ylbVVPu0ftrfgW5wxhk++UWKenrBy5Ie8vfXKpxQwB7wFZN5uHdOmt6oi06yKg=" />
@@ -313,26 +73,7 @@
     <div class="tournamentPageContainer">
         
 
-<script type="text/javascript">
-    $(function () {
-        $(document).on('click',
-            '.js-hotel-click-tracking',
-            function (e) {
-                e.preventDefault();
 
-                var url = $(this).attr('href');
-                gtag('event', 'hotel-redirect', {
-                    event_category: 'hotel-link-redirect',
-                    event_action: 'hotel-link-click',
-                    event_redirect_url: url,
-                    event_tournament_id: 'h20261210104552317114ec94fb4a946'
-                });
-
-                var target = $(this).attr('target');
-                window.open(url, target || '_blank');
-            });
-    });
-</script>
 
 <div id="tournamentHeader">
     <div class="container">
@@ -472,19 +213,7 @@
                                     data-count="none">Tweet
                                 </a>
 
-                                <script>
-                                    !function (d, s, id) {
-                                        var js,
-                                            fjs = d.getElementsByTagName(s)[0],
-                                            p = /^http:/.test(d.location) ? 'http' : 'https';
-                                        if (!d.getElementById(id)) {
-                                            js = d.createElement(s);
-                                            js.id = id;
-                                            js.src = p + '://platform.twitter.com/widgets.js';
-                                            fjs.parentNode.insertBefore(js, fjs);
-                                        }
-                                    }(document, 'script', 'twitter-wjs');
-                                </script>
+                                
 
                             </td>
                             <td style="padding-left: 10px;">
@@ -790,181 +519,7 @@
     </div>
 </div>
 
-<script>
-    function notificationSignUp() {
-        $("#btn-notifications-signup").prop('disabled', true);
-        clearNotificationErrors();
 
-        formData = {
-            idTournament: getParameterByName('IDTournament'),
-            idTeam: $("[id$='ui_TextTeam_DropDownList']").val(),
-            divisionFlag: $("[id$='ui_TextAllDivisionGamesFlag_DropDownList']").val(),
-            teamRepText: $("#teamRepresentative").prop('checked'),
-            sePlayNotificationsText: $("#sePlayNotifications").prop('checked'),
-            mobilePhone: $("#mobileNumber").val(),
-            emailText: $("#email").val()
-        };
-
-        if (formData.sePlayNotificationsText && !isEmailValid(formData.emailText)) {
-            showSePlayEmailError();
-            $("#btn-notifications-signup").prop('disabled', false);
-            return false;
-        }
-
-        $.ajax({
-            type: 'POST',
-            url: 'Tournament.aspx/NotificationSignUp',
-            data: JSON.stringify(formData),
-            contentType: 'application/json; charset=utf-8',
-            dataType: 'json',
-            success: function (msg) {
-                response = msg.d;
-                $("#btn-notifications-signup").html("THANK YOU!");
-                setTimeout(function () {
-                    $("#tournamentNotificationsModal").modal("hide");
-                    $("[id$='ui_TextTeam_DropDownList']").val("");
-                    $("[id$='ui_TextAllDivisionGamesFlag_DropDownList']").val("");
-                    $("#teamRepresentative").prop("checked", false);
-                    $("mobileNumber").val("");
-                    $("#email").val("");
-                    $("#notificationSignUpMessage").html("");
-                },
-                    1000);
-            },
-            error: function (response) {
-                showNotificationError(response?.responseJSON?.Message);
-            }
-        });
-
-        $("#btn-notifications-signup").html("Sign Me Up").prop("disabled", false);
-        return false;
-    }
-
-    function webAppSignUp() {
-        idTournament = getParameterByName('IDTournament');
-        mobilePhone = $("#mobileNumberApp").val();
-        emailText = $("#emailApp").val();
-        jsonData = '{ idTournament: "' +
-            idTournament +
-            '", mobilePhone: "' +
-            mobilePhone +
-            '", emailText: "' +
-            emailText +
-            '" }';
-
-        $.ajax({
-            type: 'POST',
-            url: 'Tournament.aspx/WebAppSignUp',
-            data: jsonData,
-            contentType: 'application/json; charset=utf-8',
-            dataType: 'json',
-            success: function (msg) {
-                response = msg.d;
-                message = response;
-                color = '#92002d';
-                if (response == 'Success') {
-                    message =
-                        'A link to the web app has been sent.<br /><br />You may also get the app by going to www.tourneymachine.com on your phone and selecting Follow a Tournament.';
-                    color = '#22a258';
-                }
-                $("#webAppSignUpMessage").css('color', color)
-                $("#webAppSignUpMessage").html(message);
-            },
-            error: function (a, b, c) {
-                alert(JSON.stringify(a))
-                alert(JSON.stringify(b));
-                alert(JSON.stringify(c));
-            }
-        });
-
-        return false;
-    }
-
-    function scorePostFormSetup(team1, team2, team1Score, team2Score, idGame) {
-        $('#scorePostTeam1').text(team1);
-        $('#scorePostTeam2').text(team2);
-        $('#scorePostTeam1Score').val(team1Score);
-        $('#scorePostTeam2Score').val(team2Score);
-        $('#scorePostIDGame').val(idGame)
-    }
-
-    function postScore() {
-        idTournament = getParameterByName('IDTournament');
-        idGame = $('#scorePostIDGame').val();
-        score1 = +$('#scorePostTeam1Score').val();
-        score2 = +$('#scorePostTeam2Score').val();
-        var scoreData = { score1: score1, score2: score2 };
-        var finalizedData = { isFinalized: true };
-
-        $.ajax({
-            type: 'PUT',
-            url: 'https://api.tourneymachine.com/v2/tournaments/' + idTournament + "/games/" + idGame + "/score",
-            data: JSON.stringify(scoreData),
-            contentType: 'application/json; charset=utf-8',
-            dataType: 'json',
-            success: function (scoreResponse) {
-                if (scoreResponse.result.score1 == scoreData.score1 && scoreResponse.result.score2 == scoreData.score2) {
-                    $.ajax({
-                        type: 'PUT',
-                        url: 'https://api.tourneymachine.com/v2/tournaments/' + idTournament + "/games/" + idGame + "/finalizedStatus",
-                        data: JSON.stringify(finalizedData),
-                        contentType: 'application/json; charset=utf-8',
-                        dataType: 'json',
-                        success: function (finalizeResponse) {
-                            if (finalizeResponse.result.isFinalized == finalizedData.isFinalized) {
-                                $('#' + $('#scorePostIDGame').val() + "_1").text($('#scorePostTeam1Score').val());
-                                $('#' + $('#scorePostIDGame').val() + "_2").text($('#scorePostTeam2Score').val());
-                                $("#tournamentScorePostModal").modal('hide');
-                                $("#PostScore_" + idGame).hide();
-                            } else {
-                                $('#scorePostError').text('Error posting score.');
-                            }
-                        },
-                        error: function () {
-                            $('#scorePostError').text('Error posting score.');
-                        }
-                    });
-                } else {
-                    $('#scorePostError').text('Error posting score.');
-                }
-            },
-            error: function () {
-                $('#scorePostError').text('Error posting score.');
-            }
-        });
-
-        return false;
-    }
-
-
-    function getParameterByName(name) {
-        name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
-        var regex = new RegExp("[\\?&]" + name.toLowerCase() + "=([^&#]*)"),
-            results = regex.exec(location.search.toLowerCase());
-        return results == null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
-    }
-
-    function isEmailValid(email) {
-        // use same regex as POST method in Tournament.aspx/NotificationSignUp
-        var regex = new RegExp("^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,4}$", "i");
-        return regex.test(email);
-    }
-
-    function clearNotificationErrors() {
-        $('#email').closest('.form-group').toggleClass('has-error', false);
-        $('#notificationError').toggleClass('hidden', true);
-    }
-
-    function showNotificationError(message) {
-        $('#notificationError').text(message);
-        $('#notificationError').toggleClass('hidden', false);
-    }
-
-    function showSePlayEmailError() {
-        $('#email').closest('.form-group').toggleClass('has-error', true);
-        showNotificationError("To get SportsEngine Play notifications make sure to add a valid email address");
-    }
-</script>
 <div id="tournamentComplexesModal" class="modal fade">
     <div class="modal-dialog modal-wide">
         <div class="modal-content">
@@ -1132,180 +687,22 @@
     
 
 <!-- JavaScript plugins (requires jQuery) -->
-<script src="//code.jquery.com/jquery.js"></script>
-<script>window.jQuery || document.write('<script src="../../js/vendor/jquery-2.0.0.min.js"><\/script>')</script>
+
+
 
 <!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src="../../js/vendor/bootstrap.min.js"></script>
+
 
 <!-- Optionally enable responsive features in IE8 -->
-<script src="../../js/vendor/respond.min.js"></script>
-
-<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBM1ZO8UqPOy_rH9rrduqI3F3LNLwgN728&sensor=false"></script>
-<script type="text/javascript">
-
-    var markerGroups = {
-        complex: [],
-        dining: [],
-        lodging: [],
-        attraction: []
-    };
-
-    $(document).on("shown.bs.modal", "#tournamentComplexesModal", function () {
-        loadLocations();
-    });
-
-    $(document).on("click", "#place-filters button", function (e) {
-        e.preventDefault();
-
-        if ($(this).hasClass("active")) {
-            $(this).removeClass("active");
-        }
-        else {
-            $(this).addClass("active");
-        }
-
-        togglePlaceFilters();
-    });
-
-    $(document).on("click", ".js-list-group-item-place", function (e) {
-        if (!$(e.target).hasClass("btn-toggle") && !$(e.target).hasClass("fa")) {
-
-            var $dropdown = $(this).next(".list-group-item-dropdown");
-            if ($dropdown.hasClass("hidden")) {
-                $dropdown.removeClass("hidden");
-            }
-            else {
-                $dropdown.addClass("hidden");
-            }
-        }
-    });
-
-    $(document).on("click", ".js-list-group-item-place .btn-toggle", function (e) {
-        e.preventDefault();
-
-        var $parentListGroupItemComplex = $(this).parent(".js-list-group-item-place");
-        var icon = $parentListGroupItemComplex.data("icon");
-        var highlightIcon = $parentListGroupItemComplex.data("highlightIcon");
-        var marker = $parentListGroupItemComplex.data("marker");
-
-        if ($(this).hasClass("active")) {
-            $(this).removeClass("active");
-            marker.setIcon(icon);
-        }
-        else {
-            $(this).addClass("active");
-            marker.setIcon(highlightIcon);
-        }
-    });
-
-    function loadLocations() {
-
-        var markerLocations = [];
-        var complex0 = {};
-complex0.ID = 'h2026121010455231950b1e12b966f4e';
-complex0.name = 'Legacy Center';
-complex0.type = 'complex';
-complex0.lat = '42.467848100000';
-complex0.long = '-83.761969700000';
-complex0.icon = 'https://maps.gstatic.com/mapfiles/ridefinder-images/mm_20_blue.png';
-complex0.highlightIcon = 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png';
-markerLocations.push(complex0);
 
 
-        var map = new google.maps.Map(document.getElementById("map-canvas-complexes"), {
-            mapTypeId: google.maps.MapTypeId.ROADMAP
-        });
-
-        //create empty LatLngBounds object
-        var bounds = new google.maps.LatLngBounds();
-        var infowindow = new google.maps.InfoWindow();
-
-        for (i = 0; i < markerLocations.length; i++) {
-            var markerLocation = markerLocations[i];
-
-            var marker = new google.maps.Marker({
-                position: new google.maps.LatLng(markerLocation.lat, markerLocation.long),
-                icon: markerLocation.icon,
-                map: map
-            });
-
-            bounds.extend(marker.position);
-
-            google.maps.event.addListener(marker, 'click', (function (marker, i) {
-                return function () {
-                    var markerLocation = markerLocations[i];
-                    infowindow.setContent(markerLocation.name);
-                    infowindow.open(map, marker);
-                }
-            })(marker, i));
-
-            $panelListItem = $(".panel-places .js-list-group-item-place[data-id='" + markerLocation.ID + "']");
-            $panelListItem.data("icon", markerLocation.icon);
-            $panelListItem.data("highlightIcon", markerLocation.highlightIcon);
-            $panelListItem.data("marker", marker);
-
-            markerGroups[markerLocation.type].push(marker);
-        }
-
-        if (markerLocations.length <= 1) {
-            map.setCenter(bounds.getCenter());
-            map.setZoom(14);
-        }
-        else {
-            map.fitBounds(bounds);
-        }
-
-        var currentCenter = map.getCenter();
-        google.maps.event.trigger(map, "resize");
-        map.setCenter(currentCenter);
-    }
-
-    function togglePlaceFilters() {
-        var activeFilters = $("#place-filters button.active").length;
-        var typeArray = ["complex", "dining", "lodging", "attraction"];
-
-        // Hide all
-        for (var i = 0; i < typeArray.length; i++) {
-            var type = typeArray[i];
-            for (var j = 0; j < markerGroups[type].length; j++) {
-                var marker = markerGroups[type][j];
-                marker.setVisible(false);
-            }
-        }
-
-        $(".panel-places").hide();
-
-        // Show active
-        $("#place-filters button.active").each(function () {
-            var type = $(this).attr("data-type");
-            for (var i = 0; i < markerGroups[type].length; i++) {
-                var marker = markerGroups[type][i];
-                marker.setVisible(true);
-            }
-
-            $(".panel-places[data-type='" + type + "']").show();
-        });
-
-        // Show all if none active
-        if (activeFilters == 0) {
-            for (var i = 0; i < typeArray.length; i++) {
-                var type = typeArray[i];
-                for (var j = 0; j < markerGroups[type].length; j++) {
-                    var marker = markerGroups[type][j];
-                    marker.setVisible(true);
-                }
-            }
-
-            $(".panel-places").show();
-        }
-    }
-</script>
 
 
-    <script src="min/main.min.js"></script>
 
-    <script src="min/overview.min.js"></script>
+
+    
+
+    
 </form>
 </body>
 </html>

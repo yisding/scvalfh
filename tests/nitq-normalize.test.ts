@@ -1,7 +1,8 @@
 /**
  * The National Indoor Tournament Qualifier through the HTML pages normalizer and the fetch script (DESIGN §49,
  * DATA-SOURCES §1.16d), on the pages as read on 2026-12-18 (tests/fixtures/nitq: the tournament page and both
- * division pages, byte for byte, and TournamentResultsLastUpdated.aspx with them): the divisions, pools, fields and
+ * division pages, as received but for their <script> elements, and TournamentResultsLastUpdated.aspx with them,
+ * tests/fixtures/nitq/README.md): the divisions, pools, fields and
  * crossovers the pages hold, the bracket drawing's boxes, where a filled crossover side's source comes from, and
  * `pnpm fetch-festival --event nitq` end to end through its fetchImpl seam, written to a temporary file.
  */
