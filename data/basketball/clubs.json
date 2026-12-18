@@ -24,7 +24,8 @@
     "Silicon Valley Soldiers' 15U, 16U and 17U rosters, 2026-12-13 (the owner asked to fill them out in any way, and pointed to EHA Connect). Neither The Passport (one 13U team kept) nor Circuit Stats carries the club's older teams; two sources do. EHA Connect (ehaconnect.com), the Elite Hoops Association's league site, whose team pages are server-rendered and give each player's class year and school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects (at /teams/silicon-valley-soldiers-soldiers-camo-17u), 17U Select and an Oakland Soldiers Camo 16U (initials only), each read twice. BallerTV, whose public API (api/ballertv_web/v1: autocomplete, event_team_profiles/<id>/roster) gives the event rosters it streamed, names only: Hi-Top Hoops' Buzzer Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select rosters; its other Soldiers teams of 15U to 17U are of 2021 and 2022 or list no names. Tied: 13 new, high, on an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez, Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan, Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio); 2 new, medium (King's Academy JV's Victor Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster alone). Damian Arellano's tie is high on EHA's 17U Prospects roster; Daren Frei's and Colton Dirks' ties gain EHA's rosters and are now current. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele; and players of schools outside the build (Washington of Fremont, GSP Prep, Mission College Prep, Fresno).",
     "Claimed Prep Hoops pages, 2026-12-13, second pass (the owner asked to link the pages that name a school without its city, and to use best judgment on the rest, searching other sources). Club ties from the pages that name a club: Oakland Soldiers for Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute and Lincoln's Friedrich Fuentes; San Jose Spartans for Valley Christian's Misha Azarov (the page's Mikhail); Peninsula Gold for Burlingame's Scott Cornelius (Scotty); All In Elite for King's Academy's Hezekiah Sires, all high. Three clubs an earlier note lists with no record (no club-owned site or circuit directory entry was found then) now have one, each named on a claimed page of a rostered player: Roadrunners Sports Club of East Palo Alto (the City of East Palo Alto lists it; Valley Christian's Isaac Devlin), Seattle Rotary Style (Nike EYBL, its Prep Hoops program page listing King's Academy's Boss Mhoon) and Vegas Elite (Nike EYBL; St. Ignatius' Alexander Moore). Left out: Aragon's Ishan Mookerjee's 'Evolution Basketball', whose program link leads to a Wisconsin club, while the Evolution Basketball Club near Aragon, in Belmont, has only directory listings; Valley Christian's Jordan Conrad (the page gives the class of 2029) and Palma's Tai Suich (2027), whose MaxPreps careers both give 2028, the roster's class, so their pages and the clubs they name are left out.",
     "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan).",
-    "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 10 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Oliver Evans (Los Gatos) at All-In-Elite, current, and Silicon Valley Soldiers, past; Javier Carter (Capuchino) at Bay Area Impact, current; Nico Bailey (Homestead) at Oakland Soldiers, Cannon Perkins (The King's Academy JV) at Top Flight Elite, Matteo Vidal (Monte Vista Christian) at Santa Cruz Premier and Noah Myers (Lincoln, San Francisco) at Bay City Basketball (“Bay City Warriors”), past; Alexander Kolubelov (Leland) at Top Flight Elite, Tanner Henderson (Carmel) at Cali Legends and Bryce Smith-Keeney (Oakwood) at South Bay H2G, unknown (lines dated 2027 to 2029). No record, so not tied: San Jose Ninja Basketball and Kyodai (Derek Quan), SF Soldiers (Camron Wise-Gilliam), Knights, Magic, No Limit (CA) and Bay Area Tarheels (Cannon Perkins), Next Generation and West Coast Elite, HFC and Seaside's Finest, Team Prodigy, Stampede Club Basketball, PBA, Regulators, AYB and Bayview YMCA AAU."
+    "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 10 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Oliver Evans (Los Gatos) at All-In-Elite, current, and Silicon Valley Soldiers, past; Javier Carter (Capuchino) at Bay Area Impact, current; Nico Bailey (Homestead) at Oakland Soldiers, Cannon Perkins (The King's Academy JV) at Top Flight Elite, Matteo Vidal (Monte Vista Christian) at Santa Cruz Premier and Noah Myers (Lincoln, San Francisco) at Bay City Basketball (“Bay City Warriors”), past; Alexander Kolubelov (Leland) at Top Flight Elite, Tanner Henderson (Carmel) at Cali Legends and Bryce Smith-Keeney (Oakwood) at South Bay H2G, unknown (lines dated 2027 to 2029). No record, so not tied: San Jose Ninja Basketball and Kyodai (Derek Quan), SF Soldiers (Camron Wise-Gilliam), Knights, Magic, No Limit (CA) and Bay Area Tarheels (Cannon Perkins), Next Generation and West Coast Elite, HFC and Seaside's Finest, Team Prodigy, Stampede Club Basketball, PBA, Regulators, AYB and Bayview YMCA AAU.",
+    "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the roster matches compare-club-rosters held back were searched for each player's school, and 9 ties are added, current with asOf 2025-26 as every tie on a 2025-26 Passport event roster is: Kendrick Sigua (Summit Shasta JV) at All-In-Elite and Josiah Cabana (University Prep) at South Bay H2G, high (the record names the school); Mason Cheng (Mitty JV) at Fierce, Lakeshow and All-In-Elite, medium (hometown, class and jersey agree); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao (The King's Academy JV) at Ballerz United, medium (the school is named only in the featured team's name, TKA Knights). 24 other matches are not tied; the README entry lists them."
   ],
   "clubs": [
     {
@@ -15994,6 +15995,296 @@
         }
       ],
       "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2025, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "pa51fc13872",
+      "name": "Kendrick Sigua",
+      "club": "all-in-elite",
+      "clubTeam": "All-In-Elite 15U Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/48031/roster",
+          "kind": "league-roster",
+          "quote": "All-In-Elite 15U Select (15U) | Kendrick Sigua | #23 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/106459/team-history",
+          "kind": "other",
+          "quote": "All-In-Elite 15U Select (season 2025, 2 events 2026-05-23 to 2026-07-18); Tumakbo Central Valley 15U Adobo and 15U Sinigang (2026-04-03); Tumakbo Central Valley 13U, 209Heat 13U (2025)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Stage Summer Spotlight 2026 (2026-07-18, Oakland): All-In-Elite 15U Select (15U, class of 2030) lists Kendrick Sigua, #23. The player's own Passport record (players/by-player-number/106459) names his school, Summit Shasta, and gives a hometown of Daly City, where Summit Shasta is: rule (a), high. The record's class (2030; eligibility grade 9) agrees with the club roster and is one year after the row's (MaxPreps JV roster, grade 10, class of 2029); the record naming the school settles it. His team history also lists Tumakbo Central Valley's 15U teams (2026-04-03), a program with no record, so not linked. Record, team history and roster each read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/106459 (“academicInfo: graduationYear 2030, school \"Summit Shasta\"; address Daly City”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "p8b01d78008",
+      "name": "Josiah Cabana",
+      "club": "south-bay-h2g",
+      "clubTeam": "South Bay H2G 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11336/teams/44995/roster",
+          "kind": "league-roster",
+          "quote": "South Bay H2G 16U (16U) | Josiah Cabana | #3 | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/91397/team-history",
+          "kind": "other",
+          "quote": "South Bay H2G 16U (season 2025, 2026-04-10 to 2026-05-01); Hard 2 Guard 15U Select and 16U Elite (season 2024)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "3Stripes Gold West Open 2026 (Ladera Ranch, CA) (2026-05-01, Ladera Ranch): South Bay H2G 16U (16U, class of 2029) lists Josiah Cabana, #3, the row's jersey. His own Passport record (players/by-player-number/91397) names his school, University Preparatory Academy (the registry's university-prep, San Jose), hometown Morgan Hill: rule (a), high. The record's class (2029; eligibility grade 10) agrees with the club roster and is one year after the row's (MaxPreps varsity roster, grade 11, class of 2028); the record naming the school settles it. Team history: the same program as Hard 2 Guard (15U Select, 16U Elite) in 2024-25. Record, team history and roster each read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/91397 (“academicInfo: graduationYear 2029, school \"University Preparatory Academy\"; address Morgan Hill”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "pd89880316b",
+      "name": "Mason Cheng",
+      "club": "fierce-basketball",
+      "clubTeam": "Fierce Basketball 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11222/teams/32345/roster",
+          "kind": "league-roster",
+          "quote": "Fierce Basketball 15U (15U) | Mason Cheng | #25 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/43671",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Sunnyvale",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/43671/team-history",
+          "kind": "other",
+          "quote": "Lakeshow 14U Crawley (7 events, 2025-12-06 to 2026-07-25) and 14U Fuca; All-In-Elite 16U (2025-10-04 to 2026-07-18); Fierce Basketball 15U (2024-10-05 to 2026-04-25) and earlier Fierce teams",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "G365 NorCal Clash 2026 (2026-04-25, Oakland): Fierce Basketball 15U (15U, class of 2030) lists Mason Cheng, #25. His own Passport record (players/by-player-number/43671) names no school; class of 2030, which the row's grade (Mitty JV, grade 9) agrees with, and a hometown of Sunnyvale, in Mitty's county: rule (b), medium. He wears #25 for Fierce and Lakeshow, the row's jersey. He is on three programs' rosters in 2025-26 (Fierce Basketball, Lakeshow, All-In-Elite), all on his own record's team history, so he is tied to each. Harker's Mason Chang is another name (comparison: name-at-two-schools, other form); the record's name is Mitty's. Record, team history and roster read twice live, 2026-12-18; the reads agree. Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "pd89880316b",
+      "name": "Mason Cheng",
+      "club": "lakeshow",
+      "clubTeam": "Lakeshow 14U Crawley",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11225/teams/40393/roster",
+          "kind": "league-roster",
+          "quote": "Lakeshow 14U Crawley (14U) | Mason Cheng | #25 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/43671",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Sunnyvale",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/43671/team-history",
+          "kind": "other",
+          "quote": "Lakeshow 14U Crawley (7 events, 2025-12-06 to 2026-07-25) and 14U Fuca; All-In-Elite 16U (2025-10-04 to 2026-07-18); Fierce Basketball 15U (2024-10-05 to 2026-04-25) and earlier Fierce teams",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "G365 Summer Slam 2026 (2026-07-25, Oakland): Lakeshow 14U Crawley (14U, class of 2030) lists Mason Cheng, #25. His own Passport record (players/by-player-number/43671) names no school; class of 2030, which the row's grade (Mitty JV, grade 9) agrees with, and a hometown of Sunnyvale, in Mitty's county: rule (b), medium. He wears #25 for Fierce and Lakeshow, the row's jersey. He is on three programs' rosters in 2025-26 (Fierce Basketball, Lakeshow, All-In-Elite), all on his own record's team history, so he is tied to each. Harker's Mason Chang is another name (comparison: name-at-two-schools, other form); the record's name is Mitty's. Record, team history and roster read twice live, 2026-12-18; the reads agree. Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "pd89880316b",
+      "name": "Mason Cheng",
+      "club": "all-in-elite",
+      "clubTeam": "All-In-Elite 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/41405/roster",
+          "kind": "league-roster",
+          "quote": "All-In-Elite 16U (16U) | Mason Cheng | #40 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/43671",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Sunnyvale",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/43671/team-history",
+          "kind": "other",
+          "quote": "Lakeshow 14U Crawley (7 events, 2025-12-06 to 2026-07-25) and 14U Fuca; All-In-Elite 16U (2025-10-04 to 2026-07-18); Fierce Basketball 15U (2024-10-05 to 2026-04-25) and earlier Fierce teams",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Stage Summer Spotlight 2026 (2026-07-18, Oakland): All-In-Elite 16U (16U, class of 2030) lists Mason Cheng, #40. His own Passport record (players/by-player-number/43671) names no school; class of 2030, which the row's grade (Mitty JV, grade 9) agrees with, and a hometown of Sunnyvale, in Mitty's county: rule (b), medium. He wears #25 for Fierce and Lakeshow, the row's jersey. He is on three programs' rosters in 2025-26 (Fierce Basketball, Lakeshow, All-In-Elite), all on his own record's team history, so he is tied to each. Harker's Mason Chang is another name (comparison: name-at-two-schools, other form); the record's name is Mitty's. Record, team history and roster read twice live, 2026-12-18; the reads agree. Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "p1a2a27b72b",
+      "name": "Cannon Perkins",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 14U Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/42708/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 14U Select (14U) | Cannon Perkins | #18 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/144164/team-history",
+          "kind": "other",
+          "quote": "Ballerz United 14U Select (season 2025, one event, 2026-07-03)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/sunnyvale/the-kings-academy12/cannon-perkins",
+          "kind": "ncsa",
+          "quote": "Cannon Perkins '29 Recruiting Profile | The Kings Academy, Sunnyvale, CA | Club Information: 2026 Knights (CA) (JV AAU); 2026 Magic (CA) (Varsity AAU); 2026 No Limit (CA) (Varsity AAU); 2024 Bay Area Tarheels CA; 2022 Top Flight Elite (AAU)",
+          "statedSchool": "The Kings Academy",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Ballerz United 14U Select (14U, class of 2030) lists Cannon Perkins, #18. The player's own Passport record (players/by-player-number/144164) has as its featured team 'Ballerz United 15U TKA Knights', a Ballerz team named for The King's Academy (TKA, the Knights); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao, four King's JV players, all have it, and all four are on the 14U Select roster. Medium: the school is named only in the featured team's name, not in the record's school field; the records' hometown (Santa Clara) is beside Sunnyvale. His NCSA page at King's (class of 2029, agreeing with the row) lists '2026 Knights (CA) (JV AAU)' among his clubs, the same Knights team. The record's class (2030; 8th grade in 2025-26) is one year after the row's (MaxPreps King's JV roster, grade 10, class of 2029) for all four; the record naming the school is the page that settles it. Records, team histories and roster read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/144164 (“featuredTeamName \"Ballerz United 15U TKA Knights\"; academicInfo graduationYear 2030, grade 8th; address Santa Clara”). His NCSA page (The Kings Academy, '29, the row's class) lists “2026 Knights (CA) (JV AAU)”. Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "p38e2e95838",
+      "name": "Jonah Sanchez",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 14U Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/42708/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 14U Select (14U) | Jonah Sanchez | #13 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/144162/team-history",
+          "kind": "other",
+          "quote": "Ballerz United 14U Select (season 2025, one event, 2026-07-03)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Ballerz United 14U Select (14U, class of 2030) lists Jonah Sanchez, #13. The player's own Passport record (players/by-player-number/144162) has as its featured team 'Ballerz United 15U TKA Knights', a Ballerz team named for The King's Academy (TKA, the Knights); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao, four King's JV players, all have it, and all four are on the 14U Select roster. Medium: the school is named only in the featured team's name, not in the record's school field; the records' hometown (Santa Clara) is beside Sunnyvale. The record's class (2030; 8th grade in 2025-26) is one year after the row's (MaxPreps King's JV roster, grade 10, class of 2029) for all four; the record naming the school is the page that settles it. Records, team histories and roster read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/144162 (“featuredTeamName \"Ballerz United 15U TKA Knights\"; academicInfo graduationYear 2030, grade 8th; address Santa Clara”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "p65d7ecf99e",
+      "name": "Miles Manullang",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 14U Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/42708/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 14U Select (14U) | Miles Manullang | #5 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/144161/team-history",
+          "kind": "other",
+          "quote": "Ballerz United 14U Select (season 2025, one event, 2026-07-03)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Ballerz United 14U Select (14U, class of 2030) lists Miles Manullang, #5. The player's own Passport record (players/by-player-number/144161) has as its featured team 'Ballerz United 15U TKA Knights', a Ballerz team named for The King's Academy (TKA, the Knights); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao, four King's JV players, all have it, and all four are on the 14U Select roster. Medium: the school is named only in the featured team's name, not in the record's school field; the records' hometown (Santa Clara) is beside Sunnyvale. The record's class (2030; 8th grade in 2025-26) is one year after the row's (MaxPreps King's JV roster, grade 10, class of 2029) for all four; the record naming the school is the page that settles it. Records, team histories and roster read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/144161 (“featuredTeamName \"Ballerz United 15U TKA Knights\"; academicInfo graduationYear 2030, grade 8th; address Santa Clara”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "pb3de2e5d38",
+      "name": "William Kao",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 14U Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/42708/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 14U Select (14U) | William Kao | #99 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/124024/team-history",
+          "kind": "other",
+          "quote": "Ballerz United 14U Select (season 2025, one event, 2026-07-03)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Ballerz United 14U Select (14U, class of 2030) lists William Kao, #99. The player's own Passport record (players/by-player-number/124024) has as its featured team 'Ballerz United 15U TKA Knights', a Ballerz team named for The King's Academy (TKA, the Knights); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao, four King's JV players, all have it, and all four are on the 14U Select roster. Medium: the school is named only in the featured team's name, not in the record's school field; the records' hometown (Santa Clara) is beside Sunnyvale. The record's class (2030; 8th grade in 2025-26) is one year after the row's (MaxPreps King's JV roster, grade 10, class of 2029) for all four; the record naming the school is the page that settles it. Records, team histories and roster read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/124024 (“featuredTeamName \"Ballerz United 15U TKA Knights\"; academicInfo graduationYear 2030”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
     }
   ],
   "notSame": [

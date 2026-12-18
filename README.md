@@ -3183,6 +3183,41 @@ form of them. 107 matches were not linked; each page was read twice, the two rea
   that are the linked page under NCSA's other school slug (`menlo-atherton-high-school` beside
   `menloatherton-high-school`, the same profile).
 
+**2026-12-18 (owner's ask): the reverse search from complete club rosters, soccer and basketball.** As volleyball's
+club rosters are searched from the club side, the owner asked that the soccer and basketball clubs whose rosters are
+complete and current be searched the same way, for each club player's high school and recruiting pages, still showing
+only players at a tracked school. Of the 225 roster matches `pnpm compare-club-rosters[:basketball]` held back, 58 (28
+soccer, 30 basketball) were a club with a record that was not yet tied to the row's player; each was searched in the
+Passport's player records, rosters and team histories, NCSA, Hudl's athlete search, SportsRecruits and the MaxPreps
+career page, every page read twice, the two reads agreeing. **A tie is added only when the player's own record or page
+names the row's school, or another row (a jersey, a hometown beside the school) settles who the player is; players at
+a tracked school who are on no roster stay off the site.**
+
+- **9 basketball ties** (status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is): Kendrick
+  Sigua (Summit Shasta JV) at All-In-Elite and Josiah Cabana (University Prep) at South Bay H2G, high (the Passport
+  record names the school); Mason Cheng (Mitty JV) at Fierce, Lakeshow and All-In-Elite, medium (Sunnyvale, class 2030,
+  the row's jersey #25; three programs in one season); and four King's Academy JV players at Ballerz United 14U Select
+  (Cannon Perkins, Jonah Sanchez, Miles Manullang, William Kao), medium: each record's featured team is "Ballerz United
+  15U TKA Knights", the school named only in the team's name, and Cannon's NCSA page at King's lists "2026 Knights (CA)
+  (JV AAU)". Their Passport records give the class of 2030 against the JV roster's 2029 (NCSA gives Cannon '29): a
+  record whose class differs is cited in the basis, not as a source.
+- **No soccer ties.** Every untied same-name player either has a page naming another school, so the roster player is
+  someone else (Scarlett Martinez and Sophia Rodrigues of De Anza Force at Mitty; Audrey Wang of Force at Burlingame;
+  Emily Zheng of MVLA at Saint Francis; Mariana Mejia of MVLA at Pioneer; Jiselle Perez of SF Aftershocks at the Urban
+  School), or has no page naming any school: Stella Yerena (Santa Cruz United; Hudl shows only Almaden FC) and Ally
+  Solano agree on name and class alone and are not tied.
+- **Basketball not tied** (24): a record naming another school (Michael Wong at Dougherty Valley, Crosby Yatson at
+  Scotts Valley, Michael Gonzales at Valley Christian, Isaiah Lee at John Muir Middle School, Jordan Price at Oakland
+  Tech); a class a year off with no page naming the school (Tyler Dang and Michael Kwan of Millbrae for Mills, Ian
+  Klauer, Hunor Korompay, Nezar Alawdi, Arya Gupta, Noah Lee); another form of the name from outside the counties
+  (Matthew Cheng of Danville, Liam Moxley, Eric Chen, Anthony Morris, Preston Yang, Trey Colmon); and players already
+  tied to another school's row (Calebnoel Bolaños Lopez at Gilroy, Chase R Hall at Oakwood, Mason Cheng at Mitty rather
+  than Harker's Mason Chang). Kendrick Sigua's Tumakbo Central Valley team has no club record.
+- **Not reached**: the Passport's team pages (they want a token, so "Ballerz United 15U TKA Knights" itself was not
+  read); three Hudl profiles answering 404 (Alessandra Huerta of Half Moon Bay, Kaylee Hernandez of Gunn, a second
+  Ella Michon); SportsRecruits has no name search, and the address probe stops after two misses, which covers common
+  names (Garcia, Hernandez, Gonzalez) poorly.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
