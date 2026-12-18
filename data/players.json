@@ -40,7 +40,7 @@
     "multiSeason": 1845,
     "multiSport": 195,
     "nameOnly": 1089,
-    "observations": 34686,
+    "observations": 34779,
     "players": 17438,
     "review": 123,
     "stintConflicts": 229,
@@ -18725,6 +18725,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24793924"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian-school/jerry-arceo"
             }
           ],
           "positions": [
@@ -30145,6 +30151,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20164217"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/soledad/soledad-high-school1/pedro-morales-jr5"
             }
           ],
           "positions": [
@@ -41042,6 +41054,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://bcpathletics.com/sports/freshman-b-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/bellarmine-college-prep/valentino-lopez4"
             }
           ],
           "positions": [
@@ -60988,6 +61006,12 @@
                 "L"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/san-jose/piedmont-hills-high-school/evelyn-tran8"
             }
           ],
           "positions": [
@@ -67023,6 +67047,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21385988"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian/noah-komrosky"
             }
           ],
           "positions": [
@@ -70825,6 +70855,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/20178226"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-francisco/st-ignatius-college-preparatory1/dylan-powell41"
             }
           ],
           "positions": [
@@ -77190,6 +77226,12 @@
               "jersey": "2",
               "name": "S. Stewart",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/millbrae/design-tech-high-school/skyler-stewart4"
             }
           ],
           "positions": [],
@@ -90406,6 +90448,12 @@
                 "G"
               ],
               "src": "maxpreps-freshman-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/salinas/alisal-high-school/allan-pedraza"
             }
           ],
           "positions": [
@@ -94216,6 +94264,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/18703482"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian-school/santino-matteucci1"
             }
           ],
           "positions": [
@@ -100270,6 +100324,12 @@
                 "G"
               ],
               "src": "maxpreps-freshman-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/santa-cruz/santa-cruz-high-school1/hudson-fry8"
             }
           ],
           "positions": [
@@ -108190,6 +108250,12 @@
               "lastName": "Perkins",
               "name": "Cannon Perkins",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/sunnyvale/the-kings-academy12/cannon-perkins"
             }
           ],
           "positions": [],
@@ -127219,6 +127285,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/19474042"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-bruno/capuchino-high-school/javier-carter1"
             }
           ],
           "positions": [
@@ -130761,6 +130833,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/izzy-han/?careerid=krp94t1u9nbcc"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/belmont/carlmont-high-school1/izzy-ethan-han"
             }
           ],
           "positions": [],
@@ -174337,6 +174415,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/areya-sol-garcia/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/hillsdale-high-school3/areyasol-garcia1"
             }
           ],
           "positions": [],
@@ -175903,7 +175987,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p2a03d63f0b",
@@ -175939,6 +176023,12 @@
               "name": "Hengming Xu",
               "src": "school-freshman-roster",
               "url": "https://www.gunnathletics.com/lower/basketball-boys-freshman/roster/?selected_year=2026"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/henry-m-gunn-high-school/hengming-xu"
             }
           ],
           "positions": [],
@@ -183037,6 +183127,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://shcathletics.com/sports/boys-freshman-a-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/issa-zarour"
             }
           ],
           "positions": [
@@ -185580,6 +185676,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/maja-ysabel-handog/?careerid=lej4cfjvcg9k4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/gilroy/christopher-high-school/maja-ysabel-ysa-handog"
             }
           ],
           "positions": [
@@ -192811,6 +192913,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/ava-perez-2/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/ava-perez45"
             }
           ],
           "positions": [
@@ -207003,6 +207111,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/22758849"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/soledad/soledad-high-school1/calvin-deshazo-jr"
             }
           ],
           "positions": [
@@ -228076,6 +228190,12 @@
               "lastName": "Singh",
               "name": "Ranveer Singh",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/south-san-francisco-high-school/ranveer-singh20"
             }
           ],
           "positions": [],
@@ -240490,6 +240610,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://nfhca.sportsrecruits.com/athlete/sierra_duncan"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/mill-valley/tamalpais-high-school/sierra-duncan6"
             }
           ],
           "positions": [
@@ -247001,6 +247127,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/claire-lovejoy/?careerid=raoqvbqcj2u44"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hollister/hollister-high-school/eli-lovejoy1"
             }
           ],
           "positions": [],
@@ -255390,6 +255522,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/sophie-stewart/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/sophie-stewart16"
             }
           ],
           "positions": [
@@ -257185,6 +257323,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/fynlee-devine/?careerid=uakcf95n60mcc"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/fynlee-addison-devine"
             }
           ],
           "positions": [
@@ -268315,6 +268459,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/juliet-long/?careerid=gcub18fsoeoi2"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pacifica/terra-nova-high-school/juliet-long2"
             }
           ],
           "positions": [
@@ -286899,6 +287049,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24918598"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-altos/los-altos-high-school-los-altos/camron-wisegilliam"
             }
           ],
           "positions": [
@@ -306216,6 +306372,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25186213"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/saint-francis-central-coast-catholic-high-school/johnny-jordan9"
             }
           ],
           "positions": [
@@ -308023,6 +308185,12 @@
               "jersey": "24",
               "name": "K. Tanger",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/branham-high-school/keegan-tanger"
             }
           ],
           "positions": [],
@@ -319585,6 +319753,12 @@
               "jersey": "20",
               "name": "T. Robare",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/monterey/york-school/tristan-robare2"
             }
           ],
           "positions": [],
@@ -341860,6 +342034,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25185989"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/st-francis-central-coast-catholic-high-school/christopher-bocanegra"
             }
           ],
           "positions": [
@@ -342874,6 +343054,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/athletes/sophie-thompson/?careerid=13lss49dsdbue"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/monterey/santa-catalina/sophie-thompson12"
             }
           ],
           "positions": [],
@@ -349576,6 +349762,12 @@
               "lastName": "Siddiki",
               "name": "Azal Siddiki",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/sunnyvale/the-kings-academy16/azal-siddiki"
             }
           ],
           "positions": [],
@@ -379657,6 +379849,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26591010"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-gatos/los-gatos-high-school1/oliver-evans5"
             }
           ],
           "positions": [
@@ -388385,6 +388583,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29233960"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/san-mateo/san-mateo-high-school1/luella-larochelle"
             }
           ],
           "positions": [
@@ -388817,6 +389021,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/cupertino/homestead-high-school2/nicolo-bailey"
             }
           ],
           "positions": [
@@ -400838,6 +401048,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/tanner-henderson/?careerid=63ssm1utb3jcc"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/carmel/carmel-high-school/tanner-henderson11"
             }
           ],
           "positions": [
@@ -405585,6 +405801,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23157722"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/silver-creek-high-school6/juan-agustin-gonzalez-domingo"
             }
           ],
           "positions": [],
@@ -431193,6 +431415,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/natalie_peterson3"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/campbell/westmont-high-school/natalie-peterson28"
             }
           ],
           "positions": [
@@ -433004,6 +433232,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21045898"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/pacific-grove/pacific-grove-high-school/sergen-serttunc"
             }
           ],
           "positions": [],
@@ -457392,6 +457626,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/33302424"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/watsonville-high-school/mauricio-zamorasanchez"
             }
           ],
           "positions": [
@@ -460180,6 +460420,12 @@
               "kind": "prephoops",
               "src": "profile",
               "url": "https://prephoops.com/player/pat-bala/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/atherton/sacred-heart-schools-atherton/pat-bala"
             }
           ],
           "positions": [
@@ -487319,6 +487565,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/33275019"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/watsonville-high-school/aaron-diaz33"
             }
           ],
           "positions": [
@@ -490550,6 +490802,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/kiley-lyons/?careerid=bcr20bgsf2iqa"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/kiley-lyons3"
             }
           ],
           "positions": [
@@ -491268,6 +491526,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27849437"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/mountain-view/mountain-view-high-school30/alyssa-wu1"
             }
           ],
           "positions": [
@@ -510155,6 +510419,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/ayla-briski/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/ayla-briski1"
             }
           ],
           "positions": [
@@ -513075,6 +513345,12 @@
               "kind": "prephoops",
               "src": "profile",
               "url": "https://prephoops.com/player/lucca-maher/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/burlingame/burlingame-high-school1/lucca-maher"
             }
           ],
           "positions": [
@@ -518687,6 +518963,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512638"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/kali-ventura1"
             }
           ],
           "positions": [
@@ -519491,6 +519773,12 @@
               "jersey": "22",
               "name": "E. Basilio",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/leigh-high-school/eli-basilio"
             }
           ],
           "positions": [],
@@ -521626,6 +521914,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/sophia-norton-8/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/piedmont-hills-high-school/sophia-norton6"
             }
           ],
           "positions": [],
@@ -526773,6 +527067,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/abraham-lincoln-high-school1/noah-myers40"
             }
           ],
           "positions": [
@@ -545814,6 +546114,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/alisson-soto/?careerid=u77cu34afkobb"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/kipp-san-jose-collegiate/alisson-soto2"
             }
           ],
           "positions": [],
@@ -563217,6 +563523,12 @@
               "kind": "prephoops",
               "src": "profile",
               "url": "https://prephoops.com/player/bryce-smith-keeney/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/morgan-hill/oakwood/bryce-smithkeeney"
             }
           ],
           "positions": [],
@@ -565841,6 +566153,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/woodside/woodside-wildcats/athletes/alyssa-moreno/?careerid=9e0ad6i8m1c88"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/woodside/woodside-high-school/alyssa-moreno39"
             }
           ],
           "positions": [
@@ -619025,6 +619343,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/corning/corning-union-high-school/alyssa-hammond9"
             }
           ],
           "positions": [
@@ -622547,6 +622871,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512629"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/arden-dumbleton1"
             }
           ],
           "positions": [
@@ -632580,6 +632910,12 @@
               "jersey": "34",
               "name": "O. Flores",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/soledad/soledad-high-school1/omar-flores48"
             }
           ],
           "positions": [],
@@ -637192,6 +637528,12 @@
               ],
               "src": "school-freshman-roster",
               "url": "https://shcathletics.com/sports/boys-freshman-a-basketball/roster/2026-27"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/gibran-zarour"
             }
           ],
           "positions": [
@@ -649228,6 +649570,12 @@
               "lastName": "Cabanilla",
               "name": "Blayne Cabanilla",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/monterey/monterey-high-school4/blayne-cabanilla1"
             }
           ],
           "positions": [],
@@ -649854,6 +650202,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/28865284"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/burlingame/burlingame-high-school1/aaron-lo124"
             }
           ],
           "positions": [
@@ -656882,6 +657236,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/bellarmine-college-prep-bells/athletes/ben-doane/?careerid=phl7dob1t8dn7"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/bellarmine-college-prep/benjamin-doane"
             }
           ],
           "positions": [
@@ -671904,6 +672264,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/johanna-hernandez/?careerid=smni2kav4opk4"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/monterey/monterey-high-school4/johanna-hernandez16"
             }
           ],
           "positions": [
@@ -672524,6 +672890,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/soledad/soledad-aztecs/athletes/nichole-gonzalez/?careerid=32ih6g2u89qp9"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/soledad/soledad-high-school1/nichole-gonzalez4"
             }
           ],
           "positions": [],
@@ -693463,6 +693835,12 @@
               "jersey": "14",
               "name": "S. Salazar",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/cristo-rey-san-jose-jesuit-high-school/samuel-salazar34"
             }
           ],
           "positions": [
@@ -701462,6 +701840,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/atherton/menlo-school-knights/athletes/jazlyn-romero/?careerid=937d76eu97455"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/jazlyn-romero5"
             }
           ],
           "positions": [],
@@ -735380,6 +735764,12 @@
               "name": "Kasia Umholtz",
               "src": "school-jv-roster",
               "url": "https://www.helixathletics.net/sport/field%20hockey/girls/?tab=roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/la-mesa/helix-charter-high-school/kasia-umholtz3"
             }
           ],
           "positions": [],
@@ -754353,6 +754743,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/andrew-jones/?careerid=0c98sre911jtd"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/sterne-school/andrew-jones349"
             }
           ],
           "positions": [],
@@ -763499,6 +763895,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/mia_vallejo2"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/lowell-high-school3/mia-vallejo6"
             }
           ],
           "positions": [
@@ -769806,6 +770208,12 @@
               "name": "Natalia Marchand-Fontanez",
               "src": "school-jv-roster",
               "url": "https://docs.google.com/document/d/1MVL4LAGyXNC5p1jJwjED08y1C028p2OAMZFDpTcflek/edit"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/san-jose/branham-high-school/natalia-marchand2"
             }
           ],
           "positions": [
@@ -786912,6 +787320,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/sofia-nguyen/?careerid=gvj3df1muadaa"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-atherton-high-school/sofia-nguyen4"
             }
           ],
           "positions": [],
@@ -789375,6 +789789,12 @@
               "lastName": "Kephart",
               "name": "Johnny Kephart",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/carmel/carmel-high-school/john-kephart"
             }
           ],
           "positions": [],
@@ -791314,6 +791734,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/sarai_aguilar"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/abraham-lincoln-high-school1/sarai-aguilar4"
             }
           ],
           "positions": [
@@ -795349,6 +795775,12 @@
               "lastName": "Quan",
               "name": "Derek Quan",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/pioneer-high-school11/derek-quan"
             }
           ],
           "positions": [],
@@ -800403,6 +800835,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29378152"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/leland-high-school1/alexander-kolubelov"
             }
           ],
           "positions": [
@@ -806529,6 +806967,12 @@
               "lastName": "Alexander",
               "name": "Nolan Alexander",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/monterey/monterey-high-school4/nolan-alexander6"
             }
           ],
           "positions": [],
@@ -806799,6 +807243,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/28956571"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/morgan-hill/live-oak-high-school2/zack-forbis"
             }
           ],
           "positions": [
@@ -808630,6 +809080,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21382902"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/hillsdale-high-school3/liv-stevenson"
             }
           ],
           "positions": [],
@@ -813047,6 +813503,12 @@
               "kind": "prephoops",
               "src": "profile",
               "url": "https://prephoops.com/player/jordan-rice-2/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/belmont/carlmont-high-school1/jordan-rice28"
             }
           ],
           "positions": [],
@@ -819856,6 +820318,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21076614"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/pacific-grove/pacific-grove-high-school/wyatt-coe1"
             }
           ],
           "positions": [],
@@ -854790,6 +855258,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/caitlyn-yuen/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/hillsdale-high-school3/caitlyn-yuen"
             }
           ],
           "positions": [],
@@ -861144,6 +861618,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21086268"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/pacific-grove/pacific-grove-high-school/manzil-poudel"
             }
           ],
           "positions": [],
@@ -884335,6 +884815,12 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.presentationhs.org/uploaded/website_pdfs/Athletics/26-27_Rosters/2026-27_Field_Hockey_Roster.pdf"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/field-hockey-recruiting/california/san-jose/presentation-high-school/brooklyn-barnard4"
             }
           ],
           "positions": [],
@@ -891552,6 +892038,12 @@
               "jersey": "12",
               "name": "D. Quezada",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/kipp-navigate-college-prep/david-quezada15"
             }
           ],
           "positions": [],
@@ -898351,6 +898843,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25305168"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/silver-creek-high-school6/mason-seto"
             }
           ],
           "positions": [],
@@ -917209,6 +917707,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/megan-tran/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/piedmont-hills-high-school/megan-tran20"
             }
           ],
           "positions": [],
@@ -925560,6 +926064,12 @@
               "lastName": "Malinowski",
               "name": "Kyler Malinowski",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-gatos/los-gatos-high-school1/kyler-malinowski"
             }
           ],
           "positions": [],
@@ -932315,6 +932825,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/wallenberg-high-school/clintell-lewis-iii"
             }
           ],
           "positions": [
@@ -938925,6 +939441,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/daly-city/summit-public-schools/jayden-orteza2"
             }
           ],
           "positions": [
@@ -945125,6 +945647,12 @@
               "jersey": "1",
               "name": "V. Collins",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/branham-high-school/vincent-collins10"
             }
           ],
           "positions": [],
@@ -950102,6 +950630,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/saratoga/prospect-panthers/athletes/kaitlyn-babbage/?careerid=c97kgjbi2cq88"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/saratoga/prospect-high-school2/kaitlyn-babbage"
             }
           ],
           "positions": [
@@ -952687,6 +953221,12 @@
               "kind": "prephoops",
               "src": "profile",
               "url": "https://prephoops.com/player/rudy-lopez-jr/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/hollister/hollister-high-school/rudy-lopez26"
             }
           ],
           "positions": [
@@ -957332,6 +957872,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24810241"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/brooklyn-jackson27"
             }
           ],
           "positions": [
@@ -958341,6 +958887,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/billie-mccann/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/hillsdale-high-school3/billie-mccann"
             }
           ],
           "positions": [],
@@ -1033151,6 +1033703,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/matteo_vidal"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian-school/matteo-vidal1"
             }
           ],
           "positions": [

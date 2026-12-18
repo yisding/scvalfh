@@ -23,7 +23,8 @@
     "Damian Arellano (Archbishop Mitty), 2026-12-13 (the owner pointed out that he played for the Silicon Valley Soldiers, and asked why no round found it): tied, medium, to Silicon Valley Soldiers 17U Elite from BallerTV's pages for Hi-Top Hoops' Buzzer Beater (2026), July 9-12, 2026, his name on a roster of a San Jose club and no other tracked school's (the rule of 2026-12-08). No earlier round could have found it: the event is not on The Passport and BallerTV is no source of the kept club rosters (this club's only kept Passport team is 13U, too young to list), and his own pages name no club (his Prep Hoops page, at the address damien-arellano where the probes tried damian-arellano, says only that he attends Archbishop Mitty; his Hudl page lists only Mitty's teams, and his unclaimed MaxPreps page an empty club-teams block). The same BallerTV roster lists Mountain View's Nico O'Sullivan and Homestead's Ashton Tam (tied to TM Basketball from The Passport); neither is tied to the Soldiers here.",
     "Silicon Valley Soldiers' 15U, 16U and 17U rosters, 2026-12-13 (the owner asked to fill them out in any way, and pointed to EHA Connect). Neither The Passport (one 13U team kept) nor Circuit Stats carries the club's older teams; two sources do. EHA Connect (ehaconnect.com), the Elite Hoops Association's league site, whose team pages are server-rendered and give each player's class year and school: the program page lists 15U Prospects, 16U Camo (no roster), 17U Elite, 17U Prospects (at /teams/silicon-valley-soldiers-soldiers-camo-17u), 17U Select and an Oakland Soldiers Camo 16U (initials only), each read twice. BallerTV, whose public API (api/ballertv_web/v1: autocomplete, event_team_profiles/<id>/roster) gives the event rosters it streamed, names only: Hi-Top Hoops' Buzzer Beater (July 9-12, 2026) has 15U Prospects, 17U Elite and 17U Select rosters; its other Soldiers teams of 15U to 17U are of 2021 and 2022 or list no names. Tied: 13 new, high, on an EHA roster naming the row's school with a class year that agrees (Los Altos' Wataro Dan and JV Lucas Berry, Menlo-Atherton's Hank Cherry, Kehillah's Kai Corricello, Pinewood's Alex Ganev, Palma's Angel Gonzalez, Carmel's Tanner Henderson, Los Gatos' Ryan Jamieson and JV Bryce Secviar, Mountain View's Nico O'Sullivan, Mitty's Marco Ortega, Homestead's Ashton Tam, Milpitas' Lucas Zamudio); 2 new, medium (King's Academy JV's Victor Lapustea, EHA naming Live Oak Academy, his school of 2025-26; Hillbrook's Zachary Fan, on BallerTV's roster alone). Damian Arellano's tie is high on EHA's 17U Prospects roster; Daren Frei's and Colton Dirks' ties gain EHA's rosters and are now current. Not tied, on no tracked roster: Mitty's Solomon Jenkins, Bellarmine's Shalev Lugasi, Lynbrook's Haofeng Yin, Silver Creek's Nate Garcia, Riordan's Junior Foude Onambele; and players of schools outside the build (Washington of Fremont, GSP Prep, Mission College Prep, Fresno).",
     "Claimed Prep Hoops pages, 2026-12-13, second pass (the owner asked to link the pages that name a school without its city, and to use best judgment on the rest, searching other sources). Club ties from the pages that name a club: Oakland Soldiers for Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute and Lincoln's Friedrich Fuentes; San Jose Spartans for Valley Christian's Misha Azarov (the page's Mikhail); Peninsula Gold for Burlingame's Scott Cornelius (Scotty); All In Elite for King's Academy's Hezekiah Sires, all high. Three clubs an earlier note lists with no record (no club-owned site or circuit directory entry was found then) now have one, each named on a claimed page of a rostered player: Roadrunners Sports Club of East Palo Alto (the City of East Palo Alto lists it; Valley Christian's Isaac Devlin), Seattle Rotary Style (Nike EYBL, its Prep Hoops program page listing King's Academy's Boss Mhoon) and Vegas Elite (Nike EYBL; St. Ignatius' Alexander Moore). Left out: Aragon's Ishan Mookerjee's 'Evolution Basketball', whose program link leads to a Wisconsin club, while the Evolution Basketball Club near Aragon, in Belmont, has only directory listings; Valley Christian's Jordan Conrad (the page gives the class of 2029) and Palma's Tai Suich (2027), whose MaxPreps careers both give 2028, the roster's class, so their pages and the clubs they name are left out.",
-    "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan)."
+    "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan).",
+    "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 10 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Oliver Evans (Los Gatos) at All-In-Elite, current, and Silicon Valley Soldiers, past; Javier Carter (Capuchino) at Bay Area Impact, current; Nico Bailey (Homestead) at Oakland Soldiers, Cannon Perkins (The King's Academy JV) at Top Flight Elite, Matteo Vidal (Monte Vista Christian) at Santa Cruz Premier and Noah Myers (Lincoln, San Francisco) at Bay City Basketball (“Bay City Warriors”), past; Alexander Kolubelov (Leland) at Top Flight Elite, Tanner Henderson (Carmel) at Cali Legends and Bryce Smith-Keeney (Oakwood) at South Bay H2G, unknown (lines dated 2027 to 2029). No record, so not tied: San Jose Ninja Basketball and Kyodai (Derek Quan), SF Soldiers (Camron Wise-Gilliam), Knights, Magic, No Limit (CA) and Bay Area Tarheels (Cannon Perkins), Next Generation and West Coast Elite, HFC and Seaside's Finest, Team Prodigy, Stampede Club Basketball, PBA, Regulators, AYB and Bayview YMCA AAU."
   ],
   "clubs": [
     {
@@ -15793,6 +15794,206 @@
         }
       ],
       "basis": "Found 2026-12-16 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json, read 2026-12-12), under another form of the row's name: For the Love of the Game Hoppin Hoops NorCal 2026 (2026-04-03, Oakland): Ballerz United 15U Ballerz United HS (15U, class of 2029) lists 'Marcelo Mendoza Higareda'. The player's own Passport record (players/by-player-number/114456) names the school ('Branham High School'), the class of 2029, which the roster's grade agrees with, and a hometown of San Jose, CA. High: the player's own record names the school (rule (a)). No other tracked school has a player of the name. The roster and the record were read live on 2026-12-16. Added in the owner-requested club round of 2026-12-16."
+    },
+    {
+      "playerId": "p5cf9b727c4",
+      "name": "Nico Bailey",
+      "club": "oakland-soldiers",
+      "clubTeam": "D1",
+      "status": "past",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/cupertino/homestead-high-school2/nicolo-bailey",
+          "kind": "ncsa",
+          "quote": "2025 Oakland soldiers (D1)",
+          "statedSchool": "Homestead High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2025, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p5ad74de64a",
+      "name": "Oliver Evans",
+      "club": "all-in-elite",
+      "clubTeam": "D1",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-gatos/los-gatos-high-school1/oliver-evans5",
+          "kind": "ncsa",
+          "quote": "2026 All In (CA) (D1) | 2025 All In Elite (Silicon Valley) (D1)",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2026, so current. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p5ad74de64a",
+      "name": "Oliver Evans",
+      "club": "silicon-valley-soldiers",
+      "clubTeam": "D1",
+      "status": "past",
+      "asOf": "2023",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-gatos/los-gatos-high-school1/oliver-evans5",
+          "kind": "ncsa",
+          "quote": "2023 Silicon Valley Soldiers (D1) | 2022 Silicon Valley Soldiers (D1)",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2023, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "pc30839e03d",
+      "name": "Alexander Kolubelov",
+      "club": "top-flight-elite",
+      "clubTeam": "Division 1",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/leland-high-school1/alexander-kolubelov",
+          "kind": "ncsa",
+          "quote": "2029 Top Flight Elite (Division 1) | 2025 Top Flight Elite (Division 1)",
+          "statedSchool": "Leland High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2029, a year after this one, which says nothing of the season, so unknown. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p1a2a27b72b",
+      "name": "Cannon Perkins",
+      "club": "top-flight-elite",
+      "clubTeam": "AAU",
+      "status": "past",
+      "asOf": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/sunnyvale/the-kings-academy12/cannon-perkins",
+          "kind": "ncsa",
+          "quote": "2022 Top Flight Elite (AAU)",
+          "statedSchool": "The Kings Academy",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2022, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p1ea117a7dd",
+      "name": "Javier Carter",
+      "club": "bay-area-impact",
+      "clubTeam": "17U",
+      "status": "current",
+      "asOf": "2026",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-bruno/capuchino-high-school/javier-carter1",
+          "kind": "ncsa",
+          "quote": "2026 Bay Area impact (17U)",
+          "statedSchool": "Capuchino High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2026, so current. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p6004204aba",
+      "name": "Tanner Henderson",
+      "club": "cali-legends",
+      "clubTeam": "D2/D1",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/carmel/carmel-high-school/tanner-henderson11",
+          "kind": "ncsa",
+          "quote": "2028 Cali Legends (D2/D1)",
+          "statedSchool": "Carmel High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2028, a year after this one, which says nothing of the season, so unknown. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p8758218220",
+      "name": "Bryce Smith-Keeney",
+      "club": "south-bay-h2g",
+      "clubTeam": "17U",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/morgan-hill/oakwood/bryce-smithkeeney",
+          "kind": "ncsa",
+          "quote": "2027 SB H2G (17U)",
+          "statedSchool": "Oakwood",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2027, a year after this one, which says nothing of the season, so unknown. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "pfd957ab075",
+      "name": "Matteo Vidal",
+      "club": "santa-cruz-premier",
+      "clubTeam": "D2",
+      "status": "past",
+      "asOf": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian-school/matteo-vidal1",
+          "kind": "ncsa",
+          "quote": "2022 SC Premier (D2)",
+          "statedSchool": "Monte Vista Christian School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2022, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
+    },
+    {
+      "playerId": "p7f0403045f",
+      "name": "Noah Myers",
+      "club": "bay-city-basketball",
+      "clubTeam": "Blue 15 College Viewing",
+      "status": "past",
+      "asOf": "2025",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/abraham-lincoln-high-school1/noah-myers40",
+          "kind": "ncsa",
+          "quote": "2025 Bay City Warriors (Blue 15 College Viewing)",
+          "statedSchool": "Abraham Lincoln High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA page (same sport as this build) names the school and its city, and lists this club among its dated Club Information entries (quoted; the parenthetical is the team, league or tier the page gives); its newest line for the club is dated 2025, so past. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address), read twice on 2026-12-18, the reads agreeing."
     }
   ],
   "notSame": [
