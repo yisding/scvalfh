@@ -4268,7 +4268,8 @@ assembler per sport built the files from them with a second read, and they are k
 - **The new rosters, 2026-12-15** (README "Girls soccer and boys basketball: recruiting", the 2026-12-15 entry). Club
   ties from `pnpm compare-club-rosters` over `data/soccer/club-rosters.json` as read on 2026-12-12; no browser could load
   Athlete One's or GotSport's script-drawn pages that day, so no roster page was opened again. NCSA's school pages
-  (`/womens-soccer-recruiting/california/<city>/<school-slug>`) list names without class years or links; read for
+  (`/womens-soccer-recruiting/california/<city>/<school-slug>`) list names without class years (their “Select an athlete” list does give each athlete's address, which this
+  round missed: corrected 2026-12-18, below); read for
   Castilleja, Santa Cruz, Mitty, Oakwood, Everett Alvarez, King City and North Salinas, and three athlete pages read.
   `prepsoccer.com` returned an error; Hudl, SportsRecruits and MaxPreps career pages were not read.
 - **The 2026-12-16 round** (README "Girls soccer and boys basketball: recruiting", the 2026-12-16 entry).
@@ -4295,6 +4296,23 @@ assembler per sport built the files from them with a second read, and they are k
     its API wants a session), PrepVolleyball's California database and MAX Field Hockey's table. The one change is
     Sophia Norton's (UC Riverside).
   - Every kept page was read twice, the two reads agreeing.
+
+- **NCSA's school athlete lists, 2026-12-18** (README, the 2026-12-18 entry; the owner's report of Alisson Soto's page).
+  In Chromium (NCSA answers curl with Cloudflare's challenge), one request at a time, about 1 a second, retrying on
+  error. *City pages*: `ncsasports.org/<sport>-recruiting/california/<city>` for every city of a row's MaxPreps career
+  or roster page, in women's soccer, men's basketball, women's volleyball and field hockey (190 pages; Portola Valley
+  lists no school), each listing its schools with their pages. *School pages*: those whose name holds the team's name
+  (Saint/St., Mount/Mt. alike; the school slugs of the rows' linked NCSA pages too), by hand where the team is named
+  for its city or no page matched (Summit Shasta is NCSA's "Summit Public Schools", Daly City; Priory is Woodside Priory,
+  Redwood City; Design Tech is filed under Millbrae; South San Francisco under San Francisco): 625 pages, 2,527 athletes.
+  The page's `select` of athletes (`option` value `/<sport>-recruiting/california/<city>/<school>/<athlete-slug>`, text
+  the athlete's name) is the whole list; the "Top NCSA athletes" block beside it shows four. Matched against every
+  row of the team, varsity, JV and freshman, on first and last name, a first name one is the start of the other's
+  (Nico, Nicolo), or a last name that is part of the other (Zamora, Zamora-Sanchez); 107 not linked, each page read twice
+  (its title, the header's school, city and sport, the Club line and the Club Information entries), all reads agreeing.
+  A name's addresses run to suffixes far past what a probe tries (`aaron-lo124`, `andrew-jones349`); the probe of
+  2026-12-16 tried suffix 2 only when the bare address and suffix 1 were both another athlete's, so a bare address
+  that answers 404 (Alisson Soto's) stopped it.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

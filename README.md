@@ -3147,10 +3147,48 @@ volleyball, 5 basketball). DATA-SOURCES §1.15, last entry, says what was read.
   hoops, volleyball, softball, lacrosse) and posts since Dec 11, Prep Redzone, VerbalCommits (seniors), PrepVolleyball
   and MAX Field Hockey, nor from the pages read this round (none states one).
 
+**2026-12-18 (owner's report): NCSA pages the address probe could not find.** The owner asked why Alisson Soto's
+NCSA page (KIPP San Jose Collegiate, class of 2028; `…/kipp-san-jose-collegiate/alisson-soto2`) was not linked. The
+probe of 2026-12-16 tried a name's bare address and suffix 1, and suffixes 2 and 3 only when both of those were
+another athlete's; her bare address answers 404 and suffix 1 is a Utah wrestler, so suffix 2 was never tried. And NCSA
+gives common names suffixes no probe reaches (`aaron-lo124`, `andrew-jones349`). Earlier rounds had also read NCSA's
+school pages as listing names without links: each school page's "Select an athlete" list does hold every listed
+athlete's address. **The rule since this round: read the school page's athlete list first, in the sport of the build;
+probe only for a player NCSA may file under another school, and then try bare, 1, 2 and 3 whatever the earlier ones
+return.** This round read the city pages of every school's city in four sports (190 pages) and 625 school pages
+(women's soccer 141, men's basketball 174, women's volleyball 180, field hockey 130; 2,527 athletes listed) and matched
+every listed name against every row of that school, varsity, JV and freshman, by first and last name or a plain other
+form of them. 107 matches were not linked; each page was read twice, the two reads agreeing:
+
+- **93 pages linked for 93 players** (57 basketball, 25 soccer, 6 volleyball, 5 field hockey; 71 on varsity rows),
+  each naming the row's school with a class year that agrees with the row's grade (four rows give no grade, and their
+  notes say the class year is unchecked). Among them Alisson Soto's; Dylan Powell's, Brooklyn Barnard's and Kasia
+  Umholtz's field hockey pages, which earlier rounds had found listed with "no profile address that answers"; and
+  pages under another form of the name (Nicolo Bailey, Camron Wise-Gilliam, Skyler Stewart, Clintell Lewis, Zack
+  Forbis, Natalia Marchand, Luella LaRochelle and others). Kaitlyn Babbage, Ayla Briski and Alexander Kolubelov
+  already had an NCSA page; each new page is the fuller one and is now `primary`. Kiley Lyons' new page is soccer, her
+  linked one softball.
+- **22 club ties from the new pages' dated Club Information lines** (high: the page names the school; status by the
+  line's year: 2026 current, earlier past, later unknown): soccer 9 (Alisson Soto at San Jose Rush, past; Claire
+  Lovejoy at Hollister Tremors and Johanna Hernandez at Almaden FC, current; Megan Tran at San Francisco Elite
+  Academy; Arden Dumbleton at SF Glens; Juliet Long at Pacifica United; Fynlee Devine at PV United; Sophie Thompson at
+  Monterey Surf and Santa Cruz Breakers), basketball 10 (among them Oliver Evans at All-In-Elite, current, and Javier
+  Carter at Bay Area Impact, current) and volleyball 3 (Natalia Marchand-Fontanez and Evelyn Tran at Fusion; Natalia at
+  MVVC, past). Clubs the lines name that have no record are not tied (San Jose Ninjas, Next Generation, West Coast
+  Elite, Team Prodigy, Stampede, Regulators and others); "Juventus FC" (Liv Stevenson) could be either Redwood City
+  club and is not tied.
+- **Not linked**: ten pages whose class year disagrees with the row (seven of the class of 2026 against this season's
+  rows: Quincy Dee, Luca Chan, Walker Fogarty, Luke Grech, Christian Strus, Owen Kinder, Ava Gowallis; Haley Winter
+  and Santa Cruz's Chloe Schantz and Irie Butler a class later than the roster); and four Menlo-Atherton pages
+  that are the linked page under NCSA's other school slug (`menlo-atherton-high-school` beside
+  `menloatherton-high-school`, the same profile).
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
-  - NCSA: since the round of 2026-12-16 every varsity row has been looked up; 263 grade-9 JV rows were not (time).
+  - NCSA: since 2026-12-18 every school's athlete list has been read, varsity, JV and freshman rows matched (ACE
+    Charter has no NCSA page); a page NCSA files under another school is found only by the address probe, which
+    reached every varsity row but not 263 grade-9 JV rows (2026-12-16).
   - Hudl: Notre Dame San Jose is not on Hudl; Homestead, Cupertino, Milpitas, Prospect and Terra Nova have no girls
     soccer team there and nine schools only empty rosters; 79 matched players' profiles are private, and 55 on the
     girls' flag football rosters (2026-12-16). A page under a name none of the row's forms gives is not found.
@@ -3166,13 +3204,16 @@ What the research did not reach, so that an absence here says little:
     San Mateo Daily Journal, Los Altos Town Crier and Half Moon Bay Review were not read; 96 college sites gave no
     feed; SportsRecruits' commits feed was not run; MVLA's and SF Elite's commitment widgets are drawn by script.
   - Rows with no grade: since 2026-11-25 a page with a high school class year and a hometown or club tie links one
-    (above); NCSA was not read for them.
+    (above); NCSA's school lists were read for them on 2026-12-18.
 - **Basketball.**
   - MaxPreps: Burlingame's 10 career pages lead to MaxPreps' "Inactive Careers" notice.
   - Hudl: Westmoor is not on Hudl; Homestead, Cupertino and El Camino have no boys team there, and Monta Vista, Mt.
     Pleasant and Yerba Buena only empty rosters; 67 matched rows have only private profiles; four pages redirect to
     Hudl's fan site and could not be read.
-  - NCSA: suffix 2 was not tried for 503 varsity names, and 217 of the 279 JV rows were not looked up (time).
+  - NCSA: since 2026-12-18 every school's athlete list has been read and matched against every row (Apostles
+    Lutheran, Chesterton, Rise, KIPP Esperanza and Silicon Valley International have no NCSA page found); a page filed
+    under another school is found only by the probe, which did not try suffix 2 for 503 varsity names nor reach 217
+    of the 279 JV rows.
   - Clubs: no area was searched for every club (the Nike EYBL team list is an image, Puma's and others are drawn by
     script or refuse automated reads); 34 club names on players' pages have no record (All In Elite, Team
     California, Seattle Rotary and Roadrunners among them; `clubs.json`'s notes list all), so those ties are not
