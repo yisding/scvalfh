@@ -3,13 +3,13 @@
     "byLeague": {
       "val": {
         "backfilled": 0,
-        "finals": 5,
+        "finals": 7,
         "games": 55,
         "leagueGames": 55,
         "teams": 11
       }
     },
-    "finals": 5,
+    "finals": 7,
     "games": 55,
     "leagueGames": 55,
     "mismatches": 0,
@@ -18,7 +18,7 @@
   },
   "crossCheck": [],
   "dropped": [],
-  "fetchedAt": "2026-12-17T19:59:06.740Z",
+  "fetchedAt": "2026-12-18T13:06:19.711Z",
   "games": [
     {
       "away": {
@@ -58,7 +58,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-15T02:19:05.526Z",
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -125,7 +125,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T07:40:20.053Z",
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -192,7 +192,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T02:29:51.752Z",
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -259,7 +259,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T07:40:20.053Z",
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -326,7 +326,7 @@
       "postseason": null,
       "provenance": {
         "contentChangedAt": "2026-12-16T17:26:30.742Z",
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -392,7 +392,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -453,7 +453,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -514,7 +514,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -575,7 +575,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -603,8 +603,8 @@
       "away": {
         "city": "San Jose",
         "name": "Miller",
-        "result": null,
-        "score": null,
+        "result": "W",
+        "score": 2,
         "slug": "miller",
         "teamId": "val-miller"
       },
@@ -617,13 +617,13 @@
       "dateKey": "2026-12-17",
       "dateLocal": "2026-12-17T16:00:00",
       "dateUtc": "2026-12-18T00:00:00Z",
-      "decider": null,
+      "decider": "REG",
       "forfeitBy": null,
       "home": {
         "city": "Mountain View",
         "name": "Crittenden",
-        "result": null,
-        "score": null,
+        "result": "L",
+        "score": 1,
         "slug": "crittenden",
         "teamId": "val-crittenden"
       },
@@ -636,14 +636,20 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "contentChangedAt": "2026-12-18T13:06:19.711Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
+      },
+      "result": {
+        "certainty": "reported",
+        "ending": "regulation",
+        "winner": "away"
       },
       "shootout": null,
       "site": "home",
       "slug": "2026-12-17-miller-at-crittenden",
-      "status": "scheduled",
+      "status": "final",
       "urls": {
         "goFan": null,
         "maxpreps": null,
@@ -664,8 +670,8 @@
       "away": {
         "city": "Sunnyvale",
         "name": "Sunnyvale",
-        "result": null,
-        "score": null,
+        "result": "L",
+        "score": 2,
         "slug": "sunnyvale-ms",
         "teamId": "val-sunnyvale-ms"
       },
@@ -678,13 +684,13 @@
       "dateKey": "2026-12-17",
       "dateLocal": "2026-12-17T16:00:00",
       "dateUtc": "2026-12-18T00:00:00Z",
-      "decider": null,
+      "decider": "REG",
       "forfeitBy": null,
       "home": {
         "city": "Cupertino",
         "name": "Kennedy",
-        "result": null,
-        "score": null,
+        "result": "W",
+        "score": 3,
         "slug": "kennedy",
         "teamId": "val-kennedy"
       },
@@ -697,14 +703,20 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "contentChangedAt": "2026-12-18T13:06:19.711Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
+      },
+      "result": {
+        "certainty": "reported",
+        "ending": "regulation",
+        "winner": "home"
       },
       "shootout": null,
       "site": "home",
       "slug": "2026-12-17-sunnyvale-ms-at-kennedy",
-      "status": "scheduled",
+      "status": "final",
       "urls": {
         "goFan": null,
         "maxpreps": null,
@@ -758,7 +770,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -819,7 +831,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -880,7 +892,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -941,7 +953,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1002,7 +1014,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1063,7 +1075,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1124,7 +1136,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1185,7 +1197,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1246,7 +1258,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1307,7 +1319,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1368,7 +1380,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1429,7 +1441,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1490,7 +1502,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1551,7 +1563,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1612,7 +1624,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1673,7 +1685,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1734,7 +1746,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1795,7 +1807,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1856,7 +1868,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1917,7 +1929,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -1978,7 +1990,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2039,7 +2051,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2100,7 +2112,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2161,7 +2173,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2222,7 +2234,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2283,7 +2295,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2344,7 +2356,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2405,7 +2417,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2466,7 +2478,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2527,7 +2539,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2588,7 +2600,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2649,7 +2661,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2710,7 +2722,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2771,7 +2783,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2832,7 +2844,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2893,7 +2905,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -2954,7 +2966,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3015,7 +3027,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3076,7 +3088,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3137,7 +3149,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3198,7 +3210,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3259,7 +3271,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3320,7 +3332,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3381,7 +3393,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-17T19:59:06.740Z",
+        "fetchedAt": "2026-12-18T13:06:19.711Z",
         "schedule": "teamsideline",
         "scores": "teamsideline"
       },
@@ -3412,17 +3424,17 @@
         {
           "backfilled": 0,
           "classification": "membership",
-          "countedFinals": 5,
+          "countedFinals": 7,
           "divisionId": "val",
           "meta": "skipped",
-          "missingLeaguePast": 1,
+          "missingLeaguePast": 4,
           "official": null,
           "previousCountedFinals": 5,
           "reportedRows": null,
           "reportedTable": "skipped"
         }
       ],
-      "lastFreshAt": "2026-12-17T19:59:06.740Z",
+      "lastFreshAt": "2026-12-18T13:06:19.711Z",
       "leagueId": "val",
       "reasons": [],
       "state": "fresh",
@@ -3480,7 +3492,7 @@
   },
   "sources": [
     {
-      "fetchedAt": "2026-12-17T19:59:06.740Z",
+      "fetchedAt": "2026-12-18T13:06:19.711Z",
       "httpStatus": 200,
       "id": "teamsideline",
       "kind": "league-schedule",
@@ -3499,19 +3511,20 @@
         "awayRecord": {
           "l": 0,
           "t": 0,
-          "w": 1
+          "w": 0
         },
-        "ga": 0,
-        "gd": 3,
+        "ga": 2,
+        "gd": 1,
         "gf": 3,
-        "gp": 1,
+        "gp": 2,
         "homeRecord": {
           "l": 0,
-          "t": 0,
-          "w": 0
+          "t": 1,
+          "w": 1
         },
         "l": 0,
         "last5": [
+          "T",
           "W"
         ],
         "neutralRecord": {
@@ -3520,14 +3533,14 @@
           "w": 0
         },
         "place": 1,
-        "pts": 3,
+        "pts": 4,
         "streak": {
           "count": 1,
           "result": "W"
         },
-        "t": 0,
+        "t": 1,
         "w": 1,
-        "winPct": 1
+        "winPct": 0.75
       },
       "division": "val",
       "hasReportedResults": true,
@@ -3536,19 +3549,20 @@
         "awayRecord": {
           "l": 0,
           "t": 0,
-          "w": 1
+          "w": 0
         },
-        "ga": 0,
-        "gd": 3,
+        "ga": 2,
+        "gd": 1,
         "gf": 3,
-        "gp": 1,
+        "gp": 2,
         "homeRecord": {
           "l": 0,
-          "t": 0,
-          "w": 0
+          "t": 1,
+          "w": 1
         },
         "l": 0,
         "last5": [
+          "T",
           "W"
         ],
         "neutralRecord": {
@@ -3557,22 +3571,22 @@
           "w": 0
         },
         "place": 1,
-        "pts": 3,
+        "pts": 4,
         "streak": {
           "count": 1,
           "result": "W"
         },
-        "t": 0,
+        "t": 1,
         "w": 1,
-        "winPct": 1
+        "winPct": 0.75
       },
       "playoffStatus": "bye",
       "reported": null,
-      "slug": "sunnyvale-ms",
-      "teamId": "val-sunnyvale-ms",
+      "slug": "kennedy",
+      "teamId": "val-kennedy",
       "tiebreak": {
-        "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
-        "resolvedBy": "h2h-goal-diff",
+        "note": "4 points (3 per win, 1 per tie) — placed on points alone, VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points.",
+        "resolvedBy": "points",
         "shared": false,
         "tiedWith": []
       }
@@ -3654,12 +3668,95 @@
       "slug": "egan",
       "teamId": "val-egan",
       "tiebreak": {
-        "note": "Tied on 3 points with Graham and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
-        "resolvedBy": "no-rule",
-        "shared": true,
-        "tiedWith": [
-          "val-graham"
-        ]
+        "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
+        "resolvedBy": "h2h-goal-diff",
+        "shared": false,
+        "tiedWith": []
+      }
+    },
+    {
+      "computed": {
+        "awayRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 3,
+        "gd": 2,
+        "gf": 5,
+        "gp": 2,
+        "homeRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "W",
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 3,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 0.5
+      },
+      "division": "val",
+      "hasReportedResults": true,
+      "mismatch": false,
+      "overall": {
+        "awayRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 3,
+        "gd": 2,
+        "gf": 5,
+        "gp": 2,
+        "homeRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "W",
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 3,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 0.5
+      },
+      "playoffStatus": "tournament",
+      "reported": null,
+      "slug": "sunnyvale-ms",
+      "teamId": "val-sunnyvale-ms",
+      "tiebreak": {
+        "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
+        "resolvedBy": "h2h-goal-diff",
+        "shared": false,
+        "tiedWith": []
       }
     },
     {
@@ -3687,7 +3784,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 2,
+        "place": 4,
         "pts": 3,
         "streak": {
           "count": 1,
@@ -3724,7 +3821,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 2,
+        "place": 4,
         "pts": 3,
         "streak": {
           "count": 1,
@@ -3734,17 +3831,15 @@
         "w": 1,
         "winPct": 1
       },
-      "playoffStatus": "bye",
+      "playoffStatus": "tournament",
       "reported": null,
       "slug": "graham",
       "teamId": "val-graham",
       "tiebreak": {
-        "note": "Tied on 3 points with Egan and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
-        "resolvedBy": "no-rule",
-        "shared": true,
-        "tiedWith": [
-          "val-egan"
-        ]
+        "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
+        "resolvedBy": "h2h-goal-diff",
+        "shared": false,
+        "tiedWith": []
       }
     },
     {
@@ -3773,7 +3868,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 4,
+        "place": 5,
         "pts": 3,
         "streak": {
           "count": 1,
@@ -3811,7 +3906,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 4,
+        "place": 5,
         "pts": 3,
         "streak": {
           "count": 1,
@@ -3825,6 +3920,91 @@
       "reported": null,
       "slug": "lawson",
       "teamId": "val-lawson",
+      "tiebreak": {
+        "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
+        "resolvedBy": "h2h-goal-diff",
+        "shared": false,
+        "tiedWith": []
+      }
+    },
+    {
+      "computed": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 7,
+        "gd": -5,
+        "gf": 2,
+        "gp": 2,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L",
+          "W"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 6,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "W"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 0.5
+      },
+      "division": "val",
+      "hasReportedResults": true,
+      "mismatch": false,
+      "overall": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 1
+        },
+        "ga": 7,
+        "gd": -5,
+        "gf": 2,
+        "gp": 2,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L",
+          "W"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 6,
+        "pts": 3,
+        "streak": {
+          "count": 1,
+          "result": "W"
+        },
+        "t": 0,
+        "w": 1,
+        "winPct": 0.5
+      },
+      "playoffStatus": "tournament",
+      "reported": null,
+      "slug": "miller",
+      "teamId": "val-miller",
       "tiebreak": {
         "note": "Tied on 3 points; separated by VAL Soccer Rules T3 (the goal differential in games among the involved teams).",
         "resolvedBy": "h2h-goal-diff",
@@ -3857,7 +4037,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 5,
+        "place": 7,
         "pts": 1,
         "streak": {
           "count": 1,
@@ -3894,7 +4074,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 5,
+        "place": 7,
         "pts": 1,
         "streak": {
           "count": 1,
@@ -3904,102 +4084,15 @@
         "w": 0,
         "winPct": 0.5
       },
-      "playoffStatus": "tournament",
+      "playoffStatus": "below-line",
       "reported": null,
       "slug": "blach",
       "teamId": "val-blach",
       "tiebreak": {
-        "note": "Tied on 1 points with Kennedy and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
-        "resolvedBy": "no-rule",
-        "shared": true,
-        "tiedWith": [
-          "val-kennedy"
-        ]
-      }
-    },
-    {
-      "computed": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 1,
-        "homeRecord": {
-          "l": 0,
-          "t": 1,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [
-          "T"
-        ],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 5,
-        "pts": 1,
-        "streak": {
-          "count": 1,
-          "result": "T"
-        },
-        "t": 1,
-        "w": 0,
-        "winPct": 0.5
-      },
-      "division": "val",
-      "hasReportedResults": true,
-      "mismatch": false,
-      "overall": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 1,
-        "homeRecord": {
-          "l": 0,
-          "t": 1,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [
-          "T"
-        ],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 5,
-        "pts": 1,
-        "streak": {
-          "count": 1,
-          "result": "T"
-        },
-        "t": 1,
-        "w": 0,
-        "winPct": 0.5
-      },
-      "playoffStatus": "tournament",
-      "reported": null,
-      "slug": "kennedy",
-      "teamId": "val-kennedy",
-      "tiebreak": {
-        "note": "Tied on 1 points with Blach and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
-        "resolvedBy": "no-rule",
-        "shared": true,
-        "tiedWith": [
-          "val-blach"
-        ]
+        "note": "1 points (3 per win, 1 per tie) — placed on points alone, VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points.",
+        "resolvedBy": "points",
+        "shared": false,
+        "tiedWith": []
       }
     },
     {
@@ -4027,7 +4120,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 8,
         "pts": 0,
         "streak": {
           "count": 1,
@@ -4064,7 +4157,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 8,
         "pts": 0,
         "streak": {
           "count": 1,
@@ -4079,12 +4172,98 @@
       "slug": "columbia",
       "teamId": "val-columbia",
       "tiebreak": {
-        "note": "Tied on 0 points with Hyde, Miller and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 0 points with Crittenden, Hyde and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
-          "val-hyde",
-          "val-miller"
+          "val-crittenden",
+          "val-hyde"
+        ]
+      }
+    },
+    {
+      "computed": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "ga": 2,
+        "gd": -1,
+        "gf": 1,
+        "gp": 1,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 8,
+        "pts": 0,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 0,
+        "winPct": 0
+      },
+      "division": "val",
+      "hasReportedResults": true,
+      "mismatch": false,
+      "overall": {
+        "awayRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "ga": 2,
+        "gd": -1,
+        "gf": 1,
+        "gp": 1,
+        "homeRecord": {
+          "l": 1,
+          "t": 0,
+          "w": 0
+        },
+        "l": 1,
+        "last5": [
+          "L"
+        ],
+        "neutralRecord": {
+          "l": 0,
+          "t": 0,
+          "w": 0
+        },
+        "place": 8,
+        "pts": 0,
+        "streak": {
+          "count": 1,
+          "result": "L"
+        },
+        "t": 0,
+        "w": 0,
+        "winPct": 0
+      },
+      "playoffStatus": "below-line",
+      "reported": null,
+      "slug": "crittenden",
+      "teamId": "val-crittenden",
+      "tiebreak": {
+        "note": "Tied on 0 points with Columbia, Hyde and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "resolvedBy": "no-rule",
+        "shared": true,
+        "tiedWith": [
+          "val-columbia",
+          "val-hyde"
         ]
       }
     },
@@ -4113,7 +4292,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 8,
         "pts": 0,
         "streak": {
           "count": 1,
@@ -4150,7 +4329,7 @@
           "t": 0,
           "w": 0
         },
-        "place": 7,
+        "place": 8,
         "pts": 0,
         "streak": {
           "count": 1,
@@ -4165,172 +4344,13 @@
       "slug": "hyde",
       "teamId": "val-hyde",
       "tiebreak": {
-        "note": "Tied on 0 points with Columbia, Miller and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
+        "note": "Tied on 0 points with Columbia, Crittenden and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
         "resolvedBy": "no-rule",
         "shared": true,
         "tiedWith": [
           "val-columbia",
-          "val-miller"
+          "val-crittenden"
         ]
-      }
-    },
-    {
-      "computed": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 6,
-        "gd": -6,
-        "gf": 0,
-        "gp": 1,
-        "homeRecord": {
-          "l": 1,
-          "t": 0,
-          "w": 0
-        },
-        "l": 1,
-        "last5": [
-          "L"
-        ],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 7,
-        "pts": 0,
-        "streak": {
-          "count": 1,
-          "result": "L"
-        },
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "division": "val",
-      "hasReportedResults": true,
-      "mismatch": false,
-      "overall": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 6,
-        "gd": -6,
-        "gf": 0,
-        "gp": 1,
-        "homeRecord": {
-          "l": 1,
-          "t": 0,
-          "w": 0
-        },
-        "l": 1,
-        "last5": [
-          "L"
-        ],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 7,
-        "pts": 0,
-        "streak": {
-          "count": 1,
-          "result": "L"
-        },
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "playoffStatus": "below-line",
-      "reported": null,
-      "slug": "miller",
-      "teamId": "val-miller",
-      "tiebreak": {
-        "note": "Tied on 0 points with Columbia, Hyde and unresolved by every criterion — VAL Soccer Rules (nothing after T3: the teams stay level). We show them level.",
-        "resolvedBy": "no-rule",
-        "shared": true,
-        "tiedWith": [
-          "val-columbia",
-          "val-hyde"
-        ]
-      }
-    },
-    {
-      "computed": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 10,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "division": "val",
-      "hasReportedResults": false,
-      "mismatch": false,
-      "overall": {
-        "awayRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "gp": 0,
-        "homeRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "l": 0,
-        "last5": [],
-        "neutralRecord": {
-          "l": 0,
-          "t": 0,
-          "w": 0
-        },
-        "place": 10,
-        "pts": 0,
-        "streak": null,
-        "t": 0,
-        "w": 0,
-        "winPct": 0
-      },
-      "playoffStatus": "below-line",
-      "reported": null,
-      "slug": "crittenden",
-      "teamId": "val-crittenden",
-      "tiebreak": {
-        "note": "No league results reported for Crittenden, so it is listed last; VAL order is the order of team points (VAL Soccer Rules 18 and the league’s schedule page, whose table is ordered by points).",
-        "resolvedBy": "points",
-        "shared": false,
-        "tiedWith": []
       }
     },
     {
