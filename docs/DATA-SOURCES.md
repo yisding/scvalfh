@@ -4324,6 +4324,12 @@ assembler per sport built the files from them with a second read, and they are k
   names, 41 profiles, existence judged by `data-user-id` (a missing address answers 200 with "Page Not Found"),
   stopping after two misses. *MaxPreps* career blocks (`clubOrganizationName`) as already read. 9 basketball ties, no
   soccer tie; 49 cases not tied, each listed in the README entry's groups.
+  Follow-up the same day: a player's own Instagram profile, sent by the owner, read in Chromium (the bio is in the page's
+  `meta name=description`; a second read and any further profile answered 429), used to verify a match and never cited
+  (social media is not a source, lib/players/clubs-schema.ts); the ECNL RL rosters' Roster tab in Chromium, Hudl's GA
+  rosters and The Passport's event rosters and records read twice again; web searches in the extended mode (the
+  standard mode found nothing for these names) for alternate athlete pages: MaxPreps careers, NFHS Network rosters, a
+  Perfect Game profile (read twice with curl); 10 more ties (README).
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
