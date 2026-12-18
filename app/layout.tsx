@@ -124,6 +124,8 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
   ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [
       // Shooting Star Thanksgiving's follows (data-star-follow) and its notice's over-stamp (DESIGN §37).
       { event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },
+      // The National Indoor Tournament Qualifier's (data-nitq-follow, data-nitq-over; DESIGN §49).
+      { event: 'nitq', closesMs: festivalNoticeCloses(getFestival('nitq').tournament) },
     ])
   : '';
 

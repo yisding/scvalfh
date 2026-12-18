@@ -77,6 +77,8 @@ const WITH_REGISTRY = REFRESHES.filter((r) => stepBody(r.yml, 'Rebuild the playe
 const updateFestival = read('update-data-festival.yml');
 /** Shooting Star Thanksgiving's results (field hockey's build, data/field-hockey/shootingstar.json), Nov 27-29 2026. */
 const updateShootingStar = read('update-data-shootingstar.yml');
+/** The National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq.json), Dec 19-20 2026 (DESIGN §49). */
+const updateNitq = read('update-data-nitq.yml');
 
 /**
  * The festival's game slots as TourneyMachine first published them (festivalSlots of data/field-hockey/festival.json on
@@ -85,6 +87,8 @@ const updateShootingStar = read('update-data-shootingstar.yml');
 const FROZEN_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'festival', 'slots-2026.json'), 'utf8'));
 /** Shooting Star's slots as first published (2026-11-28), frozen the same way. */
 const FROZEN_STAR_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'shootingstar', 'slots-2026.json'), 'utf8'));
+/** The NITQ's slots as first published (2026-12-18), frozen the same way. */
+const FROZEN_NITQ_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'nitq', 'slots-2026.json'), 'utf8'));
 
 /** The `run: |` block of a step, dedented: the shell GitHub runs. */
 function runBlock(step: string): string {
@@ -859,6 +863,23 @@ const REFRESH_SUITES: RefreshSuite[] = [
     inside: ['2026-11-27', '2026-11-29'],
     outside: ['2026-11-26', '2026-11-30', '2027-11-27'],
   },
+  {
+    label: 'the NITQ refresh',
+    event: 'nitq',
+    yml: updateNitq,
+    frozen: FROZEN_NITQ_SLOTS,
+    slots: 41,
+    gateStep: 'Tournament window',
+    fetchStep: 'Fetch the tournament',
+    fetchArgs: 'args=(--event nitq)',
+    file: 'data/field-hockey/nitq.json',
+    commit: 'git commit -m "data: refresh nitq ${DAY} · ${SUMMARY}"',
+    cronsCmd: 'pnpm -s festival-crons --event nitq |',
+    warnName: "the NITQ's",
+    testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts', 'tests/nitq-file.test.ts'],
+    inside: ['2026-12-19', '2026-12-20'],
+    outside: ['2026-12-18', '2026-12-21', '2027-12-19'],
+  },
 ];
 
 describe.each(REFRESH_SUITES)('$label', (suite) => {
@@ -939,7 +960,7 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
 
   it('fires exactly when lib/festival/festival-crons.ts says, for the festival’s slots as first published', () => {
     const crons = [...updateFestival.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]);
-    const expected = festivalCrons(FROZEN_SLOTS);
+    const expected = festivalCrons(FROZEN_SLOTS, FESTIVAL_EVENTS[suite.event].cronClearHoursUtc);
     expect(expected.length).toBeGreaterThan(0);
     // The frozen slots, not the live file: a slot TourneyMachine moves mid-event must not fail this suite (it gates
     // field hockey's own refresh and ci). The refresh job's drift check reports that case.
@@ -951,7 +972,7 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     const { startDate, endDate } = getFestival(suite.event).tournament;
     for (const slot of FROZEN_SLOTS) {
       expect(slot.start.slice(0, 10) >= startDate && slot.start.slice(0, 10) <= endDate, slot.start).toBe(true);
-      expect(Date.parse(slot.endUtc) - Date.parse(slot.startUtc)).toBe(55 * 60_000);
+      expect(Date.parse(slot.endUtc) - Date.parse(slot.startUtc)).toBe(FESTIVAL_EVENTS[suite.event].scheduleGameMinutes * 60_000);
     }
     expect(FROZEN_SLOTS.map((s) => s.startUtc)).toEqual([...FROZEN_SLOTS.map((s) => s.startUtc)].sort());
   });
@@ -1152,7 +1173,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
     const hours = new Set(crons.flatMap((c) => [...(field(c.split(' ')[1], 0, 23) ?? [])]));
     expect([...hours]).toEqual([10]);
-    for (const other of ['ci.yml', 'update-data.yml', 'update-data-basketball.yml', 'update-data-festival.yml', 'update-data-shootingstar.yml', 'update-data-soccer.yml', 'update-data-val-soccer.yml', 'update-data-volleyball.yml']) {
+    for (const other of ['ci.yml', 'update-data.yml', 'update-data-basketball.yml', 'update-data-festival.yml', 'update-data-shootingstar.yml', 'update-data-nitq.yml', 'update-data-soccer.yml', 'update-data-val-soccer.yml', 'update-data-volleyball.yml']) {
       for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) {
         const theirs = field(m[1].split(' ')[1], 0, 23) ?? new Set<number>();
         expect([...theirs].filter((h) => hours.has(h)), `${other}: ${m[1]}`).toEqual([]);

@@ -8,7 +8,7 @@ import { buildScheduleView } from '../schedule-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -34,7 +34,7 @@ export function scheduleMetadata(event: FestivalEventId): Metadata {
   // Saturday (DESIGN §35.1): another event's day is not known from the presence of a placement game.
   const where = m.file.tournament.venues ? 'site, field' : 'field';
   const placement = m.file.games.some((g) => g.kind === 'placement');
-  const finals = !placement ? '' : event === 'festival' ? ' and Saturday finals' : ' and finals';
+  const finals = !placement ? '' : event === 'festival' ? ' and Saturday finals' : ` and ${placementNouns(info).many}`;
   const field = `with ${where}${placement ? ', score' : ' and score'}${finals}`;
   const description = `Every game of the ${getFestival(event).tournament.name} by day and time slot, in Eastern and Pacific time, ${field}: ${view.facts}. Show only the teams you follow. Unofficial.`;
   return {

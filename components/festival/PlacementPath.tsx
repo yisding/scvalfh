@@ -13,7 +13,11 @@ import type { PlacementPathModel, SideModel } from './festival-model';
  */
 export function PlacementPath({ path, teamName }: { path: PlacementPathModel; teamName: string }) {
   if (path.entries.length === 0) {
-    return <p className="sx-empty">No finals for {path.poolName}: its pool games are the whole schedule.</p>;
+    return (
+      <p className="sx-empty">
+        No {path.placementTitle.toLowerCase()} for {path.poolName}: its pool games are the whole schedule.
+      </p>
+    );
   }
   const settled = path.entries.flatMap((e) => e.games.filter((g) => g.settled).map((g) => ({ entry: e, game: g })));
   if (settled.length > 0) {
@@ -30,7 +34,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
             <p className="m-0 text-cell text-ink-2">
               {game.when} · {game.field} ·{' '}
               <Link href={game.href} prefetch={false} className="sx-link">
-                {game.number} in the finals
+                {game.number} in the {path.placementTitle.toLowerCase()}
               </Link>
             </p>
           </li>
@@ -59,7 +63,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
                 <p className="m-0 text-cell text-ink-2">
                   {game.when} · {game.field} ·{' '}
                   <Link href={game.href} prefetch={false} className="sx-link">
-                    {game.number} in the finals
+                    {game.number} in the {path.placementTitle.toLowerCase()}
                   </Link>
                 </p>
               </div>

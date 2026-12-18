@@ -11,7 +11,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -41,7 +41,7 @@ export function divisionMetadata(event: FestivalEventId, division: string): Meta
   if (!view) return { title: 'Division not found' };
   const info = FESTIVAL_EVENTS[event];
   const title = `${view.name} at the ${info.short}`;
-  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? 'finals, ' : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
+  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
     title,
     description,
@@ -75,7 +75,7 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
           {view.bracket ? (
             <li>
               <a href="#bracket" className="sx-action">
-                Finals
+                {placementNouns(m.event).title}
               </a>
             </li>
           ) : null}
@@ -96,11 +96,13 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
             <FestivalPoolTable pool={pool} />
           </div>
         ))}
-        {event === 'festival' ? (
+        {m.event.tiebreak === 'usafh' ? (
           <p className="sx-note">
             In TourneyMachine’s order: points (3 for a win, 1 for a tie), then wins, goal difference, goals for and the
-            head-to-head result. Teams level on the first four share a rank (“=1”): TourneyMachine lists them
-            alphabetically.{' '}
+            head-to-head result. Teams level on the first four share a rank (“=1”):{' '}
+            {/* The festival's level teams were seen listed A–Z (DESIGN §35.5); the NITQ's pages list level teams in
+                their own order (Pool A at 0-0: Texas Pride Red first), so no order is claimed there (§49.3). */}
+            {m.event.id === 'festival' ? 'TourneyMachine lists them alphabetically.' : 'TourneyMachine’s order among them settles nothing.'}{' '}
             <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
               How ties are broken
             </Link>
@@ -119,9 +121,9 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
 
       {view.bracket ? (
         <section aria-labelledby="bracket" className="sx-section">
-          <SectionHeader id="bracket" kicker="Finals" meta={plural(view.bracket.reduce((n, c) => n + c.games.length, 0), 'game')} />
+          <SectionHeader id="bracket" kicker={placementNouns(m.event).title} meta={plural(view.bracket.reduce((n, c) => n + c.games.length, 0), 'game')} />
           {view.finalsSummary ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.finalsSummary}</p> : null}
-          <PlacementBracket columns={view.bracket} label={`${view.short} finals`} />
+          <PlacementBracket columns={view.bracket} label={`${view.short} ${placementNouns(m.event).many}`} />
           {view.bracketUrl ? (
             <p className="sx-note">
               The same games on{' '}

@@ -77,7 +77,7 @@ export function TeamGameList({
                     <>
                       {' '}
                       <Link href={g.bracketHref} prefetch={false} className="sx-link">
-                        Finals
+                        {g.placementTitle}
                       </Link>
                     </>
                   ) : null}

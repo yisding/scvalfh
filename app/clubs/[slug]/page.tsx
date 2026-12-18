@@ -127,6 +127,8 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     : [];
   // The same for Shooting Star Thanksgiving (data/field-hockey/shootingstar-clubs.json, DESIGN §37), after them.
   const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
+  // And the National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq-clubs.json, DESIGN §49).
+  const nitq = HAS_FESTIVAL ? festivalClubs('nitq').filter((c) => c.siteClub === slug) : [];
   const eventLinks = [
     ...festival.map((club) => ({
       key: `festival-${club.slug}`,
@@ -137,6 +139,11 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       key: `shootingstar-${club.slug}`,
       href: `${FESTIVAL_EVENTS.shootingstar.base}/clubs/${club.slug}`,
       label: shootingStar.length > 1 ? `${club.name} at Shooting Star Thanksgiving` : 'At Shooting Star Thanksgiving',
+    })),
+    ...nitq.map((club) => ({
+      key: `nitq-${club.slug}`,
+      href: `${FESTIVAL_EVENTS.nitq.base}/clubs/${club.slug}`,
+      label: nitq.length > 1 ? `${club.name} at the National Indoor Tournament Qualifier` : 'At the National Indoor Tournament Qualifier',
     })),
   ];
 

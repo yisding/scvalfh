@@ -28,10 +28,12 @@ const FOOTER_CSS =
 const SLUGS: Record<FestivalEventId, string[]> = {
   festival: festivalTeamSlugs('festival'),
   shootingstar: festivalTeamSlugs('shootingstar'),
+  nitq: festivalTeamSlugs('nitq'),
 };
 const CSS: Record<FestivalEventId, string> = {
   festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
   shootingstar: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
+  nitq: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.nitq, { event: 'nitq' })}${FOOTER_CSS}` : '',
 };
 
 /**

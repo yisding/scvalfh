@@ -5,13 +5,16 @@
  * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), at /festival.
  * - `shootingstar`: Performance Sport Events' Shooting Star Thanksgiving 2026 (Glen Allen and Midlothian, Va.,
  *   Nov 27-29), at /shootingstar (owner ask, 2026-11-28: "do the same things we did for the Festival").
+ * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifier at the Legacy Center, Brighton, Mich. (Dec 19-20,
+ *   2026), the qualifier SF Hawks enter, at /nitq (owner ask, 2026-12-18: "add a tournament page for the national
+ *   indoor qualifier"; DESIGN §49). Read from TourneyMachine's HTML pages: its JSON feed is closed (`source`).
  *
  * Pure and import-free, so lib/sources (the normalizer), lib/festival (the loader), the scripts and the pages all
  * read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
  * data/field-hockey/<dataName>.json.
  */
 
-export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar'] as const;
+export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq'] as const;
 export type FestivalEventId = (typeof FESTIVAL_EVENT_IDS)[number];
 
 export interface FestivalEventInfo {
@@ -69,9 +72,10 @@ export interface FestivalEventInfo {
   dropTeamsWithoutGames: boolean;
   /**
    * The format of a division whose name gives none ("U16 Team Division"): the organizer's page lists "U19 11v11, U16
-   * 11v11, U14 11v11, U14 7v7 Girls, U12 7v7 CO-ED", so 11v11. Null for an event whose every division names its format (an unnamed one fails the refresh).
+   * 11v11, U14 11v11, U14 7v7 Girls, U12 7v7 CO-ED", so 11v11. The NITQ's "U-16 Girls" and "U-19 Girls" are indoor
+   * hockey ('Indoor'). Null for an event whose every division names its format (an unnamed one fails the refresh).
    */
-  defaultFormat: '11v11' | '7v7' | null;
+  defaultFormat: '11v11' | '7v7' | 'Indoor' | null;
   /**
    * A complex's name as the pages print it beside a field, when the event has more than one ('Rivercity Sports
    * Complex' → 'River City'): the feed's own name otherwise. Unused with one complex (no field names a site).
@@ -89,6 +93,29 @@ export interface FestivalEventInfo {
   rulesUrl: string | null;
   /** The home page notice's kicker meta: 'Naples, Fla. · Nov 26–28'. */
   noticeMeta: string;
+  /**
+   * Where scripts/fetch-festival.ts reads the event: 'feed', TourneyMachine's JSON (`TournamentResults.aspx`); 'pages',
+   * its public HTML pages (the tournament page and each division's), for an event whose JSON answers a 302 to an error
+   * page from the start (the NITQ's, 2026-12-18; DATA-SOURCES §1.16d). The pages carry no venue coordinates and no live
+   * state: a game is final once it has a score.
+   */
+  source: 'feed' | 'pages';
+  /** The venue as the organizer's pages give it, for a 'pages' event (the feed's ComplexDictionary otherwise). */
+  venue: { name: string; address: string; city: string; state: string; zip: string } | null;
+  /**
+   * What the placement games are called: 'finals' (the festival's and Shooting Star's words) or 'crossovers' (the
+   * NITQ's: TourneyMachine heads them "Pools A and F Crossovers" and USA Field Hockey's indoor regulations speak of
+   * "crossover competition"; they pair 1st v 1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th, so no place is a final).
+   */
+  placementWord: 'finals' | 'crossovers';
+  /** A game's length in words where the organizer states it otherwise than as whole minutes; overrides statedGameMinutes. */
+  statedGameWords: string | null;
+  /**
+   * UTC hours the refresh's cron lines leave out (lib/festival/festival-crons.ts festivalCrons): hours another
+   * workflow keeps to itself. The NITQ's 8 AM ET games end at 8:27, so its first runs would fall in 13 UTC, the NCVA
+   * refresh's morning hour (update-data-ncva.yml: "clear … of every other workflow's cron hours"); its 9:09 run reads them.
+   */
+  cronClearHoursUtc: readonly number[];
 }
 
 export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo>> = {
@@ -115,6 +142,11 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     defaultFormat: null,
     siteNames: {},
     noticeMeta: 'Naples, Fla. · Nov 26–28',
+    source: 'feed',
+    venue: null,
+    placementWord: 'finals',
+    statedGameWords: null,
+    cronClearHoursUtc: [],
   },
   shootingstar: {
     id: 'shootingstar',
@@ -140,6 +172,43 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     defaultFormat: '11v11',
     siteNames: { 'Glover Park': 'Glover Park', 'Rivercity Sports Complex': 'River City' },
     noticeMeta: 'Glen Allen and Midlothian, Va. · Nov 27–29',
+    source: 'feed',
+    venue: null,
+    placementWord: 'finals',
+    statedGameWords: null,
+    cronClearHoursUtc: [],
+  },
+  nitq: {
+    id: 'nitq',
+    base: '/nitq',
+    title: 'National Indoor Tournament Qualifier',
+    short: 'National Indoor Tournament Qualifier in Brighton',
+    navLabel: 'Indoor qualifier',
+    organizer: 'USA Field Hockey',
+    tournamentId: 'h20261210104552317114ec94fb4a946',
+    infoUrl: 'https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq',
+    infoLabel: 'USA Field Hockey’s site',
+    dataName: 'nitq',
+    workflow: 'update-data-nitq.yml',
+    commitPrefix: 'data: refresh nitq',
+    // Indoor regulations E.b: "two 12.5-minute halves with a 2-minute halftime"; games start every 30 minutes.
+    statedGameMinutes: null,
+    statedGameWords: 'two 12.5-minute halves',
+    scheduleGameMinutes: 27,
+    // Indoor regulations D.b: points, matches won, goal differential, goals for, head to head, shoot-out.
+    tiebreak: 'usafh',
+    rulesUrl:
+      'https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt4b882aaba4ee9826/6b0deb8e4d6fceacabbfcfde/1_November_2026_-_USA_Field_Hockey_Indoor_Regulations.pdf',
+    skipDivisions: [],
+    crossoverGames: false,
+    dropTeamsWithoutGames: false,
+    defaultFormat: 'Indoor',
+    siteNames: {},
+    noticeMeta: 'Brighton, Mich. · Dec 19–20',
+    source: 'pages',
+    venue: { name: 'Legacy Center', address: '9299 Goble Dr', city: 'Brighton', state: 'MI', zip: '48116' },
+    placementWord: 'crossovers',
+    cronClearHoursUtc: [13],
   },
 };
 
@@ -149,4 +218,9 @@ export function festivalEvent(id: string): FestivalEventInfo {
   const info = (FESTIVAL_EVENT_IDS as readonly string[]).includes(id) ? FESTIVAL_EVENTS[id as FestivalEventId] : undefined;
   if (!info) throw new Error(`unknown event ${id}: expected one of ${FESTIVAL_EVENT_IDS.join(', ')}`);
   return info;
+}
+
+/** An event's placement games as the pages name them: 'finals' / 'Finals', or the NITQ's 'crossovers' / 'Crossovers'. */
+export function placementNouns(info: Pick<FestivalEventInfo, 'placementWord'>): { many: string; title: string } {
+  return info.placementWord === 'crossovers' ? { many: 'crossovers', title: 'Crossovers' } : { many: 'finals', title: 'Finals' };
 }

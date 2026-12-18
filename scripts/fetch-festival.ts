@@ -8,6 +8,9 @@
  *
  *   pnpm fetch-festival                       check, and read the feed when it changed
  *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
+ *   pnpm fetch-festival --event nitq          the National Indoor Tournament Qualifier, Brighton (DESIGN §49), read
+ *                                             from TourneyMachine's HTML pages: its JSON feed is closed
+ *                                             (lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d)
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -50,10 +53,12 @@ import {
   tournamentResultsUrl,
 } from '../lib/sources/tourneymachine';
 import { runCliIfMain } from './cli';
+import { normalizeFestivalPages } from '../lib/sources/tourneymachine-pages';
+import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../lib/sources/tourneymachine-html';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from './lib/team-file';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--event festival|shootingstar] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar|nitq] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
   event: FestivalEventInfo;
@@ -150,6 +155,32 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   }
   console.log(`fetch-festival: upstream version ${version}${previous ? ` (committed: ${previous.sourceVersion})` : ''}`);
 
+  if (args.event.source === 'pages') {
+    // The pages are server-rendered on each request (no cached copy older than the version to guard against), so the
+    // file takes the version just read. The tournament page names the divisions; each division page holds the rest.
+    const tournamentHtml = (await http.text(tmTournamentPageUrl(id), 'text/html')).body;
+    if (capture) saveCapture(capture, 'tournament.html', tournamentHtml);
+    const divisionHtml: Record<string, string> = {};
+    for (const d of parseTmTournamentPage(tournamentHtml).divisions) {
+      divisionHtml[d.id] = (await http.text(tmDivisionPageUrl(id, d.id), 'text/html')).body;
+      if (capture) saveCapture(capture, `division-${d.id}.html`, divisionHtml[d.id]);
+    }
+    const venue = args.event.venue;
+    if (!venue) throw new Error(`fetch-festival: ${args.event.id} is read from pages and needs its venue in lib/festival/events.ts`);
+    const file = normalizeFestivalPages(
+      { tournamentId: id, tournamentHtml, divisionHtml },
+      {
+        fetchedAt: args.fetchedAt ?? new Date().toISOString(),
+        sourceVersion: version,
+        infoUrl: args.event.infoUrl,
+        venue,
+        defaultFormat: args.event.defaultFormat,
+        previous,
+      },
+    );
+    return finish(args, previous, file);
+  }
+
   const url = tournamentResultsUrl(id);
   const feed = await http.text(url, 'application/json');
   if (capture) saveCapture(capture, 'tournament-results.json', feed.body);
@@ -182,6 +213,11 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     defaultFormat: args.event.defaultFormat,
     siteNames: args.event.siteNames,
   });
+  return finish(args, previous, file);
+}
+
+/** Validate the normalized file, report it, and write it when its content changed. */
+function finish(args: Args, previous: FestivalFile | null, file: FestivalFile): number {
   const validated = validateAssembled(FestivalFileSchema, file);
   if (validated === null) return 1;
 

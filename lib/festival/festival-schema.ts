@@ -50,8 +50,9 @@ export const FestivalVenueSchema = z.object({
   city: text,
   state: text,
   zip: text,
-  lat: z.number(),
-  lng: z.number(),
+  /** The feed's coordinates; absent for an event read from TourneyMachine's HTML pages, which print none (the NITQ). */
+  lat: z.number().optional(),
+  lng: z.number().optional(),
 });
 
 export const FestivalTournamentSchema = z.object({
@@ -98,7 +99,8 @@ export const FestivalDivisionSchema = z.object({
   name: text,
   /** 'U19', 'U14 Co-Ed', 'Adult'. */
   short: text,
-  format: z.enum(['11v11', '7v7']),
+  /** 'Indoor': indoor hockey (the National Indoor Tournament Qualifier's divisions, DESIGN §49), printed as it is. */
+  format: z.enum(['11v11', '7v7', 'Indoor']),
   /** TourneyMachine's bracket page for the division. */
   bracketUrl: httpsUrl.nullable(),
   pools: z.array(FestivalPoolSchema).min(1),

@@ -212,6 +212,7 @@ Per-league pages show their own region's league chips.
 | `/festival/teams/[team]` | One festival team (one page per team, `/festival/teams/u16-san-francisco-hawks`): record, points, pool place, next game, its games with results, its pool table and its placement path; Follow |
 | `/festival/[division]` | One festival division (`u10`, `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`, `adult`): its pool tables, its placement bracket as the feed lays it out, and its schedule |
 | `/shootingstar` (and `/shootingstar/schedule`, `/shootingstar/clubs`, `/shootingstar/clubs/[club]`, `/shootingstar/teams/[team]`, `/shootingstar/[division]`) | Shooting Star Thanksgiving 2026 (Performance Sport Events, Nov 27–29, Glen Allen and Midlothian, Va.), the same pages as `/festival` from TourneyMachine (`data/field-hockey/shootingstar.json`, DESIGN §37): pool play only, each game's site beside its field, crossover games between pools marked; its own followed teams. Field hockey only |
+| `/nitq` (and `/nitq/schedule`, `/nitq/clubs`, `/nitq/clubs/[club]`, `/nitq/teams/[team]`, `/nitq/[division]`) | USA Field Hockey's National Indoor Tournament Qualifier (Dec 19–20, Legacy Center, Brighton, Mich.; U-16 and U-19 girls), the same pages as `/festival` from TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, DESIGN §49): pools, then crossovers fed from pool places (never called finals); SF Hawks' two teams in its California section; its own followed teams. Field hockey only |
 | `/winterescape`, `/sunshine` | The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Sanford, Fla.) and USA Field Hockey's Sunshine Showcase (Jan 22–24, 2027, Kissimmee, Fla.) before their schedules are posted: dates, place, divisions, format, game hours and the list of college coaches from the organizers' pages, and the site's clubs entered, each fact quoted (`lib/festival/upcoming-events.ts`, DESIGN §38; re-checked 2026-12-12, §38.4). They become the `/festival` family of pages once TourneyMachine has the schedule. Field hockey only |
 | `/commits` | "Who here has committed to play in college, and where?" The players on the tracked varsity rosters (all 102 teams' have been swept) a public page says have committed to (or signed with) a college team, in field hockey or any other sport, split NorCal/SoCal by the region toggle, each region by class year (`#norcal-class-2027`), each with the college, the sport, its level and the pages it rests on, then that region's colleges (`#norcal-colleges`); then how a commitment is matched (`#how-matched`). A team page's roster links each committed player's row |
 | `/recruiting` | "Who here has a recruiting profile, a club or a college commitment?" Every school's recruiting data on one page, under the NorCal/SoCal switcher: region → league (`#scval`, …) → school (`#<team slug>`), each listed player with the commitment line, club line and recruiting-profile links their team page's roster shows (the same rows and words), then how the page is built (`#how-matched`). Only schools with a listed player appear: a school with none is not named or counted. Every team roster with a listed player links its school's block |
@@ -231,7 +232,7 @@ looking at or have chosen (Teams to that league's tables, `/teams#<league>`). `/
 neither: it is linked from `/teams`, from the Roster section of every team page and from `/about`.
 `/club-calendar` is not in the nav either: it is linked from `/clubs`, from every club page with an event and,
 in the volleyball build, from `/club-season`, which it links back.
-`/festival`, `/shootingstar`, `/winterescape` and `/sunshine` are rows of the phone bar's More sheet, and the home page points to the first two around their
+`/festival`, `/shootingstar`, `/nitq`, `/winterescape` and `/sunshine` are rows of the phone bar's More sheet, and the home page points to the first three around their
 events' dates; each festival club this site has a club page for is linked from that page (field hockey only).
 Nor is `/commits`: it is linked from `/teams`, from `/about` and from the roster of every team page
 with a committed player. Nor is `/recruiting`: it is linked from `/teams`, `/clubs`, `/commits` and the roster of every
@@ -382,6 +383,13 @@ Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootin
 commits `data: refresh shootingstar <day> · <finals> of <games> games final` only on a content change, in its own
 concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
 (`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
+
+`.github/workflows/update-data-nitq.yml` does the same for `/nitq` (the National Indoor Tournament Qualifier, Dec
+19-20, Brighton, Mich.): `pnpm fetch-festival --event nitq` reads TourneyMachine's HTML pages, since the JSON feed is
+closed for this tournament (DATA-SOURCES §1.16d), into `data/field-hockey/nitq.json`; `tests/nitq-file.test.ts` runs on
+it, and it commits `data: refresh nitq …` only on a content change. Its crons are `pnpm festival-crons --event nitq`
+over the slots as first published (`tests/fixtures/nitq/slots-2026.json`), less UTC hour 13, the NCVA refresh's
+(DESIGN §49.5).
 
 ### Last season's club results
 

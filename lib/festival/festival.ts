@@ -3,7 +3,7 @@
  * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
  * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
  * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
- * (/shootingstar) is `shootingstar`.
+ * (/shootingstar) is `shootingstar`; the National Indoor Tournament Qualifier at Brighton (/nitq) is `nitq`.
  *
  * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
  * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
@@ -21,6 +21,8 @@ import bundled from '../../data/field-hockey/festival.json';
 import bundledClubs from '../../data/field-hockey/festival-clubs.json';
 import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
 import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
+import bundledNitq from '../../data/field-hockey/nitq.json';
+import bundledNitqClubs from '../../data/field-hockey/nitq-clubs.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
 import { FESTIVAL_EVENTS, type FestivalEventId } from './events';
@@ -44,7 +46,7 @@ export type {
   FestivalVenue,
 } from './festival-schema';
 export type { FestivalClubEvidence, FestivalClubsFile, FestivalCuratedClub } from './festival-clubs-schema';
-export { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, type FestivalEventId, type FestivalEventInfo } from './events';
+export { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, placementNouns, type FestivalEventId, type FestivalEventInfo } from './events';
 
 /**
  * The festival's game length: 55 minutes for both formats (11v11: two 25-minute halves and a 5-minute half time,
@@ -106,14 +108,18 @@ const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], c
  */
 const FILES: Readonly<Record<FestivalEventId, FestivalFile>> =
   (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? { festival: loadFestival(bundled), shootingstar: loadFestival(bundledShootingStar) }
-    : { festival: EMPTY, shootingstar: EMPTY };
+    ? { festival: loadFestival(bundled), shootingstar: loadFestival(bundledShootingStar), nitq: loadFestival(bundledNitq) }
+    : { festival: EMPTY, shootingstar: EMPTY, nitq: EMPTY };
 
 /** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
 const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> =
   (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? { festival: loadFestivalClubs(bundledClubs), shootingstar: loadFestivalClubs(bundledShootingStarClubs) }
-    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS };
+    ? {
+        festival: loadFestivalClubs(bundledClubs),
+        shootingstar: loadFestivalClubs(bundledShootingStarClubs),
+        nitq: loadFestivalClubs(bundledNitqClubs),
+      }
+    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS, nitq: EMPTY_CLUBS };
 
 /** The whole file of an event (the festival's by default). */
 export function getFestival(event: FestivalEventId = 'festival'): FestivalFile {
@@ -236,6 +242,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
 const RESOLVED: Readonly<Record<FestivalEventId, ResolvedFestivalClubs>> = {
   festival: resolveFestivalClubs(FILES.festival, CLUBS_FILES.festival),
   shootingstar: resolveFestivalClubs(FILES.shootingstar, CLUBS_FILES.shootingstar),
+  nitq: resolveFestivalClubs(FILES.nitq, CLUBS_FILES.nitq),
 };
 
 /** Every club with a team at the event, A–Z. */

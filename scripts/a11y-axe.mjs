@@ -233,6 +233,10 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/shootingstar',
   '/shootingstar/schedule',
   '/shootingstar/clubs',
+  // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): the same three, under /nitq.
+  '/nitq',
+  '/nitq/schedule',
+  '/nitq/clubs',
   // The January 2027 events' pre-event pages (DESIGN §38).
   '/winterescape',
   '/sunshine',
@@ -325,6 +329,9 @@ async function sampleDynamicRoutes() {
     locs.find((p) => /^\/shootingstar\/[^/]+$/.test(p) && p !== '/shootingstar/schedule' && p !== '/shootingstar/clubs'),
     first('/shootingstar/clubs/'),
     first('/shootingstar/teams/'),
+    locs.find((p) => /^\/nitq\/[^/]+$/.test(p) && p !== '/nitq/schedule' && p !== '/nitq/clubs'),
+    first('/nitq/clubs/'),
+    first('/nitq/teams/'),
     locs.find((p) => /^\/club-results\/[^/]+$/.test(p)),
     locs.find((p) => /^\/club-results\/[^/]+\/[^/]+$/.test(p)),
   ];

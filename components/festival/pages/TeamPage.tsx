@@ -14,7 +14,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalTeamSlugs, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalTeamSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -46,7 +46,7 @@ export function teamMetadata(event: FestivalEventId, team: string): Metadata {
   const { card } = view;
   const title = `${card.team.name} (${card.team.divisionShort}) at the ${info.short}`;
   const standing = card.record ? `${card.record}${card.place ? `, ${card.place.words} in ${card.team.poolName}` : ''}` : `${card.team.poolName}, no result yet`;
-  const finals = m.file.games.some((g) => g.kind === 'placement') ? ', the pool table and the finals' : ' and the pool table';
+  const finals = m.file.games.some((g) => g.kind === 'placement') ? `, the pool table and the ${placementNouns(info).many}` : ' and the pool table';
   const description = `${card.team.name} of ${card.team.clubName}, ${view.divisionName}, at the ${getFestival(event).tournament.name}: ${standing}. Every game with time and field${finals}. Unofficial.`;
   return {
     title,
@@ -111,7 +111,9 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
           {card.next
             ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
             : card.placementAhead
-              ? `A ${event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool (below)`
+              ? event === 'nitq'
+                ? 'A crossover, set by its place in the pool (below)'
+                : `A ${event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool (below)`
               : card.last
                 ? 'No more games on the schedule'
                 : 'No games on the schedule'}
@@ -131,7 +133,11 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
 
       {hasFinals ? (
         <section aria-labelledby="placement" className="sx-section">
-          <SectionHeader id="placement" kicker="Finals" action={view.path.entries.length > 0 ? { href: view.path.bracketHref, label: 'All finals' } : undefined} />
+          <SectionHeader
+            id="placement"
+            kicker={placementNouns(m.event).title}
+            action={view.path.entries.length > 0 ? { href: view.path.bracketHref, label: `All ${placementNouns(m.event).many}` } : undefined}
+          />
           <PlacementPath path={view.path} teamName={card.team.name} />
         </section>
       ) : null}

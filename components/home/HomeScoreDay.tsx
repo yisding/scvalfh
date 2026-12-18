@@ -20,6 +20,7 @@ export default function HomeScoreDay() {
           <AwardsNotice />
           <FestivalNotice event="festival" />
           <FestivalNotice event="shootingstar" />
+          <FestivalNotice event="nitq" />
           <FindYourTeam index={getTeamSearchIndex()} />
         </>
       }

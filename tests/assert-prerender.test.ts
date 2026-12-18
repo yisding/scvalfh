@@ -64,6 +64,9 @@ beforeAll(async () => {
     ['shootingstar', expected.starDivisions, false],
     ['shootingstar/clubs', expected.starClubs, false],
     ['shootingstar/teams', expected.starTeams, false],
+    ['nitq', expected.nitqDivisions, false],
+    ['nitq/clubs', expected.nitqClubs, false],
+    ['nitq/teams', expected.nitqTeams, false],
     ['club-results', expected.pastEditions, false],
     ['club-results', expected.pastDivisions, false],
   ];

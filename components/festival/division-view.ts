@@ -57,7 +57,11 @@ export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewM
     format: division.format,
     facts: [
       // The game length only where the organizer states one (lib/festival/events.ts statedGameMinutes).
-      m.event.statedGameMinutes ? `${division.format} · ${m.event.statedGameMinutes}-minute games` : division.format,
+      m.event.statedGameWords
+        ? `${division.format} · ${m.event.statedGameWords}`
+        : m.event.statedGameMinutes
+          ? `${division.format} · ${m.event.statedGameMinutes}-minute games`
+          : division.format,
       plural(teams, 'team'),
       plural(division.pools.length, 'pool'),
       // TourneyMachine schedules no placement games for a division whose pools of six give every team its five
@@ -70,7 +74,12 @@ export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewM
     games: games.length,
     pools: division.pools.map((p) => poolTable(m, p.id)),
     bracket: columns.length > 0 ? columns : null,
-    finalsSummary: columns.length > 0 ? finalsSummary(columns, division.pools.map((p) => p.name)) : null,
+    finalsSummary:
+      columns.length === 0
+        ? null
+        : m.event.placementWord === 'crossovers'
+          ? crossoversSummary(columns)
+          : finalsSummary(columns, division.pools.map((p) => p.name)),
     poolsOnlyNote: columns.length > 0 ? null : poolsOnlyNote(m, division.pools.length, games),
     bracketUrl: division.bracketUrl,
     days: byDayAndSlot(games, (g) => gameRow(m, g)),
@@ -95,6 +104,23 @@ function poolsOnlyNote(m: FestivalModel, pools: number, games: readonly { kind: 
     return `No finals in this division: ${pools === 1 ? 'the pool’s table winner is its champion' : 'each pool’s table winner is its champion'}.${cross}`;
   }
   return `No finals in this division: ${pools === 1 ? 'the pool’s winner is recognized' : 'each pool’s winner is recognized'}.${cross}`;
+}
+
+/**
+ * The NITQ's crossovers in words (DESIGN §49), from the pairings and USA Field Hockey's indoor regulations: after pool
+ * play, paired pools meet by place as TourneyMachine draws them ("Pools A and F Crossovers": 1st v 1st, 2nd v 3rd,
+ * 3rd v 2nd, 4th v 4th), and "in the event of a tie during crossover competition, the teams will go directly to the
+ * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion or of which teams go on to
+ * the NIT: USA Field Hockey takes its top 12 across all the qualifiers, and no source says how.
+ */
+export function crossoversSummary(columns: readonly BracketColumnModel[]): string {
+  // A2 v F3 and F2 v A3 both read "2nd v 3rd": said once, "both ways".
+  const pairs = columns.map((c) => {
+    const labels = c.games.map((g) => g.label.replace(/ crossover$/, ''));
+    const once = [...new Set(labels)].map((l) => (labels.filter((x) => x === l).length > 1 ? `${l} both ways` : l));
+    return `${c.title}: ${listWords(once)}`;
+  });
+  return `No knockout bracket. After pool play, paired pools meet by place in crossover games (${pairs.join('; ')}). A crossover level at the end goes straight to a shoot-out.`;
 }
 
 /**

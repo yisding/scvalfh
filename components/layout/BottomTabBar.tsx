@@ -90,6 +90,8 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
     ? [
         { href: '/festival', label: 'Festival' },
         { href: '/shootingstar', label: 'Shooting Star' },
+        // USA Field Hockey's National Indoor Tournament Qualifier at Brighton, Dec 19-20 (DESIGN §49).
+        { href: '/nitq', label: 'Indoor qualifier' },
         // The January 2027 events, before their schedules are out (DESIGN §38).
         { href: '/winterescape', label: 'Winter Escape' },
         { href: '/sunshine', label: 'Sunshine Showcase' },

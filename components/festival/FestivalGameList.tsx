@@ -31,7 +31,7 @@ export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]
                 {g.statusWords ? <small {...(g.status === 'live' ? FEST_LIVE_ONLY : {})}>{g.statusWords}</small> : null}
               </div>
               {/* The spaces between the grid's cells are for the page's plain text (a search snippet); the
-                  grid draws none of them. The one before "Finals" is drawn: the link's margin allows for it. */}{' '}
+                  grid draws none of them. The one before "Finals" ("Crossovers") is drawn: the link's margin allows for it. */}{' '}
               <Side side={g.sides[0]} at="away" live={g.status === 'live'} />{' '}
               <Side side={g.sides[1]} at="home" live={g.status === 'live'} />{' '}
               <div className="sx-game-note">
@@ -39,7 +39,7 @@ export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]
                 {g.bracketHref ? ' ' : null}
                 {g.bracketHref ? (
                   <Link href={g.bracketHref} prefetch={false} className="sx-link">
-                    Finals
+                    {g.placementTitle}
                   </Link>
                 ) : null}
               </div>
