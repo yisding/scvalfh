@@ -25,7 +25,8 @@
     "Claimed Prep Hoops pages, 2026-12-13, second pass (the owner asked to link the pages that name a school without its city, and to use best judgment on the rest, searching other sources). Club ties from the pages that name a club: Oakland Soldiers for Kehillah's Eshaan Katar, Burlingame's Lucca Maher, Sacred Heart Cathedral's Vihaann Satpute and Lincoln's Friedrich Fuentes; San Jose Spartans for Valley Christian's Misha Azarov (the page's Mikhail); Peninsula Gold for Burlingame's Scott Cornelius (Scotty); All In Elite for King's Academy's Hezekiah Sires, all high. Three clubs an earlier note lists with no record (no club-owned site or circuit directory entry was found then) now have one, each named on a claimed page of a rostered player: Roadrunners Sports Club of East Palo Alto (the City of East Palo Alto lists it; Valley Christian's Isaac Devlin), Seattle Rotary Style (Nike EYBL, its Prep Hoops program page listing King's Academy's Boss Mhoon) and Vegas Elite (Nike EYBL; St. Ignatius' Alexander Moore). Left out: Aragon's Ishan Mookerjee's 'Evolution Basketball', whose program link leads to a Wisconsin club, while the Evolution Basketball Club near Aragon, in Belmont, has only directory listings; Valley Christian's Jordan Conrad (the page gives the class of 2029) and Palma's Tai Suich (2027), whose MaxPreps careers both give 2028, the roster's class, so their pages and the clubs they name are left out.",
     "Round of 2026-12-16 (owner’s request for another club, recruiting page and commitment search). pnpm compare-club-rosters:basketball over the kept copy (read 2026-12-12) reported no exact-name match left uncited and six under another form of the name. Each roster and each player’s own Passport record (players/by-player-number) was read live the same day. Tied: Bellarmine’s Tomas Jimenez Borbon (San Jose Spartans 17U 300 Elite, ‘Tomas Jimenez’), Harker’s Eric Zhang (TM Basketball Club 17U TM Dragon, ‘Guiqing Eric Zhang’) and Branham JV’s Marcelo Mendoza (Ballerz United 15U, ‘Marcelo Mendoza Higareda’), high, each record naming the school; Fremont’s Diego Lorenzo Lima (Bay Area Hurricanes 16U, ‘Diego Lorenzo’, a Sunnyvale record) and Mills’ Marcus Lee (Bay Area Impact 17U, whose record’s surname field reads ‘Lee Millbrae’, a Millbrae record), medium on class year and hometown. Left out as before: South San Francisco’s Tyler Chang (BAAS Dragons’ Tyler Chan).",
     "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 10 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Oliver Evans (Los Gatos) at All-In-Elite, current, and Silicon Valley Soldiers, past; Javier Carter (Capuchino) at Bay Area Impact, current; Nico Bailey (Homestead) at Oakland Soldiers, Cannon Perkins (The King's Academy JV) at Top Flight Elite, Matteo Vidal (Monte Vista Christian) at Santa Cruz Premier and Noah Myers (Lincoln, San Francisco) at Bay City Basketball (“Bay City Warriors”), past; Alexander Kolubelov (Leland) at Top Flight Elite, Tanner Henderson (Carmel) at Cali Legends and Bryce Smith-Keeney (Oakwood) at South Bay H2G, unknown (lines dated 2027 to 2029). No record, so not tied: San Jose Ninja Basketball and Kyodai (Derek Quan), SF Soldiers (Camron Wise-Gilliam), Knights, Magic, No Limit (CA) and Bay Area Tarheels (Cannon Perkins), Next Generation and West Coast Elite, HFC and Seaside's Finest, Team Prodigy, Stampede Club Basketball, PBA, Regulators, AYB and Bayview YMCA AAU.",
-    "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the roster matches compare-club-rosters held back were searched for each player's school, and 9 ties are added, current with asOf 2025-26 as every tie on a 2025-26 Passport event roster is: Kendrick Sigua (Summit Shasta JV) at All-In-Elite and Josiah Cabana (University Prep) at South Bay H2G, high (the record names the school); Mason Cheng (Mitty JV) at Fierce, Lakeshow and All-In-Elite, medium (hometown, class and jersey agree); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao (The King's Academy JV) at Ballerz United, medium (the school is named only in the featured team's name, TKA Knights). 24 other matches are not tied; the README entry lists them."
+    "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the roster matches compare-club-rosters held back were searched for each player's school, and 9 ties are added, current with asOf 2025-26 as every tie on a 2025-26 Passport event roster is: Kendrick Sigua (Summit Shasta JV) at All-In-Elite and Josiah Cabana (University Prep) at South Bay H2G, high (the record names the school); Mason Cheng (Mitty JV) at Fierce, Lakeshow and All-In-Elite, medium (hometown, class and jersey agree); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao (The King's Academy JV) at Ballerz United, medium (the school is named only in the featured team's name, TKA Knights). 24 other matches are not tied; the README entry lists them.",
+    "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's word to use best judgment on the cases the reverse search left out, five ties whose club roster gives a class one year off the row's, each marked classYearDiffers and medium: Hunor Korompay (Priory) at PVBC Mavericks, a name found nowhere else; Ian Klauer (Hollister) at Cali Legends, of Hollister, his jersey agreeing; Tyler Dang and Michael Kwan (Mills) at Bay Area Impact, both of Millbrae, Tyler's jersey agreeing and Michael's Perfect Game baseball profile giving Millbrae and the row's class of 2028; and Nezar Alawdi (Mills JV) at Bay Area Impact. Web searches (extended) confirmed two others stand: Lakeshow's Arya Gupta is Livermore's (his MaxPreps page names the club) and Santa Clara's runs cross country. The others stand: a record naming another school, another form of the name from outside the counties, or a hometown far from the school."
   ],
   "clubs": [
     {
@@ -16285,6 +16286,111 @@
         }
       ],
       "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Ballerz United 14U Select (14U, class of 2030) lists William Kao, #99. The player's own Passport record (players/by-player-number/124024) has as its featured team 'Ballerz United 15U TKA Knights', a Ballerz team named for The King's Academy (TKA, the Knights); Cannon Perkins, Jonah Sanchez, Miles Manullang and William Kao, four King's JV players, all have it, and all four are on the 14U Select roster. Medium: the school is named only in the featured team's name, not in the record's school field; the records' hometown (Santa Clara) is beside Sunnyvale. The record's class (2030; 8th grade in 2025-26) is one year after the row's (MaxPreps King's JV roster, grade 10, class of 2029) for all four; the record naming the school is the page that settles it. Records, team histories and roster read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's and a record's class may not be marked one year off: https://api.the-passport.com/api/players/by-player-number/124024 (“featuredTeamName \"Ballerz United 15U TKA Knights\"; academicInfo graduationYear 2030”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found by the 2026-12-18 reverse search over the club rows that pnpm compare-club-rosters:basketball held back (README, the 2026-12-18 club entry)."
+    },
+    {
+      "playerId": "p5bc2e31e67",
+      "name": "Hunor Korompay",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 16U",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11472/teams/51300/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 16U (16U) | Hunor Korompay | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "G365 King of the Town 2026 (2026-09-12, Oakland): DM's Mavericks 16U lists Hunor Korompay, class of 2028, one year off the row's. The name is on no other tracked roster, and a web search finds no other American player of it; Priory's varsity roster gives him grade 12 (class of 2027, #40), and the club is in Portola Valley, where the school is. Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/148042 (“academicInfo grade 11th, graduationYear 2028; address country US”). Status current, asOf 2026-27, as every tie on a 2026-27 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
+    },
+    {
+      "playerId": "p5ee005045a",
+      "name": "Tyler Dang",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11251/teams/39386/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U (16U) | Tyler Dang | #2 | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "The Stage The Preview NorCal 2026 (2026-03-21, Oakland): Bay Area Impact 16U lists Tyler Dang, #2, class of 2027, one year off the row's. His record gives Millbrae, the city of Mills High School, and his club jersey #2 is the one Mills' varsity roster gives him; Mills' Michael Kwan, also of Millbrae, is on the same team, one year off in the same way. Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/54770 (“address Millbrae, CA; academicInfo graduationYear 2027”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
+    },
+    {
+      "playerId": "p3552d12710",
+      "name": "Michael Kwan",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11251/teams/39386/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U (16U) | Michael Kwan | #12 | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "The Stage The Preview NorCal 2026 (2026-03-21, Oakland): Bay Area Impact 16U lists Michael Kwan, #12, class of 2027, one year off the row's. His record gives Millbrae, the city of Mills High School (Mills' varsity roster gives him #15); Mills' Tyler Dang, also of Millbrae and with the jersey Mills gives him, is on the same team, one year off in the same way. A web search found his Perfect Game baseball profile (https://www.perfectgame.org/Players/Playerprofile.aspx?ID=979975, read twice, 2026-12-18: “Michael Kwan … 2028 GRAD OF Millbrae, CA”), the row's class of 2028 and the record's city. Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/54909 (“address Millbrae, CA; academicInfo graduationYear 2027”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
+    },
+    {
+      "playerId": "pe2f0c98fd2",
+      "name": "Ian Klauer",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Ian Klauer | #1 | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 17U Vaughn lists Ian Klauer, #1, class of 2028, one year off the row's. His record gives Hollister, the school's city, and his club jersey #1 is the one Hollister's varsity roster gives him; the name is on no other tracked roster. Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/46299 (“address Hollister, CA; academicInfo graduationYear 2028”). Status current, asOf 2025-26, as every tie on a 2025-26 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
+    },
+    {
+      "playerId": "pe68ebd79b5",
+      "name": "Nezar Alawdi",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U Black",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50800/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U Black (16U) | Nezar Alawdi | #23 | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U Black lists Nezar Alawdi, #23, class of 2030, one year off the row's. The name is on no other tracked roster, and the club is in San Mateo, beside Millbrae; two Mills varsity players of Millbrae (Tyler Dang and Michael Kwan) play for the same club, a year off in the same way (Mills' JV roster gives him #2). Held back by pnpm compare-club-rosters:basketball as a class year that differs, and left out by the 2026-12-18 reverse search because no page names the school; tied on the owner's word of 2026-12-18 to use best judgment on those cases, the source marked classYearDiffers (the owner's rule of 2026-12-14). Medium. Roster and record read twice live, 2026-12-18; the reads agree. Cited here rather than as a source, because its class year is the club roster's: https://api.the-passport.com/api/players/by-player-number/114287 (“academicInfo grade 9th, graduationYear 2030; address country US”). Status current, asOf 2026-27, as every tie on a 2026-27 Passport event roster is. Found 2026-12-18 on the owner's word that social media may verify a match but is never cited (README, the 2026-12-18 club entry's follow-up)."
     }
   ],
   "notSame": [
