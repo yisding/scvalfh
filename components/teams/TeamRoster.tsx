@@ -360,6 +360,9 @@ export function TeamRoster({ view }: TeamRosterProps) {
   }
 
   const fromSchool = view.record === 'school';
+  // A list this site put together from several sources (OtherRostersSchema's assembledHere) is not the school's.
+  const assembled = fromSchool && view.otherRosters.status === 'listed' && view.otherRosters.assembledHere === true;
+  const listAsOf = view.schoolListAsOf ? `, read ${view.schoolListAsOf}` : '';
   const hasCaptain = rows.some((r) => r.captain);
   // Two digits (and a †) fit 2rem; Valley Christian's "21/88" needs the wider column.
   const numberWidth = view.numberChars > 3 ? 'w-11' : 'w-8';
@@ -367,9 +370,11 @@ export function TeamRoster({ view }: TeamRosterProps) {
   // ONE legend line: where the list comes from and what its two marks mean.
   const legend = (
     <p className="sx-note">
-      {fromSchool
-        ? `From the school’s list${view.schoolListAsOf ? `, read ${view.schoolListAsOf}` : ''}.`
-        : `From MaxPreps${view.asOf ? `, as of ${view.asOf}` : ''}.`}
+      {assembled
+        ? `A partial list put together by this site from the sources described above${listAsOf}.`
+        : fromSchool
+          ? `From the school’s list${listAsOf}.`
+          : `From MaxPreps${view.asOf ? `, as of ${view.asOf}` : ''}.`}
       {hasCaptain ? ' C: captain.' : ''}
       {view.hasElsewhere ? (
         <>
@@ -387,7 +392,13 @@ export function TeamRoster({ view }: TeamRosterProps) {
       {fromSchool ? <SchoolListIntro view={view} /> : null}
       <ul
         className={['sx-auto m-0 list-none p-0', fromSchool ? 'mt-3' : ''].join(' ').trim()}
-        aria-label={fromSchool ? `${teamName} players, from the school’s own list` : undefined}
+        aria-label={
+          assembled
+            ? `${teamName} players, a partial list put together by this site`
+            : fromSchool
+              ? `${teamName} players, from the school’s own list`
+              : undefined
+        }
       >
         {rows.map((row) => (
           <li

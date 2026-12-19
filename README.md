@@ -835,7 +835,13 @@ kept in the team's notes, as a listed player has no field for them, and its coac
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
-Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out); Overfelt basketball's four names are
+Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-18 St. Ignatius' girls
+soccer, from the team's own SportsRecruits page (owner's word that day: build a roster where 10 or more players are
+found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
+profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
+recruiting"), and since 2026-12-19 Sacred Heart Prep's girls soccer, a partial list this site put together (owner's
+decision that day: seven players at the school whom recent records, the school paper and PrepSoccer place on the
+team or at the school, MaxPreps' all-time roster page the link; its summary says on the page that the list is partial and why; same entry); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
@@ -3242,6 +3248,85 @@ a tracked school who are on no roster stay off the site.**
   more rejections (Lakeshow's Arya Gupta is Livermore's, his MaxPreps page naming the club; Genesis Burgos Hernandez is
   Kehillah's); the standard mode found nothing for these names. Instagram refused further reads (429), so no other
   profile was read.
+
+**2026-12-18 (owner's word): rosters for St. Ignatius and Sacred Heart Prep from other sources.** Neither team has a
+MaxPreps roster at any level, this season or last. The owner asked for a search, and for a roster to be built where 10
+or more players are found with high probability.
+
+- **St. Ignatius: built, 15 players** (`otherRosters` listed, the list of record while MaxPreps lists nobody). The
+  team's own SportsRecruits page (organization `stignatiuscollegepreparatorygirlssoccer`, team Girls Varsity Soccer)
+  lists 15 athletes with class years (12 of 2027, 3 of 2028). Every one is on the school's own 2025-26 varsity roster
+  (siwildcats.com, still the newest season there) as a junior or sophomore, and none of that roster's 13 seniors is on
+  the page, so it is this season's returning varsity. Each player's own profile names the school and the team and
+  gives the same class; numbers and positions are taken where a profile gives them (four numbers, each the 2025-26
+  roster's). Not on it, so the roster is short of the full squad: the 2025-26 freshman goalkeeper Olivia Oppenheim
+  and anyone new to varsity this season (Jordyn Bellotti, class of 2028, is on Hudl's SI soccer team but not on the
+  page). Hudl's SI "Women's Soccer Varsity" roster was not used: it mixes in the school's field hockey and lacrosse
+  players.
+- **Sacred Heart Prep: a partial roster of 7 (2026-12-19, owner's decision to show it).** The 2026-12-18 search
+  found 3 to 5 players, short of 10 (`otherRosters` none then). The owner pointed to the earlier rosters and the
+  school paper: MaxPreps' all-time roster page holds SHP's 2024-25 roster (21 players, no 2025-26 block), and of its
+  non-seniors five are still at the school (Marie-Kristine Djacga and Brooke Amirkhan, sophomores then; Aris Yu,
+  Averie Sui and Zoe Grossman, freshmen); its juniors (Abby Gruber, Lauryn Masetti, Addy Davis, Sabine Mendoza,
+  Nathalia Herrera, Lewa White, Talia Samuels) are of the class of 2026, as is the 2025-26 all-league Nava Ammari.
+  Brooke Klemens (class of 2029 on her Hudl profile, at SHP) and Layla Pine (class of 2029 on Mustang's ECNL roster)
+  are the 2025-26 all-league picks added. `otherRosters` listed, the list of record while MaxPreps lists nobody; its
+  summary on the page says it is a partial list put together here and what places each player. The Heartbeat's index
+  on shschools.org shows only the latest issue, but the owner then gave two of its articles on shpmedia.org, the
+  paper's own site, and its search for "soccer" found a third: the February 6, 2026 team story (by Djacga) counts
+  the 2025-26 team as seven freshmen, three sophomores, one junior and eight seniors and names Klemens a starting
+  midfielder; the September 11, 2026 story has Yu a junior with two seasons left at SHP; the March 18, 2026 commits
+  story has Djacga committed to Harvard. That one junior is Djacga (2025-26 all-league), so Brooke Amirkhan was not on
+  last season's varsity and nothing places her on this one: she was taken off the list, and her club tie with her.
+  The owner reports she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity
+  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster. Then PrepSoccer (the owner's leads):
+  its SHP team page lists three players, each on a page she has claimed: Aris Yu, Averie Sui (5'8", F/M, 1974 Newark
+  FC) and Zoe Roeder, a freshman (class of 2030, 5'7", D/F, MVLA ECNL), who was added, the page placing her at the
+  school though not naming its team; the three pages are linked as PrepSoccer profiles (`player-accounts.json`).
+  TopDrawerSoccer's SHP roster (tid-26707) adds no one: Aris Yu (2028, committed to Brown) and three graduates.
+  Five of the 2025-26 freshmen are still unnamed. Before: the
+  school's site shows schedules only, Hudl's team roster is a carried-over list of graduates, SportsRecruits has no SHP
+  page and NCSA's lists the class of 2021.
+- **SHP's club ties (2026-12-19): 5 ties for 5 players**, current: Marie-Kristine Djacga at De Anza Force (ECNL
+  G2008/09, the club The Heartbeat names) and Layla Pine at Mustang (ECNL G2010/11), medium, by the same rule; Aris Yu
+  at Bay Area Surf (ECNL G2009/10 and the G2008/09 Club Player Pool), Zoe Roeder at MVLA (ECNL G2011/12) and Averie Sui
+  at 1974 Newark FC (GA 09/10), high, as each one's claimed PrepSoccer page names the school and the club. Sui is on
+  Silicon Valley SA's GA 09/10 too, so the rosters alone tied her to neither; her page settles it. Zoe Grossman and
+  Brooke Klemens were not matched.
+- **1974 Newark FC: a club record (2026-12-19, owner's request; the owner gave its site).** Written from the club's
+  own site, newarksoccer.org (Newark, East Bay, "serving the East Bay community since 1974"; Girls Academy and NorCal
+  Premier girls teams), until then not found (2026-11-28: "no site of its own found"); its GotSport club id (13073) is
+  mapped in `club-rosters.json`. Four ties follow: Averie Sui (above); Dhiaan Plaha (Santa Clara), high, from her NCSA
+  page's line "2026 Newark 1974 FC (Elite-Girls Academy)" (recorded 2026-11-21, read again 2026-12-19); and, on the
+  GA 10/11 roster alone, medium, Tsehai Melendez (Santa Clara; the roster gives "Tsehai Amara") and Tatum Hadfield
+  (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad, and Nayelli Sanchez (Cristo
+  Rey San Jose, GA 08/09), whose class year differs. Along the way the full test suite caught a St. Ignatius tie
+  missing its roster form: Amelia Isabella Sinphanich's Los Gatos United source now names "Amelia Sinphanich".
+- **The reverse search.** The 972 players of the Bay Area clubs' league rosters (ECNL, ECNL RL, GA, N1, NorCal;
+  classes of 2027-2030) not on any tracked 2026-27 roster were searched by name on Hudl's public athlete search, each
+  California profile of the name read (582 profiles, 462 naming a school or club). One names SHP's soccer team (Aris
+  Yu); three name SI (Keira Bromwell, Alexandra Efstratis and Bryce Killion, the first two on SI's soccer team, the
+  third on its volleyball team), none of them naming a club.
+- **SI's club ties (2026-12-19, owner's ask): 14 ties for 13 players**, all medium and current, by the league-roster
+  rule once the roster was built (`pnpm compare-club-rosters`, each a class-year match or, on a Girls Academy or
+  NorCal Premier GotSport roster, a birth-year one; no page names the school): Keira Bromwell and Alexandra Efstratis
+  at Marin FC (ECNL G2008/09); Mazzy Barker, Gabriella Colant, Isla Johnson and Bryce Killion at SF Glens (GA 08/09G,
+  four SI players on one team); Ava Abadou and Quinn Sheehan at MVLA (ECNL RL); Sadie Franklin at SF United (ECNL RL,
+  two teams); Taylor Hartnett at the SF Seals (Fall League U19G Black); Lola Malloy at De Anza Force (ECNL G2009/10);
+  Elena Saint Martin dit Martinon at Palo Alto SC (ECNL RL) and Silicon Valley SA (GA 08/09); Amelia Isabella
+  Sinphanich at Los Gatos United (ECNL RL, as Amelia Sinphanich). Not matched: Cecilia Garrett, Remi Snead.
+- **SI's field hockey players on Hudl's soccer team** (checked 2026-12-19 on the owner's suggestion that several
+  play soccer too). Hudl's "Women's Soccer Varsity" team lists 17 of the school's field hockey players (Storey Lewis,
+  Dylan Powell, Hazel Stang, Olivia Van de Braak, Caitlyn Hughes, Stella Strain, Kaye Zilinskas, Quinn Fisher, Andi
+  Spink, Lila Lamb, Violet Hesslein, Clara Brunello, Maisy Brown, Maggie Magnano and others), with soccer positions.
+  Against the school's own soccer rosters only Gabriella Colant is on one (2025-26, #3, her field hockey
+  number too). The school's 2024-25 and 2025-26 varsity soccer rosters name none of the others, and SI's site has no JV
+  or frosh soccer roster. Their Hudl profiles were made in batches with the field hockey team (consecutive Hudl ids),
+  every video on them is field hockey, and eight keep their field hockey number on the soccer list (Powell 8, Hughes
+  12, Strain 55, Zilinskas 26, Spink 20, Lamb 23, Brunello 28, Brown 53), so the soccer team on Hudl reads as the
+  field hockey roster copied over. None is added to the soccer roster; a source that names one on this season's
+  soccer team would. A SportsRecruits address probe of the same players was stopped
+  after 68 (about 3 a minute; of 35 live profiles, one named a high school).
 
 What the research did not reach, so that an absence here says little:
 

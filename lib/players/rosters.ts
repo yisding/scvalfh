@@ -130,6 +130,11 @@ export const OtherRostersSchema = z.discriminatedUnion('status', [
       /** The page the list was read from (http where the site serves no https). */
       source: httpUrl,
       summary: z.string().min(1),
+      /**
+       * Set where no one source lists the team and this site put the list together from several (owner decision,
+       * 2026-12-19: Sacred Heart Prep girls soccer's partial list). The page then calls it that, not the school's list.
+       */
+      assembledHere: z.literal(true).optional(),
       players: z
         .array(ListedPlayerSchema)
         .min(1)
