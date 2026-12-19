@@ -37,14 +37,14 @@
   "counts": {
     "classOfConflicts": 247,
     "clubOnly": 5336,
-    "multiSeason": 1846,
+    "multiSeason": 1850,
     "multiSport": 195,
-    "nameOnly": 1102,
-    "observations": 34816,
-    "players": 17455,
+    "nameOnly": 1105,
+    "observations": 34837,
+    "players": 17458,
     "review": 124,
     "stintConflicts": 235,
-    "stints": 20570,
+    "stints": 20577,
     "withCareer": 11017
   },
   "notes": [
@@ -68658,6 +68658,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "S. Bidarkar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -158105,7 +158110,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p25b21bd29c",
@@ -158145,6 +158150,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Layla Pine",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Pine",
+              "name": "Layla Pine",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
         }
@@ -270009,7 +270036,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p405d1d485e",
@@ -270049,6 +270076,28 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Averie Sui",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Sui",
+              "name": "Averie Sui",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
         }
@@ -304847,6 +304896,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "7",
+              "name": "E. Davalos",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29127738"
@@ -308597,6 +308651,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "N. Lopez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -354123,6 +354182,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "K. Scott",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -375649,6 +375713,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "J. Mendoza Lopez",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -447964,6 +448033,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "S. Martinez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -505860,6 +505934,55 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p79642a0c3f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "zoegrossman",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Zoe Grossman",
+      "nameParts": {
+        "first": "Zoe",
+        "last": "Grossman",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Zoe Grossman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Zoe Grossman",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Grossman",
+              "name": "Zoe Grossman",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p7964a86472",
       "identifiers": [
         {
@@ -561580,6 +561703,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "M. Marquez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -577985,6 +578113,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "19",
+              "name": "K. Diaz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -637831,6 +637964,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p998444999f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mariekristinedjacga",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Marie-Kristine Djacga",
+      "nameParts": {
+        "first": "Marie-Kristine",
+        "last": "Djacga",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Marie-Kristine Djacga"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Marie-Kristine Djacga",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Djacga",
+              "name": "Marie-Kristine Djacga",
+              "positions": [
+                "D, M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [
+            "D, M, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -661227,6 +661414,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "G. Campos Rosales",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -672326,6 +672518,56 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "gilroy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa2cc5fbdac",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "brookeamirkhan",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Brooke Amirkhan",
+      "nameParts": {
+        "first": "Brooke",
+        "last": "Amirkhan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Brooke Amirkhan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "gone": true,
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Brooke Amirkhan",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Amirkhan",
+              "name": "Brooke Amirkhan",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
         }
       ]
     },
@@ -687416,7 +687658,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pa658645705",
@@ -687456,6 +687698,33 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Brooke Klemens",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Klemens",
+              "name": "Brooke Klemens",
+              "positions": [
+                "Midfield"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [
+            "Midfield"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
         }
@@ -732873,6 +733142,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "G. Seymour",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -900718,7 +900992,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pdbffd5bcf5",
@@ -900758,6 +901032,33 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Aris Yu",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Yu",
+              "name": "Aris Yu",
+              "positions": [
+                "D, M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            }
+          ],
+          "positions": [
+            "D, M, F"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
         }
@@ -931057,6 +931358,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "A. Mejia",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -976212,6 +976518,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "1",
+              "name": "H. Zahra",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29127745"
@@ -998525,6 +998836,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "S. Quijano",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -1002087,6 +1002403,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "A. Min",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [

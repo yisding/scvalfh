@@ -4349,6 +4349,17 @@ assembler per sport built the files from them with a second read, and they are k
   []}) { athlete { id name city state } }` for the 972 untied players of the club rosters, then each California
   profile of the same name read from `www.hudl.com/profile/<id>` (its description line and `about.overview`: school,
   class, teams with years). *NCSA*: SHP's women's soccer school page and its three athletes' pages.
+- **St. Ignatius and Sacred Heart Prep girls soccer, 2026-12-19** (same README entry). *MaxPreps*: SHP's all-time
+  roster page (`maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/`, the owner's
+  lead), read once: one block per season, the newest 2024-25 (21 players, names and classes). *The school paper*: The
+  Heartbeat's index on shschools.org (`campus-life/clubs-and-activities/shp-heartbeat-articles`) shows the latest
+  issue only (November 11, 2026) and loads its archive by script, not read; the paper's own site, shpmedia.org (SNO on
+  WordPress), was then read: two articles the owner gave, and its public search
+  (`shpmedia.org/wp-json/wp/v2/posts?search=soccer&per_page=100&_fields=id,date,link,title`), from which the team's
+  stories of February 2025 and 2026 and the March 2026 commits story were read. *siwildcats.com*: the 2024-25 women's
+  soccer roster (Sidearm, `/sports/womens-soccer/roster/2024-25`; 2023-24's address answers with the current roster),
+  read to check Hudl's SI soccer team, which lists the school's field hockey players, against the school's own lists.
+  *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
