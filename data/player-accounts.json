@@ -99145,6 +99145,27 @@
       ]
     },
     {
+      "playerId": "p9be87247b8",
+      "name": "Faith Vrionis",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30459537/Faith-Vrionis",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile: 'De Anza Force - Force (CA) ECNL G2010/11 / D / San Mateo, CA', no class year and no school. Linked under the owner's rule of 2026-12-03 (a): the team is one of De Anza Force, the club she is tied to (Force (CA) ECNL G2010/11, ECNL's 2026-27 league roster). Given by the owner on 2026-12-19 and read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "p9bf491f379",
       "name": "Brooke Ledwith",
       "accounts": [

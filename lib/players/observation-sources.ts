@@ -24,6 +24,12 @@ export const OBSERVATION_SOURCES = [
   'school-jv-roster',
   /** the school's own freshman list (data/<sport>/freshman-rosters-school-sites.json) */
   'school-freshman-roster',
+  /**
+   * a varsity list this site put together from several pages where neither the school nor MaxPreps lists the team
+   * (data/<sport>/rosters-enrichment.json otherRosters `listed` with `assembledHere`: Sacred Heart Prep's and Aptos'
+   * girls soccer, 2026-12-19); `url` is the page that places the player, and it states her name and nothing else
+   */
+  'assembled-roster',
   /** the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json) */
   'maxpreps-stats',
   /** a league's all-league list (data/history-<season>.json) */

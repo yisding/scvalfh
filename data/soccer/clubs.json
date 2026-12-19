@@ -24613,6 +24613,76 @@
         }
       ],
       "basis": "A SportsRecruits soccer page of Cecilia Garrett (no class year or school) on Burlingame SC's (G09) Burlingame SC ECNL RL G09, the team Burlingame High's Kiley Lyons, Haley Winter and others are on; born 2009 admits her class of 2027, and no other tracked row has the name. Her linked page (cecilia_garrett3) is St. Ignatius' team page's. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p1614178d00",
+      "name": "Olivia Dongnguyen",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Dongnguyen, Olivia-Vanha | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "rosterName": "Olivia-Vanha Dongnguyen"
+        }
+      ],
+      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Olivia-Vanha Dongnguyen', the San Mateo Daily Journal's 'Olivia Dongnguyen' (2026-12-03) with her second given name: the paper's freshman twins Olivia and Madelyn are both on this team (Madelyne-Vanha Dongnguyen), and its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12), 2026-12-19, when Sacred Heart Prep's partial roster took her in; the owner confirmed MVLA the same day from the twins' own soccer accounts, which are social media and not cited."
+    },
+    {
+      "playerId": "p9875608d86",
+      "name": "Madelyn Dongnguyen",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Dongnguyen, Madelyne-Vanha | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27",
+          "rosterName": "Madelyne-Vanha Dongnguyen"
+        }
+      ],
+      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Madelyne-Vanha Dongnguyen', the San Mateo Daily Journal's 'Madelyn Dongnguyen' (2026-12-03) with her second given name: the paper's freshman twins Olivia and Madelyn are both on this team (Olivia-Vanha Dongnguyen), and its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12), 2026-12-19, when Sacred Heart Prep's partial roster took her in; the owner confirmed MVLA the same day from the twins' own soccer accounts, which are social media and not cited."
+    },
+    {
+      "playerId": "p9be87247b8",
+      "name": "Faith Vrionis",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/62271/40578",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2010/11 | Vrionis, Faith | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/30459537/Faith-Vrionis",
+          "kind": "hudl",
+          "quote": "De Anza Force - Force (CA) ECNL G2010/11 / D / San Mateo, CA",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2010/11 (class year 2029, First Team Player) lists 'Faith Vrionis'. Its class year agrees with her grade (2029; the San Mateo Daily Journal of 2026-12-03 has her a sophomore). No other tracked school has the name on its varsity or JV rows. Her Hudl profile (the owner's lead, 2026-12-19; read twice that day) is on the same club team, De Anza Force's Force (CA) ECNL G2010/11, and lists its G2011/12 team before it; it names no school and gives no class year. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12), 2026-12-19."
     }
   ],
   "notSame": [

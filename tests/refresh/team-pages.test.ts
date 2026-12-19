@@ -89,6 +89,10 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
         if (row.jersey) expect(row.jersey.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.jersey !== 'list');
         expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(p.provenance.name !== null && p.provenance.name !== 'list');
       }
+      // A list put together here has no one page behind it: each name is marked, and links the page that places her.
+      if (view.record === 'school' && view.otherRosters.status === 'listed' && view.otherRosters.assembledHere === true) {
+        for (const row of view.rows) expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(true);
+      }
       expect(view.hasElsewhere, slug).toBe(view.rows.some((r) => r.nameElsewhere || r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)));
 
       // The sources: each page once; an earlier season's roster page named as what it is.
@@ -106,7 +110,8 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
           if (tag === null || tag === 'list' || tag.source === null) continue;
           // Either the exact page, or (for a run of per-player profiles) that site's roster page.
           expect(linked.has(tag.source) || hosts.has(new URL(tag.source).hostname), `${slug} / ${p.fullName}: ${tag.source}`).toBe(true);
-          if (tag.kind.startsWith('maxpreps-')) expect(linked.has(tag.source), `${slug} / ${p.fullName}: ${tag.source}`).toBe(true);
+          // A MaxPreps page backs values its roster page lacks; a list put together here links the page placing each name.
+          if (tag.kind.startsWith('maxpreps-') || tag.kind === 'placement') expect(linked.has(tag.source), `${slug} / ${p.fullName}: ${tag.source}`).toBe(true);
         }
       }
       for (const c of merged.coaches) expect(linked.has(c.source), `${slug} coach ${c.name}`).toBe(true);

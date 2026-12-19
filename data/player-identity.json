@@ -1657,6 +1657,13 @@
       "isName": "Isabella Briceno",
       "isSport": "volleyball",
       "basis": "One player. \"Isabella Briceno\": soccer 26-27 varsity grade 12 (Aptos' list put together by this site; a junior goalkeeper on MaxPreps' 2025-26 soccer roster, 'Bella Briceño' in the Santa Cruz Sentinel's soccer story of Feb. 10, 2026). \"Isabella Briceno\": volleyball 26-27 varsity (MaxPreps roster), class of 2027, 'senior opposite hitter Bella Briceno' in the Sentinel's volleyball story of Nov. 4, 2026. Same school and class, and no other player of either team has the name. Decided 2026-12-19."
+    },
+    {
+      "sport": "soccer",
+      "team": "aptos",
+      "name": "Kenzi Culbertson",
+      "isName": "Kenzie Culbertson",
+      "basis": "One player, renamed on Aptos' list put together here (2026-12-19): the Santa Cruz Sentinel's soccer stories, this season's among them, spell her Kenzi Culbertson (its cross country stories write Kenzie), and the list's first build (#382) filed her as Kenzie Culbertson. Tied to that record so she keeps its id; every source now spells her Kenzi. Decided 2026-12-19."
     }
   ],
   "rowSplits": [
