@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 197,
     "nameOnly": 1118,
-    "observations": 34876,
+    "observations": 34879,
     "players": 17471,
     "review": 123,
     "stintConflicts": 235,
@@ -119906,6 +119906,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25509053"
             }
           ],
           "positions": [
@@ -361900,6 +361906,12 @@
               ],
               "src": "school-roster",
               "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33626883"
             }
           ],
           "positions": [
@@ -443909,6 +443921,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28800042"
             }
           ],
           "positions": [

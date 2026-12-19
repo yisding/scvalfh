@@ -24429,6 +24429,66 @@
         }
       ],
       "basis": "MaxPreps' Gigi Mercado is Willow Glen's own roster's Giselle Mercado (rosters-enrichment.json, 2026-12-12), a sophomore goalkeeper. Almaden FC's AFC U16 GA on Hudl, season 2026-2027, lists Giselle Mercado; PrepSoccer's page (unclaimed) gives a goalkeeper of the class of 2029 at Almaden FC; her Hudl profiles show the club's teams in San Jose. The kept GotSport rosters (Almaden's GA 10/11, N1 G2010/11 Quicksilver Green) list the name too, never matched because the row says Gigi. No page names the school: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pec891e8174",
+      "name": "Dahlia Stanford",
+      "club": "mvla-soccer-club",
+      "clubTeam": "N1 G2010/11 Madrid (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/74841/roster",
+          "kind": "league-roster",
+          "quote": "N1 G2010/11 Madrid (CA) | MVLA | Stanford | Dahlia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "MVLA's N1 G2010/11 Madrid on GotSport Rankings (born 2010/2011, admitting her class of 2029) lists her; added since the kept copy of 2026-11-26, which had one row. She is also on MVLA's N1 G2008/09 Gunners Green (GotSport 74821), with Mountain View's Ayla Millan. The club is in Mountain View; no other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p9971165259",
+      "name": "Sydney Shen",
+      "club": "mvla-soccer-club",
+      "clubTeam": "08/09G Gunners ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/74818/roster",
+          "kind": "other",
+          "quote": "08/09G Gunners ECNL-RL | MVLA | Shen | Sydney",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "MVLA's 08/09G Gunners ECNL-RL on GotSport Rankings (born 2008/2009, admitting her class of 2027; a list of everyone the team has carried, 31 players, with Mountain View's Quinn Sheehan) lists her. She is not on the kept 2026-27 ECNL RL roster (Athlete One), so the status is unknown; cited as 'other', as the GotSport page is not in club-rosters.json. The club is in Mountain View. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p470914a19d",
+      "name": "Samhitha Bellamkonda",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "PASC N1 G2009/10 (CA)",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/65077/roster",
+          "kind": "other",
+          "quote": "PASC N1 G2009/10 (CA) | Palo Alto SC | Bellamkonda | Samhitha",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Palo Alto SC's PASC N1 G2009/10 on GotSport Rankings (born 2009/2010, admitting her class of 2028) lists her, a name no other tracked school has; cited as 'other', as the page is not in club-rosters.json. Palo Alto is next to Mountain View. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
     }
   ],
   "notSame": [

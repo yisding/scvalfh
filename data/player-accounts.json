@@ -18636,6 +18636,27 @@
       ]
     },
     {
+      "playerId": "p1cd9a1b539",
+      "name": "Maddie Keegan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25509053",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile of Madelyn Keegan (Maddie is the roster's short form): 'Archbishop Mitty High School - Girls Varsity Soccer / F / Class of 2028 / San Jose, CA', #23 as on the roster, with the JV team 2024-2026. Names the school; class of 2028 agrees. Found 2026-12-19 on Hudl's school-team roster and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1cee702c1c",
       "name": "Avery Yra",
       "accounts": [
@@ -55410,6 +55431,27 @@
       ]
     },
     {
+      "playerId": "p564201af27",
+      "name": "Kyla Cumby",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33626883",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile: 'Saint Francis High School - Girls Varsity Soccer / F / Class of 2030 / Mountain View, CA', #16 on SFHS Girls Varsity Soccer (2026), as on the roster. Names the school; class of 2030 agrees. New since the 2026-12-16 probe; found 2026-12-19 on Hudl's school-team roster and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5650d0764c",
       "name": "Daniel Wells",
       "accounts": [
@@ -67688,6 +67730,27 @@
           ],
           "classOf": 2029,
           "note": "Her SportsRecruits volleyball profile names no club; its class of 2029 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 16 HP-1). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p6a1bdee255",
+      "name": "Ayla Millan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28800042",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile spelled 'Ayla Milan': 'Mountain View High School - Girls Varsity Soccer / M / Class of 2027 / Mountain View, CA', #17 as on the roster. Names the school; class of 2027 agrees; the one-letter spelling is why the name probe missed it (GotSport spells her Millan). Found 2026-12-19 on Hudl's school-team roster and read twice."
         }
       ]
     },
