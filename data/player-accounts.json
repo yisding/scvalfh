@@ -106118,6 +106118,27 @@
       ]
     },
     {
+      "playerId": "pa658645705",
+      "name": "Brooke Klemens",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27976180",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row's school; class of 2029 agrees with the roster. Shown under the owner's flag football decision of 2026-12-16. Found by the 2026-12-19 round of the 15 teams rated highest by Elo and read twice, 2026-12-19 ('Sacred Heart Prep - Girls Varsity Flag Football / MLB, C / Class of 2029 / Atherton, CA')."
+        }
+      ]
+    },
+    {
       "playerId": "pa660fb3448",
       "name": "Madi Borello",
       "accounts": [

@@ -583,15 +583,25 @@
           "division": "ncaa-d3",
           "conference": "University Athletic Association",
           "url": "https://athletics.uchicago.edu/sports/softball"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "University Athletic Association",
+          "url": "https://athletics.uchicago.edu/sports/womens-soccer"
         }
       ],
       "sources": [
         {
           "url": "https://athletics.uchicago.edu/sports/softball",
           "what": "The University of Chicago's softball page (read 2026-11-21): its Sidearm metadata gives Division 'DIII' and Conference 'UAA', and its schedule names the conference 'University Athletic Association'."
+        },
+        {
+          "url": "https://athletics.uchicago.edu/sports/womens-soccer",
+          "what": "The University of Chicago's women's soccer page (HTTP 200, read 2026-12-19): its Sidearm metadata gives Division 'DIII' and Conference 'UAA'."
         }
       ],
-      "checkedOn": "2026-11-21"
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "claremont-mudd-scripps",
@@ -2370,6 +2380,28 @@
         }
       ],
       "checkedOn": "2026-11-25"
+    },
+    {
+      "slug": "babson",
+      "name": "Babson College",
+      "shortName": "Babson",
+      "city": "Wellesley",
+      "state": "MA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "NEWMAC",
+          "url": "https://babsonathletics.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://babsonathletics.com/sports/womens-soccer",
+          "what": "Babson Athletics' women's soccer page (HTTP 200, read 2026-12-19): Sidearm metadata school_name 'Babson College', school_division 'DIII', school_conference 'NEWMAC'; the page's address is Babson Park, Massachusetts (in Wellesley)."
+        }
+      ],
+      "checkedOn": "2026-12-19"
     }
   ],
   "commitments": [
@@ -6364,6 +6396,90 @@
         }
       ],
       "basis": "Sacred Heart Prep's student paper, 'Commits on Campus: Out on the Pitch' (March 18, 2026), lists 'Marie Djacga ‘27: Harvard University' and says she committed within the first days of her junior year; SoccerWire's player page gives Harvard with the school and class. No exact date, so asOf is the article's. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pdbffd5bcf5",
+      "name": "Aris Yu",
+      "college": "brown",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-08-03",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/",
+          "kind": "news",
+          "quote": "Among them is junior Aris Yu ‘28, who officially committed to play soccer at Brown University shortly after June 15th",
+          "statedSchool": "Sacred Heart (the school's paper)",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-11"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-august-4-10_aid56216",
+          "kind": "news",
+          "quote": "D Aris Yu ( Bay Area Surf / Sacred Heart Prep ) committed to Brown .",
+          "statedSchool": "Sacred Heart Prep",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-08-03"
+        }
+      ],
+      "basis": "Sacred Heart Prep's student paper (September 11, 2026) has junior Aris Yu ‘28 committed to Brown shortly after June 15, 2026; TopDrawerSoccer's Recruiting Roundup of August 4-10, 2026 names her with Bay Area Surf and Sacred Heart Prep. No exact date, so asOf is the earliest report's. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pa8e5e7ae54",
+      "name": "Emmy Salita",
+      "college": "chicago",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-02-09",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-february-9-15_aid55641",
+          "kind": "news",
+          "quote": "Class of 2027 M Emerson Salita (MVLA) committed to University of Chicago .",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-02-09"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/emerson-salita/pid-160021",
+          "kind": "other",
+          "quote": "Emerson Salita Midfielder - Class of 2027 - University of Chicago Club: Mtn. View Los Altos SC High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "TopDrawerSoccer's Recruiting Roundup of February 9-15, 2026 and its player page have Emerson Salita, MVLA, class of 2027, committed to the University of Chicago. Emerson is Emmy: her claimed PrepSoccer page, already linked, is at /player/emerson-salita/ and names Emmy Salita of Saint Francis, class of 2027, and she is tied to MVLA's ECNL G2008/09. No source names the school with the college: medium. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pd51cb9247a",
+      "name": "Keira Bromwell",
+      "college": "babson",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-23",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-november-23-29_aid56662",
+          "kind": "news",
+          "quote": "D Keira Bromwell (Marin FC) committed to Babson .",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-23"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/keira-bromwell/pid-239743",
+          "kind": "other",
+          "quote": "Keira Bromwell Defender - Class of 2027 - Babson Club: Marin FC High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "TopDrawerSoccer's Recruiting Roundup of November 23-29, 2026 (class of 2027, Division III) and its player page have Keira Bromwell of Marin FC committed to Babson. She is tied to Marin FC's ECNL G2008/09 and her SportsRecruits page, already linked, puts her at St. Ignatius, class of 2027, with no commitment entered. No source names the school with the college: medium. Read twice, 2026-12-19."
     }
   ]
 }
