@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 199,
     "nameOnly": 1174,
-    "observations": 35822,
+    "observations": 35913,
     "players": 17520,
     "review": 126,
     "stintConflicts": 239,
@@ -28745,6 +28745,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/lexie-scundi/?careerid=t7ifs5o6sci22"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/lexie-scundi/pid-170344"
             }
           ],
           "positions": [
@@ -30622,6 +30628,18 @@
               "lastName": "Arya",
               "name": "Sadie Arya",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sadie-arya/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sadie-arya/pid-179350"
             }
           ],
           "positions": [],
@@ -48271,6 +48289,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/lilly-jones23"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/lilly-jones/"
             }
           ],
           "positions": [
@@ -58256,6 +58280,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/notre-dame-regents/athletes/jasmine-vemuri/?careerid=98eqndl91e6ee"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/jasmine-vemuri/pid-170149"
             }
           ],
           "positions": [],
@@ -75726,6 +75756,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/kaya-schaefer/?careerid=3fl5obm5nag00"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kaya-schaefer/pid-166158"
             }
           ],
           "positions": [
@@ -79429,6 +79465,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/rosalie-porter/?careerid=qnbnsllbrifm6"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/rosalie-porter/pid-179265"
             }
           ],
           "positions": [
@@ -80814,6 +80856,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23858174"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sophia-rodrigues/pid-168230"
             }
           ],
           "positions": [
@@ -86915,6 +86963,18 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/sophie_dettling3"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sophie-dettling/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-dettling/pid-166387"
             }
           ],
           "positions": [
@@ -100682,6 +100742,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24961373"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/delaney-kumer/pid-239742"
             }
           ],
           "positions": [
@@ -104349,6 +104415,12 @@
             {
               "name": "C. Kung",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/catherine-kung/pid-179856"
             }
           ],
           "positions": [],
@@ -105989,6 +106061,18 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23710577"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/kiyomi-yoshimura/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kiyomi-yoshimura/pid-164302"
             }
           ],
           "positions": [
@@ -130547,6 +130631,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27194571"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/marley-dorsey/pid-178124"
             }
           ],
           "positions": [],
@@ -138394,6 +138484,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23088990"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/mckinley-harding/pid-176683"
             }
           ],
           "positions": [],
@@ -142702,6 +142798,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/leah_mcdowell"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/leah-mcdowell/pid-231223"
             }
           ],
           "positions": [],
@@ -147262,6 +147364,18 @@
               "jersey": "24",
               "name": "A. Warman",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/amelia-warman/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/amelia-warman/pid-234806"
             }
           ],
           "positions": [],
@@ -215417,6 +215531,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/kenna-owen/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kenna-owen/pid-174656"
             }
           ],
           "positions": [
@@ -245200,6 +245320,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/vivian-baker/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/vivian-baker/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/vivian-baker/pid-166914"
             }
           ],
           "positions": [
@@ -254737,6 +254869,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/sally-burns/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sally-burns/pid-234720"
             }
           ],
           "positions": [
@@ -257734,6 +257872,18 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/atherton/menlo-school-knights/athletes/addi-bruni/?careerid=qdq9df1e1opl5"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/addison-bruni/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/addison-bruni/pid-171601"
             }
           ],
           "positions": [],
@@ -258234,6 +258384,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/sophie-stewart16"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-stewart/pid-239102"
             }
           ],
           "positions": [
@@ -260047,6 +260203,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/salinas/salinas-high-school/fynlee-addison-devine"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/fynlee-devine/pid-176090"
             }
           ],
           "positions": [
@@ -276867,6 +277029,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/pioneer-mustangs/athletes/addison-subala/?careerid=ektutoj3ri8h1"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/addison-subala/pid-176795"
             }
           ],
           "positions": [],
@@ -279260,6 +279428,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leland-chargers/athletes/taylor-kim/?careerid=hft288ksjr9g0"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/taylor-kim/pid-176982"
             }
           ],
           "positions": [],
@@ -290939,6 +291113,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/elena-martinon/"
             }
           ],
           "positions": [
@@ -300239,6 +300419,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/ashleigh-bieser/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/ashleigh-bieser/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/ashleigh-bieser/pid-190337"
             }
           ],
           "positions": [
@@ -319069,6 +319261,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/mehr-khera/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/mehr-khera/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/mehr-khera/pid-160028"
             }
           ],
           "positions": [
@@ -333932,6 +334136,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/kenzie-washington/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kenzie-washington/pid-179853"
             }
           ],
           "positions": [
@@ -357494,6 +357704,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24482894"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sierra-wilser/pid-167158"
             }
           ],
           "positions": [
@@ -366581,6 +366797,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/pioneer-mustangs/athletes/hayden-casey/?careerid=e16que0evt5n7"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/hayden-casey/pid-179339"
             }
           ],
           "positions": [],
@@ -507949,6 +508171,12 @@
               "name": "Ada Werner",
               "src": "school-roster",
               "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/ada-werner/"
             }
           ],
           "positions": [],
@@ -515470,6 +515698,18 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/ayla-briski1"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/ayla-briski/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/ayla-briski/pid-168684"
             }
           ],
           "positions": [
@@ -518798,6 +519038,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/kinsley-ozawa/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/kinsley-ozawa/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kinsley-ozawa/pid-235189"
             }
           ],
           "positions": [],
@@ -523758,6 +524010,18 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23292879"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/anneliese-braun/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/anneliese-braun/pid-171333"
             }
           ],
           "positions": [
@@ -527076,6 +527340,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/piedmont-hills-pirates/athletes/sophia-norton/?careerid=o7si3ulj2km22"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sophia-norton/pid-160029"
             }
           ],
           "positions": [],
@@ -539878,6 +540148,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23884209"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/elyse-chu/pid-179342"
             }
           ],
           "positions": [],
@@ -541814,6 +542090,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/tori-williams/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/tori-williams/pid-167316"
             }
           ],
           "positions": [
@@ -555199,6 +555481,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/neirah-hafis/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/neirah-hafis/pid-234176"
             }
           ],
           "positions": [],
@@ -571213,6 +571501,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/makena-mercer/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/makena-mercer/pid-172217"
             }
           ],
           "positions": [
@@ -572097,6 +572391,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/lola-malloy/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/lola-malloy/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/lola-malloy/pid-176710"
             }
           ],
           "positions": [],
@@ -576804,6 +577110,18 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/téa-eugenio/?careerid=7837e7a900tj3"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/tea-eugenio/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/tea-eugenio/pid-171846"
             }
           ],
           "positions": [],
@@ -589504,6 +589822,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27457697"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/jalisse-padilla/pid-172236"
             }
           ],
           "positions": [
@@ -610306,6 +610630,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/mountain-view/mountain-view-spartans/athletes/olivia-peters/?careerid=616ilahtf0433"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/olivia-peters/pid-170947"
             }
           ],
           "positions": [
@@ -617777,6 +618107,18 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/sofia-mello/?careerid=bobun0kvtl977"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sofia-mello/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sofia-mello/pid-165820"
             }
           ],
           "positions": [
@@ -624391,6 +624733,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leland-chargers/athletes/kaylani-ahn/?careerid=3qfbn0uatp5l5"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kaylani-ahn/pid-172219"
             }
           ],
           "positions": [],
@@ -643636,6 +643984,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/marie-kristine-djacga/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/marie-kristine-djacga/"
             }
           ],
           "positions": [
@@ -647670,6 +648024,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/branham-bruins/athletes/kylee-fore/?careerid=248tv8sk0tsn7"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kylee-fore/pid-175652"
             }
           ],
           "positions": [
@@ -661292,6 +661652,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25635715"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/sophia-malloy/"
             }
           ],
           "positions": [
@@ -679082,6 +679448,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/monterey/monterey-high-school4/johanna-hernandez16"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/johanna-hernandez/pid-179345"
             }
           ],
           "positions": [
@@ -706970,6 +707342,18 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/21264350"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/emi-lo/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/emi-lo/pid-170452"
             }
           ],
           "positions": [
@@ -738250,6 +738634,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29136562"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/caroline-mortimore/pid-172233"
             }
           ],
           "positions": [
@@ -761060,6 +761450,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27194806"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/kayla-halada/pid-178028"
             }
           ],
           "positions": [],
@@ -781040,6 +781436,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/penny-dela-cruz/?careerid=p5ohtk866jr99"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/penelope-dela-cruz/pid-163131"
             }
           ],
           "positions": [
@@ -784829,6 +785231,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/everleigh-porter/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/everleigh-porter/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/everleigh-porter/pid-167515"
             }
           ],
           "positions": [],
@@ -795166,6 +795580,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-atherton-high-school/sofia-nguyen4"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sofia-nguyen/pid-173311"
             }
           ],
           "positions": [],
@@ -801179,6 +801599,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/ella-vuong/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/ella-vuong/pid-173367"
             }
           ],
           "positions": [
@@ -803997,6 +804423,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/francesca-johnson/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/francesca-johnson/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/francesca-johnson/pid-170028"
             }
           ],
           "positions": [
@@ -834087,6 +834525,18 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/layla-tucakovic/?careerid=j3t9raq0i40n7"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/layla-tucakovic/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/layla-tucakovic/pid-168221"
             }
           ],
           "positions": [
@@ -846287,6 +846737,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/fiona-alston/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/fiona-alston/pid-176794"
             }
           ],
           "positions": [],
@@ -866002,6 +866458,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23811436"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/taylor-fleshman/pid-166225"
             }
           ],
           "positions": [],
@@ -873205,6 +873667,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/sora-cerniglia/?careerid=16q3grvjq99l5"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/sora-cerniglia/pid-176363"
             }
           ],
           "positions": [
@@ -880797,6 +881265,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/keira_bromwell"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/keira-bromwell/pid-239743"
             }
           ],
           "positions": [],
@@ -908859,6 +909333,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/aris-yu/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/aris-yu/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/aris-yu/pid-173179"
             }
           ],
           "positions": [
@@ -914739,6 +915225,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/quinn-sheehan/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/quinn-sheehan/pid-174908"
             }
           ],
           "positions": [
@@ -930054,6 +930546,12 @@
               "jersey": "6",
               "name": "P. Ong",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/placidia-ong/pid-179713"
             }
           ],
           "positions": [],
@@ -968442,6 +968940,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/hillsdale-high-school3/billie-mccann"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/billie-mccann/pid-173163"
             }
           ],
           "positions": [],
@@ -1000612,6 +1001116,18 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/allison-park/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/allison-park/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/allison-park/pid-160024"
             }
           ],
           "positions": [],
@@ -1004700,6 +1005216,12 @@
               "jersey": "3",
               "name": "J. Nguyen",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/jaina-nguyen/pid-178129"
             }
           ],
           "positions": [],
@@ -1020079,6 +1020601,18 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25395758"
+            },
+            {
+              "classOf": 2028,
+              "kind": "soccerwire",
+              "src": "profile",
+              "url": "https://www.soccerwire.com/player/lynn-byun/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/lynn-byun/pid-232514"
             }
           ],
           "positions": [
@@ -1028345,6 +1028879,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/notre-dame-regents/athletes/caelyn-dyer/?careerid=ffpjo2efb1hn7"
+            },
+            {
+              "classOf": 2027,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/caelyn-dyer/pid-165585"
             }
           ],
           "positions": [],
@@ -1030561,6 +1031101,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/avery-feitelberg/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "topdrawersoccer",
+              "src": "profile",
+              "url": "https://www.topdrawersoccer.com/club-player-profile/avery-feitelberg/pid-173096"
             }
           ],
           "positions": [

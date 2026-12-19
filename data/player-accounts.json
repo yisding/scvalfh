@@ -2,7 +2,7 @@
   "builtBy": "Moved here on 2026-11-26 from each sport's rosters-enrichment.json (the varsity rows' profiles and the listed players'), and jv-profiles.json, by person (data/players.json id); every page was linked by the research rounds those files describe, and is kept as they linked it. A page two files linked is one account, with the sports both gave.",
   "notes": [
     "Each person's own recruiting pages, across every sport, under the person's registry id (data/players.json). A page is the person's, not a roster's: it follows her from season to season, school to school and squad to squad, and a page that shows her in two sports is one account.",
-    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03), as is a Prep Hoops player page, its basketball sister site's (owner decision, 2026-12-13). Social media is never a profile.",
+    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03), as is a Prep Hoops player page, its basketball sister site's (owner decision, 2026-12-13). A TopDrawerSoccer player page, which the site writes for any player and never marks claimed, is linked only where it carries something the player or family put there: a Follow link to her own social account, the contact-sharing line, or a profile photo; a SoccerWire player page, a listing the family buys and fills in, is always the player's own (owner decision, 2026-12-19). Social media is never a profile.",
     "A page shows a person's accounts on a roster row through data/<sport>/player-index.json, and checks each against the row: a class year the page states must agree with the row's grade, and a MaxPreps page must be the row's own career's.",
     "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script."
   ],
@@ -4717,6 +4717,21 @@
           ],
           "classOf": 2029,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/lexie-scundi/pid-170344",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and a profile photo. It names her school (Mountain View for Mountain View) and class of 2029 agrees with grade 10. Page: “Lexie Scundi”; Defender, class of 2029; club: Mtn. View Los Altos SC; high school: Mountain View; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -5054,6 +5069,42 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p0774ce55d7",
+      "name": "Sadie Arya",
+      "accounts": [
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/sadie-arya/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-10-27, last changed 2026-10-27). It names her school (Los Gatos for Los Gatos) and class of 2030 agrees with grade 9. Page: “Sadie Arya”; high school: Los Gatos; graduation: 2030; youth club: Mountain View Los Altos SC (MVLA); location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sadie-arya/pid-179350",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Sadie Arya”; Midfielder, class of 2030; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -7961,6 +8012,21 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/lilly-jones/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2024-04-08, last changed 2025-06-12). It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Its text also says “Rising 10th grader at Archbishop Mitty High School” (written in 2024). Page: “Lilly Jones”; high school: Archbishop Mitty; graduation: 2028; youth club: Almaden FC; location: San Jose, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -9452,6 +9518,21 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/jasmine-vemuri/pid-170149",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. Its high school, “Notre Dame High School”, gives no city and could be another school of the name, so it is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Almaden FC, the club clubs.json ties her to (GA 09/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Jasmine Vemuri”; Defender, class of 2027; club: Almaden FC; high school: Notre Dame High School; region: Northern California & Hawaii; college: Whitman. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -12507,6 +12588,21 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kaya-schaefer/pid-166158",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Leigh for Leigh) and class of 2027 agrees with grade 12. Page: “Kaya Schaefer”; Defender, class of 2027; club: Almaden FC; high school: Leigh; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -13243,6 +13339,21 @@
           ],
           "classOf": null,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/rosalie-porter/pid-179265",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028, as her own SportsRecruits page, which names Balboa, gives it (the roster gives no grade); club Silicon Valley Soccer Academy, the SVSA of Palo Alto SC (“PASC/SVSA”), the club clubs.json ties her to; region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Rosalie Porter”; Goalkeeper, class of 2028; club: Silicon Valley Soccer Academy (SVSA); high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -13501,6 +13612,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl profile with no team of Archbishop Mitty in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)' also carries 4 of this school's players: Avery Richter (Archbishop Mitty), Ayla Briski (Archbishop Mitty), Sally Burns (Archbishop Mitty), Vivian Baker (Archbishop Mitty). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophia-rodrigues/pid-168230",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Sophia Rodrigues”; Forward, class of 2028; club: De Anza Force SC; high school: Archbishop Mitty; region: Northern California & Hawaii; college: Oregon. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -14535,6 +14661,36 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits soccer profile: high school 'St. Francis Mountain View', club De Anza Force (09G ECNL), hometown Campbell, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/sophie-dettling/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-11-04, last changed 2025-11-04). It names her school (St. Francis for Saint Francis) and class of 2027 agrees with grade 12. Page: “Sophie Dettling”; high school: St. Francis; graduation: 2027; youth club: De Anza Force; location: Campbell, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-dettling/pid-166387",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2027 agrees with grade 12. Page: “Sophie Dettling”; Goalkeeper, class of 2027; club: De Anza Force SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -16962,6 +17118,21 @@
           ],
           "classOf": 2027,
           "note": "On Carlmont High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/delaney-kumer/pid-239742",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Marin FC, the club clubs.json ties her to (Marin FC ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Delaney Kumer”; Midfielder, class of 2027; club: Marin FC; high school: N/A; region: Northern California & Hawaii; college: UC Davis (“Verified signing”). Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -17634,6 +17805,27 @@
       ]
     },
     {
+      "playerId": "p191dc936bd",
+      "name": "Catherine Kung",
+      "accounts": [
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/catherine-kung/pid-179856",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf - ECNL G2011/12); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Catherine Kung”; Midfielder, class of 2030; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p193b0a43be",
       "name": "Evangeline Tong",
       "accounts": [
@@ -17894,6 +18086,36 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/kiyomi-yoshimura/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2024-06-15, last changed 2026-10-20). It names her school (Saint Francis for Saint Francis) and class of 2028 agrees with grade 11. Page: “Kiyomi Yoshimura”; high school: Saint Francis; graduation: 2028; youth club: Mountain View Los Altos SC (MVLA); committed: Texas Longhorns Women; location: Mountain View, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kiyomi-yoshimura/pid-164302",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2028 agrees with grade 11. Page: “Kiyomi Yoshimura”; Midfielder, class of 2028; club: Mtn. View Los Altos SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii; college: Texas. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -21818,6 +22040,21 @@
           ],
           "classOf": 2029,
           "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/marley-dorsey/pid-178124",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Leland for Leland) and class of 2029 agrees with grade 10. Page: “Marley Dorsey”; Defender, class of 2029; club: De Anza Force SC; high school: Leland; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -23384,6 +23621,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Menlo School - Womens Varsity Flag Football (Football, 2023 - Present); graduationYear: 2028”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/mckinley-harding/pid-176683",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and a profile photo. It names her school (Menlo School for Menlo School) and class of 2028 agrees with grade 11. Page: “McKinley Harding”; Defender, class of 2028; club: Mtn. View Los Altos SC; high school: Menlo School; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -24101,6 +24353,21 @@
           ],
           "classOf": 2028,
           "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Sequoia High School, Redwood City, CA; class of 2028; 09G ECNL, De Anza Force SC-Girls”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/leah-mcdowell/pid-231223",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Leah McDowell”; Midfielder, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii; college: Loyola Marymount. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -24627,6 +24894,42 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club (13 Red; Encore Volleyball); class of 2031. On ENCORE Volleyball Club's league roster (2025-26 ENCORE 13 Red). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p22f4618a18",
+      "name": "Amelia Warman",
+      "accounts": [
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/amelia-warman/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-10-16, last changed 2026-10-16). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2009/10); location California; committed to Cornell Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Amelia Warman”; no high school; graduation: 2028; youth club: Bay Area Surf; committed: Cornell Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/amelia-warman/pid-234806",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Amelia Warman”; Midfielder, class of 2028; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii; college: Cornell. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -35697,6 +36000,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Burlingame (its school link leads to the team page titled \"Burlingame High School Soccer | Burlingame, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the 2026-12-12 address probe and California commitment list, read twice, 2026-12-12."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kenna-owen/pid-174656",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Burlingame for Burlingame) and class of 2028 agrees with grade 11. Page: “Kenna Owen”; Midfielder, class of 2028; club: De Anza Force SC; high school: Burlingame; region: Northern California & Hawaii; college: Columbia. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -40697,6 +41015,36 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/vivian-baker/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-07-19, last changed 2026-09-18). It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Vivian Baker”; high school: Archbishop Mitty; graduation: 2028; youth club: Bay Area Surf; committed: Louisville Women; location: Saratoga, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/vivian-baker/pid-166914",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Vivian Baker”; Goalkeeper, class of 2028; club: FC Bay Area; high school: Archbishop Mitty; region: Northern California & Hawaii; college: Louisville. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -42164,6 +42512,21 @@
           ],
           "classOf": 2029,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sally-burns/pid-234720",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Mustang SC, the club clubs.json ties her to (Mustang SC ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Sally Burns”; Defender, class of 2029; club: Mustang SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -42490,6 +42853,36 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/addison-bruni/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-06-06, last changed 2026-09-09). It names her school (Menlo School for Menlo School) and class of 2028 agrees with grade 11. Page: “Addison Bruni” (the roster's Addi Bruni); high school: Menlo School; graduation: 2028; youth club: Bay Area Surf; committed: UCSB Women; location: Los Gatos, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/addison-bruni/pid-171601",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Menlo School for Menlo School) and class of 2028 agrees with grade 11. Page: “Addison Bruni” (the roster's Addi Bruni); Defender, class of 2028; club: Bay Area Surf; high school: Menlo School; region: Northern California & Hawaii; college: UC Santa Barbara. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -42568,6 +42961,21 @@
           ],
           "classOf": 2030,
           "note": "NCSA soccer page that names Saint Francis High School (Mountain View) (Mountain View, CA); class of 2030 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Sophie Stewart '30 Recruiting Profile”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-stewart/pid-239102",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2011/12); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Sophie Stewart”; Defender, class of 2030; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -42889,6 +43297,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA soccer page that names Salinas High School (Salinas, CA); class of 2029 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Fynlee Devine '29 Recruiting Profile”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/fynlee-devine/pid-176090",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Salinas for Salinas) and class of 2029 agrees with grade 10. Page: “Fynlee Devine”; Goalkeeper, class of 2029; club: Bay Area Surf; high school: Salinas; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -45717,6 +46140,21 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/addison-subala/pid-176795",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Addison Subala”; Defender, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -46227,6 +46665,21 @@
           ],
           "classOf": null,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/taylor-kim/pid-176982",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf - ECNL G2011/12); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Taylor Kim”; Midfielder, class of 2030; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -48541,6 +48994,21 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/elena-martinon/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-09-20, last changed 2026-09-21). It names her school (Saint Ignatius College Prep for St. Ignatius) and class of 2027 agrees with grade 12. Page: “Elena Martinon” (the roster's Elena Saint Martin dit Martinon); high school: Saint Ignatius College Prep; graduation: 2027; youth club: Silicon Valley Soccer Academy (SVSA); location: Pacifica, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -50074,6 +50542,36 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Carlmont (its school link leads to the team page titled \"Carlmont High School Soccer | Belmont, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/ashleigh-bieser/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-08-25, last changed 2026-08-25). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force, the club clubs.json ties her to (Force (CA) ECNL G2009/10); location California; committed to Columbia Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Ashleigh Bieser”; no high school; graduation: 2028; youth club: De Anza Force; committed: Columbia Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/ashleigh-bieser/pid-190337",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Ashleigh Bieser”; Midfielder, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii; college: Columbia. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -53130,6 +53628,36 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its school link leads to the team page titled \"Saint Francis High School Soccer | Mountain View, CA | Prep Soccer\"; class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/mehr-khera/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-07-25, last changed 2025-09-09). Its text names her school (“Starting Varsity Player at Saint Francis High School”) and class of 2027 agrees with grade 12. Page: “Mehr Khera”; no high school; graduation: 2027; youth club: Bay Area Surf; committed: Pitt Women; location: San Jose, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/mehr-khera/pid-160028",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2027 agrees with grade 12. Page: “Mehr Khera”; Defender, class of 2027; club: FC Bay Area; high school: St. Francis-Mountain View; region: Northern California & Hawaii; college: Pittsburgh. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -55067,6 +55595,21 @@
           ],
           "classOf": 2030,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its school link leads to the team page titled \"Saint Francis High School Soccer | Mountain View, CA | Prep Soccer\"; class of 2030 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kenzie-washington/pid-179853",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2011/12); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Kenzie Washington”; Midfielder, class of 2030; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -58764,6 +59307,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sierra-wilser/pid-167158",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Willow Glen for Willow Glen) and class of 2027 agrees with grade 12. Page: “Sierra Wilser”; Midfielder, class of 2027; club: De Anza Force SC; high school: Willow Glen; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -60340,6 +60898,21 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/hayden-casey/pid-179339",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Almaden FC, the club clubs.json ties her to (GA 10/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Hayden Casey”; Defender, class of 2029; club: Almaden FC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -83257,6 +83830,27 @@
       ]
     },
     {
+      "playerId": "p78b69d0109",
+      "name": "Ada Werner",
+      "accounts": [
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/ada-werner/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-09-14, last changed 2026-09-14). It names her school (Sequoia for Sequoia) and class of 2028 agrees with grade 11. Page: “Ada Werner”; high school: Sequoia; graduation: 2028; youth club: De Anza Force; location: San Carlos, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p78bb612c67",
       "name": "Viviana Ochoa",
       "accounts": [
@@ -84383,6 +84977,36 @@
           "classOf": 2028,
           "note": "NCSA soccer page that names Archbishop Mitty High School (San Jose, CA); class of 2028 agrees with the roster. A second NCSA page of hers: the fuller one (club entries, statement), so primary. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Ayla Briski '28 Recruiting Profile”).",
           "primary": true
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/ayla-briski/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-03-10, last changed 2026-08-21). It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Ayla Briski”; high school: Archbishop Mitty; graduation: 2028; youth club: Bay Area Surf; committed: Brown Women; location: San Jose, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/ayla-briski/pid-168684",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and TikTok and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Ayla Briski”; Defender, class of 2028; club: FC Bay Area; high school: Archbishop Mitty; region: Northern California & Hawaii; college: Brown. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -84947,6 +85571,36 @@
           ],
           "classOf": 2030,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Los Gatos (its school link leads to the team page titled \"Los Gatos High School Soccer | Los Gatos, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/kinsley-ozawa/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-01-27, last changed 2026-01-27). It names her school (Los Gatos for Los Gatos) and class of 2030 agrees with grade 9. Page: “Kinsley Ozawa”; high school: Los Gatos; graduation: 2030; youth club: Mountain View Los Altos SC (MVLA); location: Los Gatos, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kinsley-ozawa/pid-235189",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Kinsley Ozawa”; Defender, class of 2030; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -85737,6 +86391,36 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/anneliese-braun/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-01-20, last changed 2026-07-17). It names her school (Saint Francis for Saint Francis) and class of 2028 agrees with grade 11. Page: “Anneliese Braun”; high school: Saint Francis; graduation: 2028; youth club: Mountain View Los Altos SC (MVLA); committed: Texas Longhorns Women; location: Mountain View, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/anneliese-braun/pid-171333",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2028 agrees with grade 11. Page: “Anneliese Braun”; Goalkeeper, class of 2028; club: Mtn. View Los Altos SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii; college: Texas. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -86371,6 +87055,21 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophia-norton/pid-160029",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. Its high school, “Piedmont”, gives no city and could be another school of the name, so it is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Sophia Norton”; Midfielder, class of 2027; club: De Anza Force SC; high school: Piedmont; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -88610,6 +89309,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Notre Dame San Jose in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U17 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U17 GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/elyse-chu/pid-179342",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Almaden FC, the club clubs.json ties her to (GA 10/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Elyse Chu”; Defender, class of 2030; club: Almaden FC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -88921,6 +89635,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its school link leads to the team page titled \"Saint Francis High School Soccer | Mountain View, CA | Prep Soccer\"; class of 2028 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/tori-williams/pid-167316",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Francis-Mountain View for Saint Francis) and class of 2028 agrees with grade 11. Page: “Tori Williams”; Defender, class of 2028; club: Mtn. View Los Altos SC; high school: St. Francis-Mountain View; region: Northern California & Hawaii; college: Texas. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -91027,6 +91756,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2028 agrees with grade 11; the only PrepSoccer page of the name, a rare one, and no tracked row of the name at Saint Francis. Lacks: the page names Saint Francis (its link leads to the team page titled “Saint Francis High School Soccer | Mountain View, CA | Prep Soccer”), not Milpitas, where her SportsRecruits page gives her hometown; no club (clubs.json ties her to De Anza Force)); class of 2028 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Neirah Hafis is a 5'5\" Midfielder/Defender in the 2028 class. Hafis attends Saint Francis in California. Hafis's Player Profile was created on October 7, 2025.”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/neirah-hafis/pid-234176",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Neirah Hafis”; Midfielder, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -93654,6 +94398,21 @@
           ],
           "classOf": 2029,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2029 agrees with grade 10; club MVLA ECNL, the club clubs.json ties her to (MVLA ECNL G2010/11); ‘attends in California’; the only PrepSoccer page of the name. Lacks: no school, no city); class of 2029 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Makena Mercer is a Defender in the 2029 class. Mercer attends in California and plays club soccer for MVLA ECNL . Mercer's Player Profile was created on August 4, 2025.”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/makena-mercer/pid-172217",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Makena Mercer”; Defender, class of 2029; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -93880,6 +94639,36 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”). It names St. Ignatius College Prep (its school link leads to the team page titled “St. Ignatius College Prep Soccer | San Francisco, CA | Prep Soccer”); class of 2028 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Lola Malloy is a 5'6\" Forward/Defender in the 2028 class. Malloy attends St. Ignatius College Prep in California and plays club soccer for De Anza Force . Malloy's Player Profile was created on January 26, 2026.”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/lola-malloy/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-05-18, last changed 2026-05-18). It names her school (St. Ignatius College Prep for St. Ignatius) and class of 2028 agrees with grade 11. Page: “Lola Malloy”; high school: St. Ignatius College Prep; graduation: 2028; youth club: De Anza Force; location: San Francisco, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/lola-malloy/pid-176710",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (St. Ignatius for St. Ignatius) and class of 2028 agrees with grade 11. Page: “Lola Malloy”; Forward, class of 2028; club: De Anza Force SC; high school: St. Ignatius; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -94643,6 +95432,36 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/tea-eugenio/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-04-04, last changed 2025-07-01). It names her school (Milpitas for Milpitas) and class of 2027 agrees with grade 12. Page: “Tea Eugenio” (the roster's Téa Eugenio); high school: Milpitas; graduation: 2027; youth club: De Anza Force; location: Milpitas, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/tea-eugenio/pid-171846",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Milpitas High School for Milpitas) and class of 2027 agrees with grade 12. Page: “Tea Eugenio” (the roster's Téa Eugenio); Midfielder, class of 2027; club: De Anza Force SC; high school: Milpitas High School; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -96622,6 +97441,21 @@
           ],
           "classOf": 2029,
           "note": "On Wilcox High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/jalisse-padilla/pid-172236",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Jalisse Padilla”; Forward, class of 2029; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -99626,6 +100460,21 @@
           ],
           "classOf": 2029,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/olivia-peters/pid-170947",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names her school (Mountain View for Mountain View) and class of 2029 agrees with grade 10. Page: “Olivia Peters”; Forward, class of 2029; club: Mtn. View Los Altos SC; high school: Mountain View; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -100721,6 +101570,36 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/sofia-mello/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-07-19, last changed 2025-07-24). It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2027 agrees with grade 12. Page: “Sofia Mello”; high school: Archbishop Mitty; graduation: 2027; youth club: Mountain View Los Altos SC (MVLA); location: San Jose, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sofia-mello/pid-165820",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club MVLA, the club her own SoccerWire page names beside Archbishop Mitty and the class of 2027 (clubs.json ties her to Los Gatos United's ECNL RL team instead); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Sofia Mello”; Forward, class of 2027; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -102011,6 +102890,21 @@
           ],
           "classOf": null,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kaylani-ahn/pid-172219",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Leland for Leland) and class of 2029 agrees with grade 10. Page: “Kaylani Ahn”; Midfielder, class of 2029; club: Mtn. View Los Altos SC; high school: Leland; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -105340,6 +106234,21 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed ('Player Claimed: This player is currently claimed'): 'Marie-Kristine Djacga is a 5'6\" Defender in the 2027 class. Djacga attends Sacred Heart Preparatory in California.' Names the school; class of 2027 agrees. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice, 2026-12-19."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/marie-kristine-djacga/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2024-04-15, last changed 2026-08-14). It names her school (Sacred Heart Preparatory for Sacred Heart Prep) and class of 2027 agrees with grade 12. Page: “Marie-Kristine Djacga”; high school: Sacred Heart Preparatory; graduation: 2027; youth club: De Anza Force; committed: Harvard Women; location: Campbell, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -106233,6 +107142,21 @@
           ],
           "classOf": 2028,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kylee-fore/pid-175652",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Kylee Fore”; Defender, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -108846,6 +109770,21 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/sophia-malloy/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-09-11, last changed 2026-09-11). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Mountain View Los Altos SC (MVLA), the club clubs.json ties her to (MVLA ECNL G2008/09); location California; committed to Colorado Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Sophia Malloy”; no high school; graduation: 2028; youth club: Mountain View Los Altos SC (MVLA); committed: Colorado Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -112236,6 +113175,21 @@
           ],
           "classOf": 2030,
           "note": "NCSA soccer page that names Monterey High School (Monterey, CA); class of 2030 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Johanna Hernandez '30 Recruiting Profile”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/johanna-hernandez/pid-179345",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Almaden FC, the club clubs.json ties her to (AFC U16 GA); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Johanna Hernandez”; Midfielder, class of 2030; club: Almaden FC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -116584,6 +117538,36 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School Girls' Varsity Soccer (2023 - Present)'s own girls soccer team on Hudl (Aragon High School Girls' Varsity Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/emi-lo/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-06-09, last changed 2026-06-09). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); location California; committed to Brown Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Emi Lo”; no high school; graduation: 2027; youth club: Bay Area Surf; committed: Brown Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/emi-lo/pid-170452",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club FC Bay Area, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Emi Lo”; Midfielder, class of 2027; club: FC Bay Area; high school: N/A; region: Northern California & Hawaii; college: Brown. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -121246,6 +122230,21 @@
           ],
           "classOf": 2029,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/caroline-mortimore/pid-172233",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2010/11); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Caroline Mortimore”; Forward, class of 2029; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -124718,6 +125717,21 @@
           ],
           "classOf": 2029,
           "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2029”; also “Force (CA) ECNL G2010/11 / De Anza Force / Soccer / 2025”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kayla-halada/pid-178028",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Sequoia High School for Sequoia) and class of 2029 agrees with grade 10. Page: “Kayla Halada”; Forward, class of 2029; club: De Anza Force SC; high school: Sequoia High School; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -128105,6 +129119,21 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/penelope-dela-cruz/pid-163131",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2027 agrees with grade 12. Page: “Penelope Dela Cruz” (the roster's Penny Dela Cruz); Midfielder, class of 2027; club: FC Bay Area; high school: Archbishop Mitty; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -128773,6 +129802,36 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo School (its school link leads to the team page titled \"Menlo School Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/everleigh-porter/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-10-03, last changed 2026-11-06). It names her school (Menlo School for Menlo School) and class of 2028 agrees with grade 11. Page: “Everleigh Porter”; high school: Menlo School; graduation: 2028; youth club: De Anza Force; location: Portola Valley, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/everleigh-porter/pid-167515",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Menlo School for Menlo School) and class of 2028 agrees with grade 11. Page: “Everleigh Porter”; Midfielder, class of 2028; club: De Anza Force SC; high school: Menlo School; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -130315,6 +131374,21 @@
           ],
           "classOf": 2029,
           "note": "NCSA soccer page that names Menlo-Atherton High School (Atherton, CA); class of 2029 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Sofia Nguyen '29 Recruiting Profile”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sofia-nguyen/pid-173311",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Menlo-Atherton for Menlo-Atherton) and class of 2029 agrees with grade 10. Page: “Sofia Nguyen”; Forward, class of 2029; club: Bay Area Surf; high school: Menlo-Atherton; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -131598,6 +132672,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Burlingame (its school link leads to the team page titled \"Burlingame High School Soccer | Burlingame, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/ella-vuong/pid-173367",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account. It names her school (Burlingame for Burlingame) and class of 2028 agrees with grade 11. Page: “Ella Vuong”; Defender, class of 2028; club: Bay Area Surf; high school: Burlingame; region: Northern California & Hawaii; college: Columbia. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -132144,6 +133233,36 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Sacred Heart Cathedral (its school link leads to the team page titled \"Sacred Heart Cathedral High School Soccer | San Francisco, CA | Prep Soccer\"); class of 2027; the roster row has no grade, so the school named is what ties it. Found by the 2026-12-12 address probe and California commitment list, read twice, 2026-12-12."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/francesca-johnson/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-11-11, last changed 2025-11-11). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); location California; committed to Duke Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Francesca Johnson”; no high school; graduation: 2027; youth club: Bay Area Surf; committed: Duke Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/francesca-johnson/pid-170028",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club FC Bay Area, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Francesca Johnson”; Forward, class of 2027; club: FC Bay Area; high school: N/A; region: Northern California & Hawaii; college: Duke. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -137064,6 +138183,36 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/layla-tucakovic/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-10-27, last changed 2025-10-27). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); location California; committed to USC Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Layla Tucakovic”; no high school; graduation: 2027; youth club: Bay Area Surf; committed: USC Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/layla-tucakovic/pid-168221",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2027 agrees with grade 12. Page: “Layla Tucakovic”; Goalkeeper, class of 2027; club: FC Bay Area; high school: Archbishop Mitty; region: Northern California & Hawaii; college: USC. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -138959,6 +140108,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Crystal Springs Uplands (its school link leads to the team page titled \"Crystal Springs Uplands High School Soccer | Hillsborough, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/fiona-alston/pid-176794",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club De Anza Force SC, the club clubs.json ties her to (Force (CA) ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Fiona Alston”; Forward, class of 2028; club: De Anza Force SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -142102,6 +143266,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Crystal Springs Uplands in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/taylor-fleshman/pid-166225",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Crystal Springs Upland School for Crystal Springs Uplands) and class of 2028 agrees with grade 11. Page: “Taylor Fleshman”; Defender, class of 2028; club: De Anza Force SC; high school: Crystal Springs Upland School; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -142966,6 +144145,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sora-cerniglia/pid-176363",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and a profile photo. It names her school (Archbishop Mitty for Archbishop Mitty) and class of 2028 agrees with grade 11. Page: “Sora Cerniglia”; Defender, class of 2028; club: Mtn. View Los Altos SC; high school: Archbishop Mitty; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -144215,6 +145409,21 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/keira-bromwell/pid-239743",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Marin FC, the club clubs.json ties her to (Marin FC ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Keira Bromwell”; Defender, class of 2027; club: Marin FC; high school: N/A; region: Northern California & Hawaii; college: Babson. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -149288,6 +150497,36 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Sacred Heart Prep (its school link leads to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster (Sacred Heart Prep's partial list, rosters-enrichment.json). Given by the owner on 2026-12-19 (Yu's found on PrepSoccer's SHP team page, which lists the three) and read twice, 2026-12-19 (\"Aris Yu is a 5'3\" Defender/Midfielder in the 2028 class. Yu attends Sacred Heart Prep in California and plays club soccer for FC Bay Area Surf ECNL . Yu's Player Profile was created on September 27, 2024.\")."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/aris-yu/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Featured listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-05-12, last changed 2026-07-27). It names her school (Sacred Heart Preparatory for Sacred Heart Prep) and class of 2028 agrees with grade 11. Page: “Aris Yu”; high school: Sacred Heart Preparatory; graduation: 2028; youth club: Bay Area Surf; committed: Brown Women; location: Menlo Park, CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/aris-yu/pid-173179",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names her school (Sacred Heart Prep for Sacred Heart Prep) and class of 2028 agrees with grade 11. Page: “Aris Yu”; Defender, class of 2028; club: Bay Area Surf; high school: Sacred Heart Prep; region: Northern California & Hawaii; college: Brown. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -150264,6 +151503,21 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”). It names St. Ignatius College Prep (its school link leads to the team page titled “St. Ignatius College Prep Soccer | San Francisco, CA | Prep Soccer”); class of 2027 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Quinn Sheehan is a 5'8\" Forward/Defender in the 2027 class. Sheehan attends St. Ignatius College Prep in California. Sheehan's Player Profile was created on July 3, 2025.”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/quinn-sheehan/pid-174908",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and the line “This player has enabled contact info sharing to verified college coaches”. It names her school (St. Ignatius for St. Ignatius) and class of 2027 agrees with grade 12. Page: “Quinn Sheehan”; Forward, class of 2027; club: Mtn. View Los Altos SC; high school: St. Ignatius; region: Northern California & Hawaii; college: Macalester. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -152729,6 +153983,27 @@
           ],
           "classOf": 2027,
           "note": "Claimed MaxPreps career page (High School; the page's isClaimed is true), the career the row itself links; graduating class 2027 on the page agrees with the roster. Found by the 2026-12-12 sweep of every varsity row without a MaxPreps account and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pe1dc9f8868",
+      "name": "Placidia Ong",
+      "accounts": [
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/placidia-ong/pid-179713",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2030 agrees with grade 9; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2011/12); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Placidia Ong”; Midfielder, class of 2030; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -159117,6 +160392,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA soccer page that names Hillsdale High School (San Mateo, CA); class of 2028 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Billie McCann '28 Recruiting Profile”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/billie-mccann/pid-173163",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Billie McCann”; Defender, class of 2028; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii; college: Louisville. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -164060,6 +165350,36 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2027 agrees with grade 12; ‘attends in California’; the only PrepSoccer page of the name, so the only one in California. Lacks: no school, no club (clubs.json ties her to MVLA), no city. Weaker); class of 2027 agrees with the roster. Found by the 2026-12-19 PrepSoccer address probe over every soccer row (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”) and read twice, 2026-12-19 (“Allison Park is a Midfielder in the 2027 class. Park attends in California. Park's Player Profile was created on August 30, 2023.”)."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/allison-park/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2025-10-04, last changed 2025-10-04). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Mountain View Los Altos SC (MVLA), the club clubs.json ties her to (MVLA ECNL G2008/09); location California; committed to Illinois Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Allison Park”; no high school; graduation: 2027; youth club: Mountain View Los Altos SC (MVLA); committed: Illinois Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/allison-park/pid-160024",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Allison Park”; Forward, class of 2027; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii; college: Illinois. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -164702,6 +166022,27 @@
           ],
           "classOf": null,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        }
+      ]
+    },
+    {
+      "playerId": "pf42b69cd6f",
+      "name": "Jaina Nguyen",
+      "accounts": [
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/jaina-nguyen/pid-178129",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram account and a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; club Mtn. View Los Altos SC, the club clubs.json ties her to (MVLA ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Jaina Nguyen”; Forward, class of 2029; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -167140,6 +168481,36 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis High School's own girls soccer team on Hudl (Girls Varsity Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "soccerwire",
+          "url": "https://www.soccerwire.com/player/lynn-byun/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SoccerWire player page, a Basic listing the family publishes and keeps up (owner decision, 2026-12-19: SoccerWire player pages are the player's own; listed 2026-09-21, last changed 2026-09-21). It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2009/10); location California; committed to ASU Women, the commitment data/commitments.json records for her; the one SoccerWire page of the name). Page: “Lynn Byun”; no high school; graduation: 2028; youth club: Bay Area Surf; committed: ASU Women; location: CA, United States. Found by matching SoccerWire's whole player list (6,570 pages, read from its WordPress API) against every name on this season's rosters in every sport (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/lynn-byun/pid-232514",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf ECNL G2009/10); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Lynn Byun”; Midfielder, class of 2028; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii; college: Arizona State. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -168287,6 +169658,21 @@
           ],
           "classOf": 2027,
           "note": "The player’s own MaxPreps career page, claimed by a parent: the roster page shows its “Claimed profile” badge, and the career page’s payload carries career-claimed-parent while its careerPlayerData.isClaimed, which marks an athlete’s claim only, is false, so the earlier sweeps, reading isClaimed alone, passed it over. Read twice, the roster page and the career page agreeing, 2026-12-19 (README, “2026-12-19 (owner’s report): claimed pages the earlier rounds missed”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/caelyn-dyer/pid-165585",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts, the line “This player has enabled contact info sharing to verified college coaches” and a profile photo. Its high school, “Notre Dame High School”, gives no city and could be another school of the name, so it is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2027 agrees with grade 12; club Pleasanton Rage, the club clubs.json ties her to (Pleasanton RAGE ECNL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Caelyn Dyer”; Defender, class of 2027; club: Pleasanton Rage; high school: Notre Dame High School; region: Northern California & Hawaii; college: William & Mary. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },
@@ -168711,6 +170097,21 @@
           ],
           "classOf": 2028,
           "note": "PrepSoccer player page the player has claimed (the page’s own block reads \"Player Claimed: This player is currently claimed\"). It names Castilleja School (its school link leads to the team page titled \"Castilleja School Soccer | Palo Alto, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the 2026-12-16 sweep of the rows new since 2026-12-13 and read twice, 2026-12-16."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/avery-feitelberg/pid-173096",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a Follow link to her Instagram and X (Twitter) accounts. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2028 agrees with grade 11; club Bay Area Surf, the club clubs.json ties her to (Bay Area Surf - ECNL RL G2008/09); region Northern California; the one TopDrawerSoccer page of the name in California). Page: “Avery Feitelberg”; Goalkeeper, class of 2028; club: Bay Area Surf; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },

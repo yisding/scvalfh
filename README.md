@@ -2794,7 +2794,18 @@ on 2026-11-21:
   2026-12-05 by owner decision, the page names that school and city in plain text where it gives no link), and its
   class year agrees with the row's grade. That day's address probe ("Girls soccer: club rosters", below) linked **33**,
   for 32 varsity players and one JV player at 19 schools (one of the pages, Jessica Lashgari's, under the full name a club roster gave); seven of them had no other profile. An unclaimed page is
-  still a source for a club tie or a commitment, as before.
+  still a source for a club tie or a commitment, as before. **Since 2026-12-19 (owner decision) a TopDrawerSoccer or
+  SoccerWire player page can be a profile too** (`platform: "topdrawersoccer"`, "TopDrawerSoccer profile", at
+  `https://www.topdrawersoccer.com/club-player-profile/<slug>/pid-<id>`; `platform: "soccerwire"`, "SoccerWire
+  profile", at `https://www.soccerwire.com/player/<slug>/`; both soccer pages, checked by the schema).
+  TopDrawerSoccer writes a page for any player it covers and shows no claimed mark (every page offers "Update
+  Profile", and its "Verified signing" check is about the commitment), so a page is linked only where it carries
+  something the player or family put there: a "Follow" link to her own social account, the line "This player has
+  enabled contact info sharing to verified college coaches", or a profile photo; the note names which
+  (`tests/player-accounts.test.ts`). A SoccerWire player page is a listing the family buys (Basic, Featured or
+  Featured PLUS) and keeps up through SoccerWire's update form, so every one is the player's own. Either must still
+  pass the profile rule or the likely-hers rule of 2026-12-16. SoccerWire's commitment tracker and monthly lists, and a
+  TopDrawerSoccer page with none of the three, stay sources only.
 - **Clubs** (`clubs.json`; recounted on 2026-11-26, after the Girls Academy and NorCal Premier rosters, the refresh's
   ECNL ties, the Mitty drift, Alum Rock FC, the loosened league-roster rule, the roster team names and the rule's
   two extensions of 2026-11-26, El Camino FC Salinas, the Hudl rosters, OV Toros FC, Monterey Surf and the other
@@ -3512,6 +3523,43 @@ MaxPreps career pages, 19 claimed PrepSoccer pages; 349 of the players had no re
   Valley Christian, Modesto: another school, not a look-alike) and Mariana Mejia's (`mariana-mejia-2`, MVLA ECNL, which
   the reverse search of 2026-12-18 read as another Mariana Mejia), both for the owner.
 
+**2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages.** The owner asked whether TopDrawerSoccer marks a
+claimed page (it does not: every page offers "Update Profile", and its blue "Verified signing" check is about the
+commitment) and whether SoccerWire does (it needs no mark: a player page is a listing the family buys and fills in),
+then decided to link a TopDrawerSoccer page that carries any of three things the player or family put there (a Follow
+link to her own social account, the line "This player has enabled contact info sharing to verified college coaches",
+a profile photo) and every SoccerWire player page, each under the profile rule or the likely-hers rule of 2026-12-16.
+**91 pages for 70 varsity players at 30 schools** (65 TopDrawerSoccer, 26 SoccerWire; 21 players have both; six had
+no recruiting page before: Ada Werner, Amelia Warman, Catherine Kung, Jaina Nguyen, Placidia Ong, Sadie Arya).
+DATA-SOURCES §1.15, last entry, says how each site was read.
+
+- **SoccerWire.** Its whole player list (6,570 pages) was matched against every name on this season's rosters in every
+  sport, by name and by another first-name form with the surname: 140 pages to read, 10 of which answer a server error
+  to anyone (Sydney Cox's and Ava Jackson's among them) and cannot be linked. **26 linked**, all soccer rows: 18 name
+  the school with a class year that agrees (Mehr Khera's in its text, "Starting Varsity Player at Saint Francis High
+  School"; Elena Saint Martin dit Martinon's as "Elena Martinon", Addi Bruni's as "Addison Bruni"), and eight name no
+  school but her club, as `clubs.json` ties her, her class year and California, and are the one page of the name
+  (likely hers: Allison Park, Amelia Warman, Ashleigh Bieser, Emi Lo, Francesca Johnson, Layla Tucakovic, Lynn Byun,
+  Sophia Malloy). Every commitment a kept page shows is the one `data/commitments.json` already records. The other
+  matches are other people: other states, or classes that graduated (the field hockey, volleyball and basketball rows'
+  matches all among them).
+- **TopDrawerSoccer.** Its player search (`/search/?area=all&type=player`, which answers plain requests; the earlier
+  rounds' searches had found nothing) for every name form of every soccer person this season lists, varsity, JV and
+  freshman (2,927 people, 3,284 searches): 87 California players, 79 pages matching a row by name. **65 linked**: 30
+  name the school with an agreeing class year (Penny Dela Cruz's as "Penelope Dela Cruz"); three give a school of the
+  name with no city ("Notre Dame High School" for Caelyn Dyer and Jasmine Vemuri, "Piedmont" for Sophia Norton) and are
+  linked as likely hers on the club `clubs.json` ties her to; 32 name no school (`N/A`) and are likely hers, 30 on that
+  club tie and two on another page of her own (Sofia Mello's SoccerWire page names Mitty and the same MVLA club;
+  Rosalie Porter's SportsRecruits page names Balboa and the same class, and SVSA is Palo Alto SC's). What the pages
+  carry: a profile photo on 61, a Follow link on 32 (Instagram, some X), the contact-sharing line on 30; each note says
+  which, naming the social site but not the account. **Not linked**: ten of our players' pages with none of the three
+  (Alice Forster, Emmi Pham, Gianna Armanini, Isabella Cain, Kailani Bock, Rebecca Iffla, Sophia Malloy, Sophie
+  McCarthy, Stella Yerena, Tatiana Marta); pages of other people (a Marissa Garcia of Central Catholic, class of 2029,
+  for Soquel's senior; a Liliana Ramirez of Fresno Central for Monterey JV's; Marley Dorsey's page, which names Leland,
+  for Balboa's Mara Dorsey; Mariana Mejia's for Monterey's Maria Perez Mejia); and Mariana Mejia's own (MVLA, class of
+  2029, no school), for the owner with her PrepSoccer page above. Every college a kept page shows is in
+  `data/commitments.json` but one: Leah McDowell's (Sequoia) says Loyola Marymount, not added (for the owner).
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
@@ -3523,6 +3571,9 @@ What the research did not reach, so that an absence here says little:
     girls' flag football rosters (2026-12-16). A page under a name none of the row's forms gives is not found.
   - SportsRecruits: every row probed on 2026-12-16 (suffixes to the stop rule); most live pages show at most a class
     year, and a page with only a name and class year is not linked.
+  - TopDrawerSoccer: its search finds a page only under a name form the row gives (a first-name form other than the
+    row's is found only where the search for the row's own name returns it), and its schools' roster tabs were not
+    read (2026-12-19). SoccerWire's list was read whole, but 10 of the pages matched answer a server error.
   - Clubs: the Central Coast outside Santa Cruz County was not searched; Cal North District 1's list was not read
     (ECNL's member clubs were read on 2026-11-22 from the leagues' own team lists, "Girls soccer: club rosters").
     Clubs named on a player's page with no record, so the tie is not shown: El Camino FC, Hawaii

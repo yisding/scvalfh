@@ -1,7 +1,7 @@
 /**
  * The Zod contract for data/player-accounts.json: each person's own recruiting pages (NCSA, SportsRecruits,
- * FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer, Prep Hoops or Prep Dig page, a claimed MaxPreps career
- * page, a personal site), across
+ * FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer, Prep Hoops or Prep Dig page, a TopDrawerSoccer page
+ * the player has filled in, a SoccerWire player page, a claimed MaxPreps career page, a personal site), across
  * every sport, filed under the person's registry id (data/players.json).
  *
  * One file for every sport, because a page is the person's, not a roster's: a Hudl profile that lists field
@@ -32,8 +32,8 @@
  *      still shows only the page of its own career (lib/players/rosters.ts pagesForRow).
  *   4. an account names its sports, at least one (the sports the page shows the player in), except a MaxPreps
  *      career page, which covers every sport and names none; a MAX Field Hockey page is a field hockey page,
- *      a PrepSoccer page a soccer page, a Prep Hoops page a basketball page and a Prep Dig page a volleyball page, each
- *      at the site's own player address
+ *      a PrepSoccer, TopDrawerSoccer or SoccerWire page a soccer page, a Prep Hoops page a basketball page and a Prep Dig
+ *      page a volleyball page, each at the site's own player address
  *   5. a URL is on the platform's own host (PROFILE_HOSTS), except a personal site's
  * That every id is a registry player's, `name` one of hers and a MaxPreps page one of her careers' is
  * tests/player-accounts.test.ts's to check: the registry is never bundled.
@@ -42,7 +42,15 @@
 import { z } from 'zod';
 
 import { COMMIT_SPORTS } from './commits-schema';
-import { PREPDIG_PLAYER_PAGE, PREPHOOPS_PLAYER_PAGE, PREPSOCCER_PLAYER_PAGE, PROFILE_HOSTS, PROFILE_PLATFORMS } from './rosters-schema';
+import {
+  PREPDIG_PLAYER_PAGE,
+  PREPHOOPS_PLAYER_PAGE,
+  PREPSOCCER_PLAYER_PAGE,
+  PROFILE_HOSTS,
+  PROFILE_PLATFORMS,
+  SOCCERWIRE_PLAYER_PAGE,
+  TOPDRAWERSOCCER_PLAYER_PAGE,
+} from './rosters-schema';
 import { calendarDateKey, httpsUrl, playerId } from '../schema-primitives';
 import { SPORT_IDS } from '../sports/current';
 
@@ -122,6 +130,22 @@ export const AccountSchema = z
   })
   .refine((a) => a.platform !== 'prepdig' || PREPDIG_PLAYER_PAGE.test(a.url), {
     message: 'a Prep Dig page is a player page: https://prepdig.com/player/<slug>/',
+    path: ['url'],
+  })
+  .refine((a) => a.platform !== 'topdrawersoccer' || (a.sports?.length === 1 && a.sports[0] === 'soccer'), {
+    message: 'a TopDrawerSoccer page is a soccer page',
+    path: ['sports'],
+  })
+  .refine((a) => a.platform !== 'topdrawersoccer' || TOPDRAWERSOCCER_PLAYER_PAGE.test(a.url), {
+    message: 'a TopDrawerSoccer page is a player page: https://www.topdrawersoccer.com/club-player-profile/<slug>/pid-<id>',
+    path: ['url'],
+  })
+  .refine((a) => a.platform !== 'soccerwire' || (a.sports?.length === 1 && a.sports[0] === 'soccer'), {
+    message: 'a SoccerWire page is a soccer page',
+    path: ['sports'],
+  })
+  .refine((a) => a.platform !== 'soccerwire' || SOCCERWIRE_PLAYER_PAGE.test(a.url), {
+    message: 'a SoccerWire page is a player page: https://www.soccerwire.com/player/<slug>/',
     path: ['url'],
   })
   .refine((a) => a.platform !== 'maxpreps' || maxPrepsCareerId(a.url) !== null, { message: 'a MaxPreps career page names its careerid', path: ['url'] })
