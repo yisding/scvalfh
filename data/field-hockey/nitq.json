@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T21:04:43.470Z",
+  "fetchedAt": "2026-12-19T21:37:03.462Z",
   "fields": [
     {
       "id": "field-1",
@@ -1157,7 +1157,10 @@
       "layout": null,
       "number": "P23",
       "poolId": "h20261210104552322bd80185d1d3046-c",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Windy City Frost",
@@ -1172,7 +1175,7 @@
       ],
       "start": "2026-12-19T16:00:00",
       "startUtc": "2026-12-19T21:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2271,7 +2274,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 9:03:32 PM",
+  "sourceVersion": "v6_12/19/2026 9:35:34 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2295,12 +2298,12 @@
       "name": "FDL U16 Aspen",
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
-        "ga": 0,
+        "ga": 1,
         "gd": 0,
-        "gf": 0,
+        "gf": 1,
         "l": 0,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u16-fdl-aspen"
@@ -2615,12 +2618,12 @@
       "name": "Windy City Frost",
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
-        "ga": 0,
+        "ga": 1,
         "gd": 0,
-        "gf": 0,
+        "gf": 1,
         "l": 0,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u16-windy-city-frost"
