@@ -3,6 +3,7 @@
 import Link from 'next/link';
 
 import { usePinnedTeam } from '../prefs/use-pinned-team';
+import { spaced } from '../ui/spaced';
 import TeamMonogram from '../ui/TeamMonogram';
 
 /**
@@ -30,10 +31,15 @@ export function MyTeamLine({ lines }: { lines: MyTeamLines }) {
   const [name, words] = line;
   return (
     <Link href={`/teams/${pinned}`} prefetch={false} className="sx-myline" data-my-team-line>
-      <TeamMonogram team={{ slug: pinned, name }} size={24} decorative />
-      <b>{name}</b>
-      <span className="sx-pin-note">Your team</span>
-      <span>{words}</span>
+      {/* The spaces are for the page's plain text (a reader view, a copied selection); the flex row draws none. */}
+      {spaced(
+        <>
+          <TeamMonogram team={{ slug: pinned, name }} size={24} decorative />
+          <b>{name}</b>
+          <span className="sx-pin-note">Your team</span>
+          <span>{words}</span>
+        </>,
+      )}
     </Link>
   );
 }

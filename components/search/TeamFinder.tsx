@@ -250,7 +250,7 @@ export function TeamResultLink({ entry }: { entry: TeamSearchEntry }) {
       className={`sx-tap no-underline ${RESULT_ROW}`}
     >
       <ResultLogo slug={entry.slug} />
-      <span className={RESULT_NAME}>{entry.shortName}</span>
+      <span className={RESULT_NAME}>{entry.shortName}</span>{' '}
       <span className={RESULT_DETAIL}>{resultDetail(entry)}</span>
     </Link>
   );
@@ -274,7 +274,8 @@ function GroupResults({ groups, kickerId }: { groups: readonly GroupSearchEntry[
               prefetch={false}
               className={`sx-tap no-underline ${RESULT_ROW}`}
             >
-              <span className={RESULT_NAME}>{group.label}</span>
+              {/* The space is for the page's plain text (a reader view, a copied selection); the flex row draws none. */}
+              <span className={RESULT_NAME}>{group.label}</span>{' '}
               <span className={RESULT_DETAIL}>{group.detail}</span>
             </Link>
           </li>

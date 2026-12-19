@@ -145,6 +145,7 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
                   alt=""
                 />
                 {teamNames?.[pinned]}
+                {/* For the page's plain text (a reader view, a copied selection): the row is flex, which draws no space. */}{' '}
                 <span className="sx-pin-words">Your team</span>
               </Link>
             ) : null}

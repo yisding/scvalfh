@@ -73,7 +73,7 @@ export function collectStandingsNotes(
       specific.push(
         <>
           <span aria-hidden="true">&dagger;</span>
-          <span className="sr-only">Flagged:</span> {row.team.name}:{' '}
+          <span className="sr-only"> Flagged:</span> {row.team.name}:{' '}
           {detail ?? 'our computation differs from MaxPreps.'} We show our own
           computation.{' '}
           {row.team.external.maxprepsTeamUrl ? (
