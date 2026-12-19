@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T15:02:26.262Z",
+  "fetchedAt": "2026-12-19T15:39:00.517Z",
   "fields": [
     {
       "id": "field-1",
@@ -389,7 +389,10 @@
       "layout": null,
       "number": "P1",
       "poolId": "h20261210104552322bd80185d1d3046-a",
-      "score": null,
+      "score": [
+        15,
+        0
+      ],
       "sides": [
         {
           "label": "Texas Pride Red",
@@ -404,7 +407,7 @@
       ],
       "start": "2026-12-19T10:00:00",
       "startUtc": "2026-12-19T15:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -415,7 +418,10 @@
       "layout": null,
       "number": "P2",
       "poolId": "h20261210104552322bd80185d1d3046-a",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "IFHCK Phoenix",
@@ -430,7 +436,7 @@
       ],
       "start": "2026-12-19T10:00:00",
       "startUtc": "2026-12-19T15:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2199,7 +2205,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 2:59:44 PM",
+  "sourceVersion": "v6_12/19/2026 3:29:33 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2303,10 +2309,10 @@
       "name": "FHL White",
       "poolId": "h20261210104552322bd80185d1d3046-a",
       "record": {
-        "ga": 6,
-        "gd": -6,
+        "ga": 21,
+        "gd": -21,
         "gf": 0,
-        "l": 2,
+        "l": 3,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2368,12 +2374,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-a",
       "record": {
         "ga": 1,
-        "gd": 3,
-        "gf": 4,
+        "gd": 5,
+        "gf": 6,
         "l": 1,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-ifhck-phoenix"
     },
@@ -2431,10 +2437,10 @@
       "name": "Pinnacle Indigo",
       "poolId": "h20261210104552322bd80185d1d3046-a",
       "record": {
-        "ga": 12,
-        "gd": -10,
+        "ga": 14,
+        "gd": -12,
         "gf": 2,
-        "l": 1,
+        "l": 2,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -2496,12 +2502,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-a",
       "record": {
         "ga": 0,
-        "gd": 13,
-        "gf": 13,
+        "gd": 28,
+        "gf": 28,
         "l": 0,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-texas-pride-red"
     },
