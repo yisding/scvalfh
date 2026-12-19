@@ -1374,7 +1374,11 @@ freshman games for 75 of the 133, in every league.
 the owner's screenshots of the school's athletics app (mitty.com publishes no roster page): girls soccer's freshman
 team and boys basketball's Freshman A and Freshman B. The same screenshots gave Mitty's girls soccer and boys
 basketball JV lists, in each sport's `jv-rosters-school-sites.json` (soccer's first; basketball's second, after
-Cupertino's scorebook list). A team manager the app lists is left out. A player on a list in two sports is two
+Cupertino's scorebook list). A team manager the app lists is left out. Cupertino's girls soccer JV list (2026-12-19)
+is the school page's name-and-year list, given by the owner because the page answers automated reads with a Cloudflare
+check: 10 players, all on MaxPreps' JV roster, whose rows take its grades. Its grade 11 for Brianna Sulocha
+corrected the school field hockey page's grade 9, at the owner's call; its grade 9 for Miraya Vardhan was corrected
+to 10, also at the owner's call, since SCVAL's 2025-26 JV all-league list names her a freshman. A player on a list in two sports is two
 registry records until a person joins them: a name is never joined across sports (`same-name-other-sport` in the
 registry's review list).
 

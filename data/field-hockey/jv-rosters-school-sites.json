@@ -6,7 +6,8 @@
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
-    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address, as Cupertino basketball’s does not: mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody. Transcribed as the app prints it (number, name, position and grade; 24 players, numbers 1 to 26 with 5 and 20 unused)."
+    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address, as Cupertino basketball’s does not: mitty.com publishes no roster page, and MaxPreps’ Mitty JV page lists nobody. Transcribed as the app prints it (number, name, position and grade; 24 players, numbers 1 to 26 with 5 and 20 unused).",
+    "Corrected by hand (2026-12-19): Brianna Sulocha is in grade 11, not the grade 9 Cupertino’s field hockey page printed (read 2026-11-06). The school’s girls soccer page lists her JV in grade 11, and the owner judged that grade the right one."
   ],
   "teams": [
     {
@@ -645,7 +646,7 @@
         },
         {
           "captain": false,
-          "grade": 9,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "name": "Brianna Sulocha",

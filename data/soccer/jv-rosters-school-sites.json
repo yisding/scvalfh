@@ -1,12 +1,13 @@
 {
   "builtBy": "Transcribed by hand from a school's own JV girls soccer list: one entry per school that publishes one for the build's season. Mitty's (2026-12-15) is the first.",
-  "capturedAt": "2026-12-15",
+  "capturedAt": "2026-12-19",
   "notes": [
     "A school’s own JV list, transcribed as the school printed it: name, number, grade, position and height where the page gives them, null where it does not. Nothing is guessed. A name printed all in lower case or all in capitals is re-cased the way MaxPreps roster rows are (lib/sources/person-name.ts recaseName).",
     "The team page shows the fuller of this list and MaxPreps’ JV roster (data/jv-rosters.json), each counted without the players on the varsity roster; the school’s own list on a tie (lib/jv/jv-rosters.ts).",
     "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
-    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player."
+    "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
+    "Cupertino’s list (2026-12-19) is the JV list on the school’s girls soccer page (chs.fuhsd.org), given by the owner as the page prints it: name and year (grade), no numbers or positions; the page answers automated reads with a Cloudflare check. Two grades disagreed with other sources. Miraya Vardhan is printed in grade 9, but SCVAL’s 2025-26 El Camino JV all-league list names her a freshman (data/soccer/official/scval-all-league-2025-26.json); corrected by hand to grade 10 at the owner’s call. Brianna Sulocha is listed in grade 11, kept as printed. The school’s field hockey page printed grade 9 for her (read 2026-11-06); the owner judged grade 11 right, and the field hockey list is corrected to match (data/field-hockey/jv-rosters-school-sites.json)."
   ],
   "teams": [
     {
@@ -202,6 +203,96 @@
       "season": "2026-27",
       "seasonEvidence": "Given by the owner on 2026-12-15 as screenshots of the “Womens Junior Varsity Soccer” roster in the Archbishop Mitty Athletics app, which mitty.com’s athletics pages name as where rosters are (no web page carries the list); Elizabeth Traverso and Harper Hyland are listed in grade 10, as on Mitty’s 2026-27 field hockey roster.",
       "slug": "mitty"
+    },
+    {
+      "checkedOn": "2026-12-19",
+      "pageUrl": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Yajaira Banuelos",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Joselyn Castro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Isabella Cortes",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Jaffen Gutierrez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Kimia Hajjarian",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "name": "Jazlyn Huang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Abigail Rodriguez Ramirez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Isabelle Sebastian",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "name": "Brianna Sulocha",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "name": "Miraya Vardhan",
+          "position": null
+        }
+      ],
+      "readUrl": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+      "season": "2026-27",
+      "seasonEvidence": "The page names no season; all 10 of its JV players are on MaxPreps’ 2026-27 Cupertino JV roster (28 players, none with a grade), read 2026-12-16.",
+      "slug": "cupertino"
     }
   ]
 }
