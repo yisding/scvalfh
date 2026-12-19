@@ -41700,6 +41700,230 @@
         }
       ],
       "basis": "Owner's decision, 2026-12-18: Washington's Yingting Yu (class of 2029) is the 'Daisy Yu' of Slainte 15-WHITE (2026 NCVA Girls Power League, the 2025-26 club season; 15s, the classes of 2028 and 2029 its age group admits). Her MaxPreps career page, which the owner cited (https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/yingting-daisy-yu/?careerid=kro79p01hoj55, career kro79p01hoj55, hers in the registry), and Washington's 2026-27 MaxPreps roster name her 'Yingting \"Daisy\" Yu', so Daisy is the name she goes by; the page names no club. pnpm compare-club-rosters:volleyball had matched the two under another form of the name, and the round of 2026-12-16 had left it out as another player (another first name). The club is in San Francisco, as her school is. No other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster on 2026-12-18 (#1). A league roster alone, which names no school: medium confidence. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p1e75bf18c9",
+      "name": "Cecile Novembre",
+      "club": "vision-volleyball-club",
+      "clubTeam": "Vision 17 Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248402/roster",
+          "kind": "league-roster",
+          "quote": "Vision 17 Gold (17s) | Novembre, Cecile",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27442904",
+          "kind": "hudl",
+          "quote": "18Gold, Vision Volleyball Club (2026 - Present); Womens Varsity Volleyball, Harbor High School (2025 - Present); 17 Gold 25-26, Vision Volleyball Club (2025); 15 David 23-24, Sand City Volleyball Club (2023); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepdig.com/player/cecile-novembre/",
+          "kind": "other",
+          "quote": "Cecile Novembre is a 6'1\" Outside Hitter in the 2027 class. Novembre attends Harbor in California. Novembre's Player Profile was created on July 16, 2024.",
+          "statedSchool": "Harbor",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Vision 17 Gold (17s; the class of 2027 its age group admits) lists 'Cecile Novembre', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile, Prep Dig player page) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pa99e6075dc, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p6c97aa8f59",
+      "name": "Dylan Schutz",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 18-Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254624/roster",
+          "kind": "league-roster",
+          "quote": "SAND 18-Gold (18s) | Schutz, Dylan",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27387224",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball, Harbor High School (2025 - Present); Monterey Girls 18 Gold, Sand City Volleyball Club (2025); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 18-Gold (18s; the classes of 2027 and 2028 its age group admits) lists 'Dylan Schutz', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pf41f857af5, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "pbaafa5d2ca",
+      "name": "Elise Dawson",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 17 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 17 Elite (17s) | Dawson, Elise",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27445844",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball, Harbor High School (2025 - Present); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 17 Elite (17s; the class of 2027 its age group admits) lists 'Elise Dawson', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027; they name no club, so the club rests on the league roster alone: medium confidence. Until this tie she was a club person (data/volleyball/club-people.json, p57040a9947, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p999fb46969",
+      "name": "Gianna Fanara",
+      "club": "vision-volleyball-club",
+      "clubTeam": "Vision 17 Blue",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248401/roster",
+          "kind": "league-roster",
+          "quote": "Vision 17 Blue (17s) | Fanara, Gianna",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27445403",
+          "kind": "hudl",
+          "quote": "17 Blue 25-26, Vision Volleyball Club (2025); Womens Varsity Volleyball, Harbor High School (2025 - Present); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Vision 17 Blue (17s; the class of 2027 its age group admits) lists 'Gianna Fanara', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, pfd6293aa13, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p5c68802bae",
+      "name": "Lia Lefrandt",
+      "club": "sand-city-volleyball-club",
+      "clubTeam": "SAND 16-Gold",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246349/roster",
+          "kind": "league-roster",
+          "quote": "SAND 16-Gold (16s) | Lefrandt, Lia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): SAND 16-Gold (16s; the classes of 2027 and 2028 its age group admits) lists 'Lia Lefrandt', the row's name; her class of 2028 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. No page of hers that names a club was read; a league roster alone, which names no school: medium confidence. Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "pa908d99556",
+      "name": "Maisie McAlister",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 17 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 17 Elite (17s) | McAlister, Maisie",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27387217",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball, Harbor High School (2025 - Present); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 17 Elite (17s; the class of 2027 its age group admits) lists 'Maisie McAlister', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027; they name no club, so the club rests on the league roster alone: medium confidence. Until this tie she was a club person (data/volleyball/club-people.json, p0ca4983efd, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "p7ae4229b10",
+      "name": "Opal Weaver",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 15 Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246367/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 15 Black (15s) | Weaver, Opal",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28539667",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball, Harbor High School (2025 - Present); Girls 15 Black, Mountain View Volleyball Club (2025); class of 2029",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): MVVC G 15 Black (15s; the classes of 2028 and 2029 its age group admits) lists 'Opal Weaver', the row's name; her class of 2029 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2029, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, p70870d59fa, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
+    },
+    {
+      "playerId": "pc1afdc58db",
+      "name": "Sydney Elliott",
+      "club": "main-beach-volleyball-club",
+      "clubTeam": "Main Beach 17 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster",
+          "kind": "league-roster",
+          "quote": "Main Beach 17 Elite (17s) | Elliott, Sydney",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://www.hudl.com/profile/26158029",
+          "kind": "hudl",
+          "quote": "Womens Varsity Volleyball, Harbor High School (2025 - Present); Main Beach 16 Elite, Main Beach Volleyball Club (2024); class of 2027",
+          "statedSchool": "Harbor High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-19 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json, read 2026-12-16), once Harbor's varsity list (the team's own Hudl roster, https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster, read twice 2026-12-19) named her: 2026 NCVA Girls Power League (the 2025-26 club season): Main Beach 17 Elite (17s; the class of 2027 its age group admits) lists 'Sydney Elliott', the row's name; her class of 2027 is one of them. No other tracked school has a player of the name and no other club's roster that season lists one. Her own pages (Hudl profile) name Harbor High School and the class of 2027, and name this club, so the pages together name the player, the club and her high school: high confidence. Until this tie she was a club person (data/volleyball/club-people.json, p25943589bd, from the 2026-12-14 club round), as Harbor's lists named nobody; that record is now this one's (her id a former id). Status current, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie)."
     }
   ],
   "notSame": [
