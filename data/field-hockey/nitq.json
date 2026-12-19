@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T16:04:40.291Z",
+  "fetchedAt": "2026-12-19T16:34:45.792Z",
   "fields": [
     {
       "id": "field-1",
@@ -543,7 +543,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        3,
+        5
+      ],
       "sides": [
         {
           "label": "Texas Pride Red",
@@ -564,7 +567,7 @@
       ],
       "start": "2026-12-19T11:00:00",
       "startUtc": "2026-12-19T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2211,7 +2214,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 4:03:14 PM",
+  "sourceVersion": "v6_12/19/2026 4:28:24 PM",
   "teams": [
     {
       "divisionKey": 1,
