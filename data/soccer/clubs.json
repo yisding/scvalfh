@@ -10547,7 +10547,7 @@
       "clubTeam": "MVLA ECNL G2010/11",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55477/40578",
@@ -10556,9 +10556,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/sadie-arya/",
+          "kind": "other",
+          "quote": "Youth club: Mountain View Los Altos SC (MVLA) Youth league: ECNL Girls Sadie Arya high school: Los Gatos graduation: 2030",
+          "statedSchool": "Los Gatos",
+          "statedClassYear": 2030,
+          "sourceDate": null
         }
       ],
-      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11) lists a player of this name with class year 2030, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25: every roster row of the name that gives a class year gives this one, a class in high school in 2026-27, and no linked page states another). No page names the school: the match rests on the name, the class year and the club's location (Los Altos). The name is on one tracked school's rosters, varsity or JV, and, at that class year, on one club's rosters in the three leagues. Medium. Read from the kept copy (data/soccer/club-rosters.json; the class year is in the data the team page loads) and again from the team page's own data in a fresh read of every team, 2026-11-25."
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11) lists a player of this name with class year 2030, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25: every roster row of the name that gives a class year gives this one, a class in high school in 2026-27, and no linked page states another). No page names the school: the match rests on the name, the class year and the club's location (Los Altos). The name is on one tracked school's rosters, varsity or JV, and, at that class year, on one club's rosters in the three leagues. Medium. Read from the kept copy (data/soccer/club-rosters.json; the class year is in the data the team page loads) and again from the team page's own data in a fresh read of every team, 2026-11-25. Since 2026-12-19 also SoccerWire's player page, which names Los Gatos as her high school, MVLA's ECNL as her club and the class of 2030: high. Read twice that day."
     },
     {
       "playerId": "p13e00c0cc5",
@@ -24248,6 +24256,179 @@
         }
       ],
       "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC CNL RL G2009/10 (no class year for her) lists 'Kathleen Deteso'; Kate is a short form of Kathleen, the team's birth years admit her class of 2029, three Aptos teammates are on the same team, and no other tracked school has a Deteso. Linked by best judgment (owner's decision, 2026-12-12). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p374b0f42b4",
+      "name": "Emmie Sevounts",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/emmie_sevounts",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls … Leigh High School, San Jose, CA (#15)",
+          "statedSchool": "Leigh High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, already linked, names Leigh High School and De Anza Force's 09G ECNL-RL (a roster the club keeps on SportsRecruits), class of 2027; De Anza Force's SportsRecruits player list has her under 09G ECNL-RL. One page names school and club: high. The page gives no season or date, so the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pbacdf60d8c",
+      "name": "Madelyn Riggs",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/maddey_riggs",
+          "kind": "sportsrecruits",
+          "quote": "I am in the graduating class of 2027 at Willow Glen High School in San Jose, CA. … I am now on the ECNL-RL 09G team at Force",
+          "statedSchool": "Willow Glen High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile (as Maddey Riggs; its bio gives Madelyn Riggs) names Willow Glen High School and says she is now on Force's ECNL-RL 09G team; its profile JSON gives De Anza Force SC-Girls' 09G ECNL-RL. High; current, as the page says 'now'. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pc9123f37fe",
+      "name": "Paige Truong",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U16 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27292386",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U16 GA / D / Class of 2029 / San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U16 GA (Almaden FC) | Paige Truong | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl roster lists her with the class of 2029. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pda3c21c9f3",
+      "name": "Gia Galante",
+      "club": "almaden-fc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22961705",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U13 GA / San Jose, CA (#8, 2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819096/afc-u13-ga/roster",
+          "kind": "other",
+          "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Ella on its 2024 and 2025 rosters with Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery (all tied to Almaden), so it is the club's carried-over GA list; her second Hudl profile shows the team. Not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json."
+    },
+    {
+      "playerId": "p529cb71f6e",
+      "name": "Ella Galante",
+      "club": "almaden-fc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819096/afc-u13-ga/roster",
+          "kind": "other",
+          "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Gia on its 2024 and 2025 rosters with four of Leland's seniors tied to Almaden; not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json."
+    },
+    {
+      "playerId": "pbe08f0ad2b",
+      "name": "Hailey Macek",
+      "club": "bay-area-surf",
+      "clubTeam": "ECNL RL - G2008/09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/78301/roster",
+          "kind": "other",
+          "quote": "ECNL RL - G2008/09 (Bay Area Surf) | Macek | Hailey … Hernandez Macek | Hailey",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Bay Area Surf's ECNL RL G2008/09 on GotSport Rankings (born 2008/2009, admitting her class of 2027; a list of everyone the team has carried, 52 players) lists 'Hailey Macek' and 'Hailey Hernandez Macek', with Willow Glen's Makenna Wenski and Giselle Mata, both tied to Bay Area Surf. The club is in San Jose; no other tracked school has the name. She is not on the team's 2026-27 ECNL RL roster (the kept copy), so the status is unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The GotSport team page is cited as 'other', as it is not in club-rosters.json."
+    },
+    {
+      "playerId": "p49b5f4af42",
+      "name": "Gigi Mercado",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U16 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U16 GA (Almaden FC), Season 2026-2027 | Giselle Mercado",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Giselle Mercado"
+        },
+        {
+          "url": "https://prepsoccer.com/player/giselle-mercado/",
+          "kind": "other",
+          "quote": "Giselle Mercado is a Goalkeeper in the 2029 class. Mercado attends in California and plays club soccer for Almaden FC. Mercado's Player Profile was created on November 10, 2025.",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-11-10"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28066183",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U16 GA / San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "MaxPreps' Gigi Mercado is Willow Glen's own roster's Giselle Mercado (rosters-enrichment.json, 2026-12-12), a sophomore goalkeeper. Almaden FC's AFC U16 GA on Hudl, season 2026-2027, lists Giselle Mercado; PrepSoccer's page (unclaimed) gives a goalkeeper of the class of 2029 at Almaden FC; her Hudl profiles show the club's teams in San Jose. The kept GotSport rosters (Almaden's GA 10/11, N1 G2010/11 Quicksilver Green) list the name too, never matched because the row says Gigi. No page names the school: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     }
   ],
   "notSame": [

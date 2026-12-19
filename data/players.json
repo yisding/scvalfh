@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 197,
     "nameOnly": 1118,
-    "observations": 34871,
+    "observations": 34876,
     "players": 17471,
     "review": 123,
     "stintConflicts": 235,
@@ -310924,6 +310924,16 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28066183"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961803"
             }
           ],
           "positions": [
@@ -770094,6 +770104,12 @@
               "jersey": "5",
               "name": "M. Riggs",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maddey_riggs"
             }
           ],
           "positions": [
@@ -824191,6 +824207,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27292386"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961834"
             }
           ],
           "positions": [],
@@ -893627,6 +893648,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23398301"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961705"
             }
           ],
           "positions": [],

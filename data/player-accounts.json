@@ -48230,6 +48230,43 @@
       ]
     },
     {
+      "playerId": "p49b5f4af42",
+      "name": "Gigi Mercado",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28066183",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile of Giselle Mercado (the name Willow Glen's own roster gives MaxPreps' Gigi Mercado, rosters-enrichment.json 2026-12-12), showing only Almaden FC teams: AFC U16 GA (#12, '2024 - Present') and AFC U13 GA (#12, GK), location San Jose, CA, no class year. Linked under the owner's rule of 2026-12-03: the team is one of Almaden FC, a club she is tied to (AFC U16 GA's 2026 Hudl roster and her PrepSoccer page, class of 2029, goalkeeper), the location is the school's own city, and no other tracked row has the name. Primary: the team of her age group. Read twice, 2026-12-19.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961803",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Giselle Mercado: 'Almaden FC - AFC U17 GA / GK / San Jose, CA', no class year. The same club, position and city as her primary page; Almaden's Hudl GA teams carry players across ages. Read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p49b62599d7",
       "name": "Max Svantesson",
       "accounts": [
@@ -117834,6 +117871,27 @@
       ]
     },
     {
+      "playerId": "pbacdf60d8c",
+      "name": "Madelyn Riggs",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maddey_riggs",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile under her short name, Maddey Riggs: its bio reads 'My name is Madelyn Riggs, I am in the graduating class of 2027 at Willow Glen High School in San Jose, CA' and its profile JSON names Willow Glen High School and De Anza Force's 09G ECNL-RL; class of 2027 agrees with the roster. Found 2026-12-19 through De Anza Force's SportsRecruits player list (the name probe missed the short name); read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "pbaf0525ba9",
       "name": "Henry Iwersen",
       "accounts": [
@@ -126465,7 +126523,23 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Alys Myers (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Alys Myers (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961834",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Paige Truong: 'Almaden FC - AFC U16 GA / San Jose, CA', #37 on AFC U16 GA ('2024 - Present'), the team and number of her linked page (27292386, class of 2029), no class year. Read twice, 2026-12-19."
         }
       ]
     },
@@ -137074,7 +137148,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+          "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961705",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Gia Galante: 'Almaden FC - AFC U13 GA / San Jose, CA', #8 ('2024 - Present'), no class year; the Hudl team's 2024 and 2025 rosters list her, her sister Ella and Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery, so it is Almaden's carried-over GA list, not an under-13 team. Read twice, 2026-12-19."
         }
       ]
     },
