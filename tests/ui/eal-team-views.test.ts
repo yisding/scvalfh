@@ -308,7 +308,7 @@ describe('the cross-check paragraph (components/game/GameSources.tsx GameElsewhe
     );
     expect(text, 'components/game/GameSources.tsx: no official schedule (D23)').not.toMatch(/\bofficial\b/i);
     expect(text, 'components/game/GameSources.tsx: the D24 exception').toContain(
-      `A level si.com score between two ${league.shortName} teams is never used: a varsity game there is decided on 1 v 1s, and si.com does not say who won them.`,
+      `A level si.com score between two ${league.shortName} teams is not used: a varsity game there is decided on 1 v 1s, and si.com does not say who won them.`,
     );
   });
 
@@ -339,7 +339,7 @@ describe('the cross-check paragraph (components/game/GameSources.tsx GameElsewhe
     expect(text, 'components/game/GameSources.tsx').toContain('When MaxPreps has no result for a league game,');
     expect(text, 'components/game/GameSources.tsx: no official schedule (D23)').not.toMatch(/\bofficial\b/i);
     expect(text, 'components/game/GameSources.tsx: the D24 exception').toContain(
-      `A level si.com score between two ${league.shortName} teams is never used`,
+      `A level si.com score between two ${league.shortName} teams is not used`,
     );
   });
 });

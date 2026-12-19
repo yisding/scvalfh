@@ -12,10 +12,8 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
       <SectionHeader kicker="How a score is shown" />
       <div className="sx-prose">
         <p>
-          One rule governs every score on this site: a game that has not been decided never shows
-          as <span className="sx-num">0&ndash;0</span>. A real final score of 0 prints as{' '}
-          <span className="sx-num">0</span>; a game with nothing reported yet says &ldquo;No score&rdquo;
-          and shows no figures. The two are never confused.
+          A game that has not been decided does not show as <span className="sx-num">0&ndash;0</span>:
+          it says &ldquo;No score&rdquo;. A real final score of 0 prints as <span className="sx-num">0</span>.
         </p>
         <ul className="list-disc">
           <li>A completed game says <b>Final</b> beside the score; an overtime win adds an OT tag.</li>
@@ -63,7 +61,7 @@ export function ConventionsSection({ shootoutSections }: { shootoutSections: rea
           <li>
             {`A forfeit counts in ${RECORD_NOUN_WORDS} but not in ${SCORE_UNITS} for/against/differential — marked with a dagger everywhere a total would otherwise be misleading.`}
           </li>
-          <li>A game with no score posted yet says <b>No score</b>, never a blank or a zero.</li>
+          <li>A game with no score posted yet says <b>No score</b>, not a blank or a zero.</li>
           <li>A postponed game says <b>Postponed</b>; a game with no start time yet says &ldquo;TBD&rdquo;.</li>
           <li>A non-league game is marked &ldquo;Non-league&rdquo;; it counts in a team&rsquo;s overall record and nowhere in the league standings.</li>
           <li>A score published from si.com carries a &dagger; and the words &ldquo;Score via si.com&rdquo; with the game.</li>

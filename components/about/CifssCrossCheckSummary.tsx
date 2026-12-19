@@ -48,11 +48,9 @@ export function CifssCrossCheckSummary({ cross }: CifssCrossCheckSummaryProps) {
   return (
     <div>
       <p className="m-0 max-w-prose text-body text-ink-2">
-        cifsshome.org is the CIF Southern Section&rsquo;s schedule-and-score site, and it carries the
-        other Sections&rsquo; games too. Schools enter their own schedules and scores there, so many
-        games are missing or unscored, and a missing game says nothing about MaxPreps. We read every
-        Section our teams play in, season to date, and compare its scores with MaxPreps&rsquo;; it never
-        changes a score, record or standing here. As of the {formatStamp(cifssFetchedAt)} run,{' '}
+        cifsshome.org is the CIF Southern Section&rsquo;s schedule-and-score site, where schools enter
+        their own scores, so many games are missing there. We compare its scores with MaxPreps&rsquo;
+        for a check only; it does not change a score, record or standing here. As of the {formatStamp(cifssFetchedAt)} run,{' '}
         {compared} game{compared === 1 ? '' : 's'} had a score on both sides: {agreements} agreed on
         both numbers exactly
         {conflicts.length > 0

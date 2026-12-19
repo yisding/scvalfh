@@ -188,7 +188,7 @@ export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo
     ],
     coachList: { label: 'USA Field Hockey’s list', url: `${USAFH_PAGE}/college-coaches` },
     scheduleNote:
-      'The schedule will be on TourneyMachine, where USA Field Hockey posted last year’s about three weeks before the event; it is not up yet.',
+      'The schedule is not on TourneyMachine yet; last year’s went up about three weeks before the event.',
     lastEdition: {
       label: '2026 Sunshine Showcase results',
       url: 'https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251229200950641bc9c6703bae040',

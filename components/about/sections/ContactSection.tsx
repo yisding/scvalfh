@@ -17,9 +17,7 @@ export function ContactSection({ noDocument }: { noDocument: AboutNoDocument }) 
           Spot a wrong score, a missing game, a misspelled name or a record that does not add up?
           Post it in the{' '}
           <ExternalLink href={DATA_CORRECTIONS_URL}>Data errors thread on our forum</ExternalLink>.
-          Say which page it is on, what it shows and what it should be, and, if you can, link where
-          you saw the right number. This is an independent hobby project with no staffed inbox, so
-          that thread is the place to send a correction.
+          Say which page it is on, what it shows and what it should be, and link your source if you can.
         </p>
         <p>
           Before posting, it is worth comparing against the primary source &mdash; every team,
@@ -28,14 +26,12 @@ export function ContactSection({ noDocument }: { noDocument: AboutNoDocument }) 
           {norcal.leagues.length > 0 && `, or, for ${norcal.who}, to ${norcal.guidelines}`}
           {socal.leagues.length > 0 &&
             `; for ${socal.who}, which publish no schedule or standings, they link ${socal.rulesDocuments}`}
-          . Most
-          scores here come from MaxPreps, so if MaxPreps has it wrong too, the school can correct it
-          there and the next update picks it up. If a number here disagrees with one of those
-          sources, check{' '}
+          . If MaxPreps has it wrong too, the school can correct it there and the next update picks it
+          up. Known disagreements between sources are in{' '}
           <a href="#cross-check">
             the cross-check log
-          </a>{' '}
-          first: a real disagreement between sources is published, not hidden.
+          </a>
+          .
         </p>
       </div>
     </section>

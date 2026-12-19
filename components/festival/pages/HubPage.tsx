@@ -201,27 +201,17 @@ export function HubPage({ event }: { event: FestivalEventId }) {
               venue’s, Eastern (ET), with Pacific (PT) beside each time slot. Games last {m.event.statedGameMinutes} minutes.
             </p>
             <p className="m-0">
-              The festival crowns no division champion. USA Field Hockey awards Pool Champion medals: to each pool’s
-              table winner, or, where two pools are paired for Saturday’s crossover finals (1st v 1st, 2nd v 2nd and so
-              on), to the winner of their 1st-place final. Six-team pools play only pool games, which give every team the
-              five games the festival guarantees.
+              There is no division champion. Pool Champion medals go to each pool’s table winner or, where two pools
+              play Saturday’s crossover finals, to the winner of their 1st-place final.
             </p>
             <p>
-              Pool tables are in TourneyMachine’s order. USA Field Hockey’s regulations give 3 points for a win, 1 for a
-              tie and 0 for a loss, and break a tie on points by matches won, then goal difference, then goals for, then
-              the head-to-head result, then a shoot-out (D.2); three or more teams level are ranked on the games among
-              them only (D.3). A final level at the end goes straight to a shoot-out (D.4); TourneyMachine does
-              not post shoot-outs, so such a game shows “Tied — shoot-out” here, with no winner. TourneyMachine lists teams
-              level on points, wins, goal difference and goals for alphabetically, and posts no head-to-head result or
-              shoot-out to separate them, so here they share a rank (“=1”), and the final their place feeds is
-              not settled until the event staff fill it in.
+              Pool tables are in TourneyMachine’s order: 3 points for a win, 1 for a tie, then matches won, goal
+              difference and goals for. Teams still level share a rank (“=1”). TourneyMachine does not post shoot-outs,
+              so a final decided by one shows “Tied — shoot-out”, with no winner.
             </p>
             <p>
-              While games are on, this page is checked for new scores six times an hour (every 10 minutes from about 10
-              minutes after each hour’s games end), and a new result appears here a few minutes after the check that
-              finds it.
-              Scores at the fields are often entered late. These results are unofficial: TourneyMachine and the event
-              staff are the ones to trust.
+              While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
+              results are unofficial.
             </p>
             </>
           ) : event === 'nitq' ? (
@@ -252,29 +242,23 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
       <p className="m-0">
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where USA Field Hockey posts them. This is one of USA Field Hockey’s regional{' '}
-        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink>, for U-16 and U-19 girls’
-        teams to qualify for the National Indoor Tournament in February (“Only the top 12 teams advance to the NIT”,
-        across all the qualifiers). U-16 plays on Saturday and U-19 on Sunday. Times are the venue’s, Eastern (ET), with
-        Pacific (PT) beside each time slot. Indoor games are two 12.5-minute halves.
+        <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U-16 and U-19 girls’
+        teams; the top 12 across all qualifiers go to the NIT in February. U-16 plays Saturday, U-19 Sunday. Times are
+        Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
       </p>
       <p className="m-0">
-        Each division plays pools, then crossovers: paired pools meet by place as TourneyMachine draws them (1st v 1st,
-        2nd v 3rd, 3rd v 2nd, 4th v 4th). A crossover level at the end goes straight to a shoot-out; TourneyMachine
-        does not post shoot-outs, so such a game shows “Tied — shoot-out” here, with no winner.
+        Each division plays pools, then crossovers between paired pools. TourneyMachine does not post shoot-outs, so a
+        crossover decided by one shows “Tied — shoot-out”, with no winner.
       </p>
       <p>
         Pool tables are in TourneyMachine’s order. USA Field Hockey’s{' '}
         {rulesUrl ? <ExternalLink href={rulesUrl}>indoor regulations</ExternalLink> : 'indoor regulations'} give 3 points
-        for a win, 1 for a tie and 0 for a loss, and break a tie on points by matches won, then goal difference, then
-        goals for, then the head-to-head result, then a shoot-out (D.b). TourneyMachine posts no head-to-head result or
-        shoot-out to separate teams level on the first four, so here they share a rank (“=1”), and the crossover their
-        place feeds is not settled until the event staff fill it in.
+        for a win and 1 for a tie, then rank by matches won, goal difference and goals for. Teams still level share a
+        rank (“=1”).
       </p>
       <p>
-        While games are on, this page is checked for new scores every 10 minutes, and a new result appears here a few
-        minutes after the check that finds it. TourneyMachine’s pages do not say when a game is under way, so a game
-        shows here only as to come or final. Scores at the courts are often entered late. These results are unofficial:
-        TourneyMachine and the event staff are the ones to trust.
+        While games are on, new scores are checked for every 10 minutes. A game shows only as to come or final. Scores
+        are often entered late, and these results are unofficial.
       </p>
     </>
   );
@@ -301,10 +285,9 @@ function ShootingStarAbout({
       <p className="m-0">
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where the tournament posts them; the event itself is on{' '}
-        <ExternalLink href={infoUrl}>Performance Sport Events’ site</ExternalLink>. Games are played at two sites, Glover
-        Park in Glen Allen and River City in Midlothian, so every game names its site: on the line under it in a schedule, beside the field elsewhere. Times are the
-        venue’s, Eastern (ET), with Pacific (PT) beside each time slot. Games last 55 minutes: two 25-minute halves
-        at 11v11, four 12-minute quarters at 7v7.
+        <ExternalLink href={infoUrl}>Performance Sport Events’ site</ExternalLink>. Games are at Glover Park in Glen
+        Allen and River City in Midlothian; each game names its site. Times are Eastern (ET), with Pacific (PT) beside
+        each.
       </p>
       <p className="m-0">
         {hasFinals
@@ -315,18 +298,13 @@ function ShootingStarAbout({
       </p>
       <p>
         Pool tables are in TourneyMachine’s order. The event’s{' '}
-        {rulesUrl ? <ExternalLink href={rulesUrl}>club packet</ExternalLink> : 'club packet'} gives 3 points for a win, 1
-        for a tie and 0 for a loss (a forfeit is a 0–3 loss), and breaks a tie on points by the head-to-head result,
-        then goal difference, in which a game counts for at most 8 goals, then goals allowed, then goal difference
-        against the next-ranked team, repeated team by team down the pool; teams still level are co-champions. TourneyMachine’s goal difference already has the
-        8-goal cap, so it can differ from goals for less goals against. Teams level on points, head-to-head, goal
-        difference and goals allowed share a rank here (“=1”).
+        {rulesUrl ? <ExternalLink href={rulesUrl}>club packet</ExternalLink> : 'club packet'} gives 3 points for a win and
+        1 for a tie, then ranks by head-to-head, goal difference (at most 8 goals a game) and goals allowed. Teams still
+        level share a rank (“=1”).
       </p>
       <p>
-        While games are on, this page is checked for new scores six times an hour (every 10 minutes from about 10
-        minutes after each hour’s games end), and a new result appears here a few minutes after the check that finds
-        it. Scores at the fields are often entered late. These results are unofficial: TourneyMachine and the event
-        staff are the ones to trust.
+        While games are on, new scores are checked for every 10 minutes. Scores are often entered late, and these
+        results are unofficial.
       </p>
     </>
   );

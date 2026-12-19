@@ -61,7 +61,7 @@ export const CCS_INDEPENDENTS_SOCCER: LeagueConfig = {
       leaguePlay: { first: '2026-11-23', last: '2027-02-17' },
       official: {
         mode: 'none',
-        note: 'No league gathers these two schools: the CCS’s placement puts neither in a girls soccer league, and neither is on its usual league’s girls soccer schedule (the PCAL’s for Oakwood, the PSAL’s for Luis Valdez). MaxPreps lists Oakwood in the PCAL’s Santa Lucia table, which the PCAL’s schedule does not bear out. The table counts every game between the two in the CCS’s league season, whether or not MaxPreps marks it as a league game, and orders them by this site’s 3-1-0 points.',
+        note: 'No league gathers these two schools: the CCS places neither in a girls soccer league, and neither is on its usual league’s schedule (MaxPreps’ listing of Oakwood in the PCAL’s Santa Lucia table is not borne out by the PCAL’s schedule). The table counts every game between the two in the CCS’s league season, ordered by 3-1-0 points.',
       },
       maxprepsTeamCount: 0,
       maxprepsMissing: ['luis-valdez', 'oakwood'],

@@ -126,9 +126,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
         <SectionHeader id="schedule" kicker="Schedule" />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
           <p className="m-0">
-            {e.scheduleNote} Once it is, this page will carry the schedule, pool tables and scores, with Follow for your
-            teams, as it does for the <Link href="/festival" prefetch={false} className="sx-action">National Hockey Festival</Link>{' '}
-            and <Link href="/shootingstar" prefetch={false} className="sx-action">Shooting Star Thanksgiving</Link>.
+            {e.scheduleNote} Once it is, this page will carry the schedule, pool tables and scores.
           </p>
           <p className="m-0">
             Played at the {e.venue} in {e.place}, and run by {e.organizer}; the event is on{' '}

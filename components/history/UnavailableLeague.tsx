@@ -75,13 +75,11 @@ export default function UnavailableLeague({
             .
           </p>
         ) : null}
-        {/* `break-words`: the checked list quotes whole URLs, which would otherwise widen a
-            320px page past the screen. */}
-        <p className="sx-note break-words">
+        <p className="sx-note">
           {/* A group of independents (DESIGN §24.10): its current table is this site's, under the group's name. */}
           {isIndependentLeague(leagueId) ? (
             <>
-              Checked {entry.checkedOn}: {entry.checked.join('; ')}. This season&rsquo;s table of the {league.name} is on{' '}
+              Checked {entry.checkedOn}. This season&rsquo;s table of the {league.name} is on{' '}
               <Link href={`/standings/${leagueId}`} prefetch={false} className="sx-link">
                 the {league.name} page
               </Link>{' '}
@@ -89,7 +87,7 @@ export default function UnavailableLeague({
             </>
           ) : (
             <>
-              Checked {entry.checkedOn}: {entry.checked.join('; ')}. Current-season {league.shortName} standings are on{' '}
+              Checked {entry.checkedOn}. Current-season {league.shortName} standings are on{' '}
               <Link href={`/standings/${leagueId}`} prefetch={false} className="sx-link">
                 the {league.shortName} standings page
               </Link>{' '}

@@ -57,7 +57,7 @@ function GeneratedRules({ league }: { league: LeagueConfig }) {
   const counts =
     rules.classification === 'membership'
       ? `A game counts when both teams are members of the same ${unit} (${league.alignmentSource}), whether or not MaxPreps marks it a league game${
-          rules.excludeContestTypes.length ? '; MaxPreps’ tournament and postseason games never count' : ''
+          rules.excludeContestTypes.length ? '; MaxPreps’ tournament and postseason games do not count' : ''
         }.${
           rules.postseasonFrom
             ? ` Games between two ${league.shortName} teams on or after ${shortDate(rules.postseasonFrom)} are ${postseasonNoun}.`
@@ -65,13 +65,13 @@ function GeneratedRules({ league }: { league: LeagueConfig }) {
         }`
       : rules.classification === 'contest-type'
       ? `A game counts when MaxPreps marks it a league game and both teams belong to the same ${unit}${
-          rules.excludeContestTypes.length ? '; MaxPreps’ tournament and postseason games never count' : ''
+          rules.excludeContestTypes.length ? '; MaxPreps’ tournament and postseason games do not count' : ''
         }.${
           rules.postseasonFrom
             ? ` Games between two ${league.shortName} teams on or after ${shortDate(rules.postseasonFrom)} are ${postseasonNoun}.`
             : ''
         }`
-      : `A game counts when it is on ${league.shortName}’s official schedule and both teams belong to the same ${unit}; tournament and postseason games never count.${
+      : `A game counts when it is on ${league.shortName}’s official schedule and both teams belong to the same ${unit}; tournament and postseason games do not count.${
           rules.postseasonFrom ? ` Games between two ${league.shortName} teams on or after ${shortDate(rules.postseasonFrom)} are tournament games.` : ''
         }`;
   return (
@@ -289,9 +289,8 @@ function QuotedRules({ league }: { league: LeagueConfig }) {
         <span className="text-ink-2">&mdash; Article IV</span>
       </blockquote>
       <p>
-        An overtime win counts as a full win, shown with an OT tag. Because league play never has a
-        shootout, you will not see a shootout result in {league.shortName} league play; if one is ever
-        reported, it is shown with an SO tag.
+        An overtime win counts as a full win, shown with an OT tag. League play has no shootout; if one
+        is reported, it is shown with an SO tag.
       </p>
 
       <h4 className={H4}>CCS qualification</h4>

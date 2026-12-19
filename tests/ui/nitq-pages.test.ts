@@ -119,10 +119,10 @@ describe('the hub', () => {
 
   it('says what the qualifier is, where its rules come from, and that it has no live state', () => {
     const text = stripTags(hub).replace(/\s+/g, ' ');
-    expect(text).toContain('Only the top 12 teams advance to the NIT');
-    expect(text).toContain('U-16 plays on Saturday and U-19 on Sunday');
+    expect(text).toContain('the top 12 across all qualifiers go to the NIT');
+    expect(text).toContain('U-16 plays Saturday, U-19 Sunday');
     expect(text).toContain('two 12.5-minute halves');
-    expect(text).toContain('straight to a shoot-out');
+    expect(text).toContain('Tied — shoot-out');
     expect(text).toContain('only as to come or final');
     expect(hub).toContain(`href="${EVENT.rulesUrl}"`);
     expect(hub).toContain(`href="${EVENT.infoUrl}"`);

@@ -215,15 +215,12 @@ export default function ClubResultsPage() {
         <SectionHeader id="how-made" kicker="How these results were gathered" />
         <div className="max-w-prose text-body text-ink-2">
           <p className="mt-0">
-            Each event’s results were read from where its organizer published them: TourneyMachine’s results pages for the
-            national events, and for the Northern California tournaments the tournament’s own site, a club’s page or the
-            organizer’s write-up. Each event’s page names its sources. Nothing is from social media, and nothing is
-            filled in: a table or score the source did not print is not here.
+            Each event’s results were read from where its organizer published them, and each event’s page names its
+            sources. A table or score the source did not print is not here.
           </p>
           <p className="mt-0">
-            A team is shown as a club’s only when a source ties it to the club. A team’s players are listed only where an
-            organizer, a club or a report published its roster, and only in divisions of high school age and older (U14
-            and up): a name and a shirt number, nothing else. No U12 or younger player is listed.
+            A team is shown as a club’s only when a source ties it to the club. Players are listed, by name and shirt
+            number only, where a roster was published, and only in U14 and older divisions.
           </p>
           <p className="mb-0">
             Spot a mistake, or know where a missing event’s results are?{' '}

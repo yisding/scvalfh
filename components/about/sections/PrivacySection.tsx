@@ -27,12 +27,10 @@ export function PrivacySection() {
             : HAS_CLUB_LEAGUE
               ? ', and the club teams you follow (opening “Your teams” removes any that no longer have a page here)'
               : ''}. None of it is ever sent anywhere
-          &mdash; there are no accounts, no analytics, no tracking cookies and no requests to other sites from any page. School
-          colors come from MaxPreps&rsquo; data, never an image copied from another site, and the
-          fonts ship with the site.
+          &mdash; there are no accounts, no analytics, no tracking cookies and no requests to other sites from any page.
         </p>
         <p>
-          {`Accessibility is a floor, not an aspiration: every ${RECORD_SLASH_WORDS} is a letter and a written word, never color alone; every score and result has a full sentence for screen readers; the site’s own text and background colors meet the WCAG AA contrast standard, and a change to them that would fall below it is caught before it is published. Team badges are the exception: they use school colors from MaxPreps, with the letters in whichever of black or white stands out more, and are not part of that check.`}
+          {`Every ${RECORD_SLASH_WORDS} is a letter and a written word, not color alone; every score and result has a full sentence for screen readers; the site’s text and background colors meet the WCAG AA contrast standard. Team badges, in school colors, are the exception.`}
         </p>
       </div>
     </section>

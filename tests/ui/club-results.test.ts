@@ -59,9 +59,9 @@ describe('the hub', () => {
     expect(hub).toContain('href="/clubs/sf-hawks#last-season"');
   });
 
-  it('says which players are listed, and that no U12 or younger player is', () => {
-    expect(stripTags(hub)).toContain('only in divisions of high school age and older');
-    expect(stripTags(hub)).toContain('No U12 or younger player is listed.');
+  it('says which players are listed, and that only U14 and older divisions are', () => {
+    expect(stripTags(hub)).toContain('by name and shirt number only');
+    expect(stripTags(hub)).toContain('only in U14 and older divisions.');
   });
 });
 
