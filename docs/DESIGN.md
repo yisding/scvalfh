@@ -7356,4 +7356,136 @@ edition stays in the /club-results archive (§44), where it was.
   the test holds every pool table to its games counted that way. USA Field Hockey's 2026 RCC pages list Regions 3 to 11
   only: there is no Region 1 or 2 event to capture.
 - **Not built here**: the rating itself, and the team identity it needs across events: a club's "U19 Red" at a
-  showcase need not be the team it sends to its RCC, and a club may rest its best players at an event.
+  showcase need not be the team it sends to its RCC, and a club may rest its best players at an event. §51 thinks
+  these through.
+
+## 51. A national club rating: the open questions, thought through (2026-12-19)
+
+Owner ask, 2026-12-19: "Think through all of the remaining things including the Rush Devils." Nothing here is built:
+this section is the design a rating would follow, each point checked against the data the repo holds (§44's archive
+and §50's regional championships) and USA Field Hockey's pages, so the build can start from decisions rather than
+questions. Numbers marked *(exploratory)* come from a throwaway least-squares model on the 12 months to 2026-11-30
+(594 to 801 games per age group, §50's regionals included, teams matched to clubs by name with the corrections in
+51.2); they size the effects and are not a ranking.
+
+### 51.1 What is rated
+
+- **Girls' outdoor 11v11 at U-14, U-16 and U-19**, the three divisions USA Field Hockey ranks. Left out: 7v7 and
+  co-ed divisions (the 2026 Festival scored its U-14 7v7 pool as its top 11v11 pool, §50's sources show why that is
+  wrong), indoor (the NIT and NITQ; USA Field Hockey keeps indoor rankings separate, "TBD"), and the Winter Escape's
+  single open division, except a game whose two teams both name their age ("Live Oak Field Hockey 16").
+- **Games, not placements.** Each game's score is read as goals for and against: a rating of each side's strength from
+  margins and opponents. Going to an event earns nothing; more games only make a rating surer. This is the fix for the
+  bias the December rankings showed: a points table pays clubs for attending.
+- **A club is its best team**, as USA Field Hockey counts a club ("only the points achieved by the highest scoring
+  team shall be counted"), not an average of its teams.
+
+### 51.2 Which club a team is
+
+Names are the largest source of error, and no source ties a TourneyMachine team to a club. The exploratory matcher,
+working on names, merged clubs that USA Field Hockey's own table (club and state) keeps apart:
+
+- **Aim FH** (Mo., Region 10) and **AIM Athletes** (Conn., Region 4);
+- **HTC FHC** (Conn., Region 4; the Festival's U-16 "HTC" is theirs in USA Field Hockey's table) and **HTC-CA** (Calif.):
+  `festival-clubs.json` already keeps them apart (`htc`, `htc-ca`) under the site's one HTC club page, and a rating
+  must too, as two clubs;
+- **Premier FHC** (Mass.), **Pine Tree Premier** (Maine) and **Bluegrass Premier** (Ky.);
+- **RUSH** and **Rush Devils** (51.3);
+- and leaves open ones it cannot settle: "Strikers" (Strikers Field Hockey, Mass., at Region 3; Souderton Strikers,
+  Pa.; a "Strikers U16" at Shooting Star), "Wolves" (Washington Wolves, Md.; NorCal Wolves, a NorCal Impact team),
+  "Knights" (Mid-Jersey Knights; Knights FHC, Calif.), "Saints", "Elite", Next Level PA and MD.
+
+So the rating needs **an identity file**, built as the site builds `festival-clubs.json`: each (event, team name) tied
+by hand to a club with its state and the page that shows it, a team no page ties left as its own entity, never merged
+on a guessed name (§44.1's rule). USA Field Hockey's ranking PDFs (club and state per age group) and its RCC results
+pages (§50) are the spine; a club's own site and the event's club list settle the rest.
+
+### 51.3 Joint squads: Rush Devils, and they are not alone
+
+**Rush Devils** is a joint squad of RUSH (San Diego) and the Ventura County Red Devils (VCRD) (DATA-SOURCES "Southern
+California gotchas": the SoCal Field Hockey Federation's NCC pages, USA Field Hockey's registration "Rush Devils,
+Encinitas"). It plays USA Field Hockey's championships only: Region 11 (8–0 across U-16 and U-19), the NCC (U-16 19th,
+U-19 20th), and one open-division team at the Winter Escape. Under their own names RUSH and VCRD play the Cal Cup.
+USA Field Hockey's December table ranks **Rush Devils as its own California club** (U-16 #26, U-19 #29) and VCRD
+separately (U-16 #103); RUSH is not in it.
+
+The choice decides where RUSH and VCRD stand *(exploratory, U-19)*: rated as its own entity, Rush Devils is #38, RUSH
+#105 and VCRD #71; credited to RUSH, RUSH is #42; credited to VCRD, VCRD is #39. Crediting either club moves it up 23 to
+63 places (U-16 and U-19) for players who are partly the other club's.
+
+**Proposed**: Rush Devils is its own rated entity and its own line in a club list, labelled as the joint squad of RUSH
+and VCRD, credited to neither. This is what USA Field Hockey does, and the site's own rule for players (a page naming
+only "Rush Devils" ties a player to neither club). RUSH and VCRD are rated on their own games. A weak link is allowed
+in the model only as a starting point: before its first game a joint squad starts at the stronger parent's rating; its
+results never move the parents'.
+
+**The same pattern elsewhere**: Alpha Hockey (Md.) and Empower FHA (Del.) enter Region 7 apart and USA Field Hockey
+ranks them apart, but play the showcases together as "Alpha/Empower" and "Alpha-Empower" (Shooting Star 2025 and
+2026, Sunshine 2026), and a "Breakaway Recruit - Empower" team played Shooting Star 2026. Neither club has Sunshine
+points in the December table. So the identity file has a third kind of entry beside "club" and "unknown": **joint
+squad, of clubs X and Y**, found by a slash, hyphen or "X" between two club names and confirmed on a page; HTC CA's
+Cal Cup teams ("Funky Monkeys", "Sushi Rolls", "Burritos") show the opposite case, one club under playful names.
+
+### 51.4 Which side a club sent
+
+WC Eagles U-19 won Region 5 (5–0, 38–0) and the NCC (6–0, 41–1); at Shooting Star 2026 "WC Eagles U19 1" went 0–5,
+0–27, and lost 9–0 to South Jersey Edge's *second* team, while "WC Eagles U19 2" went 3–1–1. A team's name says
+nothing about who played, and a number on it says nothing about which side is stronger.
+
+- **A team at an event is its own entity, tied to its club.** The club's RCC and NCC entry is its A side, one entity
+  across both (the events where a club enters one team per age group); every showcase team is a separate entity whose
+  rating starts at the club's and moves with its own games. *(Exploratory)*: WC Eagles' A side rates +7.0 goals a game
+  above an average team, "U19 1" at Shooting Star −1.2; the 8-goal gap stays with that team and the club is untouched.
+  Read as one team per club, the same games take WC Eagles from +5.9 to +3.8: they stay first, a less dominant club
+  would fall far.
+- **Flag, never delete**: a team-event far below its club's rating gets a note in the output ("a side well below the
+  club's usual", with the games); dropping games by hand invites arguments about which.
+- **Margins are capped at 5 goals**: 273 games in the repo's results (every division, indoor included) have one side scoring 10 or more; past 5 a margin
+  says little more about strength.
+- **A shoot-out is a draw**: 40 RCC games level at full time carry the shoot-out winner's mark (§50); the score, not
+  the mark, is the result.
+
+### 51.5 Seasons and age-ups
+
+USA Field Hockey's 2026-27 club-events age chart ("effective August 1, 2026 … only for the 2026-27 season (August 1,
+2026 - July 31, 2027)", events page, `Events_Age_Chart_2026-27.pdf`) makes each age group two school-year birth
+cohorts: U-19 born August 2008 to July 2010, U-16 August 2010 to July 2012, U-14 August 2012 to July 2014. So on
+August 1 half of every age group moves up and U-19's older half leaves: the U-19 side that won the NCC in June has lost
+half its players by Thanksgiving, by rule.
+
+- **A season is August 1 to July 31.** Within it, games count fully; a club's rating does not decay inside a season.
+- **A new season starts from a prior, not from last season's rating**: a club's new U-16 from half its old U-16 and
+  half its old U-14 (the cohorts that make it up), each pulled toward average; U-19 from old U-19 and U-16; U-14 from
+  old U-14 alone (U-12 is not rated), pulled harder. The prior's weight is a few games', so a club's own new results
+  take over after its first event.
+- **Until the first cross-region event of a season** (Thanksgiving's Festival and Shooting Star, played the same weekend
+  with no team at both, then Sunshine in January), a season's rating is mostly its prior: publish nothing new before
+  Sunshine.
+
+### 51.6 Coverage
+
+- **Rank only what games connect.** *(Exploratory, last 12 months, with §50's regionals)*: 12 to 14 clubs per age group
+  sit in the top 25 in at least 90% of resamplings and 22 to 28 more contend for the rest; 27 to 38 are sure of the top
+  50, with ranks 26 to 50 moving 22 to 35 places (the middle 80% of their resampled ranks). A top 25 with ranges is defensible; 26 to 50 is a tier, not an order.
+- **The West** reaches the rest through few games: at U-14, five (Sunshine); at U-16 and U-19 some 40 to 60 (NCC,
+  Festival, Sunshine, Shooting Star), most of them Rush Devils', SF Hawks' and HTC-CA's. A West club's place is less sure
+  than an East club's of the same rating, and the output should say so.
+- **Unanchored clubs**, seen only at showcases with no RCC or NCC side, are flagged: their best side may never have
+  played.
+- **Still missing**: the 2025 RCCs, summer and fall club events, and anything not on TourneyMachine; no forfeit is
+  marked on TourneyMachine's pages and none was seen in §50's, but a rating should drop any game an organizer later
+  marks as one.
+
+### 51.7 Checking it
+
+- **Predict before publishing**: fit on games before an event, predict its games (the NCC 2026 from everything before
+  June 22), and compare the hit rate and goal error with USA Field Hockey's points order on the same games. A rating
+  that does not beat the points table is not worth publishing.
+- **Ranges, not single places**, from resampling each event's games; ties within a range are stated as ties.
+
+### 51.8 Decisions for the owner
+
+1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page).
+2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs.
+3. Whether the identity file (51.2) is worth building by hand: it is most of the work, and the rating is only as good
+   as it.
