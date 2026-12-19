@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T22:34:40.644Z",
+  "fetchedAt": "2026-12-19T23:04:45.328Z",
   "fields": [
     {
       "id": "field-1",
@@ -1244,7 +1244,10 @@
       "layout": null,
       "number": "P4",
       "poolId": "h20261210104552322bd80185d1d3046-d",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "FHL Blue",
@@ -1259,7 +1262,7 @@
       ],
       "start": "2026-12-19T17:30:00",
       "startUtc": "2026-12-19T22:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2280,7 +2283,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 10:31:03 PM",
+  "sourceVersion": "v6_12/19/2026 11:00:51 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2353,12 +2356,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-d",
       "record": {
         "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "gd": 2,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-fhl-blue"
     },
@@ -2496,10 +2499,10 @@
       "name": "Pinnacle Cobalt",
       "poolId": "h20261210104552322bd80185d1d3046-d",
       "record": {
-        "ga": 8,
-        "gd": -8,
+        "ga": 10,
+        "gd": -10,
         "gf": 0,
-        "l": 1,
+        "l": 2,
         "pts": 0,
         "t": 0,
         "w": 0
