@@ -835,7 +835,9 @@ kept in the team's notes, as a listed player has no field for them, and its coac
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
-Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-18 St. Ignatius' girls
+Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-19 Harbor's girls
+volleyball by the same rule (owner's word that day; 15 players, classes of 2027 to 2029; eight of them, found on NCVA
+club rosters, now carry their club ties and the club-person records they had are theirs), and since 2026-12-18 St. Ignatius' girls
 soccer, from the team's own SportsRecruits page (owner's word that day: build a roster where 10 or more players are
 found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
 profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
