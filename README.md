@@ -3435,6 +3435,37 @@ Culbertson, Aria Slawinski and Kate Deteso, and made last season's grades this s
   (the cross country stories write Kenzie). A `sameAs` ties the new spelling to the record #382 filed as Kenzie,
   so she keeps its id.
 
+**2026-12-19 (owner's ask): Sequoia's roster from the coach's sheet.** Sequoia was the one team of the 25 rated highest
+by Elo with no roster: MaxPreps lists nobody, and the school's girls soccer page showed only tryout information when
+read on 2026-11-28. The head coach's Google Sheet ("Girls Soccer Schedule 2026-27"), which the owner says that page
+links, has a varsity tab of 19 players and a JV tab of 21, each with number and grade, headed for the 12/17/2026 game
+at Las Lomas; its freshman tab is empty.
+
+- **The lists.** The varsity tab is Sequoia's `otherRosters` listed (the list of record while MaxPreps lists nobody),
+  with `schoolRoster` found pointing at the sheet; the JV tab is its entry in `jv-rosters-school-sites.json`. The
+  column headed "Grad Year" holds grades (9 to 12) and is read as grade. Two numbers are kept as the sheet prints them,
+  at the owner's call: Charlotte Siegler's "0/21" and Hannah Orton's "1 (11)" (Hudl lists Orton as a goalkeeper, #1).
+  All 40 players are new to the registry.
+- **Club ties: 14** (`pnpm compare-club-rosters`; each roster read again live that day). Medium from the rosters:
+  Sienna Rutherford at Bay Area Surf (ECNL G2010/11), Hadley Ryan at Burlingame SC (ECNL RL G2008/09), Ailani
+  Maldonado at MVLA (ECNL RL G2009/10), Priya Ansnes at Palo Alto SC (ECNL RL G2008/09; the roster gives no class
+  year), Avery McNally at Stanford Strikers (ECNL RL G2009/10), Ada Werner at De Anza Force (four Force teams), and on
+  GotSport's birth-year rosters Gianna Jarolimek at Silicon Valley SA (GA 08/09), Emeline Stromberg at San Carlos
+  United (N1 G2009/10 Blue) and, from the JV, Presley Mineta at MVLA (N1 G2010/11 Madrid). High, where a page of hers
+  names the school and the club: Sienna Sommerfeld at JSC (NCSA: "I play for JSC soccer club"), Leah McDowell and
+  Kayla Halada at De Anza Force (SportsRecruits; Hudl and TopDrawerSoccer), Abigail Ma and Madeleine Briant at Palo
+  Alto SC (their SportsRecruits pages name Silicon Valley Soccer Academy, PASC's academy, whose ECNL RL team the
+  league lists under Palo Alto SC).
+- **Recruiting pages: 16 for 9 players.** Hudl: Jarolimek, McDowell, Ryan, Ma, Halada, Orton, Sommerfeld, Maldonado
+  and Briant, each on the school's Hudl team with a matching class year. SportsRecruits: McDowell, Ma and Briant (her
+  page that names the school primary, two more likely hers), and Ryan (no school; Burlingame SC, her tied club). NCSA:
+  Sommerfeld. Not linked: Avery McNally's namesake (class of 2021, Michigan), the Katherine Roberts and Aaliyah
+  Gonzalez soccer pages (other class years), Priya Ansnes' page (a name only), and volleyball and lacrosse pages of
+  the same names (Grace Popler, Audrey Riddell, Ainsley Gedikian, Emily Cowan, Lila Rowell).
+- **Commitments: none found.** No page lists one; TopDrawerSoccer's Sequoia roster lists only Halada and three
+  graduates (Ava Jarolimek, class of 2024, to UC Santa Barbara); web searches by school and by the seniors' names
+  found nothing.
+
 **2026-12-19 (owner's report): claimed pages the earlier rounds missed.** The owner reported that Olivia Peters
 (Mountain View) has a claimed MaxPreps career page and a claimed PrepSoccer page, and neither was linked; and asked
 for other players in the same position to be put right. **789 pages for 786 players in four sports** (770 claimed

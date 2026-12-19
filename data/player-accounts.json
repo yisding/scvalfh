@@ -9899,6 +9899,27 @@
       ]
     },
     {
+      "playerId": "p0e98b434c4",
+      "name": "Ailani Maldonado",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29101037",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2028”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        }
+      ]
+    },
+    {
       "playerId": "p0e9c43017c",
       "name": "Jasi Lemoge",
       "accounts": [
@@ -16452,6 +16473,27 @@
       ]
     },
     {
+      "playerId": "p17a0f01e84",
+      "name": "Hannah Orton",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27961293",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2029”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        }
+      ]
+    },
+    {
       "playerId": "p17aa91c54f",
       "name": "Avery Fregoso",
       "accounts": [
@@ -18185,6 +18227,42 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-16 pass over the schools’ girls’ flag football rosters on Hudl (README, “The 2026-12-16 round”) and read twice, 2026-12-16 (“teams: Hollister High School - Girls Flag Football (Football, 2025 - Present); graduationYear: 2028”)."
+        }
+      ]
+    },
+    {
+      "playerId": "p1a05887780",
+      "name": "Abigail Ma",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25053303",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2027”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/abigail_ma3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Sequoia High School, Redwood City, CA; class of 2027; 09 Girls ECNL-RL, Silicon Valley Soccer Academy”). abigail_ma2 is another Abigail Ma’s volleyball page (class of 2029), not linked."
         }
       ]
     },
@@ -20901,6 +20979,42 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p1df139df14",
+      "name": "Hadley Ryan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25053302",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2027”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/hadley_ryan",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: club near the school: Burlingame SC ‘(G08/07) Burlingame SC ECNL RL G08/07’, the club clubs.json ties her to (Burlingame SC ECNL RL G2008/09). No class year (G08/07 fits 2027)). Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Burlingame SC Girls; (G08/07) Burlingame SC ECNL RL G08/07”)."
         }
       ]
     },
@@ -23951,6 +24065,42 @@
           ],
           "classOf": 2030,
           "note": "Her Hudl profile names her club (14 White 25-26; Vision Volleyball Club); class of 2030. On Vision Volleyball Club's league roster (2025-26 Vision 14 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p21eb64a92c",
+      "name": "Leah McDowell",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25053299",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2028”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/leah_mcdowell",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Sequoia High School, Redwood City, CA; class of 2028; 09G ECNL, De Anza Force SC-Girls”)."
         }
       ]
     },
@@ -36100,6 +36250,73 @@
       ]
     },
     {
+      "playerId": "p338436caa2",
+      "name": "Madeleine Briant",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29101038",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2028”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/madeleine_briant2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names the row’s school; class of 2028 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Sequoia High School, Redwood City, CA; class of 2028; Silicon Valley Soccer Academy”). The first of her three SportsRecruits pages, the one that names the school.",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/madeleine_briant",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: same name, class of 2028 and hometown San Carlos as her page that names Sequoia, and the same club, Silicon Valley Soccer Academy, ECNL-RL). Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“San Carlos, CA; class of 2028; ECNL-RL, Silicon Valley Soccer Academy”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/madeleine_briant3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page: it names no team of the school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: same name and class of 2028 as her page that names Sequoia; club Palo Alto SC, the club clubs.json ties her to (Palo Alto SC ECNL RL G2008/09)). Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“class of 2028; Palo Alto SC”)."
+        }
+      ]
+    },
+    {
       "playerId": "p338a240e9b",
       "name": "Graysen Flores",
       "accounts": [
@@ -39791,6 +40008,42 @@
           ],
           "classOf": 2029,
           "note": "On Westmont High School Boys' JV Basketball (2026 - Present)'s own boys basketball team on Hudl (Westmont High School Boys' JV Basketball (2026 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3937069c1c",
+      "name": "Sienna Sommerfeld",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29101036",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2027”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/redwood-city/sequoia-high-school4/sienna-sommerfeld",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“Sienna Sommerfeld '27 Recruiting Profile”; “I am a Junior at Sequoia High School in Redwood City, CA”). Listed on NCSA’s Sequoia High School - Redwood City women’s soccer page."
         }
       ]
     },
@@ -124448,6 +124701,27 @@
       ]
     },
     {
+      "playerId": "pb765fc97ce",
+      "name": "Kayla Halada",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27194806",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row’s school; class of 2029 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2029”; also “Force (CA) ECNL G2010/11 / De Anza Force / Soccer / 2025”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
+        }
+      ]
+    },
+    {
       "playerId": "pb785c8e807",
       "name": "Riya Gudimalla",
       "accounts": [
@@ -170070,6 +170344,27 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, San Diego, CA; it gives a hometown in the school's own area. Found by the 2026-11-06 address probe and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pfcee02b7d0",
+      "name": "Gianna Jarolimek",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21883658",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl page: it names the row’s school; class of 2027 agrees with the roster. Found by the 2026-12-19 pass over Sequoia's new rows (README, “Sequoia’s roster from the coach’s sheet”) and read twice, 2026-12-19 (“teams: Sequoia High School - Girls Varsity Soccer; graduationYear: 2027”). Listed on the team’s Hudl roster (Girls Varsity Soccer, team 295116)."
         }
       ]
     },
