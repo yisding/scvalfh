@@ -48,9 +48,9 @@
           "id": "h20261210104552322bd80185d1d3046-e",
           "name": "Pool E",
           "teamIds": [
+            "h202612101047478696251d701e54b46",
             "h202612101047478691a108817215642",
             "h202612101047478693fa5e51a4f5746",
-            "h202612101047478696251d701e54b46",
             "h20261210104747869da0c52f557a346"
           ]
         },
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T17:34:45.750Z",
+  "fetchedAt": "2026-12-19T18:05:13.037Z",
   "fields": [
     {
       "id": "field-1",
@@ -715,7 +715,10 @@
       "layout": null,
       "number": "P10",
       "poolId": "h20261210104552322bd80185d1d3046-e",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Texas Pride White",
@@ -730,7 +733,7 @@
       ],
       "start": "2026-12-19T12:30:00",
       "startUtc": "2026-12-19T17:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2229,7 +2232,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 5:33:30 PM",
+  "sourceVersion": "v6_12/19/2026 6:02:26 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2349,10 +2352,10 @@
       "name": "Gateway Stars U16",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
+        "ga": 2,
+        "gd": -1,
+        "gf": 1,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2541,13 +2544,13 @@
       "name": "Texas Pride White",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 1,
+        "gd": 1,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-texas-pride-white"
     },
