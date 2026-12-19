@@ -44,7 +44,7 @@
  */
 
 import { NAME_ALIASES, type NameAlias } from './name-aliases';
-import { givenForms } from './nicknames';
+import { sameGivenForm } from './nicknames';
 import {
   FIELD_STAT_KEYS,
   GOALIE_STAT_KEYS,
@@ -273,8 +273,7 @@ type PartMatch = 'exact' | 'nickname' | 'near' | 'partial' | null;
 
 function firstMatch(written: string, roster: string): PartMatch {
   if (written === roster) return 'exact';
-  const forms = givenForms(written);
-  if (forms.has(roster) || [...givenForms(roster)].some((f) => forms.has(f))) return 'nickname';
+  if (sameGivenForm(written, roster)) return 'nickname';
   return near(written, roster) ? 'near' : null;
 }
 

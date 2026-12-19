@@ -3379,7 +3379,9 @@ had no club tie, now 70. Every page and source kept was read twice on 2026-12-19
     78301, MVLA 74818 and Palo Alto SC 65077), or keeps without the player (MVLA 74841, which added Stanford after the
     copy of 2026-11-26; Almaden's AFC U16 GA, whose 2026 roster has dropped Truong, on its 2024 and 2025 ones), are
     cited as `other`, so the club-team check does not read them. Kathleen is now a full form of Kate and Giselle of
-    Gigi (`lib/players/nicknames.ts`), for Kate Deteso's and Gigi Mercado's roster names.
+    Gigi (`lib/players/nicknames.ts`), for Kate Deteso's and Gigi Mercado's roster names; and, so that the new forms
+    do not make Kathleen match Katherine or Giselle match Gabriella, two full names no longer match only because they
+    share a short form (`sameGivenForm`, read by `name-parts.ts` and `note-stats.ts`; CodeRabbit's finding on #382).
 - **Not linked, for the owner.** Saint Francis' "Cho Morales" (#18, F, grade 9): a Hudl page of Anjali Morales on
   the same team, number, position and class, but the page gives another first name. MaxPreps marks six rows' career
   pages claimed on the roster (Adelyn Reierson, Taylor Kim, Sydney Zaelit, Gigi Mercado, Marley Lipps, Kylie Hannah)

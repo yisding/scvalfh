@@ -24306,8 +24306,8 @@
       "name": "Madelyn Riggs",
       "club": "de-anza-force",
       "clubTeam": "09G ECNL-RL",
-      "status": "current",
-      "asOf": "2026-27",
+      "status": "unknown",
+      "asOf": null,
       "confidence": "high",
       "sources": [
         {
@@ -24319,7 +24319,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Her own SportsRecruits soccer profile (as Maddey Riggs; its bio gives Madelyn Riggs) names Willow Glen High School and says she is now on Force's ECNL-RL 09G team; its profile JSON gives De Anza Force SC-Girls' 09G ECNL-RL. High; current, as the page says 'now'. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+      "basis": "Her own SportsRecruits soccer profile (as Maddey Riggs; its bio gives Madelyn Riggs) names Willow Glen High School and says she is now on Force's ECNL-RL 09G team; its profile JSON gives De Anza Force SC-Girls' 09G ECNL-RL. High. The page is undated, so its 'now' may be when she wrote it: the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     },
     {
       "playerId": "pc9123f37fe",
@@ -24327,7 +24327,7 @@
       "club": "almaden-fc",
       "clubTeam": "AFC U16 GA",
       "status": "unknown",
-      "asOf": null,
+      "asOf": "2024-2025",
       "confidence": "medium",
       "sources": [
         {
@@ -24344,10 +24344,10 @@
           "quote": "AFC U16 GA (Almaden FC), seasons 2024 and 2025 | Paige Truong | Class of 2029",
           "statedSchool": null,
           "statedClassYear": 2029,
-          "sourceDate": null
+          "sourceDate": "2024 and 2025 seasons (Hudl)"
         }
       ],
-      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl rosters of 2024 and 2025 list her with the class of 2029, its 2026 roster (the kept copy in club-rosters.json) does not, so the status is unknown and the roster is cited as 'other'. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl rosters of 2024 and 2025 list her with the class of 2029, its 2026 roster (the kept copy in club-rosters.json) does not, so the status is unknown and the roster is cited as 'other'. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. asOf gives the Hudl roster years that list her (2024-2025)."
     },
     {
       "playerId": "pda3c21c9f3",
@@ -24355,7 +24355,7 @@
       "club": "almaden-fc",
       "clubTeam": null,
       "status": "unknown",
-      "asOf": null,
+      "asOf": "2024-2025",
       "confidence": "medium",
       "sources": [
         {
@@ -24372,10 +24372,10 @@
           "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": null
+          "sourceDate": "2024 and 2025 seasons (Hudl)"
         }
       ],
-      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Ella on its 2024 and 2025 rosters with Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery (all tied to Almaden), so it is the club's carried-over GA list; her second Hudl profile shows the team. Not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json."
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Ella on its 2024 and 2025 rosters with Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery (all tied to Almaden), so it is the club's carried-over GA list; her second Hudl profile shows the team. Not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json. asOf gives the Hudl roster years that list her (2024-2025)."
     },
     {
       "playerId": "p529cb71f6e",
@@ -24383,7 +24383,7 @@
       "club": "almaden-fc",
       "clubTeam": null,
       "status": "unknown",
-      "asOf": null,
+      "asOf": "2024-2025",
       "confidence": "medium",
       "sources": [
         {
@@ -24392,10 +24392,10 @@
           "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": null
+          "sourceDate": "2024 and 2025 seasons (Hudl)"
         }
       ],
-      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Gia on its 2024 and 2025 rosters with four of Leland's seniors tied to Almaden; not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json."
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Gia on its 2024 and 2025 rosters with four of Leland's seniors tied to Almaden; not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json. asOf gives the Hudl roster years that list her (2024-2025)."
     },
     {
       "playerId": "pbe08f0ad2b",
@@ -24469,7 +24469,7 @@
           "quote": "N1 G2010/11 Madrid (CA) | MVLA | Stanford | Dahlia",
           "statedSchool": null,
           "statedClassYear": null,
-          "sourceDate": "2026-27"
+          "sourceDate": null
         }
       ],
       "basis": "MVLA's N1 G2010/11 Madrid on GotSport Rankings (born 2010/2011, admitting her class of 2029) lists her; added since the kept copy of 2026-11-26, which had one row, so the page is cited as 'other'. She is also on MVLA's N1 G2008/09 Gunners Green (GotSport 74821), with Mountain View's Ayla Millan. The club is in Mountain View; no other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."

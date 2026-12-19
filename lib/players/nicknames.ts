@@ -59,3 +59,19 @@ export function givenForms(name: string): Set<string> {
   }
   return out;
 }
+
+/**
+ * Whether two given names are forms of one name: the same; one a short form, spelling or full form of the other; or
+ * two short forms of one full name ("Maddie" and "Madi"). Two different full names are not matched only because
+ * they share a short form: Kathleen and Katherine are both "Kate", Giselle and Gabriella both "Gigi", and are not
+ * one name.
+ */
+export function sameGivenForm(a: string, b: string): boolean {
+  if (a === b) return true;
+  const mine = givenForms(a);
+  if (mine.has(b)) return true;
+  const theirs = givenForms(b);
+  if (theirs.has(a)) return true;
+  const short = (n: string) => n in NICKNAMES || n in SPELLINGS;
+  return (short(a) || short(b)) && [...mine].some((f) => theirs.has(f));
+}

@@ -37,7 +37,7 @@
 
 import { nameKey } from './name-compare';
 import { sourceFamily } from './official-name';
-import { givenForms, NICKNAMES } from './nicknames';
+import { NICKNAMES, sameGivenForm } from './nicknames';
 
 export interface NameParts {
   first: string;
@@ -107,10 +107,9 @@ function lastCount(words: readonly string[], lastNames: ReadonlyMap<string, numb
   return n;
 }
 
-/** Whether two given names (name keys) are forms of one name: the same, or a short form or spelling of the other or of a name the other is a form of. */
+/** Whether two given names (name keys) are forms of one name (`sameGivenForm`). */
 function formOf(a: string, b: string): boolean {
-  const mine = givenForms(b);
-  return [...givenForms(a)].some((f) => mine.has(f));
+  return sameGivenForm(a, b);
 }
 
 /** What a nickname spelling adds to the given names `given` beside the last name `last`, or null: rule 4. */

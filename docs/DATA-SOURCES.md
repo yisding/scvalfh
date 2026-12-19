@@ -4366,19 +4366,19 @@ assembler per sport built the files from them with a second read, and they are k
   *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
 - **The 15 teams rated highest by Elo, girls soccer, 2026-12-19** (README, "2026-12-19 (owner's ask): the 15 teams
   rated highest by Elo"). Every page and source kept was read twice that day. *SportsRecruits*: each athlete's
-  profile JSON (`api.sportsrecruits.com/api/v2/resources/athletes/<data-user-id>?query[include][@fragments][]=
-  athlete-profile:basics`, with `Accept: application/json`, under `curl -g`; the id is the profile page's
-  `data-user-id`), for school, club team, class year, hometown and commitment; club team pages
+  profile JSON, with `Accept: application/json`, under `curl -g`, the id being the profile page's `data-user-id`:
+  `api.sportsrecruits.com/api/v2/resources/athletes/<data-user-id>?query[include][@fragments][]=athlete-profile:basics`
+  (school, club team, class year, hometown and commitment); club team pages
   (`sportsrecruits.com/organization/<club>/<team>`: De Anza Force's and Burlingame SC's girls teams); an address probe
   of the rows' names and short forms. *Hudl* (`hudl.com/api/public/graphql/query`): the school teams' rosters
   (`school(internalSchoolId)`, `teamHeader`, `roster(input: {teamId, seasonId})`), `fanSearch` for athletes and for
   clubs and organizations (`types: [CLUB, ORGANIZATION]`), the Almaden FC, Monterey-area and 1974 Newark FC club teams'
   rosters, and each profile's description line and overview. Profiles of Stella Woo, Synanska, O'Reilly, Roland,
   Kaludzinski, Ella Klein, Ella Toscani, Amaya Sole, Milks, Scarlett King, Portolan, Claire Higgins, Hollis Wright,
-  Anya Swamy and a second Sakura Kapla answer 404 (private). *GotSport*: `system.gotsport.com/api/v1/team_ranking_data
-  ?search[...]` for club and team names (461 teams from 74 club and city terms, among them the Monterey, Salinas and
-  Santa Cruz area, and 1974 Newark FC's 15 girls teams) and `/api/v1/teams/<id>/members?role=player&public=true` for
-  their players, with the rendered `rankings.gotsport.com/teams/<id>/roster` once. *Athlete One*: Santa Cruz United's
+  Anya Swamy and a second Sakura Kapla answer 404 (private). *GotSport*:
+  `system.gotsport.com/api/v1/team_ranking_data?search[...]` for club and team names (461 teams from 74 club and city
+  terms, among them the Monterey, Salinas and Santa Cruz area, and 1974 Newark FC's 15 girls teams) and
+  `/api/v1/teams/<id>/members?role=player&public=true` for their players, with the rendered `rankings.gotsport.com/teams/<id>/roster` once. *Athlete One*: Santa Cruz United's
   CNL RL G2009/10 (`app.athleteone.com/public/event/4307/...`). *MaxPreps*: Aptos' 2025-26 varsity roster and the
   career pages of every row still missing a page or club (no new claim; no club field filled). *News*: the Santa Cruz
   Sentinel's game stories and roundups of Dec. 2026 (Aptos' lineups, Hartnett's and Stateler's commitments), the
