@@ -1,0 +1,122 @@
+/**
+ * The events a national club rating reads (DESIGN §52), listed by hand: an event counts only once it is named here,
+ * with each division it rates and that division's age group. Nothing is read by a division's name alone.
+ *
+ * - `archive`: an edition of the /club-results archive (data/field-hockey/past-results/<id>.json).
+ * - `ranking`: an edition kept for the rating only (data/field-hockey/ranking-results/<id>.json, §50).
+ * - `live`: a file the festival pipeline refreshes (data/field-hockey/festival.json, shootingstar.json). The file is
+ *   replaced by next year's event, so the entry names the tournament it must hold; once the event is archived the
+ *   entry moves to `archive`.
+ *
+ * `championship` events (the Regional and National Club Championships) take one team per club and age group, its A
+ * side; at a `showcase` a club may bring several teams and need not bring its best (§51.4).
+ *
+ * Left out on purpose: the Winter Escape's open division (its teams mostly name no age), indoor events, 7v7 and co-ed
+ * divisions, adult divisions, and Cal Cup 2025 (May 2025: a season with no other event here to tie it to).
+ */
+
+export const RATING_AGES = ['u14', 'u16', 'u19'] as const;
+export type RatingAge = (typeof RATING_AGES)[number];
+
+export type RatedEventRole = 'championship' | 'showcase';
+
+export interface RatedEvent {
+  /** The edition id (archive, ranking) or this list's own id for a live file. */
+  id: string;
+  source: 'archive' | 'ranking' | 'live';
+  role: RatedEventRole;
+  /** A live file's name under data/field-hockey/, and the TourneyMachine tournament it must hold. */
+  live?: { file: string; tournamentId: string };
+  /** Division name, exactly as the file prints it → age group. Every other division is skipped. */
+  divisions: Readonly<Record<string, RatingAge>>;
+}
+
+const RCC_DIVISIONS: Readonly<Record<RatingAge, string>> = { u14: 'U-14 Girls', u16: 'U-16 Girls', u19: 'U-19 Girls' };
+
+/** A regional championship file's divisions, from its id: 'rcc-region-7-u14-u19-2026' holds U-14 and U-19, 'rcc-region-9-2026' all three. */
+export function rccDivisions(id: string): Record<string, RatingAge> {
+  const named = RATING_AGES.filter((age) => id.includes(`-${age}-`));
+  const ages = named.length > 0 ? named : RATING_AGES;
+  return Object.fromEntries(ages.map((age) => [RCC_DIVISIONS[age], age]));
+}
+
+/** Regions 3 to 10's 2026 championships, one entry per file of data/field-hockey/ranking-results/ (§50). */
+const RCC_2026_IDS = [
+  'rcc-region-3-u14-2026',
+  'rcc-region-3-u16-2026',
+  'rcc-region-3-u19-2026',
+  'rcc-region-4-u14-2026',
+  'rcc-region-4-u16-2026',
+  'rcc-region-4-u19-2026',
+  'rcc-region-5-u14-2026',
+  'rcc-region-5-u16-2026',
+  'rcc-region-5-u19-2026',
+  'rcc-region-6-u14-2026',
+  'rcc-region-6-u16-2026',
+  'rcc-region-6-u19-2026',
+  'rcc-region-7-u14-u19-2026',
+  'rcc-region-7-u16-2026',
+  'rcc-region-8n-u14-2026',
+  'rcc-region-8n-u16-2026',
+  'rcc-region-8n-u19-2026',
+  'rcc-region-8s-u14-u19-2026',
+  'rcc-region-8s-u16-2026',
+  'rcc-region-9-2026',
+  'rcc-region-10-2026',
+] as const;
+
+export const RATED_EVENTS: readonly RatedEvent[] = [
+  // 2025-26
+  {
+    id: 'shootingstar-2025',
+    source: 'archive',
+    role: 'showcase',
+    divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' },
+  },
+  {
+    id: 'national-hockey-festival-2025',
+    source: 'archive',
+    role: 'showcase',
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19' },
+  },
+  {
+    id: 'sunshine-showcase-2026',
+    source: 'archive',
+    role: 'showcase',
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' },
+  },
+  { id: 'rcc-region-11-2026', source: 'archive', role: 'championship', divisions: { 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' } },
+  ...RCC_2026_IDS.map((id): RatedEvent => ({ id, source: 'ranking', role: 'championship', divisions: rccDivisions(id) })),
+  { id: 'cal-cup-2026', source: 'archive', role: 'showcase', divisions: { 'U16 Girls': 'u16', 'U19 Womens': 'u19' } },
+  { id: 'ncc-2026', source: 'archive', role: 'championship', divisions: { 'U14 Girls': 'u14', 'U16 Girls': 'u16', 'U19 Girls': 'u19' } },
+  // 2026-27
+  {
+    id: 'national-hockey-festival-2026',
+    source: 'live',
+    role: 'showcase',
+    live: { file: 'festival.json', tournamentId: 'h20260601141424398b290c0851f3e4c' },
+    divisions: { 'U-14 Girls 11v11': 'u14', 'U-16 Girls 11v11': 'u16', 'U-19 Girls 11v11': 'u19' },
+  },
+  {
+    id: 'shootingstar-2026',
+    source: 'live',
+    role: 'showcase',
+    live: { file: 'shootingstar.json', tournamentId: 'h20261020204131274ce70eb3d24cd40' },
+    divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' },
+  },
+];
+
+/**
+ * The season a day falls in: August 1 to July 31 (USA Field Hockey's age chart, §51.5). '2026-11-27' → '2026-27'.
+ */
+export function seasonOf(date: string): string {
+  const year = Number(date.slice(0, 4));
+  const start = Number(date.slice(5, 7)) >= 8 ? year : year - 1;
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+}
+
+/** The season before: '2026-27' → '2025-26'. */
+export function previousSeason(season: string): string {
+  const start = Number(season.slice(0, 4)) - 1;
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+}

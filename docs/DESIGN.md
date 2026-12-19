@@ -7485,7 +7485,148 @@ half its players by Thanksgiving, by rule.
 
 ### 51.8 Decisions for the owner
 
-1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page).
-2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs.
+1. Whether a rating is shown on the site at all, and where (§50 keeps the regionals out of every page). *Open: §52
+   builds the rating and its file, no page.*
+2. Rush Devils and other joint squads as their own lines (proposed, 51.3), or shared with the parent clubs. *Decided
+   2026-12-19 (§52.2): a joint squad whose clubs play together a lot is ranked as one line, its clubs' own teams
+   counted as its sides.*
 3. Whether the identity file (51.2) is worth building by hand: it is most of the work, and the rating is only as good
-   as it.
+   as it. *Built, §52.1.*
+
+## 52. The national club rating, built (2026-12-19)
+
+Owner asks, 2026-12-19: "Let's build the club identity file and the rating code. Let's rate clubs on a per age group
+basis. I think top 10 plus rank ranges makes sense for now." And on joint squads: "Can you see how often they play
+together? If it's a lot we can rank the joint team instead of the individual teams." This builds §51's design as
+scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
+the Sunshine Showcase (52.6).
+
+- `data/field-hockey/club-rating/clubs.json`: the club identity file (52.1), contract `lib/club-rating/schema.ts`.
+- `scripts/lib/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
+  club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
+- `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
+  group's top 10 with rank ranges, the clubs whose range reaches into the top 10, and the sides behind each club.
+- `tests/club-rating-model.test.ts` (the rules, on made-up games) and `tests/club-rating-file.test.ts` (the identity
+  file against every rated game, the checks, and this season's file against a rebuild).
+
+### 52.1 The identity file
+
+171 clubs, each with lower-case `match` prefixes tried as `festival-clubs.json`'s are (§35: the longest prefix a team
+name starts with, at a word boundary, after a leading age token, so 'U 16 Saints Hockey Rocks' is tried as 'saints
+hockey rocks'), and its name and state as USA Field Hockey's December 2026 rankings print them (`usafh`, the three PDFs
+in `sources`; DATA-SOURCES §1.16f). 131 clubs are in those rankings; 40 are not, and their state is null but for RUSH
+(San Diego County, DATA-SOURCES "Southern California gotchas") and Alpha/Empower (Alpha Hockey's Maryland). `teams` holds 15
+names a prefix cannot settle: 3 Next Level teams tied to the Pennsylvania club, and 12 left out, each with why.
+
+The rankings PDFs list, per club and age group, where it scored ("R3 5th", "U14F1 1" for Sunshine's U-14 flight 1,
+"U16O 1" for Festival pool O), and that settles most of §51.2's open names:
+
+- a bare **"Premier"** at Region 3 is Premier FHC (Mass.), a bare **"Pine Tree"** Pine Tree Premier (Maine), a bare
+  **"Wolves"** at Region 7 Washington Wolves (Md.), a bare **"HTC"** at Region 4 and the 2026 Festival HTC FHC (Conn.),
+  **"Seacoast"** at Region 3 Seacoast United (N.H.): the rankings give those clubs the places those names took;
+- **"Bluegrass Elite"** and **"Bluegrass Sky"** are Bluegrass Premier's (Region 9 U-19 5th; Festival 2026 U-19), and
+  **"Saints Hockey Rocks"** Saints FHC's (Region 8N U-19 4th; Sunshine flight wins);
+- **"Strikers"** at Region 3 and Sunshine 2026 is Strikers Field Hockey (Mass.); the two Shooting Star "Strikers"
+  teams are left out, as are Shooting Star's "STYX" (High Styx, Maine Styx or Firestyx), "Rise" (Rise Field Hockey,
+  Ill., or Rise Up FHC, N.C.), "AIM" (Aim FH or AIM Athletes), "Rye Knots", Cal Cup's "Lightning Black" and "Breakaway
+  Recruit - Empower";
+- **Next Level**: where both clubs play (Shooting Star 2025 and 2026, Sunshine 2026), every Pennsylvania team says
+  "PA" ("Next Level-PA U14" won Sunshine's U-14 flight 1, which the rankings credit to Next Level (PA)), so a Next Level
+  team that does not is the Maryland club's;
+- **FDL** is Fer De Lance (Mich.), **FHL** FH Life (Ohio), **WCU** Worcester County United, **OKFHC** Oklahoma Field
+  Hockey Club, **GMG** Green Mountain Girls, by the region places the rankings give them.
+
+A team no prefix or `teams` entry ties is rated on its own, per event, and never ranked; the build names every such
+team and the test fails until each is tied or listed, so a new event's teams are tied by hand before it is rated.
+
+### 52.2 Joint squads: how often they play together
+
+Counted on every rated game (2025-26 and 2026-27 so far):
+
+| Joint squad | Age | As the squad | Its clubs under their own names |
+|---|---|---|---|
+| Rush Devils (RUSH + Ventura County Red Devils) | U-16 | 9 (Region 11, NCC) | RUSH 4 (Cal Cup) |
+| | U-19 | 9 (Region 11, NCC) | RUSH 5, VCRD 5 (Cal Cup) |
+| Alpha/Empower (Alpha Hockey + Empower FHA) | U-14 | 10 (Shooting Star 2026, Sunshine 2026) | Alpha 4 (Region 7), Empower 5 (Shooting Star 2025) |
+| | U-16 | 10 (Shooting Star 2025) | Alpha 5 (Shooting Star 2026), Empower 5 (Region 7) |
+| | U-19 | 16 (Shooting Star 2025, Sunshine 2026) | Alpha 9 (Region 7, Shooting Star 2026) |
+| Elevate/SURGE | U-14 | 5 (Shooting Star 2026) | Elevate and Electric Surge some 50 games apart |
+
+- **Rush Devils** plays every USA Field Hockey game; its clubs play only Cal Cup apart, never each other. **Ranked as
+  one line**, RUSH's and VCRD's Cal Cup teams counted as Rush Devils sides (`joint.together`).
+- **Alpha/Empower** is about half joint; at Region 7 only one of the two enters each age group (Alpha U-14 and U-19,
+  Empower U-16) and they have never met. It behaves as one program: **ranked as one line**, each club's teams its
+  sides. "Breakaway Recruit - Empower" is left out: no page says whose players it had.
+- **Elevate/SURGE** is one team at one event, and no page says which SURGE: its own line, both parents ranked apart.
+
+Flipping `together` to false ranks a squad's clubs apart again, the squad on its championship games alone.
+
+### 52.3 What is rated
+
+`scripts/lib/club-rating/events.ts` lists each event and each division it rates, by the name the file prints, and its
+age group; an event or division not listed is not read. 2025-26: Shooting Star 2025, Festival 2025, Sunshine 2026, the
+21 regional files of §50 and Region 11's, Cal Cup 2026 (U-16 and U-19 11v11) and the NCC: 2,162 games. 2026-27 so far:
+Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`, `shootingstar.json`), which must hold
+the tournament the entry names: 765 games. Left out: the Winter Escape's open division (its teams mostly name no age),
+Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions.
+
+**Before Festival 2027 replaces `festival.json`** (and Shooting Star 2027 `shootingstar.json`), the 2026 events must be
+archived and their entries moved to `archive`, or the build stops: it checks the tournament id.
+
+### 52.4 The model, and how its weights were chosen
+
+§51's model, with its weights set on 2025-26: fit on the season's games before February 1 (Thanksgiving's two showcases
+and Sunshine, as a post-Sunshine launch would be), predict the spring championships (506 decisive games between two
+rated clubs).
+
+| Club pull `lambdaClub` | Side pull `lambdaSide` | Winners picked | Margin error (goals) |
+|---|---|---|---|
+| 0.05 (§51's exploratory) | 1 | 71.5% | 2.67 |
+| 1 | 1 | 71.5% | 2.53 |
+| **3** | **1** | **72.9%** | **2.52** |
+| 6 | 1 | 72.7% | 2.52 |
+| 10 | 1 | 71.9% | 2.52 |
+
+So a club's effect is pulled toward its prior with three games' weight, and a side's deviation from its club with one.
+The weak pull of §51's exploratory model let a club seen at one showcase float: Elevate/SURGE, 5–0 at Shooting Star
+2026 U-14, rated second.
+
+- **Prior** (§51.5): a club's new U-14 effect is half its old U-14's; its U-16 half the mean of its old U-16 and U-14;
+  its U-19 half the mean of its old U-19 and U-16 (one of the two where it had only one). Half because Thanksgiving
+  2026's games fit 2025-26's aged-up effects best at 0.58 (U-14), 0.31 (U-16) and 0.49 (U-19) of their size. A club last
+  season did not see starts at 0, an average club.
+- **A club's rating** is its best side's strength; it is ranked when it is in clubs.json, of a US state (or of unknown
+  state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
+  their games count, and not ranked.
+- **Ranges**: 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
+  of each club's rank; `pTop` is the share of resamplings that put it in the top 10.
+- **Flags**: `west` (a western state, §51.6), `one-event` (seen at one event this season), `state-unknown`.
+
+### 52.5 The checks (§51.7)
+
+`pnpm build-club-rating --check`:
+
+| Check | U-14 | U-16 | U-19 |
+|---|---|---|---|
+| 2025-26 fit before February → spring championship winners | 73% of 149 | 71% of 187 | 75% of 170 |
+| 2025-26, aged up, alone → 2026-27's games so far | 72% of 114 | 63% of 224 | 70% of 225 |
+
+The first is what a post-Sunshine launch would have done last season. On the same spring games, a USA Field Hockey-style
+points order (the events held by February) picked 62%, 69% and 66% (the exploratory comparison of 2026-12-19, not
+rebuilt here: USA Field Hockey's table is not in the repo).
+
+### 52.6 Why this season waits for Sunshine
+
+- **Festival and Shooting Star do not meet.** In 2026-27, no club played both at U-14, one did at U-16 (SF Hawks) and
+  one at U-19 (Blue Star); in 2025-26 none, three and two. Until Sunshine mixes them, this season's two pools are tied
+  only by last season's priors, and a club's place between them is mostly last season's.
+- **A club's showcase side need not be its best** (§51.4), and before the regionals no side of the season is known to
+  be. WC Eagles, first at every age in 2025-26, is 20th at U-19 in 2026-27: its two Shooting Star teams went 0–5 (0–27)
+  and 3–1–1, and the second is its best side so far. The file shows each listed club's sides, so such a case can be
+  read, never edited away.
+- So `2026-27.json` is built, tested and marked `championships: false`; it is not for publishing.
+
+**After Sunshine 2027** (January 22–24): capture it into the archive (`fetch-past-results`, a new entry beside
+`sunshine-showcase-2026` in `scripts/lib/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
+(the test lists them), run `pnpm build-club-rating`, and read every top-10 club's flags and sides before anything is
+shown. The Winter Escape 2027's open division stays out unless its teams name their ages.

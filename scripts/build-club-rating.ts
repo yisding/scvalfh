@@ -1,0 +1,81 @@
+/**
+ * Builds a season's national club rating (DESIGN §52): reads the rated events' games (scripts/lib/club-rating/events.ts)
+ * and the club identity file (data/field-hockey/club-rating/clubs.json), and writes
+ * data/field-hockey/club-rating/<season>.json, each age group's top clubs with their rank ranges.
+ *
+ *   pnpm build-club-rating                   the latest season held
+ *   pnpm build-club-rating --season 2025-26  another season
+ *   pnpm build-club-rating --check           the §51.7 checks instead (prints, writes nothing)
+ *   pnpm build-club-rating --resamples 50    fewer resamplings, for a quick look
+ *
+ * It names every team no club ties (add a prefix or a `teams` entry to clubs.json; tests/club-rating.test.ts fails
+ * until each is tied or listed), and it fails when such a team rates into the top (unattachedAbove).
+ */
+
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { buildRating, checkRating, DEFAULT_BUILD } from './lib/club-rating/build';
+import { RATING_AGES } from './lib/club-rating/events';
+import { readRatedGames, REPO_ROOT } from './lib/club-rating/games';
+import { makeResolver, readIdentity } from './lib/club-rating/identity';
+
+export const RATING_DIR = 'data/field-hockey/club-rating';
+
+function main(argv: string[]): void {
+  let season: string | undefined;
+  let check = false;
+  let resamples = DEFAULT_BUILD.resamples;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--season') season = argv[++i];
+    else if (a === '--check') check = true;
+    else if (a === '--resamples') resamples = Number(argv[++i]);
+    else throw new Error(`build-club-rating: unknown argument ${a}`);
+  }
+  if (season !== undefined && !/^\d{4}-\d{2}$/.test(season)) throw new Error(`build-club-rating: --season takes 2026-27, not ${season}`);
+  if (!Number.isInteger(resamples) || resamples < 1) throw new Error('build-club-rating: --resamples takes a whole number');
+
+  const games = readRatedGames();
+  const identity = readIdentity();
+  const latest = games.reduce((m, g) => (g.season > m ? g.season : m), games[0]!.season);
+  const target = season ?? latest;
+
+  if (check) {
+    for (const s of [...new Set(games.map((g) => g.season))].sort()) {
+      for (const r of checkRating(games, identity, s)) {
+        if (r.games > 0) console.log(`${s} ${r.name.padEnd(16)} ${r.age}: ${(r.hit * 100).toFixed(0)}% of ${r.games} decisive games`);
+      }
+    }
+    return;
+  }
+
+  const resolver = makeResolver(identity);
+  const untied = [...new Set(games.flatMap((g) => g.teams))].filter((t) => resolver.resolve(t).via === 'none').sort();
+  if (untied.length > 0)
+    console.warn(`build-club-rating: ${untied.length} team names no club or teams entry ties (rated alone): ${untied.join(', ')}`);
+
+  const rating = buildRating(games, identity, { ...DEFAULT_BUILD, resamples, season: target });
+  const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
+  writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
+  for (const age of RATING_AGES) {
+    const a = rating.ages[age];
+    console.log(`\n${age.toUpperCase()}: ${a.games} games, ${a.ranked} clubs ranked`);
+    for (const c of a.top) {
+      console.log(
+        `  ${String(c.rank).padStart(2)}. ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  top-${rating.topSize} ${(c.pTop * 100).toFixed(0)}%  ${c.flags.join(' ')}`,
+      );
+    }
+    for (const c of a.contenders)
+      console.log(`      ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  (contender)`);
+    for (const u of a.unattachedAbove) console.log(`  !! unattached ${u.team} (${u.event}) rates ${u.rating}`);
+  }
+  console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
+  const unattached = RATING_AGES.flatMap((age) => rating.ages[age].unattachedAbove);
+  if (unattached.length > 0) {
+    process.exitCode = 1;
+    console.error('build-club-rating: teams with no club rate into the top; tie them in clubs.json');
+  }
+}
+
+main(process.argv.slice(2));

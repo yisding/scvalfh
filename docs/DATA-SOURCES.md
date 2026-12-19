@@ -5376,6 +5376,20 @@ Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, print
   Region 10's TourneyMachine place is "Maryland Heights, MO • St. Louis, MO". Two divisions list two teams first (Region
   6 U-19, Region 8N U-14).
 
+### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/club-rating/clubs.json`)
+
+Read 2026-12-19 for DESIGN §52.1. Three PDFs, one per age group (`res.cloudinary.com/usopc-prod/…/Club%20Rankings/
+U14_Rankings_-_December_2026.pdf`, `U16_…`, `U19_…`): per club its rank, **name and state**, and the places it scored
+at each event of 2025 and 2026 ("R3 5th" at a regional, "U14F1 1" for Sunshine's U-14 flight 1, "U16O 1" for the
+Festival's pool O, "6th" at the NCC). The identity file takes each club's names and state from them (`usafh`), and the
+places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier FHC, which the U-14 PDF gives "R3 8th").
+
+- **Gotchas**: one club under several names across the three PDFs ("Cape Cod FHC", "Cape Cod Field Hockey Club") and
+  states ("H2O" Del. at U-14, Md. at U-16 and U-19; Metro HC Va. and D.C.; Rise Up FHC N.C. and S.C.); "Tidewater FHC
+  (Undertow )" with its space; the U-14 sheet labels both NCC columns "2025"; clubs from Canada and England are ranked
+  with a country for a state. The web table can differ from the PDF (WC Eagles U-14: 625 on the web, 675 in the PDF):
+  the PDFs are the source.
+
 ## 2. Verified constants for 2026-27
 
 ```ts

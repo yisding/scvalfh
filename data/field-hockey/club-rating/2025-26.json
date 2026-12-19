@@ -1,0 +1,2721 @@
+{
+  "season": "2025-26",
+  "asOf": "2026-06-30",
+  "topSize": 10,
+  "championships": true,
+  "events": [
+    "shootingstar-2025",
+    "national-hockey-festival-2025",
+    "sunshine-showcase-2026",
+    "rcc-region-11-2026",
+    "rcc-region-3-u14-2026",
+    "rcc-region-3-u16-2026",
+    "rcc-region-3-u19-2026",
+    "rcc-region-4-u14-2026",
+    "rcc-region-4-u16-2026",
+    "rcc-region-4-u19-2026",
+    "rcc-region-5-u14-2026",
+    "rcc-region-5-u16-2026",
+    "rcc-region-5-u19-2026",
+    "rcc-region-6-u14-2026",
+    "rcc-region-6-u16-2026",
+    "rcc-region-6-u19-2026",
+    "rcc-region-7-u14-u19-2026",
+    "rcc-region-7-u16-2026",
+    "rcc-region-8n-u14-2026",
+    "rcc-region-8n-u16-2026",
+    "rcc-region-8n-u19-2026",
+    "rcc-region-8s-u14-u19-2026",
+    "rcc-region-8s-u16-2026",
+    "rcc-region-9-2026",
+    "rcc-region-10-2026",
+    "cal-cup-2026",
+    "ncc-2026"
+  ],
+  "priorSeason": null,
+  "method": {
+    "cap": 5,
+    "lambdaClub": 3,
+    "lambdaSide": 1,
+    "priorShrink": {
+      "u14": 0.5,
+      "u16": 0.5,
+      "u19": 0.5
+    },
+    "minGames": 4,
+    "resamples": 200,
+    "seed": 20261219
+  },
+  "ages": {
+    "u14": {
+      "games": 542,
+      "ranked": 81,
+      "top": [
+        {
+          "rank": 1,
+          "club": "wc-eagles",
+          "name": "WC Eagles",
+          "state": "PA",
+          "rating": 6.22,
+          "range": [
+            1,
+            1
+          ],
+          "pTop": 1,
+          "games": 21,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u14-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "WC Eagles"
+              ],
+              "rating": 6.22,
+              "games": 11
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U14 2"
+              ],
+              "rating": 4.05,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U14 1"
+              ],
+              "rating": 3.98,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "next-level-pa",
+          "name": "Next Level (PA)",
+          "state": "PA",
+          "rating": 4.63,
+          "range": [
+            2,
+            6
+          ],
+          "pTop": 0.96,
+          "games": 16,
+          "events": [
+            "rcc-region-5-u14-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Next Level-PA U14"
+              ],
+              "rating": 4.63,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Next Level-PA"
+              ],
+              "rating": 1.83,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Next Level PA"
+              ],
+              "rating": 1.4,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "gateway",
+          "name": "Gateway FH",
+          "state": "MO",
+          "rating": 4.19,
+          "range": [
+            2,
+            7
+          ],
+          "pTop": 1,
+          "games": 45,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Gateway Red"
+              ],
+              "rating": 4.19,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Gateway"
+              ],
+              "rating": 3.33,
+              "games": 10
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U14 Gateway Red"
+              ],
+              "rating": 2.67,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U14 Gateway White"
+              ],
+              "rating": 1.55,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Gateway White"
+              ],
+              "rating": 0.96,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Gateway Blue"
+              ],
+              "rating": -0.52,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U14 Gateway Blue"
+              ],
+              "rating": -0.72,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Gateway Green"
+              ],
+              "rating": -2.16,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "texas-pride",
+          "name": "Texas Pride",
+          "state": "TX",
+          "rating": 3.79,
+          "range": [
+            3,
+            8
+          ],
+          "pTop": 0.96,
+          "games": 36,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Texas Pride"
+              ],
+              "rating": 3.79,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Texas Pride Red"
+              ],
+              "rating": 3.1,
+              "games": 6
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Texas Pride White"
+              ],
+              "rating": 1.6,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Texas Pride Red"
+              ],
+              "rating": 1.38,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Texas Pride White"
+              ],
+              "rating": 0.53,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Texas Pride Blue"
+              ],
+              "rating": -3.62,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "mayhem",
+          "name": "Main Line (Mayhem)",
+          "state": "PA",
+          "rating": 3.33,
+          "range": [
+            4,
+            13
+          ],
+          "pTop": 0.8,
+          "games": 21,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u14-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Mayhem"
+              ],
+              "rating": 3.33,
+              "games": 11
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U14 Black"
+              ],
+              "rating": 1.02,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U14 Yellow"
+              ],
+              "rating": -0.15,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "key-biscayne",
+          "name": "Key Biscayne Field Hockey",
+          "state": "FL",
+          "rating": 3.15,
+          "range": [
+            4,
+            20
+          ],
+          "pTop": 0.61,
+          "games": 15,
+          "events": [
+            "ncc-2026",
+            "rcc-region-8s-u14-u19-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Key Biscayne FH U14"
+              ],
+              "rating": 3.15,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Key Biscayne",
+                "Key Biscayne Field Hockey"
+              ],
+              "rating": 0.82,
+              "games": 9
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "agh",
+          "name": "AGH Field Hockey Club",
+          "state": "CT",
+          "rating": 3.08,
+          "range": [
+            4,
+            11
+          ],
+          "pTop": 0.89,
+          "games": 36,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-4-u14-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "AGH"
+              ],
+              "rating": 3.08,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U14 1"
+              ],
+              "rating": 3.05,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U14 1"
+              ],
+              "rating": 2.12,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U14 2"
+              ],
+              "rating": 1,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U14 2"
+              ],
+              "rating": 0.95,
+              "games": 6
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U14 3"
+              ],
+              "rating": -1.5,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "spirit-of-usa",
+          "name": "Spirit of USA",
+          "state": "NJ",
+          "rating": 2.87,
+          "range": [
+            5,
+            16
+          ],
+          "pTop": 0.47,
+          "games": 18,
+          "events": [
+            "ncc-2026",
+            "rcc-region-6-u14-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Spirit of USA U14"
+              ],
+              "rating": 2.87,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Spirit of USA"
+              ],
+              "rating": 2.4,
+              "games": 12
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "warhawks",
+          "name": "Warhawks",
+          "state": "MD",
+          "rating": 2.87,
+          "range": [
+            5,
+            13
+          ],
+          "pTop": 0.72,
+          "games": 22,
+          "events": [
+            "ncc-2026",
+            "rcc-region-7-u14-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Warhawks"
+              ],
+              "rating": 2.87,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Warhawks U14"
+              ],
+              "rating": 2.82,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Warhawks U14"
+              ],
+              "rating": 0.5,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "ifhck",
+          "name": "IFHCK",
+          "state": "KY",
+          "rating": 2.82,
+          "range": [
+            3,
+            15
+          ],
+          "pTop": 0.68,
+          "games": 30,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-9-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "IFHCK"
+              ],
+              "rating": 2.82,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "IFHCK Fire"
+              ],
+              "rating": 2.77,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "IFHCK ICE"
+              ],
+              "rating": -0.33,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "IFHCK Warriors"
+              ],
+              "rating": -0.9,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "IFHCK Spirit"
+              ],
+              "rating": -1.25,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "contenders": [
+        {
+          "rank": 11,
+          "club": "windy-city",
+          "name": "Windy City",
+          "state": "IL",
+          "rating": 2.81,
+          "range": [
+            4,
+            25
+          ],
+          "pTop": 0.44,
+          "games": 29,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Spark"
+              ],
+              "rating": 2.81,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Windy City"
+              ],
+              "rating": 0.85,
+              "games": 9
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Spark"
+              ],
+              "rating": 0,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Blaze"
+              ],
+              "rating": -1.15,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Blaze"
+              ],
+              "rating": -1.4,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "aim-fh",
+          "name": "Aim FH",
+          "state": "MO",
+          "rating": 2.79,
+          "range": [
+            6,
+            23
+          ],
+          "pTop": 0.38,
+          "games": 20,
+          "events": [
+            "rcc-region-10-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Aim Orange"
+              ],
+              "rating": 2.79,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Aim Orange"
+              ],
+              "rating": 0.67,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Aim"
+              ],
+              "rating": 0.22,
+              "games": 4
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U14 Aim Blue"
+              ],
+              "rating": -2.74,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "electric-surge",
+          "name": "Electric Surge",
+          "state": "PA",
+          "rating": 2.47,
+          "range": [
+            10,
+            22
+          ],
+          "pTop": 0.12,
+          "games": 11,
+          "events": [
+            "rcc-region-5-u14-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Electric Surge U14"
+              ],
+              "rating": 2.47,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Electric Surge"
+              ],
+              "rating": -0.51,
+              "games": 6
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "fer-de-lance",
+          "name": "Fer De Lance FHC",
+          "state": "MI",
+          "rating": 2.29,
+          "range": [
+            7,
+            24
+          ],
+          "pTop": 0.28,
+          "games": 25,
+          "events": [
+            "ncc-2026",
+            "rcc-region-9-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "FDL U14 Diamond"
+              ],
+              "rating": 2.29,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "FDL"
+              ],
+              "rating": 1.85,
+              "games": 10
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "FDL U14 Venom"
+              ],
+              "rating": 0.01,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "FDL U14 Opal"
+              ],
+              "rating": -0.87,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "bull-city",
+          "name": "Bull City",
+          "state": "NC",
+          "rating": 2.01,
+          "range": [
+            8,
+            26
+          ],
+          "pTop": 0.21,
+          "games": 20,
+          "events": [
+            "ncc-2026",
+            "rcc-region-8s-u14-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "BULL CITY"
+              ],
+              "rating": 2.01,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "BULL CITY"
+              ],
+              "rating": 1.86,
+              "games": 10
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "BULL CITY U14"
+              ],
+              "rating": 1.2,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "horizon",
+          "name": "Horizon",
+          "state": "PA",
+          "rating": 1.86,
+          "range": [
+            10,
+            27
+          ],
+          "pTop": 0.11,
+          "games": 10,
+          "events": [
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Horizon Orange"
+              ],
+              "rating": 1.86,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Horizon Orange"
+              ],
+              "rating": 1.82,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "unattachedAbove": []
+    },
+    "u16": {
+      "games": 816,
+      "ranked": 122,
+      "top": [
+        {
+          "rank": 1,
+          "club": "wc-eagles",
+          "name": "WC Eagles",
+          "state": "PA",
+          "rating": 6.11,
+          "range": [
+            1,
+            1
+          ],
+          "pTop": 1,
+          "games": 43,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "WC Eagles"
+              ],
+              "rating": 6.11,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "WC EAGLES U16"
+              ],
+              "rating": 5.14,
+              "games": 6
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "WC Eagles U16 2"
+              ],
+              "rating": 3.03,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC Eagles U16 1"
+              ],
+              "rating": 2.71,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U16 2"
+              ],
+              "rating": 2.33,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U16 3"
+              ],
+              "rating": 2.04,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U16 4"
+              ],
+              "rating": 1.35,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "agh",
+          "name": "AGH Field Hockey Club",
+          "state": "CT",
+          "rating": 4.41,
+          "range": [
+            2,
+            4
+          ],
+          "pTop": 1,
+          "games": 41,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-4-u16-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "AGH"
+              ],
+              "rating": 4.41,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U16 1"
+              ],
+              "rating": 3.74,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U16 1"
+              ],
+              "rating": 3.06,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U16 2"
+              ],
+              "rating": 0.31,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U16 2"
+              ],
+              "rating": 0.22,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U16 3"
+              ],
+              "rating": 0.04,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U16 3"
+              ],
+              "rating": -0.51,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "next-level-pa",
+          "name": "Next Level (PA)",
+          "state": "PA",
+          "rating": 4.36,
+          "range": [
+            2,
+            5
+          ],
+          "pTop": 1,
+          "games": 21,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Next Level PA"
+              ],
+              "rating": 4.36,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Next Level-PA"
+              ],
+              "rating": 4.13,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Next Level-PA U16"
+              ],
+              "rating": 2.36,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "warhawks",
+          "name": "Warhawks",
+          "state": "MD",
+          "rating": 3.78,
+          "range": [
+            4,
+            13
+          ],
+          "pTop": 0.84,
+          "games": 28,
+          "events": [
+            "ncc-2026",
+            "rcc-region-7-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Warhawks U16"
+              ],
+              "rating": 3.78,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Warhawks"
+              ],
+              "rating": 1.97,
+              "games": 12
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Warhawks U16 Red"
+              ],
+              "rating": 1.6,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Warhawks U16 Black"
+              ],
+              "rating": 1.03,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "windy-city",
+          "name": "Windy City",
+          "state": "IL",
+          "rating": 3.68,
+          "range": [
+            4,
+            13
+          ],
+          "pTop": 0.79,
+          "games": 30,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Flame"
+              ],
+              "rating": 3.68,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Windy City"
+              ],
+              "rating": 2.16,
+              "games": 9
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Inferno"
+              ],
+              "rating": 0,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Flame"
+              ],
+              "rating": -0.3,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Inferno"
+              ],
+              "rating": -0.6,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "south-jersey-edge",
+          "name": "South Jersey Edge",
+          "state": "NJ",
+          "rating": 3.37,
+          "range": [
+            3,
+            10
+          ],
+          "pTop": 0.93,
+          "games": 26,
+          "events": [
+            "ncc-2026",
+            "rcc-region-6-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "South Jersey Edge"
+              ],
+              "rating": 3.37,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "South Jersey Edge"
+              ],
+              "rating": 3.33,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "South Jersey Edge Pink"
+              ],
+              "rating": 3.09,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "South Jersey Edge Black"
+              ],
+              "rating": 1.34,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "texas-pride",
+          "name": "Texas Pride",
+          "state": "TX",
+          "rating": 3.25,
+          "range": [
+            4,
+            20
+          ],
+          "pTop": 0.59,
+          "games": 31,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Texas Pride"
+              ],
+              "rating": 3.25,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Texas Pride Red"
+              ],
+              "rating": 2.59,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Texas Pride Red"
+              ],
+              "rating": 0.28,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Texas Pride U16"
+              ],
+              "rating": -0.45,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Texas Pride White"
+              ],
+              "rating": -0.53,
+              "games": 6
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "freedom-hky",
+          "name": "Freedom HKY",
+          "state": "MD",
+          "rating": 3.18,
+          "range": [
+            5,
+            17
+          ],
+          "pTop": 0.57,
+          "games": 28,
+          "events": [
+            "ncc-2026",
+            "rcc-region-7-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Freedom HKY"
+              ],
+              "rating": 3.18,
+              "games": 12
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Freedom HKY U16"
+              ],
+              "rating": 2.32,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Freedom HKY U16 1"
+              ],
+              "rating": 0.62,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Freedom HKY U16 2"
+              ],
+              "rating": -1.47,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "wvfhc",
+          "name": "WVFHC",
+          "state": null,
+          "rating": 3.13,
+          "range": [
+            7,
+            21
+          ],
+          "pTop": 0.43,
+          "games": 10,
+          "events": [
+            "cal-cup-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [
+            "state-unknown"
+          ],
+          "sides": [
+            {
+              "event": "cal-cup-2026",
+              "teams": [
+                "WVFHC U16 Orcas"
+              ],
+              "rating": 3.13,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "WVFHC"
+              ],
+              "rating": 0.74,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "central-penn",
+          "name": "Central Penn Field Hockey (CPFH)",
+          "state": "PA",
+          "rating": 3.1,
+          "range": [
+            6,
+            26
+          ],
+          "pTop": 0.42,
+          "games": 14,
+          "events": [
+            "rcc-region-5-u16-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "CPFH Purple"
+              ],
+              "rating": 3.1,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "CPFH"
+              ],
+              "rating": 1.74,
+              "games": 4
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "CPFH Purple"
+              ],
+              "rating": 1.51,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "contenders": [
+        {
+          "rank": 11,
+          "club": "elite-h",
+          "name": "Elite H",
+          "state": null,
+          "rating": 2.99,
+          "range": [
+            8,
+            24
+          ],
+          "pTop": 0.34,
+          "games": 5,
+          "events": [
+            "shootingstar-2025"
+          ],
+          "flags": [
+            "one-event",
+            "state-unknown"
+          ],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Elite H U16*"
+              ],
+              "rating": 2.99,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "mayhem",
+          "name": "Main Line (Mayhem)",
+          "state": "PA",
+          "rating": 2.87,
+          "range": [
+            7,
+            25
+          ],
+          "pTop": 0.28,
+          "games": 26,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u16-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Mayhem"
+              ],
+              "rating": 2.87,
+              "games": 11
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U16 Yellow*"
+              ],
+              "rating": 1.93,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U16 Black"
+              ],
+              "rating": 0.93,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U16 White"
+              ],
+              "rating": -0.17,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "aim-fh",
+          "name": "Aim FH",
+          "state": "MO",
+          "rating": 2.82,
+          "range": [
+            4,
+            32
+          ],
+          "pTop": 0.41,
+          "games": 29,
+          "events": [
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Aim Orange"
+              ],
+              "rating": 2.82,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Aim Orange U16"
+              ],
+              "rating": 1.99,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Aim"
+              ],
+              "rating": 1.07,
+              "games": 9
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Aim Blue"
+              ],
+              "rating": -0.12,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Aim Blue"
+              ],
+              "rating": -2.18,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "gateway",
+          "name": "Gateway FH",
+          "state": "MO",
+          "rating": 2.7,
+          "range": [
+            7,
+            24
+          ],
+          "pTop": 0.38,
+          "games": 41,
+          "events": [
+            "national-hockey-festival-2025",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U16 Gateway Red Stars"
+              ],
+              "rating": 2.7,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U16 Gateway Red Stripes"
+              ],
+              "rating": 2.55,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Gateway Red Stars"
+              ],
+              "rating": 1.96,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Gateway Red Stripes"
+              ],
+              "rating": 1.59,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Gateway"
+              ],
+              "rating": -0.25,
+              "games": 4
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Gateway White Stars"
+              ],
+              "rating": -0.28,
+              "games": 6
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U16 Gateway White"
+              ],
+              "rating": -1.01,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U16 Gateway White Stripes"
+              ],
+              "rating": -1.89,
+              "games": 6
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "pine-tree-premier",
+          "name": "Pine Tree Premier",
+          "state": "ME",
+          "rating": 2.69,
+          "range": [
+            9,
+            36
+          ],
+          "pTop": 0.13,
+          "games": 10,
+          "events": [
+            "national-hockey-festival-2025",
+            "rcc-region-3-u16-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Pine Tree Premier"
+              ],
+              "rating": 2.69,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Pine Tree"
+              ],
+              "rating": -0.96,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "new-heights",
+          "name": "New Heights",
+          "state": "NJ",
+          "rating": 2.62,
+          "range": [
+            10,
+            31
+          ],
+          "pTop": 0.13,
+          "games": 32,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-6-u16-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "New Heights"
+              ],
+              "rating": 2.62,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "New Heights U16 Black"
+              ],
+              "rating": 2.04,
+              "games": 6
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "New Heights U16 Black"
+              ],
+              "rating": 1.32,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "New Heights U16 Blue"
+              ],
+              "rating": 0.9,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "New Heights U16 Blue"
+              ],
+              "rating": -0.39,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 17,
+          "club": "ifhck",
+          "name": "IFHCK",
+          "state": "KY",
+          "rating": 2.56,
+          "range": [
+            10,
+            27
+          ],
+          "pTop": 0.16,
+          "games": 31,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-9-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "IFHCK"
+              ],
+              "rating": 2.56,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "IFHCK Phoenix"
+              ],
+              "rating": 2.02,
+              "games": 6
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "IFHCK Phoenix"
+              ],
+              "rating": 1.32,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "IFHCK Ice"
+              ],
+              "rating": 1.16,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "IFHCK Spirit"
+              ],
+              "rating": 0.55,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "unattachedAbove": []
+    },
+    "u19": {
+      "games": 804,
+      "ranked": 138,
+      "top": [
+        {
+          "rank": 1,
+          "club": "wc-eagles",
+          "name": "WC Eagles",
+          "state": "PA",
+          "rating": 6.12,
+          "range": [
+            1,
+            1
+          ],
+          "pTop": 1,
+          "games": 33,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "WC Eagles"
+              ],
+              "rating": 6.12,
+              "games": 11
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "WC EAGLES U19"
+              ],
+              "rating": 5.4,
+              "games": 6
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "WC Eagles U19 2"
+              ],
+              "rating": 3.64,
+              "games": 6
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U19"
+              ],
+              "rating": 3.09,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "WC EAGLES U19 2"
+              ],
+              "rating": -1.46,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "club": "texas-pride",
+          "name": "Texas Pride",
+          "state": "TX",
+          "rating": 4.29,
+          "range": [
+            2,
+            7
+          ],
+          "pTop": 0.97,
+          "games": 31,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Texas Pride Red"
+              ],
+              "rating": 4.29,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Texas Pride"
+              ],
+              "rating": 3.23,
+              "games": 10
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Texas Pride Red"
+              ],
+              "rating": 1.34,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Texas Pride White"
+              ],
+              "rating": -0.98,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Texas Pride U19*"
+              ],
+              "rating": -1.11,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "club": "agh",
+          "name": "AGH Field Hockey Club",
+          "state": "CT",
+          "rating": 3.91,
+          "range": [
+            2,
+            8
+          ],
+          "pTop": 0.97,
+          "games": 22,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-4-u19-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "AGH"
+              ],
+              "rating": 3.91,
+              "games": 12
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AGH U19 1"
+              ],
+              "rating": 2.06,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AGH U19 1"
+              ],
+              "rating": -0.8,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "club": "alley-cats",
+          "name": "Alley Cats",
+          "state": "PA",
+          "rating": 3.8,
+          "range": [
+            2,
+            9
+          ],
+          "pTop": 0.93,
+          "games": 15,
+          "events": [
+            "national-hockey-festival-2025",
+            "rcc-region-5-u19-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "AlleyCats"
+              ],
+              "rating": 3.8,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "AlleyCats"
+              ],
+              "rating": 2.51,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Alley Cats"
+              ],
+              "rating": 0.12,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "club": "north-east-elite",
+          "name": "North East Elite",
+          "state": "NH",
+          "rating": 3.52,
+          "range": [
+            3,
+            9
+          ],
+          "pTop": 0.99,
+          "games": 33,
+          "events": [
+            "ncc-2026",
+            "rcc-region-3-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NEE GOLD U19"
+              ],
+              "rating": 3.52,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "NEE",
+                "NorthEast Elite"
+              ],
+              "rating": 3.21,
+              "games": 12
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NEE SILVER U19"
+              ],
+              "rating": 1.21,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "NEE BLACK U19"
+              ],
+              "rating": 0.52,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "NEE"
+              ],
+              "rating": -0.61,
+              "games": 6
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "club": "windy-city",
+          "name": "Windy City",
+          "state": "IL",
+          "rating": 3.49,
+          "range": [
+            3,
+            11
+          ],
+          "pTop": 0.9,
+          "games": 41,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Windy City Fire"
+              ],
+              "rating": 3.49,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Windy City"
+              ],
+              "rating": 3.04,
+              "games": 10
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Fire"
+              ],
+              "rating": 1.62,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Storm"
+              ],
+              "rating": 1.35,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Storm"
+              ],
+              "rating": 0.87,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "Windy City Thunder"
+              ],
+              "rating": -0.98,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Windy City Thunder"
+              ],
+              "rating": -1.17,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "club": "focus",
+          "name": "Focus FH",
+          "state": "VA",
+          "rating": 3.1,
+          "range": [
+            5,
+            15
+          ],
+          "pTop": 0.57,
+          "games": 15,
+          "events": [
+            "ncc-2026",
+            "rcc-region-8n-u19-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Focus Black"
+              ],
+              "rating": 3.1,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Focus",
+                "Focus Black"
+              ],
+              "rating": 2.62,
+              "games": 10
+            }
+          ]
+        },
+        {
+          "rank": 8,
+          "club": "bull-city",
+          "name": "Bull City",
+          "state": "NC",
+          "rating": 3.05,
+          "range": [
+            4,
+            14
+          ],
+          "pTop": 0.73,
+          "games": 20,
+          "events": [
+            "ncc-2026",
+            "rcc-region-8s-u14-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "BULL CITY"
+              ],
+              "rating": 3.05,
+              "games": 10
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Bull City"
+              ],
+              "rating": 2.95,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "BULL CITY U19"
+              ],
+              "rating": 1.85,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 9,
+          "club": "somd-eliminators",
+          "name": "Southern Maryland Eliminators",
+          "state": "MD",
+          "rating": 2.95,
+          "range": [
+            6,
+            21
+          ],
+          "pTop": 0.53,
+          "games": 10,
+          "events": [
+            "rcc-region-7-u14-u19-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "SOMD Eliminators*"
+              ],
+              "rating": 2.95,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "SoMD Eliminators"
+              ],
+              "rating": -0.46,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 10,
+          "club": "gateway",
+          "name": "Gateway FH",
+          "state": "MO",
+          "rating": 2.83,
+          "range": [
+            7,
+            33
+          ],
+          "pTop": 0.32,
+          "games": 30,
+          "events": [
+            "national-hockey-festival-2025",
+            "ncc-2026",
+            "rcc-region-10-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Gateway Red"
+              ],
+              "rating": 2.83,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Gateway"
+              ],
+              "rating": 1.37,
+              "games": 10
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U19 Gateway Red"
+              ],
+              "rating": 1.27,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Gateway White"
+              ],
+              "rating": -0.14,
+              "games": 5
+            },
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "U19 Gateway White"
+              ],
+              "rating": -0.16,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "contenders": [
+        {
+          "rank": 11,
+          "club": "centercourt",
+          "name": "Centercourt FHC",
+          "state": "NJ",
+          "rating": 2.75,
+          "range": [
+            6,
+            26
+          ],
+          "pTop": 0.34,
+          "games": 16,
+          "events": [
+            "ncc-2026",
+            "rcc-region-6-u19-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Centercourt FHC U19"
+              ],
+              "rating": 2.75,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Centercourt"
+              ],
+              "rating": 2.07,
+              "games": 10
+            }
+          ]
+        },
+        {
+          "rank": 12,
+          "club": "central-penn",
+          "name": "Central Penn Field Hockey (CPFH)",
+          "state": "PA",
+          "rating": 2.69,
+          "range": [
+            10,
+            30
+          ],
+          "pTop": 0.15,
+          "games": 21,
+          "events": [
+            "ncc-2026",
+            "rcc-region-5-u19-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "CPFH"
+              ],
+              "rating": 2.69,
+              "games": 11
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "CPFH Amethyst"
+              ],
+              "rating": 0.83,
+              "games": 5
+            },
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "CPFH Amethyst"
+              ],
+              "rating": -0.42,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "aim-fh",
+          "name": "Aim FH",
+          "state": "MO",
+          "rating": 2.68,
+          "range": [
+            8,
+            38
+          ],
+          "pTop": 0.22,
+          "games": 14,
+          "events": [
+            "rcc-region-10-2026",
+            "shootingstar-2025",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "U19 Aim Orange"
+              ],
+              "rating": 2.68,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "Aim Orange U19"
+              ],
+              "rating": 1.05,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "Aim"
+              ],
+              "rating": 1.03,
+              "games": 4
+            }
+          ]
+        },
+        {
+          "rank": 14,
+          "club": "jersey-intensity",
+          "name": "Jersey Intensity",
+          "state": "NJ",
+          "rating": 2.66,
+          "range": [
+            8,
+            36
+          ],
+          "pTop": 0.19,
+          "games": 16,
+          "events": [
+            "ncc-2026",
+            "rcc-region-6-u19-2026",
+            "sunshine-showcase-2026"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "sunshine-showcase-2026",
+              "teams": [
+                "Jersey Intensity U19 Black"
+              ],
+              "rating": 2.66,
+              "games": 6
+            },
+            {
+              "event": null,
+              "teams": [
+                "Jersey Intensity"
+              ],
+              "rating": 1.34,
+              "games": 10
+            }
+          ]
+        },
+        {
+          "rank": 15,
+          "club": "powerhouse",
+          "name": "PowerHouse",
+          "state": "PA",
+          "rating": 2.6,
+          "range": [
+            8,
+            39
+          ],
+          "pTop": 0.23,
+          "games": 14,
+          "events": [
+            "rcc-region-5-u19-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "PowerHouse Lightning U19"
+              ],
+              "rating": 2.6,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "PowerHouse Strikers"
+              ],
+              "rating": 0.54,
+              "games": 5
+            },
+            {
+              "event": null,
+              "teams": [
+                "PowerHouse"
+              ],
+              "rating": -0.22,
+              "games": 4
+            }
+          ]
+        },
+        {
+          "rank": 16,
+          "club": "tc-shore",
+          "name": "TC Shore Field Hockey",
+          "state": "MD",
+          "rating": 2.48,
+          "range": [
+            9,
+            45
+          ],
+          "pTop": 0.19,
+          "games": 5,
+          "events": [
+            "national-hockey-festival-2025"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "national-hockey-festival-2025",
+              "teams": [
+                "TC Shore Field Hockey U19"
+              ],
+              "rating": 2.48,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 19,
+          "club": "true-grit",
+          "name": "True Grit Field Hockey",
+          "state": "MA",
+          "rating": 2.31,
+          "range": [
+            10,
+            50
+          ],
+          "pTop": 0.13,
+          "games": 5,
+          "events": [
+            "rcc-region-3-u19-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "True Grit"
+              ],
+              "rating": 2.31,
+              "games": 5
+            }
+          ]
+        },
+        {
+          "rank": 28,
+          "club": "mayhem",
+          "name": "Main Line (Mayhem)",
+          "state": "PA",
+          "rating": 2.01,
+          "range": [
+            8,
+            50
+          ],
+          "pTop": 0.17,
+          "games": 14,
+          "events": [
+            "rcc-region-5-u19-2026",
+            "shootingstar-2025"
+          ],
+          "flags": [],
+          "sides": [
+            {
+              "event": null,
+              "teams": [
+                "Mayhem"
+              ],
+              "rating": 2.01,
+              "games": 4
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U19 Fierce"
+              ],
+              "rating": 1.33,
+              "games": 5
+            },
+            {
+              "event": "shootingstar-2025",
+              "teams": [
+                "MAYHEM U19 Force"
+              ],
+              "rating": 0.39,
+              "games": 5
+            }
+          ]
+        }
+      ],
+      "unattachedAbove": []
+    }
+  }
+}
