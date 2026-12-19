@@ -3466,6 +3466,52 @@ at Las Lomas; its freshman tab is empty.
   graduates (Ava Jarolimek, class of 2024, to UC Santa Barbara); web searches by school and by the seniors' names
   found nothing.
 
+**2026-12-19 (owner's report): claimed pages the earlier rounds missed.** The owner reported that Olivia Peters
+(Mountain View) has a claimed MaxPreps career page and a claimed PrepSoccer page, and neither was linked; and asked
+for other players in the same position to be put right. **789 pages for 786 players in four sports** (770 claimed
+MaxPreps career pages, 19 claimed PrepSoccer pages; 349 of the players had no recruiting page before).
+
+- **Why MaxPreps' were missed: a parent's claim.** Every earlier sweep read the career page's
+  `careerPlayerData.isClaimed`, which is true only when the **athlete** has claimed the page. A page a **parent** has
+  claimed answers `isClaimed: false` and shows a signed-out visitor MaxPreps' "Claim" button, but the roster page
+  badges the row "Claimed profile" and the career page's ad targeting reads `career-claimed-parent` (an athlete's
+  claim reads `career-claimed-athlete`; the bare `career-claimed`, which the 2026-11-13 volleyball read took for noise,
+  is on every page claimed either way). The profile rule has always counted a parent's claim ("the player or a
+  parent"), so these are linked like the others. Olivia's page is one (a parent's claim: a profile photo, "manually
+  managed"), as are the six Elo-round rows above whose roster said claimed while the page read unclaimed (Adelyn
+  Reierson, Taylor Kim, Sydney Zaelit, Gigi Mercado, Marley Lipps, Kylie Hannah) and Lexie Scundi's and Charlotte
+  Higgins' at Mountain View.
+- **The MaxPreps read, two independent reads.** Every career page any roster file lists was read (9,952 careers,
+  varsity, JV and freshman, every sport; one answered 403), and every varsity roster page read again for its
+  "Claimed profile" badges (7,381 rows on 455 teams, through `parseRosterTable`). The two agree on 7,356 of the 7,357
+  rows both cover: a badge exactly where the page is claimed by athlete or parent. **770 pages linked** on varsity rows
+  (586 a parent's claim, 184 an athlete's made since the team's last sweep or on rows new since): basketball 310,
+  soccer 163, volleyball 160, field hockey 141 (four careers are on rows in two sports). Each note says whose claim it
+  is. A page's `graduatingClass` is its `classOf` where it agrees with the row's grade (51 pages state none); 11 disagree and
+  one is a graduated class (Owen Kinder's 2026 on a row with no grade), linked with no class year. Page names written another
+  way are the row's own career (Caylee Chinn for Chin, Naya Hales-Tzoutzova for "Naya H", Meeru S, Allison B, Mikael
+  Brunshteyn, Amarissa Zevada). Nayelli Sanchez's new career (soccer and volleyball, her own claim) is `primary` beside
+  her linked volleyball one; Autumn Cleland's career, which MaxPreps also puts on Emi Yu-Yang's row, is hers alone.
+- **MaxPreps, not linked**: four pages that show another person's name than the row's (Piedmont Hills' Cash Martinez
+  as "Ryan C.", Summit Shasta's Hannah Fung as "Hailey Yu", and, as on 2026-11-13, Abby Bedolla's and Ameryse
+  Thatcher's); Hillsdale's Kayla Tam (badged on the roster, the page unclaimed); Greenfield's Danny Nava and Travis
+  Ryan (claimed pages on careers the live roster no longer lists); and 411 claimed careers of JV and freshman lists
+  alone (296 athletes', 115 parents'), since a JV or freshman row never shows a career page (`pagesForRow`).
+- **PrepSoccer.** Olivia's claimed page names no school ("attends in California") but her club, MVLA ECNL, the club
+  `clubs.json` ties her to, so it is likely hers under the rule of 2026-12-16; the 2026-12-16 probe did not find it
+  claimed. Every soccer person's names were probed again (2,995 name forms of this season's varsity, JV and freshman
+  rows; bare and suffixes 1 to 3 always, further while live: 11,986 addresses, 193 live, 110 claimed), each claimed
+  page kept read twice. **19 linked**: five that pass the profile rule outright (Aubrey Phan, Homestead; Lola Malloy
+  and Quinn Sheehan, SI; Sophia Rodrigues and Zuri Brandt, Mitty), and 14 likely hers: naming a club she is tied to
+  (Olivia Peters, Fynlee Devine, Hayden Casey, Makena Mercer), her school in plain text (Atessa Gholamy) or linked to
+  PrepSoccer's look-alike (Dylan Harrison's Los Altos goes to Hacienda Heights, Tanisha Rameshkumar's Valley Christian
+  to Cerritos), the one page of the name in California (Allison Park, Camila Delgadillo, Camila Valencia, Maya Meltz,
+  Meera Ramasubramanian; weaker), or a rare name whose page names another school (Layla Tucakovic's says Del Mar, San
+  Jose, with her club; Neirah Hafis' says Saint Francis, against her SportsRecruits page's Milpitas). **Not linked**:
+  pages of another school and club far off (Laguna Creek, San Marino, Central Catholic), Samantha Botelho's (Big
+  Valley Christian, Modesto: another school, not a look-alike) and Mariana Mejia's (`mariana-mejia-2`, MVLA ECNL, which
+  the reverse search of 2026-12-18 read as another Mariana Mejia), both for the owner.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
