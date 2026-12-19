@@ -207,6 +207,8 @@ interface ListRow {
   placed: Placed | null;
   /** A school's freshman list only: the name of the team it is of, where the school fields more than one. */
   squadName?: string;
+  /** A list put together here only: the page that places this player (lib/players/school-lists.ts SchoolListRow `url`). */
+  url?: string | null;
 }
 
 function fromCapture(row: CaptureRow, level: SquadLevel, placed: Placed | null): ListRow {
@@ -264,6 +266,7 @@ const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set([
   'school-roster',
   'school-jv-roster',
   'school-freshman-roster',
+  'assembled-roster',
 ]);
 
 const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set([...ROSTER_PAGES, 'enrichment']);
@@ -307,15 +310,24 @@ function citeOf(o: Observation): Cite {
 interface ListInfo {
   source: RosterListSource;
   url: string | null;
+  /** A list this site put together (lib/players/school-lists.ts `assembled`): its rows are `assembled-roster`'s. */
+  assembled?: boolean;
+}
+
+/** The source a list's rows are read as. */
+function srcOf(info: ListInfo, level: SquadLevel): ObservationSource {
+  return info.assembled === true ? 'assembled-roster' : PAGE_SRC[info.source][level];
 }
 
 /** One line from the rows of the list of record that are one person (or the one row that is nobody's). */
 function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, other: ListInfo | null, mpRows: ReadonlyMap<string, CaptureRow>, team: string): RosterLine {
   const first = rows[0];
   const placed = first.placed;
-  const recordSrc = PAGE_SRC[record.source][level];
-  const recordCite: Cite = { src: recordSrc, ...(record.source === 'school' && record.url ? { url: record.url } : {}) };
-  const otherSrc = other ? PAGE_SRC[other.source][level] : null;
+  const recordSrc = srcOf(record, level);
+  // A list put together here cites, for each player, the page that places her; a school's own list, its one page.
+  const recordUrl = record.assembled === true ? (first.url ?? record.url) : record.url;
+  const recordCite: Cite = { src: recordSrc, ...(record.source === 'school' && recordUrl ? { url: recordUrl } : {}) };
+  const otherSrc = other ? srcOf(other, level) : null;
   const observations = placed?.stint.observations ?? [];
 
   // ---- the name
@@ -419,7 +431,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     take(field, value, { ...citeOf(o), preferred: true }, o.positions);
     preferred.set(o, (preferred.get(o) ?? new Set()).add(field));
     // The list the replaced value came from: the list of record's, or (a grade only) MaxPreps' under a school's list.
-    const listCite = was && was.src !== recordSrc ? { src: was.src, ...(was.url ? { url: was.url } : {}) } : { src: recordSrc, ...(record.url ? { url: record.url } : {}) };
+    const listCite = was && was.src !== recordSrc ? { src: was.src, ...(was.url ? { url: was.url } : {}) } : { src: recordSrc, ...(recordUrl ? { url: recordUrl } : {}) };
     conflicts.push({ field, kept: value, other: listValue, ...listCite, [how]: true });
   };
   // A grade: the list it came from still shows last season's (the overlay's `rosterBehind`). That is the list of
@@ -453,7 +465,7 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
   };
   for (const { field, value, positions } of laterRows) {
     if (field === 'positions' && !positionsDisagree(positions ?? [], positionsOf.value)) continue;
-    disagree(field, value, { src: recordSrc, ...(record.url ? { url: record.url } : {}) });
+    disagree(field, value, { src: recordSrc, ...(recordUrl ? { url: recordUrl } : {}) });
   }
   for (const o of observations) {
     // The overlay's statements, a fill the list of record has since given another value for among them, and the other list's.
@@ -615,6 +627,7 @@ function squadOf(
   const lists: SquadList[] = [...(record ? [record] : []), ...others].map((c) => ({
     source: c.info.source,
     url: c.info.url,
+    ...(c.info.assembled === true ? { assembled: true as const } : {}),
     readAt: c.readAt,
     ...(c.status ? { status: c.status } : {}),
     count: c.entries.length,
@@ -722,9 +735,10 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
           placeholder: false,
           placed: p.identifies ? byName(list.level, p.name) : null,
           ...(squadName !== null ? { squadName } : {}),
+          ...(list.assembled ? { url: p.url } : {}),
         }),
       );
-    const schoolInfo = (list: SchoolList<SchoolListLevel>) => ({ info: { source: 'school' as const, url: list.url }, readAt: list.checkedOn });
+    const schoolInfo = (list: SchoolList<SchoolListLevel>) => ({ info: { source: 'school' as const, url: list.url, ...(list.assembled ? { assembled: true } : {}) }, readAt: list.checkedOn });
     const listed = varsitySchoolList(slug, over?.otherRosters);
     const schoolVarsity: Candidate | null = listed ? { ...schoolInfo(listed), entries: entriesOf(schoolRows(listed)), elsewhere: 0 } : null;
     const varsity = squadOf('varsity', [mpVarsity, ...(schoolVarsity ? [schoolVarsity] : [])], over?.listOfRecord?.varsity, slug, mpRows, onWarning);

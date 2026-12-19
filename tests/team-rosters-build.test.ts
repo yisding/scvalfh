@@ -39,12 +39,20 @@ interface Files {
   /** Overlay records for the team's MaxPreps rows. */
   records?: ReturnType<typeof record>[];
   /** The school's own varsity list (otherRosters `listed`). */
-  listed?: Array<{ firstName: string; lastName: string; position: string | null; jersey?: string; grade?: number; height?: string; captain?: boolean }>;
+  listed?: Array<{ firstName: string; lastName: string; position: string | null; jersey?: string; grade?: number; height?: string; captain?: boolean; source?: string }>;
+  /** The list is one this site put together (otherRosters `assembledHere`). */
+  assembled?: boolean;
   /** The school's own JV list. */
   schoolJv?: Array<{ name: string; jersey?: string | null; grade?: number | null; position?: string | null; height?: string | null; captain?: boolean }>;
   listOfRecord?: { varsity?: 'maxpreps' | 'school'; jv?: 'maxpreps' | 'school'; basis: string };
   /** Another page's grade for a player of the school's list (the overlay's `listedFills`). */
-  listedFills?: Array<{ firstName: string; lastName: string; grade: { value: number; derived: boolean; kind: string; source: string; confidence: string; note: string | null } }>;
+  listedFills?: Array<{
+    firstName: string;
+    lastName: string;
+    grade?: { value: number; derived: boolean; kind: string; source: string; confidence: string; note: string | null };
+    positions?: { value: string[]; kind: string; source: string; confidence: string; note: string | null };
+    height?: { value: string; inches: number; kind: string; source: string; confidence: string; note: string | null };
+  }>;
   /** The official names a person decided (data/player-identity.json `names`). */
   names?: PlayerIdentity['names'];
   /** MaxPreps' freshman page; absent: the build has no freshman level. */
@@ -66,7 +74,7 @@ function build(files: Files): { varsity: Squad; jv: Squad; freshman?: Squad; war
     teams: [{
       slug: 'alpha',
       players: files.records ?? [],
-      ...(files.listed ? { otherRosters: { status: 'listed', checkedOn: '2026-11-26', source: SCHOOL, summary: 'the list', players: files.listed } } : {}),
+      ...(files.listed ? { otherRosters: { status: 'listed', checkedOn: '2026-11-26', source: SCHOOL, summary: 'the list', ...(files.assembled ? { assembledHere: true as const } : {}), players: files.listed } } : {}),
       ...(files.listOfRecord ? { listOfRecord: files.listOfRecord } : {}),
       ...(files.listedFills ? { listedFills: files.listedFills } : {}),
     }],
@@ -123,6 +131,35 @@ describe('which list says who is on a squad', () => {
     expect(varsity.players[0]).toMatchObject({ captain: true, maxpreps: null, firstName: 'Ana', lastName: 'Lima', from: { name: { src: 'school-roster', url: SCHOOL }, grade: { src: 'school-roster', url: SCHOOL } } });
     expect(varsity.players.every((l) => l.playerId !== null)).toBe(true);
     expect(varsity.lists.map((l) => [l.source, l.count, l.status ?? null])).toEqual([['school', 2, null], ['maxpreps', 0, 'empty']]);
+  });
+
+  it('varsity: a list put together here is its own source, each name read from the page that places the player and each value from its own', () => {
+    const PAST = 'https://www.maxpreps.com/alpha/25-26/roster/';
+    const fill = { confidence: 'medium', note: null };
+    const { varsity } = build({
+      assembled: true,
+      listed: [{ firstName: 'Ana', lastName: 'Lima', position: null, source: NEWS }, { firstName: 'Bea', lastName: 'Ortiz', position: null, source: PAST }],
+      listedFills: [
+        { firstName: 'Ana', lastName: 'Lima', grade: { value: 12, derived: false, kind: 'news', source: NEWS, ...fill }, positions: { value: ['F'], kind: 'maxpreps-career', source: PAST, ...fill } },
+        { firstName: 'Bea', lastName: 'Ortiz', grade: { value: 11, derived: true, kind: 'maxpreps-career', source: PAST, ...fill }, height: { value: '5\'4"', inches: 64, kind: 'news', source: NEWS, ...fill } },
+      ],
+    });
+    expect(varsity.record).toBe('school');
+    expect(varsity.lists[0]).toMatchObject({ source: 'school', url: SCHOOL, assembled: true, count: 2 });
+    expect(varsity.players.map(shown)).toEqual(['Ana Lima #- 12 F', 'Bea Ortiz #- 11 -']);
+    const [ana, bea] = varsity.players;
+    expect(ana.from).toEqual({
+      name: { src: 'assembled-roster', url: NEWS },
+      jersey: null,
+      grade: { src: 'enrichment', kind: 'news', url: NEWS },
+      positions: { src: 'enrichment', kind: 'maxpreps-career', url: PAST },
+      height: null,
+    });
+    // A grade worked out from last season's roster says so; the page the list links cites nobody.
+    expect(bea.from.name).toEqual({ src: 'assembled-roster', url: PAST });
+    expect(bea.from.grade).toEqual({ src: 'enrichment', kind: 'maxpreps-career', url: PAST, derived: true });
+    expect(bea.from.height).toEqual({ src: 'enrichment', kind: 'news', url: NEWS });
+    expect(varsity.players.flatMap((l) => Object.values(l.from)).some((c) => c?.src === 'school-roster' || c?.url === SCHOOL)).toBe(false);
   });
 
   it('varsity: MaxPreps still decides once it lists the team, and the school list fills its blanks and is counted', () => {

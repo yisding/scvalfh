@@ -39,12 +39,12 @@
     "clubOnly": 5336,
     "multiSeason": 1850,
     "multiSport": 197,
-    "nameOnly": 1118,
-    "observations": 34895,
-    "players": 17471,
+    "nameOnly": 1121,
+    "observations": 34937,
+    "players": 17474,
     "review": 123,
     "stintConflicts": 235,
-    "stints": 20592,
+    "stints": 20595,
     "withCareer": 11017
   },
   "notes": [
@@ -90412,6 +90412,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1614178d00",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "oliviadongnguyen",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Olivia Dongnguyen",
+      "nameParts": {
+        "first": "Olivia",
+        "last": "Dongnguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Olivia Dongnguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Olivia Dongnguyen",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Dongnguyen",
+              "name": "Olivia Dongnguyen",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -122999,13 +123053,23 @@
           "observations": [
             {
               "grade": 12,
-              "lastName": "Culbertson",
-              "name": "Kenzie Culbertson",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Culbertson",
+              "name": "Kenzie Culbertson",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
             }
           ],
           "positions": [
@@ -154972,13 +155036,24 @@
           "name": "Cassidy Levesque",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Levesque",
-              "name": "Cassidy Levesque",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/cassidy-levesque/?careerid=itddgpdukcgn7"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Levesque",
+              "name": "Cassidy Levesque",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -158242,7 +158317,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
+      "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p25b21bd29c",
@@ -158288,18 +158363,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 10,
+          "grade": null,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Layla Pine",
           "observations": [
             {
-              "grade": 10,
               "lastName": "Pine",
               "name": "Layla Pine",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
             }
           ],
           "positions": [],
@@ -196670,14 +196744,25 @@
           "name": "Marlene Zamora",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Zamora",
-              "name": "Marlene Zamora",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "M"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Zamora",
+              "name": "Marlene Zamora",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [
@@ -270281,21 +270366,23 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": "5'8\"",
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Averie Sui",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "height": "5'8\"",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Sui",
               "name": "Averie Sui",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://prepsoccer.com/player/averie-sui/"
             },
             {
               "classOf": 2028,
@@ -270304,9 +270391,7 @@
               "url": "https://prepsoccer.com/player/averie-sui/"
             }
           ],
-          "positions": [
-            "F, M"
-          ],
+          "positions": [],
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
@@ -280959,10 +281044,15 @@
           "observations": [
             {
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/"
+            },
+            {
               "lastName": "Deteso",
               "name": "Kate Deteso",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [],
@@ -294210,14 +294300,25 @@
           "name": "Tayanna Bonilla",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Bonilla",
-              "name": "Tayanna Bonilla",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "GK"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Bonilla",
+              "name": "Tayanna Bonilla",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "kind": "hudl",
@@ -326026,22 +326127,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
-          "height": "5'7\"",
+          "grade": null,
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Zoe Roeder",
           "observations": [
             {
-              "grade": 9,
-              "height": "5'7\"",
               "lastName": "Roeder",
               "name": "Zoe Roeder",
-              "positions": [
-                "D, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://prepsoccer.com/player/zoe-roeder/"
             },
             {
               "classOf": 2030,
@@ -326050,9 +326146,7 @@
               "url": "https://prepsoccer.com/player/zoe-roeder/"
             }
           ],
-          "positions": [
-            "D, F"
-          ],
+          "positions": [],
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
@@ -376275,11 +376369,17 @@
           "name": "Aria Slawinski",
           "observations": [
             {
+              "derived": true,
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/04/04/player-of-the-year-honors-shared-by-rivals-all-sccal-girls-soccer/"
+            },
+            {
               "lastName": "Slawinski",
               "name": "Aria Slawinski",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [],
@@ -391487,13 +391587,24 @@
           "name": "Mata Overby",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Overby",
-              "name": "Mata Overby",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Overby",
+              "name": "Mata Overby",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -431910,17 +432021,29 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Stateler",
               "name": "Scarlett Stateler",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             }
           ],
           "positions": [
-            "F, M"
+            "F",
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -503918,14 +504041,25 @@
           "name": "Aubrie Ford",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Ford",
-              "name": "Aubrie Ford",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Ford",
+              "name": "Aubrie Ford",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [
@@ -506605,11 +506739,17 @@
           "name": "Zoe Grossman",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Grossman",
               "name": "Zoe Grossman",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
             }
           ],
           "positions": [],
@@ -634423,6 +634563,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9875608d86",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madelyndongnguyen",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Madelyn Dongnguyen",
+      "nameParts": {
+        "first": "Madelyn",
+        "last": "Dongnguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madelyn Dongnguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Madelyn Dongnguyen",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Dongnguyen",
+              "name": "Madelyn Dongnguyen",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -637539,13 +637733,24 @@
           "name": "Ava Marcus",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Marcus",
-              "name": "Ava Marcus",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Marcus",
+              "name": "Ava Marcus",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -638729,13 +638934,25 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "D",
+                "M",
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
               "lastName": "Djacga",
               "name": "Marie-Kristine Djacga",
-              "positions": [
-                "D, M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://www.hudl.com/profile/21888759"
             },
             {
               "classOf": 2027,
@@ -638756,7 +638973,9 @@
             }
           ],
           "positions": [
-            "D, M, F"
+            "D",
+            "M",
+            "F"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -646909,6 +647128,65 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "gonzales"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9be87247b8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "faithvrionis",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Faith Vrionis",
+      "nameParts": {
+        "first": "Faith",
+        "last": "Vrionis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Faith Vrionis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Faith Vrionis",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Vrionis",
+              "name": "Faith Vrionis",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30459537/Faith-Vrionis"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
         }
       ]
     },
@@ -688421,14 +688699,25 @@
           "name": "Brooke Klemens",
           "observations": [
             {
+              "derived": true,
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
+            },
+            {
               "lastName": "Klemens",
               "name": "Brooke Klemens",
-              "positions": [
-                "Midfield"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
             },
             {
               "classOf": 2029,
@@ -688438,7 +688727,7 @@
             }
           ],
           "positions": [
-            "Midfield"
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -708551,13 +708840,24 @@
           "name": "Amilia Federman",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Federman",
-              "name": "Amilia Federman",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Federman",
+              "name": "Amilia Federman",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -742930,12 +743230,22 @@
           "observations": [
             {
               "grade": 12,
-              "lastName": "Briceno",
-              "name": "Isabella Briceno",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/09/harbor-girls-volleyball-knocks-off-aptos-in-sccal-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "GK"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Briceno",
+              "name": "Isabella Briceno",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -800918,10 +801228,15 @@
           "observations": [
             {
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/11/scotts-valley-girls-slip-past-aptos-in-sccal-cross-country-action-local-roundup/"
+            },
+            {
               "lastName": "Culbertson",
               "name": "Pierce Culbertson",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             }
           ],
           "positions": [],
@@ -830224,13 +830539,24 @@
           "observations": [
             {
               "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/12/11/cole-christensens-career-high-24-points-help-lift-soquel-at-scattini-tournament-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "M",
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Santiago",
               "name": "Emilie Santiago",
-              "positions": [
-                "M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "kind": "hudl",
@@ -830239,7 +830565,8 @@
             }
           ],
           "positions": [
-            "M, F"
+            "M",
+            "F"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -902008,21 +902335,30 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": "5'3\"",
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Aris Yu",
           "observations": [
             {
               "grade": 11,
-              "height": "5'3\"",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Yu",
               "name": "Aris Yu",
-              "positions": [
-                "D, M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/"
             },
             {
               "classOf": 2028,
@@ -902032,7 +902368,7 @@
             }
           ],
           "positions": [
-            "D, M, F"
+            "D"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -950484,13 +950820,24 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/12/09/aptos-isabella-hartnett-torches-homestead-for-five-goals-in-8-1-rout-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Hartnett",
               "name": "Isabella Hartnett",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "classOf": 2027,
@@ -950500,7 +950847,8 @@
             }
           ],
           "positions": [
-            "F, M"
+            "F",
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",

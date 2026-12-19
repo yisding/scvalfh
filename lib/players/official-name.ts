@@ -34,7 +34,8 @@
  *   5. Then a spelling with its marks beats the same letters without them: accents, apostrophes and
  *      hyphens ("Téa", "Tea"; "O'Neil", "ONeil"; "Sebastian-Carattini", "Sebastian Carattini").
  *   6. Then the most official source: the school's own published list, then a cited public source
- *      (the overlay: a school site, a newspaper), then MaxPreps' rosters (which the coach types in),
+ *      (the overlay: a school site, a newspaper; then a list put together here, which copies one's spelling),
+ *      then MaxPreps' rosters (which the coach types in),
  *      then a recruiting profile, then the league's all-league list, then a stat sheet. The
  *      all-league lists give full names (rule 2 takes those whatever the source) but are typed
  *      again by the league each year: of the 2026-11 registry's one-against-one spelling ties
@@ -82,6 +83,7 @@ const OFFICIAL_SOURCES: readonly ObservationSource[] = [
   'school-jv-roster',
   'school-freshman-roster',
   'enrichment',
+  'assembled-roster',
   'maxpreps-roster',
   'maxpreps-jv-roster',
   'maxpreps-freshman-roster',

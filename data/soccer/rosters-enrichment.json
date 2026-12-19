@@ -2477,7 +2477,8 @@
         "2026-12-18, searched for a roster (owner's word: build one where 10 or more players are found with high probability): 3 to 5 found, none built. Shown on the site: SHP's varsity soccer teams on shschools.org (2026-27 and 2025-26) give schedules only; MaxPreps lists nobody for 2026-27 or 2025-26; Hudl's Girls Varsity Soccer roster (team 276768) is a carried-over list, 21 of its 23 entries graduates or with no class year, and its JV and freshman teams are empty; SportsRecruits has no organization page for the school; NCSA's school page lists three athletes of the class of 2021; a Hudl athlete search of the 972 untied players of the Bay Area clubs' league rosters found one profile on the school's soccer team (Aris Yu).",
         "2026-12-19, partial roster (owner's decision that day: show the partial roster): otherRosters listed held the seven players still at the school whom recent records place on the team (six once The Heartbeat was read, the next note), MaxPreps' all-time roster (2024-25: Djacga, Amirkhan, Yu, Sui, Grossman) the link. The other 2024-25 non-seniors (Abby Gruber, Lauryn Masetti, Addy Davis, Sabine Mendoza, Nathalia Herrera, Lewa White, Talia Samuels, juniors then) and the 2025-26 all-league Nava Ammari and Talia Samuels are of the class of 2026. The Heartbeat's index (shschools.org) shows only its latest issue and loads its archive by script, so only the November 11, 2026 issue was read; web searches found no other article on the team.",
         "2026-12-19, The Heartbeat (shpmedia.org, the owner's leads; its WordPress search for 'soccer' read): 'Girls Varsity Soccer Redefines Success' (February 6, 2026, by Marie Djacga '27) counts the 2025-26 team as seven freshmen, three sophomores, one junior and eight seniors and names Brooke Klemens '29 a starting midfielder, the seniors Sabine Mendoza, Lauryn Masetti and Talia Samuels captains; 'Aris Yu Kicks Off Recruitment Season' (September 11, 2026) has Yu a junior, on varsity since her freshman year, with two seasons left for SHP; 'Commits on Campus: Out on the Pitch' (March 18, 2026) has Djacga committed to Harvard, at De Anza Force since elementary school. The one 2025-26 junior is Djacga (a 2025-26 all-league pick), so Brooke Amirkhan, a sophomore on the 2024-25 roster, was not on that varsity and nothing places her on this season's: taken off the list, and her club tie with her. The owner reports (2026-12-19) that she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity list (its team Instagram, read 2026-12-05), and its JV has no list, so she is on no tracked roster and keeps no club tie.",
-        "2026-12-19, PrepSoccer and TopDrawerSoccer (the owner's leads): PrepSoccer's SHP team page (prepsoccer.com/team/ca/sacred-heart-prep/, 'Sacred Heart Prep Soccer | Atherton, CA') lists three players, each on a page she has claimed that links that team page: Aris Yu (2028, 5'3\" D/M, FC Bay Area Surf ECNL), Averie Sui (2028, 5'8\" F/M, 1974 Newark FC) and Zoe Roeder (2030, 5'7\" D/F, MVLA ECNL, profile created July 20, 2026). Roeder was added as a freshman the page places at the school; MVLA's ECNL G2011/12 roster lists her with the class of 2030. Sui's page settles her club between the two Girls Academy 09/10 rosters that list her (Silicon Valley SA, 1974 Newark FC), but 1974 Newark FC has no record in clubs.json, so no tie. TopDrawerSoccer's SHP roster (tid-26707) lists four players, three of them graduates (classes of 2021, 2022, 2025) and Aris Yu (2028, committed to Brown)."
+        "2026-12-19, PrepSoccer and TopDrawerSoccer (the owner's leads): PrepSoccer's SHP team page (prepsoccer.com/team/ca/sacred-heart-prep/, 'Sacred Heart Prep Soccer | Atherton, CA') lists three players, each on a page she has claimed that links that team page: Aris Yu (2028, 5'3\" D/M, FC Bay Area Surf ECNL), Averie Sui (2028, 5'8\" F/M, 1974 Newark FC) and Zoe Roeder (2030, 5'7\" D/F, MVLA ECNL, profile created July 20, 2026). Roeder was added as a freshman the page places at the school; MVLA's ECNL G2011/12 roster lists her with the class of 2030. Sui's page settles her club between the two Girls Academy 09/10 rosters that list her (Silicon Valley SA, 1974 Newark FC), but 1974 Newark FC has no record in clubs.json, so no tie. TopDrawerSoccer's SHP roster (tid-26707) lists four players, three of them graduates (classes of 2021, 2022, 2025) and Aris Yu (2028, committed to Brown).",
+        "2026-12-19, provenance (CodeRabbit on #382): the list is read as its own source (assembled-roster), each row naming only the player and the page that places her; every grade and position moved to listedFills with its page, kind and, for a grade worked out from another season, derived. Values only a recruiting profile or a club roster gave were dropped, those kinds filling nothing. Added the same day (the owner's lead): Faith Vrionis, Olivia and Madelyn Dongnguyen, from the San Mateo Daily Journal of 2026-12-03, a story behind the paper's subscriber wall, so its words are as the owner gave them; the page's metadata gives the date. ECNL's 2026-27 league rosters (data/soccer/club-rosters.json) agree on the class years: Olivia-Vanha and Madelyne-Vanha Dongnguyen, 2030 (MVLA ECNL G2011/12), Faith Vrionis, 2029 (Force (CA) ECNL G2010/11)."
       ],
       "players": [],
       "slug": "sacred-heart-prep",
@@ -2491,56 +2492,198 @@
         "status": "listed",
         "checkedOn": "2026-12-19",
         "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/",
-        "summary": "A partial list, put together by this site (owner's decision, 2026-12-19): neither MaxPreps nor the school publishes a roster for this season, so these are the seven players at the school whom recent public records place on its team or at the school as soccer players. Four are on SHP's 2024-25 roster on MaxPreps' all-time roster page, linked here: Marie-Kristine Djacga (a sophomore then), Aris Yu, Averie Sui and Zoe Grossman (freshmen). Marie Djacga, Aris Yu, Averie Sui, Brooke Klemens and Layla Pine were 2025-26 West Bay Athletic League all-league picks for SHP. The school's student paper, The Heartbeat (shpmedia.org), names Brooke Klemens ('29) as a starting midfielder in February 2026, Aris Yu ('28) as a junior on varsity with two seasons left to play in September 2026, and Marie Djacga ('27), committed to Harvard, in March 2026. Zoe Roeder, a freshman, is on no earlier list: her own PrepSoccer page (claimed) places her at SHP in the class of 2030, a defender and forward for MVLA's ECNL team; it does not name the school's team. Aris Yu's and Averie Sui's claimed PrepSoccer pages also name SHP, and give the heights shown. Layla Pine's class of 2029 is from her club roster (Mustang ECNL). Grades are those class years for 2026-27. Zoe Grossman rests on the 2024-25 roster alone. Anyone else on this season's team is missing, among them five of the seven freshmen The Heartbeat counted on the 2025-26 team.",
+        "summary": "A partial list, put together by this site (owner's decision, 2026-12-19): neither MaxPreps nor the school publishes a roster for this season, so these are the ten players at the school whom public records place on its team or at the school as soccer players. Each name links the page that places her: Marie Djacga's Hudl profile on the school's varsity team; The Heartbeat (the school's student paper) for Aris Yu, a junior on varsity in September 2026, and Brooke Klemens, a starting midfielder in February 2026; Averie Sui's and Zoe Roeder's claimed PrepSoccer pages, which name the school; MaxPreps' 2024-25 roster for Zoe Grossman; the West Bay Athletic League's 2025-26 all-league list for Layla Pine; and the San Mateo Daily Journal of December 3, 2026 for Faith Vrionis, a sophomore, and the freshman twins Olivia and Madelyn Dongnguyen, who scored in their varsity debuts (added on the owner's word, 2026-12-19). MaxPreps' all-time roster page, linked here, carries the 2024-25 team. Every grade and position shown is cited to its own page: a grade worked out from another season's roster or class year is marked so. A recruiting profile or a club roster fills no value on this site, so Sui's, Yu's and Roeder's PrepSoccer heights and positions, and Pine's and Roeder's class years (their club rosters), are not shown. Anyone else on this season's team is missing.",
         "assembledHere": true,
         "players": [
           {
             "firstName": "Marie-Kristine",
             "lastName": "Djacga",
-            "position": "D, M, F",
-            "grade": 12
+            "position": null,
+            "source": "https://www.hudl.com/profile/21888759"
           },
           {
             "firstName": "Aris",
             "lastName": "Yu",
-            "position": "D, M, F",
-            "grade": 11,
-            "height": "5'3\""
+            "position": null,
+            "source": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/"
           },
           {
             "firstName": "Averie",
             "lastName": "Sui",
-            "position": "F, M",
-            "grade": 11,
-            "height": "5'8\""
+            "position": null,
+            "source": "https://prepsoccer.com/player/averie-sui/"
           },
           {
             "firstName": "Zoe",
             "lastName": "Grossman",
             "position": null,
-            "grade": 11
+            "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
           },
           {
             "firstName": "Brooke",
             "lastName": "Klemens",
-            "position": "Midfield",
-            "grade": 10
+            "position": null,
+            "source": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
           },
           {
             "firstName": "Layla",
             "lastName": "Pine",
             "position": null,
-            "grade": 10
+            "source": "https://hs.wbalsports.org/alsocg2526.html"
+          },
+          {
+            "firstName": "Faith",
+            "lastName": "Vrionis",
+            "position": null,
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
           },
           {
             "firstName": "Zoe",
             "lastName": "Roeder",
-            "position": "D, F",
-            "grade": 9,
-            "height": "5'7\""
+            "position": null,
+            "source": "https://prepsoccer.com/player/zoe-roeder/"
+          },
+          {
+            "firstName": "Olivia",
+            "lastName": "Dongnguyen",
+            "position": null,
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+          },
+          {
+            "firstName": "Madelyn",
+            "lastName": "Dongnguyen",
+            "position": null,
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
           }
         ]
-      }
+      },
+      "listedFills": [
+        {
+          "firstName": "Marie-Kristine",
+          "lastName": "Djacga",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "hudl",
+            "source": "https://www.hudl.com/profile/21888759",
+            "confidence": "high",
+            "note": "Her Hudl profile, as Marie Djacga: 'Sacred Heart Prep - Girls Varsity Soccer / D, M, F / Class of 2027' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "D",
+              "M",
+              "F"
+            ],
+            "kind": "hudl",
+            "source": "https://www.hudl.com/profile/21888759",
+            "confidence": "medium",
+            "note": "Her Hudl profile on the school's varsity team: 'D, M, F' (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Aris",
+          "lastName": "Yu",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/",
+            "confidence": "medium",
+            "note": "The Heartbeat (SHP's student paper), 2026-09-11: Yu a junior, on varsity since her freshman year (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/",
+            "confidence": "low",
+            "note": "MaxPreps' 2024-25 Sacred Heart Prep roster: Aris Yu, 'D' (read twice, 2026-12-19); a position two seasons old, the only one a page that may fill one gives."
+          }
+        },
+        {
+          "firstName": "Averie",
+          "lastName": "Sui",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2024-25 Sacred Heart Prep roster: Averie Sui as Fr. -> grade 11 in 2026-27 (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Zoe",
+          "lastName": "Grossman",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2024-25 Sacred Heart Prep roster: Zoe Grossman as Fr. -> grade 11 in 2026-27 (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Brooke",
+          "lastName": "Klemens",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "news",
+            "source": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/",
+            "confidence": "medium",
+            "note": "The Heartbeat, 2026-02-06: 'Brooke Klemens '29' -> grade 10 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "M"
+            ],
+            "kind": "news",
+            "source": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/",
+            "confidence": "medium",
+            "note": "The Heartbeat, 2026-02-06: a starting midfielder (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Faith",
+          "lastName": "Vrionis",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html",
+            "confidence": "medium",
+            "note": "San Mateo Daily Journal, 2026-12-03 (behind the paper's subscriber wall; its words as the owner gave them, 2026-12-19, and the date from the page's own metadata): 'Faith Vrionis, another sophomore, rounded out the scoring for the Gators.'"
+          }
+        },
+        {
+          "firstName": "Olivia",
+          "lastName": "Dongnguyen",
+          "grade": {
+            "value": 9,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html",
+            "confidence": "medium",
+            "note": "San Mateo Daily Journal, 2026-12-03 (behind the paper's subscriber wall; its words as the owner gave them, 2026-12-19, and the date from the page's own metadata): 'The Dongnguyen freshmen twins, Olivia and Madelyn Dongnguyen, both got in the scoring column in their varsity debuts.'"
+          }
+        },
+        {
+          "firstName": "Madelyn",
+          "lastName": "Dongnguyen",
+          "grade": {
+            "value": 9,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html",
+            "confidence": "medium",
+            "note": "San Mateo Daily Journal, 2026-12-03 (behind the paper's subscriber wall; its words as the owner gave them, 2026-12-19, and the date from the page's own metadata): 'The Dongnguyen freshmen twins, Olivia and Madelyn Dongnguyen, both got in the scoring column in their varsity debuts.'"
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -3098,7 +3241,8 @@
       "coaches": [],
       "notes": [
         "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), and MaxPreps lists nobody either, so there is nothing to fill.",
-        "2026-12-19, roster put together (owner's word of 2026-12-18; the owner asked on 2026-12-19 for Aptos to be researched as St. Ignatius and Sacred Heart Prep were): 14 players found with high probability, so otherRosters listed holds them, marked assembledHere; and Cassidy Levesque on the owner's word the same day (a junior defender on MaxPreps' 2025-26 roster, named in no story since). Read: the Santa Cruz Sentinel's stories (its WordPress search, santacruzsentinel.com/wp-json/wp/v2/posts?search=…; every 2026-27 game story, Dec. 1-16, the 2025-26 game stories and the all-SCCAL list of April 4, 2026, and this fall's cross country, tennis and volleyball stories), the Pajaronian's all-SCCAL list (April 13, 2026) and its Jan. 30, 2026 correction, MaxPreps' 2025-26 varsity roster (last updated 2025-12-29) and all-time page, each source read twice. Empty: MaxPreps' 2026-27 rosters and stats, the school's site, Hudl's Aptos girls varsity team (969058, one season, no roster), MaxPreps' 2025-26 JV roster; no SportsRecruits organization page; PrepSoccer, TopDrawerSoccer and NCSA name only older players. The team's Instagram was not read (it asks for a login)."
+        "2026-12-19, roster put together (owner's word of 2026-12-18; the owner asked on 2026-12-19 for Aptos to be researched as St. Ignatius and Sacred Heart Prep were): 14 players found with high probability, so otherRosters listed holds them, marked assembledHere; and Cassidy Levesque on the owner's word the same day (a junior defender on MaxPreps' 2025-26 roster, named in no story since). Read: the Santa Cruz Sentinel's stories (its WordPress search, santacruzsentinel.com/wp-json/wp/v2/posts?search=…; every 2026-27 game story, Dec. 1-16, the 2025-26 game stories and the all-SCCAL list of April 4, 2026, and this fall's cross country, tennis and volleyball stories), the Pajaronian's all-SCCAL list (April 13, 2026) and its Jan. 30, 2026 correction, MaxPreps' 2025-26 varsity roster (last updated 2025-12-29) and all-time page, each source read twice. Empty: MaxPreps' 2026-27 rosters and stats, the school's site, Hudl's Aptos girls varsity team (969058, one season, no roster), MaxPreps' 2025-26 JV roster; no SportsRecruits organization page; PrepSoccer, TopDrawerSoccer and NCSA name only older players. The team's Instagram was not read (it asks for a login).",
+        "2026-12-19, provenance (CodeRabbit on #382): the list is read as its own source (assembled-roster), each row naming only the player and the page that places her; every grade and position moved to listedFills with its page, kind and, for a grade worked out from another season, derived. Values only a recruiting profile or a club roster gave were dropped, those kinds filling nothing. The Sentinel's stories were read again for each player's page and for every grade a story of this season states."
       ],
       "players": [],
       "slug": "aptos",
@@ -3116,101 +3260,394 @@
         "status": "listed",
         "checkedOn": "2026-12-19",
         "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
-        "summary": "A list put together by this site (owner's word, 2026-12-18: build a roster where 10 or more players are found with high probability): neither MaxPreps nor the school (aptosathletics.com) lists anybody for 2026-27, so these are the 15 players whom this season's game stories, or last season's roster with a record of them at the school this fall, place on the team. Ten are named in the Santa Cruz Sentinel's stories of this season's first six games (Dec. 1-14, 2026): Isabella Hartnett, Scarlett Stateler, Kenzie Culbertson, Marlene Zamora, Aubrie Ford, Tayanna Bonilla, Emilie Santiago, Pierce Culbertson, Aria Slawinski and Kate Deteso. Five are returning non-seniors of MaxPreps' 2025-26 roster (linked here; 19 players, 6 seniors) not yet named this season: Mata Overby and Isabella Briceno (seniors at the school this fall, in cross country and volleyball), Ava Marcus, Amilia Federman and Cassidy Levesque (on the owner's word, 2026-12-19: her only soccer record is that roster, and her own claimed MaxPreps career page has her a senior, class of 2027). Pierce Culbertson, Slawinski and Deteso played for the 2025-26 varsity (the Sentinel's game stories, the 2025-26 all-SCCAL honourable mentions) though MaxPreps' roster missed them. Grades are 2025-26's plus one (MaxPreps, and the papers' 'freshman' for the three it missed); positions are 2025-26's MaxPreps positions, numbers left out. Kenzie Culbertson is the Sentinel's spelling (MaxPreps 'Kenzi Culberson'). Left out: the six 2025-26 seniors; Emma Garcia, on that MaxPreps roster but not on the team by the Pajaronian's correction of Jan. 30, 2026; Gigi Zuniga, at MVLA since 2025. Anyone new to varsity this season and not yet named in a story is missing.",
+        "summary": "A list put together by this site (owner's word, 2026-12-18: build a roster where 10 or more players are found with high probability): neither MaxPreps nor the school (aptosathletics.com) lists anybody for 2026-27, so these are the 15 players whom this season's game stories, or last season's roster with a record of them at the school this fall, place on the team. Each name links the page that places her. Ten are named in the Santa Cruz Sentinel's stories of this season's first games (Dec. 2-13, 2026): Isabella Hartnett, Scarlett Stateler, Kenzie Culbertson, Marlene Zamora, Aubrie Ford, Tayanna Bonilla, Emilie Santiago, Pierce Culbertson, Aria Slawinski and Kate Deteso. Five are returning non-seniors of MaxPreps' 2025-26 roster (linked here; 19 players, 6 seniors) not yet named this season, and link that roster: Mata Overby and Isabella Briceno (seniors at the school this fall, in cross country and volleyball), Ava Marcus, Amilia Federman and Cassidy Levesque (on the owner's word, 2026-12-19). Pierce Culbertson, Slawinski and Deteso played for the 2025-26 varsity (the Sentinel's game stories, the 2025-26 all-SCCAL honourable mentions) though MaxPreps' roster missed them. Every grade and position is cited to its own page: a grade a story of this season states (Hartnett, Stateler, both Culbertsons, Briceno, Santiago, Deteso) is shown as read; the others are worked out from MaxPreps' 2025-26 roster, Levesque's claimed career page or the 2025-26 all-SCCAL list, and marked so. Positions are last season's MaxPreps positions; numbers left out. Kenzie Culbertson is the Sentinel's spelling (also 'Kenzi'; MaxPreps 'Kenzi Culberson'). Left out: the six 2025-26 seniors; Emma Garcia, on that MaxPreps roster but not on the team by the Pajaronian's correction of Jan. 30, 2026; Gigi Zuniga, at MVLA since 2025. Anyone new to varsity this season and not yet named in a story is missing.",
         "assembledHere": true,
         "players": [
           {
             "firstName": "Isabella",
             "lastName": "Hartnett",
-            "position": "F, M",
-            "grade": 12
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
           },
           {
             "firstName": "Scarlett",
             "lastName": "Stateler",
-            "position": "F, M",
-            "grade": 12
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
           },
           {
             "firstName": "Kenzie",
             "lastName": "Culbertson",
-            "position": "D",
-            "grade": 12
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
           },
           {
             "firstName": "Marlene",
             "lastName": "Zamora",
-            "position": "M",
-            "grade": 12
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
           },
           {
             "firstName": "Aubrie",
             "lastName": "Ford",
-            "position": "F",
-            "grade": 12
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
           },
           {
             "firstName": "Mata",
             "lastName": "Overby",
-            "position": "D",
-            "grade": 12
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
           },
           {
             "firstName": "Isabella",
             "lastName": "Briceno",
-            "position": "GK",
-            "grade": 12
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
           },
           {
             "firstName": "Cassidy",
             "lastName": "Levesque",
-            "position": "D",
-            "grade": 12
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
           },
           {
             "firstName": "Tayanna",
             "lastName": "Bonilla",
-            "position": "GK",
-            "grade": 11
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
           },
           {
             "firstName": "Emilie",
             "lastName": "Santiago",
-            "position": "M, F",
-            "grade": 11
+            "position": null,
+            "source": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
           },
           {
             "firstName": "Ava",
             "lastName": "Marcus",
-            "position": "F",
-            "grade": 11
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
           },
           {
             "firstName": "Amilia",
             "lastName": "Federman",
-            "position": "F",
-            "grade": 11
+            "position": null,
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
           },
           {
             "firstName": "Pierce",
             "lastName": "Culbertson",
             "position": null,
-            "grade": 10
+            "source": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
           },
           {
             "firstName": "Aria",
             "lastName": "Slawinski",
             "position": null,
-            "grade": 10
+            "source": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
           },
           {
             "firstName": "Kate",
             "lastName": "Deteso",
             "position": null,
-            "grade": 10
+            "source": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
           }
         ]
-      }
+      },
+      "listedFills": [
+        {
+          "firstName": "Isabella",
+          "lastName": "Hartnett",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/12/09/aptos-isabella-hartnett-torches-homestead-for-five-goals-in-8-1-rout-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Senior Isabella Hartnett scored a natural hat trick' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Isabella Hartnett, 'FORW, MF' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Scarlett",
+          "lastName": "Stateler",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'seniors Charlotte Long and New Mexico State University soccer commit Scarlett Stateler' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "F",
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Scarlett Stateler, 'FORW, MF' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Kenzie",
+          "lastName": "Culbertson",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Aptos senior Kenzie Culbertson' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Kenzi Culberson, 'D' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Marlene",
+          "lastName": "Zamora",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Marlene Zamora as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "M"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Marlene Zamora, 'MF' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Aubrie",
+          "lastName": "Ford",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Aubrie Ford as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Aubrie Ford, 'FORW' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Mata",
+          "lastName": "Overby",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Mata Overby as Jr. -> grade 12 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Mata Overby, 'D' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Isabella",
+          "lastName": "Briceno",
+          "grade": {
+            "value": 12,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/09/09/harbor-girls-volleyball-knocks-off-aptos-in-sccal-opener-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Senior opposite hitter Isabella Briceno made 10 kills and five blocks for the Mariners' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Isabella Briceno, 'GK' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Cassidy",
+          "lastName": "Levesque",
+          "grade": {
+            "value": 12,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/cassidy-levesque/?careerid=itddgpdukcgn7",
+            "confidence": "medium",
+            "note": "Her MaxPreps career page, claimed: class of 2027 -> grade 12 in 2026-27; MaxPreps' 2025-26 roster has her a junior (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "D"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Cassidy Levesque, 'D' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Tayanna",
+          "lastName": "Bonilla",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Tayanna Bonilla as So. -> grade 11 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "GK"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Tayanna Bonilla, 'GK' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Emilie",
+          "lastName": "Santiago",
+          "grade": {
+            "value": 11,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/12/11/cole-christensens-career-high-24-points-help-lift-soquel-at-scattini-tournament-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Junior Emilie Santiago scored twice in the first half' (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "M",
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Emilie Santiago, 'MF, FORW' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Ava",
+          "lastName": "Marcus",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Ava Marcus as So. -> grade 11 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Ava Marcus, 'FORW' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Amilia",
+          "lastName": "Federman",
+          "grade": {
+            "value": 11,
+            "derived": true,
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Amilia Federman as So. -> grade 11 in 2026-27 (read twice, 2026-12-19)."
+          },
+          "positions": {
+            "value": [
+              "F"
+            ],
+            "kind": "maxpreps-career",
+            "source": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/",
+            "confidence": "medium",
+            "note": "MaxPreps' 2025-26 Aptos roster: Amilia Federman, 'FORW, STRK' (read twice, 2026-12-19); last season's position, none is published for this one."
+          }
+        },
+        {
+          "firstName": "Pierce",
+          "lastName": "Culbertson",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/09/11/scotts-valley-girls-slip-past-aptos-in-sccal-cross-country-action-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Sophomore Pierce Culbertson' (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Aria",
+          "lastName": "Slawinski",
+          "grade": {
+            "value": 10,
+            "derived": true,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/04/04/player-of-the-year-honors-shared-by-rivals-all-sccal-girls-soccer/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel's all-SCCAL list of April 4, 2026: 'Aria Slawinski (Aptos), Fr' -> grade 10 in 2026-27 (read twice, 2026-12-19)."
+          }
+        },
+        {
+          "firstName": "Kate",
+          "lastName": "Deteso",
+          "grade": {
+            "value": 10,
+            "derived": false,
+            "kind": "news",
+            "source": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/",
+            "confidence": "medium",
+            "note": "Santa Cruz Sentinel: 'Deteso, a sophomore, won 6-1, 6-1' (read twice, 2026-12-19)."
+          }
+        }
+      ]
     },
     {
       "coaches": [],

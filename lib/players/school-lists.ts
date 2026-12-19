@@ -35,6 +35,7 @@ export const VarsitySchoolListInput = z.looseObject({
   status: text,
   checkedOn: text.optional(),
   source: text.optional(),
+  assembledHere: z.literal(true).optional(),
   players: z
     .array(
       z.looseObject({
@@ -45,6 +46,7 @@ export const VarsitySchoolListInput = z.looseObject({
         grade: grade.nullable().optional(),
         height: z.string().nullable().optional(),
         captain: z.boolean().optional(),
+        source: text.optional(),
       }),
     )
     .optional(),
@@ -86,6 +88,8 @@ export interface SchoolListRow {
   captain: boolean;
   /** False when the list gives the name to two rows under two numbers: it then names neither of them. */
   identifies: boolean;
+  /** A list put together here (SchoolList `assembled`): the page that places this player, which her name is read from. */
+  url: string | null;
 }
 
 /** The squads a school's own list can be of. */
@@ -101,24 +105,29 @@ export interface SchoolList<L extends SchoolListLevel = 'varsity' | 'jv'> {
   checkedOn: string | null;
   /** The season the list says it is for ("2026-27"); null for a list filed in a file that is one season's as a whole. */
   season: string | null;
+  /**
+   * True for a list this site put together from several pages (otherRosters `assembledHere`), not the school's own:
+   * read as the source `assembled-roster`, each row's name from its own page (`url`), every other value a fill.
+   */
+  assembled: boolean;
   rows: SchoolListRow[];
 }
 
-function listOf<L extends SchoolListLevel>(head: Omit<SchoolList<L>, 'rows'>, rows: ReadonlyArray<Omit<SchoolListRow, 'index' | 'identifies'>>): SchoolList<L> {
+function listOf<L extends SchoolListLevel>(head: Omit<SchoolList<L>, 'rows'>, rows: ReadonlyArray<Omit<SchoolListRow, 'index' | 'identifies' | 'url'> & { url?: string | null }>): SchoolList<L> {
   const numbers = new Map<string, Set<string>>();
   for (const r of rows) {
     const set = numbers.get(nameKey(r.name)) ?? new Set<string>();
     if (r.jersey !== null) set.add(r.jersey);
     numbers.set(nameKey(r.name), set);
   }
-  return { ...head, rows: rows.map((r, index) => ({ ...r, index, identifies: (numbers.get(nameKey(r.name))?.size ?? 0) <= 1 })) };
+  return { ...head, rows: rows.map((r, index) => ({ ...r, url: r.url ?? null, index, identifies: (numbers.get(nameKey(r.name))?.size ?? 0) <= 1 })) };
 }
 
 /** A team's varsity list, from its `otherRosters`; null unless that is a `listed` one with players. */
 export function varsitySchoolList(team: string, other: z.infer<typeof VarsitySchoolListInput> | undefined): SchoolList | null {
   if (other?.status !== 'listed' || !other.players) return null;
   return listOf(
-    { team, level: 'varsity', url: other.source ?? null, checkedOn: other.checkedOn ?? null, season: null },
+    { team, level: 'varsity', url: other.source ?? null, checkedOn: other.checkedOn ?? null, season: null, assembled: other.assembledHere === true },
     other.players.map((p) => ({
       name: `${p.firstName} ${p.lastName}`,
       firstName: p.firstName,
@@ -128,6 +137,7 @@ export function varsitySchoolList(team: string, other: z.infer<typeof VarsitySch
       position: p.position,
       height: p.height != null && HEIGHT.test(p.height) ? p.height : null,
       captain: p.captain === true,
+      url: p.source ?? null,
     })),
   );
 }
@@ -147,7 +157,7 @@ export function freshmanSchoolList(entry: z.infer<typeof FreshmanSchoolListInput
 
 function siteList<L extends 'jv' | 'freshman'>(entry: z.infer<typeof JvSchoolListInput>, level: L): SchoolList<L> {
   return listOf(
-    { team: entry.slug, level, url: entry.pageUrl, checkedOn: entry.checkedOn ?? null, season: entry.season },
+    { team: entry.slug, level, url: entry.pageUrl, checkedOn: entry.checkedOn ?? null, season: entry.season, assembled: false },
     entry.players.map((p) => ({
       name: p.name,
       firstName: null,

@@ -118,7 +118,8 @@ const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>
  * anything else (a career page, a current-season page with no year in its path).
  */
 export function seasonPage(url: string): { season: string; jv: boolean; label: string } | null {
-  const m = /^https:\/\/www\.maxpreps\.com\/.+\/field-hockey\/(?:(jv|freshman)\/)?(\d{2})-(\d{2})\/roster\/?$/.exec(url);
+  // Any sport's: field hockey's "/field-hockey/25-26/roster/", soccer's "/soccer/girls/winter/jv/25-26/roster/".
+  const m = /^https:\/\/www\.maxpreps\.com\/.+?\/(?:(jv|freshman)\/)?(\d{2})-(\d{2})\/roster\/?$/.exec(url);
   if (!m) return null;
   const season = `20${m[2]}-${m[3]}`;
   const level = m[1] === 'jv' ? ' JV' : m[1] === 'freshman' ? ' freshman' : '';

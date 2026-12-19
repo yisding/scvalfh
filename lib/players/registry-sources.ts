@@ -73,9 +73,17 @@ export const EnrichmentInput = z.looseObject({
     z.looseObject({
       slug: text,
       otherRosters: VarsitySchoolListInput.optional(),
-      /** Another page's grade for a player of the school's list (lib/players/rosters.ts ListedFillSchema). */
+      /** Another page's grade, positions or height for a player of the school's list (lib/players/rosters.ts ListedFillSchema). */
       listedFills: z
-        .array(z.looseObject({ firstName: text, lastName: text, grade: z.looseObject({ value: z.number().int().min(9).max(12), derived: z.boolean(), ...sourced }) }))
+        .array(
+          z.looseObject({
+            firstName: text,
+            lastName: text,
+            grade: z.looseObject({ value: z.number().int().min(9).max(12), derived: z.boolean(), ...sourced }).optional(),
+            positions: z.looseObject({ value: z.array(text).min(1), ...sourced }).optional(),
+            height: z.looseObject({ value: text, ...sourced }).optional(),
+          }),
+        )
         .optional(),
       players: z.array(
         z.looseObject({
@@ -198,10 +206,14 @@ function splitRows(identity: PlayerIdentity, sport: SportId): Set<string> {
 
 type ListedFill = NonNullable<z.infer<typeof EnrichmentInput>['teams'][number]['listedFills']>[number];
 
-/** A listed player's recorded grade as the registry holds an overlay fill; none when nobody recorded one. */
-function fillGrade(grade: ListedFill['grade'] | undefined): Observation[] {
-  if (grade === undefined) return [];
-  return [{ src: 'enrichment', kind: grade.kind, url: grade.source, grade: grade.value, ...(grade.derived ? { derived: true as const } : {}) }];
+/** A listed player's recorded values as the registry holds overlay fills, one per page; none when nobody recorded one. */
+function fillsOf(fill: ListedFill | undefined): Observation[] {
+  if (fill === undefined) return [];
+  const out: Observation[] = [];
+  if (fill.grade) out.push({ src: 'enrichment', kind: fill.grade.kind, url: fill.grade.source, grade: fill.grade.value, ...(fill.grade.derived ? { derived: true as const } : {}) });
+  if (fill.positions) out.push({ src: 'enrichment', kind: fill.positions.kind, url: fill.positions.source, positions: [...fill.positions.value] });
+  if (fill.height && HEIGHT.test(fill.height.value)) out.push({ src: 'enrichment', kind: fill.height.kind, url: fill.height.source, height: fill.height.value });
+  return out;
 }
 
 /** One team's overlay records joined to the rows of its MaxPreps page (lib/players/overlay-join.ts). */
@@ -348,13 +360,17 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
   // business (lib/players/team-rosters-build.ts), not the registry's.
   const fromSchoolList = (list: SchoolList<SchoolListLevel>, file: string, fills: readonly ListedFill[] = []) => {
-    const fillOf = new Map(fills.map((f) => [nameKey(`${f.firstName} ${f.lastName}`), f.grade] as const));
+    const fillOf = new Map(fills.map((f) => [nameKey(`${f.firstName} ${f.lastName}`), f] as const));
+    // A list put together here (lib/players/school-lists.ts `assembled`) is its own source, and each of its names is
+    // read from the page that places that player, not from the page the list links.
+    const src: ObservationSource = list.assembled ? 'assembled-roster' : SCHOOL_LIST_SOURCE[list.level];
     for (const row of list.rows) {
       // A name the list gives two players identifies neither, as player-index.json leaves such a name out.
       if (!row.identifies) {
         skipped.push(`${sport} ${file} ${list.team}: "${row.name}" is on the list under two numbers: left out`);
         continue;
       }
+      const url = row.url ?? list.url;
       sightings.push({
         ...base(list.team, list.level),
         careerIds: [],
@@ -362,8 +378,8 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
         ...(row.firstName !== null ? { firstName: row.firstName, lastName: row.lastName } : {}),
         observations: [
           {
-            src: SCHOOL_LIST_SOURCE[list.level],
-            ...(list.url !== null ? { url: list.url } : {}),
+            src,
+            ...(url !== null ? { url } : {}),
             name: row.name,
             ...(row.jersey !== null ? { jersey: row.jersey } : {}),
             ...(row.grade !== null ? { grade: row.grade } : {}),
@@ -372,8 +388,8 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
             ...(row.captain ? { captain: true as const } : {}),
           },
           // What a person recorded from another page for a listed player (the overlay's `listedFills`), read as the
-          // overlay's per-row records are: a fill the list's own grade outranks (lib/players/team-rosters-build.ts).
-          ...fillGrade(fillOf.get(nameKey(row.name))),
+          // overlay's per-row records are: a fill the list's own value outranks (lib/players/team-rosters-build.ts).
+          ...fillsOf(fillOf.get(nameKey(row.name))),
         ],
       });
     }
