@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { chooseNames, isNicknameOf, type SpellingSeen } from '../lib/players/official-name';
+import { chooseNames, isNicknameOf, supportKey, type SpellingSeen } from '../lib/players/official-name';
 import type { ObservationSource } from '../lib/players/registry-schema';
 
 const at = (name: string, src: ObservationSource, season = '26-27'): SpellingSeen => ({ name, src, season });
@@ -142,5 +142,21 @@ describe('chooseNames', () => {
     const seen = [at('Olivia Seaman', 'maxpreps-roster'), at('Olivia Seamane', 'enrichment'), at('Olivia Seaman', 'maxpreps-jv-roster')];
     const names = [...new Set(seen.map((s) => s.name))];
     expect(chooseNames(names, seen).name).toBe(chooseNames([...names].reverse(), [...seen].reverse()).name);
+  });
+});
+
+describe('supportKey: a list put together here is never a vote of its own (CodeRabbit on #383)', () => {
+  const news = 'https://news.example.com/2026/12/02/roundup/';
+  it('counts a copied MaxPreps season roster as MaxPreps in that season', () => {
+    const mp = 'https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/';
+    expect(supportKey({ src: 'assembled-roster', season: '26-27', url: mp })).toBe(supportKey({ src: 'maxpreps-roster', season: '25-26' }));
+  });
+  it('counts any other page with the overlay, so a page both cite is one vote', () => {
+    expect(supportKey({ src: 'assembled-roster', season: '26-27', url: news })).toBe(supportKey({ src: 'enrichment', season: '26-27', url: news }));
+    expect(supportKey({ src: 'assembled-roster', season: '26-27' })).toBe('enrichment 26-27');
+  });
+  it('leaves every other source as its family and season', () => {
+    expect(supportKey({ src: 'maxpreps-jv-roster', season: '26-27' })).toBe('maxpreps 26-27');
+    expect(supportKey({ src: 'school-roster', season: '26-27', url: news })).toBe('school-roster 26-27');
   });
 });

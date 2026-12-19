@@ -96,6 +96,8 @@ describe('roster-view', () => {
     expect(seasonPage('https://www.maxpreps.com/ca/san-jose/leland-chargers/field-hockey/jv/25-26/roster/')?.label).toBe(
       '2025-26 JV roster',
     );
+    expect(seasonPage('https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/')?.label).toBe('2025-26 roster');
+    expect(seasonPage('https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/jv/25-26/roster/')?.label).toBe('2025-26 JV roster');
     expect(seasonPage('https://www.maxpreps.com/ca/cupertino/homestead-mustangs/field-hockey/jv/roster/')).toBeNull();
     expect(seasonPage('https://www.maxpreps.com/ca/x/y/athletes/z/?careerid=abc')).toBeNull();
   });

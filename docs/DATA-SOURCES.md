@@ -4396,6 +4396,16 @@ assembler per sport built the files from them with a second read, and they are k
   (wccsports.com, conferenceusa.com) were read; hwsathletics.com for Hobart and William Smith; ivyleague.com's women's
   soccer page for Harvard. Blocked: norcalpremier.com (Cloudflare 403), Marin FC's recruiting-class pages (empty
   without script), TopDrawerSoccer's player search (nothing to plain requests); siprep.org's, sfhs.com's and Mountain View's student paper sites (403).
+- **The two lists put together here, each player's page, 2026-12-19** (README, "2026-12-19 (CodeRabbit on #382; the
+  owner's leads)"). *Santa Cruz Sentinel*: its WordPress search
+  (`santacruzsentinel.com/wp-json/wp/v2/posts?search=Aptos%20girls%20soccer&after=…`), every story since 2025-11-15
+  read for the Aptos names and the class words beside them. *MaxPreps*: Aptos' 2025-26 and SHP's 2024-25 and 2025-26
+  season roster pages (grades and positions from the rendered table). *The Heartbeat*: its WordPress search for
+  "soccer" (`shpmedia.org/wp-json/wp/v2/posts?search=soccer`). *San Mateo Daily Journal*: the story of 2026-12-03
+  (`smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/…`) serves its body
+  encrypted to non-subscribers, so only its metadata was read; its words are the owner's. *Hudl*: Faith Vrionis'
+  profile (`hudl.com/profile/30459537`), its description line and team list, read twice. *Club rosters*: the kept copy
+  (`data/soccer/club-rosters.json`) for the Dongnguyens and Vrionis. A web search found no other page for the three.
 - **2026-12-19 (owner's report): parent-claimed MaxPreps pages and missed claimed PrepSoccer pages** (README, "2026-12-19
   (owner's report): claimed pages the earlier rounds missed"). *MaxPreps career pages*: every `careerUrl` in every
   sport's `rosters.json`, `jv-rosters.json` and `freshman-rosters.json` (9,952 careers; curl, four at a time, 300 ms

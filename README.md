@@ -835,13 +835,18 @@ kept in the team's notes, as a listed player has no field for them, and its coac
 Santa Cruz', King City's and Castilleja's girls soccer, from the team's own Hudl roster (owner decision that day: a Hudl
 roster is the list while MaxPreps lists nobody where its class years are all current ones, as Hudl copies a roster into
 the next season; 22, 19 and 16 players with numbers, class years read as grades, and positions where given; Castilleja's
-Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-18 St. Ignatius' girls
+Aria Feitelberg, class of 2026, a graduate Hudl carried over, is left out), and since 2026-12-19 Harbor's girls
+volleyball by the same rule (owner's word that day; 15 players, classes of 2027 to 2029; eight of them, found on NCVA
+club rosters, now carry their club ties and the club-person records they had are theirs), and since 2026-12-18 St. Ignatius' girls
 soccer, from the team's own SportsRecruits page (owner's word that day: build a roster where 10 or more players are
 found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
 profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
-recruiting"), and since 2026-12-19 Sacred Heart Prep's girls soccer, a partial list this site put together (owner's
-decision that day: seven players at the school whom recent records, the school paper and PrepSoccer place on the
-team or at the school, MaxPreps' all-time roster page the link; its summary says on the page that the list is partial and why; same entry); Overfelt basketball's four names are
+recruiting"), and since 2026-12-19 Sacred Heart Prep's and Aptos' girls soccer, lists this site put together
+(`assembledHere`; owner's decisions that day: ten players at SHP and fifteen at Aptos whom game stories, the school
+paper, last season's roster and the players' own pages place on the team; its summary says on the page that the list
+is put together and why; same entry). Such a list is read as its own source, `assembled-roster`, never as the
+school's: each row names only the player and the page that places her, and every grade and position is a
+`listedFills` entry with its own page, kind and, for a grade worked out from another season, `derived`; Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
@@ -3387,10 +3392,48 @@ had no club tie, now 70. Every page and source kept was read twice on 2026-12-19
     do not make Kathleen match Katherine or Giselle match Gabriella, two full names no longer match only because they
     share a short form (`sameGivenForm`, read by `name-parts.ts` and `note-stats.ts`; CodeRabbit's finding on #382).
 - **Not linked, for the owner.** Saint Francis' "Cho Morales" (#18, F, grade 9): a Hudl page of Anjali Morales on
-  the same team, number, position and class, but the page gives another first name. MaxPreps marks six rows' career
+  the same team, number, position and class, but the page gives another first name (the owner, 2026-12-19: probably
+  miswritten or someone else; her name is Cho Morales, so it stays unlinked). MaxPreps marks six rows' career
   pages claimed on the roster (Adelyn Reierson, Taylor Kim, Sydney Zaelit, Gigi Mercado, Marley Lipps, Kylie Hannah)
   while the pages themselves read unclaimed, perhaps a parent's claim; not linked. Ella Toscani's Hudl page of Palo
   Alto SC's 2011 girls (2022-24) fails the Hudl rule's tests and is not a tie.
+
+**2026-12-19 (CodeRabbit on #382; the owner's leads): a list put together here cites each player's own page.** A
+list this site put together (`otherRosters` `assembledHere`) was read as the school's own roster, so `players.json`
+and `team-rosters.json` cited every Aptos row to `school-roster` at MaxPreps' 2025-26 roster, which omits Pierce
+Culbertson, Aria Slawinski and Kate Deteso, and made last season's grades this season's school-roster readings. Now:
+
+- **A source of its own, `assembled-roster`** (`lib/players/observation-sources.ts`; below the school's lists,
+  ranked with the overlay for the official name). Each listed player names the page that places her (`source`,
+  required on such a list and refused on any other), and her row states nothing else: a grade, positions or a height
+  is a `listedFills` entry (now grade, positions or height) with its page, kind, confidence and, for a grade worked
+  out from another season, `derived`. Both builders read it so (`school-lists.ts`, `registry-sources.ts`,
+  `team-rosters-build.ts`); `team-rosters.json` marks the list `assembled`, and the page shows each value with †.
+- **Aptos.** Ten names cite the Sentinel story that places the player this season, five MaxPreps' 2025-26 roster.
+  Grades a story of this season states are read as given (Hartnett, Stateler, both Culbertsons, Briceno, Santiago,
+  Deteso); the rest are worked out from MaxPreps' 2025-26 roster, Levesque's claimed career page or the 2025-26
+  all-SCCAL list. Positions are last season's MaxPreps positions.
+- **Sacred Heart Prep: ten players.** Faith Vrionis, a sophomore, and the freshman twins Olivia and Madelyn
+  Dongnguyen, from the San Mateo Daily Journal of 2026-12-03 (the owner's lead; the story is behind the paper's
+  subscriber wall, so its words are the owner's paste and its date the page's metadata). ECNL's 2026-27 league
+  rosters agree on their class years. Club ties, medium: the twins at MVLA (ECNL G2011/12, listed as Olivia-Vanha and
+  Madelyne-Vanha; the owner confirmed MVLA from their own accounts, social media and not cited) and Vrionis at De
+  Anza Force (ECNL G2010/11; her Hudl page, the owner's lead, is on that team and is linked under the 2026-12-03
+  club-page rule). Values only a recruiting profile or a club roster gave are no longer shown, those kinds filling
+  nothing: Yu's, Sui's and Roeder's PrepSoccer heights and positions, Pine's and Roeder's class years. Yu's position
+  is MaxPreps' 2024-25 "D".
+- `seasonPage` (`components/teams/roster-view.ts`) names any sport's MaxPreps season roster ("MaxPreps 2025-26
+  roster"), not only field hockey's.
+- **CodeRabbit on #383.** Each name on such a list is marked † and links the page that places her (kind
+  `placement`, `lib/players/rosters.ts`), so every name says where it is from. Off the list of record a spelling
+  of such a list cites nothing; a curated `listOfRecord` choosing it over a MaxPreps list that names players is the
+  one case it is the record and cites its own pages. One page copied into the list counts once toward the official
+  name: a MaxPreps season roster with that season's MaxPreps rows, any other page with the overlay's one vote for
+  the season, so a page the overlay also cites is not counted twice (`supportKey`, `official-name.ts`). A fill names its player exactly and fills something; a per-player `source` is refused on any
+  list not put together here, at the builders as in the file. Djacga's placement is MaxPreps' 2024-25 roster, which
+  spells her Marie-Kristine, and Aptos' Kenzie Culbertson is Kenzi, the spelling of the Sentinel's soccer stories
+  (the cross country stories write Kenzie). A `sameAs` ties the new spelling to the record #382 filed as Kenzie,
+  so she keeps its id.
 
 **2026-12-19 (owner's report): claimed pages the earlier rounds missed.** The owner reported that Olivia Peters
 (Mountain View) has a claimed MaxPreps career page and a claimed PrepSoccer page, and neither was linked; and asked

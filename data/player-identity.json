@@ -1657,6 +1657,29 @@
       "isName": "Isabella Briceno",
       "isSport": "volleyball",
       "basis": "One player. \"Isabella Briceno\": soccer 26-27 varsity grade 12 (Aptos' list put together by this site; a junior goalkeeper on MaxPreps' 2025-26 soccer roster, 'Bella Briceño' in the Santa Cruz Sentinel's soccer story of Feb. 10, 2026). \"Isabella Briceno\": volleyball 26-27 varsity (MaxPreps roster), class of 2027, 'senior opposite hitter Bella Briceno' in the Sentinel's volleyball story of Nov. 4, 2026. Same school and class, and no other player of either team has the name. Decided 2026-12-19."
+    },
+    {
+      "sport": "soccer",
+      "team": "aptos",
+      "name": "Kenzi Culbertson",
+      "isName": "Kenzie Culbertson",
+      "basis": "One player, renamed on Aptos' list put together here (2026-12-19): the Santa Cruz Sentinel's soccer stories, this season's among them, spell her Kenzi Culbertson (its cross country stories write Kenzie), and the list's first build (#382) filed her as Kenzie Culbertson. Tied to that record so she keeps its id; every source now spells her Kenzi. Decided 2026-12-19."
+    },
+    {
+      "sport": "soccer",
+      "team": "harbor",
+      "name": "Kenzie Simon",
+      "isName": "Kenzie Simon",
+      "isSport": "volleyball",
+      "basis": "One player. \"Kenzie Simon\": soccer 26-27 varsity grade 11 (MaxPreps roster and stat sheet; career f32dpvb3douh1), class of 2028. \"Kenzie Simon\": volleyball 26-27 varsity #15 grade 11 (Harbor's varsity list, the team’s own Hudl roster, read twice 2026-12-19), class of 2028. Same school and class, and no other player of either team has the name, as with Aptos' Isabella Briceno. Decided 2026-12-19."
+    },
+    {
+      "sport": "soccer",
+      "team": "harbor",
+      "name": "Maisie McAlister",
+      "isName": "Maisie McAlister",
+      "isSport": "volleyball",
+      "basis": "One player. \"Maisie McAlister\": soccer 26-27 varsity grade 12 (MaxPreps roster and stat sheet; career 3647t6g9nrkp9), class of 2027. \"Maisie McAlister\": volleyball 26-27 varsity #11 grade 12 (Harbor's varsity list, the team’s own Hudl roster, read twice 2026-12-19), class of 2027; her Hudl profile (hudl.com/profile/27387217) names Harbor High School's varsity volleyball team and the class of 2027. Same school and class, and no other player of either team has the name, as with Aptos' Isabella Briceno. Decided 2026-12-19."
     }
   ],
   "rowSplits": [

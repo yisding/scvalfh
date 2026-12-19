@@ -1907,8 +1907,127 @@
       "players": [],
       "coaches": [],
       "notes": [
-        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own."
-      ]
+        "Added 2026-12-13 with the PAL, the SCCAL, the PCAL, the PSAL, the AAA and the CCS independents, and swept for recruiting pages, clubs and commitments the same day (README, “Girls volleyball: recruiting”; DATA-SOURCES §1.11, round of 2026-12-13). No school-roster check has been done yet, so every roster value shown is MaxPreps’ own.",
+        "2026-12-19, Hudl roster (owner’s decision of 2026-12-15 for girls soccer, asked for here on 2026-12-19: the team’s own Hudl roster is its list while MaxPreps lists nobody, where every class year on it is a current one): the 15 players of the team’s Hudl page (Womens Varsity Volleyball, season 2026-2027) are otherRosters `listed`, read twice that day, once as the page renders and once through the page’s own roster request, the two agreeing. Nine of them are already tied to Harbor by their own recruiting pages (club-people.json). MaxPreps’ 2026-27 varsity and JV rosters list nobody, and MaxPreps had no 2025-26 roster either; the school’s own site was not read."
+      ],
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-19",
+        "source": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster",
+        "summary": "The team’s own Hudl page (fan.hudl.com, Womens Varsity Volleyball, season 2026-2027) lists these 15 players with a number and class year for each, a position for 12 and a height for five (read twice 2026-12-19); every class year is 2027 to 2029, so the list is this season’s and not one Hudl carried over from a finished one. Grades are the class years read for 2026-27; positions are Hudl’s codes as the page gives them. MaxPreps lists nobody.",
+        "players": [
+          {
+            "firstName": "Cecile",
+            "lastName": "Novembre",
+            "position": "OP, OH",
+            "jersey": "3",
+            "grade": 12,
+            "height": "6'1\""
+          },
+          {
+            "firstName": "Dylan",
+            "lastName": "Schutz",
+            "position": "OH, S",
+            "jersey": "7",
+            "grade": 12,
+            "height": "5'8\""
+          },
+          {
+            "firstName": "Elise",
+            "lastName": "Dawson",
+            "position": "MH, OH, OP",
+            "jersey": "9",
+            "grade": 12
+          },
+          {
+            "firstName": "Gianna",
+            "lastName": "Fanara",
+            "position": "S, RH",
+            "jersey": "2",
+            "grade": 12,
+            "height": "5'10\""
+          },
+          {
+            "firstName": "Giselle",
+            "lastName": "Hernandez Ortiz",
+            "position": "DS, L",
+            "jersey": "5",
+            "grade": 12
+          },
+          {
+            "firstName": "Holly",
+            "lastName": "Hamman",
+            "position": null,
+            "jersey": "6",
+            "grade": 11
+          },
+          {
+            "firstName": "Kenzie",
+            "lastName": "Simon",
+            "position": null,
+            "jersey": "15",
+            "grade": 11
+          },
+          {
+            "firstName": "Lia",
+            "lastName": "Lefrandt",
+            "position": "MH",
+            "jersey": "8",
+            "grade": 11
+          },
+          {
+            "firstName": "Liberty",
+            "lastName": "Niesen",
+            "position": "OH",
+            "jersey": "12",
+            "grade": 12
+          },
+          {
+            "firstName": "Lise",
+            "lastName": "Corstorphine",
+            "position": "L, DS",
+            "jersey": "4",
+            "grade": 11
+          },
+          {
+            "firstName": "Maisie",
+            "lastName": "McAlister",
+            "position": "MH, OP, OH",
+            "jersey": "11",
+            "grade": 12
+          },
+          {
+            "firstName": "Opal",
+            "lastName": "Weaver",
+            "position": null,
+            "jersey": "10",
+            "grade": 10
+          },
+          {
+            "firstName": "Swan",
+            "lastName": "Houssin",
+            "position": "L, DS",
+            "jersey": "1",
+            "grade": 12,
+            "height": "5'6\""
+          },
+          {
+            "firstName": "Sydney",
+            "lastName": "Elliott",
+            "position": "MH",
+            "jersey": "19",
+            "grade": 12,
+            "height": "5'11\""
+          },
+          {
+            "firstName": "Violet",
+            "lastName": "Leimeister",
+            "position": "MH",
+            "jersey": "14",
+            "grade": 11
+          }
+        ]
+      }
     },
     {
       "slug": "mt-madonna",

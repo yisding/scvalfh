@@ -88,7 +88,7 @@ export const PLAYER_INDEX_NOTES = [
 ];
 
 const MAXPREPS_PAGES = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'maxpreps-freshman-roster']);
-const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster', 'school-freshman-roster']);
+const SCHOOL_LISTS = new Set(['school-roster', 'school-jv-roster', 'school-freshman-roster', 'assembled-roster']);
 
 /** The season a sport's registry stints are current in: the latest it holds. */
 export function currentSeason(file: PlayersFile, sport: SportId): string | null {

@@ -42,6 +42,8 @@ import { readOverride, validateData } from '../data-file';
 import {
   CONFLICT_KINDS,
   EnrichedGradeSchema,
+  EnrichedHeightSchema,
+  EnrichedPositionsSchema,
   RosterEnrichmentSchema,
   type EnrichedTeam,
   type EnrichmentSource,
@@ -114,6 +116,11 @@ const ListedPlayerSchema = z
     grade: z.number().int().min(9).max(12).nullable().optional(),
     height: z.string().regex(/^\d'\d{1,2}"$/, 'expected feet\'inches"').nullable().optional(),
     captain: z.boolean().optional(),
+    /**
+     * A list this site put together (`assembledHere`) only: the page that places her on the team, which her name
+     * is read from (a game story naming her, last season's roster). Required there, and nowhere else.
+     */
+    source: httpUrl.optional(),
   })
   .strict();
 export type ListedPlayer = z.infer<typeof ListedPlayerSchema>;
@@ -133,6 +140,10 @@ export const OtherRostersSchema = z.discriminatedUnion('status', [
       /**
        * Set where no one source lists the team and this site put the list together from several (owner decision,
        * 2026-12-19: Sacred Heart Prep girls soccer's partial list). The page then calls it that, not the school's list.
+       * No one page vouches for such a list, so it is read as its own source (`assembled-roster`, never the school's
+       * `school-roster`): each player names the page that places her (`source`), and her row states nothing else.
+       * Whatever else is known of her (a grade, positions, a height) is a `listedFills` entry with its own page,
+       * kind and, for a grade worked out from another season, `derived` (CodeRabbit on #382, 2026-12-19).
        */
       assembledHere: z.literal(true).optional(),
       players: z
@@ -143,7 +154,21 @@ export const OtherRostersSchema = z.discriminatedUnion('status', [
           'a listed name appears twice',
         ),
     })
-    .strict(),
+    .strict()
+    .superRefine((r, ctx) => {
+      for (const [i, p] of r.players.entries()) {
+        const name = `${p.firstName} ${p.lastName}`;
+        if (r.assembledHere !== true) {
+          if (p.source !== undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a per-player source is for a list put together here (assembledHere)` });
+          continue;
+        }
+        if (p.source === undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a list put together here names the page that places each player` });
+        const stated = (['position', 'jersey', 'grade', 'height', 'captain'] as const).filter((f) => p[f] !== undefined && p[f] !== null);
+        if (stated.length > 0) {
+          ctx.addIssue({ code: 'custom', path: ['players', i], message: `"${name}": a list put together here states no ${stated.join(', ')} of its own; record it in listedFills with its page` });
+        }
+      }
+    }),
   z.object({ status: z.literal('not-checked') }).strict(),
 ]);
 export type OtherRosters = z.infer<typeof OtherRostersSchema>;
@@ -200,17 +225,23 @@ export type ListOfRecord = z.infer<typeof ListOfRecordSchema>;
  * A grade another public page gives for a player of the school's own list (`otherRosters` listed), which names her
  * and no MaxPreps row backs, so the overlay's per-row records (joined on a MaxPreps athlete id) cannot carry it
  * (2026-12-13: Newport Harbor's team site lists 20 names and no grades; Hudl's roster of the team gives class years).
- * Named as the list writes her. `pnpm build-players` reads it as the overlay's grade for her row
- * (lib/players/registry-sources.ts): it fills only a blank, and a list that states a grade keeps it, as the overlay's
+ * Since 2026-12-19 also positions and a height, which is how a list put together here (`assembledHere`) gives
+ * anything beyond a name: each value with the page, kind and confidence it was read with.
+ * Named as the list writes her. `pnpm build-players` reads it as the overlay's values for her row
+ * (lib/players/registry-sources.ts): it fills only a blank, and a list that states a value keeps it, as the overlay's
  * per-row records do.
  */
 const ListedFillSchema = z
   .object({
     firstName: z.string().min(1),
     lastName: z.string().min(1),
-    grade: EnrichedGradeSchema,
+    grade: EnrichedGradeSchema.optional(),
+    /** Since 2026-12-19, for a list put together here, whose rows state nothing but a name (OtherRostersSchema). */
+    positions: EnrichedPositionsSchema.optional(),
+    height: EnrichedHeightSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine((f) => f.grade !== undefined || f.positions !== undefined || f.height !== undefined, 'fills nothing');
 export type ListedFill = z.infer<typeof ListedFillSchema>;
 
 const TeamFactsFileSchema = z.object({
@@ -253,7 +284,11 @@ export function classOf(season: string, grade: number): number {
  * The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster pages as the other
  * list (its varsity page, and its freshman page on a freshman row; its JV page is the overlay's `maxpreps-jv`).
  */
-export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster' | 'maxpreps-freshman';
+/**
+ * `placement`: on a list put together here (`assembledHere`), the page that places a player on the team and spells
+ * her so (a game story, last season's roster). It backs a name only.
+ */
+export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster' | 'maxpreps-freshman' | 'placement';
 
 /** A page other than the squad's list of record that a row's value was read from. */
 export interface RowSource {
@@ -492,6 +527,7 @@ function kindOf(c: { src: Cite['src']; kind?: string }, where: string): RowSourc
     return c.kind as RowSourceKind;
   }
   if (c.src === 'maxpreps-roster') return 'maxpreps-roster';
+  if (c.src === 'assembled-roster') return 'placement';
   if (c.src === 'maxpreps-jv-roster') return 'maxpreps-jv';
   if (c.src === 'maxpreps-freshman-roster') return 'maxpreps-freshman';
   if (c.src === 'school-roster' || c.src === 'school-jv-roster' || c.src === 'school-freshman-roster') return 'school-site';
@@ -507,8 +543,16 @@ function inches(height: string | null): number | null {
 function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: RosterLine): MergedPlayer {
   const where = `${slug} / ${l.name}`;
   const own = LIST_SRC[record][level];
+  // A list put together here is a school list's stand-in (lib/players/school-lists.ts `assembled`): its rows are the list's.
+  const isOwn = (src: Cite['src']) => src === own || (record === 'school' && src === 'assembled-roster');
+  // Such a list's row is read from its own page, which the row names and links (the Sources line), like a value read elsewhere.
+  const placed = (c: Cite) => c.src === 'assembled-roster' && c.url !== undefined;
   const tag = (c: Cite | null): FieldProvenance =>
-    c === null ? null : c.src === own ? 'list' : { kind: kindOf(c, where), source: c.url ?? null, derived: c.derived === true, preferred: c.preferred === true };
+    c === null
+      ? null
+      : isOwn(c.src) && !placed(c)
+        ? 'list'
+        : { kind: kindOf(c, where), source: c.url ?? null, derived: c.derived === true, preferred: c.preferred === true };
   const conflict = (c: LineConflict): RowConflict => ({
     field: c.field === 'positions' ? 'position' : c.field,
     kept: c.kept,
@@ -517,7 +561,7 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
     source: c.url ?? null,
     listBehind: c.listBehind === true,
     listOverruled: c.listOverruled === true,
-    listTwice: c.src === own && c.listBehind !== true && c.listOverruled !== true,
+    listTwice: isOwn(c.src) && c.listBehind !== true && c.listOverruled !== true,
   });
   return {
     key: l.key,

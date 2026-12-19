@@ -36,7 +36,7 @@
  */
 
 import { nameKey } from './name-compare';
-import { sourceFamily } from './official-name';
+import { supportKey } from './official-name';
 import { NICKNAMES, sameGivenForm } from './nicknames';
 
 export interface NameParts {
@@ -52,6 +52,8 @@ export interface PartsSpelling {
   src: string;
   season: string;
   lastName?: string;
+  /** The page, for a source that records one per statement (lib/players/official-name.ts supportKey). */
+  url?: string;
 }
 
 /** "Ranvijay Abhimanyu Sinha": the parts without the nickname, the player's `name`. */
@@ -147,7 +149,7 @@ export function settleNameParts(
   const given = n === 0 ? words : words.slice(0, -n);
   const last = n === 0 ? [] : words.slice(-n);
 
-  const sourcesOf = (name: string) => new Set(spellings.filter((s) => s.name === name).map((s) => `${s.season} ${sourceFamily(s.src)}`));
+  const sourcesOf = (name: string) => new Set(spellings.filter((s) => s.name === name).map(supportKey));
   const candidates = new Map<string, { nickname: string; sources: Set<string>; order: number }>();
   const offer = (nickname: string, sources: Set<string>, order: number) => {
     const key = nameKey(nickname);

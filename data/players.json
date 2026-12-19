@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 249,
-    "clubOnly": 5336,
+    "clubOnly": 5328,
     "multiSeason": 1850,
-    "multiSport": 197,
-    "nameOnly": 1118,
-    "observations": 35694,
-    "players": 17471,
+    "multiSport": 199,
+    "nameOnly": 1134,
+    "observations": 35743,
+    "players": 17479,
     "review": 123,
     "stintConflicts": 235,
-    "stints": 20592,
+    "stints": 20602,
     "withCareer": 11017
   },
   "notes": [
@@ -51514,61 +51514,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p0ca4983efd",
-      "identifiers": [
-        {
-          "club": "main-beach-volleyball-club",
-          "kind": "club-roster",
-          "name": "maisiemcalister",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Maisie McAlister",
-      "nameParts": {
-        "first": "Maisie",
-        "last": "McAlister",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Maisie McAlister"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "2",
-          "level": "club",
-          "name": "Maisie McAlister",
-          "observations": [
-            {
-              "jersey": "2",
-              "lastName": "McAlister",
-              "name": "Maisie McAlister",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27387217"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "main-beach-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -52468,6 +52413,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "mills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0ccdca9f8f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gisellehernandezortiz",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Giselle Hernandez Ortiz",
+      "nameParts": {
+        "first": "Giselle",
+        "last": "Hernandez Ortiz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Giselle Hernandez Ortiz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Giselle Hernandez Ortiz",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "5",
+              "lastName": "Hernandez Ortiz",
+              "name": "Giselle Hernandez Ortiz",
+              "positions": [
+                "DS, L"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [
+            "DS, L"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -90931,6 +90931,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1614178d00",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "oliviadongnguyen",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Olivia Dongnguyen",
+      "nameParts": {
+        "first": "Olivia",
+        "last": "Dongnguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Olivia Dongnguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Olivia Dongnguyen",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Dongnguyen",
+              "name": "Olivia Dongnguyen",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -123616,7 +123670,9 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9693c85b98"
+      ],
       "id": "p1d9bb5516e",
       "identifiers": [
         {
@@ -123626,15 +123682,15 @@
           "team": "aptos"
         }
       ],
-      "name": "Kenzie Culbertson",
+      "name": "Kenzi Culbertson",
       "nameParts": {
-        "first": "Kenzie",
+        "first": "Kenzi",
         "last": "Culbertson",
         "middle": null,
         "nickname": null
       },
       "names": [
-        "Kenzie Culbertson"
+        "Kenzi Culbertson"
       ],
       "stints": [
         {
@@ -123644,17 +123700,27 @@
           "height": null,
           "jersey": null,
           "level": "varsity",
-          "name": "Kenzie Culbertson",
+          "name": "Kenzi Culbertson",
           "observations": [
             {
               "grade": 12,
-              "lastName": "Culbertson",
-              "name": "Kenzie Culbertson",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Culbertson",
+              "name": "Kenzi Culbertson",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
             }
           ],
           "positions": [
@@ -127417,6 +127483,70 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "gilroy"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pa99e6075dc"
+      ],
+      "id": "p1e75bf18c9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "cecilenovembre",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Cecile Novembre",
+      "nameParts": {
+        "first": "Cecile",
+        "last": "Novembre",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cecile Novembre"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "6'1\"",
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Cecile Novembre",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "6'1\"",
+              "jersey": "3",
+              "lastName": "Novembre",
+              "name": "Cecile Novembre",
+              "positions": [
+                "OP, OH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27442904"
+            }
+          ],
+          "positions": [
+            "OP, OH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -155755,13 +155885,24 @@
           "name": "Cassidy Levesque",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Levesque",
-              "name": "Cassidy Levesque",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/cassidy-levesque/?careerid=itddgpdukcgn7"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Levesque",
+              "name": "Cassidy Levesque",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -158220,61 +158361,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p25943589bd",
-      "identifiers": [
-        {
-          "club": "main-beach-volleyball-club",
-          "kind": "club-roster",
-          "name": "sydneyelliott",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Sydney Elliott",
-      "nameParts": {
-        "first": "Sydney",
-        "last": "Elliott",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Sydney Elliott"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "19",
-          "level": "club",
-          "name": "Sydney Elliott",
-          "observations": [
-            {
-              "jersey": "19",
-              "lastName": "Elliott",
-              "name": "Sydney Elliott",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/26158029"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "main-beach-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -159048,7 +159134,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
+      "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p25b21bd29c",
@@ -159094,18 +159180,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 10,
+          "grade": null,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Layla Pine",
           "observations": [
             {
-              "grade": 10,
               "lastName": "Pine",
               "name": "Layla Pine",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://hs.wbalsports.org/alsocg2526.html"
             }
           ],
           "positions": [],
@@ -197637,14 +197722,25 @@
           "name": "Marlene Zamora",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Zamora",
-              "name": "Marlene Zamora",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "M"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Zamora",
+              "name": "Marlene Zamora",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [
@@ -271589,21 +271685,23 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": "5'8\"",
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Averie Sui",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "height": "5'8\"",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Sui",
               "name": "Averie Sui",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://prepsoccer.com/player/averie-sui/"
             },
             {
               "classOf": 2028,
@@ -271612,9 +271710,7 @@
               "url": "https://prepsoccer.com/player/averie-sui/"
             }
           ],
-          "positions": [
-            "F, M"
-          ],
+          "positions": [],
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
@@ -282338,10 +282434,15 @@
           "observations": [
             {
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/"
+            },
+            {
               "lastName": "Deteso",
               "name": "Kate Deteso",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [],
@@ -295653,14 +295754,25 @@
           "name": "Tayanna Bonilla",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Bonilla",
-              "name": "Tayanna Bonilla",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "GK"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Bonilla",
+              "name": "Tayanna Bonilla",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "kind": "hudl",
@@ -327627,22 +327739,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
-          "height": "5'7\"",
+          "grade": null,
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Zoe Roeder",
           "observations": [
             {
-              "grade": 9,
-              "height": "5'7\"",
               "lastName": "Roeder",
               "name": "Zoe Roeder",
-              "positions": [
-                "D, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://prepsoccer.com/player/zoe-roeder/"
             },
             {
               "classOf": 2030,
@@ -327651,9 +327758,7 @@
               "url": "https://prepsoccer.com/player/zoe-roeder/"
             }
           ],
-          "positions": [
-            "D, F"
-          ],
+          "positions": [],
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
@@ -367215,61 +367320,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p57040a9947",
-      "identifiers": [
-        {
-          "club": "main-beach-volleyball-club",
-          "kind": "club-roster",
-          "name": "elisedawson",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Elise Dawson",
-      "nameParts": {
-        "first": "Elise",
-        "last": "Dawson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Elise Dawson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "8",
-          "level": "club",
-          "name": "Elise Dawson",
-          "observations": [
-            {
-              "jersey": "8",
-              "lastName": "Dawson",
-              "name": "Elise Dawson",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254670/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27445844"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "main-beach-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -369871,6 +369921,61 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "monte-vista-christian"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p57c59b2c5f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "violetleimeister",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Violet Leimeister",
+      "nameParts": {
+        "first": "Violet",
+        "last": "Leimeister",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Violet Leimeister"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "14",
+          "level": "varsity",
+          "name": "Violet Leimeister",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "14",
+              "lastName": "Leimeister",
+              "name": "Violet Leimeister",
+              "positions": [
+                "MH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [
+            "MH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -378084,11 +378189,17 @@
           "name": "Aria Slawinski",
           "observations": [
             {
+              "derived": true,
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/04/04/player-of-the-year-honors-shared-by-rivals-all-sccal-girls-soccer/"
+            },
+            {
               "lastName": "Slawinski",
               "name": "Aria Slawinski",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [],
@@ -388944,6 +389055,69 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pc1973df6d9"
+      ],
+      "id": "p5c68802bae",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lialefrandt",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Lia Lefrandt",
+      "nameParts": {
+        "first": "Lia",
+        "last": "Lefrandt",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lia Lefrandt"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Lia Lefrandt",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "8",
+              "lastName": "Lefrandt",
+              "name": "Lia Lefrandt",
+              "positions": [
+                "MH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29394200"
+            }
+          ],
+          "positions": [
+            "MH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -393350,13 +393524,24 @@
           "name": "Mata Overby",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Overby",
-              "name": "Mata Overby",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "D"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Overby",
+              "name": "Mata Overby",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -433927,17 +434112,29 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Stateler",
               "name": "Scarlett Stateler",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             }
           ],
           "positions": [
-            "F, M"
+            "F",
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -456003,6 +456200,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pf41f857af5"
+      ],
+      "id": "p6c97aa8f59",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "dylanschutz",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Dylan Schutz",
+      "nameParts": {
+        "first": "Dylan",
+        "last": "Schutz",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Dylan Schutz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "5'8\"",
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Dylan Schutz",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "5'8\"",
+              "jersey": "7",
+              "lastName": "Schutz",
+              "name": "Dylan Schutz",
+              "positions": [
+                "OH, S"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27387224"
+            }
+          ],
+          "positions": [
+            "OH, S"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -461042,6 +461303,61 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "infinite-training-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6db3020994",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "libertyniesen",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Liberty Niesen",
+      "nameParts": {
+        "first": "Liberty",
+        "last": "Niesen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Liberty Niesen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Liberty Niesen",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "12",
+              "lastName": "Niesen",
+              "name": "Liberty Niesen",
+              "positions": [
+                "OH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [
+            "OH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -471647,61 +471963,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "saratoga"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p70870d59fa",
-      "identifiers": [
-        {
-          "club": "mountain-view-volleyball-club",
-          "kind": "club-roster",
-          "name": "opalweaver",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Opal Weaver",
-      "nameParts": {
-        "first": "Opal",
-        "last": "Weaver",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Opal Weaver"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "3",
-          "level": "club",
-          "name": "Opal Weaver",
-          "observations": [
-            {
-              "jersey": "3",
-              "lastName": "Weaver",
-              "name": "Opal Weaver",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/246367/roster"
-            },
-            {
-              "classOf": 2029,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/28539667"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "mountain-view-volleyball-club"
         }
       ]
     },
@@ -506244,14 +506505,25 @@
           "name": "Aubrie Ford",
           "observations": [
             {
+              "derived": true,
               "grade": 12,
-              "lastName": "Ford",
-              "name": "Aubrie Ford",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Ford",
+              "name": "Aubrie Ford",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/05/cabrillo-wins-saltwater-classic-opener-in-aptos-local-roundup/"
             }
           ],
           "positions": [
@@ -508943,11 +509215,17 @@
           "name": "Zoe Grossman",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Grossman",
               "name": "Zoe Grossman",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
             }
           ],
           "positions": [],
@@ -514277,6 +514555,64 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "lowell"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [
+        "p70870d59fa"
+      ],
+      "id": "p7ae4229b10",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "opalweaver",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Opal Weaver",
+      "nameParts": {
+        "first": "Opal",
+        "last": "Weaver",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Opal Weaver"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Opal Weaver",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "10",
+              "lastName": "Weaver",
+              "name": "Opal Weaver",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28539667"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -554067,6 +554403,61 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "castilleja"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p84c359c961",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lisecorstorphine",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Lise Corstorphine",
+      "nameParts": {
+        "first": "Lise",
+        "last": "Corstorphine",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lise Corstorphine"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Lise Corstorphine",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "4",
+              "lastName": "Corstorphine",
+              "name": "Lise Corstorphine",
+              "positions": [
+                "L, DS"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [
+            "L, DS"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -637376,6 +637767,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9875608d86",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madelyndongnguyen",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Madelyn Dongnguyen",
+      "nameParts": {
+        "first": "Madelyn",
+        "last": "Dongnguyen",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madelyn Dongnguyen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Madelyn Dongnguyen",
+          "observations": [
+            {
+              "grade": 9,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Dongnguyen",
+              "name": "Madelyn Dongnguyen",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -640497,13 +640942,24 @@
           "name": "Ava Marcus",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Marcus",
-              "name": "Ava Marcus",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Marcus",
+              "name": "Ava Marcus",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -641699,13 +642155,25 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
+              "kind": "hudl",
+              "positions": [
+                "D",
+                "M",
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
               "lastName": "Djacga",
               "name": "Marie-Kristine Djacga",
-              "positions": [
-                "D, M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
             },
             {
               "classOf": 2027,
@@ -641726,7 +642194,9 @@
             }
           ],
           "positions": [
-            "D, M, F"
+            "D",
+            "M",
+            "F"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -642262,6 +642732,70 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "805-elite-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "pfd6293aa13"
+      ],
+      "id": "p999fb46969",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "giannafanara",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Gianna Fanara",
+      "nameParts": {
+        "first": "Gianna",
+        "last": "Fanara",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gianna Fanara"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "5'10\"",
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Gianna Fanara",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "5'10\"",
+              "jersey": "2",
+              "lastName": "Fanara",
+              "name": "Gianna Fanara",
+              "positions": [
+                "S, RH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27445403"
+            }
+          ],
+          "positions": [
+            "S, RH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -649933,6 +650467,65 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "gonzales"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9be87247b8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "faithvrionis",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Faith Vrionis",
+      "nameParts": {
+        "first": "Faith",
+        "last": "Vrionis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Faith Vrionis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Faith Vrionis",
+          "observations": [
+            {
+              "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "lastName": "Vrionis",
+              "name": "Faith Vrionis",
+              "src": "assembled-roster",
+              "url": "https://www.smdailyjournal.com/sports/local/carlmont-girls-team-clinches-first-ever-ccs-team-tennis-title/article_e0d82e7b-3b2b-4498-9ce8-896f46418dc1.html"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30459537/Faith-Vrionis"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
         }
       ]
     },
@@ -691636,14 +692229,25 @@
           "name": "Brooke Klemens",
           "observations": [
             {
+              "derived": true,
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
+            },
+            {
+              "kind": "news",
+              "positions": [
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
+            },
+            {
               "lastName": "Klemens",
               "name": "Brooke Klemens",
-              "positions": [
-                "Midfield"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://shpmedia.org/2167/athletics/girls-varsity-soccer-redefines-success/"
             },
             {
               "classOf": 2029,
@@ -691653,7 +692257,7 @@
             }
           ],
           "positions": [
-            "Midfield"
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -701363,7 +701967,10 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p0ca4983efd",
+        "p384f9031b4"
+      ],
       "id": "pa908d99556",
       "identifiers": [
         {
@@ -701407,6 +702014,40 @@
           "positions": [],
           "season": "26-27",
           "sport": "soccer",
+          "team": "harbor"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "Maisie McAlister",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "11",
+              "lastName": "McAlister",
+              "name": "Maisie McAlister",
+              "positions": [
+                "MH, OP, OH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27387217"
+            }
+          ],
+          "positions": [
+            "MH, OP, OH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
           "team": "harbor"
         }
       ]
@@ -703998,61 +704639,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "red-rock-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa99e6075dc",
-      "identifiers": [
-        {
-          "club": "vision-volleyball-club",
-          "kind": "club-roster",
-          "name": "cecilenovembre",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Cecile Novembre",
-      "nameParts": {
-        "first": "Cecile",
-        "last": "Novembre",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Cecile Novembre"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "15",
-          "level": "club",
-          "name": "Cecile Novembre",
-          "observations": [
-            {
-              "jersey": "15",
-              "lastName": "Novembre",
-              "name": "Cecile Novembre",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248402/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27442904"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "vision-volleyball-club"
         }
       ]
     },
@@ -711861,13 +712447,24 @@
           "name": "Amilia Federman",
           "observations": [
             {
+              "derived": true,
               "grade": 11,
-              "lastName": "Federman",
-              "name": "Amilia Federman",
+              "kind": "maxpreps-career",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "F"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Federman",
+              "name": "Amilia Federman",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -746365,12 +746962,22 @@
           "observations": [
             {
               "grade": 12,
-              "lastName": "Briceno",
-              "name": "Isabella Briceno",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/09/harbor-girls-volleyball-knocks-off-aptos-in-sccal-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
               "positions": [
                 "GK"
               ],
-              "src": "school-roster",
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Briceno",
+              "name": "Isabella Briceno",
+              "src": "assembled-roster",
               "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
             }
           ],
@@ -773312,6 +773919,69 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
+      "formerIds": [
+        "p57040a9947"
+      ],
+      "id": "pbaafa5d2ca",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elisedawson",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Elise Dawson",
+      "nameParts": {
+        "first": "Elise",
+        "last": "Dawson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elise Dawson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "Elise Dawson",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "9",
+              "lastName": "Dawson",
+              "name": "Elise Dawson",
+              "positions": [
+                "MH, OH, OP"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27445844"
+            }
+          ],
+          "positions": [
+            "MH, OH, OP"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "pbab264a391",
       "identifiers": [
@@ -785218,6 +785888,56 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "danville-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pbe081a8f99",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hollyhamman",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Holly Hamman",
+      "nameParts": {
+        "first": "Holly",
+        "last": "Hamman",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Holly Hamman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "Holly Hamman",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "6",
+              "lastName": "Hamman",
+              "name": "Holly Hamman",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -800767,61 +801487,6 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "pc1973df6d9",
-      "identifiers": [
-        {
-          "club": "sand-city-volleyball-club",
-          "kind": "club-roster",
-          "name": "lialefrandt",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Lia Lefrandt",
-      "nameParts": {
-        "first": "Lia",
-        "last": "Lefrandt",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Lia Lefrandt"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "32",
-          "level": "club",
-          "name": "Lia Lefrandt",
-          "observations": [
-            {
-              "jersey": "32",
-              "lastName": "Lefrandt",
-              "name": "Lia Lefrandt",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/246349/roster"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/29394200"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sand-city-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "pc19a8bd668",
       "identifiers": [
         {
@@ -801179,6 +801844,70 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "tyrants-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [
+        "p25943589bd"
+      ],
+      "id": "pc1afdc58db",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sydneyelliott",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Sydney Elliott",
+      "nameParts": {
+        "first": "Sydney",
+        "last": "Elliott",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sydney Elliott"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "5'11\"",
+          "jersey": "19",
+          "level": "varsity",
+          "name": "Sydney Elliott",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "5'11\"",
+              "jersey": "19",
+              "lastName": "Elliott",
+              "name": "Sydney Elliott",
+              "positions": [
+                "MH"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26158029"
+            }
+          ],
+          "positions": [
+            "MH"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
         }
       ]
     },
@@ -804582,10 +805311,15 @@
           "observations": [
             {
               "grade": 10,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/11/scotts-valley-girls-slip-past-aptos-in-sccal-cross-country-action-local-roundup/"
+            },
+            {
               "lastName": "Culbertson",
               "name": "Pierce Culbertson",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             }
           ],
           "positions": [],
@@ -822070,6 +822804,62 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc732b78617",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "swanhoussin",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ],
+      "name": "Swan Houssin",
+      "nameParts": {
+        "first": "Swan",
+        "last": "Houssin",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Swan Houssin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": "5'6\"",
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Swan Houssin",
+          "observations": [
+            {
+              "grade": 12,
+              "height": "5'6\"",
+              "jersey": "1",
+              "lastName": "Houssin",
+              "name": "Swan Houssin",
+              "positions": [
+                "L, DS"
+              ],
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [
+            "L, DS"
+          ],
+          "season": "26-27",
+          "sport": "volleyball",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -834008,13 +834798,24 @@
           "observations": [
             {
               "grade": 11,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/12/11/cole-christensens-career-high-24-points-help-lift-soquel-at-scattini-tournament-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "M",
+                "F"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Santiago",
               "name": "Emilie Santiago",
-              "positions": [
-                "M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "kind": "hudl",
@@ -834023,7 +834824,8 @@
             }
           ],
           "positions": [
-            "M, F"
+            "M",
+            "F"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -887639,7 +888441,9 @@
       "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p3d2d69ce04"
+      ],
       "id": "pd784c5691a",
       "identifiers": [
         {
@@ -887689,6 +888493,29 @@
           "positions": [],
           "season": "26-27",
           "sport": "soccer",
+          "team": "harbor"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Kenzie Simon",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "15",
+              "lastName": "Simon",
+              "name": "Kenzie Simon",
+              "src": "school-roster",
+              "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881080/girls-varsity-volleyball/roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "volleyball",
           "team": "harbor"
         }
       ]
@@ -906107,21 +906934,30 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": "5'3\"",
+          "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Aris Yu",
           "observations": [
             {
               "grade": 11,
-              "height": "5'3\"",
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
+            },
+            {
               "lastName": "Yu",
               "name": "Aris Yu",
-              "positions": [
-                "D, M, F"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+              "src": "assembled-roster",
+              "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/"
             },
             {
               "classOf": 2028,
@@ -906131,7 +906967,7 @@
             }
           ],
           "positions": [
-            "D, M, F"
+            "D"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -954778,13 +955614,24 @@
           "observations": [
             {
               "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/12/09/aptos-isabella-hartnett-torches-homestead-for-five-goals-in-8-1-rout-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "F",
+                "M"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
               "lastName": "Hartnett",
               "name": "Isabella Hartnett",
-              "positions": [
-                "F, M"
-              ],
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/02/sc-rallies-to-earn-a-2-all-draw-against-hollister-high-school-soccer-roundup/"
             },
             {
               "classOf": 2027,
@@ -954794,7 +955641,8 @@
             }
           ],
           "positions": [
-            "F, M"
+            "F",
+            "M"
           ],
           "season": "26-27",
           "sport": "soccer",
@@ -1001499,61 +1002347,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pf41f857af5",
-      "identifiers": [
-        {
-          "club": "sand-city-volleyball-club",
-          "kind": "club-roster",
-          "name": "dylanschutz",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Dylan Schutz",
-      "nameParts": {
-        "first": "Dylan",
-        "last": "Schutz",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Dylan Schutz"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "13",
-          "level": "club",
-          "name": "Dylan Schutz",
-          "observations": [
-            {
-              "jersey": "13",
-              "lastName": "Schutz",
-              "name": "Dylan Schutz",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/254624/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27387224"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "sand-city-volleyball-club"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1039917,61 +1040710,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "fremont"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pfd6293aa13",
-      "identifiers": [
-        {
-          "club": "vision-volleyball-club",
-          "kind": "club-roster",
-          "name": "giannafanara",
-          "sport": "volleyball"
-        }
-      ],
-      "name": "Gianna Fanara",
-      "nameParts": {
-        "first": "Gianna",
-        "last": "Fanara",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Gianna Fanara"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "2",
-          "level": "club",
-          "name": "Gianna Fanara",
-          "observations": [
-            {
-              "jersey": "2",
-              "lastName": "Fanara",
-              "name": "Gianna Fanara",
-              "src": "club-roster",
-              "url": "https://tm2sign.com/api/public/scheduler-teams/248401/roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27445403"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "volleyball",
-          "team": "vision-volleyball-club"
         }
       ]
     },
