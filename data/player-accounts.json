@@ -48952,6 +48952,36 @@
           ],
           "classOf": 2029,
           "note": "NCSA Women's Soccer profile naming Pioneer High School (San Jose) (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/mariana-mejia-2/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (“Player Claimed: This player is currently claimed”): it names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: Claimed page; class of 2029 agrees with grade 10; goalkeeper at MVLA ECNL, as her own NCSA page, which names Pioneer High School (San Jose) and the class of 2029, gives “Primary Position: Goalkeeper” and “Club: MVLA”, with club history “2026 MVLA (ECNL)”, “2025 MVLA (ECNL)”, “2024 MVLA (ECNL)” (read 2026-12-19); clubs.json ties her to MVLA ECNL G2010/11, whose league roster lists her as “Goal Keeper”, class of 2029; the only Mariana Mejia on any club roster in the three leagues. Lacks: a school). The 2026-12-18 reverse search had read the MVLA goalkeeper as another Mariana Mejia; her NCSA page settles it (README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”). Found by the 2026-12-19 PrepSoccer address probe over every soccer row and read twice, 2026-12-19 (“Mariana Mejia is a Goalkeeper in the 2029 class. Mejia attends in California and plays club soccer for MVLA ECNL . Mejia's Player Profile was created on October 15, 2024.”)."
+        },
+        {
+          "platform": "topdrawersoccer",
+          "url": "https://www.topdrawersoccer.com/club-player-profile/mariana-mejia/pid-172163",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "TopDrawerSoccer player page with something the player or family put there (owner decision, 2026-12-19: such a page is linked; the site marks none claimed): a profile photo. It names no school, and is linked as likely hers under the owner’s rule of 2026-12-16 (evidence: class of 2029 agrees with grade 10; goalkeeper at Mtn. View Los Altos SC, as her own NCSA page, which names Pioneer High School (San Jose) and the class of 2029, gives “Primary Position: Goalkeeper” and “Club: MVLA”, with club history “2026 MVLA (ECNL)”, “2025 MVLA (ECNL)”, “2024 MVLA (ECNL)” (read 2026-12-19); clubs.json ties her to MVLA ECNL G2010/11, whose league roster lists her as “Goal Keeper”, class of 2029; the only Mariana Mejia on any club roster in the three leagues; the one TopDrawerSoccer page of the name in California). Page: “Mariana Mejia”; Goalkeeper, class of 2029; club: Mtn. View Los Altos SC; high school: N/A; region: Northern California & Hawaii. Found by TopDrawerSoccer's player search for every name form of every soccer row, varsity, JV and freshman (3,284 searches; README, “2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages”) and read twice, 2026-12-19."
         }
       ]
     },

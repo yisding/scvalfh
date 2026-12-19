@@ -3237,7 +3237,8 @@ a tracked school who are on no roster stay off the site.**
   record whose class differs is cited in the basis, not as a source.
 - **No soccer ties.** Every untied same-name player either has a page naming another school, so the roster player is
   someone else (Scarlett Martinez and Sophia Rodrigues of De Anza Force at Mitty; Audrey Wang of Force at Burlingame;
-  Emily Zheng of MVLA at Saint Francis; Mariana Mejia of MVLA at Pioneer; Jiselle Perez of SF Aftershocks at the Urban
+  Emily Zheng of MVLA at Saint Francis; Mariana Mejia of MVLA at Pioneer (corrected 2026-12-19: she is Pioneer's,
+  already tied in `clubs.json`, and her NCSA page names Pioneer and MVLA ECNL); Jiselle Perez of SF Aftershocks at the Urban
   School), or has no page naming any school: Stella Yerena (Santa Cruz United; Hudl shows only Almaden FC) and Ally
   Solano agree on name and class alone and are not tied.
 - **Basketball not tied** (24): a record naming another school (Michael Wong at Dougherty Valley, Crosby Yatson at
@@ -3520,8 +3521,9 @@ MaxPreps career pages, 19 claimed PrepSoccer pages; 349 of the players had no re
   Meera Ramasubramanian; weaker), or a rare name whose page names another school (Layla Tucakovic's says Del Mar, San
   Jose, with her club; Neirah Hafis' says Saint Francis, against her SportsRecruits page's Milpitas). **Not linked**:
   pages of another school and club far off (Laguna Creek, San Marino, Central Catholic), Samantha Botelho's (Big
-  Valley Christian, Modesto: another school, not a look-alike) and Mariana Mejia's (`mariana-mejia-2`, MVLA ECNL, which
-  the reverse search of 2026-12-18 read as another Mariana Mejia), both for the owner.
+  Valley Christian, Modesto: another school, not a look-alike), for the owner, and Mariana Mejia's (`mariana-mejia-2`,
+  MVLA ECNL, which the reverse search of 2026-12-18 read as another Mariana Mejia; linked in the next round, where her
+  NCSA page shows she is MVLA's goalkeeper).
 
 **2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages.** The owner asked whether TopDrawerSoccer marks a
 claimed page (it does not: every page offers "Update Profile", and its blue "Verified signing" check is about the
@@ -3529,7 +3531,7 @@ commitment) and whether SoccerWire does (it needs no mark: a player page is a li
 then decided to link a TopDrawerSoccer page that carries any of three things the player or family put there (a Follow
 link to her own social account, the line "This player has enabled contact info sharing to verified college coaches",
 a profile photo) and every SoccerWire player page, each under the profile rule or the likely-hers rule of 2026-12-16.
-**91 pages for 70 varsity players at 30 schools** (65 TopDrawerSoccer, 26 SoccerWire; 21 players have both; six had
+**92 pages for 71 varsity players at 30 schools** (66 TopDrawerSoccer, 26 SoccerWire; 21 players have both; six had
 no recruiting page before: Ada Werner, Amelia Warman, Catherine Kung, Jaina Nguyen, Placidia Ong, Sadie Arya).
 DATA-SOURCES §1.15, last entry, says how each site was read.
 
@@ -3545,20 +3547,24 @@ DATA-SOURCES §1.15, last entry, says how each site was read.
   matches all among them).
 - **TopDrawerSoccer.** Its player search (`/search/?area=all&type=player`, which answers plain requests; the earlier
   rounds' searches had found nothing) for every name form of every soccer person this season lists, varsity, JV and
-  freshman (2,927 people, 3,284 searches): 87 California players, 79 pages matching a row by name. **65 linked**: 30
+  freshman (2,927 people, 3,284 searches): 87 California players, 79 pages matching a row by name. **66 linked**: 30
   name the school with an agreeing class year (Penny Dela Cruz's as "Penelope Dela Cruz"); three give a school of the
   name with no city ("Notre Dame High School" for Caelyn Dyer and Jasmine Vemuri, "Piedmont" for Sophia Norton) and are
-  linked as likely hers on the club `clubs.json` ties her to; 32 name no school (`N/A`) and are likely hers, 30 on that
-  club tie and two on another page of her own (Sofia Mello's SoccerWire page names Mitty and the same MVLA club;
-  Rosalie Porter's SportsRecruits page names Balboa and the same class, and SVSA is Palo Alto SC's). What the pages
-  carry: a profile photo on 61, a Follow link on 32 (Instagram, some X), the contact-sharing line on 30; each note says
+  linked as likely hers on the club `clubs.json` ties her to; 33 name no school (`N/A`) and are likely hers, 30 on that
+  club tie and three on another page of her own (Sofia Mello's SoccerWire page names Mitty and the same MVLA club;
+  Rosalie Porter's SportsRecruits page names Balboa and the same class, and SVSA is Palo Alto SC's; Mariana Mejia's
+  NCSA page names Pioneer, the class of 2029, goalkeeper and MVLA ECNL, as this page and her claimed PrepSoccer page
+  `mariana-mejia-2` do, so both are linked, the 2026-12-18 reverse search's reading of her as another Mariana Mejia
+  corrected). What the pages carry: a profile photo on 62, a Follow link on 32 (Instagram, some X), the contact-sharing line on 30; each note says
   which, naming the social site but not the account. **Not linked**: ten of our players' pages with none of the three
   (Alice Forster, Emmi Pham, Gianna Armanini, Isabella Cain, Kailani Bock, Rebecca Iffla, Sophia Malloy, Sophie
   McCarthy, Stella Yerena, Tatiana Marta); pages of other people (a Marissa Garcia of Central Catholic, class of 2029,
   for Soquel's senior; a Liliana Ramirez of Fresno Central for Monterey JV's; Marley Dorsey's page, which names Leland,
-  for Balboa's Mara Dorsey; Mariana Mejia's for Monterey's Maria Perez Mejia); and Mariana Mejia's own (MVLA, class of
-  2029, no school), for the owner with her PrepSoccer page above. Every college a kept page shows is in
-  `data/commitments.json` but one: Leah McDowell's (Sequoia) says Loyola Marymount, not added (for the owner).
+  for Balboa's Mara Dorsey; Mariana Mejia's for Monterey's Maria Perez Mejia, whose first name is not Mariana). Every
+  college a kept page shows is in
+  `data/commitments.json` but one: Leah McDowell's (Sequoia) says Loyola Marymount, and the owner confirmed it the same
+  day with Sequoia's student paper, the Raven Report ("Kicking off the next chapter: Leah McDowell commits to LMU",
+  November 30, 2026: committed on September 20). It is added, high, citing both.
 
 What the research did not reach, so that an absence here says little:
 

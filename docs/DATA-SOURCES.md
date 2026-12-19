@@ -4467,7 +4467,7 @@ assembler per sport built the files from them with a second read, and they are k
   commitment), a "Follow:" block of `target="_blank"` links to the player's social accounts where she gave any, the
   "Update Profile" button every page has, `img.imageProfile` (`/media/player/?mediaId=N`) where a photo was uploaded,
   the line "This player has enabled contact info sharing to verified college coaches" where she turned it on, then
-  "Club:", "Team Name:", "Jersey Number:", "High School:" (often `N/A`; never a city) and "Region:". The 65 kept were
+  "Club:", "Team Name:", "Jersey Number:", "High School:" (often `N/A`; never a city) and "Region:". The 66 kept were
   fetched and parsed a second time, with no difference in name, class, school, club, college or the three signs.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
