@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 197,
     "nameOnly": 1121,
-    "observations": 34937,
+    "observations": 34947,
     "players": 17474,
     "review": 123,
     "stintConflicts": 235,
@@ -123021,6 +123021,72 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
+      "formerIds": [
+        "p9693c85b98"
+      ],
+      "id": "p1d9bb5516e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kenzieculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kenzi Culbertson",
+      "nameParts": {
+        "first": "Kenzi",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kenzi Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kenzi Culbertson",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Culbertson",
+              "name": "Kenzi Culbertson",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "p1da35b1367",
       "identifiers": [
@@ -182205,7 +182271,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p2b63f2b608",
@@ -182230,7 +182296,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -182241,6 +182307,12 @@
               "lastName": "Castro",
               "name": "Joselyn Castro",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 10,
+              "name": "Joselyn Castro",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -230254,7 +230326,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p37024e4138",
@@ -230279,7 +230351,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -230290,6 +230362,12 @@
               "lastName": "Huang",
               "name": "Jazlyn Huang",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 9,
+              "name": "Jazlyn Huang",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -328188,7 +328266,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4e04dd113b",
@@ -328213,7 +328291,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -328224,6 +328302,12 @@
               "lastName": "Cortes",
               "name": "Isabella Cortes",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 10,
+              "name": "Isabella Cortes",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -367977,7 +368061,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -367988,6 +368072,12 @@
               "lastName": "Vardhan",
               "name": "Miraya Vardhan",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 10,
+              "name": "Miraya Vardhan",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -405969,7 +406059,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p60edb42672",
@@ -405994,7 +406084,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -406005,6 +406095,12 @@
               "lastName": "Hajjarian",
               "name": "Kimia Hajjarian",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 9,
+              "name": "Kimia Hajjarian",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -628142,70 +628238,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p9693c85b98",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "kenziculbertson",
-          "sport": "soccer",
-          "team": "aptos"
-        }
-      ],
-      "name": "Kenzi Culbertson",
-      "nameParts": {
-        "first": "Kenzi",
-        "last": "Culbertson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Kenzi Culbertson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Kenzi Culbertson",
-          "observations": [
-            {
-              "grade": 12,
-              "kind": "news",
-              "src": "enrichment",
-              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
-            },
-            {
-              "kind": "maxpreps-career",
-              "positions": [
-                "D"
-              ],
-              "src": "enrichment",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
-            },
-            {
-              "lastName": "Culbertson",
-              "name": "Kenzi Culbertson",
-              "src": "assembled-roster",
-              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
-            }
-          ],
-          "positions": [
-            "D"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "aptos"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -707785,10 +707817,11 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [
-        "p19c55b8f5a"
+        "p19c55b8f5a",
+        "p6d2c323498"
       ],
       "id": "pab479de048",
       "identifiers": [
@@ -707812,14 +707845,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "jv",
           "name": "Brianna Sulocha",
           "observations": [
             {
-              "grade": 9,
+              "grade": 11,
               "name": "Brianna Sulocha",
               "src": "school-jv-roster",
               "url": "https://chs.fuhsd.org/student-life/athletics/fall-sports/field-hockey"
@@ -707833,7 +707866,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -707844,6 +707877,12 @@
               "lastName": "Sulocha",
               "name": "Brianna Sulocha",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 11,
+              "name": "Brianna Sulocha",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -748531,7 +748570,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb581391763",
@@ -748556,7 +748595,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -748567,6 +748606,12 @@
               "lastName": "Sebastian",
               "name": "Isabelle Sebastian",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 10,
+              "name": "Isabelle Sebastian",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -767355,7 +767400,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pba1b7f5e8a",
@@ -767380,7 +767425,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -767391,6 +767436,12 @@
               "lastName": "Gutierrez",
               "name": "Jaffen Gutierrez",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 11,
+              "name": "Jaffen Gutierrez",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -955110,7 +955161,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe9b87fba73",
@@ -955135,7 +955186,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -955146,6 +955197,12 @@
               "lastName": "Rodriguez Ramirez",
               "name": "Abigail Rodriguez Ramirez",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 11,
+              "name": "Abigail Rodriguez Ramirez",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],
@@ -1032891,7 +1032948,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pfcb646d26f",
@@ -1032916,7 +1032973,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "jv",
@@ -1032927,6 +1032984,12 @@
               "lastName": "Banuelos",
               "name": "Yajaira Banuelos",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "grade": 10,
+              "name": "Yajaira Banuelos",
+              "src": "school-jv-roster",
+              "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
             }
           ],
           "positions": [],

@@ -1377,7 +1377,11 @@ freshman games for 75 of the 133, in every league.
 the owner's screenshots of the school's athletics app (mitty.com publishes no roster page): girls soccer's freshman
 team and boys basketball's Freshman A and Freshman B. The same screenshots gave Mitty's girls soccer and boys
 basketball JV lists, in each sport's `jv-rosters-school-sites.json` (soccer's first; basketball's second, after
-Cupertino's scorebook list). A team manager the app lists is left out. A player on a list in two sports is two
+Cupertino's scorebook list). A team manager the app lists is left out. Cupertino's girls soccer JV list (2026-12-19)
+is the school page's name-and-year list, given by the owner because the page answers automated reads with a Cloudflare
+check: 10 players, all on MaxPreps' JV roster, whose rows take its grades. Its grade 11 for Brianna Sulocha
+corrected the school field hockey page's grade 9, at the owner's call; its grade 9 for Miraya Vardhan was corrected
+to 10, also at the owner's call, since SCVAL's 2025-26 JV all-league list names her a freshman. A player on a list in two sports is two
 registry records until a person joins them: a name is never joined across sports (`same-name-other-sport` in the
 registry's review list).
 
@@ -3426,7 +3430,8 @@ Culbertson, Aria Slawinski and Kate Deteso, and made last season's grades this s
   `official-name.ts`). A fill names its player exactly and fills something; a per-player `source` is refused on any
   list not put together here, at the builders as in the file. Djacga's placement is MaxPreps' 2024-25 roster, which
   spells her Marie-Kristine, and Aptos' Kenzie Culbertson is Kenzi, the spelling of the Sentinel's soccer stories
-  (the cross country stories write Kenzie; she has a new player id, which nothing else cited).
+  (the cross country stories write Kenzie). A `sameAs` ties the new spelling to the record #382 filed as Kenzie,
+  so she keeps its id.
 
 What the research did not reach, so that an absence here says little:
 
