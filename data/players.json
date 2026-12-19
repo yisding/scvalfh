@@ -38,13 +38,13 @@
     "classOfConflicts": 247,
     "clubOnly": 5336,
     "multiSeason": 1850,
-    "multiSport": 195,
-    "nameOnly": 1105,
-    "observations": 34840,
-    "players": 17458,
-    "review": 124,
+    "multiSport": 197,
+    "nameOnly": 1118,
+    "observations": 34895,
+    "players": 17471,
+    "review": 123,
     "stintConflicts": 235,
-    "stints": 20577,
+    "stints": 20592,
     "withCareer": 11017
   },
   "notes": [
@@ -86142,6 +86142,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/sophie-dettling/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sophie_dettling3"
             }
           ],
           "positions": [
@@ -89303,6 +89309,12 @@
               "name": "Remi Snead",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/remi_snead"
             }
           ],
           "positions": [],
@@ -119900,6 +119912,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25509053"
             }
           ],
           "positions": [
@@ -122942,6 +122960,60 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sobrato"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1d9bb5516e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kenzieculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kenzie Culbertson",
+      "nameParts": {
+        "first": "Kenzie",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kenzie Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kenzie Culbertson",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Culbertson",
+              "name": "Kenzie Culbertson",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -131847,6 +131919,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3"
             }
           ],
           "positions": [
@@ -154856,6 +154934,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "synergyforce-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p24f0f5fa96",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "cassidylevesque",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Cassidy Levesque",
+      "nameParts": {
+        "first": "Cassidy",
+        "last": "Levesque",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cassidy Levesque"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Cassidy Levesque",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Levesque",
+              "name": "Cassidy Levesque",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -196505,6 +196637,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2ec51e8bbd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "marlenezamora",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Marlene Zamora",
+      "nameParts": {
+        "first": "Marlene",
+        "last": "Zamora",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Marlene Zamora"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Marlene Zamora",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Zamora",
+              "name": "Marlene Zamora",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -209620,6 +209806,12 @@
               "name": "Mazzy Barker",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mazzy_barker3"
             }
           ],
           "positions": [],
@@ -258667,6 +258859,12 @@
               "name": "Amelia Isabella Sinphanich",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/amelia_isabella_sinphanich"
             }
           ],
           "positions": [],
@@ -280727,6 +280925,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p42d9f56580",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "katedeteso",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kate Deteso",
+      "nameParts": {
+        "first": "Kate",
+        "last": "Deteso",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kate Deteso"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kate Deteso",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Deteso",
+              "name": "Kate Deteso",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -288100,6 +288347,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon"
             }
           ],
           "positions": [
@@ -293919,6 +294172,65 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p45c7a19b34",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "tayannabonilla",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Tayanna Bonilla",
+      "nameParts": {
+        "first": "Tayanna",
+        "last": "Bonilla",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Tayanna Bonilla"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Tayanna Bonilla",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Bonilla",
+              "name": "Tayanna Bonilla",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27130323"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -310624,6 +310936,16 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28066183"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961803"
             }
           ],
           "positions": [
@@ -361590,6 +361912,12 @@
               ],
               "src": "school-roster",
               "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33626883"
             }
           ],
           "positions": [
@@ -375909,6 +376237,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p59b752ad98",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ariaslawinski",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Aria Slawinski",
+      "nameParts": {
+        "first": "Aria",
+        "last": "Slawinski",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aria Slawinski"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Aria Slawinski",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Slawinski",
+              "name": "Aria Slawinski",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -391077,6 +391454,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5d6b59a5a9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mataoverby",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Mata Overby",
+      "nameParts": {
+        "first": "Mata",
+        "last": "Overby",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mata Overby"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Mata Overby",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Overby",
+              "name": "Mata Overby",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -402979,6 +403410,11 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26604032"
             }
           ],
           "positions": [
@@ -431443,6 +431879,60 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p67151976f5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "scarlettstateler",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Scarlett Stateler",
+      "nameParts": {
+        "first": "Scarlett",
+        "last": "Stateler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Scarlett Stateler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Scarlett Stateler",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Stateler",
+              "name": "Scarlett Stateler",
+              "positions": [
+                "F, M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p6718e52f3f",
       "identifiers": [
         {
@@ -443442,6 +443932,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28800042"
             }
           ],
           "positions": [
@@ -491189,6 +491685,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/kiley-lyons3"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25427480"
             }
           ],
           "positions": [
@@ -503383,6 +503885,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p78a6246eac",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aubrieford",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Aubrie Ford",
+      "nameParts": {
+        "first": "Aubrie",
+        "last": "Ford",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aubrie Ford"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Aubrie Ford",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Ford",
+              "name": "Aubrie Ford",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -503847,6 +504403,18 @@
               "name": "Isla Johnson",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isla_johnson5"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isla_johnson4"
             }
           ],
           "positions": [],
@@ -519448,6 +520016,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/kali-ventura1"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kali_ventura"
             }
           ],
           "positions": [
@@ -567072,6 +567646,18 @@
               "name": "Lola Malloy",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lola_malloy2"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lola_malloy"
             }
           ],
           "positions": [],
@@ -578361,6 +578947,12 @@
               "name": "Sadie Franklin",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sadie_franklin4"
             }
           ],
           "positions": [],
@@ -620730,6 +621322,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29429380"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25727451"
             }
           ],
           "positions": [
@@ -623608,6 +624206,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/arden-dumbleton1"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/arden_dumbleton2"
             }
           ],
           "positions": [
@@ -636902,6 +637506,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p99251b807e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avamarcus",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Ava Marcus",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Marcus",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Marcus"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ava Marcus",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Marcus",
+              "name": "Ava Marcus",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -638078,6 +638736,23 @@
               ],
               "src": "school-roster",
               "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20711836"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/marie-kristine-djacga/"
             }
           ],
           "positions": [
@@ -640616,6 +641291,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512648"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/francesca_rinaudo"
             }
           ],
           "positions": [
@@ -645197,6 +645878,12 @@
               "name": "Cecilia Garrett",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett3"
             }
           ],
           "positions": [],
@@ -687742,6 +688429,12 @@
               ],
               "src": "school-roster",
               "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27976180"
             }
           ],
           "positions": [
@@ -707820,6 +708513,60 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "sobrato"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab95531273",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "amiliafederman",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Amilia Federman",
+      "nameParts": {
+        "first": "Amilia",
+        "last": "Federman",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Amilia Federman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Amilia Federman",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Federman",
+              "name": "Amilia Federman",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -735932,6 +736679,12 @@
               "name": "Taylor Hartnett",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/taylor_hartnett3"
             }
           ],
           "positions": [],
@@ -742166,6 +742919,33 @@
         "Isabella Briceno"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabella Briceno",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Briceno",
+              "name": "Isabella Briceno",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -769418,6 +770198,12 @@
               "jersey": "5",
               "name": "M. Riggs",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/maddey_riggs"
             }
           ],
           "positions": [
@@ -800098,6 +800884,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc2ab98216b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "pierceculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Pierce Culbertson",
+      "nameParts": {
+        "first": "Pierce",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Pierce Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Pierce Culbertson",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Culbertson",
+              "name": "Pierce Culbertson",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -823466,6 +824301,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27292386"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961834"
             }
           ],
           "positions": [],
@@ -829350,6 +830190,65 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pca856ca7e2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emiliesantiago",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Emilie Santiago",
+      "nameParts": {
+        "first": "Emilie",
+        "last": "Santiago",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emilie Santiago"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emilie Santiago",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Santiago",
+              "name": "Emilie Santiago",
+              "positions": [
+                "M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30692977"
+            }
+          ],
+          "positions": [
+            "M, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -830872,7 +831771,9 @@
       ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pdeb7f388a9"
+      ],
       "id": "pcae7735de2",
       "identifiers": [
         {
@@ -830969,12 +831870,6 @@
             },
             {
               "classOf": 2027,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4"
-            },
-            {
-              "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23576483"
@@ -830985,6 +831880,40 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "st-ignatius"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Gabriella Colant",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "3",
+              "lastName": "Colant",
+              "name": "Gabriella Colant",
+              "positions": [
+                "Midfield, Defense, Forward"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4"
+            }
+          ],
+          "positions": [
+            "Midfield, Defense, Forward"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "st-ignatius"
         }
       ]
@@ -832960,6 +833889,12 @@
               "name": "Ava Abadou",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/ava_abadou"
             }
           ],
           "positions": [],
@@ -873233,6 +874168,12 @@
               "name": "Keira Bromwell",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/keira_bromwell"
             }
           ],
           "positions": [],
@@ -892801,6 +893742,11 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23398301"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961705"
             }
           ],
           "positions": [],
@@ -906798,6 +907744,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10"
             }
           ],
           "positions": [
@@ -911083,61 +912035,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "academy-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pdeb7f388a9",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "gabriellacolant",
-          "sport": "soccer",
-          "team": "st-ignatius"
-        }
-      ],
-      "name": "Gabriella Colant",
-      "nameParts": {
-        "first": "Gabriella",
-        "last": "Colant",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Gabriella Colant"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "Gabriella Colant",
-          "observations": [
-            {
-              "grade": 12,
-              "jersey": "3",
-              "lastName": "Colant",
-              "name": "Gabriella Colant",
-              "positions": [
-                "Midfield, Defense, Forward"
-              ],
-              "src": "school-roster",
-              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
-            }
-          ],
-          "positions": [
-            "Midfield, Defense, Forward"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "st-ignatius"
         }
       ]
     },
@@ -940092,6 +940989,12 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33371872"
             }
           ],
           "positions": [
@@ -949542,6 +950445,66 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "dynamix-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe8ad559728",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isabellahartnett",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Isabella Hartnett",
+      "nameParts": {
+        "first": "Isabella",
+        "last": "Hartnett",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabella Hartnett"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabella Hartnett",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Hartnett",
+              "name": "Isabella Hartnett",
+              "positions": [
+                "F, M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isabella_hartnett"
+            }
+          ],
+          "positions": [
+            "F, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -983282,6 +984245,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512625"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/margaret_manuel"
             }
           ],
           "positions": [
@@ -996978,6 +997947,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512623"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/simone_myers"
             }
           ],
           "positions": [
@@ -1044837,23 +1045812,6 @@
       ],
       "sport": "field-hockey",
       "team": "saint-francis"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Gabriella Colant"
-      ],
-      "note": "Gabriella Colant (field-hockey) and Gabriella Colant (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "pcae7735de2",
-        "pdeb7f388a9"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "st-ignatius"
     },
     {
       "kind": "same-name-two-careers",

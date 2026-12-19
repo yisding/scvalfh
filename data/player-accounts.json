@@ -13292,6 +13292,21 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its SCHOOL field names \"Saint Francis Mountain View\" in plain text, with no school link: the school and its city, which counts (owner decision, 2026-12-05); class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sophie_dettling3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'St. Francis Mountain View', club De Anza Force (09G ECNL), hometown Campbell, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -13664,6 +13679,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (18 Black; San Francisco Juniors Volleyball Club); class of 2027. On San Francisco Juniors Volleyball Club's league roster (2025-26 SF Juniors 18 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p15cd86b332",
+      "name": "Remi Snead",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/remi_snead",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -18615,6 +18651,27 @@
       ]
     },
     {
+      "playerId": "p1cd9a1b539",
+      "name": "Maddie Keegan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25509053",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile of Madelyn Keegan (Maddie is the roster's short form): 'Archbishop Mitty High School - Girls Varsity Soccer / F / Class of 2028 / San Jose, CA', #23 as on the roster, with the JV team 2024-2026. Names the school; class of 2028 agrees. Found 2026-12-19 on Hudl's school-team roster and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1cee702c1c",
       "name": "Avery Yra",
       "accounts": [
@@ -20560,6 +20617,27 @@
           ],
           "classOf": 2027,
           "note": "Her SportsRecruits volleyball profile names her club (18 Power; Lakas Volleyball); class of 2027. On Lakas Volleyball Club's league roster (2025-26 Lakas 18 Power). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p1fce319def",
+      "name": "Alexandra Efstratis",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -32340,6 +32418,27 @@
       ]
     },
     {
+      "playerId": "p31ec74fad1",
+      "name": "Mazzy Barker",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mazzy_barker3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p31f5e6796e",
       "name": "Leo Lee",
       "accounts": [
@@ -39520,6 +39619,27 @@
       ]
     },
     {
+      "playerId": "p3d87d5d5d4",
+      "name": "Amelia Isabella Sinphanich",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/amelia_isabella_sinphanich",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p3d895f0fb8",
       "name": "Carolyn Cordoni",
       "accounts": [
@@ -44644,6 +44764,27 @@
       ]
     },
     {
+      "playerId": "p4462a5bb67",
+      "name": "Elena Saint Martin dit Martinon",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p446739f5d0",
       "name": "Athena Forbus",
       "accounts": [
@@ -45498,6 +45639,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p45c7a19b34",
+      "name": "Tayanna Bonilla",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27130323",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile showing only club teams: Almaden FC's AFC U17 GA (#20, GK, '2024 - Present'), location San Jose, CA (the club's), no class year. Linked under the owner's rule of 2026-12-03 (a Hudl profile plainly the same person): (a) the team is one of Almaden FC, a club she is tied to (that team's Hudl roster), and (c) two of Aptos' players, Tayanna Bonilla and Emilie Santiago, are on it; no other tracked row has the name. Read twice, 2026-12-19."
         }
       ]
     },
@@ -48100,6 +48262,43 @@
           ],
           "classOf": 2030,
           "note": "Her SportsRecruits volleyball profile names her club (14 Elite; Lakas Volleyball); class of 2030. On Lakas Volleyball Club's league roster (2025-26 Lakas 14 Elite). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p49b5f4af42",
+      "name": "Gigi Mercado",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28066183",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile of Giselle Mercado (the name Willow Glen's own roster gives MaxPreps' Gigi Mercado, rosters-enrichment.json 2026-12-12), showing only Almaden FC teams: AFC U16 GA (#12, '2024 - Present') and AFC U13 GA (#12, GK), location San Jose, CA, no class year. Linked under the owner's rule of 2026-12-03: the team is one of Almaden FC, a club she is tied to (AFC U16 GA's 2026 Hudl roster and her PrepSoccer page, class of 2029, goalkeeper), the location is the school's own city, and no other tracked row has the name. Primary: the team of her age group. Read twice, 2026-12-19.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961803",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Giselle Mercado: 'Almaden FC - AFC U17 GA / GK / San Jose, CA', no class year. The same club, position and city as her primary page; Almaden's Hudl GA teams carry players across ages. Read twice, 2026-12-19."
         }
       ]
     },
@@ -55247,6 +55446,27 @@
       ]
     },
     {
+      "playerId": "p564201af27",
+      "name": "Kyla Cumby",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33626883",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile: 'Saint Francis High School - Girls Varsity Soccer / F / Class of 2030 / Mountain View, CA', #16 on SFHS Girls Varsity Soccer (2026), as on the roster. Names the school; class of 2030 agrees. New since the 2026-12-16 probe; found 2026-12-19 on Hudl's school-team roster and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5650d0764c",
       "name": "Daniel Wells",
       "accounts": [
@@ -61475,6 +61695,27 @@
       ]
     },
     {
+      "playerId": "p6048be949f",
+      "name": "Sakura Kapla",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26604032",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile: 'De Anza Force - Force (CA) ECNL G2010/11 / F, M / San Mateo, CA', no class year. Linked under the owner's rule of 2026-12-03 (a): the team is the one clubs.json ties her to (de-anza-force, Force (CA) ECNL G2010/11), and no other tracked row has the name. Her other Hudl account (33371616) is private. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "p604a8798cc",
       "name": "Olivia Britton",
       "accounts": [
@@ -67525,6 +67766,27 @@
           ],
           "classOf": 2029,
           "note": "Her SportsRecruits volleyball profile names no club; its class of 2029 fits the roster's age group, it places her in the area this site covers, and it is the only page of her name found; class of 2029. On Academy Volleyball Club's league roster (2025-26 Academy North 16 HP-1). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p6a1bdee255",
+      "name": "Ayla Millan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28800042",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile spelled 'Ayla Milan': 'Mountain View High School - Girls Varsity Soccer / M / Class of 2027 / Mountain View, CA', #17 as on the roster. Names the school; class of 2027 agrees; the one-letter spelling is why the name probe missed it (GotSport spells her Millan). Found 2026-12-19 on Hudl's school-team roster and read twice."
         }
       ]
     },
@@ -75112,7 +75374,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+          "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice.",
+          "primary": true
         },
         {
           "platform": "sportsrecruits",
@@ -75170,6 +75433,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA soccer page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Kiley Lyons '27 Recruiting Profile”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25427480",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second Hudl profile: 'Burlingame High School - Girls' JV Soccer / F, M / Class of 2027 / Burlingame, CA'. Names the school; class of 2027 agrees. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
         }
       ]
     },
@@ -77047,6 +77325,43 @@
           ],
           "classOf": null,
           "note": "On Hillsdale High School's own girls soccer team on Hudl (Women's Junior Varsity Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p78da9e9b59",
+      "name": "Isla Johnson",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isla_johnson5",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree).",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isla_johnson4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second SportsRecruits soccer profile: high school St. Ignatius College Preparatory School, hometown San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -79374,6 +79689,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA soccer page that names Sacred Heart Cathedral Preparatory (San Francisco, CA); class of 2027 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Kali Ventura '27 Recruiting Profile”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kali_ventura",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school Sacred Heart Cathedral Preparatory, club San Francisco Glens Academy (09G GA), hometown Daly City, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -86776,6 +87106,43 @@
       ]
     },
     {
+      "playerId": "p87fb8330c1",
+      "name": "Lola Malloy",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree).",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "A second SportsRecruits soccer profile: high school 'St. Ignatius College Prepatory' (sic), De Anza Force SC-Girls' 2010G ECNL, hometown San Francisco, class of 2028, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p8812c0c797",
       "name": "Margot Yan",
       "accounts": [
@@ -88374,6 +88741,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (15 White; Absolute Volleyball Club); class of 2029. On Absolute Volleyball Club's league roster (2025-26 Absolute 15 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p8abc008c9e",
+      "name": "Sadie Franklin",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sadie_franklin4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -94501,6 +94889,22 @@
           ],
           "classOf": null,
           "note": "On Burlingame High School Girls' JV Soccer (2025 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25727451",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second Hudl profile: 'Burlingame High School - Girls' JV Soccer / F / Class of 2027 / Burlingame, CA'. Names the school; class of 2027 agrees. Primary, as it is the one that gives the class year. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day.",
+          "primary": true
         }
       ]
     },
@@ -94993,6 +95397,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA soccer page that names Sacred Heart Cathedral Preparatory (San Francisco, CA); class of 2028 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Arden Dumbleton '28 Recruiting Profile”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/arden_dumbleton2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile: high school Sacred Heart Cathedral Prep, club San Francisco Glens Girls Academy, hometown San Francisco, class of 2028, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -97232,6 +97651,58 @@
       ]
     },
     {
+      "playerId": "p998444999f",
+      "name": "Marie-Kristine Djacga",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21888759",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile as Marie Djacga: 'Sacred Heart Prep - Girls Varsity Soccer / D, M, F / Class of 2027 / Atherton, CA'. Names the school; class of 2027 agrees. A search on the full name 'Marie-Kristine Djacga' misses it. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20711836",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile as Marie Djacga: 'De Anza Force - De Anza Force 2008G ECNL / D / San Mateo, CA', no class year. Linked under the owner's rule of 2026-12-03 (a): the team is one of De Anza Force, a club she is tied to (Force (CA) ECNL G2008/09; her SoccerWire page). Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/marie-kristine-djacga/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed ('Player Claimed: This player is currently claimed'): 'Marie-Kristine Djacga is a 5'6\" Defender in the 2027 class. Djacga attends Sacred Heart Preparatory in California.' Names the school; class of 2027 agrees. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p9984e9ebb7",
       "name": "Meghan Lee",
       "accounts": [
@@ -97734,6 +98205,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/francesca_rinaudo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'Sacred Heart Cathedral Prepatory' (sic), San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -98535,6 +99021,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (NorCal 15-1 Black; NorCal 16-1 Black; NorCal 17-1 Black; NorCal Volleyball Club); class of 2027. On NorCal Volleyball Club's league roster (2025-26 NorCal 17-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p9ba315b5fc",
+      "name": "Cecilia Garrett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -105703,6 +106210,27 @@
       ]
     },
     {
+      "playerId": "pa658645705",
+      "name": "Brooke Klemens",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27976180",
+          "sports": [
+            "flag-football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl page: it names the row's school; class of 2029 agrees with the roster. Shown under the owner's flag football decision of 2026-12-16. Found by the 2026-12-19 round of the 15 teams rated highest by Elo and read twice, 2026-12-19 ('Sacred Heart Prep - Girls Varsity Flag Football / MLB, C / Class of 2029 / Atherton, CA')."
+        }
+      ]
+    },
+    {
       "playerId": "pa660fb3448",
       "name": "Madi Borello",
       "accounts": [
@@ -112724,6 +113252,27 @@
       ]
     },
     {
+      "playerId": "pb2318d2857",
+      "name": "Taylor Hartnett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/taylor_hartnett3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "pb235d7fc24",
       "name": "Melany Lopez",
       "accounts": [
@@ -117599,6 +118148,27 @@
           ],
           "classOf": 2029,
           "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pbacdf60d8c",
+      "name": "Madelyn Riggs",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maddey_riggs",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile under her short name, Maddey Riggs: its bio reads 'My name is Madelyn Riggs, I am in the graduating class of 2027 at Willow Glen High School in San Jose, CA' and its profile JSON names Willow Glen High School and De Anza Force's 09G ECNL-RL; class of 2027 agrees with the roster. Found 2026-12-19 through De Anza Force's SportsRecruits player list (the name probe missed the short name); read twice that day."
         }
       ]
     },
@@ -126234,7 +126804,23 @@
             }
           ],
           "classOf": 2029,
-          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Alys Myers (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Alys Myers (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961834",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Paige Truong: 'Almaden FC - AFC U16 GA / San Jose, CA', #37 on AFC U16 GA ('2024 - Present'), the team and number of her linked page (27292386, class of 2029), no class year. Read twice, 2026-12-19."
         }
       ]
     },
@@ -127110,6 +127696,27 @@
       ]
     },
     {
+      "playerId": "pca856ca7e2",
+      "name": "Emilie Santiago",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30692977",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile showing only club teams: Almaden FC's AFC U17 GA (#19, F, '2024 - Present'), location San Jose, CA (the club's), no class year. Linked under the owner's rule of 2026-12-03 (a Hudl profile plainly the same person): (a) the team is one of Almaden FC, a club she is tied to (that team's Hudl roster), and (c) two of Aptos' players, Tayanna Bonilla and Emilie Santiago, are on it; no other tracked row has the name. Read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "pca88500fdb",
       "name": "Soleil Villarin",
       "accounts": [
@@ -127415,6 +128022,10 @@
             {
               "build": "field-hockey",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2027,
@@ -127572,6 +128183,27 @@
           ],
           "classOf": 2028,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Rage Volleyball Club); class of 2028. On RAGE VBC's league roster (2025-26 RAGE 16 GARREN). Found by the 2026-12-14 round of the top 25 teams of each age group (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pcb77cdd8fc",
+      "name": "Ava Abadou",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ava_abadou",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -133504,6 +134136,27 @@
       ]
     },
     {
+      "playerId": "pd51cb9247a",
+      "name": "Keira Bromwell",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/keira_bromwell",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "pd5296700a2",
       "name": "Yana Jeleva",
       "accounts": [
@@ -136776,7 +137429,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+          "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961705",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile of Gia Galante: 'Almaden FC - AFC U13 GA / San Jose, CA', #8 ('2024 - Present'), no class year; the Hudl team's 2024 and 2025 rosters list her, her sister Ella and Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery, so it is Almaden's carried-over GA list, not an under-13 team. Read twice, 2026-12-19."
         }
       ]
     },
@@ -138983,6 +139652,27 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pddb2c2e223",
+      "name": "Quinn Sheehan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -144147,6 +144837,27 @@
       ]
     },
     {
+      "playerId": "pe653285d87",
+      "name": "Jordyn Bernabe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33371872",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile: 'Sacred Heart Cathedral High School - Girls Varsity Soccer / Class of 2029 / San Francisco, CA', #8 as on the roster. Names the school; class of 2029 agrees. Joined Hudl 2026-12-03. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "pe654d554c7",
       "name": "Vihaann Satpute",
       "accounts": [
@@ -145797,6 +146508,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (16 National 1; SynergyForce Volleyball Club); class of 2028. On SynergyForce Volleyball Club's league roster (2025-26 SynergyForce G 16-1 Natl). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pe8ad559728",
+      "name": "Isabella Hartnett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isabella_hartnett",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: its profile JSON names Aptos High School (Aptos, CA, #6) and her club De Anza Force (#26), class of 2027 (the roster's grade 12), forward, city Aptos. Found by the 2026-12-19 Aptos round and read twice that day, the two fetches agreeing."
         }
       ]
     },
@@ -150566,6 +151298,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/margaret_manuel",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'Sacred Heard Cathedral' (sic), San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -152770,6 +153517,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/simone_myers",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile (forward/midfield), class of 2027, hometown San Francisco, the school's own city; it names no school. Linked under the profile rule (b): the class year agrees and the hometown is the school's. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
         }
       ]
     },

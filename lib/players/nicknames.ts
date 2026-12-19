@@ -17,7 +17,7 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   becca: ['rebecca'], becky: ['rebecca'],
   bella: ['isabella', 'issabella', 'isabel', 'isabelle', 'annabella', 'arabella'], izzy: ['isabella', 'isabel', 'isabelle'], izzie: ['isabella', 'isabel', 'isabelle'],
   cali: ['calliope'], cat: ['catherine', 'katherine', 'kathryn', 'caitlin'], kat: ['katherine', 'kathryn', 'catherine'],
-  kate: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], katie: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], kathy: ['katherine', 'kathryn', 'catherine'],
+  kate: ['katherine', 'kathryn', 'catherine', 'kaitlyn', 'kathleen'], katie: ['katherine', 'kathryn', 'catherine', 'kaitlyn', 'kathleen'], kathy: ['katherine', 'kathryn', 'catherine', 'kathleen'],
   catie: ['catherine', 'katherine', 'kathryn', 'caitlin'],
   cece: ['cecilia', 'cecelia'], charlie: ['charlotte'], callie: ['caroline', 'calista'], caro: ['caroline', 'carolina'],
   ella: ['eleanor', 'elena', 'gabriella', 'isabella', 'ellen'], ellie: ['eleanor', 'elizabeth', 'ellen', 'elena', 'eliana'],
@@ -32,7 +32,7 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   rosie: ['rose', 'rosalind', 'rosemary'], sam: ['samantha'], sammy: ['samantha'], sophie: ['sophia'],
   steph: ['stephanie'], tori: ['victoria'], vicky: ['victoria'], val: ['valerie', 'valentina'], andie: ['andrea'],
   stella: ['styliani', 'estella', 'estelle'], maisy: ['margaret'], frankie: ['francine', 'frances', 'francesca'],
-  gigi: ['gabriella', 'giuliana', 'gisella', 'georgina', 'virginia'],
+  gigi: ['gabriella', 'giuliana', 'gisella', 'giselle', 'georgina', 'virginia'],
   nate: ['nathaniel', 'nathan'],
   brie: ['gabrielle', 'brianna', 'brielle'],
   // The owner's word, 2026-12-13, on club roster names: "Genevieve" for a school's "Eve" (and "Issabella", a
@@ -58,4 +58,20 @@ export function givenForms(name: string): Set<string> {
     for (const [short, full] of Object.entries(table)) if (full.includes(name)) out.add(short);
   }
   return out;
+}
+
+/**
+ * Whether two given names are forms of one name: the same; one a short form, spelling or full form of the other; or
+ * two short forms of one full name ("Maddie" and "Madi"). Two different full names are not matched only because
+ * they share a short form: Kathleen and Katherine are both "Kate", Giselle and Gabriella both "Gigi", and are not
+ * one name.
+ */
+export function sameGivenForm(a: string, b: string): boolean {
+  if (a === b) return true;
+  const mine = givenForms(a);
+  if (mine.has(b)) return true;
+  const theirs = givenForms(b);
+  if (theirs.has(a)) return true;
+  const short = (n: string) => n in NICKNAMES || n in SPELLINGS;
+  return (short(a) || short(b)) && [...mine].some((f) => theirs.has(f));
 }

@@ -3328,6 +3328,66 @@ or more players are found with high probability.
   soccer team would. A SportsRecruits address probe of the same players was stopped
   after 68 (about 3 a minute; of 35 live profiles, one named a high school).
 
+**2026-12-19 (owner's ask): the 15 teams rated highest by Elo.** Recruiting pages, commitments and club ties for
+the varsity rows of Saint Francis, Los Gatos, Sacred Heart Prep, Mountain View, Mitty, Sacred Heart Cathedral, St.
+Ignatius, Los Altos, Willow Glen, Leland, Leigh, Monterey, Crystal Springs, Aptos and Burlingame (`getRatings()`,
+soccer), the new SI and SHP rows first. On the 14 teams with a list, 297 varsity rows: 97 had no page, now 74; 84
+had no club tie, now 70. Every page and source kept was read twice on 2026-12-19.
+
+- **St. Ignatius.** The SportsRecruits profiles the team's page lists: 13 new, and Gabriella Colant's, already on
+  her field hockey record, now linked for soccer as well (`player-identity.json` joins her two rows). Two
+  commitments from those pages: Elena Saint Martin dit Martinon to Hobart and William Smith (D3, new college record)
+  and Quinn Sheehan to Macalester. The same pages name the club of four ties made from league rosters (Efstratis,
+  Colant, Sheehan, Saint Martin dit Martinon), which are now high. Remi Snead still has no club (Cecilia Garrett's, below).
+- **Aptos: a roster put together, 15 players** (owner's ask, as for SI and SHP; `otherRosters` listed, the list of
+  record while MaxPreps lists nobody this season). Ten are named in the Santa Cruz Sentinel's
+  stories of the first six games (Dec. 1-14, 2026); four are returning non-seniors of MaxPreps' 2025-26 roster
+  with a record of them at the school this fall, or no sign they left. Cassidy Levesque was added on the owner's word. Isabella Briceno is
+  joined to her volleyball record. Three pages (Isabella Hartnett's SportsRecruits page, which names the school and
+  De Anza Force; Tayanna Bonilla's and Emilie Santiago's Hudl pages, Almaden FC's AFC U17 GA). 10 club ties:
+  Hartnett at De Anza Force (high), Scarlett Stateler at Monterey Surf, Aubrie Ford and four younger players at
+  Santa Cruz United, Bonilla and Santiago at Almaden FC, Ava Marcus at Pajaro Valley (medium). Two commitments from
+  the Sentinel: Hartnett to Denver (its soccer program added, West Coast Conference) and Stateler to New Mexico State
+  (new college record, Conference USA).
+- **1974 Newark FC: no new tie.** GotSport's 15 girls teams of the club (55 names), its Hudl club and its PrepSoccer
+  page were read against every tracked row. Near misses only: Kylee and Kyla Williams and the Kayla Perezes are other
+  people by class year or school. Nayelli Sanchez's namesake on GA 08/09 goes to Vallejo High (owner, 2026-12-19).
+- **The other twelve teams** (three passes by area, each find read again before it was kept):
+  - Pages: Madelyn Riggs (Willow Glen; SportsRecruits as Maddey Riggs), Kyla Cumby (Saint Francis), Ayla Millan
+    (Mountain View; Hudl spells her Milan), Maddie Keegan (Mitty; Hudl's Madelyn Keegan), Marie-Kristine Djacga (SHP;
+    Hudl as Marie Djacga, a claimed PrepSoccer page, and a De Anza Force Hudl page), Jordyn Bernabe and Sakura Kapla
+    (SHC), Brooke Klemens (SHP; her Hudl page is flag football, shown under the owner's decision of 2026-12-16), and
+    Gigi Mercado (Willow Glen; Hudl's Giselle Mercado, by the Hudl rule's club test). Second pages for Paige Truong,
+    Gia Galante, Zoe Levitt, Kiley Lyons and Simone Myers. SportsRecruits pages that name the school, from an address
+    probe of the juniors' and seniors' names: Sophie Dettling (Saint Francis), Margaret Manuel, Kali Ventura,
+    Francesca Rinaudo and Arden Dumbleton (SHC), and second pages for Isla Johnson and Lola Malloy (SI).
+  - Club ties, new: Riggs and Emmie Sevounts (Leigh) at De Anza Force and Ariya Prasad (Crystal Springs) at MVLA,
+    high, each from her own page naming school and club; medium from rosters: Truong, Mercado and both Galantes at
+    Almaden FC, Hailey Macek at Bay Area Surf, Dahlia Stanford and Sydney Shen at MVLA, Samhitha Bellamkonda at Palo
+    Alto SC, Lyons, Gabby Hurin and Whitney O'Reilly at Burlingame SC (O'Reilly's is likely an earlier season).
+    Cecilia Garrett (SI) at Burlingame SC, medium, from a SportsRecruits page on its G09 ECNL RL team. Raised to
+    high: Sadie Arya's MVLA tie (SoccerWire names Los Gatos and the club), Djacga's De Anza Force tie (SoccerWire),
+    Lola Malloy's De Anza Force and Kali Ventura's SF Glens ties (their own SportsRecruits pages).
+  - Commitments: Djacga to Harvard (SHP's student paper, 2026-03-18; Harvard's soccer program added) and Aris Yu
+    to Brown (the paper, 2026-09-11, and TopDrawerSoccer's roundup of August 3), high; Emmy Salita (Saint Francis)
+    to Chicago and Keira Bromwell (SI) to Babson (new college record), medium, from TopDrawerSoccer's weekly roundups
+    (February 9 and November 23, 2026), which name the club but not the school. Salita is "Emerson" there; her
+    claimed PrepSoccer page, at /player/emerson-salita/, is Emmy Salita of Saint Francis. A pass over TopDrawerSoccer's
+    California commitment lists (2027, 2028), SoccerWire's commitment tracker and monthly announcements, PrepSoccer's
+    commitments page and the club pages found nothing else for these rows.
+  - Rosters cited that `club-rosters.json` does not keep (Almaden's AFC U13 GA on Hudl, GotSport's Bay Area Surf
+    78301, MVLA 74818 and Palo Alto SC 65077), or keeps without the player (MVLA 74841, which added Stanford after the
+    copy of 2026-11-26; Almaden's AFC U16 GA, whose 2026 roster has dropped Truong, on its 2024 and 2025 ones), are
+    cited as `other`, so the club-team check does not read them. Kathleen is now a full form of Kate and Giselle of
+    Gigi (`lib/players/nicknames.ts`), for Kate Deteso's and Gigi Mercado's roster names; and, so that the new forms
+    do not make Kathleen match Katherine or Giselle match Gabriella, two full names no longer match only because they
+    share a short form (`sameGivenForm`, read by `name-parts.ts` and `note-stats.ts`; CodeRabbit's finding on #382).
+- **Not linked, for the owner.** Saint Francis' "Cho Morales" (#18, F, grade 9): a Hudl page of Anjali Morales on
+  the same team, number, position and class, but the page gives another first name. MaxPreps marks six rows' career
+  pages claimed on the roster (Adelyn Reierson, Taylor Kim, Sydney Zaelit, Gigi Mercado, Marley Lipps, Kylie Hannah)
+  while the pages themselves read unclaimed, perhaps a parent's claim; not linked. Ella Toscani's Hudl page of Palo
+  Alto SC's 2011 girls (2022-24) fails the Hudl rule's tests and is not a tie.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**

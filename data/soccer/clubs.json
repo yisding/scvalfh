@@ -42,7 +42,8 @@
     "The 2026-12-18 NCSA round (README, the 2026-12-18 entry): each school's NCSA athlete list was read and matched against its rows, and 9 ties come from the dated Club Information lines of the newly linked pages, all high (the page names the school; status by the line's year: 2026 current, earlier past, later unknown): Alisson Soto (KIPP San Jose Collegiate) at San Jose Rush, past; Claire Lovejoy (Hollister) at Hollister Tremors and Johanna Hernandez (Monterey) at Almaden FC, current; Megan Tran (Piedmont Hills) at San Francisco Elite Academy, unknown (2027); Arden Dumbleton (Sacred Heart Cathedral) at SF Glens, Juliet Long (Terra Nova) at Pacifica United, Fynlee Devine (Salinas) at PV United, and Sophie Thompson (Santa Catalina) at Monterey Surf and Santa Cruz Breakers, past. Not tied: Liv Stevenson's “Juventus FC” (JSC Soccer Club or JASA RWC, both Redwood City), and lines that name no club (“ECNL Regional League Playoffs West”, “Surf Select NorCal Tryouts”).",
     "The 2026-12-18 club reverse search (README, the 2026-12-18 club entry): the 28 roster matches compare-club-rosters held back with an untied club were searched for each player's school; none is tied, every page found naming another school (Mitty, Burlingame, Saint Francis, Pioneer, the Urban School) or none (Stella Yerena and Ally Solano agree on name and class alone).",
     "The follow-up of 2026-12-18 (README, the 2026-12-18 club entry): on the owner's report, with her own Instagram profile, which verifies but is not cited, Stella Yerena (Monte Vista Christian) is tied to Santa Cruz United and Almaden FC, high; and, by the same pattern on the owner's word to use best judgment, Ally Solano (Hollister) to the same two clubs, medium; and Rancho San Juan's Kaylee Hernandez to El Camino FC Salinas, medium (the club in her school's city; the other row of the name is Gunn's JV, 70 miles away). Extended web searches confirmed that others stand (Genesis Burgos Hernandez is Kehillah's; Alessandra Huerta is a Half Moon Bay freshman, not of the G2008/09 team). The other soccer cases the reverse search left out stand: each page found names another school, or the class or name disagrees by more than a year or a form.",
-    "1974 Newark FC, 2026-12-19 (owner's request, and the owner gave its site, newarksoccer.org): a record written from the club's own site (Newark, East Bay; since 1974; Girls Academy and NorCal Premier girls teams), its GotSport club id 13073 mapped in club-rosters.json. Four ties followed: Averie Sui (Sacred Heart Prep; her PrepSoccer page names the club, high, the GA 09/10 roster that also lists her at Silicon Valley SA settled by it), Dhiaan Plaha (Santa Clara; her NCSA page's 2026 line, high) and, by the league-roster rule on GA 10/11 alone (medium), Tsehai Melendez (Santa Clara) and Tatum Hadfield (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad; Nayelli Sanchez (Cristo Rey San Jose, GA 08/09), class year differs."
+    "1974 Newark FC, 2026-12-19 (owner's request, and the owner gave its site, newarksoccer.org): a record written from the club's own site (Newark, East Bay; since 1974; Girls Academy and NorCal Premier girls teams), its GotSport club id 13073 mapped in club-rosters.json. Four ties followed: Averie Sui (Sacred Heart Prep; her PrepSoccer page names the club, high, the GA 09/10 roster that also lists her at Silicon Valley SA settled by it), Dhiaan Plaha (Santa Clara; her NCSA page's 2026 line, high) and, by the league-roster rule on GA 10/11 alone (medium), Tsehai Melendez (Santa Clara) and Tatum Hadfield (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad; Nayelli Sanchez (Cristo Rey San Jose, GA 08/09), class year differs.",
+    "Aptos, 2026-12-19 (its list put together that day, README): ten ties, from pnpm compare-club-rosters over the kept copy and the players' own pages: Isabella Hartnett at De Anza Force (high: her SportsRecruits page and the Santa Cruz Sentinel name the school and the club), Scarlett Stateler at Monterey Surf, Ava Marcus at Pajaro Valley (PV United), Tayanna Bonilla and Emilie Santiago at Almaden FC (its GA teams on Hudl), and Aubrie Ford, Pierce Culbertson, Aria Slawinski (class year one off), Amilia Federman ('Amelia') and Kate Deteso ('Kathleen') at Santa Cruz United, all medium. Not tied: Emilie Santiago's 'Santiago-Merino' rows on three GotSport lists. 1974 Newark FC, the same day (the owner asked for other players on its rosters): its girls teams on GotSport Rankings (15 found; the GA, ORANGE and BLACK teams of high school age read from the members API, 55 names), Hudl (four girls teams, empty), PrepSoccer's program page (three players, none tracked), its own site (no rosters) and web searches: no new tie. The near-misses stand apart: Monterey's Kylee Williams (GA 09/10's Kyla Williams, another spelling, 80 miles away), the freshman Kayla Perezes of Half Moon Bay and Monterey (GA 08/09's Kayla Perez-Soriano), and Cristo Rey San Jose's Nayelli Sanchez, whose namesake on GA 08/09 goes to Vallejo High (the owner, 2026-12-19)."
   ],
   "clubs": [
     {
@@ -10546,7 +10547,7 @@
       "clubTeam": "MVLA ECNL G2010/11",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55477/40578",
@@ -10555,9 +10556,17 @@
           "statedSchool": null,
           "statedClassYear": 2030,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/sadie-arya/",
+          "kind": "other",
+          "quote": "Youth club: Mountain View Los Altos SC (MVLA) Youth league: ECNL Girls Sadie Arya high school: Los Gatos graduation: 2030",
+          "statedSchool": "Los Gatos",
+          "statedClassYear": 2030,
+          "sourceDate": null
         }
       ],
-      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11) lists a player of this name with class year 2030, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25: every roster row of the name that gives a class year gives this one, a class in high school in 2026-27, and no linked page states another). No page names the school: the match rests on the name, the class year and the club's location (Los Altos). The name is on one tracked school's rosters, varsity or JV, and, at that class year, on one club's rosters in the three leagues. Medium. Read from the kept copy (data/soccer/club-rosters.json; the class year is in the data the team page loads) and again from the team page's own data in a fresh read of every team, 2026-11-25."
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11) lists a player of this name with class year 2030, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25: every roster row of the name that gives a class year gives this one, a class in high school in 2026-27, and no linked page states another). No page names the school: the match rests on the name, the class year and the club's location (Los Altos). The name is on one tracked school's rosters, varsity or JV, and, at that class year, on one club's rosters in the three leagues. Medium. Read from the kept copy (data/soccer/club-rosters.json; the class year is in the data the team page loads) and again from the team page's own data in a fresh read of every team, 2026-11-25. Since 2026-12-19 also SoccerWire's player page, which names Los Gatos as her high school, MVLA's ECNL as her club and the class of 2030: high. Read twice that day."
     },
     {
       "playerId": "p13e00c0cc5",
@@ -19961,7 +19970,7 @@
       "clubTeam": "08/09G GA",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/642358/roster",
@@ -19970,9 +19979,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kali_ventura",
+          "kind": "sportsrecruits",
+          "quote": "club: San Francisco Glens Academy (San Francisco Glens SC - Academy 09G GA) | high school: Sacred Heart Cathedral Preparatory | class of 2027 | Daly City",
+          "statedSchool": "Sacred Heart Cathedral Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27 on GotSport Rankings: 08/09G GA (born 2008/2009; the page gives no class year or date): a player of this name. The school's roster row has no grade (MaxPreps gives none and the school's list none) and the club roster gives no class year, so the class year could not be checked; the team's birth years (2008/2009) admit a high school class this season. No other tracked school has the name, varsity or JV; every roster row of the name is at this club (San Francisco, in San Francisco). No page names the school. Linked on the owner's decisions of 2026-12-08 (link the rows left only for want of a grade, as the San Francisco AAA's were) and 2026-12-12 (link club ties by best judgment): medium. Status current: a club roster read this season lists the player. Found 2026-12-12 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), which lists the row as no-grade; every cited roster read again live the same day (the data GotSport's roster page loads, its members API)."
+      "basis": "Girls Academy 2026-27 on GotSport Rankings: 08/09G GA (born 2008/2009; the page gives no class year or date): a player of this name. The school's roster row has no grade (MaxPreps gives none and the school's list none) and the club roster gives no class year, so the class year could not be checked; the team's birth years (2008/2009) admit a high school class this season. No other tracked school has the name, varsity or JV; every roster row of the name is at this club (San Francisco, in San Francisco). No page names the school. Linked on the owner's decisions of 2026-12-08 (link the rows left only for want of a grade, as the San Francisco AAA's were) and 2026-12-12 (link club ties by best judgment): medium. Status current: a club roster read this season lists the player. Found 2026-12-12 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), which lists the row as no-grade; every cited roster read again live the same day (the data GotSport's roster page loads, its members API). Since 2026-12-19 also her own SportsRecruits page, which names the school and the club: high. Read twice that day."
     },
     {
       "playerId": "p6170faa255",
@@ -23552,13 +23569,13 @@
       "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Keira Bromwell'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
     },
     {
-      "playerId": "pdeb7f388a9",
+      "playerId": "pcae7735de2",
       "name": "Gabriella Colant",
       "club": "sf-glens-soccer-club",
       "clubTeam": "08/09G GA",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/642358/roster",
@@ -23567,9 +23584,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4",
+          "kind": "sportsrecruits",
+          "quote": "Academy 09G GA, San Francisco Glens Soccer Club (club, #99)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27, Northwest conference: 08/09G GA (no class year) lists 'Gabriella Colant'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "Girls Academy 2026-27, Northwest conference: 08/09G GA (no class year) lists 'Gabriella Colant'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p1fce319def",
@@ -23578,7 +23603,7 @@
       "clubTeam": "Marin FC ECNL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/56277/40580",
@@ -23587,9 +23612,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3",
+          "kind": "sportsrecruits",
+          "quote": "Marin FC Blue Team, Marin FC (club, #32)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Alexandra Efstratis'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Alexandra Efstratis'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p8abc008c9e",
@@ -23686,7 +23719,7 @@
       "clubTeam": "Force (CA) ECNL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/60044/40579",
@@ -23695,9 +23728,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force SC-Girls | 2010G ECNL | high school: St. Ignatius College Prepatory | class of 2028 | San Francisco",
+          "statedSchool": "St. Ignatius College Prepatory",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2009/10 (class year 2028, First Team Player) lists 'Lola Malloy'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2009/10 (class year 2028, First Team Player) lists 'Lola Malloy'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits page, which names the school and the club: high. Read twice that day."
     },
     {
       "playerId": "p4462a5bb67",
@@ -23726,7 +23767,7 @@
       "clubTeam": "GA 08/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/287147/roster",
@@ -23735,9 +23776,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "kind": "sportsrecruits",
+          "quote": "2009 GA, Silicon Valley Soccer Academy (club, #64)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27, Northwest conference: GA 08/09 (no class year) lists 'Elena Saint Martin dit Martinon'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "Girls Academy 2026-27, Northwest conference: GA 08/09 (no class year) lists 'Elena Saint Martin dit Martinon'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "pddb2c2e223",
@@ -23746,7 +23795,7 @@
       "clubTeam": "MVLA ECNL RL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/39345/40778",
@@ -23755,9 +23804,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL RL Gunners, MVLA SC (club, #18)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Quinn Sheehan'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Quinn Sheehan'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p3d87d5d5d4",
@@ -23787,7 +23844,7 @@
       "clubTeam": "Force (CA) ECNL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
@@ -23796,9 +23853,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/marie-kristine-djacga/",
+          "kind": "other",
+          "quote": "Committed: Harvard Women Youth club: De Anza Force Youth league: ECNL Girls Marie-Kristine Djacga high school: Sacred Heart Preparatory graduation: 2027",
+          "statedSchool": "Sacred Heart Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09 (class year 2027, First Team Player) lists 'Marie-Kristine Djacga'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09 (class year 2027, First Team Player) lists 'Marie-Kristine Djacga'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day. Since 2026-12-19 also SoccerWire's player page, which names Sacred Heart Preparatory, De Anza Force's ECNL and the class of 2027 (and the school paper, 2026-03-18, says she has trained with De Anza Force since elementary school): high. Read twice that day."
     },
     {
       "playerId": "pdbffd5bcf5",
@@ -23972,6 +24037,582 @@
         }
       ],
       "basis": "The player's NCSA recruiting page (same sport as this build) names the school and its city, so it is linked under rule (a); its dated 'Club Information' line is quoted, the newest of its two (the other, '2025 Santa Clara Sporting (Elite, Girls Academy)', is her past tie). Status from that line's year: 2026 current. The parenthetical is the league or tier the page gives, not a team label. The line was recorded at the 2026-11-21 NCSA round (clubs.json's notes: no record, so no tie shown) and read again on 2026-12-19 (WebFetch; NCSA refuses plain requests), the two agreeing. Linked once 1974 Newark FC's club record was written on 2026-12-19 at the owner's request (its own site, newarksoccer.org)."
+    },
+    {
+      "playerId": "pe8ad559728",
+      "name": "Isabella Hartnett",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/isabella_hartnett",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force (club, #26) … Aptos High School, Aptos, CA (#6)",
+          "statedSchool": "Aptos High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.santacruzsentinel.com/2026/12/16/aptos-soccer-talent-isabella-hartnett-on-a-rocky-mountain-high-after-denver-commitment/",
+          "kind": "news",
+          "quote": "Aptos High’s Isabella Hartnett … Plans changed when they saw Hartnett shine for the her club team, the De Anza Force, at an Elite Clubs National League (ECNL) event in Phoenix in November.",
+          "statedSchool": "Aptos",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-16"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2008/09 | Hartnett, Isabella | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile names Aptos High School and De Anza Force, class of 2027; the Santa Cruz Sentinel (Dec. 16, 2026) names Aptos High and her club team, the De Anza Force, at an ECNL event in November 2026; ECNL Girls Northern Cal 2026-27's Force (CA) ECNL G2008/09 lists her with the class of 2027. High. Status current: this season's league roster and the Sentinel's November event. Profile and story read twice, 2026-12-19. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p67151976f5",
+      "name": "Scarlett Stateler",
+      "club": "monterey-surf-soccer-club",
+      "clubTeam": "Monterey Surf N1 G2008/09 (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/91457/roster",
+          "kind": "league-roster",
+          "quote": "Monterey Surf N1 G2008/09 (CA) | Stateler | Scarlett | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27: Monterey Surf N1 G2008/09 (CA), born 2008/2009; no class year or date) lists her; under the league-roster rule's birth-year tier the class of 2027 is one those birth years admit. No other tracked school has the name; the club is in Monterey, on the Central Coast. No page names the school: medium. Status current as the kept copy's other N1 ties are. Found 2026-12-19 by pnpm compare-club-rosters once Aptos' list was put together; the roster read again live that day, twice (the members API the page loads)."
+    },
+    {
+      "playerId": "p78a6246eac",
+      "name": "Aubrie Ford",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/117918/41213",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC ECNL RL G2008/09 | Ford, Aubrie | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Aubrie Ford'. Its class year agrees with her grade (2027). No other tracked school has the name. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p45c7a19b34",
+      "name": "Tayanna Bonilla",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819097/afc-u17-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U17 GA (Almaden FC), Season 2026-2027 | Tayanna Bonilla | GK",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819095/afc-u18-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U18 GA (Almaden FC), Season 2026-2027 | Tayanna Bonilla",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/27130323",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U17 GA / GK / San Jose, CA … AFC U17 GA, Almaden FC, #20, GK, 2024 - Present",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Almaden FC's Girls Academy teams on Hudl, season 2026-2027: AFC U17 GA (goalkeeper) and AFC U18 GA list her, born 2009/10 and 2008/09, birth years that admit the class of 2028; her own Hudl profile shows the same teams ('2024 - Present'). Emilie Santiago, her Aptos teammate, is on AFC U17 GA too. No other tracked school has the name; the club is in San Jose. No page names the school: medium. Status current: this season's roster. Profile read twice, 2026-12-19. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "pca856ca7e2",
+      "name": "Emilie Santiago",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U17 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819097/afc-u17-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U17 GA (Almaden FC), Season 2026-2027 | Emilie Santiago | F",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.hudl.com/profile/30692977",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U17 GA / F / San Jose, CA … AFC U17 GA, Almaden FC, #19, F, 2024 - Present",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Almaden FC's AFC U17 GA on Hudl, season 2026-2027 (born 2009/10, which admits the class of 2028), lists her as a forward, with her Aptos teammate Tayanna Bonilla; her own Hudl profile shows the team ('2024 - Present'). GotSport Rankings rosters of Almaden's GA 09/10, Monterey Surf's N1 G2008/09 and PV United's N1 G2009/10 list an 'Emilie Santiago-Merino' (the papers' Emilie or Emily Santiago is likely she), lists that hold everyone a team has carried; not tied on them. No other tracked school has the name. No page names the school: medium. Profile read twice, 2026-12-19. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p99251b807e",
+      "name": "Ava Marcus",
+      "club": "pajaro-valley-youth-soccer-club",
+      "clubTeam": "PVYSC N1 G2009/10 PV United (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/87684/roster",
+          "kind": "league-roster",
+          "quote": "PVYSC N1 G2009/10 PV United (CA) | Marcus | Ava | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27: PVYSC N1 G2009/10 PV United (CA), born 2009/2010; no class year or date) lists her; the birth years admit the class of 2028. No other tracked school has the name; the club is in Watsonville, next to Aptos. No page names the school: medium. Found 2026-12-19 by pnpm compare-club-rosters once Aptos' list was put together; the roster read again live that day, twice (the members API the page loads)."
+    },
+    {
+      "playerId": "pab95531273",
+      "name": "Amilia Federman",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC CNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/117458/41212",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC CNL RL G2009/10 | Federman, Amelia | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Amelia Federman"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC CNL RL G2009/10 (no class year for her) lists 'Amelia Federman', the usual spelling of the name MaxPreps' 2025-26 Aptos roster gives as 'Amilia'; three Aptos teammates, Pierce Culbertson, Aria Slawinski and Kate (Kathleen) Deteso, are on the same team, and no other tracked school has a Federman. Linked by best judgment (owner's decision, 2026-12-12). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "pc2ab98216b",
+      "name": "Pierce Culbertson",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC CNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/117458/41212",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC CNL RL G2009/10 | Culbertson, Pierce | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC CNL RL G2009/10 (class year 2029, First Team Player) lists 'Pierce Culbertson'. Its class year agrees with her grade (2029). No other tracked school has the name. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p59b752ad98",
+      "name": "Aria Slawinski",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC CNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/117458/41212",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC CNL RL G2009/10 | Slawinski, Aria | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC CNL RL G2009/10 lists 'Aria Slawinski' with the class year 2028, one year off the class of 2029 her grade gives (the Santa Cruz Sentinel's and the Pajaronian's all-league lists of April 2026 call her a freshman); linked on the owner's decision of 2026-11-25 (a club's class year is often entered by the family, or the player plays up), the source marked classYearDiffers. Three Aptos teammates are on the same team; no other tracked school has the name. No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p42d9f56580",
+      "name": "Kate Deteso",
+      "club": "santa-cruz-united-fc",
+      "clubTeam": "Santa Cruz United FC CNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/117458/41212",
+          "kind": "league-roster",
+          "quote": "Santa Cruz United FC CNL RL G2009/10 | Deteso, Kathleen | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Kathleen Deteso"
+        }
+      ],
+      "basis": "ECNL RL Girls NorCal 2026-27: Santa Cruz United FC CNL RL G2009/10 (no class year for her) lists 'Kathleen Deteso'; Kate is a short form of Kathleen, the team's birth years admit her class of 2029, three Aptos teammates are on the same team, and no other tracked school has a Deteso. Linked by best judgment (owner's decision, 2026-12-12). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12) by pnpm compare-club-rosters once Aptos’ list was put together on 2026-12-19; the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p374b0f42b4",
+      "name": "Emmie Sevounts",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/emmie_sevounts",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL-RL, De Anza Force SC-Girls … Leigh High School, San Jose, CA (#15)",
+          "statedSchool": "Leigh High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, already linked, names Leigh High School and De Anza Force's 09G ECNL-RL (a roster the club keeps on SportsRecruits), class of 2027; De Anza Force's SportsRecruits player list has her under 09G ECNL-RL. One page names school and club: high. The page gives no season or date, so the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pbacdf60d8c",
+      "name": "Madelyn Riggs",
+      "club": "de-anza-force",
+      "clubTeam": "09G ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/maddey_riggs",
+          "kind": "sportsrecruits",
+          "quote": "I am in the graduating class of 2027 at Willow Glen High School in San Jose, CA. … I am now on the ECNL-RL 09G team at Force",
+          "statedSchool": "Willow Glen High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile (as Maddey Riggs; its bio gives Madelyn Riggs) names Willow Glen High School and says she is now on Force's ECNL-RL 09G team; its profile JSON gives De Anza Force SC-Girls' 09G ECNL-RL. High. The page is undated, so its 'now' may be when she wrote it: the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pc9123f37fe",
+      "name": "Paige Truong",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U16 GA",
+      "status": "unknown",
+      "asOf": "2024-2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27292386",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U16 GA / D / Class of 2029 / San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
+          "kind": "other",
+          "quote": "AFC U16 GA (Almaden FC), seasons 2024 and 2025 | Paige Truong | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2024-2025"
+        }
+      ],
+      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl rosters of 2024 and 2025 list her with the class of 2029, its 2026 roster (the kept copy in club-rosters.json) does not, so the status is unknown and the roster is cited as 'other'. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. asOf gives the Hudl roster years that list her (2024-2025)."
+    },
+    {
+      "playerId": "pda3c21c9f3",
+      "name": "Gia Galante",
+      "club": "almaden-fc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": "2024-2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/22961705",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U13 GA / San Jose, CA (#8, 2024 - Present)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819096/afc-u13-ga/roster",
+          "kind": "other",
+          "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2024-2025"
+        }
+      ],
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Ella on its 2024 and 2025 rosters with Leland's Rylan Hickey, Taytem Condit, Aylin Altinel and Morgan Hattery (all tied to Almaden), so it is the club's carried-over GA list; her second Hudl profile shows the team. Not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json. asOf gives the Hudl roster years that list her (2024-2025)."
+    },
+    {
+      "playerId": "p529cb71f6e",
+      "name": "Ella Galante",
+      "club": "almaden-fc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": "2024-2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819096/afc-u13-ga/roster",
+          "kind": "other",
+          "quote": "AFC U13 GA (Almaden FC), seasons 2024 and 2025 | Gia Galante … Ella Galante",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2024-2025"
+        }
+      ],
+      "basis": "Almaden FC's Hudl team 'AFC U13 GA' lists her and her sister Gia on its 2024 and 2025 rosters with four of Leland's seniors tied to Almaden; not on its 2026 roster, so the status is unknown. No other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The team's Hudl name gives an under-13 age group she is long past, so no team is printed; the Hudl roster is cited as 'other', as it is not in club-rosters.json. asOf gives the Hudl roster years that list her (2024-2025)."
+    },
+    {
+      "playerId": "pbe08f0ad2b",
+      "name": "Hailey Macek",
+      "club": "bay-area-surf",
+      "clubTeam": "ECNL RL - G2008/09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/78301/roster",
+          "kind": "other",
+          "quote": "ECNL RL - G2008/09 (Bay Area Surf) | Macek | Hailey … Hernandez Macek | Hailey",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Bay Area Surf's ECNL RL G2008/09 on GotSport Rankings (born 2008/2009, admitting her class of 2027; a list of everyone the team has carried, 52 players) lists 'Hailey Macek' and 'Hailey Hernandez Macek', with Willow Glen's Makenna Wenski and Giselle Mata, both tied to Bay Area Surf. The club is in San Jose; no other tracked school has the name. She is not on the team's 2026-27 ECNL RL roster (the kept copy), so the status is unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day. The GotSport team page is cited as 'other', as it is not in club-rosters.json."
+    },
+    {
+      "playerId": "p49b5f4af42",
+      "name": "Gigi Mercado",
+      "club": "almaden-fc",
+      "clubTeam": "AFC U16 GA",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U16 GA (Almaden FC), Season 2026-2027 | Giselle Mercado",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27",
+          "rosterName": "Giselle Mercado"
+        },
+        {
+          "url": "https://prepsoccer.com/player/giselle-mercado/",
+          "kind": "other",
+          "quote": "Giselle Mercado is a Goalkeeper in the 2029 class. Mercado attends in California and plays club soccer for Almaden FC. Mercado's Player Profile was created on November 10, 2025.",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-11-10"
+        },
+        {
+          "url": "https://www.hudl.com/profile/28066183",
+          "kind": "hudl",
+          "quote": "Almaden FC - AFC U16 GA / San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "MaxPreps' Gigi Mercado is Willow Glen's own roster's Giselle Mercado (rosters-enrichment.json, 2026-12-12), a sophomore goalkeeper. Almaden FC's AFC U16 GA on Hudl, season 2026-2027, lists Giselle Mercado; PrepSoccer's page (unclaimed) gives a goalkeeper of the class of 2029 at Almaden FC; her Hudl profiles show the club's teams in San Jose. The kept GotSport rosters (Almaden's GA 10/11, N1 G2010/11 Quicksilver Green) list the name too, never matched because the row says Gigi. No page names the school: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "pec891e8174",
+      "name": "Dahlia Stanford",
+      "club": "mvla-soccer-club",
+      "clubTeam": "N1 G2010/11 Madrid (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/74841/roster",
+          "kind": "other",
+          "quote": "N1 G2010/11 Madrid (CA) | MVLA | Stanford | Dahlia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "MVLA's N1 G2010/11 Madrid on GotSport Rankings (born 2010/2011, admitting her class of 2029) lists her; added since the kept copy of 2026-11-26, which had one row, so the page is cited as 'other'. She is also on MVLA's N1 G2008/09 Gunners Green (GotSport 74821), with Mountain View's Ayla Millan. The club is in Mountain View; no other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p9971165259",
+      "name": "Sydney Shen",
+      "club": "mvla-soccer-club",
+      "clubTeam": "08/09G Gunners ECNL-RL",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/74818/roster",
+          "kind": "other",
+          "quote": "08/09G Gunners ECNL-RL | MVLA | Shen | Sydney",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "MVLA's 08/09G Gunners ECNL-RL on GotSport Rankings (born 2008/2009, admitting her class of 2027; a list of everyone the team has carried, 31 players, with Mountain View's Quinn Sheehan) lists her. She is not on the kept 2026-27 ECNL RL roster (Athlete One), so the status is unknown; cited as 'other', as the GotSport page is not in club-rosters.json. The club is in Mountain View. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p470914a19d",
+      "name": "Samhitha Bellamkonda",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "PASC N1 G2009/10 (CA)",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/65077/roster",
+          "kind": "other",
+          "quote": "PASC N1 G2009/10 (CA) | Palo Alto SC | Bellamkonda | Samhitha",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Palo Alto SC's PASC N1 G2009/10 on GotSport Rankings (born 2009/2010, admitting her class of 2028) lists her, a name no other tracked school has; cited as 'other', as the page is not in club-rosters.json. Palo Alto is next to Mountain View. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p9aebdabea8",
+      "name": "Ariya Prasad",
+      "club": "mvla-soccer-club",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/ariya_prasad",
+          "kind": "sportsrecruits",
+          "quote": "Affiliations: club MVLA; high school Crystal Springs Uplands School; class of 2027; Burlingame",
+          "statedSchool": "Crystal Springs Uplands School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, already linked, names MVLA as her club and Crystal Springs Uplands School as her high school, class of 2027. One page names school and club: high. It names no team or season, so none is printed and the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p759cc64ac3",
+      "name": "Kiley Lyons",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G09) Burlingame SC ECNL RL G09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kiley_lyons",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G09) Burlingame SC ECNL RL G09 | Kiley Lyons",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC keeps its teams on SportsRecruits; its (G09) Burlingame SC ECNL RL G09 lists a soccer page of Kiley Lyons (no class year or school) with Burlingame High's Haley Winter, Lauren Dener, Madison Gee and Natalie Chen, all tied to the club. Born 2009 admits her class of 2027; the club is in the school's own city. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p3114018dbd",
+      "name": "Gabby Hurin",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G11) Burlingame SC ECNL RL G11",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/gabrielle_hurin",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G11) Burlingame SC ECNL RL G11 | Gabrielle Hurin",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC's (G11) Burlingame SC ECNL RL G11 on SportsRecruits lists Gabrielle Hurin (Gabby is the short form; no other tracked row has the surname). Born 2011 admits her class of 2029; the club is in the school's own city. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p8cd8da8308",
+      "name": "Whitney O'Reilly",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G11) Burlingame SC ECNL RL G11",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/whitney_oreilly",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G11) Burlingame SC ECNL RL G11 | Whitney O'Reilly",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC's (G11) Burlingame SC ECNL RL G11 on SportsRecruits lists her (no other tracked row has the name); born 2011 admits her class of 2029. Her row's other tie, SF Aftershocks' ECNL RL G2010/11, is the current one from a league roster; this undated page is likely an earlier season, so the status is unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p9ba315b5fc",
+      "name": "Cecilia Garrett",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G09) Burlingame SC ECNL RL G09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G09) Burlingame SC ECNL RL G09 | Cecilia Garrett",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits soccer page of Cecilia Garrett (no class year or school) on Burlingame SC's (G09) Burlingame SC ECNL RL G09, the team Burlingame High's Kiley Lyons, Haley Winter and others are on; born 2009 admits her class of 2027, and no other tracked row has the name. Her linked page (cecilia_garrett3) is St. Ignatius' team page's. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     }
   ],
   "notSame": [

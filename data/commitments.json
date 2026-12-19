@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-13",
+  "capturedAt": "2026-12-19",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -33,8 +33,8 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15).",
-      "capturedAt": "2026-12-13",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day.",
+      "capturedAt": "2026-12-19",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -583,15 +583,25 @@
           "division": "ncaa-d3",
           "conference": "University Athletic Association",
           "url": "https://athletics.uchicago.edu/sports/softball"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "University Athletic Association",
+          "url": "https://athletics.uchicago.edu/sports/womens-soccer"
         }
       ],
       "sources": [
         {
           "url": "https://athletics.uchicago.edu/sports/softball",
           "what": "The University of Chicago's softball page (read 2026-11-21): its Sidearm metadata gives Division 'DIII' and Conference 'UAA', and its schedule names the conference 'University Athletic Association'."
+        },
+        {
+          "url": "https://athletics.uchicago.edu/sports/womens-soccer",
+          "what": "The University of Chicago's women's soccer page (HTTP 200, read 2026-12-19): its Sidearm metadata gives Division 'DIII' and Conference 'UAA'."
         }
       ],
-      "checkedOn": "2026-11-21"
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "claremont-mudd-scripps",
@@ -809,15 +819,25 @@
           "division": "ncaa-d1",
           "conference": "Big East Conference",
           "url": "https://denverpioneers.com/sports/womens-lacrosse"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "West Coast Conference",
+          "url": "https://denverpioneers.com/sports/womens-soccer"
         }
       ],
       "sources": [
         {
           "url": "https://denverpioneers.com/sports/womens-lacrosse",
           "what": "University of Denver Athletics' women's lacrosse page (HTTP 200, read 2026-12-13), titled 'Women's Lacrosse - University of Denver Athletics', its galleries naming the team's Big East Championship and NCAA tournament games of May 2026. Denver is an NCAA Division I member in Denver, CO."
+        },
+        {
+          "url": "https://wccsports.com/sports/womens-soccer",
+          "what": "The West Coast Conference's own women's soccer page (HTTP 200, read 2026-12-19) lists Denver among its teams; the Santa Cruz Sentinel (Dec. 16, 2026) calls the program NCAA Division I, in its first season in the WCC. Denver's own soccer page refuses automated reads (HTTP 403)."
         }
       ],
-      "checkedOn": "2026-12-13"
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "duke",
@@ -941,6 +961,12 @@
           "division": "ncaa-d1",
           "conference": "Ivy League",
           "url": "https://gocrimson.com/sports/womens-lacrosse"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Ivy League",
+          "url": "https://gocrimson.com/sports/womens-soccer"
         }
       ],
       "sources": [
@@ -963,9 +989,35 @@
         {
           "url": "https://www.ncaa.com/schools/harvard",
           "what": "NCAA.com school page, rendered in a browser: 'DIVISION I - BOSTON, MA', Harvard University, 'CONFERENCE THE IVY LEAGUE'. The city here (Cambridge) is Harvard's mailing city, from harvard.edu/contact-harvard/ ('Harvard University, Massachusetts Hall, Cambridge, MA 02138'); NCAA.com's page prints Boston."
+        },
+        {
+          "url": "https://ivyleague.com/sports/wsoc/index",
+          "what": "The Ivy League's own women's soccer page (read 2026-12-19) lists Harvard among its members, so Harvard's women's soccer team plays in the Ivy League. gocrimson.com answers curl with 403."
         }
       ],
       "checkedOn": "2026-10-06"
+    },
+    {
+      "slug": "hobart-william-smith",
+      "name": "Hobart and William Smith Colleges",
+      "shortName": "Hobart & William Smith",
+      "city": "Geneva",
+      "state": "NY",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "Liberty League",
+          "url": "https://hwsathletics.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://hwsathletics.com/sports/womens-soccer",
+          "what": "Hobart and William Smith Colleges Athletics' women's soccer page, titled 'William Smith Soccer - Hobart and William Smith Colleges Athletics' (HTTP 200, read 2026-12-19). Embedded Sidearm metadata reads school_division DIII and school_conference Liberty League; the page gives an address in Geneva, NY. William Smith is the colleges' women's teams' name."
+        }
+      ],
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "illinois",
@@ -1470,6 +1522,28 @@
         }
       ],
       "checkedOn": "2026-11-25"
+    },
+    {
+      "slug": "new-mexico-state",
+      "name": "New Mexico State University",
+      "shortName": "New Mexico State",
+      "city": "Las Cruces",
+      "state": "NM",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Conference USA",
+          "url": "https://nmstatesports.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://conferenceusa.com/sports/womens-soccer",
+          "what": "Conference USA's own women's soccer page, titled 'Women's Soccer - Conference USA' (HTTP 200, read 2026-12-19), lists New Mexico State ('NM State') among its teams; Conference USA is an NCAA Division I conference. NM State's own site (nmstatesports.com) refuses automated reads (HTTP 403, a redirect loop through WebFetch). The university is in Las Cruces, NM."
+        }
+      ],
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "northern-colorado",
@@ -2306,6 +2380,28 @@
         }
       ],
       "checkedOn": "2026-11-25"
+    },
+    {
+      "slug": "babson",
+      "name": "Babson College",
+      "shortName": "Babson",
+      "city": "Wellesley",
+      "state": "MA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "NEWMAC",
+          "url": "https://babsonathletics.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://babsonathletics.com/sports/womens-soccer",
+          "what": "Babson Athletics' women's soccer page (HTTP 200, read 2026-12-19): Sidearm metadata school_name 'Babson College', school_division 'DIII', school_conference 'NEWMAC'; the page's address is Babson Park, Massachusetts (in Wellesley)."
+        }
+      ],
+      "checkedOn": "2026-12-19"
     }
   ],
   "commitments": [
@@ -6192,6 +6288,198 @@
         }
       ],
       "basis": "Prep Girls Lacrosse's player page and its California commitments list name Thomas More (its team page there is 'Thomas More High School Lacrosse | San Jose, CA'), class of 2028 (the roster's grade 11) and Denver, 'Committed on 09/17/2026'. Her own SportsRecruits lacrosse profile (address spelled 'appollonia_cortese') gives class of 2028, San Jose, CA, 'Committed to University of Denver', and says she also plays volleyball: she is on Thomas More's varsity volleyball roster. The only roster row of that name. Found by the 2026-12-13 list pass, every page read twice and again at assembly. Denver women's lacrosse is NCAA Division I, Big East. Not signed: class of 2028."
+    },
+    {
+      "playerId": "p4462a5bb67",
+      "name": "Elena Saint Martin dit Martinon",
+      "college": "hobart-william-smith",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-30",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "kind": "sportsrecruits",
+          "quote": "2027 • Defense • St. Ignatius College Preparatory Girls Soccer • Pacifica, CA • Committed to Hobart & William Smith Colleges",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-09-30"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, which St. Ignatius' team page links (the list this roster is built from), names St. Ignatius College Preparatory Girls Soccer and the class of 2027 and says committed to Hobart & William Smith Colleges (NCAA DIII, Liberty League; women's soccer, the colleges' William Smith team); the profile JSON dates the commitment entry 2026-09-30. Its bio calls her Elena Martinon. High. Read twice, 2026-12-19 (the server-rendered meta description and the profile JSON, each fetched twice, agreeing). Not on the school's College Athlete Recognition Day list of Nov 10 (Wildcat Sports Report, Nov 19), which names one soccer senior, Gigi Colant: absence, not contradiction."
+    },
+    {
+      "playerId": "pddb2c2e223",
+      "name": "Quinn Sheehan",
+      "college": "macalester",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-06",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "kind": "sportsrecruits",
+          "quote": "2027 • Forward • St. Ignatius College Preparatory Girls Soccer • San Francisco, CA • Committed to Macalester College",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-06"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, which St. Ignatius' team page links (the list this roster is built from), names St. Ignatius College Preparatory Girls Soccer and the class of 2027 and says committed to Macalester College (women's soccer); the profile JSON dates the commitment entry 2026-11-06 (UTC; Nov 5 in California). High. Read twice, 2026-12-19 (the server-rendered meta description and the profile JSON, each fetched twice, agreeing). Not on the school's College Athlete Recognition Day list of Nov 10 (Wildcat Sports Report, Nov 19), which names one soccer senior, Gigi Colant: absence, not contradiction."
+    },
+    {
+      "playerId": "pe8ad559728",
+      "name": "Isabella Hartnett",
+      "college": "denver",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-12-16",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/12/16/aptos-soccer-talent-isabella-hartnett-on-a-rocky-mountain-high-after-denver-commitment/",
+          "kind": "news",
+          "quote": "Aptos High’s Isabella Hartnett … They also helped her secure a scholarship to NCAA Division I University of Denver, a commitment she recently announced on social media.",
+          "statedSchool": "Aptos High",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-16"
+        }
+      ],
+      "basis": "The Santa Cruz Sentinel's story of Dec. 16, 2026 names her with Aptos High and her commitment to the University of Denver's soccer team (she committed without an official visit and plans one in January). Her SportsRecruits profile (class of 2027, Aptos High School) shows no commitment yet: absence, not contradiction. High. asOf is the story's date. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "p67151976f5",
+      "name": "Scarlett Stateler",
+      "college": "new-mexico-state",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-10-21",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/",
+          "kind": "news",
+          "quote": "The Mariners also earned doubles wins from the No. 1 team of seniors Charlotte Long and New Mexico State University soccer commit Scarlett Stateler",
+          "statedSchool": "Aptos (the Mariners)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-10-21"
+        }
+      ],
+      "basis": "The Santa Cruz Sentinel's girls tennis roundup of Oct. 21, 2026, on Aptos' SCCAL title, names her a senior on the Mariners and a New Mexico State University soccer commit; she is a forward on Aptos' soccer team (the Sentinel's game stories of Dec. 2026). The story gives no commitment date, so asOf is its date. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "p998444999f",
+      "name": "Marie-Kristine Djacga",
+      "college": "harvard",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-03-18",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://shpmedia.org/2398/athletics/commits-on-campus-out-on-the-pitch/",
+          "kind": "news",
+          "quote": "Marie Djacga ‘27: Harvard University",
+          "statedSchool": "Sacred Heart (the school's paper)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-03-18"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/marie-kristine-djacga/",
+          "kind": "other",
+          "quote": "Committed: Harvard Women Youth club: De Anza Force Youth league: ECNL Girls Marie-Kristine Djacga high school: Sacred Heart Preparatory graduation: 2027",
+          "statedSchool": "Sacred Heart Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Sacred Heart Prep's student paper, 'Commits on Campus: Out on the Pitch' (March 18, 2026), lists 'Marie Djacga ‘27: Harvard University' and says she committed within the first days of her junior year; SoccerWire's player page gives Harvard with the school and class. No exact date, so asOf is the article's. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pdbffd5bcf5",
+      "name": "Aris Yu",
+      "college": "brown",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-08-03",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://shpmedia.org/2764/athletics/shp-athletes/aris-yu-kicks-off-recruitment-season/",
+          "kind": "news",
+          "quote": "Among them is junior Aris Yu ‘28, who officially committed to play soccer at Brown University shortly after June 15th",
+          "statedSchool": "Sacred Heart (the school's paper)",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-11"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-august-4-10_aid56216",
+          "kind": "news",
+          "quote": "D Aris Yu ( Bay Area Surf / Sacred Heart Prep ) committed to Brown .",
+          "statedSchool": "Sacred Heart Prep",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-08-03"
+        }
+      ],
+      "basis": "Sacred Heart Prep's student paper (September 11, 2026) has junior Aris Yu ‘28 committed to Brown shortly after June 15, 2026; TopDrawerSoccer's Recruiting Roundup of August 4-10, 2026 names her with Bay Area Surf and Sacred Heart Prep. No exact date, so asOf is the earliest report's. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pa8e5e7ae54",
+      "name": "Emmy Salita",
+      "college": "chicago",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-02-09",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-february-9-15_aid55641",
+          "kind": "news",
+          "quote": "Class of 2027 M Emerson Salita (MVLA) committed to University of Chicago .",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-02-09"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/emerson-salita/pid-160021",
+          "kind": "other",
+          "quote": "Emerson Salita Midfielder - Class of 2027 - University of Chicago Club: Mtn. View Los Altos SC High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "TopDrawerSoccer's Recruiting Roundup of February 9-15, 2026 and its player page have Emerson Salita, MVLA, class of 2027, committed to the University of Chicago. Emerson is Emmy: her claimed PrepSoccer page, already linked, is at /player/emerson-salita/ and names Emmy Salita of Saint Francis, class of 2027, and she is tied to MVLA's ECNL G2008/09. No source names the school with the college: medium. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "pd51cb9247a",
+      "name": "Keira Bromwell",
+      "college": "babson",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-23",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-november-23-29_aid56662",
+          "kind": "news",
+          "quote": "D Keira Bromwell (Marin FC) committed to Babson .",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-23"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/keira-bromwell/pid-239743",
+          "kind": "other",
+          "quote": "Keira Bromwell Defender - Class of 2027 - Babson Club: Marin FC High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "TopDrawerSoccer's Recruiting Roundup of November 23-29, 2026 (class of 2027, Division III) and its player page have Keira Bromwell of Marin FC committed to Babson. She is tied to Marin FC's ECNL G2008/09 and her SportsRecruits page, already linked, puts her at St. Ignatius, class of 2027, with no commitment entered. No source names the school with the college: medium. Read twice, 2026-12-19."
     }
   ]
 }
