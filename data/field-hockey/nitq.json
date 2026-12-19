@@ -30,8 +30,8 @@
           "id": "h20261210104552322bd80185d1d3046-c",
           "name": "Pool C",
           "teamIds": [
-            "h20261210104747869ad58323742614c",
             "h20261210104747869c577bd9b32af4c",
+            "h20261210104747869ad58323742614c",
             "h20261210104747869e0307de7d07d47"
           ]
         },
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T22:04:49.007Z",
+  "fetchedAt": "2026-12-19T22:34:40.644Z",
   "fields": [
     {
       "id": "field-1",
@@ -1215,7 +1215,10 @@
       "layout": null,
       "number": "P3",
       "poolId": "h20261210104552322bd80185d1d3046-c",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "Texas Pride Blue",
@@ -1230,7 +1233,7 @@
       ],
       "start": "2026-12-19T17:00:00",
       "startUtc": "2026-12-19T22:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2277,7 +2280,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 10:02:35 PM",
+  "sourceVersion": "v6_12/19/2026 10:31:03 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2557,10 +2560,10 @@
       "name": "Texas Pride Blue",
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
-        "ga": 0,
-        "gd": 0,
+        "ga": 3,
+        "gd": -3,
         "gf": 0,
-        "l": 0,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2622,12 +2625,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
         "ga": 1,
-        "gd": 0,
-        "gf": 1,
+        "gd": 3,
+        "gf": 4,
         "l": 0,
-        "pts": 1,
+        "pts": 4,
         "t": 1,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-windy-city-frost"
     },
