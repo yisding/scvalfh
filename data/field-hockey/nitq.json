@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T16:45:08.043Z",
+  "fetchedAt": "2026-12-19T17:14:50.593Z",
   "fields": [
     {
       "id": "field-1",
@@ -584,7 +584,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        3,
+        2
+      ],
       "sides": [
         {
           "label": "IFHCK Phoenix",
@@ -605,7 +608,7 @@
       ],
       "start": "2026-12-19T11:30:00",
       "startUtc": "2026-12-19T16:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -619,7 +622,10 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        11,
+        0
+      ],
       "sides": [
         {
           "label": "Windy City Blizzard",
@@ -640,7 +646,7 @@
       ],
       "start": "2026-12-19T11:30:00",
       "startUtc": "2026-12-19T16:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2217,7 +2223,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 4:43:09 PM",
+  "sourceVersion": "v6_12/19/2026 5:05:06 PM",
   "teams": [
     {
       "divisionKey": 1,
