@@ -3426,8 +3426,8 @@ Culbertson, Aria Slawinski and Kate Deteso, and made last season's grades this s
   `placement`, `lib/players/rosters.ts`), so every name says where it is from. Off the list of record a spelling
   of such a list cites nothing; a curated `listOfRecord` choosing it over a MaxPreps list that names players is the
   one case it is the record and cites its own pages. One page copied into the list counts once toward the official
-  name, under the page itself or, for a MaxPreps season roster, with that season's MaxPreps rows (`supportKey`,
-  `official-name.ts`). A fill names its player exactly and fills something; a per-player `source` is refused on any
+  name: a MaxPreps season roster with that season's MaxPreps rows, any other page with the overlay's one vote for
+  the season, so a page the overlay also cites is not counted twice (`supportKey`, `official-name.ts`). A fill names its player exactly and fills something; a per-player `source` is refused on any
   list not put together here, at the builders as in the file. Djacga's placement is MaxPreps' 2024-25 roster, which
   spells her Marie-Kristine, and Aptos' Kenzie Culbertson is Kenzi, the spelling of the Sentinel's soccer stories
   (the cross country stories write Kenzie). A `sameAs` ties the new spelling to the record #382 filed as Kenzie,

@@ -175,13 +175,14 @@ export const sourceFamily = (src: ObservationSource | string): string => (src ==
 
 /**
  * One source and season, as rule 4 counts them. A list put together here copies its spelling from the page that
- * places the player, so it counts as that page, never as a source of its own (CodeRabbit on #383): a MaxPreps season
- * roster as MaxPreps in the season its address names ("/25-26/roster/"), any other page as itself, once.
+ * places the player, so it is never a source of its own (CodeRabbit on #383): a MaxPreps season roster counts as
+ * MaxPreps in the season its address names ("/25-26/roster/"); any other page counts with the overlay, which is
+ * also read here from pages a person chose, so a page both cite (and the overlay's pages among themselves) is one vote.
  */
 export function supportKey(s: { src: string; season: string; url?: string }): string {
-  if (s.src !== 'assembled-roster' || s.url === undefined) return `${sourceFamily(s.src)} ${s.season}`;
-  const mp = /^https:\/\/www\.maxpreps\.com\/.+?\/(\d{2})-(\d{2})\/roster\/?$/.exec(s.url);
-  return mp ? `maxpreps ${mp[1]}-${mp[2]}` : `page ${s.url}`;
+  if (s.src !== 'assembled-roster') return `${sourceFamily(s.src)} ${s.season}`;
+  const mp = s.url === undefined ? null : /^https:\/\/www\.maxpreps\.com\/.+?\/(\d{2})-(\d{2})\/roster\/?$/.exec(s.url);
+  return mp ? `maxpreps ${mp[1]}-${mp[2]}` : `enrichment ${s.season}`;
 }
 
 const same = (x: readonly string[], y: readonly string[]) => x.length === y.length && x.every((w, i) => w === y[i]);
