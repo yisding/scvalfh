@@ -209,7 +209,7 @@ describe('pin-mode results when this browser stores nothing', () => {
       const html = renderToStaticMarkup(createElement(TeamResultLink, { entry }));
       expect(html, entry.slug).toMatch(new RegExp(`^<a [^>]*href="/teams/${entry.slug}"`));
       expect(html, entry.slug).not.toContain('<button');
-      expect(textOf(html), entry.slug).toBe(`${entry.shortName}${resultDetail(entry)}`);
+      expect(textOf(html), entry.slug).toBe(`${entry.shortName} ${resultDetail(entry)}`);
       expect(textOf(html).startsWith('Pin '), entry.slug).toBe(false);
     }
   });

@@ -63,7 +63,7 @@ export function FollowClubButton({ slugs, name, event, className }: FollowClubBu
         <span role="status" className="text-meta text-ink-2">
           This browser did not save that. Try again, or check that it allows this site to store data.
         </span>
-      ) : null}
+      ) : null}{' '}
       {tooMany ? (
         <span className="text-meta text-ink-2">That would pass {FEST_FOLLOW_MAX} teams, the most this browser keeps.</span>
       ) : null}
