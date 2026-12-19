@@ -124,6 +124,32 @@ describe('data/player-accounts.json', () => {
     expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/player/grace-basso/' })).success).toBe(false);
   });
 
+  it('takes a TopDrawerSoccer or SoccerWire page as a soccer page at the site\'s own player address (2026-12-19)', () => {
+    const tds = (over: object = {}) =>
+      page({ platform: 'topdrawersoccer', url: 'https://www.topdrawersoccer.com/club-player-profile/ella-vuong/pid-173367', sports: ['soccer'], ...over });
+    expect(AccountSchema.safeParse(tds()).success).toBe(true);
+    expect(AccountSchema.safeParse(tds({ sports: ['volleyball'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(tds({ url: 'https://www.topdrawersoccer.com/club-player-profile/ella-vuong/pid-173367/tab-articles' })).success).toBe(false);
+    expect(AccountSchema.safeParse(tds({ url: 'https://www.topdrawersoccer.com/club-player-profile/ella-vuong/' })).success).toBe(false); // no player id
+    expect(AccountSchema.safeParse(tds({ url: 'https://www.topdrawersoccer.com/college-soccer/college-player-profile/sydney-watts/cpid-135188' })).success).toBe(false);
+    const sw = (over: object = {}) => page({ platform: 'soccerwire', url: 'https://www.soccerwire.com/player/ayla-briski/', sports: ['soccer'], ...over });
+    expect(AccountSchema.safeParse(sw()).success).toBe(true);
+    expect(AccountSchema.safeParse(sw({ sports: ['soccer', 'lacrosse'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(sw({ url: 'https://www.soccerwire.com/player/ayla-briski' })).success).toBe(false);
+    expect(AccountSchema.safeParse(sw({ url: 'https://www.soccerwire.com/resources/ncaa-womens-soccer-commitment-announcements-june-2026/' })).success).toBe(false); // a list
+  });
+
+  it('links a TopDrawerSoccer page only where the player or family has put something on it, and says what', () => {
+    // TopDrawerSoccer writes a page for any player it covers and marks none claimed, so the note must name what the
+    // page carries of the player's own (a Follow link, the contact-sharing line or a profile photo) and when it was read.
+    const pages = file.players.flatMap((p) => p.accounts.filter((a) => a.platform === 'topdrawersoccer').map((a) => ({ p, a })));
+    expect(pages.length).toBeGreaterThan(0);
+    for (const { p, a } of pages) {
+      expect(a.note, `${p.name}: ${a.url}`).toMatch(/Follow link|contact info sharing|profile photo/);
+      expect(a.note, `${p.name}: ${a.url}`).toMatch(/read .*20\d\d-\d\d-\d\d/);
+    }
+  });
+
   it('links a PrepSoccer, Prep Hoops or Prep Dig page only where the page says the player has claimed it', () => {
     // The file's own record of it: PrepSoccer writes a page for any player it covers, so the note must say the
     // page was read as claimed ("Player Claimed: This player is currently claimed"), and when.

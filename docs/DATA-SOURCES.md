@@ -3879,8 +3879,11 @@ assembler per sport built the files from them with a second read, and they are k
   redirect to MaxPreps' "Inactive Careers" support article. 253 claimed on the first read (251 linked), 20 bio
   pages with a club entry. `careerCollegeInterestsData` is not a commitment and was not kept.
 - **PrepSoccer, TopDrawerSoccer, SoccerWire** (soccer). Scouting and news sites, not the players' own pages: used
-  as club-tie and commitment sources, and never linked as profiles, with one exception since 2026-12-03 (owner
-  decision): a PrepSoccer player page the player has claimed (below). PrepSoccer player pages
+  as club-tie and commitment sources, and never linked as profiles, with these exceptions: since 2026-12-03 (owner
+  decision) a PrepSoccer player page the player has claimed (below); since 2026-12-19 (owner decision) a
+  TopDrawerSoccer player page that carries something the player or family put there (a Follow link, the
+  contact-sharing line or a profile photo; the site shows no claimed mark), and every SoccerWire player page (a
+  listing the family buys and fills in; §1.15, the 2026-12-19 TopDrawerSoccer and SoccerWire entry). PrepSoccer player pages
   (`prepsoccer.com/player/<first-last>[-N]/`) for the 634 varsity rows: 752 addresses, 63 live; a page counts only
   when its school link resolves to a team page in the right city (`team/ca/los-altos` is Hacienda Heights' Los Altos,
   ours `los-altos-1`; `mountain-view` is El Monte's; `central-catholic` Modesto's). TopDrawerSoccer's club-player
@@ -4210,7 +4213,7 @@ assembler per sport built the files from them with a second read, and they are k
   Prep Hoops and Prep Redzone player pages for the 145 new upper-class rows, the releases of 128 college athletics
   hosts dated Nov 25 to Dec 3 (football's early signing day was Dec 2; 112 hosts answered 403 to an automated read
   and were not read), and 29 local and student WordPress hosts since Nov 24. *Not read:* the Mercury News' list of
-  Dec 2 signees (paywalled here), TopDrawerSoccer's player search (no results to automated reads), the college hosts
+  Dec 2 signees (paywalled here), TopDrawerSoccer's player search (no results to automated reads; corrected 2026-12-19: with `area=all&type=player` it answers a plain request, §1.15's 2026-12-19 TopDrawerSoccer and SoccerWire entry), the college hosts
   that refused.
 
 - **The round of 2026-12-12, all four sports** (README "Girls soccer and boys basketball: recruiting", "The
@@ -4395,7 +4398,7 @@ assembler per sport built the files from them with a second read, and they are k
   nmstatesports.com answer 403 to curl, Chromium and WebFetch, so the conferences' own women's soccer pages
   (wccsports.com, conferenceusa.com) were read; hwsathletics.com for Hobart and William Smith; ivyleague.com's women's
   soccer page for Harvard. Blocked: norcalpremier.com (Cloudflare 403), Marin FC's recruiting-class pages (empty
-  without script), TopDrawerSoccer's player search (nothing to plain requests); siprep.org's, sfhs.com's and Mountain View's student paper sites (403).
+  without script), TopDrawerSoccer's player search (nothing to plain requests; it answers them with `area=all&type=player`, 2026-12-19); siprep.org's, sfhs.com's and Mountain View's student paper sites (403).
 - **The two lists put together here, each player's page, 2026-12-19** (README, "2026-12-19 (CodeRabbit on #382; the
   owner's leads)"). *Santa Cruz Sentinel*: its WordPress search
   (`santacruzsentinel.com/wp-json/wp/v2/posts?search=Aptos%20girls%20soccer&after=…`), every story since 2025-11-15
@@ -4439,6 +4442,33 @@ assembler per sport built the files from them with a second read, and they are k
   11,986 addresses, 193 live, 110 claimed; the 19 kept fetched and parsed a second time, with no difference, and each
   school link's team page title read. Olivia Peters' page answered at its bare address, claimed, on both reads; why
   the 2026-12-16 probe did not keep it is not known (its claim may be newer).
+- **2026-12-19 (owner decision): TopDrawerSoccer and SoccerWire pages** (README, "2026-12-19 (owner decision):
+  TopDrawerSoccer and SoccerWire pages"). *SoccerWire*: the site is WordPress, and its REST API lists every player
+  page (`/wp-json/wp/v2/players?per_page=100&page=N&_fields=id,slug,link,title,date,modified`: 6,570 pages on 66
+  pages of results, `date` the day the listing was published, `modified` its last change). Each title was matched
+  against every name form of every person on this season's school lists in all four sports (10,755 people), full name
+  or first and last word, and then by surname with a first name of the same first three letters or a common nickname,
+  140 pages in all, read with curl. A player page is server-rendered: the name in `h3.player-info__main__title`, then
+  "high school:" and "graduation:" in `player-info__main__graduate`, the bio in `player-info__main__story`, "Birth
+  Year:", "Location:" and "Position:" in `player-info__main__personal`, and above the name, after the photo,
+  "Committed:", "Youth club:" and "Youth league:" (a Featured page's photo block is long, so read back from the name
+  far enough to reach them). The tier is the class on `div.directory.single-player`: `featured` on Featured and
+  Featured PLUS listings, absent on Basic ones; `committed` where a college is listed. Ten matched pages answer HTTP
+  500 ("WordPress › Error") to any request. The 26 kept were fetched and parsed a second time, with no difference.
+  *TopDrawerSoccer*: `/search/?area=all&query=<name>&type=player` answers a plain request with server-rendered results
+  (`div.siteSearch__player`: the page link, the name, and "club · state · position · Class of YYYY", the college if
+  any); `area=clubplayer` returns no players, perhaps why earlier rounds found the search empty. A
+  full-name query returns the players of that name; a one-word query stops at 20. Each search takes about five
+  seconds on the site's side, so the 3,284 searches (every name form, and first and last word of a longer one, of the
+  2,927 people on this season's soccer lists) ran five at a time, about an hour. A result counts where its state is
+  CA and its name is the row's or another first-name form with the surname. A club player page
+  (`/club-player-profile/<slug>/pid-<id>`) is server-rendered: the `<h1>` name, then "position - Class of YYYY -
+  college" (with `<a href="/club/verified-signing" title="Verified signing">` where the site has verified the
+  commitment), a "Follow:" block of `target="_blank"` links to the player's social accounts where she gave any, the
+  "Update Profile" button every page has, `img.imageProfile` (`/media/player/?mediaId=N`) where a photo was uploaded,
+  the line "This player has enabled contact info sharing to verified college coaches" where she turned it on, then
+  "Club:", "Team Name:", "Jersey Number:", "High School:" (often `N/A`; never a city) and "Region:". The 66 kept were
+  fetched and parsed a second time, with no difference in name, class, school, club, college or the three signs.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

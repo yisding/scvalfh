@@ -33,7 +33,7 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day.",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day. One commitment added on 2026-12-19 from a player's own TopDrawerSoccer page, which the owner confirmed with the school paper's article (Leah McDowell, Sequoia, to Loyola Marymount).",
       "capturedAt": "2026-12-19",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
@@ -6480,6 +6480,34 @@
         }
       ],
       "basis": "TopDrawerSoccer's Recruiting Roundup of November 23-29, 2026 (class of 2027, Division III) and its player page have Keira Bromwell of Marin FC committed to Babson. She is tied to Marin FC's ECNL G2008/09 and her SportsRecruits page, already linked, puts her at St. Ignatius, class of 2027, with no commitment entered. No source names the school with the college: medium. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "p21eb64a92c",
+      "name": "Leah McDowell",
+      "college": "loyola-marymount",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-20",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ravenreport.org/7479/sports/kicking-off-the-next-chapter-leah-mcdowell-commits-to-lmu/",
+          "kind": "news",
+          "quote": "Sequoia junior Leah McDowell announced her commitment to play soccer at Loyola Marymount University. … committed to the NCAA Division 1 school on September 20.",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": null,
+          "sourceDate": "2026-11-30"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/leah-mcdowell/pid-231223",
+          "kind": "other",
+          "quote": "Leah McDowell Midfielder - Class of 2028 - Loyola Marymount",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The Raven Report, Sequoia High School's student news site (Eamon Aldous, November 30, 2026), says Sequoia junior Leah McDowell, the girls varsity team's captain and a midfielder, committed to Loyola Marymount University for soccer on September 20, 2026, and names her club, De Anza Force; a junior is the roster's grade 11. Her TopDrawerSoccer page (class of 2028, De Anza Force SC, linked as likely hers on 2026-12-19) gives Loyola Marymount too. Found on that page in the 2026-12-19 TopDrawerSoccer round and confirmed by the owner with the article the same day; both read 2026-12-19. LMU is NCAA Division I (West Coast Conference)."
     }
   ]
 }

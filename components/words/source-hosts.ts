@@ -23,6 +23,7 @@ export const OUTLETS: Readonly<Record<string, { label: string; inSentence: strin
   'losgatan.com': { label: 'Los Gatan', inSentence: 'the Los Gatan' },
   'prepdig.com': { label: 'Prep Dig', inSentence: 'Prep Dig' },
   'prepvolleyball.com': { label: 'PrepVolleyball', inSentence: 'PrepVolleyball' },
+  'ravenreport.org': { label: 'The Raven Report', inSentence: 'The Raven Report' },
   'vikingsportsmag.com': { label: 'Viking Magazine', inSentence: 'Viking Magazine' },
   'fhcollegepath.com': { label: 'FH College Path', inSentence: 'FH College Path' },
   'gilroydispatch.com': { label: 'Gilroy Dispatch', inSentence: 'the Gilroy Dispatch' },

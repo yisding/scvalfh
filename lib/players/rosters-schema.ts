@@ -302,7 +302,7 @@ export const EnrichedHeightSchema = z
 /**
  * A player's own recruiting page: a profile the athlete (or their family) published for college
  * coaches — NCSA, SportsRecruits, FieldLevel, Hudl, Captain U, MAX Field Hockey, a claimed PrepSoccer or Prep Hoops
- * page, or a personal recruiting site.
+ * page, a TopDrawerSoccer page the player has filled in, a SoccerWire player page, or a personal recruiting site.
  * Social media, news stories and team rosters are not profiles.
  *
  * Linked only when the page (or, for NCSA, whose pages are behind a bot wall, the search result
@@ -345,6 +345,20 @@ export const EnrichedHeightSchema = z
  * for Prep Dig, the network's volleyball site: a player page (`prepdig.com/player/<slug>/`) linked only where it reads
  * "Player Claimed: This player is currently claimed". It is a volleyball page: in the volleyball build it names no
  * sport, in any other it names `volleyball`.
+ *
+ * `topdrawersoccer` (since 2026-12-19, owner decision) is a TopDrawerSoccer player page
+ * (`www.topdrawersoccer.com/club-player-profile/<slug>/pid-<id>`). TopDrawerSoccer writes a page for any player it
+ * covers and shows no claimed mark (every page offers "Update Profile"), so a page is linked only where it carries
+ * something the player or family put there: a "Follow" link to the player's own social account, the line "This
+ * player has enabled contact info sharing to verified college coaches", or a profile photo. Its note names which.
+ * Its "Verified signing" check is about the commitment, not the page, and counts for nothing here.
+ *
+ * `soccerwire` (since 2026-12-19, owner decision) is a SoccerWire player page (`www.soccerwire.com/player/<slug>/`).
+ * SoccerWire has no claimed mark because it needs none: a player page is a listing the family buys and fills in
+ * (Basic, Featured or Featured PLUS) and keeps up through SoccerWire's free update form, so every one is the player's
+ * own. Its commitment tracker and monthly lists stay sources, not profiles.
+ *
+ * Both are soccer pages: in the soccer build they name no sport, in any other they name `soccer`.
  */
 export const PROFILE_PLATFORMS = [
   'ncsa',
@@ -360,6 +374,10 @@ export const PROFILE_PLATFORMS = [
   'prephoops',
   /** a Prep Dig player page (prepdig.com) the player has claimed */
   'prepdig',
+  /** a TopDrawerSoccer player page (topdrawersoccer.com) the player or family has filled in */
+  'topdrawersoccer',
+  /** a SoccerWire player page (soccerwire.com): a listing the family publishes */
+  'soccerwire',
   /** the row's own MaxPreps career page, once the player or a parent has claimed it */
   'maxpreps',
   /** a site built for this one athlete, on any host */
@@ -378,6 +396,8 @@ export const PROFILE_HOSTS: Record<Exclude<ProfilePlatform, 'personal'>, string>
   prepsoccer: 'prepsoccer.com',
   prephoops: 'prephoops.com',
   prepdig: 'prepdig.com',
+  topdrawersoccer: 'topdrawersoccer.com',
+  soccerwire: 'soccerwire.com',
   maxpreps: 'maxpreps.com',
 };
 
@@ -387,6 +407,10 @@ export const PREPSOCCER_PLAYER_PAGE = /^https:\/\/prepsoccer\.com\/player\/[a-z0
 export const PREPHOOPS_PLAYER_PAGE = /^https:\/\/prephoops\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 /** A Prep Dig player page, addressed the same way. */
 export const PREPDIG_PLAYER_PAGE = /^https:\/\/prepdig\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+/** A TopDrawerSoccer player page, as the site addresses it: a slug and the player id, nothing after. */
+export const TOPDRAWERSOCCER_PLAYER_PAGE = /^https:\/\/www\.topdrawersoccer\.com\/club-player-profile\/[a-z0-9]+(?:-[a-z0-9]+)*\/pid-[1-9]\d*$/;
+/** A SoccerWire player page: one slug, a trailing slash, nothing after. */
+export const SOCCERWIRE_PLAYER_PAGE = /^https:\/\/www\.soccerwire\.com\/player\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 
 function hostOf(url: string): string | null {
   try {
@@ -424,7 +448,14 @@ export const PlayerProfileSchema = z
   .refine((p) => p.platform !== 'prephoops' || (p.sport ?? SPORT_ID) === 'basketball', 'a prephoops profile is a basketball page')
   .refine((p) => p.platform !== 'prephoops' || PREPHOOPS_PLAYER_PAGE.test(p.url), 'a prephoops profile is a player page: https://prephoops.com/player/<slug>/')
   .refine((p) => p.platform !== 'prepdig' || (p.sport ?? SPORT_ID) === 'volleyball', 'a prepdig profile is a volleyball page')
-  .refine((p) => p.platform !== 'prepdig' || PREPDIG_PLAYER_PAGE.test(p.url), 'a prepdig profile is a player page: https://prepdig.com/player/<slug>/');
+  .refine((p) => p.platform !== 'prepdig' || PREPDIG_PLAYER_PAGE.test(p.url), 'a prepdig profile is a player page: https://prepdig.com/player/<slug>/')
+  .refine((p) => p.platform !== 'topdrawersoccer' || (p.sport ?? SPORT_ID) === 'soccer', 'a topdrawersoccer profile is a soccer page')
+  .refine(
+    (p) => p.platform !== 'topdrawersoccer' || TOPDRAWERSOCCER_PLAYER_PAGE.test(p.url),
+    'a topdrawersoccer profile is a player page: https://www.topdrawersoccer.com/club-player-profile/<slug>/pid-<id>',
+  )
+  .refine((p) => p.platform !== 'soccerwire' || (p.sport ?? SPORT_ID) === 'soccer', 'a soccerwire profile is a soccer page')
+  .refine((p) => p.platform !== 'soccerwire' || SOCCERWIRE_PLAYER_PAGE.test(p.url), 'a soccerwire profile is a player page: https://www.soccerwire.com/player/<slug>/');
 
 
 /** A grade as a conflict records it: "9" to "12". */

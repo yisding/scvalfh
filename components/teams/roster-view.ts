@@ -146,6 +146,8 @@ const PROFILE_WORDS: Record<ProfilePlatform, { link: string; footnote: string }>
   prepsoccer: { link: 'PrepSoccer profile', footnote: 'PrepSoccer' },
   prephoops: { link: 'Prep Hoops profile', footnote: 'Prep Hoops' },
   prepdig: { link: 'Prep Dig profile', footnote: 'Prep Dig' },
+  topdrawersoccer: { link: 'TopDrawerSoccer profile', footnote: 'TopDrawerSoccer' },
+  soccerwire: { link: 'SoccerWire profile', footnote: 'SoccerWire' },
   maxpreps: { link: 'MaxPreps profile', footnote: 'MaxPreps' },
   personal: { link: 'Recruiting site', footnote: 'personal sites' },
 };

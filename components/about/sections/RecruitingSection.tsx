@@ -30,7 +30,8 @@ interface RecruitingWords {
   /**
    * A sentence on a scouting site's page that counts as a profile once the player claims it (soccer's PrepSoccer
    * pages, owner decision 2026-12-03; basketball's Prep Hoops pages, 2026-12-13; field hockey's rosters show a
-   * PrepSoccer page for a player who also plays soccer), or null.
+   * PrepSoccer page for a player who also plays soccer), or null. Since 2026-12-19 (owner decision) soccer's also
+   * says when a TopDrawerSoccer or SoccerWire page counts (lib/players/rosters-schema.ts PROFILE_PLATFORMS).
    */
   claimedPage: string | null;
 }
@@ -56,7 +57,7 @@ const WORDS = bySport<RecruitingWords>({
     unsearched: null,
     // A field hockey player who also plays soccer shows her soccer page here ("PrepSoccer soccer profile").
     claimedPage:
-      'A PrepSoccer soccer profile is the scouting site PrepSoccer’s page for a player who also plays soccer, linked only where the page says the player has claimed it.',
+      'A PrepSoccer soccer profile is the scouting site PrepSoccer’s page for a player who also plays soccer, linked only where the page says the player has claimed it. A SoccerWire soccer profile is a listing her family publishes on SoccerWire, and a TopDrawerSoccer soccer profile is that site’s page for her, linked only where she or her family added a link to their social media, contact sharing with college coaches, or a photo.',
   },
   volleyball: {
     clubSources:
@@ -90,7 +91,8 @@ const WORDS = bySport<RecruitingWords>({
     // 32 of the 82 teams had a roster on MaxPreps on 2026-11-21; only rostered players can be searched.
     unsearched:
       'Only the teams whose 2026-27 roster MaxPreps had posted by November 21, 2026 were searched, 32 of the 82; the others’ players are not listed yet.',
-    claimedPage: 'A PrepSoccer profile is the scouting site PrepSoccer’s page for the player, linked only where the page says the player has claimed it.',
+    claimedPage:
+      'A PrepSoccer profile is the scouting site PrepSoccer’s page for the player, linked only where the page says the player has claimed it. A TopDrawerSoccer profile is that site’s page for the player, which shows no claim, so it is linked only where the player or family added something of their own: a link to their social media, contact sharing with college coaches, or a photo. A SoccerWire profile is a listing the player’s family publishes on SoccerWire.',
   },
   basketball: {
     // The 2026-11-21 round (data/basketball/clubs.json's notes): Prep Hoops player pages and article cards first,
