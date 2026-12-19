@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T15:54:50.633Z",
+  "fetchedAt": "2026-12-19T16:04:40.291Z",
   "fields": [
     {
       "id": "field-1",
@@ -447,7 +447,10 @@
       "layout": null,
       "number": "P27",
       "poolId": "h20261210104552322bd80185d1d3046-f",
-      "score": null,
+      "score": [
+        3,
+        4
+      ],
       "sides": [
         {
           "label": "Windy City Blizzard",
@@ -462,7 +465,7 @@
       ],
       "start": "2026-12-19T10:30:00",
       "startUtc": "2026-12-19T15:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -473,7 +476,10 @@
       "layout": null,
       "number": "P28",
       "poolId": "h20261210104552322bd80185d1d3046-f",
-      "score": null,
+      "score": [
+        1,
+        4
+      ],
       "sides": [
         {
           "label": "FDL U16 Sequoia",
@@ -488,7 +494,7 @@
       ],
       "start": "2026-12-19T10:30:00",
       "startUtc": "2026-12-19T15:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -505,20 +511,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 4th Place",
+          "label": "FHL White",
           "source": {
             "place": 4,
             "poolId": "h20261210104552322bd80185d1d3046-a"
           },
-          "teamId": null
+          "teamId": "h202612101047478698e5d14be9cca4e"
         },
         {
-          "label": "Pool F 4th Place",
+          "label": "FDL U16 Sequoia",
           "source": {
             "place": 4,
             "poolId": "h20261210104552322bd80185d1d3046-f"
           },
-          "teamId": null
+          "teamId": "h202612101047478691c82a4ec5f4b45"
         }
       ],
       "start": "2026-12-19T11:00:00",
@@ -540,20 +546,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 1st Place",
+          "label": "Texas Pride Red",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-a"
           },
-          "teamId": null
+          "teamId": "h20261210104747867dc37d639a59f4b"
         },
         {
-          "label": "Pool F 1st Place",
+          "label": "Pinnacle Sky",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-f"
           },
-          "teamId": null
+          "teamId": "h202612101047478692c2ff915b2614b"
         }
       ],
       "start": "2026-12-19T11:00:00",
@@ -575,20 +581,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 2nd Place",
+          "label": "IFHCK Phoenix",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-a"
           },
-          "teamId": null
+          "teamId": "h202612101047478696d8f9fb5237749"
         },
         {
-          "label": "Pool F 3rd Place",
+          "label": "Gateway Stripes U16",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-f"
           },
-          "teamId": null
+          "teamId": "h2026121010474787045adda25b71f40"
         }
       ],
       "start": "2026-12-19T11:30:00",
@@ -610,20 +616,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool F 2nd Place",
+          "label": "Windy City Blizzard",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-f"
           },
-          "teamId": null
+          "teamId": "h2026121010474786936d8f1cd52e746"
         },
         {
-          "label": "Pool A 3rd Place",
+          "label": "Pinnacle Indigo",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-a"
           },
-          "teamId": null
+          "teamId": "h202612101047478695ba89548256648"
         }
       ],
       "start": "2026-12-19T11:30:00",
@@ -2205,7 +2211,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 3:46:28 PM",
+  "sourceVersion": "v6_12/19/2026 4:03:14 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2261,10 +2267,10 @@
       "name": "FDL U16 Sequoia",
       "poolId": "h20261210104552322bd80185d1d3046-f",
       "record": {
-        "ga": 16,
-        "gd": -15,
-        "gf": 1,
-        "l": 2,
+        "ga": 20,
+        "gd": -18,
+        "gf": 2,
+        "l": 3,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2341,13 +2347,13 @@
       "name": "Gateway Stripes U16",
       "poolId": "h20261210104552322bd80185d1d3046-f",
       "record": {
-        "ga": 10,
-        "gd": -9,
-        "gf": 1,
+        "ga": 11,
+        "gd": -6,
+        "gf": 5,
         "l": 2,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-gateway-stripes"
     },
@@ -2453,13 +2459,13 @@
       "name": "Pinnacle Sky",
       "poolId": "h20261210104552322bd80185d1d3046-f",
       "record": {
-        "ga": 1,
-        "gd": 12,
-        "gf": 13,
+        "ga": 4,
+        "gd": 13,
+        "gf": 17,
         "l": 0,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-pinnacle-sky"
     },
@@ -2533,10 +2539,10 @@
       "name": "Windy City Blizzard",
       "poolId": "h20261210104552322bd80185d1d3046-f",
       "record": {
-        "ga": 1,
-        "gd": 12,
-        "gf": 13,
-        "l": 0,
+        "ga": 5,
+        "gd": 11,
+        "gf": 16,
+        "l": 1,
         "pts": 6,
         "t": 0,
         "w": 2
