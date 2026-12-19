@@ -23709,10 +23709,11 @@
           "quote": "Los Gatos United Soccer Club ECNL RL G2008/09 | Sinphanich, Amelia | Midfielder | First Team Player",
           "statedSchool": null,
           "statedClassYear": 2027,
-          "sourceDate": "2026-27"
+          "sourceDate": "2026-27",
+          "rosterName": "Amelia Sinphanich"
         }
       ],
-      "basis": "ECNL RL Girls NorCal 2026-27: Los Gatos United Soccer Club ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Amelia Sinphanich'. Its class year agrees with her grade (2027). The roster's Amelia Isabella Sinphanich, under another form of the name (her middle name left out). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls NorCal 2026-27: Los Gatos United Soccer Club ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Amelia Sinphanich'. Its class year agrees with her grade (2027). The roster lists her under another form of the name, her middle name ('Isabella') left out. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
     },
     {
       "playerId": "p998444999f",
