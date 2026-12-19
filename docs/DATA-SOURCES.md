@@ -565,7 +565,11 @@ only a few recent athletes).
 only for a signed-in viewer), so the claim is read from the career page itself: its RSC payload's
 `careerPlayerData.isClaimed` **[V]**. A claimed page also renders MaxPreps' Claimed badge beside the
 name (`CareerHeaderTextBlock__StyledClaimedBadgeIcon`) and carries `career-claimed` in its ad
-targeting; an unclaimed one has neither. All 1,702 rows' career pages were read (three at a time,
+targeting; an unclaimed one has neither. (Corrected 2026-12-19: `isClaimed` is an *athlete's* claim only. A page a parent
+has claimed answers `isClaimed: false` and renders no badge on the career page, yet its ad targeting reads
+`career-claimed-parent` beside the bare `career-claimed` (an athlete's claim reads `career-claimed-athlete`), and the
+roster page badges the row "Claimed profile". The rule counts a parent's claim, so every sweep reading `isClaimed` alone
+missed those pages; README, "2026-12-19 (owner's report): claimed pages the earlier rounds missed".) All 1,702 rows' career pages were read (three at a time,
 500 ms apart, about 15 minutes): 260 claimed on 73 teams, 1,441 not, and one, Marin Catholic's
 Alexandra Schmidt, answered 403 with a redirect to a MaxPreps support article, so is not linked. The
 260 are linked as `platform: "maxpreps"` profiles at the row's own `careerUrl`, with no `sport` (one
@@ -3481,7 +3485,9 @@ has the counts.
 - **MaxPreps career pages.** Each varsity row's `careerUrl` read once (569 of 569, about 1.3 s apart), then the
   `/bio/` page of the 153 that were claimed or listed a club. `careerPlayerData.isClaimed` is true on 144, the same
   144 that render the Claimed badge; the `career-claimed` ad-targeting string is on 199 and is not a sign of a
-  claim. `careerClubTeamsData` has no season field: a tie is `current` when the entry says year joined 2026 or
+  claim. (Corrected 2026-12-19: it is a sign of one. The bare string is on every claimed page, and the pages it is on
+  where `isClaimed` is false carry `career-claimed-parent`, a parent's claim, which `isClaimed` does not mark; §1.15,
+  the 2026-12-19 entry.) `careerClubTeamsData` has no season field: a tie is `current` when the entry says year joined 2026 or
   later or was edited in 2026, `unknown` when last edited in 2025, `past` before that. Two pages show another
   person's name than the roster row (Palo Alto's Emi Yu-Yang, Lynbrook's Ashley Wilson); nothing is linked there.
   `careerCollegeInterestsData` lists colleges with no status, so it is interest, never a commitment.
@@ -4390,6 +4396,23 @@ assembler per sport built the files from them with a second read, and they are k
   (wccsports.com, conferenceusa.com) were read; hwsathletics.com for Hobart and William Smith; ivyleague.com's women's
   soccer page for Harvard. Blocked: norcalpremier.com (Cloudflare 403), Marin FC's recruiting-class pages (empty
   without script), TopDrawerSoccer's player search (nothing to plain requests); siprep.org's, sfhs.com's and Mountain View's student paper sites (403).
+- **2026-12-19 (owner's report): parent-claimed MaxPreps pages and missed claimed PrepSoccer pages** (README, "2026-12-19
+  (owner's report): claimed pages the earlier rounds missed"). *MaxPreps career pages*: every `careerUrl` in every
+  sport's `rosters.json`, `jv-rosters.json` and `freshman-rosters.json` (9,952 careers; curl, four at a time, 300 ms
+  apart, about 35 minutes; one 403), each page's `careerPlayerData` (`isClaimed`, name, school, `graduatingClass`) and
+  its ad-targeting string (`"tracking":"career,..."`) kept. A claim is `isClaimed: true` (the athlete's; the page also
+  carries `career-claimed-athlete`) or `career-claimed-parent` (a parent's; `isClaimed` false, no badge on the career
+  page, MaxPreps' "Claim" button still shown). *MaxPreps roster pages*: every varsity team's `rosterUrl` with status ok
+  (455 teams, 7,381 rows) fetched again and read with `parseRosterTable` (`lib/sources/maxpreps-roster.ts`) for the
+  rendered "Claimed profile" badge, which marks both kinds of claim. The badge and the career page agree on 7,356 of
+  the 7,357 rows both cover (Hillsdale's Kayla Tam is badged, her page unclaimed: not linked); a page is linked only
+  where both say claimed, so each is read twice. `pnpm fetch-rosters --capture` does not write under `--dry-run`
+  (`prepareCapture`), so the roster pages were fetched apart. *PrepSoccer*: `prepsoccer.com/player/<slug>/` for every
+  name form the registry and this season's soccer stints give (2,995 slugs; a HEAD, then a GET of a live page; bare
+  and suffixes 1 to 3 always, further while each answers, as `sophia-norton-8` shows the suffixes can run long),
+  11,986 addresses, 193 live, 110 claimed; the 19 kept fetched and parsed a second time, with no difference, and each
+  school link's team page title read. Olivia Peters' page answered at its bare address, claimed, on both reads; why
+  the 2026-12-16 probe did not keep it is not known (its claim may be newer).
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
