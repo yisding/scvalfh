@@ -362,7 +362,11 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     // records with no page (its sourceName).
     // Any roster page of the season counts, not only this squad's other list: a row the overlay moves to JV keeps
     // the varsity page it was read from…
-    const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc);
+    // A list put together here is no page of its own: its spelling is copied from the page that places the player,
+    // a page of no kind the pages can name, so where it is not the list of record it cites nothing (Codex on #383:
+    // the day MaxPreps lists the team, its line would otherwise cite `assembled-roster` beside a MaxPreps record).
+    const page = (o: Observation) =>
+      o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc && o.src !== 'assembled-roster';
     // …and any of the season's squads: a varsity row the list writes "Piper M" reads her name off the JV page
     // that writes it whole.
     const here = placed?.stint;
