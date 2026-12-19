@@ -40,12 +40,12 @@
     "multiSeason": 1850,
     "multiSport": 199,
     "nameOnly": 1174,
-    "observations": 35799,
-    "players": 17519,
+    "observations": 35822,
+    "players": 17520,
     "review": 126,
-    "stintConflicts": 235,
-    "stints": 20642,
-    "withCareer": 11017
+    "stintConflicts": 239,
+    "stints": 20643,
+    "withCareer": 11018
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -38136,6 +38136,52 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p095370e2dd",
+      "identifiers": [
+        {
+          "careerId": "raa7njhvr34i2",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Chubb",
+      "nameParts": {
+        "first": "M.",
+        "last": "Chubb",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "M. Chubb"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "M. Chubb",
+          "observations": [
+            {
+              "jersey": "17",
+              "name": "M. Chubb",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p095abc9460",
       "identifiers": [
         {
@@ -58059,6 +58105,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "C. Morefield",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -81851,6 +81902,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "N. Jayadev",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -109353,6 +109409,11 @@
               "lastName": "Chang",
               "name": "Tyler Chang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "T. Chang",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -116361,6 +116422,11 @@
               "lastName": "Cabanog",
               "name": "Maryx Cabanog",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "M. Cabanog",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -125373,6 +125439,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "M. Chow",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "hudl",
               "src": "profile",
@@ -131292,6 +131363,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "C. Groves",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -173086,6 +173162,11 @@
               "lastName": "Corpuz",
               "name": "Tristan Corpuz",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "T. Corpuz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -173503,6 +173584,11 @@
               "lastName": "Alferez",
               "name": "Ian Alferez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "I. Alferez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -217463,6 +217549,11 @@
               "lastName": "Williams",
               "name": "Kingston Williams",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Williams",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -230430,6 +230521,11 @@
               "lastName": "Singh",
               "name": "Ranveer Singh",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "R. Singh",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -351208,6 +351304,11 @@
               "lastName": "De Lima",
               "name": "Anthony De Lima",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "A. De Lima",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -365790,11 +365891,6 @@
               "lastName": "Boublik-Whiteley",
               "name": "Linnea Boublik-Whiteley",
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "19",
-              "name": "L. Boublik-Whiteley",
-              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -409406,6 +409502,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "M. Chang",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -442640,6 +442741,11 @@
               "lastName": "Laxamana",
               "name": "Jose Laxamana",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "J. Laxamana",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -563356,7 +563462,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "13",
+              "other": "22",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "13",
@@ -563372,7 +563485,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "13",
+              "jersey": "22",
               "name": "A. Cuevas",
               "src": "maxpreps-stats"
             }
@@ -616098,6 +616211,11 @@
               "url": "https://www.matadorathletics.org/varsity/soccer-girls/roster"
             },
             {
+              "jersey": "10",
+              "name": "K. Liu",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -639307,7 +639425,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "4",
+              "other": "15",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 9,
           "height": null,
           "jersey": "4",
@@ -639323,7 +639448,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "4",
+              "jersey": "15",
               "name": "J. Mendoza",
               "src": "maxpreps-stats"
             }
@@ -646939,6 +647064,11 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "B. Wasche",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -664239,6 +664369,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "F. Christensen",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -668033,6 +668168,11 @@
               "lastName": "Garcia",
               "name": "Elena Garcia",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "29",
+              "name": "E. Garcia",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -700595,6 +700735,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "3",
+              "name": "C. Azus",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -712517,6 +712662,11 @@
               "lastName": "Kawecki",
               "name": "Kristian Kawecki",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "K. Kawecki",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -732100,11 +732250,6 @@
               "lastName": "Asante",
               "name": "Josh Asante",
               "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "23",
-              "name": "J. Asante",
-              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -752640,7 +752785,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "30",
+              "other": "20",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "30",
@@ -752656,7 +752808,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "30",
+              "jersey": "20",
               "name": "C. He",
               "src": "maxpreps-stats"
             },
@@ -766401,6 +766553,11 @@
               "lastName": "Jimenez",
               "name": "Angelo Jimenez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "A. Jimenez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -884114,6 +884271,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "7",
+              "name": "E. Denina",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -894521,6 +894683,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "S. Botelho",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -907537,7 +907704,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "15",
+              "other": "4",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 9,
           "height": null,
           "jersey": "15",
@@ -907553,7 +907727,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "15",
+              "jersey": "4",
               "name": "A. Nunez",
               "src": "maxpreps-stats"
             }
@@ -937589,6 +937763,11 @@
               "lastName": "Delgadillo",
               "name": "Emanuel Delgadillo",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "E. Delgadillo",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -966784,6 +966963,11 @@
               "lastName": "Nelson",
               "name": "Jeremiah Nelson",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. Nelson",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
