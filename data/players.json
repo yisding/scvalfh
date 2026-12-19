@@ -39,12 +39,12 @@
     "clubOnly": 5336,
     "multiSeason": 1850,
     "multiSport": 195,
-    "nameOnly": 1105,
-    "observations": 34837,
-    "players": 17458,
+    "nameOnly": 1106,
+    "observations": 34841,
+    "players": 17459,
     "review": 124,
     "stintConflicts": 235,
-    "stints": 20577,
+    "stints": 20578,
     "withCareer": 11017
   },
   "notes": [
@@ -270083,20 +270083,32 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'8\"",
           "jersey": null,
           "level": "varsity",
           "name": "Averie Sui",
           "observations": [
             {
               "grade": 11,
+              "height": "5'8\"",
               "lastName": "Sui",
               "name": "Averie Sui",
+              "positions": [
+                "F, M"
+              ],
               "src": "school-roster",
               "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/averie-sui/"
             }
           ],
-          "positions": [],
+          "positions": [
+            "F, M"
+          ],
           "season": "26-27",
           "sport": "soccer",
           "team": "sacred-heart-prep"
@@ -325661,6 +325673,67 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "academy-volleyball"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4d73e1eae0",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "zoeroeder",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
+        }
+      ],
+      "name": "Zoe Roeder",
+      "nameParts": {
+        "first": "Zoe",
+        "last": "Roeder",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Zoe Roeder"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": null,
+          "level": "varsity",
+          "name": "Zoe Roeder",
+          "observations": [
+            {
+              "grade": 9,
+              "height": "5'7\"",
+              "lastName": "Roeder",
+              "name": "Zoe Roeder",
+              "positions": [
+                "D, F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/zoe-roeder/"
+            }
+          ],
+          "positions": [
+            "D, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sacred-heart-prep"
         }
       ]
     },
@@ -901039,13 +901112,14 @@
           "captain": false,
           "conflicts": [],
           "grade": 11,
-          "height": null,
+          "height": "5'3\"",
           "jersey": null,
           "level": "varsity",
           "name": "Aris Yu",
           "observations": [
             {
               "grade": 11,
+              "height": "5'3\"",
               "lastName": "Yu",
               "name": "Aris Yu",
               "positions": [
@@ -901053,6 +901127,12 @@
               ],
               "src": "school-roster",
               "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/aris-yu/"
             }
           ],
           "positions": [

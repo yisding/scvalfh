@@ -4359,7 +4359,9 @@ assembler per sport built the files from them with a second read, and they are k
   stories of February 2025 and 2026 and the March 2026 commits story were read. *siwildcats.com*: the 2024-25 women's
   soccer roster (Sidearm, `/sports/womens-soccer/roster/2024-25`; 2023-24's address answers with the current roster),
   read to check Hudl's SI soccer team, which lists the school's field hockey players, against the school's own lists.
-  *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
+  *PrepSoccer* (the owner's leads): SHP's team page (`prepsoccer.com/team/ca/sacred-heart-prep/`) and its three
+  player pages, each read twice. *TopDrawerSoccer*: SHP's women's roster tab (`team-profile/women/sacred-heart-prep/
+  tid-26707/tab-roster`). *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

@@ -2476,7 +2476,8 @@
         "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14).",
         "2026-12-18, searched for a roster (owner's word: build one where 10 or more players are found with high probability): 3 to 5 found, none built. Shown on the site: SHP's varsity soccer teams on shschools.org (2026-27 and 2025-26) give schedules only; MaxPreps lists nobody for 2026-27 or 2025-26; Hudl's Girls Varsity Soccer roster (team 276768) is a carried-over list, 21 of its 23 entries graduates or with no class year, and its JV and freshman teams are empty; SportsRecruits has no organization page for the school; NCSA's school page lists three athletes of the class of 2021; a Hudl athlete search of the 972 untied players of the Bay Area clubs' league rosters found one profile on the school's soccer team (Aris Yu).",
         "2026-12-19, partial roster (owner's decision that day: show the partial roster): otherRosters listed held the seven players still at the school whom recent records place on the team (six once The Heartbeat was read, the next note), MaxPreps' all-time roster (2024-25: Djacga, Amirkhan, Yu, Sui, Grossman) the link. The other 2024-25 non-seniors (Abby Gruber, Lauryn Masetti, Addy Davis, Sabine Mendoza, Nathalia Herrera, Lewa White, Talia Samuels, juniors then) and the 2025-26 all-league Nava Ammari and Talia Samuels are of the class of 2026. The Heartbeat's index (shschools.org) shows only its latest issue and loads its archive by script, so only the November 11, 2026 issue was read; web searches found no other article on the team.",
-        "2026-12-19, The Heartbeat (shpmedia.org, the owner's leads; its WordPress search for 'soccer' read): 'Girls Varsity Soccer Redefines Success' (February 6, 2026, by Marie Djacga '27) counts the 2025-26 team as seven freshmen, three sophomores, one junior and eight seniors and names Brooke Klemens '29 a starting midfielder, the seniors Sabine Mendoza, Lauryn Masetti and Talia Samuels captains; 'Aris Yu Kicks Off Recruitment Season' (September 11, 2026) has Yu a junior, on varsity since her freshman year, with two seasons left for SHP; 'Commits on Campus: Out on the Pitch' (March 18, 2026) has Djacga committed to Harvard, at De Anza Force since elementary school. The one 2025-26 junior is Djacga (a 2025-26 all-league pick), so Brooke Amirkhan, a sophomore on the 2024-25 roster, was not on that varsity and nothing places her on this season's: taken off the list, and her club tie with her. The owner reports (2026-12-19) that she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity list (its team Instagram, read 2026-12-05), and its JV has no list, so she is on no tracked roster and keeps no club tie."
+        "2026-12-19, The Heartbeat (shpmedia.org, the owner's leads; its WordPress search for 'soccer' read): 'Girls Varsity Soccer Redefines Success' (February 6, 2026, by Marie Djacga '27) counts the 2025-26 team as seven freshmen, three sophomores, one junior and eight seniors and names Brooke Klemens '29 a starting midfielder, the seniors Sabine Mendoza, Lauryn Masetti and Talia Samuels captains; 'Aris Yu Kicks Off Recruitment Season' (September 11, 2026) has Yu a junior, on varsity since her freshman year, with two seasons left for SHP; 'Commits on Campus: Out on the Pitch' (March 18, 2026) has Djacga committed to Harvard, at De Anza Force since elementary school. The one 2025-26 junior is Djacga (a 2025-26 all-league pick), so Brooke Amirkhan, a sophomore on the 2024-25 roster, was not on that varsity and nothing places her on this season's: taken off the list, and her club tie with her. The owner reports (2026-12-19) that she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity list (its team Instagram, read 2026-12-05), and its JV has no list, so she is on no tracked roster and keeps no club tie.",
+        "2026-12-19, PrepSoccer and TopDrawerSoccer (the owner's leads): PrepSoccer's SHP team page (prepsoccer.com/team/ca/sacred-heart-prep/, 'Sacred Heart Prep Soccer | Atherton, CA') lists three players, each on a page she has claimed that links that team page: Aris Yu (2028, 5'3\" D/M, FC Bay Area Surf ECNL), Averie Sui (2028, 5'8\" F/M, 1974 Newark FC) and Zoe Roeder (2030, 5'7\" D/F, MVLA ECNL, profile created July 20, 2026). Roeder was added as a freshman the page places at the school; MVLA's ECNL G2011/12 roster lists her with the class of 2030. Sui's page settles her club between the two Girls Academy 09/10 rosters that list her (Silicon Valley SA, 1974 Newark FC), but 1974 Newark FC has no record in clubs.json, so no tie. TopDrawerSoccer's SHP roster (tid-26707) lists four players, three of them graduates (classes of 2021, 2022, 2025) and Aris Yu (2028, committed to Brown)."
       ],
       "players": [],
       "slug": "sacred-heart-prep",
@@ -2490,7 +2491,7 @@
         "status": "listed",
         "checkedOn": "2026-12-19",
         "source": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/",
-        "summary": "A partial list, put together by this site (owner's decision, 2026-12-19): neither MaxPreps nor the school publishes a roster for this season, so these are the six players still at the school whom recent public records place on its team. Four are on SHP's 2024-25 roster on MaxPreps' all-time roster page, linked here: Marie-Kristine Djacga (a sophomore then), Aris Yu, Averie Sui and Zoe Grossman (freshmen). Marie Djacga, Aris Yu, Averie Sui, Brooke Klemens and Layla Pine were 2025-26 West Bay Athletic League all-league picks for SHP. The school's student paper, The Heartbeat (shpmedia.org), names Brooke Klemens ('29) as a starting midfielder in February 2026, Aris Yu ('28) as a junior on varsity with two seasons left to play in September 2026, and Marie Djacga ('27), committed to Harvard, in March 2026. Layla Pine's class of 2029 is from her club roster (Mustang ECNL). Grades are those class years for 2026-27. Zoe Grossman rests on the 2024-25 roster alone. Anyone else on this season's team is missing, among them five of the seven freshmen The Heartbeat counted on the 2025-26 team.",
+        "summary": "A partial list, put together by this site (owner's decision, 2026-12-19): neither MaxPreps nor the school publishes a roster for this season, so these are the seven players at the school whom recent public records place on its team or at the school as soccer players. Four are on SHP's 2024-25 roster on MaxPreps' all-time roster page, linked here: Marie-Kristine Djacga (a sophomore then), Aris Yu, Averie Sui and Zoe Grossman (freshmen). Marie Djacga, Aris Yu, Averie Sui, Brooke Klemens and Layla Pine were 2025-26 West Bay Athletic League all-league picks for SHP. The school's student paper, The Heartbeat (shpmedia.org), names Brooke Klemens ('29) as a starting midfielder in February 2026, Aris Yu ('28) as a junior on varsity with two seasons left to play in September 2026, and Marie Djacga ('27), committed to Harvard, in March 2026. Zoe Roeder, a freshman, is on no earlier list: her own PrepSoccer page (claimed) places her at SHP in the class of 2030, a defender and forward for MVLA's ECNL team; it does not name the school's team. Aris Yu's and Averie Sui's claimed PrepSoccer pages also name SHP, and give the heights shown. Layla Pine's class of 2029 is from her club roster (Mustang ECNL). Grades are those class years for 2026-27. Zoe Grossman rests on the 2024-25 roster alone. Anyone else on this season's team is missing, among them five of the seven freshmen The Heartbeat counted on the 2025-26 team.",
         "players": [
           {
             "firstName": "Marie-Kristine",
@@ -2502,13 +2503,15 @@
             "firstName": "Aris",
             "lastName": "Yu",
             "position": "D, M, F",
-            "grade": 11
+            "grade": 11,
+            "height": "5'3\""
           },
           {
             "firstName": "Averie",
             "lastName": "Sui",
-            "position": null,
-            "grade": 11
+            "position": "F, M",
+            "grade": 11,
+            "height": "5'8\""
           },
           {
             "firstName": "Zoe",
@@ -2527,6 +2530,13 @@
             "lastName": "Pine",
             "position": null,
             "grade": 10
+          },
+          {
+            "firstName": "Zoe",
+            "lastName": "Roeder",
+            "position": "D, F",
+            "grade": 9,
+            "height": "5'7\""
           }
         ]
       }

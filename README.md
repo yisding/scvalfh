@@ -840,8 +840,8 @@ soccer, from the team's own SportsRecruits page (owner's word that day: build a 
 found with high probability; 15 returning varsity players with class years read as grades, each confirmed on her own
 profile and on the school's 2025-26 roster; see the 2026-12-18 entry under "Girls soccer and boys basketball:
 recruiting"), and since 2026-12-19 Sacred Heart Prep's girls soccer, a partial list this site put together (owner's
-decision that day: six players still at the school whom recent records and the school paper place on the team,
-MaxPreps' all-time roster page the link; its summary says on the page that the list is partial and why; same entry); Overfelt basketball's four names are
+decision that day: seven players at the school whom recent records, the school paper and PrepSoccer place on the
+team or at the school, MaxPreps' all-time roster page the link; its summary says on the page that the list is partial and why; same entry); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
@@ -3263,7 +3263,7 @@ or more players are found with high probability.
   and anyone new to varsity this season (Jordyn Bellotti, class of 2028, is on Hudl's SI soccer team but not on the
   page). Hudl's SI "Women's Soccer Varsity" roster was not used: it mixes in the school's field hockey and lacrosse
   players.
-- **Sacred Heart Prep: a partial roster of 6 (2026-12-19, owner's decision to show it).** The 2026-12-18 search
+- **Sacred Heart Prep: a partial roster of 7 (2026-12-19, owner's decision to show it).** The 2026-12-18 search
   found 3 to 5 players, short of 10 (`otherRosters` none then). The owner pointed to the earlier rosters and the
   school paper: MaxPreps' all-time roster page holds SHP's 2024-25 roster (21 players, no 2025-26 block), and of its
   non-seniors five are still at the school (Marie-Kristine Djacga and Brooke Amirkhan, sophomores then; Aris Yu,
@@ -3279,14 +3279,20 @@ or more players are found with high probability.
   story has Djacga committed to Harvard. That one junior is Djacga (2025-26 all-league), so Brooke Amirkhan was not on
   last season's varsity and nothing places her on this one: she was taken off the list, and her club tie with her.
   The owner reports she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity
-  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster.
+  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster. Then PrepSoccer (the owner's leads):
+  its SHP team page lists three players, each on a page she has claimed: Aris Yu, Averie Sui (5'8", F/M, 1974 Newark
+  FC) and Zoe Roeder, a freshman (class of 2030, 5'7", D/F, MVLA ECNL), who was added, the page placing her at the
+  school though not naming its team; the three pages are linked as PrepSoccer profiles (`player-accounts.json`).
+  TopDrawerSoccer's SHP roster (tid-26707) adds no one: Aris Yu (2028, committed to Brown) and three graduates.
   Five of the 2025-26 freshmen are still unnamed. Before: the
   school's site shows schedules only, Hudl's team roster is a carried-over list of graduates, SportsRecruits has no SHP
   page and NCSA's lists the class of 2021.
-- **SHP's club ties (2026-12-19): 3 ties for 3 players**, medium and current, by the same rule: Marie-Kristine Djacga
-  at De Anza Force (ECNL G2008/09, the club The Heartbeat names), Aris Yu at Bay Area Surf (ECNL G2009/10 and the G2008/09 Club
-  Player Pool), Layla Pine at Mustang (ECNL G2010/11). Averie Sui is on two clubs' GA 09/10 rosters (Silicon Valley SA
-  and 1974 Newark FC), so not tied; Zoe Grossman and Brooke Klemens were not matched.
+- **SHP's club ties (2026-12-19): 4 ties for 4 players**, current, by the same rule: Marie-Kristine Djacga at De Anza
+  Force (ECNL G2008/09, the club The Heartbeat names) and Layla Pine at Mustang (ECNL G2010/11), medium; Aris Yu at Bay
+  Area Surf (ECNL G2009/10 and the G2008/09 Club Player Pool) and Zoe Roeder at MVLA (ECNL G2011/12), high, as each
+  one's claimed PrepSoccer page names the school and the club. Averie Sui is on two clubs' GA 09/10 rosters (Silicon
+  Valley SA and 1974 Newark FC); her PrepSoccer page names 1974 Newark FC, but that club has no record in
+  `clubs.json`, so she is not tied. Zoe Grossman and Brooke Klemens were not matched.
 - **The reverse search.** The 972 players of the Bay Area clubs' league rosters (ECNL, ECNL RL, GA, N1, NorCal;
   classes of 2027-2030) not on any tracked 2026-27 roster were searched by name on Hudl's public athlete search, each
   California profile of the name read (582 profiles, 462 naming a school or club). One names SHP's soccer team (Aris

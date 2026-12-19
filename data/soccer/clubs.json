@@ -23742,8 +23742,16 @@
       "clubTeam": "Bay Area Surf ECNL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
+        {
+          "url": "https://prepsoccer.com/player/aris-yu/",
+          "kind": "other",
+          "quote": "Aris Yu is a 5'3\" Defender/Midfielder in the 2028 class. Yu attends Sacred Heart Prep in California and plays club soccer for FC Bay Area Surf ECNL . Yu's Player Profile was created on September 27, 2024.",
+          "statedSchool": "Sacred Heart Prep",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-12-19"
+        },
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/69036/40579",
           "kind": "league-roster",
@@ -23761,7 +23769,7 @@
           "sourceDate": "2026-27"
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2009/10 (class year 2028, First Team Player); ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2008/09 (class year 2028, Club Player Pool) list 'Aris Yu'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2009/10 (class year 2028, First Team Player); ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2008/09 (class year 2028, Club Player Pool) list 'Aris Yu'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No league roster names the school. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day. Since 2026-12-19 (owner's lead) her PrepSoccer player page, claimed and read twice that day, names her school \"Sacred Heart Prep\" (linked to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\") and her club (\"FC Bay Area Surf ECNL\", linked to https://prepsoccer.com/program/fc-bay-area-surf-ecnl/), its class year agreeing: a page names the school and the club, so high."
     },
     {
       "playerId": "p25b21bd29c",
@@ -23782,6 +23790,34 @@
         }
       ],
       "basis": "ECNL Girls Northern Cal 2026-27: Mustang SC ECNL G2010/11 (class year 2029, First Team Player) lists 'Layla Pine'. Its class year agrees with her grade (2029). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day."
+    },
+    {
+      "playerId": "p4d73e1eae0",
+      "name": "Zoe Roeder",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/zoe-roeder/",
+          "kind": "other",
+          "quote": "Zoe Roeder is a 5'7\" Defender/Forward in the 2030 class. Roeder attends Sacred Heart Prep in California and plays club soccer for MVLA ECNL . Roeder's Player Profile was created on July 20, 2026.",
+          "statedSchool": "Sacred Heart Prep",
+          "statedClassYear": 2030,
+          "sourceDate": "2026-12-19"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Roeder, Zoe | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (class year 2030, First Team Player) lists 'Zoe Roeder'. Its class year agrees with her grade (2030). No other tracked school has the name on its varsity or JV rows. No league roster names the school. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day. Since 2026-12-19 (owner's lead) her PrepSoccer player page, claimed and read twice that day, names her school \"Sacred Heart Prep\" (linked to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\") and her club (\"MVLA ECNL\", linked to https://prepsoccer.com/program/mvla-ecnl/), its class year agreeing: a page names the school and the club, so high."
     }
   ],
   "notSame": [

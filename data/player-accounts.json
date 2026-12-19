@@ -41409,6 +41409,27 @@
       ]
     },
     {
+      "playerId": "p405d1d485e",
+      "name": "Averie Sui",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/averie-sui/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Sacred Heart Prep (its school link leads to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster (Sacred Heart Prep's partial list, rosters-enrichment.json). Given by the owner on 2026-12-19 (Yu's found on PrepSoccer's SHP team page, which lists the three) and read twice, 2026-12-19 (\"Averie Sui is a 5'8\" Forward/Midfielder in the 2028 class. Sui attends Sacred Heart Prep in California and plays club soccer for 1974 Newark FC . Sui's Player Profile was created on June 24, 2025.\")."
+        }
+      ]
+    },
+    {
       "playerId": "p407084ff20",
       "name": "Carter Lloyd",
       "accounts": [
@@ -50036,6 +50057,27 @@
           ],
           "classOf": 2031,
           "note": "Her Hudl profile names her club ('27 14 Pink; 11 Black; 13 Pink; Absolute 11 Black; Absolute 12 Pink; Absolute 13 Black; Absolute 14 Black; Absolute Voll); class of 2031. On Absolute Volleyball Club's league roster (2025-26 Absolute 13 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p4d73e1eae0",
+      "name": "Zoe Roeder",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/zoe-roeder/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Sacred Heart Prep (its school link leads to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\"); class of 2030 agrees with the roster (Sacred Heart Prep's partial list, rosters-enrichment.json). Given by the owner on 2026-12-19 (Yu's found on PrepSoccer's SHP team page, which lists the three) and read twice, 2026-12-19 (\"Zoe Roeder is a 5'7\" Defender/Forward in the 2030 class. Roeder attends Sacred Heart Prep in California and plays club soccer for MVLA ECNL . Roeder's Player Profile was created on July 20, 2026.\")."
         }
       ]
     },
@@ -138112,6 +138154,27 @@
           ],
           "classOf": 2029,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pdbffd5bcf5",
+      "name": "Aris Yu",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/aris-yu/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Sacred Heart Prep (its school link leads to the team page titled \"Sacred Heart Prep Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster (Sacred Heart Prep's partial list, rosters-enrichment.json). Given by the owner on 2026-12-19 (Yu's found on PrepSoccer's SHP team page, which lists the three) and read twice, 2026-12-19 (\"Aris Yu is a 5'3\" Defender/Midfielder in the 2028 class. Yu attends Sacred Heart Prep in California and plays club soccer for FC Bay Area Surf ECNL . Yu's Player Profile was created on September 27, 2024.\")."
         }
       ]
     },
