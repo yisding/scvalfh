@@ -45607,6 +45607,27 @@
       ]
     },
     {
+      "playerId": "p45c7a19b34",
+      "name": "Tayanna Bonilla",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27130323",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile showing only club teams: Almaden FC's AFC U17 GA (#20, GK, '2024 - Present'), location San Jose, CA (the club's), no class year. Linked under the owner's rule of 2026-12-03 (a Hudl profile plainly the same person): (a) the team is one of Almaden FC, a club she is tied to (that team's Hudl roster), and (c) two of Aptos' players, Tayanna Bonilla and Emilie Santiago, are on it; no other tracked row has the name. Read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "p45dd033b9f",
       "name": "Nicole Bettencourt",
       "accounts": [
@@ -127320,6 +127341,27 @@
       ]
     },
     {
+      "playerId": "pca856ca7e2",
+      "name": "Emilie Santiago",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30692977",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile showing only club teams: Almaden FC's AFC U17 GA (#19, F, '2024 - Present'), location San Jose, CA (the club's), no class year. Linked under the owner's rule of 2026-12-03 (a Hudl profile plainly the same person): (a) the team is one of Almaden FC, a club she is tied to (that team's Hudl roster), and (c) two of Aptos' players, Tayanna Bonilla and Emilie Santiago, are on it; no other tracked row has the name. Read twice, 2026-12-19."
+        }
+      ]
+    },
+    {
       "playerId": "pca88500fdb",
       "name": "Soleil Villarin",
       "accounts": [
@@ -146074,6 +146116,27 @@
           ],
           "classOf": 2028,
           "note": "Her Hudl profile names her club (16 National 1; SynergyForce Volleyball Club); class of 2028. On SynergyForce Volleyball Club's league roster (2025-26 SynergyForce G 16-1 Natl). Found by the 2026-12-14 round of the top 25 teams of each age group (Hudl athlete search by roster name), read 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pe8ad559728",
+      "name": "Isabella Hartnett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isabella_hartnett",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: its profile JSON names Aptos High School (Aptos, CA, #6) and her club De Anza Force (#26), class of 2027 (the roster's grade 12), forward, city Aptos. Found by the 2026-12-19 Aptos round and read twice that day, the two fetches agreeing."
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-13",
+  "capturedAt": "2026-12-19",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -33,8 +33,8 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15).",
-      "capturedAt": "2026-12-13",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie, and a round on 2026-12-12 over every soccer row after MaxPreps' refresh of 2026-12-11. A round on 2026-12-13 over every row of all four builds (README \"College commitments\", DATA-SOURCES §1.15). A round on 2026-12-19 over the 15 teams rated highest by Elo (README, \"Girls soccer and boys basketball: recruiting\", the 2026-12-19 entry), with St. Ignatius' players' own SportsRecruits pages and Aptos' list put together that day.",
+      "capturedAt": "2026-12-19",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -809,15 +809,25 @@
           "division": "ncaa-d1",
           "conference": "Big East Conference",
           "url": "https://denverpioneers.com/sports/womens-lacrosse"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "West Coast Conference",
+          "url": "https://denverpioneers.com/sports/womens-soccer"
         }
       ],
       "sources": [
         {
           "url": "https://denverpioneers.com/sports/womens-lacrosse",
           "what": "University of Denver Athletics' women's lacrosse page (HTTP 200, read 2026-12-13), titled 'Women's Lacrosse - University of Denver Athletics', its galleries naming the team's Big East Championship and NCAA tournament games of May 2026. Denver is an NCAA Division I member in Denver, CO."
+        },
+        {
+          "url": "https://wccsports.com/sports/womens-soccer",
+          "what": "The West Coast Conference's own women's soccer page (HTTP 200, read 2026-12-19) lists Denver among its teams; the Santa Cruz Sentinel (Dec. 16, 2026) calls the program NCAA Division I, in its first season in the WCC. Denver's own soccer page refuses automated reads (HTTP 403)."
         }
       ],
-      "checkedOn": "2026-12-13"
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "duke",
@@ -1492,6 +1502,28 @@
         }
       ],
       "checkedOn": "2026-11-25"
+    },
+    {
+      "slug": "new-mexico-state",
+      "name": "New Mexico State University",
+      "shortName": "New Mexico State",
+      "city": "Las Cruces",
+      "state": "NM",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Conference USA",
+          "url": "https://nmstatesports.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://conferenceusa.com/sports/womens-soccer",
+          "what": "Conference USA's own women's soccer page, titled 'Women's Soccer - Conference USA' (HTTP 200, read 2026-12-19), lists New Mexico State ('NM State') among its teams; Conference USA is an NCAA Division I conference. NM State's own site (nmstatesports.com) refuses automated reads (HTTP 403, a redirect loop through WebFetch). The university is in Las Cruces, NM."
+        }
+      ],
+      "checkedOn": "2026-12-19"
     },
     {
       "slug": "northern-colorado",
@@ -6254,6 +6286,46 @@
         }
       ],
       "basis": "Her own SportsRecruits soccer profile, which St. Ignatius' team page links (the list this roster is built from), names St. Ignatius College Preparatory Girls Soccer and the class of 2027 and says committed to Macalester College (women's soccer); the profile JSON dates the commitment entry 2026-11-06 (UTC; Nov 5 in California). High. Read twice, 2026-12-19 (the server-rendered meta description and the profile JSON, each fetched twice, agreeing). Not on the school's College Athlete Recognition Day list of Nov 10 (Wildcat Sports Report, Nov 19), which names one soccer senior, Gigi Colant: absence, not contradiction."
+    },
+    {
+      "playerId": "pe8ad559728",
+      "name": "Isabella Hartnett",
+      "college": "denver",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-12-16",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/12/16/aptos-soccer-talent-isabella-hartnett-on-a-rocky-mountain-high-after-denver-commitment/",
+          "kind": "news",
+          "quote": "Aptos High’s Isabella Hartnett … They also helped her secure a scholarship to NCAA Division I University of Denver, a commitment she recently announced on social media.",
+          "statedSchool": "Aptos High",
+          "statedClassYear": null,
+          "sourceDate": "2026-12-16"
+        }
+      ],
+      "basis": "The Santa Cruz Sentinel's story of Dec. 16, 2026 names her with Aptos High and her commitment to the University of Denver's soccer team (she committed without an official visit and plans one in January). Her SportsRecruits profile (class of 2027, Aptos High School) shows no commitment yet: absence, not contradiction. High. asOf is the story's date. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "p67151976f5",
+      "name": "Scarlett Stateler",
+      "college": "new-mexico-state",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-10-21",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.santacruzsentinel.com/2026/10/21/aptos-secures-eighth-straight-sccal-girls-tennis-title-local-roundup/",
+          "kind": "news",
+          "quote": "The Mariners also earned doubles wins from the No. 1 team of seniors Charlotte Long and New Mexico State University soccer commit Scarlett Stateler",
+          "statedSchool": "Aptos (the Mariners)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-10-21"
+        }
+      ],
+      "basis": "The Santa Cruz Sentinel's girls tennis roundup of Oct. 21, 2026, on Aptos' SCCAL title, names her a senior on the Mariners and a New Mexico State University soccer commit; she is a forward on Aptos' soccer team (the Sentinel's game stories of Dec. 2026). The story gives no commitment date, so asOf is its date. High. Read twice, 2026-12-19."
     }
   ]
 }

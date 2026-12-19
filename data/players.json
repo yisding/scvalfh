@@ -38,13 +38,13 @@
     "classOfConflicts": 247,
     "clubOnly": 5336,
     "multiSeason": 1850,
-    "multiSport": 196,
-    "nameOnly": 1104,
-    "observations": 34853,
-    "players": 17457,
+    "multiSport": 197,
+    "nameOnly": 1117,
+    "observations": 34870,
+    "players": 17470,
     "review": 123,
     "stintConflicts": 235,
-    "stints": 20577,
+    "stints": 20591,
     "withCareer": 11017
   },
   "notes": [
@@ -122956,6 +122956,60 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p1d9bb5516e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kenzieculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kenzie Culbertson",
+      "nameParts": {
+        "first": "Kenzie",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kenzie Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kenzie Culbertson",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Culbertson",
+              "name": "Kenzie Culbertson",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p1da35b1367",
       "identifiers": [
         {
@@ -196512,6 +196566,60 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "san-marcos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2ec51e8bbd",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "marlenezamora",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Marlene Zamora",
+      "nameParts": {
+        "first": "Marlene",
+        "last": "Zamora",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Marlene Zamora"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Marlene Zamora",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Zamora",
+              "name": "Marlene Zamora",
+              "positions": [
+                "M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -280751,6 +280859,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p42d9f56580",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "katedeteso",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kate Deteso",
+      "nameParts": {
+        "first": "Kate",
+        "last": "Deteso",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kate Deteso"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kate Deteso",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Deteso",
+              "name": "Kate Deteso",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -293949,6 +294106,65 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p45c7a19b34",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "tayannabonilla",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Tayanna Bonilla",
+      "nameParts": {
+        "first": "Tayanna",
+        "last": "Bonilla",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Tayanna Bonilla"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Tayanna Bonilla",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Bonilla",
+              "name": "Tayanna Bonilla",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27130323"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -375943,6 +376159,55 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p59b752ad98",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ariaslawinski",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Aria Slawinski",
+      "nameParts": {
+        "first": "Aria",
+        "last": "Slawinski",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aria Slawinski"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Aria Slawinski",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Slawinski",
+              "name": "Aria Slawinski",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -391102,6 +391367,60 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "leland"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5d6b59a5a9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mataoverby",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Mata Overby",
+      "nameParts": {
+        "first": "Mata",
+        "last": "Overby",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Mata Overby"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Mata Overby",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Overby",
+              "name": "Mata Overby",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -431465,6 +431784,60 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "branham"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p67151976f5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "scarlettstateler",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Scarlett Stateler",
+      "nameParts": {
+        "first": "Scarlett",
+        "last": "Stateler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Scarlett Stateler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Scarlett Stateler",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Stateler",
+              "name": "Scarlett Stateler",
+              "positions": [
+                "F, M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -503408,6 +503781,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "st-francis-watsonville"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p78a6246eac",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aubrieford",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Aubrie Ford",
+      "nameParts": {
+        "first": "Aubrie",
+        "last": "Ford",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aubrie Ford"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Aubrie Ford",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Ford",
+              "name": "Aubrie Ford",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -636950,6 +637377,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p99251b807e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "avamarcus",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Ava Marcus",
+      "nameParts": {
+        "first": "Ava",
+        "last": "Marcus",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ava Marcus"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Ava Marcus",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Marcus",
+              "name": "Ava Marcus",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -707879,6 +708360,60 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pab95531273",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "amiliafederman",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Amilia Federman",
+      "nameParts": {
+        "first": "Amilia",
+        "last": "Federman",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Amilia Federman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Amilia Federman",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Federman",
+              "name": "Amilia Federman",
+              "positions": [
+                "F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -742226,6 +742761,33 @@
         "Isabella Briceno"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabella Briceno",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Briceno",
+              "name": "Isabella Briceno",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -800158,6 +800720,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc2ab98216b",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "pierceculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Pierce Culbertson",
+      "nameParts": {
+        "first": "Pierce",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Pierce Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Pierce Culbertson",
+          "observations": [
+            {
+              "grade": 10,
+              "lastName": "Culbertson",
+              "name": "Pierce Culbertson",
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -829405,6 +830016,65 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "oak-grove"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pca856ca7e2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emiliesantiago",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Emilie Santiago",
+      "nameParts": {
+        "first": "Emilie",
+        "last": "Santiago",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emilie Santiago"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emilie Santiago",
+          "observations": [
+            {
+              "grade": 11,
+              "lastName": "Santiago",
+              "name": "Emilie Santiago",
+              "positions": [
+                "M, F"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30692977"
+            }
+          ],
+          "positions": [
+            "M, F"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
@@ -949595,6 +950265,66 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "dynamix-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe8ad559728",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "isabellahartnett",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Isabella Hartnett",
+      "nameParts": {
+        "first": "Isabella",
+        "last": "Hartnett",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Isabella Hartnett"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Isabella Hartnett",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Hartnett",
+              "name": "Isabella Hartnett",
+              "positions": [
+                "F, M"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isabella_hartnett"
+            }
+          ],
+          "positions": [
+            "F, M"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
