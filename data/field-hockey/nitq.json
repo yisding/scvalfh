@@ -49,8 +49,8 @@
           "name": "Pool E",
           "teamIds": [
             "h202612101047478696251d701e54b46",
-            "h202612101047478691a108817215642",
             "h202612101047478693fa5e51a4f5746",
+            "h202612101047478691a108817215642",
             "h20261210104747869da0c52f557a346"
           ]
         },
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T18:54:46.797Z",
+  "fetchedAt": "2026-12-19T19:05:01.224Z",
   "fields": [
     {
       "id": "field-1",
@@ -744,7 +744,10 @@
       "layout": null,
       "number": "P9",
       "poolId": "h20261210104552322bd80185d1d3046-e",
-      "score": null,
+      "score": [
+        3,
+        1
+      ],
       "sides": [
         {
           "label": "FDL U16 Cypress",
@@ -759,7 +762,7 @@
       ],
       "start": "2026-12-19T12:30:00",
       "startUtc": "2026-12-19T17:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -854,7 +857,10 @@
       "layout": null,
       "number": "P20",
       "poolId": "h20261210104552322bd80185d1d3046-e",
-      "score": null,
+      "score": [
+        4,
+        4
+      ],
       "sides": [
         {
           "label": "SF Hawks U16",
@@ -869,7 +875,7 @@
       ],
       "start": "2026-12-19T13:30:00",
       "startUtc": "2026-12-19T18:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2238,7 +2244,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 6:46:00 PM",
+  "sourceVersion": "v6_12/19/2026 7:00:09 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2278,13 +2284,13 @@
       "name": "FDL U16 Cypress",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 1,
+        "gd": 2,
+        "gf": 3,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-fdl-cypress"
     },
@@ -2502,12 +2508,12 @@
       "name": "SF Hawks U16",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
-        "pts": 0,
-        "t": 0,
+        "ga": 7,
+        "gd": -2,
+        "gf": 5,
+        "l": 1,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u16-sf-hawks"
@@ -2550,12 +2556,12 @@
       "name": "Texas Pride White",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 1,
+        "ga": 5,
         "gd": 1,
-        "gf": 2,
+        "gf": 6,
         "l": 0,
-        "pts": 3,
-        "t": 0,
+        "pts": 4,
+        "t": 1,
         "w": 1
       },
       "slug": "u16-texas-pride-white"
