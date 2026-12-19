@@ -3278,6 +3278,8 @@ or more players are found with high probability.
   midfielder; the September 11, 2026 story has Yu a junior with two seasons left at SHP; the March 18, 2026 commits
   story has Djacga committed to Harvard. That one junior is Djacga (2025-26 all-league), so Brooke Amirkhan was not on
   last season's varsity and nothing places her on this one: she was taken off the list, and her club tie with her.
+  The owner reports she appears to be at Saint Francis this year; she is not on Saint Francis' 21-player varsity
+  list (read 2026-12-05) and its JV has no list, so she is on no tracked roster.
   Five of the 2025-26 freshmen are still unnamed. Before: the
   school's site shows schedules only, Hudl's team roster is a carried-over list of graduates, SportsRecruits has no SHP
   page and NCSA's lists the class of 2021.
