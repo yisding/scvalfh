@@ -30,7 +30,7 @@ export function StandingsSection({ standings }: { standings: AboutStandings }) {
           <a href="#cross-check">
             the cross-check log
           </a>
-          {`). A team with no reported results is never shown as a fabricated ${EMPTY_RECORD} record.`}{' '}
+          {`). A team with no reported results is not shown with a made-up ${EMPTY_RECORD} record.`}{' '}
           {byRecord ? (
             <>
               {tabled.length === 1 ? `${tabled[0].shortName} orders its tables` : 'Every league orders its tables'} on

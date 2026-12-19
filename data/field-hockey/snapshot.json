@@ -682,7 +682,7 @@
     },
     {
       "field": "league record",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "14-1-1",
       "slug": "tamalpais",
       "theirs": "15-2-1",
@@ -690,7 +690,7 @@
     },
     {
       "field": "league goals for",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "69",
       "slug": "tamalpais",
       "theirs": "73",
@@ -698,7 +698,7 @@
     },
     {
       "field": "league goals against",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "6",
       "slug": "tamalpais",
       "theirs": "9",
@@ -706,7 +706,7 @@
     },
     {
       "field": "league record",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "11-2-3",
       "slug": "redwood",
       "theirs": "12-2-3",
@@ -714,7 +714,7 @@
     },
     {
       "field": "league goals for",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "56",
       "slug": "redwood",
       "theirs": "58",
@@ -722,7 +722,7 @@
     },
     {
       "field": "league goals against",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "13",
       "slug": "redwood",
       "theirs": "14",
@@ -730,7 +730,7 @@
     },
     {
       "field": "league record",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "7-4-5",
       "slug": "marin-catholic",
       "theirs": "8-5-5",
@@ -738,7 +738,7 @@
     },
     {
       "field": "league goals for",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "19",
       "slug": "marin-catholic",
       "theirs": "22",
@@ -746,7 +746,7 @@
     },
     {
       "field": "league goals against",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "20",
       "slug": "marin-catholic",
       "theirs": "24",
@@ -754,7 +754,7 @@
     },
     {
       "field": "league record",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "6-9-1",
       "slug": "lick-wilmerding",
       "theirs": "6-10-1",
@@ -762,7 +762,7 @@
     },
     {
       "field": "league goals for",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "23",
       "slug": "lick-wilmerding",
       "theirs": "24",
@@ -770,7 +770,7 @@
     },
     {
       "field": "league goals against",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "27",
       "slug": "lick-wilmerding",
       "theirs": "29",

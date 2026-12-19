@@ -512,7 +512,7 @@ describe('the clubs routes, rendered', () => {
     const how = squashWs(textOf(sectionOf(await renderAbout(), 'clubs-matched')));
     expect(how).toContain(squashWs(`“Current” means a source from the ${buildClubsIndexView().currentSeasons} club season`));
     expect(how).toContain(squashWs('“Listed by” means a source names the club without saying whether the player is still with it'));
-    expect(how).toContain(squashWs('such a tie is never shown as current.'));
+    expect(how).toContain(squashWs('such a tie is not shown as current.'));
   });
 
   it('names no player in any page’s metadata, and counts the club’s tied players in its description', async () => {

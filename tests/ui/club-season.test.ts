@@ -64,7 +64,7 @@ describe.each(['club-season', 'scores'] as const)('/club-calendar in the volleyb
 
   it('says where its events were read from, and what changes, in its own words', () => {
     const text = textOf(html);
-    expect(text).toContain('because dates and sites change.');
+    expect(text).toContain('Check an event’s own page before you go: dates and sites change.');
     expect(text).toContain('was read from the NCVA’s own pages and its public list of events on TM2Sign, on ');
     expect(text).not.toMatch(/field hockey/i);
   });
@@ -95,7 +95,7 @@ describe('/club-calendar in the field hockey build', () => {
   const text = textOf(renderToStaticMarkup(createElement(ClubCalendarPage)));
 
   it('reads as it did where its words now come from calendar-words.ts', () => {
-    expect(text).toContain('because dates and fields change.');
+    expect(text).toContain('Check an event’s own page before you go: dates and fields change.');
     expect(text).toContain('was read from its organizer’s own page, or from a club’s or a field hockey association’s page, on ');
     expect(String(fieldHockeyCalendarMetadata().description)).toMatch(/^Northern California club field hockey tournaments, /);
   });

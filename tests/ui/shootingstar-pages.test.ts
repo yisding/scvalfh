@@ -200,7 +200,7 @@ describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
     expect(stripTags(division)).toContain('55-minute games');
     const text = stripTags(hub);
     expect(text).toContain('club packet');
-    expect(text).toContain('a game counts for at most 8 goals');
+    expect(text).toContain('at most 8 goals a game');
     expect(hub).toContain('href="https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf"');
   });
 

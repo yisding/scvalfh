@@ -10,8 +10,7 @@ export function HealthSection({ leagues }: { leagues: readonly LeagueHealthEntry
     <section id="health" className="sx-section">
       <SectionHeader kicker="Data health, by league" />
       <p className="sx-prose">
-        Each league is read and checked on its own, so a problem in one never holds the others
-        back. This is how the most recent update went for each.
+        Each league is checked on its own. This is how the latest update went for each.
       </p>
       <div className="sx-auto mt-2">
         {leagues.map((l) => (

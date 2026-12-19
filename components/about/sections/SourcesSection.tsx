@@ -66,11 +66,10 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
           <dd className={WHAT}>
             <span className="block">
               Team schedules, scores, league standings tables and school colors come from
-              MaxPreps&rsquo; own public data feed, the same one that powers its team and league
-              pages. We read it and never write to it. Each school&rsquo;s mascot comes from MaxPreps too
-              (or, where that image is too small to show well, from SBLive/SI or the school&rsquo;s own website),
-              copied to this site rather than hotlinked, so pages never load images from elsewhere. Each team page&rsquo;s roster and season player stats come from MaxPreps
-              too, for all {counts.teams} teams in {tabled.length === 1 ? tabled[0].shortName : `all ${numberWord(tabled.length)} leagues`}{independentGroups.length > 0
+              MaxPreps&rsquo; public data feed, the one behind its team and league pages. Each
+              school&rsquo;s mascot comes from MaxPreps too (or, where that image is too small, from
+              SBLive/SI or the school&rsquo;s own website), copied to this site rather than hotlinked.
+              Each team page&rsquo;s roster and season player stats come from MaxPreps too, for all {counts.teams} teams in {tabled.length === 1 ? tabled[0].shortName : `all ${numberWord(tabled.length)} leagues`}{independentGroups.length > 0
                 ? ` and the ${listWords(independentGroups.map((g) => independentsWords(getLeague(g.id))))}`
                 : ''}: whatever the coach entered,
               with anything nobody published left blank. Other public sources, such as a school&rsquo;s
@@ -100,7 +99,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               <a href="#backfills" className="sx-link">
                 Scores taken from si.com
               </a>
-              . It is never used for league membership, records or the standings order.
+              . It plays no part in league membership, records or the standings order.
             </span>
             {' '}
             <span className={LINKS}>
@@ -338,9 +337,8 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
       </dl>
       <div className="sx-prose mt-4">
       <p>
-        When MaxPreps has never published a result for a game that a league&rsquo;s official
-        schedule says was scheduled &mdash; today that is {plural(officialFixtures.length, 'game', 'games')}{' '}
-        &mdash; it is listed as scheduled per the league rather than silently dropped.
+        A game on a league&rsquo;s official schedule that MaxPreps has no result for is still listed,
+        as scheduled per the league ({plural(officialFixtures.length, 'game', 'games')} today).
       </p>
       <p id="history-coverage">
         Last season ({archive.season}): the{' '}

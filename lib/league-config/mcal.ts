@@ -41,7 +41,7 @@ export const MCAL: LeagueConfig = {
         revisedOn: null,
       },
       maxprepsTeamCount: 9, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only',
-      knownCause: 'MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.',
+      knownCause: 'MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.',
       home: { miniRows: 7, lineAfter: 6, lineLabel: 'Tournament line' },
       ladderLine: { after: 6, label: 'Tournament line' },
     },

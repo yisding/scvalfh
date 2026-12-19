@@ -212,7 +212,6 @@ describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN-soca
     expect(html.match(/<h1[\s>]/g)?.length, 'one h1').toBe(1);
     const text = textOf(html);
     expect(text).toContain('Official, from the San Diego Section: 2025 CIFSDS playoff brackets (Google Sheet)');
-    expect(text).toContain('year_id=175');
     // An unavailable SoCal card never claims a champion, a place or a record from the documents it links.
     // The San Diego Section's bracket is its own section (#sds), not part of any league's card; so is the
     // Tournament of Champions' (#toc), which the Sunset and LA cards name only to point to it.

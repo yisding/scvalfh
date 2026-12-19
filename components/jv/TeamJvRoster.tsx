@@ -118,7 +118,7 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
               {view.teamName}&rsquo;s own {level} list on {view.sourceLabel}, as read {view.asOf}.
             </>
           )}{' '}
-          Anything the source leaves blank is left blank, never guessed.
+          Blanks in the source are left blank.
           {hasCaptain ? (
             <>
               {' '}

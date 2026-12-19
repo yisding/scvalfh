@@ -183,7 +183,7 @@ export function GameElsewhere({ model, className }: GameElsewhereProps) {
       'Scores come from MaxPreps. They are compared with the scores schools enter on cifsshome.org, and every difference is listed on the About page; MaxPreps’ score is the one shown.'
     : `Scores come from MaxPreps and are cross-checked against High School on SI (si.com). When MaxPreps has no result for ${leagueGame}, or its row is clearly wrong, we publish si.com\u2019s score and mark it; when both have a score and disagree, we publish MaxPreps\u2019 and show the disagreement rather than choosing quietly.` +
     (shootout?.shootout
-      ? ` A level si.com score between two ${shootoutGroupName(shootout)} teams is never used: a varsity game there${
+      ? ` A level si.com score between two ${shootoutGroupName(shootout)} teams is not used: a varsity game there${
           // The SDFHOA procedures do not cover invitational tournaments (SectionConfig.shootout.
           // coversTournaments false), where San Diego games have ended level; the EAL's sentence is unchanged.
           shootout.shootout.coversTournaments ? '' : ' outside a tournament'

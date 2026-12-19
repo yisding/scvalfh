@@ -655,7 +655,7 @@
     },
     {
       "field": "overall record",
-      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours never do.",
+      "knownCause": "MaxPreps orders the MCAL table by winning percentage; MCAL orders it by points, so MaxPreps’ places differ from ours. After Oct 22, MaxPreps also counts MCAL tournament games in its league records; ours do not.",
       "ours": "11-1-3",
       "slug": "university-sf",
       "theirs": "12-1-2",

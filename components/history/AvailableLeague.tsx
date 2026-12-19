@@ -66,8 +66,6 @@ export default function AvailableLeague({
   const pastDivisions = getHistoryPastDivisions(leagueId);
   // A division's label as the season named it: the archive's, since it can be one the league no longer has.
   const labelOf = (division: string) => divisions.find((d) => d.division === division)?.label ?? division;
-  // The source sentence's example: the league's first record, as the sheet prints it and as this page writes it.
-  const sampleRecord = divisions[0]?.standings.varsity[0]?.leagueRecord ?? '';
   // Teams that moved within the league, grouped by where they came from and where they play now: one clause per
   // pair, so a league that realigned (BVAL girls volleyball moved 14 schools) gets one sentence, not a paragraph a
   // school. A school now in another league keeps its own note (below).
@@ -156,9 +154,7 @@ export default function AvailableLeague({
                 {i < all.length - 1 ? ' · ' : ''}
               </span>
             ))}
-            . Read on {p.retrievedOn}. This page comes from those PDFs, not from the MaxPreps data the rest of the
-            site uses &mdash; MaxPreps only ever serves the current season. {league.shortName}&rsquo;s final PDF
-            lists league records only; its overall-record column was empty for this season.
+            . Read on {p.retrievedOn}. {league.shortName}&rsquo;s final PDF lists league records only.
           </p>
         ) : p.source === 'league-documents' ? (
           <p className="sx-note">
@@ -174,8 +170,7 @@ export default function AvailableLeague({
                 </ExternalLink>
               </>
             ) : null}
-            . Read on {p.retrievedOn}. These are {league.shortName}&rsquo;s own documents, not the MaxPreps data the
-            rest of the site uses &mdash; MaxPreps only ever serves the current season.{' '}
+            . Read on {p.retrievedOn}.{' '}
             {hasOverall
               ? 'Overall is the season record the standings print beside the league record.'
               : 'The standings print league records only.'}
@@ -185,10 +180,8 @@ export default function AvailableLeague({
           <p className="sx-note">
             Source: scval.com &mdash;{' '}
             <ExternalLink href={p.standingsPdf}>{season} final standings (PDF)</ExternalLink> and{' '}
-            <ExternalLink href={p.allLeaguePdf}>{season} all-league awards (PDF)</ExternalLink>. This page comes
-            from those PDFs, not from the MaxPreps data the rest of the site uses &mdash;
-            MaxPreps only ever serves the current season. {league.shortName}&rsquo;s final PDFs list league
-            records only; their overall-record column was empty for this season.
+            <ExternalLink href={p.allLeaguePdf}>{season} all-league awards (PDF)</ExternalLink>.{' '}
+            {league.shortName}&rsquo;s final PDFs list league records only.
           </p>
         ) : (
           <p className="sx-note">
@@ -206,15 +199,10 @@ export default function AvailableLeague({
                 </span>
               ) : null,
             )}
-            . Read on {p.retrievedOn}. These are {league.shortName}&rsquo;s own documents, not the MaxPreps data
-            the rest of the site uses &mdash; MaxPreps only ever serves the current season. Records are
-            the sheet&rsquo;s league and overall records, written without the spaces it puts around each
-            hyphen (its &ldquo;{sampleRecord.replace(/-/g, ' - ')}&rdquo; is {sampleRecord} here)
+            . Read on {p.retrievedOn}. Records are the sheet&rsquo;s league and overall records
             {/* A sport whose games never end level (basketball, volleyball) has no ties or goals to speak of. */}
-            {SPORT.scoring.allowsTies
-              ? '; a record it prints without a ties field stays W-L. It carries no points or goals'
-              : '. It carries no standings points or game scores'}
-            , so none are shown or computed.
+            {SPORT.scoring.allowsTies ? '; it carries no points or goals' : '; it carries no standings points or game scores'}
+            .
             {sharedPlaces ? ' Places are the sheet’s: schools it ranks level share a place, and the next place skips.' : ''}{' '}
             {p.jvNote}
           </p>

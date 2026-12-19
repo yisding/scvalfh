@@ -443,7 +443,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
     const { GameElsewhere } = await import('../../components/game/GameSources');
     const html = renderToStaticMarkup(createElement(GameElsewhere, { model: C.m.buildGameViewOf(shootoutWin.contestId)! }));
     expect(textOf(html)).toContain(
-      'A level si.com score between two San Diego Section teams is never used: a varsity game there outside a tournament is decided by a shootout, and si.com does not say who won it.',
+      'A level si.com score between two San Diego Section teams is not used: a varsity game there outside a tournament is decided by a shootout, and si.com does not say who won it.',
     );
     expect(textOf(html)).not.toContain('1 v 1s');
     // A Sunset pair has no shootout rule: no such sentence.
@@ -502,7 +502,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
     const model = C.m.buildGameViewOf(crossDivision.contestId)!;
     expect(model.countsAs).toEqual({
       label: 'Non-league game',
-      detail: 'Counts in the overall record only, never in a league table.',
+      detail: 'Counts in the overall record only, not in a league table.',
       classificationNote:
         'MaxPreps marks this as a league game; it is between two divisions of the City Conference, so it counts in neither table.',
     });

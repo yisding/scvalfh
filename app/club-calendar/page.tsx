@@ -71,10 +71,8 @@ export default function ClubCalendarPage() {
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">
-        Club tournaments, leagues and the national events Northern California club teams travel to, as each
-        organizer’s own page listed them on {view.checkedOn}. Club fixtures are posted by each event, usually in
-        the week before it: follow an event’s links for its schedule, and check its page before you go, because
-        dates and {words.places} change.
+        Club tournaments, leagues and the national events Northern California club teams travel to, as listed on
+        {view.checkedOn}. Check an event’s own page before you go: dates and {words.places} change.
       </p>
       <ul className="sx-linkrow">
         <li>
@@ -172,10 +170,8 @@ export default function ClubCalendarPage() {
         <SectionHeader id="how-made" kicker="How this list is made" />
         <div className="max-w-prose text-body text-ink-2">
           <p className="mt-0">
-            Every event here was read from {words.readFrom} on {view.checkedOn}; none is from social media. A club is
-            named on an event only when its own page lists the event. Club events move, fill up and are added through
-            the season, so this list is incomplete and is not updated with each change: the event’s own page is the
-            one to trust.
+            Every event here was read from {words.readFrom} on {view.checkedOn}. A club is named on an event only when
+            its own page lists the event. This list is not updated with each change, so trust the event’s own page.
           </p>
           <p className="mb-0">
             Know of an event that is missing, or a date that has changed?{' '}

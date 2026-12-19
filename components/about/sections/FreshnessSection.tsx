@@ -15,24 +15,17 @@ export function FreshnessSection({ freshness }: { freshness: AboutFreshness }) {
       <SectionHeader kicker="How often this updates" />
       <div className="sx-prose">
         <p>
-          Pages do not load live data. Instead, an automatic update re-reads MaxPreps (and, most
-          times, si.com, the league documents and the CCS calendar) and republishes the whole
-          site, roughly twice a day during the
-          season &mdash; once in the late evening (about 10 PM) and once in the early morning
-          (about 7 AM), Pacific time &mdash; between August and November. A game that finishes at
-          7 PM Thursday appears that night if its score is entered by about 10 PM, otherwise Friday
-          morning.
+          Pages do not load live data. An automatic update re-reads the sources and republishes the
+          site twice a day in season, at about 10 PM and 7 AM Pacific time.
         </p>
         <p>
-          <b className="font-semibold text-ink">Live scores are not collected.</b> A game MaxPreps
-          marks as in progress is shown as scheduled, with no score and no &ldquo;live&rdquo; label,
-          because a page published hours earlier cannot know whether the game is still being played.
+          <b className="font-semibold text-ink">Live scores are not collected.</b> A game in progress
+          is shown as scheduled, with no score.
         </p>
         <p>
-          The data on this page was last updated {formatStamp(getFetchedAt())}. If a page
-          anywhere on the site shows a &ldquo;last updated&rdquo; stamp more than 36 hours old, that
-          is this site telling you its own update may be failing &mdash; not a claim that nothing
-          happened in the leagues since then. Per-league detail is under{' '}
+          The data on this page was last updated {formatStamp(getFetchedAt())}. A &ldquo;last
+          updated&rdquo; stamp more than 36 hours old means this site&rsquo;s update may be failing.
+          Per-league detail is under{' '}
           <a href="#health">
             data health
           </a>

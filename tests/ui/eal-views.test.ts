@@ -260,7 +260,7 @@ describe('/about, the EAL parts', () => {
     }
     expect(text, 'app/about/page.tsx postseason note').toContain(ps.note);
     expect(text, 'app/about/page.tsx counts').toContain(
-      'A game counts when MaxPreps marks it a league game and both teams belong to the same league; MaxPreps’ tournament and postseason games never count. Games between two EAL teams on or after Fri Oct 30 are Super Regional games.',
+      'A game counts when MaxPreps marks it a league game and both teams belong to the same league; MaxPreps’ tournament and postseason games do not count. Games between two EAL teams on or after Fri Oct 30 are Super Regional games.',
     );
     expect(text).not.toMatch(BANNED);
   });

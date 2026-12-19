@@ -24,10 +24,9 @@ export function BackfillsSection({
       />
       <div className="sx-prose">
         <p>
-          MaxPreps is our primary source. We publish a score from High School on SI (si.com) only
-          when one of these holds, and only when si.com has the game as final with both teams
-          matched by si.com&rsquo;s own team ids (never by name), on the official date or a day
-          either side of it:
+          We publish a score from High School on SI (si.com) only when si.com has the game as final,
+          with both teams matched by si.com&rsquo;s own team ids (not by name), within a day of the
+          official date, and one of these holds:
         </p>
         <ul className="list-disc">
           <li>MaxPreps has no contest at all for a game on the league&rsquo;s official schedule;</li>
@@ -44,7 +43,7 @@ export function BackfillsSection({
           {shootoutSections.map((g) => (
             <span key={g.section.id}>
               A level si.com score between two {shootoutTeamsWho(g)}{' '}
-              teams is never used: a varsity game there
+              teams is not used: a varsity game there
               {/* The San Diego procedures do not cover invitational tournaments (coversTournaments false),
                   where level finals stand: seven San Diego pairs' tournament games are 0-0. */}
               {g.section.shootout!.coversTournaments ? '' : ' outside a tournament'} is decided on{' '}
@@ -53,8 +52,7 @@ export function BackfillsSection({
             </span>
           ))}
           Any other disagreement keeps MaxPreps&rsquo; score and is listed in the cross-check log.
-          A score taken from si.com counts in the standings like any other final score. si.com never decides
-          league membership, league records or the standings order.
+          A score taken from si.com counts in the standings like any other final score.
         </p>
       </div>
       <div className="mt-4">

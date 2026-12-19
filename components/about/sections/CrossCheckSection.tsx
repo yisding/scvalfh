@@ -21,7 +21,7 @@ export function CrossCheckSection({ crossCheck }: { crossCheck: AboutCrossCheck 
           RECORD_HEAD === 'W-L' ? 'winning percentage' : 'points'
         }, ${SCORE_UNITS} ${
           RECORD_HEAD === 'W-L' ? 'scored ' : ''
-        }and placement for every team, so checking our work is a direct comparison, not a reimplementation: for every team we compare our computed ${RECORD_HEAD}, ${SCORE_UNITS} and place against MaxPreps’ published numbers, field by field. Every disagreement is published here and flagged with † on the standings row — we always show our own computation and say so, rather than silently picking a side. Where a league’s MaxPreps table differs for a known reason, those rows are listed separately under the reason.`}
+        }and placement for every team. We compare our ${RECORD_HEAD}, ${SCORE_UNITS} and place with those, field by field. Every disagreement is listed here and flagged with † on the standings row, which shows our own computation. Differences with a known reason are listed under that reason.`}
       </p>
       {/* No group with no table (the LA independents): there is nothing of theirs to compare. */}
       {perLeague.filter((l) => !isIndependentLeague(l.summary.id)).map((l) => (

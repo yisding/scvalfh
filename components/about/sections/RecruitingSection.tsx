@@ -167,12 +167,12 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             </>
           )}{' '}
           {WORDS.clubKind ? `${WORDS.clubKind} ` : ''}Only players already on these rosters are
-          named, social media is never used, and recall is partial.
+          named, social media is not used, and recall is partial.
           {HAS_CLUB_LEAGUE
             ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name and jersey number, with a high school only for a player on these rosters, and with a player’s own public recruiting profile and the college she has committed to where her club’s public player list leads to them.'
             : null}
           {HAS_CLUB_RESULTS
-            ? ' One kind of page names more: a division page of the club results lists a team’s roster where an organizer, a club or a report published one, by name and shirt number alone, and only in divisions of high school age and older (U14 and up), never U12 or younger.'
+            ? ' One kind of page names more: a division page of the club results lists a team’s roster where an organizer, a club or a report published one, by name and shirt number alone, and only in divisions of U14 and up.'
             : null}
         </p>
         <p id="commits-coverage">
@@ -196,38 +196,33 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
         <section aria-labelledby="clubs-matched">
           <h3 id="clubs-matched">How players are matched to clubs</h3>
           <p>
-            Only players on the {clubs.trackedTeams} varsity rosters this site tracks are listed; rows
-            a school marks JV are left out. A club&rsquo;s own roster names many more players. They
-            are not named here: a club&rsquo;s page links its own roster where one is public.
+            Only players on the {clubs.trackedTeams} varsity rosters this site tracks are listed, not JV
+            players. A club&rsquo;s page links its own full roster where one is public.
             {HAS_CLUB_LEAGUE
-              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player, with her jersey number where the roster gives one, in jersey order, and a high school, with her grade and position where its roster gives them, only where a club listing matched by the rule below gives one; the club’s own page lists the public pages behind each such listing. A player with no school shown may still play for one. A player on one of these rosters also shows the recruiting profiles and the commitment her school’s roster shows. For any other player, her own public recruiting pages are looked for by the name the NCVA roster gives (SportsRecruits, Hudl, and a Prep Dig page she has claimed), and one is linked when it names her club or club team, or, naming no club, gives a graduating class her team’s age group admits and places her in the area this site covers, as the only page of her name found. A few clubs also publish a player list on SportsRecruits, which links a player’s profile the same way. Her row then names the high school those pages give, linking its page when this site covers it and otherwise giving its town, and the college a profile says she has committed to. A school shown this way rests on the player’s own pages alone: her school’s lists may not name her. Nothing else of a page is copied, and most players have no page found.'
+              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public rosters on TM2Sign, with a high school only where a club listing matched by the rule below gives one. For a player on no school roster here, her own public recruiting pages are linked when they name her club, or fit her team’s age group and this area; her row then names the high school and any commitment those pages give.'
               : null}
             {HAS_CLUB_RESULTS
-              ? ' The exception is the club results’ division pages, which list a team’s roster where an organizer, a club or a report published one, in divisions of high school age and older only: a name and a shirt number for each player, matched to no school.'
+              ? ' The exception is the club results’ division pages, which list a team’s published roster (name and shirt number only) in U14 and older divisions.'
               : null}
           </p>
           <p>
             A player is tied to a club only when a public page names the player and a {SPORT.noun}{' '}
             club, and also either names the player&rsquo;s high school, or gives a class year that
             matches the player&rsquo;s grade along with {WORDS.place}. A name alone
-            never counts, and a class year that disagrees with the roster rules a match out. A
+            is not enough, and a class year that disagrees with the roster rules a match out. A
             nickname {WORDS.nicknameExample}counts when the page otherwise meets that rule and a second
             page, or the player&rsquo;s own, backs the match.{' '}
             {WORDS.otherClubs}
           </p>
           <p>
             {WORDS.restOn && clubs.researched ? `${WORDS.restOn} ` : ''}Every tie links the pages it rests on, and each was checked
-            twice, in two separate passes, when it was added.
+            twice when it was added.
           </p>
           <p>
-            &ldquo;Current&rdquo; means a source from the {clubs.currentSeasons} club season: a page
-            dated in one of them, a club&rsquo;s current-players page, or a live recruiting profile
-            that lists the club. &ldquo;Earlier&rdquo; means an older date, an alumni list, or a club
-            the player&rsquo;s own page lists for earlier years. &ldquo;Listed by&rdquo; means a
-            source names the club without saying whether the player is still with it, such as a
-            profile not updated since an earlier season, or one a newer page contradicts. The date
-            shown is the date or season the sources give for that listing, and such a tie is never
-            shown as current.
+            &ldquo;Current&rdquo; means a source from the {clubs.currentSeasons} club season.
+            &ldquo;Earlier&rdquo; means an older date, an alumni list, or a club the player&rsquo;s own
+            page lists for earlier years. &ldquo;Listed by&rdquo; means a source names the club without
+            saying whether the player is still with it; such a tie is not shown as current.
           </p>
           <p>
             Recall is partial. A player with no public page that meets the rule is not listed,
@@ -252,29 +247,24 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             names the player&rsquo;s high school, or gives a class year that matches the
             player&rsquo;s grade along with {WORDS.place}. {SPORT.name} is this
             site&rsquo;s sport, but many players here also play another, and a commitment in any
-            sport counts: each row names the sport. A name alone never counts, and a class year that
+            sport counts: each row names the sport. A name alone is not enough, and a class year that
             disagrees with the roster rules a match out. {WORDS.nickname} counts when the page otherwise meets that rule and a second page, or the
             player&rsquo;s own, backs the match. A college a player is only interested in,
             has an offer from or has visited is not a commitment, and neither is a place on a
             college&rsquo;s club team.
           </p>
           <p>
-            Commitments are often announced only on social media. A social-media post is used only
-            when an official account posted it: a college&rsquo;s athletics or team account, the
-            player&rsquo;s high school&rsquo;s, or a club&rsquo;s. A player&rsquo;s own post, or any
-            other person&rsquo;s, is never used, so a commitment announced only there is not
-            listed. The other pages used are players&rsquo; own recruiting profiles (SportsRecruits,
-            NCSA and the like), commitment lists, club and school sites, and local news. Each commitment links the pages it rests
-            on, and each was checked twice when it was found: once by re-opening every source, then
-            by a separate pass that tried to break it.
+            A social-media post is used only when an official college, high school or club account
+            posted it, so a commitment announced only on a player&rsquo;s own account is not listed.
+            The other pages used are players&rsquo; own recruiting profiles, commitment lists, club and
+            school sites, and local news. Each commitment links the pages it rests on, and each was
+            checked twice when it was found.
             {commits.researched ? ` Every source was last re-opened on ${commits.capturedOn}.` : ''}
           </p>
           <p>
-            &ldquo;Committed&rdquo; means a page says the player has committed, and no page we used
-            says the player has signed. &ldquo;Signed&rdquo; appears only where a page says so. The
-            date shown is the earliest date a source gives for the commitment, which may be the
-            date of the page rather than the day the player decided. A commitment can change after
-            that date; this list is not updated automatically.
+            &ldquo;Signed&rdquo; appears only where a page says so. The date shown is the earliest a
+            source gives, which may be the page&rsquo;s date rather than the day the player decided.
+            This list is not updated automatically.
           </p>
           <p>
             Recall is partial. A player with no public page that meets the rule is not listed, so a
@@ -336,10 +326,8 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
               : ' No commitment has been gathered for this site yet.'}
           </p>
           <p>
-            None of this is part of the twice-daily update: it is research done by hand, and social
-            media is never used, apart from commitment posts by official college, school and club
-            accounts. Recall is partial, so a player who is not listed here may still have
-            a profile, play for a club or have committed.
+            This is research done by hand, not part of the twice-daily update. Recall is partial, so a
+            player not listed here may still have a profile, play for a club or have committed.
             {WORDS.unsearched && recruiting.researched.profiles ? ` ${WORDS.unsearched}` : ''}
           </p>
         </section>

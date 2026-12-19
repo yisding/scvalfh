@@ -37,27 +37,18 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           games on MaxPreps may not field a JV team, or may not have entered its schedule.
         </p>
         <p>
-          JV games are kept apart from varsity: no varsity standings table, record, leader board,
-          rating or postseason picture on this site reads them. They have tables of their own, on
-          the{' '}
+          JV games are kept apart from varsity: no varsity table, record, leader board, rating or
+          postseason picture reads them. They have their own tables on the{' '}
           <Link href="/jv" prefetch={false}>
             JV page
           </Link>
-          , which also lists each league&rsquo;s latest JV results, its next JV games and every school&rsquo;s
-          JV team, and links each league&rsquo;s whole JV season by date. Every JV game has a page of its own,
-          linked from each list it is in: the score, each JV team&rsquo;s record over the games listed here, what
-          the game counts for, the two JV teams&rsquo; meetings and the varsity game played beside it, whose own
-          page links back. A JV score on MaxPreps that is exactly the score of the same day&rsquo;s varsity game
-          between the two schools is not taken on MaxPreps&rsquo; word, since some coaches enter the varsity result
-          on the JV row: si.com&rsquo;s or the school&rsquo;s own score is shown where either has the game, and
-          otherwise the game reads &ldquo;score not reported&rdquo;, with a note saying what MaxPreps had
-          {getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}. MaxPreps&rsquo; JV league flags are unreliable and no
-          league publishes a JV schedule or JV standings during the season, but every league plays its
-          JV games alongside its varsity fixtures, so a JV game counts for a JV table when its varsity
-          counterpart (the same two schools within three days) counts for that division&rsquo;s varsity
-          table, or when it matches a fixture on the league&rsquo;s official schedule that no varsity
-          contest matched. A JV game between two schools of one division with no varsity counterpart
-          is not counted and is named under its table (today{' '}
+          , and every JV game has its own page. A JV score on MaxPreps that matches the same day&rsquo;s
+          varsity score exactly is not trusted (some coaches enter the varsity result on the JV row):
+          si.com&rsquo;s or the school&rsquo;s score is shown instead, or &ldquo;score not reported&rdquo;
+          {getJvCopiedScores().size > 0 ? ` (${plural(getJvCopiedScores().size, 'game', 'games')} today)` : ''}. A JV game
+          counts for a JV table when its varsity counterpart (the same two schools within three days)
+          counts, or when it matches a fixture on the league&rsquo;s official schedule. One with no
+          varsity counterpart is not counted and is named under its table (today{' '}
           {plural(uncounted, 'game', 'games')}).
         </p>
         {official.slots > 0 ? (

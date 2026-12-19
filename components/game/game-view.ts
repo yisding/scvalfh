@@ -961,7 +961,7 @@ function countsAsFor(game: Game): CountsAs {
   }
   return {
     label: 'Non-league game',
-    detail: 'Counts in the overall record only, never in a league table.',
+    detail: 'Counts in the overall record only, not in a league table.',
     classificationNote: game.provenance.classificationNote ?? null,
   };
 }

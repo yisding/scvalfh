@@ -64,7 +64,7 @@ export const INDEPENDENTS: LeagueConfig = {
       leaguePlay: { first: '2026-09-08', last: '2026-10-31' },
       official: {
         mode: 'none',
-        note: 'No league gathers these five schools. Glendora, Harvard-Westlake and Thousand Oaks are the only field hockey teams in their all-sports leagues on MaxPreps (the Palomares League, League B and the Marmonte League). MaxPreps and si.com list Bonita and Chaminade in the Sunset, but MaxPreps marks none of their games against the five Orange County Sunset teams as a league game, and each plays every other independent home and away, so this site lists them here. The table counts every game between two of the five, whether or not MaxPreps marks it as a league game (it marks only Bonita’s two games with Chaminade), and orders them by this site’s 3-1-0 points.',
+        note: 'No league gathers these five schools. Glendora, Harvard-Westlake and Thousand Oaks are alone in their all-sports leagues; MaxPreps lists Bonita and Chaminade in the Sunset but counts none of their games with Sunset teams as league games. The table counts every game between two of the five, ordered by 3-1-0 points.',
       },
       maxprepsTeamCount: 0,
       maxprepsMissing: ['bonita', 'chaminade', 'glendora', 'harvard-westlake', 'thousand-oaks'],
