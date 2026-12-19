@@ -1,19 +1,19 @@
 {
   "cifssCrossCheck": {
-    "agreements": 89,
+    "agreements": 90,
     "cifssOnlyScored": 0,
-    "compared": 91,
+    "compared": 92,
     "conflicts": 2,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "64484a10af98e0870b1e94126a23324ebf0e6c07926439ca975ef0409c9768f2",
+  "contentHash": "508a9d8218a083f35e8384bad587a1ede5dfb79ddbfe441781ff39fe2a4faa9d",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 84,
-        "games": 191,
+        "finals": 85,
+        "games": 192,
         "leagueGames": 87,
         "teams": 17
       },
@@ -33,14 +33,14 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 96,
+        "finals": 97,
         "games": 247,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 1,
-        "finals": 141,
+        "finals": 142,
         "games": 341,
         "leagueGames": 155,
         "teams": 31
@@ -48,13 +48,13 @@
       "psal": {
         "backfilled": 0,
         "finals": 112,
-        "games": 291,
+        "games": 290,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 1,
-        "finals": 48,
+        "finals": 49,
         "games": 99,
         "leagueGames": 29,
         "teams": 6
@@ -75,27 +75,27 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 45,
+        "finals": 46,
         "games": 121,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 600,
+    "finals": 603,
     "games": 1721,
     "leagueGames": 840,
     "mismatches": 14,
-    "pending": 23,
+    "pending": 20,
     "teams": 158
   },
   "crossCheck": {
     "agreements": 71,
     "backfilled": 1,
     "compared": 188,
-    "conflicts": 4,
+    "conflicts": 5,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-19T11:51:23.718Z",
+  "fetchedAt": "2026-12-19T19:04:35.961Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1148,7 +1148,7 @@
     },
     {
       "label": "kipp-sf schedule",
-      "rowCount": 13,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -1263,12 +1263,12 @@
     },
     {
       "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-19",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
       "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-19",
-      "rowCount": 0,
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1373,7 +1373,7 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-19",
-      "rowCount": 7,
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1383,12 +1383,12 @@
     },
     {
       "label": "sblive 2327-wcal scoreboard 2026-12-19",
-      "rowCount": 3,
+      "rowCount": 2,
       "status": "ok"
     },
     {
       "label": "sblive 30792-psal-bay scoreboard 2026-12-19",
-      "rowCount": 2,
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1523,7 +1523,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 469,
+      "rowCount": 470,
       "status": "ok"
     },
     {
@@ -1533,7 +1533,7 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 316,
+      "rowCount": 318,
       "status": "ok"
     },
     {
@@ -1558,7 +1558,7 @@
     }
   ],
   "today": "2026-12-19",
-  "warnings": 30,
+  "warnings": 31,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
