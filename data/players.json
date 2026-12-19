@@ -39,12 +39,12 @@
     "clubOnly": 5328,
     "multiSeason": 1850,
     "multiSport": 199,
-    "nameOnly": 1134,
-    "observations": 34954,
-    "players": 17479,
-    "review": 123,
+    "nameOnly": 1174,
+    "observations": 35010,
+    "players": 17519,
+    "review": 126,
     "stintConflicts": 235,
-    "stints": 20602,
+    "stints": 20642,
     "withCareer": 11017
   },
   "notes": [
@@ -37149,6 +37149,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0928d5aae2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ashleyparedesleigh",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Ashley Paredes Leigh",
+      "nameParts": {
+        "first": "Ashley",
+        "last": "Leigh",
+        "middle": "Paredes",
+        "nickname": null
+      },
+      "names": [
+        "Ashley Paredes Leigh"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "level": "jv",
+          "name": "Ashley Paredes Leigh",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "22",
+              "name": "Ashley Paredes Leigh",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -49079,6 +49128,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0c24cea31c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elenidaskarolis",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Eleni Daskarolis",
+      "nameParts": {
+        "first": "Eleni",
+        "last": "Daskarolis",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Eleni Daskarolis"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "level": "jv",
+          "name": "Eleni Daskarolis",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "14",
+              "name": "Eleni Daskarolis",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -60150,6 +60248,62 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0e98b434c4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ailanimaldonado",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Ailani Maldonado",
+      "nameParts": {
+        "first": "Ailani",
+        "last": "Maldonado",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ailani Maldonado"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Ailani Maldonado",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "10",
+              "lastName": "Maldonado",
+              "name": "Ailani Maldonado",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29101037"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -73740,6 +73894,55 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "saratoga"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p11fe7281ce",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "marikajongejan",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Marika Jongejan",
+      "nameParts": {
+        "first": "Marika",
+        "last": "Jongejan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Marika Jongejan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "level": "jv",
+          "name": "Marika Jongejan",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "8",
+              "name": "Marika Jongejan",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -96779,6 +96982,62 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p17a0f01e84",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hannahorton",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Hannah Orton",
+      "nameParts": {
+        "first": "Hannah",
+        "last": "Orton",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hannah Orton"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "1 (11)",
+          "level": "varsity",
+          "name": "Hannah Orton",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "1 (11)",
+              "lastName": "Orton",
+              "name": "Hannah Orton",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27961293"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -107569,6 +107828,68 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1a05887780",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "abigailma",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Abigail Ma",
+      "nameParts": {
+        "first": "Abigail",
+        "last": "Ma",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Abigail Ma"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "16",
+          "level": "varsity",
+          "name": "Abigail Ma",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "16",
+              "lastName": "Ma",
+              "name": "Abigail Ma",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25053303"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/abigail_ma3"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -110621,6 +110942,56 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "stevenson"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1a9f16765f",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "amayacaballero",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Amaya Caballero",
+      "nameParts": {
+        "first": "Amaya",
+        "last": "Caballero",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Amaya Caballero"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "Amaya Caballero",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "7",
+              "lastName": "Caballero",
+              "name": "Amaya Caballero",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -120652,6 +121023,55 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p1d05155b10",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "katherineroberts",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Katherine Roberts",
+      "nameParts": {
+        "first": "Katherine",
+        "last": "Roberts",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Katherine Roberts"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "23",
+          "level": "jv",
+          "name": "Katherine Roberts",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "23",
+              "name": "Katherine Roberts",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p1d076cb35e",
       "identifiers": [
         {
@@ -124667,6 +125087,67 @@
           "season": "25-26",
           "sport": "field-hockey",
           "team": "palo-alto"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1df139df14",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "hadleyryan",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Hadley Ryan",
+      "nameParts": {
+        "first": "Hadley",
+        "last": "Ryan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Hadley Ryan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "Hadley Ryan",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "9",
+              "lastName": "Ryan",
+              "name": "Hadley Ryan",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25053302"
+            },
+            {
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/hadley_ryan"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -139252,6 +139733,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2164bfa3e1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "lilarowell",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Lila Rowell",
+      "nameParts": {
+        "first": "Lila",
+        "last": "Rowell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Lila Rowell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "level": "jv",
+          "name": "Lila Rowell",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "15",
+              "name": "Lila Rowell",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -141320,6 +141850,68 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "vision-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p21eb64a92c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "leahmcdowell",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Leah McDowell",
+      "nameParts": {
+        "first": "Leah",
+        "last": "McDowell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Leah McDowell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Leah McDowell",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "4",
+              "lastName": "McDowell",
+              "name": "Leah McDowell",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25053299"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/leah_mcdowell"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -164437,6 +165029,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "danville-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p271862e9eb",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "chelseabrenisjuarez",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Chelsea Brenis Juarez",
+      "nameParts": {
+        "first": "Chelsea",
+        "last": "Juarez",
+        "middle": "Brenis",
+        "nickname": null
+      },
+      "names": [
+        "Chelsea Brenis Juarez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "jv",
+          "name": "Chelsea Brenis Juarez",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "2",
+              "name": "Chelsea Brenis Juarez",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -216709,6 +217350,80 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p338436caa2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "madeleinebriant",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Madeleine Briant",
+      "nameParts": {
+        "first": "Madeleine",
+        "last": "Briant",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Madeleine Briant"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "14",
+          "level": "varsity",
+          "name": "Madeleine Briant",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "14",
+              "lastName": "Briant",
+              "name": "Madeleine Briant",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29101038"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/madeleine_briant2"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/madeleine_briant"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/madeleine_briant3"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -239685,6 +240400,68 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3937069c1c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "siennasommerfeld",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Sienna Sommerfeld",
+      "nameParts": {
+        "first": "Sienna",
+        "last": "Sommerfeld",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sienna Sommerfeld"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Sienna Sommerfeld",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "2",
+              "lastName": "Sommerfeld",
+              "name": "Sienna Sommerfeld",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29101036"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/redwood-city/sequoia-high-school4/sienna-sommerfeld"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -245583,6 +246360,55 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "tamalpais"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3a92553e09",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emilycowan",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Emily Cowan",
+      "nameParts": {
+        "first": "Emily",
+        "last": "Cowan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emily Cowan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "level": "jv",
+          "name": "Emily Cowan",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "11",
+              "name": "Emily Cowan",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -252200,6 +253026,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3bfd752cc5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mariancajascastro",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Marian Cajas Castro",
+      "nameParts": {
+        "first": "Marian",
+        "last": "Castro",
+        "middle": "Cajas",
+        "nickname": null
+      },
+      "names": [
+        "Marian Cajas Castro"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "level": "jv",
+          "name": "Marian Cajas Castro",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "10",
+              "name": "Marian Cajas Castro",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -253795,6 +254670,56 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3c4ace5552",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "averymcnally",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Avery McNally",
+      "nameParts": {
+        "first": "Avery",
+        "last": "McNally",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Avery McNally"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "Avery McNally",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "13",
+              "lastName": "McNally",
+              "name": "Avery McNally",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -267996,6 +268921,55 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "balboa-sf"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3fda3d6a94",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kierstenmachemer",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Kiersten Machemer",
+      "nameParts": {
+        "first": "Kiersten",
+        "last": "Machemer",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kiersten Machemer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "level": "jv",
+          "name": "Kiersten Machemer",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "20",
+              "name": "Kiersten Machemer",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -294221,6 +295195,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p45bd831408",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emmachang",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Emma Chang",
+      "nameParts": {
+        "first": "Emma",
+        "last": "Chang",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emma Chang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "level": "jv",
+          "name": "Emma Chang",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "9",
+              "name": "Emma Chang",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -300762,6 +301785,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p47423560e8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aaliyahgonzalez",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Aaliyah Gonzalez",
+      "nameParts": {
+        "first": "Aaliyah",
+        "last": "Gonzalez",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Aaliyah Gonzalez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "level": "jv",
+          "name": "Aaliyah Gonzalez",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "17",
+              "name": "Aaliyah Gonzalez",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -305646,6 +306718,55 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "vista"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4878c7bca4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "elyseblucher",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Elyse Blucher",
+      "nameParts": {
+        "first": "Elyse",
+        "last": "Blucher",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Elyse Blucher"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "level": "jv",
+          "name": "Elyse Blucher",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "5",
+              "name": "Elyse Blucher",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -472316,6 +473437,56 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p711484123c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "ainsleygedikian",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Ainsley Gedikian",
+      "nameParts": {
+        "first": "Ainsley",
+        "last": "Gedikian",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ainsley Gedikian"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "Ainsley Gedikian",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "22",
+              "lastName": "Gedikian",
+              "name": "Ainsley Gedikian",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p7117b63506",
       "identifiers": [
         {
@@ -504337,6 +505508,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p78b69d0109",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "adawerner",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Ada Werner",
+      "nameParts": {
+        "first": "Ada",
+        "last": "Werner",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Ada Werner"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "Ada Werner",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "17",
+              "lastName": "Werner",
+              "name": "Ada Werner",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -510436,6 +511657,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "st-francis-watsonville"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7a808234d6",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "veneziagoodall",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Venezia Goodall",
+      "nameParts": {
+        "first": "Venezia",
+        "last": "Goodall",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Venezia Goodall"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "level": "jv",
+          "name": "Venezia Goodall",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "7",
+              "name": "Venezia Goodall",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -525331,6 +526601,56 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "hillsdale"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7e1af9707a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emelinestromberg",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Emeline Stromberg",
+      "nameParts": {
+        "first": "Emeline",
+        "last": "Stromberg",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Emeline Stromberg"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Emeline Stromberg",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "24",
+              "lastName": "Stromberg",
+              "name": "Emeline Stromberg",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -650889,6 +652209,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9ccf832837",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "dulcecastillosevilla",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Dulce Castillo Sevilla",
+      "nameParts": {
+        "first": "Dulce",
+        "last": "Sevilla",
+        "middle": "Castillo",
+        "nickname": null
+      },
+      "names": [
+        "Dulce Castillo Sevilla"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "26",
+          "level": "jv",
+          "name": "Dulce Castillo Sevilla",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "26",
+              "name": "Dulce Castillo Sevilla",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -676091,6 +677460,55 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pa32a015da2",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "rachelwedel",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Rachel Wedel",
+      "nameParts": {
+        "first": "Rachel",
+        "last": "Wedel",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Rachel Wedel"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "level": "jv",
+          "name": "Rachel Wedel",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "24",
+              "name": "Rachel Wedel",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pa32de41e56",
       "identifiers": [
         {
@@ -693193,6 +694611,56 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "palo-alto"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa76808e8ca",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "gracepopler",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Grace Popler",
+      "nameParts": {
+        "first": "Grace",
+        "last": "Popler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Grace Popler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "Grace Popler",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "8",
+              "lastName": "Popler",
+              "name": "Grace Popler",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -755950,6 +757418,62 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb765fc97ce",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaylahalada",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Kayla Halada",
+      "nameParts": {
+        "first": "Kayla",
+        "last": "Halada",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kayla Halada"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Kayla Halada",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "5",
+              "lastName": "Halada",
+              "name": "Kayla Halada",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27194806"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -817482,6 +819006,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc6c80a77c3",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "athenayarter",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Athena Yarter",
+      "nameParts": {
+        "first": "Athena",
+        "last": "Yarter",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Athena Yarter"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "level": "jv",
+          "name": "Athena Yarter",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "13",
+              "name": "Athena Yarter",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -820500,6 +822073,56 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pc791be4786",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "giulianagotelli",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Giuliana Gotelli",
+      "nameParts": {
+        "first": "Giuliana",
+        "last": "Gotelli",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Giuliana Gotelli"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Giuliana Gotelli",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "15",
+              "lastName": "Gotelli",
+              "name": "Giuliana Gotelli",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pc797c03763",
       "identifiers": [
         {
@@ -821289,6 +822912,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc7d1b3583d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "presleymineta",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Presley Mineta",
+      "nameParts": {
+        "first": "Presley",
+        "last": "Mineta",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Presley Mineta"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "level": "jv",
+          "name": "Presley Mineta",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "6",
+              "name": "Presley Mineta",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -821550,6 +823222,55 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "high-tide-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc7e2473a71",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "audreyriddell",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Audrey Riddell",
+      "nameParts": {
+        "first": "Audrey",
+        "last": "Riddell",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Audrey Riddell"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "level": "jv",
+          "name": "Audrey Riddell",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "18",
+              "name": "Audrey Riddell",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -903029,6 +904750,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdc1eff904e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "siennarutherford",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Sienna Rutherford",
+      "nameParts": {
+        "first": "Sienna",
+        "last": "Rutherford",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Sienna Rutherford"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "Sienna Rutherford",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "6",
+              "lastName": "Rutherford",
+              "name": "Sienna Rutherford",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -908582,6 +910353,56 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "rage-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pdda1cbcbb8",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "charlottesiegler",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Charlotte Siegler",
+      "nameParts": {
+        "first": "Charlotte",
+        "last": "Siegler",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Charlotte Siegler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "0/21",
+          "level": "varsity",
+          "name": "Charlotte Siegler",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "0/21",
+              "lastName": "Siegler",
+              "name": "Charlotte Siegler",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -940295,6 +942116,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe5fc1aaec1",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "heileyvalenciafigueroa",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Heiley Valencia Figueroa",
+      "nameParts": {
+        "first": "Heiley",
+        "last": "Figueroa",
+        "middle": "Valencia",
+        "nickname": null
+      },
+      "names": [
+        "Heiley Valencia Figueroa"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "level": "jv",
+          "name": "Heiley Valencia Figueroa",
+          "observations": [
+            {
+              "grade": 9,
+              "jersey": "19",
+              "name": "Heiley Valencia Figueroa",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -965576,6 +967446,55 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "mountain-view"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pebde7aa388",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kaitlinloo",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Kaitlin Loo",
+      "nameParts": {
+        "first": "Kaitlin",
+        "last": "Loo",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kaitlin Loo"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "level": "jv",
+          "name": "Kaitlin Loo",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "0",
+              "name": "Kaitlin Loo",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -1015529,6 +1017448,55 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf86fd566ab",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "terisullivan",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Teri Sullivan",
+      "nameParts": {
+        "first": "Teri",
+        "last": "Sullivan",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Teri Sullivan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "level": "jv",
+          "name": "Teri Sullivan",
+          "observations": [
+            {
+              "grade": 10,
+              "jersey": "3",
+              "name": "Teri Sullivan",
+              "src": "school-jv-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1032364,6 +1034332,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfc73830daa",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "priyaansnes",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Priya Ansnes",
+      "nameParts": {
+        "first": "Priya",
+        "last": "Ansnes",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Priya Ansnes"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Priya Ansnes",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "12",
+              "lastName": "Ansnes",
+              "name": "Priya Ansnes",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1034256,6 +1036274,62 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "westview"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfcee02b7d0",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "giannajarolimek",
+          "sport": "soccer",
+          "team": "sequoia"
+        }
+      ],
+      "name": "Gianna Jarolimek",
+      "nameParts": {
+        "first": "Gianna",
+        "last": "Jarolimek",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Gianna Jarolimek"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "18",
+          "level": "varsity",
+          "name": "Gianna Jarolimek",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "18",
+              "lastName": "Jarolimek",
+              "name": "Gianna Jarolimek",
+              "src": "school-roster",
+              "url": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=513193549"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21883658"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "sequoia"
         }
       ]
     },
@@ -1046611,6 +1048685,55 @@
       ],
       "sport": "field-hockey",
       "team": "saint-francis"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Audrey Riddell"
+      ],
+      "note": "Audrey Riddell (volleyball) and Audrey Riddell (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p59b57bce9e",
+        "pc7e2473a71"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "volleyball",
+      "team": "sequoia"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Grace Popler"
+      ],
+      "note": "Grace Popler (volleyball) and Grace Popler (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p5ffda14836",
+        "pa76808e8ca"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "volleyball",
+      "team": "sequoia"
+    },
+    {
+      "kind": "same-name-other-sport",
+      "names": [
+        "Marika Jongejan"
+      ],
+      "note": "Marika Jongejan (volleyball) and Marika Jongejan (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
+      "players": [
+        "p59e519297b",
+        "p11fe7281ce"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "volleyball",
+      "team": "sequoia"
     },
     {
       "kind": "same-name-two-careers",

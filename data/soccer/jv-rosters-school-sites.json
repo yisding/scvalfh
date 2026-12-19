@@ -7,7 +7,8 @@
     "Grades come from the page’s grade or class word, or from a graduating year (the class of 2030 are 2026-27’s freshmen). A captain is marked only where the page marks one.",
     "Not refreshed by any scheduled job. Re-read by hand; checkedOn says when each list was read.",
     "Mitty’s list (2026-12-15) is from the owner’s screenshots of the school’s athletics app, so it has no address: mitty.com publishes no roster page, and MaxPreps’ Mitty JV girls soccer page lists nobody. Transcribed as the app prints it (number and grade; the app gives no positions). The app also lists a team manager on each (Juliana Alarcon, “Manager - FR”, on the JV; Coralie Snapp, “Manager - SR”, on the freshman team), left out: a manager is not a player.",
-    "Cupertino’s list (2026-12-19) is the JV list on the school’s girls soccer page (chs.fuhsd.org), given by the owner as the page prints it: name and year (grade), no numbers or positions; the page answers automated reads with a Cloudflare check. Two grades disagreed with other sources. Miraya Vardhan is printed in grade 9, but SCVAL’s 2025-26 El Camino JV all-league list names her a freshman (data/soccer/official/scval-all-league-2025-26.json); corrected by hand to grade 10 at the owner’s call. Brianna Sulocha is listed in grade 11, kept as printed. The school’s field hockey page printed grade 9 for her (read 2026-11-06); the owner judged grade 11 right, and the field hockey list is corrected to match (data/field-hockey/jv-rosters-school-sites.json)."
+    "Cupertino’s list (2026-12-19) is the JV list on the school’s girls soccer page (chs.fuhsd.org), given by the owner as the page prints it: name and year (grade), no numbers or positions; the page answers automated reads with a Cloudflare check. Two grades disagreed with other sources. Miraya Vardhan is printed in grade 9, but SCVAL’s 2025-26 El Camino JV all-league list names her a freshman (data/soccer/official/scval-all-league-2025-26.json); corrected by hand to grade 10 at the owner’s call. Brianna Sulocha is listed in grade 11, kept as printed. The school’s field hockey page printed grade 9 for her (read 2026-11-06); the owner judged grade 11 right, and the field hockey list is corrected to match (data/field-hockey/jv-rosters-school-sites.json).",
+    "Sequoia’s list (2026-12-19) is the JV Roster tab of the head coach’s Google Sheet, which the school’s girls soccer page links (owner’s word; sequoiahs.org answers automated reads with a Cloudflare check). Transcribed as the sheet prints it: number, last and first name, and grade (a column headed “Grad Year” that holds 9 and 10); no positions. Read twice through Google’s Sheets API."
   ],
   "teams": [
     {
@@ -293,6 +294,184 @@
       "season": "2026-27",
       "seasonEvidence": "The page names no season; all 10 of its JV players are on MaxPreps’ 2026-27 Cupertino JV roster (28 players, none with a grade), read 2026-12-16.",
       "slug": "cupertino"
+    },
+    {
+      "checkedOn": "2026-12-19",
+      "pageUrl": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009",
+      "players": [
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "0",
+          "name": "Kaitlin Loo",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "name": "Chelsea Brenis Juarez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "name": "Teri Sullivan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "name": "Elyse Blucher",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "6",
+          "name": "Presley Mineta",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "7",
+          "name": "Venezia Goodall",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "8",
+          "name": "Marika Jongejan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "9",
+          "name": "Emma Chang",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "10",
+          "name": "Marian Cajas Castro",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "name": "Emily Cowan",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "13",
+          "name": "Athena Yarter",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "14",
+          "name": "Eleni Daskarolis",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "name": "Lila Rowell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "17",
+          "name": "Aaliyah Gonzalez",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 10,
+          "height": null,
+          "jersey": "18",
+          "name": "Audrey Riddell",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "19",
+          "name": "Heiley Valencia Figueroa",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "20",
+          "name": "Kiersten Machemer",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "22",
+          "name": "Ashley Paredes Leigh",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "23",
+          "name": "Katherine Roberts",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "name": "Rachel Wedel",
+          "position": null
+        },
+        {
+          "captain": false,
+          "grade": 9,
+          "height": null,
+          "jersey": "26",
+          "name": "Dulce Castillo Sevilla",
+          "position": null
+        }
+      ],
+      "readUrl": "https://docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU/edit#gid=384103009",
+      "season": "2026-27",
+      "seasonEvidence": "The sheet is titled “Girls Soccer Schedule 2026-27” and the JV tab is headed for the 12/17/2026 game at Las Lomas.",
+      "slug": "sequoia"
     }
   ]
 }

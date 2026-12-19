@@ -24683,6 +24683,382 @@
         }
       ],
       "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2010/11 (class year 2029, First Team Player) lists 'Faith Vrionis'. Its class year agrees with her grade (2029; the San Mateo Daily Journal of 2026-12-03 has her a sophomore). No other tracked school has the name on its varsity or JV rows. Her Hudl profile (the owner's lead, 2026-12-19; read twice that day) is on the same club team, De Anza Force's Force (CA) ECNL G2010/11, and lists its G2011/12 team before it; it names no school and gives no class year. No page names the school: medium. Status current: the season's roster lists her. Read from the kept copy (data/soccer/club-rosters.json, read 2026-12-12), 2026-12-19."
+    },
+    {
+      "playerId": "p3937069c1c",
+      "name": "Sienna Sommerfeld",
+      "club": "jsc-soccer-club",
+      "clubTeam": "JSC N1 G2008/09 Black (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/redwood-city/sequoia-high-school4/sienna-sommerfeld",
+          "kind": "ncsa",
+          "quote": "I play for JSC soccer club, at the 07 NPL level",
+          "statedSchool": "Sequoia High School - Redwood City",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://rankings.gotsport.com/teams/514211/roster",
+          "kind": "league-roster",
+          "quote": "JSC N1 G2008/09 Black (CA) | Sommerfeld | Sienna | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The player's NCSA recruiting page (same sport as this build) names the school and the club in its personal statement (\"I play for JSC soccer club, at the 07 NPL level\"); the page gives no date. Read twice, 2026-12-19. The club's roster on GotSport Rankings (NorCal N1 League 2026-27 on GotSport Rankings: JSC N1 G2008/09 Black (CA) (born 2008/2009; the page gives no class year or date)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2027 is one those birth years admit. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. The roster alone would be a medium tie. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data GotSport's roster page loads, its members API). Raised to high on 2026-12-19: a page that names the school and the club."
+    },
+    {
+      "playerId": "p21eb64a92c",
+      "name": "Leah McDowell",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/leah_mcdowell",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL, De Anza Force SC-Girls",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2008/09 | McDowell, Leah | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile (it names Sequoia High School and class of 2028, which agrees with the roster) lists the club in its CLUB/TEAMS block, a roster the club itself keeps on SportsRecruits. Read from the profile JSON twice, 2026-12-19; the page gives no season or date. League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09) lists a player of this name with class year 2028, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. The roster alone would be a medium tie. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com). Raised to high on 2026-12-19: a page that names the school and the club."
+    },
+    {
+      "playerId": "pb765fc97ce",
+      "name": "Kayla Halada",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.hudl.com/profile/27194806",
+          "kind": "hudl",
+          "quote": "Force (CA) ECNL G2010/11 / De Anza Force / Soccer / 2025",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/kayla-halada/pid-178028",
+          "kind": "other",
+          "quote": "Forward - Class of 2029 ... Club: De Anza Force SC Team Name: De Anza Force SC (ECNL) ... High School: Sequoia High School",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/136979/40778",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL RL G2008/09 | Halada, Kayla | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/62271/40578",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2010/11 | Halada, Kayla | Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "The player's Hudl profile (on the school's own soccer team, so it names the school and the sport) lists Force (CA) ECNL G2010/11, De Anza Force, 2025; her TopDrawerSoccer player page names the club, its ECNL team and Sequoia High School, class of 2029. Each read twice, 2026-12-19. League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09; ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2010/11) lists a player of this name with class year 2029, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. The roster alone would be a medium tie. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com). Raised to high on 2026-12-19: a page that names the school and the club."
+    },
+    {
+      "playerId": "pdc1eff904e",
+      "name": "Sienna Rutherford",
+      "club": "bay-area-surf",
+      "clubTeam": "Bay Area Surf ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/74987/40578",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf ECNL G2010/11 | Rutherford, Sienna | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/69036/40579",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf ECNL G2009/10 | Rutherford, Sienna | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2010/11, Bay Area Surf ECNL G2009/10) lists a player of this name with class year 2029, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Jose, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "p1df139df14",
+      "name": "Hadley Ryan",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "Burlingame SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/hadley_ryan",
+          "kind": "sportsrecruits",
+          "quote": "(G08/07) Burlingame SC ECNL RL G08/07, Burlingame SC Girls",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108490/41213",
+          "kind": "league-roster",
+          "quote": "Burlingame SC ECNL RL G2008/09 | Ryan, Hadley | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her SportsRecruits soccer page (no school, no class year) lists the club's ECNL RL team for her birth years. Read from the profile JSON twice, 2026-12-19. League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Burlingame SC ECNL RL G2008/09) lists a player of this name with class year 2027, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Burlingame, on the Peninsula). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "p0e98b434c4",
+      "name": "Ailani Maldonado",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/24895/40777",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL RL G2009/10 | Maldonado, Ailani | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2009/10) lists a player of this name with class year 2028, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Los Altos, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "pfc73830daa",
+      "name": "Priya Ansnes",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "Palo Alto SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133528/41213",
+          "kind": "league-roster",
+          "quote": "Palo Alto SC ECNL RL G2008/09 | Ansnes, Priya | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Palo Alto SC ECNL RL G2008/09) lists a player of this name with no class year; the class year compared is the roster grade's, 2027, which a G2008/09 team takes. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Palo Alto, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "p3c4ace5552",
+      "name": "Avery McNally",
+      "club": "stanford-strikers-fc",
+      "clubTeam": "Stanford Strikers ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/83808/41212",
+          "kind": "league-roster",
+          "quote": "Stanford Strikers ECNL RL G2009/10 | Mcnally, Avery | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Stanford Strikers ECNL RL G2009/10) lists a player of this name with class year 2029, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Menlo Park, on the Peninsula). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "p338436caa2",
+      "name": "Madeleine Briant",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "Palo Alto SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/madeleine_briant2",
+          "kind": "sportsrecruits",
+          "quote": "Silicon Valley Soccer Academy",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133528/41213",
+          "kind": "league-roster",
+          "quote": "Palo Alto SC ECNL RL G2008/09 | Briant, Madeleine | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile names Sequoia High School and her class year, which agrees with the roster, and the club as Silicon Valley Soccer Academy: Palo Alto SC's academy platform (clubs.json: the two share a website, and PASC/SVSA is an alias of both), whose ECNL RL team the league lists under Palo Alto SC. Read from the profile JSON twice, 2026-12-19; the page gives no season or date. League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Palo Alto SC ECNL RL G2008/09) lists a player of this name with class year 2028, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. The roster alone would be a medium tie. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com). Raised to high on 2026-12-19: a page that names the school and the club."
+    },
+    {
+      "playerId": "p1a05887780",
+      "name": "Abigail Ma",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "Palo Alto SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/abigail_ma3",
+          "kind": "sportsrecruits",
+          "quote": "09 Girls ECNL-RL, Silicon Valley Soccer Academy",
+          "statedSchool": "Sequoia High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133528/41213",
+          "kind": "league-roster",
+          "quote": "Palo Alto SC ECNL RL G2008/09 | Ma, Abigail | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile names Sequoia High School and her class year, which agrees with the roster, and the club as Silicon Valley Soccer Academy (09 Girls ECNL-RL): Palo Alto SC's academy platform (clubs.json: the two share a website, and PASC/SVSA is an alias of both), whose ECNL RL team the league lists under Palo Alto SC. Read from the profile JSON twice, 2026-12-19; the page gives no season or date. League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls NorCal 2026-27: Palo Alto SC ECNL RL G2008/09) lists a player of this name with class year 2027, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. The roster alone would be a medium tie. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com). Raised to high on 2026-12-19: a page that names the school and the club."
+    },
+    {
+      "playerId": "p78b69d0109",
+      "name": "Ada Werner",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/136979/40778",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL RL G2008/09 | Werner, Ada | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/60044/40579",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2009/10 | Werner, Ada | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2008/09 | Werner, Ada | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/103326/40777",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL RL G2009/10 | Werner, Ada | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): the league's own 2026-27 roster (ECNL RL Girls Golden State 2026-27: Force (CA) ECNL RL G2008/09, Force (CA) ECNL RL G2009/10; ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2009/10, Force (CA) ECNL G2008/09) lists a player of this name with class year 2028, which agrees with the roster grade. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Jose, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data the team page loads, api.athleteone.com)."
+    },
+    {
+      "playerId": "pfcee02b7d0",
+      "name": "Gianna Jarolimek",
+      "club": "silicon-valley-soccer-academy",
+      "clubTeam": "GA 08/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/287147/roster",
+          "kind": "league-roster",
+          "quote": "GA 08/09 | Jarolimek | Gianna | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's Girls Academy roster on GotSport Rankings (Silicon Valley SA: GA 08/09 (born 2008/2009; the page gives no class year or date)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2027 is one those birth years admit. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Palo Alto, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data GotSport's roster page loads, its members API)."
+    },
+    {
+      "playerId": "p7e1af9707a",
+      "name": "Emeline Stromberg",
+      "club": "san-carlos-united",
+      "clubTeam": "San Carlos United SC N1 G2009/10 Blue (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/70044/roster",
+          "kind": "league-roster",
+          "quote": "San Carlos United SC N1 G2009/10 Blue (CA) | Stromberg | Emeline | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27 on GotSport Rankings: San Carlos United SC N1 G2009/10 Blue (CA) (born 2009/2010; the page gives no class year or date)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2028 is one those birth years admit. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Carlos, which borders Redwood City). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data GotSport's roster page loads, its members API)."
+    },
+    {
+      "playerId": "pc7d1b3583d",
+      "name": "Presley Mineta",
+      "club": "mvla-soccer-club",
+      "clubTeam": "N1 G2010/11 Madrid (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/74841/roster",
+          "kind": "league-roster",
+          "quote": "N1 G2010/11 Madrid (CA) | Mineta | Presley | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27 on GotSport Rankings: N1 G2010/11 Madrid (CA) (born 2010/2011; the page gives no class year or date)) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2029 is one those birth years admit. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Los Altos, in the South Bay). Medium. Status current: a club roster read this season lists the player. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12), after Sequoia's roster sheet brought the row; every cited roster read again live the same day (the data GotSport's roster page loads, its members API). She is on Sequoia's JV list, so the tie is served on her JV row."
     }
   ],
   "notSame": [

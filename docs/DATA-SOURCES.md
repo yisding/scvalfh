@@ -4400,6 +4400,22 @@ assembler per sport built the files from them with a second read, and they are k
   encrypted to non-subscribers, so only its metadata was read; its words are the owner's. *Hudl*: Faith Vrionis'
   profile (`hudl.com/profile/30459537`), its description line and team list, read twice. *Club rosters*: the kept copy
   (`data/soccer/club-rosters.json`) for the Dongnguyens and Vrionis. A web search found no other page for the three.
+- **Sequoia girls soccer, 2026-12-19** (README, "2026-12-19 (owner's ask): Sequoia's roster from the coach's sheet").
+  *The roster*: the head coach's Google Sheet, "Girls Soccer Schedule 2026-27"
+  (`docs.google.com/spreadsheets/d/1iq0RHZwE6oA8d9bo67Yr9qyFP68J3ulkLlH1jCVpjhU`), given by the owner, who says the
+  school's girls soccer page (sequoiahs.org, which answers automated reads with a Cloudflare check) links it: its
+  Varsity Roster, JV Roster and Frosh Roster tabs read twice through Google's Sheets API (number, last and first name,
+  and a "Grad Year" column that holds grades 9 to 12). *Athlete One*: each matched ECNL and ECNL RL team's data through
+  `api.athleteone.com/api/Event/get-individual-event-team-info/<event>/<team>`, which answered a plain request.
+  *GotSport*: `system.gotsport.com/api/v1/teams/<id>/members?role=player&public=true` for the four N1 and GA teams.
+  *SportsRecruits*: an address probe (`my.sportsrecruits.com/athlete/<first>_<last>[1-3]`) of 35 of the 40 names, and
+  each live page's profile JSON as above. *Hudl*: `teamHeadersForSchool(input: {schoolId})` for Sequoia (school 9259:
+  Girls Varsity Soccer 295116, Girls JV Soccer 310594), `roster(input: {teamId, seasonId})` for 2024-2026, and each
+  public profile at `www.hudl.com/profile/<id>` (`window.__hudlEmbed`: graduation year, team list). The JV team's
+  roster is a list of graduates. *NCSA*, with WebFetch (the owner's go-ahead that day): the school's women's soccer
+  pages (`sequoia-high-school1`, `sequoia-high-school4`) and Sienna Sommerfeld's profile. *TopDrawerSoccer*: Sequoia's
+  women's roster tab (`team-profile/women/sequoia-high-school/tid-28967/tab-roster`: Kayla Halada and three graduates)
+  and Halada's player page. *Commitments*: web searches by school and by the seniors' names; none found.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
