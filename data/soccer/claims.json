@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T10:57:42.471Z",
+  "fetchedAt": "2026-12-19T18:42:43.172Z",
   "fixtures": [
     {
       "claims": {
@@ -24623,7 +24623,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T03:52:39",
+              "maxprepsModifiedOn": "2026-12-19T18:04:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -24640,7 +24640,26 @@
             }
           },
           "ref": "4ddc18dd-0573-488f-985d-bb613d53e582"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "4ddc18dd-0573-488f-985d-bb613d53e582",
+              "published": {
+                "away": 16,
+                "home": 0
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 16-0 (Buchanan–Alisal); si.com reports 15-0. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 15,
+                  "home": 0
+                }
+              }
+            },
+            "ref": "contest:4ddc18dd-0573-488f-985d-bb613d53e582"
+          }
+        ]
       },
       "id": "2026-12-18-name:buchanan-at-alisal",
       "published": [
@@ -25118,8 +25137,8 @@
             "away": {
               "city": "San Jose",
               "name": "Willow Glen",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 9,
               "slug": "willow-glen",
               "teamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9"
             },
@@ -25132,13 +25151,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T18:30:00",
             "dateUtc": "2026-12-19T02:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Evergreen Valley",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "evergreen-valley",
               "teamId": "554a6e7c-06b6-473a-9461-9f155294d249"
             },
@@ -25151,13 +25170,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:29:18",
+              "maxprepsModifiedOn": "2026-12-19T18:28:01",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/evergreen-valley-san-jose-vs-willow-glen-san-jose/12-18-2026/?c=747e338a-de16-4214-a981-ce89b1977eaf",
@@ -25168,66 +25187,7 @@
             }
           },
           "ref": "747e338a-de16-4214-a981-ce89b1977eaf"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "747e338a-de16-4214-a981-ce89b1977eaf",
-              "published": {
-                "away": {
-                  "result": "W",
-                  "score": 9
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6939594"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "L",
-                  "score": 0
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6939594-willow-glen-vs-evergreen-valley"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6939594",
-            "row": {
-              "dateIso": "2026-12-18T18:30:00.000-08:00",
-              "dateKey": "2026-12-18",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "6939594",
-              "sides": [
-                {
-                  "name": "Evergreen Valley",
-                  "sbliveSchoolId": "10737",
-                  "sbliveTeamId": null,
-                  "score": 0,
-                  "slug": "evergreen-valley",
-                  "via": "school-id"
-                },
-                {
-                  "name": "Willow Glen",
-                  "sbliveSchoolId": "12989",
-                  "sbliveTeamId": null,
-                  "score": 9,
-                  "slug": "willow-glen",
-                  "via": "school-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6939594-willow-glen-vs-evergreen-valley"
-            }
-          }
-        ]
+        }
       },
       "id": "2026-12-18-willow-glen-at-evergreen-valley",
       "published": [
@@ -25678,7 +25638,7 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "live",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/half-moon-bay-vs-manteca/12-19-2026/?c=9d178c97-2144-4dad-8033-4abdddde3043",

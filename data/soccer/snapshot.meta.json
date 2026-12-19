@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "13eb3acb9b66f6ed786b10b3e2bf6c55382a9940b00952ceec9ca75ecc9041ca",
+  "contentHash": "bb4647f08b1e55f4152b9d2f74dc49c26e7e38db35ecaad8f2018d06c0e72f0f",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -18,7 +18,7 @@
         "teams": 13
       },
       "bval": {
-        "backfilled": 6,
+        "backfilled": 5,
         "finals": 101,
         "games": 275,
         "leagueGames": 192,
@@ -84,18 +84,18 @@
     "finals": 343,
     "games": 1108,
     "leagueGames": 744,
-    "mismatches": 25,
+    "mismatches": 23,
     "pending": 15,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 30,
-    "backfilled": 10,
-    "compared": 90,
-    "conflicts": 1,
+    "agreements": 32,
+    "backfilled": 9,
+    "compared": 91,
+    "conflicts": 2,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-19T10:57:42.471Z",
+  "fetchedAt": "2026-12-19T18:42:43.172Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1433,7 +1433,7 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 241,
+      "rowCount": 240,
       "status": "ok"
     },
     {
@@ -1443,7 +1443,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 579,
+      "rowCount": 585,
       "status": "ok"
     },
     {
@@ -1458,7 +1458,7 @@
     }
   ],
   "today": "2026-12-19",
-  "warnings": 69,
+  "warnings": 70,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
