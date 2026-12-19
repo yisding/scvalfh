@@ -4361,7 +4361,9 @@ assembler per sport built the files from them with a second read, and they are k
   read to check Hudl's SI soccer team, which lists the school's field hockey players, against the school's own lists.
   *PrepSoccer* (the owner's leads): SHP's team page (`prepsoccer.com/team/ca/sacred-heart-prep/`) and its three
   player pages, each read twice. *TopDrawerSoccer*: SHP's women's roster tab (`team-profile/women/sacred-heart-prep/
-  tid-26707/tab-roster`). *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
+  tid-26707/tab-roster`). *1974 Newark FC* (the owner's lead): its own site, `newarksoccer.org` (home, `/programs`,
+  `/teams`), read for its club record; Dhiaan Plaha's NCSA page read again with WebFetch (NCSA refuses plain requests).
+  *Club ties*: `pnpm compare-club-rosters` over the kept club rosters, no page reread.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

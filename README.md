@@ -3287,12 +3287,21 @@ or more players are found with high probability.
   Five of the 2025-26 freshmen are still unnamed. Before: the
   school's site shows schedules only, Hudl's team roster is a carried-over list of graduates, SportsRecruits has no SHP
   page and NCSA's lists the class of 2021.
-- **SHP's club ties (2026-12-19): 4 ties for 4 players**, current, by the same rule: Marie-Kristine Djacga at De Anza
-  Force (ECNL G2008/09, the club The Heartbeat names) and Layla Pine at Mustang (ECNL G2010/11), medium; Aris Yu at Bay
-  Area Surf (ECNL G2009/10 and the G2008/09 Club Player Pool) and Zoe Roeder at MVLA (ECNL G2011/12), high, as each
-  one's claimed PrepSoccer page names the school and the club. Averie Sui is on two clubs' GA 09/10 rosters (Silicon
-  Valley SA and 1974 Newark FC); her PrepSoccer page names 1974 Newark FC, but that club has no record in
-  `clubs.json`, so she is not tied. Zoe Grossman and Brooke Klemens were not matched.
+- **SHP's club ties (2026-12-19): 5 ties for 5 players**, current: Marie-Kristine Djacga at De Anza Force (ECNL
+  G2008/09, the club The Heartbeat names) and Layla Pine at Mustang (ECNL G2010/11), medium, by the same rule; Aris Yu
+  at Bay Area Surf (ECNL G2009/10 and the G2008/09 Club Player Pool), Zoe Roeder at MVLA (ECNL G2011/12) and Averie Sui
+  at 1974 Newark FC (GA 09/10), high, as each one's claimed PrepSoccer page names the school and the club. Sui is on
+  Silicon Valley SA's GA 09/10 too, so the rosters alone tied her to neither; her page settles it. Zoe Grossman and
+  Brooke Klemens were not matched.
+- **1974 Newark FC: a club record (2026-12-19, owner's request; the owner gave its site).** Written from the club's
+  own site, newarksoccer.org (Newark, East Bay, "serving the East Bay community since 1974"; Girls Academy and NorCal
+  Premier girls teams), until then not found (2026-11-28: "no site of its own found"); its GotSport club id (13073) is
+  mapped in `club-rosters.json`. Four ties follow: Averie Sui (above); Dhiaan Plaha (Santa Clara), high, from her NCSA
+  page's line "2026 Newark 1974 FC (Elite-Girls Academy)" (recorded 2026-11-21, read again 2026-12-19); and, on the
+  GA 10/11 roster alone, medium, Tsehai Melendez (Santa Clara; the roster gives "Tsehai Amara") and Tatum Hadfield
+  (Valley Christian). Not linked: Bella Torres (GA 08/09), a name at Capuchino and Soledad, and Nayelli Sanchez (Cristo
+  Rey San Jose, GA 08/09), whose class year differs. Along the way the full test suite caught a St. Ignatius tie
+  missing its roster form: Amelia Isabella Sinphanich's Los Gatos United source now names "Amelia Sinphanich".
 - **The reverse search.** The 972 players of the Bay Area clubs' league rosters (ECNL, ECNL RL, GA, N1, NorCal;
   classes of 2027-2030) not on any tracked 2026-27 roster were searched by name on Hudl's public athlete search, each
   California profile of the name read (582 profiles, 462 naming a school or club). One names SHP's soccer team (Aris

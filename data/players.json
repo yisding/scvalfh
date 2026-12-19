@@ -39,12 +39,12 @@
     "clubOnly": 5336,
     "multiSeason": 1850,
     "multiSport": 195,
-    "nameOnly": 1106,
-    "observations": 34841,
-    "players": 17459,
+    "nameOnly": 1105,
+    "observations": 34840,
+    "players": 17458,
     "review": 124,
     "stintConflicts": 235,
-    "stints": 20578,
+    "stints": 20577,
     "withCareer": 11017
   },
   "notes": [
@@ -672591,56 +672591,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "gilroy"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa2cc5fbdac",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "brookeamirkhan",
-          "sport": "soccer",
-          "team": "sacred-heart-prep"
-        }
-      ],
-      "name": "Brooke Amirkhan",
-      "nameParts": {
-        "first": "Brooke",
-        "last": "Amirkhan",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Brooke Amirkhan"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "gone": true,
-          "grade": 12,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Brooke Amirkhan",
-          "observations": [
-            {
-              "grade": 12,
-              "lastName": "Amirkhan",
-              "name": "Brooke Amirkhan",
-              "src": "school-roster",
-              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "sacred-heart-prep"
         }
       ]
     },

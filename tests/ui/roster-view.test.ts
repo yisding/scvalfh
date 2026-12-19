@@ -213,6 +213,33 @@ describe('TeamRoster', () => {
     expect(render(view())).not.toContain('From the school’s list');
   });
 
+  it('calls a list this site put together a partial list of its own, not the school’s', () => {
+    const source = 'https://www.maxpreps.com/ca/example/example-high/soccer/girls/winter/roster/all-time/';
+    const assembled = view({
+      status: 'empty',
+      record: 'school',
+      maxprepsCount: 0,
+      rows: [row('Pat Example'), row('Sam Sample')],
+      schoolListAsOf: '2026-12-19',
+      otherRosters: {
+        status: 'listed',
+        checkedOn: '2026-12-19',
+        source,
+        summary: 'A partial list, put together by this site.',
+        assembledHere: true,
+        players: [
+          { firstName: 'Pat', lastName: 'Example', position: null },
+          { firstName: 'Sam', lastName: 'Sample', position: null },
+        ],
+      },
+    });
+    const html = render(assembled);
+    expect(words(html)).toContain('A partial list put together by this site from the sources described above, read 2026-12-19.');
+    expect(html).toContain('players, a partial list put together by this site');
+    expect(html).not.toContain('From the school’s list');
+    expect(html).not.toContain('from the school’s own list');
+  });
+
   it('shows the coaches and their sources for a team with no list', () => {
     const page = 'https://school.example.org/athletics/coaches';
     const html = render(
