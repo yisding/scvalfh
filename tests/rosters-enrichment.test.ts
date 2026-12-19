@@ -129,6 +129,21 @@ describe('what other sources showed for a team (otherRosters)', () => {
     expect(ok(listed([{ ...one, grade: 13 }]))).toBe(false);
     // A listed player's recruiting pages are her person's (data/player-accounts.json), never the list's.
     expect(ok(listed([{ ...one, profiles: [] }]))).toBe(false);
+    // A page per player is for a list put together here.
+    expect(ok(listed([{ ...one, source: 'https://news.test/story' }]))).toBe(false);
+  });
+
+  it('a list put together here names the page that places each player, and states nothing else of its own', () => {
+    const assembled = (players: unknown) => ({ ...listed(players), assembledHere: true });
+    const placed = { ...one, source: 'https://news.test/story' };
+    expect(ok(assembled([placed]))).toBe(true);
+    // Nothing says where she came from.
+    expect(ok(assembled([one]))).toBe(false);
+    // A grade, a position, a number or a height is a listedFills entry, with its own page, kind and confidence.
+    expect(ok(assembled([{ ...placed, grade: 12 }]))).toBe(false);
+    expect(ok(assembled([{ ...placed, position: 'GK' }]))).toBe(false);
+    expect(ok(assembled([{ ...placed, jersey: '7' }]))).toBe(false);
+    expect(ok(assembled([{ ...placed, height: '5\'6"' }]))).toBe(false);
   });
 });
 

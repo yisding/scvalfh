@@ -40,7 +40,7 @@ describe('one shape for a school list', () => {
     expect(jv).toMatchObject({ team: 'mitty', level: 'jv', url: 'https://example.org/jv', checkedOn: '2026-11-06', season: '2026-27' });
     const bare = (rows: NonNullable<typeof varsity>['rows']) => rows.map((r) => ({ ...r, firstName: null, lastName: null }));
     expect(bare(varsity!.rows)).toEqual(bare(jv.rows));
-    expect(varsity!.rows[1]).toEqual({ index: 1, name: 'Bea De La Cruz', firstName: 'Bea', lastName: 'De La Cruz', jersey: null, grade: null, position: null, height: null, captain: false, identifies: true });
+    expect(varsity!.rows[1]).toEqual({ index: 1, name: 'Bea De La Cruz', firstName: 'Bea', lastName: 'De La Cruz', jersey: null, grade: null, position: null, height: null, captain: false, identifies: true, url: null });
     expect(jv.rows[1]).toMatchObject({ firstName: null, lastName: null });
   });
 

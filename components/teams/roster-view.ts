@@ -68,6 +68,7 @@ const KIND_WORDS: Record<RowSourceKind, string> = {
   hudl: 'the team’s Hudl page',
   'recruiting-profile': 'the player’s recruiting profile',
   'scouting-site': 'a scouting site’s player page',
+  placement: 'the page that places the player on the team',
 };
 
 /** Scouting services a `scouting-site` conflict may cite, by host, as a sentence names them. */
@@ -110,6 +111,7 @@ const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>
   'maxpreps-career': ['a MaxPreps career page', 'MaxPreps career pages'],
   'maxpreps-team': ['MaxPreps’ team page', 'MaxPreps’ team page'],
   hudl: ['the team’s Hudl page', 'the team’s Hudl page'],
+  placement: ['the page that places a player on the team', 'the pages that place each player on the team'],
 };
 
 /**
@@ -118,7 +120,8 @@ const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>
  * anything else (a career page, a current-season page with no year in its path).
  */
 export function seasonPage(url: string): { season: string; jv: boolean; label: string } | null {
-  const m = /^https:\/\/www\.maxpreps\.com\/.+\/field-hockey\/(?:(jv|freshman)\/)?(\d{2})-(\d{2})\/roster\/?$/.exec(url);
+  // Any sport's: field hockey's "/field-hockey/25-26/roster/", soccer's "/soccer/girls/winter/jv/25-26/roster/".
+  const m = /^https:\/\/www\.maxpreps\.com\/.+?\/(?:(jv|freshman)\/)?(\d{2})-(\d{2})\/roster\/?$/.exec(url);
   if (!m) return null;
   const season = `20${m[2]}-${m[3]}`;
   const level = m[1] === 'jv' ? ' JV' : m[1] === 'freshman' ? ' freshman' : '';
@@ -509,7 +512,8 @@ const FOLD_OVER = 2;
 
 /** A source link's label: the site, or for MaxPreps what the page is (by its URL, not its kind). */
 function siteLabel(kind: RowSourceKind, host: string, url: string): string {
-  const page = kind.startsWith('maxpreps-') ? seasonPage(url) : null;
+  // A list put together here may place a player by a MaxPreps roster of another season: it says which.
+  const page = kind.startsWith('maxpreps-') || kind === 'placement' ? seasonPage(url) : null;
   if (page) return `MaxPreps ${page.label}`;
   switch (kind) {
     case 'maxpreps-roster':
@@ -630,7 +634,8 @@ function elsewhereSources(players: MergedPlayer[]): string[] {
     for (const tag of Object.values(p.provenance)) {
       const source = elsewhereSource(tag);
       if (!source) continue;
-      const page = source.source !== null && source.kind.startsWith('maxpreps-') ? seasonPage(source.source) : null;
+      const page =
+        source.source !== null && (source.kind.startsWith('maxpreps-') || source.kind === 'placement') ? seasonPage(source.source) : null;
       const key = page ? `MaxPreps’ ${page.label}` : source.kind;
       urls.set(key, (urls.get(key) ?? new Set()).add(source.source ?? ''));
     }

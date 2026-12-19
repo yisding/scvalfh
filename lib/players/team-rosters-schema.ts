@@ -190,6 +190,14 @@ export const SquadListSchema = z
     source: z.enum(ROSTER_LIST_SOURCES),
     /** The page a reader opens to see the same list; null where no public page carries it. */
     url: httpUrl.nullable(),
+    /**
+     * A list this site put together from several pages (rosters-enrichment.json otherRosters `assembledHere`), not
+     * the school's own: its lines cite `assembled-roster`, each at the page that places the player. Off the list of
+     * record such a line cites nothing (no one page of it vouches for a spelling); a curated `listOfRecord` that picks
+     * it over a MaxPreps list that names players is the one way it is the record then, and its lines cite their own
+     * pages as any list of record's do.
+     */
+    assembled: z.literal(true).optional(),
     /** When the list was read: an ISO timestamp (MaxPreps) or a date key (a school's list); null when it never was. */
     readAt: z.string().min(1).nullable(),
     /** MaxPreps only: what the page read came to. */
