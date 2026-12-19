@@ -20,10 +20,10 @@
           "id": "h20261210104552322bd80185d1d3046-b",
           "name": "Pool B",
           "teamIds": [
-            "h202612101047478692822c6c2ad7249",
-            "h2026121010474786971b84a587c2b40",
             "h20261210104747869c88bc7a564a64f",
-            "h20261210104747869c8d9331b25674d"
+            "h202612101047478692822c6c2ad7249",
+            "h20261210104747869c8d9331b25674d",
+            "h2026121010474786971b84a587c2b40"
           ]
         },
         {
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T17:14:50.593Z",
+  "fetchedAt": "2026-12-19T17:34:45.750Z",
   "fields": [
     {
       "id": "field-1",
@@ -657,7 +657,10 @@
       "layout": null,
       "number": "P16",
       "poolId": "h20261210104552322bd80185d1d3046-b",
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "FHL Red",
@@ -672,7 +675,7 @@
       ],
       "start": "2026-12-19T12:00:00",
       "startUtc": "2026-12-19T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -683,7 +686,10 @@
       "layout": null,
       "number": "P15",
       "poolId": "h20261210104552322bd80185d1d3046-b",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Aim Orange U16",
@@ -698,7 +704,7 @@
       ],
       "start": "2026-12-19T12:00:00",
       "startUtc": "2026-12-19T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2223,7 +2229,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 5:05:06 PM",
+  "sourceVersion": "v6_12/19/2026 5:33:30 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2231,13 +2237,13 @@
       "name": "Aim Orange U16",
       "poolId": "h20261210104552322bd80185d1d3046-b",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 1,
+        "gd": 1,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-aim-orange"
     },
@@ -2312,12 +2318,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-b",
       "record": {
         "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "gd": 3,
+        "gf": 3,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-fhl-red"
     },
@@ -2375,10 +2381,10 @@
       "name": "IFHCK Pegasus",
       "poolId": "h20261210104552322bd80185d1d3046-b",
       "record": {
-        "ga": 0,
-        "gd": 0,
+        "ga": 3,
+        "gd": -3,
         "gf": 0,
-        "l": 0,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2423,10 +2429,10 @@
       "name": "Pinnacle Blue",
       "poolId": "h20261210104552322bd80185d1d3046-b",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
+        "ga": 2,
+        "gd": -1,
+        "gf": 1,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
