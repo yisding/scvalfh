@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T23:04:45.328Z",
+  "fetchedAt": "2026-12-19T23:34:44.485Z",
   "fields": [
     {
       "id": "field-1",
@@ -1273,7 +1273,10 @@
       "layout": null,
       "number": "P13",
       "poolId": "h20261210104552322bd80185d1d3046-c",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "FDL U16 Aspen",
@@ -1288,7 +1291,7 @@
       ],
       "start": "2026-12-19T18:00:00",
       "startUtc": "2026-12-19T23:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -1331,12 +1334,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool C 1st Place",
+          "label": "Windy City Frost",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-c"
           },
-          "teamId": null
+          "teamId": "h20261210104747869c577bd9b32af4c"
         },
         {
           "label": "Pool D 1st Place",
@@ -1366,12 +1369,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool C 2nd Place",
+          "label": "FDL U16 Aspen",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-c"
           },
-          "teamId": null
+          "teamId": "h20261210104747869ad58323742614c"
         },
         {
           "label": "Pool D 3rd Place",
@@ -1409,12 +1412,12 @@
           "teamId": null
         },
         {
-          "label": "Pool C 3rd Place",
+          "label": "Texas Pride Blue",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-c"
           },
-          "teamId": null
+          "teamId": "h20261210104747869e0307de7d07d47"
         }
       ],
       "start": "2026-12-19T19:30:00",
@@ -2283,7 +2286,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 11:00:51 PM",
+  "sourceVersion": "v6_12/19/2026 11:32:18 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2307,13 +2310,13 @@
       "name": "FDL U16 Aspen",
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
-        "ga": 1,
-        "gd": 0,
-        "gf": 1,
+        "ga": 2,
+        "gd": 1,
+        "gf": 3,
         "l": 0,
-        "pts": 1,
+        "pts": 4,
         "t": 1,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-fdl-aspen"
     },
@@ -2563,10 +2566,10 @@
       "name": "Texas Pride Blue",
       "poolId": "h20261210104552322bd80185d1d3046-c",
       "record": {
-        "ga": 3,
-        "gd": -3,
-        "gf": 0,
-        "l": 1,
+        "ga": 5,
+        "gd": -4,
+        "gf": 1,
+        "l": 2,
         "pts": 0,
         "t": 0,
         "w": 0
