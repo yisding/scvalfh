@@ -39,12 +39,12 @@
     "clubOnly": 5336,
     "multiSeason": 1850,
     "multiSport": 197,
-    "nameOnly": 1117,
-    "observations": 34870,
-    "players": 17470,
+    "nameOnly": 1118,
+    "observations": 34871,
+    "players": 17471,
     "review": 123,
     "stintConflicts": 235,
-    "stints": 20591,
+    "stints": 20592,
     "withCareer": 11017
   },
   "notes": [
@@ -154922,6 +154922,60 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "synergyforce-volleyball-club"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p24f0f5fa96",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "cassidylevesque",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Cassidy Levesque",
+      "nameParts": {
+        "first": "Cassidy",
+        "last": "Levesque",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Cassidy Levesque"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Cassidy Levesque",
+          "observations": [
+            {
+              "grade": 12,
+              "lastName": "Levesque",
+              "name": "Cassidy Levesque",
+              "positions": [
+                "D"
+              ],
+              "src": "school-roster",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
         }
       ]
     },
