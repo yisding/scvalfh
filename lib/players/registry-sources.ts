@@ -82,7 +82,7 @@ export const EnrichmentInput = z.looseObject({
             grade: z.looseObject({ value: z.number().int().min(9).max(12), derived: z.boolean(), ...sourced }).optional(),
             positions: z.looseObject({ value: z.array(text).min(1), ...sourced }).optional(),
             height: z.looseObject({ value: text, ...sourced }).optional(),
-          }),
+          }).refine((f) => f.grade !== undefined || f.positions !== undefined || f.height !== undefined, 'a listed fill fills nothing'),
         )
         .optional(),
       players: z.array(
@@ -360,7 +360,9 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
   // business (lib/players/team-rosters-build.ts), not the registry's.
   const fromSchoolList = (list: SchoolList<SchoolListLevel>, file: string, fills: readonly ListedFill[] = []) => {
-    const fillOf = new Map(fills.map((f) => [nameKey(`${f.firstName} ${f.lastName}`), f] as const));
+    // By the name exactly as the list writes it, as lib/players/rosters.ts checks a fill against the list: two rows
+    // whose names fold to one key ("Ana Lima", "Ana Li-Ma") are two fills, not one shared.
+    const fillOf = new Map<string, ListedFill>(fills.map((f) => [`${f.firstName} ${f.lastName}`, f]));
     // A list put together here (lib/players/school-lists.ts `assembled`) is its own source, and each of its names is
     // read from the page that places that player, not from the page the list links.
     const src: ObservationSource = list.assembled ? 'assembled-roster' : SCHOOL_LIST_SOURCE[list.level];
@@ -389,7 +391,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
           },
           // What a person recorded from another page for a listed player (the overlay's `listedFills`), read as the
           // overlay's per-row records are: a fill the list's own value outranks (lib/players/team-rosters-build.ts).
-          ...fillsOf(fillOf.get(nameKey(row.name))),
+          ...fillsOf(fillOf.get(row.name)),
         ],
       });
     }

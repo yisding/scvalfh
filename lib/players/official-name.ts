@@ -56,6 +56,8 @@ export interface SpellingSeen {
   name: string;
   src: ObservationSource;
   season: string;
+  /** The page, where the source records one per statement: a list put together here (`assembled-roster`) does. */
+  url?: string;
 }
 
 /** What a person has decided about one player's names (data/player-identity.json `names`). */
@@ -171,6 +173,17 @@ const marks = (raw: string) => (raw.normalize('NFD').match(/[\u0300-\u036f'’-]
 /** Where a spelling was read, as rule 4 counts sources: MaxPreps' pages are one. */
 export const sourceFamily = (src: ObservationSource | string): string => (src === 'maxpreps-roster' || src === 'maxpreps-jv-roster' || src === 'maxpreps-freshman-roster' || src === 'maxpreps-stats' ? 'maxpreps' : src);
 
+/**
+ * One source and season, as rule 4 counts them. A list put together here copies its spelling from the page that
+ * places the player, so it counts as that page, never as a source of its own (CodeRabbit on #383): a MaxPreps season
+ * roster as MaxPreps in the season its address names ("/25-26/roster/"), any other page as itself, once.
+ */
+export function supportKey(s: { src: string; season: string; url?: string }): string {
+  if (s.src !== 'assembled-roster' || s.url === undefined) return `${sourceFamily(s.src)} ${s.season}`;
+  const mp = /^https:\/\/www\.maxpreps\.com\/.+?\/(\d{2})-(\d{2})\/roster\/?$/.exec(s.url);
+  return mp ? `maxpreps ${mp[1]}-${mp[2]}` : `page ${s.url}`;
+}
+
 const same = (x: readonly string[], y: readonly string[]) => x.length === y.length && x.every((w, i) => w === y[i]);
 /** Every word of `x` is in `y`, in order. */
 function within(x: readonly string[], y: readonly string[]): boolean {
@@ -252,7 +265,7 @@ export function chooseNames(order: readonly string[], spellings: readonly Spelli
       rank: Math.min(was?.rank ?? Infinity, rank === -1 ? OFFICIAL_SOURCES.length : rank),
       season: was && was.season > s.season ? was.season : s.season,
       listed: (was?.listed ?? false) || s.src !== 'maxpreps-stats',
-      support: (was?.support ?? new Set<string>()).add(`${sourceFamily(s.src)} ${s.season}`),
+      support: (was?.support ?? new Set<string>()).add(supportKey(s)),
     });
   }
   const parsed = new Map(order.map((n) => [n, parse(n)]));

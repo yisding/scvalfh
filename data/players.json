@@ -123022,70 +123022,6 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "p1d9bb5516e",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "kenzieculbertson",
-          "sport": "soccer",
-          "team": "aptos"
-        }
-      ],
-      "name": "Kenzie Culbertson",
-      "nameParts": {
-        "first": "Kenzie",
-        "last": "Culbertson",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Kenzie Culbertson"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Kenzie Culbertson",
-          "observations": [
-            {
-              "grade": 12,
-              "kind": "news",
-              "src": "enrichment",
-              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
-            },
-            {
-              "kind": "maxpreps-career",
-              "positions": [
-                "D"
-              ],
-              "src": "enrichment",
-              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
-            },
-            {
-              "lastName": "Culbertson",
-              "name": "Kenzie Culbertson",
-              "src": "assembled-roster",
-              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
-            }
-          ],
-          "positions": [
-            "D"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "aptos"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "p1da35b1367",
       "identifiers": [
         {
@@ -628206,6 +628142,70 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9693c85b98",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kenziculbertson",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ],
+      "name": "Kenzi Culbertson",
+      "nameParts": {
+        "first": "Kenzi",
+        "last": "Culbertson",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "Kenzi Culbertson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kenzi Culbertson",
+          "observations": [
+            {
+              "grade": 12,
+              "kind": "news",
+              "src": "enrichment",
+              "url": "https://www.santacruzsentinel.com/2026/09/12/cabrillo-mens-water-polo-blasts-delta-in-wk-antilla-memorial-opener-local-roundup/"
+            },
+            {
+              "kind": "maxpreps-career",
+              "positions": [
+                "D"
+              ],
+              "src": "enrichment",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/soccer/girls/winter/25-26/roster/"
+            },
+            {
+              "lastName": "Culbertson",
+              "name": "Kenzi Culbertson",
+              "src": "assembled-roster",
+              "url": "https://www.santacruzsentinel.com/2026/12/13/sc-girls-soccer-hangs-on-beats-presentation-3-2-local-roundup/"
+            }
+          ],
+          "positions": [
+            "D"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "aptos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -638952,7 +638952,7 @@
               "lastName": "Djacga",
               "name": "Marie-Kristine Djacga",
               "src": "assembled-roster",
-              "url": "https://www.hudl.com/profile/21888759"
+              "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/24-25/roster/"
             },
             {
               "classOf": 2027,

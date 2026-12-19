@@ -50,6 +50,19 @@ export const VarsitySchoolListInput = z.looseObject({
       }),
     )
     .optional(),
+}).superRefine((r, ctx) => {
+  // The rules lib/players/rosters.ts holds the file to, held here too: `pnpm build-players` reads the file through
+  // this shape, not that one (CodeRabbit on #383).
+  for (const [i, p] of (r.players ?? []).entries()) {
+    const name = `${p.firstName} ${p.lastName}`;
+    if (r.assembledHere !== true) {
+      if (p.source !== undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a per-player source is for a list put together here (assembledHere)` });
+      continue;
+    }
+    if (p.source === undefined) ctx.addIssue({ code: 'custom', path: ['players', i, 'source'], message: `"${name}": a list put together here names the page that places each player` });
+    const stated = (['position', 'jersey', 'grade', 'height', 'captain'] as const).filter((f) => p[f] !== undefined && p[f] !== null);
+    if (stated.length > 0) ctx.addIssue({ code: 'custom', path: ['players', i], message: `"${name}": a list put together here states no ${stated.join(', ')} of its own` });
+  }
 });
 
 /** One school's entry in jv-rosters-school-sites.json, as far as a list needs it. */

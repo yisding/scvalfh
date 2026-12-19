@@ -284,7 +284,11 @@ export function classOf(season: string, grade: number): number {
  * The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster pages as the other
  * list (its varsity page, and its freshman page on a freshman row; its JV page is the overlay's `maxpreps-jv`).
  */
-export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster' | 'maxpreps-freshman';
+/**
+ * `placement`: on a list put together here (`assembledHere`), the page that places a player on the team and spells
+ * her so (a game story, last season's roster). It backs a name only.
+ */
+export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster' | 'maxpreps-freshman' | 'placement';
 
 /** A page other than the squad's list of record that a row's value was read from. */
 export interface RowSource {
@@ -523,6 +527,7 @@ function kindOf(c: { src: Cite['src']; kind?: string }, where: string): RowSourc
     return c.kind as RowSourceKind;
   }
   if (c.src === 'maxpreps-roster') return 'maxpreps-roster';
+  if (c.src === 'assembled-roster') return 'placement';
   if (c.src === 'maxpreps-jv-roster') return 'maxpreps-jv';
   if (c.src === 'maxpreps-freshman-roster') return 'maxpreps-freshman';
   if (c.src === 'school-roster' || c.src === 'school-jv-roster' || c.src === 'school-freshman-roster') return 'school-site';
@@ -540,8 +545,14 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
   const own = LIST_SRC[record][level];
   // A list put together here is a school list's stand-in (lib/players/school-lists.ts `assembled`): its rows are the list's.
   const isOwn = (src: Cite['src']) => src === own || (record === 'school' && src === 'assembled-roster');
+  // Such a list's row is read from its own page, which the row names and links (the Sources line), like a value read elsewhere.
+  const placed = (c: Cite) => c.src === 'assembled-roster' && c.url !== undefined;
   const tag = (c: Cite | null): FieldProvenance =>
-    c === null ? null : isOwn(c.src) ? 'list' : { kind: kindOf(c, where), source: c.url ?? null, derived: c.derived === true, preferred: c.preferred === true };
+    c === null
+      ? null
+      : isOwn(c.src) && !placed(c)
+        ? 'list'
+        : { kind: kindOf(c, where), source: c.url ?? null, derived: c.derived === true, preferred: c.preferred === true };
   const conflict = (c: LineConflict): RowConflict => ({
     field: c.field === 'positions' ? 'position' : c.field,
     kept: c.kept,

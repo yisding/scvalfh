@@ -1119,7 +1119,11 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
     }
     for (const e of decided) namesUsedBy.set(e, [...(namesUsedBy.get(e) ?? []), spelled[0]]);
     const seenAs = d.stints.flatMap((s) =>
-      s.observations.flatMap((o) => (o.name ? [{ name: o.name, src: o.src, season: s.season, ...(o.lastName !== undefined ? { lastName: o.lastName } : {}) }] : [])),
+      s.observations.flatMap((o) =>
+        o.name
+          ? [{ name: o.name, src: o.src, season: s.season, ...(o.lastName !== undefined ? { lastName: o.lastName } : {}), ...(o.src === 'assembled-roster' && o.url ? { url: o.url } : {}) }]
+          : [],
+      ),
     );
     const choice = chooseNames(spelled, seenAs, decided[0]);
     // The site's own name, part by part (lib/players/name-parts.ts): `name` is its plain spelling.
