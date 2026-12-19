@@ -23828,7 +23828,7 @@
       "clubTeam": "Force (CA) ECNL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
@@ -23837,9 +23837,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/marie-kristine-djacga/",
+          "kind": "other",
+          "quote": "Committed: Harvard Women Youth club: De Anza Force Youth league: ECNL Girls Marie-Kristine Djacga high school: Sacred Heart Preparatory graduation: 2027",
+          "statedSchool": "Sacred Heart Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09 (class year 2027, First Team Player) lists 'Marie-Kristine Djacga'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09 (class year 2027, First Team Player) lists 'Marie-Kristine Djacga'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once Sacred Heart Prep's partial roster was built (2026-12-19); the roster page itself was not opened again that day. Since 2026-12-19 also SoccerWire's player page, which names Sacred Heart Preparatory, De Anza Force's ECNL and the class of 2027 (and the school paper, 2026-03-18, says she has trained with De Anza Force since elementary school): high. Read twice that day."
     },
     {
       "playerId": "pdbffd5bcf5",
@@ -24489,6 +24497,86 @@
         }
       ],
       "basis": "Palo Alto SC's PASC N1 G2009/10 on GotSport Rankings (born 2009/2010, admitting her class of 2028) lists her, a name no other tracked school has; cited as 'other', as the page is not in club-rosters.json. Palo Alto is next to Mountain View. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+    },
+    {
+      "playerId": "p9aebdabea8",
+      "name": "Ariya Prasad",
+      "club": "mvla-soccer-club",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/ariya_prasad",
+          "kind": "sportsrecruits",
+          "quote": "Affiliations: club MVLA; high school Crystal Springs Uplands School; class of 2027; Burlingame",
+          "statedSchool": "Crystal Springs Uplands School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, already linked, names MVLA as her club and Crystal Springs Uplands School as her high school, class of 2027. One page names school and club: high. It names no team or season, so none is printed and the status is unknown. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p759cc64ac3",
+      "name": "Kiley Lyons",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G09) Burlingame SC ECNL RL G09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kiley_lyons",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G09) Burlingame SC ECNL RL G09 | Kiley Lyons",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC keeps its teams on SportsRecruits; its (G09) Burlingame SC ECNL RL G09 lists a soccer page of Kiley Lyons (no class year or school) with Burlingame High's Haley Winter, Lauren Dener, Madison Gee and Natalie Chen, all tied to the club. Born 2009 admits her class of 2027; the club is in the school's own city. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p3114018dbd",
+      "name": "Gabby Hurin",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G11) Burlingame SC ECNL RL G11",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/gabrielle_hurin",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G11) Burlingame SC ECNL RL G11 | Gabrielle Hurin",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC's (G11) Burlingame SC ECNL RL G11 on SportsRecruits lists Gabrielle Hurin (Gabby is the short form; no other tracked row has the surname). Born 2011 admits her class of 2029; the club is in the school's own city. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p8cd8da8308",
+      "name": "Whitney O'Reilly",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G11) Burlingame SC ECNL RL G11",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/whitney_oreilly",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G11) Burlingame SC ECNL RL G11 | Whitney O'Reilly",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Burlingame SC's (G11) Burlingame SC ECNL RL G11 on SportsRecruits lists her (no other tracked row has the name); born 2011 admits her class of 2029. Her row's other tie, SF Aftershocks' ECNL RL G2010/11, is the current one from a league roster; this undated page is likely an earlier season, so the status is unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     }
   ],
   "notSame": [

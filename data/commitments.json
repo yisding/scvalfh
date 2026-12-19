@@ -951,6 +951,12 @@
           "division": "ncaa-d1",
           "conference": "Ivy League",
           "url": "https://gocrimson.com/sports/womens-lacrosse"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Ivy League",
+          "url": "https://gocrimson.com/sports/womens-soccer"
         }
       ],
       "sources": [
@@ -973,6 +979,10 @@
         {
           "url": "https://www.ncaa.com/schools/harvard",
           "what": "NCAA.com school page, rendered in a browser: 'DIVISION I - BOSTON, MA', Harvard University, 'CONFERENCE THE IVY LEAGUE'. The city here (Cambridge) is Harvard's mailing city, from harvard.edu/contact-harvard/ ('Harvard University, Massachusetts Hall, Cambridge, MA 02138'); NCAA.com's page prints Boston."
+        },
+        {
+          "url": "https://ivyleague.com/sports/wsoc/index",
+          "what": "The Ivy League's own women's soccer page (read 2026-12-19) lists Harvard among its members, so Harvard's women's soccer team plays in the Ivy League. gocrimson.com answers curl with 403."
         }
       ],
       "checkedOn": "2026-10-06"
@@ -6326,6 +6336,34 @@
         }
       ],
       "basis": "The Santa Cruz Sentinel's girls tennis roundup of Oct. 21, 2026, on Aptos' SCCAL title, names her a senior on the Mariners and a New Mexico State University soccer commit; she is a forward on Aptos' soccer team (the Sentinel's game stories of Dec. 2026). The story gives no commitment date, so asOf is its date. High. Read twice, 2026-12-19."
+    },
+    {
+      "playerId": "p998444999f",
+      "name": "Marie-Kristine Djacga",
+      "college": "harvard",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-03-18",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://shpmedia.org/2398/athletics/commits-on-campus-out-on-the-pitch/",
+          "kind": "news",
+          "quote": "Marie Djacga ‘27: Harvard University",
+          "statedSchool": "Sacred Heart (the school's paper)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-03-18"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/marie-kristine-djacga/",
+          "kind": "other",
+          "quote": "Committed: Harvard Women Youth club: De Anza Force Youth league: ECNL Girls Marie-Kristine Djacga high school: Sacred Heart Preparatory graduation: 2027",
+          "statedSchool": "Sacred Heart Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Sacred Heart Prep's student paper, 'Commits on Campus: Out on the Pitch' (March 18, 2026), lists 'Marie Djacga ‘27: Harvard University' and says she committed within the first days of her junior year; SoccerWire's player page gives Harvard with the school and class. No exact date, so asOf is the article's. High. Read twice, 2026-12-19."
     }
   ]
 }

@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 197,
     "nameOnly": 1118,
-    "observations": 34879,
+    "observations": 34887,
     "players": 17471,
     "review": 123,
     "stintConflicts": 235,
@@ -403404,6 +403404,11 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26604032"
             }
           ],
           "positions": [
@@ -491674,6 +491679,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/kiley-lyons3"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25427480"
             }
           ],
           "positions": [
@@ -621287,6 +621298,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29429380"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25727451"
             }
           ],
           "positions": [
@@ -638689,6 +638706,23 @@
               ],
               "src": "school-roster",
               "url": "https://www.maxpreps.com/ca/atherton/sacred-heart-prep-gators/soccer/girls/winter/roster/all-time/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21888759"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20711836"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/marie-kristine-djacga/"
             }
           ],
           "positions": [
@@ -940913,6 +940947,12 @@
               ],
               "src": "school-roster",
               "url": "https://shcathletics.com/sports/girls-soccer/roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33371872"
             }
           ],
           "positions": [
@@ -997859,6 +997899,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512623"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/simone_myers"
             }
           ],
           "positions": [

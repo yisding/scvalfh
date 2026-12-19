@@ -61680,6 +61680,27 @@
       ]
     },
     {
+      "playerId": "p6048be949f",
+      "name": "Sakura Kapla",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26604032",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile: 'De Anza Force - Force (CA) ECNL G2010/11 / F, M / San Mateo, CA', no class year. Linked under the owner's rule of 2026-12-03 (a): the team is the one clubs.json ties her to (de-anza-force, Force (CA) ECNL G2010/11), and no other tracked row has the name. Her other Hudl account (33371616) is private. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "p604a8798cc",
       "name": "Olivia Britton",
       "accounts": [
@@ -75338,7 +75359,8 @@
             }
           ],
           "classOf": 2027,
-          "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+          "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice.",
+          "primary": true
         },
         {
           "platform": "sportsrecruits",
@@ -75396,6 +75418,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA soccer page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Kiley Lyons '27 Recruiting Profile”)."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25427480",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second Hudl profile: 'Burlingame High School - Girls' JV Soccer / F, M / Class of 2027 / Burlingame, CA'. Names the school; class of 2027 agrees. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
         }
       ]
     },
@@ -94790,6 +94827,22 @@
           ],
           "classOf": null,
           "note": "On Burlingame High School Girls' JV Soccer (2025 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25727451",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second Hudl profile: 'Burlingame High School - Girls' JV Soccer / F / Class of 2027 / Burlingame, CA'. Names the school; class of 2027 agrees. Primary, as it is the one that gives the class year. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day.",
+          "primary": true
         }
       ]
     },
@@ -97517,6 +97570,58 @@
           ],
           "classOf": 2026,
           "note": "Her Hudl profile names her club (Red Rock Girls East 18 Leslie; Red Rock Volleyball); class of 2026. On Red Rock Volleyball Club's league roster (2025-26 Red Rock 18 Leslie - Walnut Creek). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p998444999f",
+      "name": "Marie-Kristine Djacga",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21888759",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile as Marie Djacga: 'Sacred Heart Prep - Girls Varsity Soccer / D, M, F / Class of 2027 / Atherton, CA'. Names the school; class of 2027 agrees. A search on the full name 'Marie-Kristine Djacga' misses it. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day.",
+          "primary": true
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20711836",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "A second Hudl profile as Marie Djacga: 'De Anza Force - De Anza Force 2008G ECNL / D / San Mateo, CA', no class year. Linked under the owner's rule of 2026-12-03 (a): the team is one of De Anza Force, a club she is tied to (Force (CA) ECNL G2008/09; her SoccerWire page). Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/marie-kristine-djacga/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed ('Player Claimed: This player is currently claimed'): 'Marie-Kristine Djacga is a 5'6\" Defender in the 2027 class. Djacga attends Sacred Heart Preparatory in California.' Names the school; class of 2027 agrees. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice, 2026-12-19."
         }
       ]
     },
@@ -144619,6 +144724,27 @@
       ]
     },
     {
+      "playerId": "pe653285d87",
+      "name": "Jordyn Bernabe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33371872",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile: 'Sacred Heart Cathedral High School - Girls Varsity Soccer / Class of 2029 / San Francisco, CA', #8 as on the roster. Names the school; class of 2029 agrees. Joined Hudl 2026-12-03. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+        }
+      ]
+    },
+    {
       "playerId": "pe654d554c7",
       "name": "Vihaann Satpute",
       "accounts": [
@@ -153263,6 +153389,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/simone_myers",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile (forward/midfield), class of 2027, hometown San Francisco, the school's own city; it names no school. Linked under the profile rule (b): the class year agrees and the hometown is the school's. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
         }
       ]
     },
