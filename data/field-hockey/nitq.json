@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T20:44:45.922Z",
+  "fetchedAt": "2026-12-19T21:04:43.470Z",
   "fields": [
     {
       "id": "field-1",
@@ -1084,7 +1084,10 @@
       },
       "number": "B5",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        2
+      ],
       "sides": [
         {
           "label": "IFHCK Pegasus",
@@ -1105,7 +1108,7 @@
       ],
       "start": "2026-12-19T15:30:00",
       "startUtc": "2026-12-19T20:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -1119,7 +1122,10 @@
       },
       "number": "B6",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        1
+      ],
       "sides": [
         {
           "label": "Gateway Stars U16",
@@ -1140,7 +1146,7 @@
       ],
       "start": "2026-12-19T15:30:00",
       "startUtc": "2026-12-19T20:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2265,7 +2271,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 8:39:01 PM",
+  "sourceVersion": "v6_12/19/2026 9:03:32 PM",
   "teams": [
     {
       "divisionKey": 1,
