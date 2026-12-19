@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T16:34:45.792Z",
+  "fetchedAt": "2026-12-19T16:45:08.043Z",
   "fields": [
     {
       "id": "field-1",
@@ -508,7 +508,10 @@
       },
       "number": "B10",
       "poolId": null,
-      "score": null,
+      "score": [
+        3,
+        4
+      ],
       "sides": [
         {
           "label": "FHL White",
@@ -529,7 +532,7 @@
       ],
       "start": "2026-12-19T11:00:00",
       "startUtc": "2026-12-19T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2214,7 +2217,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 4:28:24 PM",
+  "sourceVersion": "v6_12/19/2026 4:43:09 PM",
   "teams": [
     {
       "divisionKey": 1,
