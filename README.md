@@ -3376,7 +3376,10 @@ had no club tie, now 70. Every page and source kept was read twice on 2026-12-19
     California commitment lists (2027, 2028), SoccerWire's commitment tracker and monthly announcements, PrepSoccer's
     commitments page and the club pages found nothing else for these rows.
   - Rosters cited that `club-rosters.json` does not keep (Almaden's AFC U13 GA on Hudl, GotSport's Bay Area Surf
-    78301, MVLA 74818 and Palo Alto SC 65077) are cited as `other`, so the club-team check does not read them.
+    78301, MVLA 74818 and Palo Alto SC 65077), or keeps without the player (MVLA 74841, which added Stanford after the
+    copy of 2026-11-26; Almaden's AFC U16 GA, whose 2026 roster has dropped Truong, on its 2024 and 2025 ones), are
+    cited as `other`, so the club-team check does not read them. Kathleen is now a full form of Kate and Giselle of
+    Gigi (`lib/players/nicknames.ts`), for Kate Deteso's and Gigi Mercado's roster names.
 - **Not linked, for the owner.** Saint Francis' "Cho Morales" (#18, F, grade 9): a Hudl page of Anjali Morales on
   the same team, number, position and class, but the page gives another first name. MaxPreps marks six rows' career
   pages claimed on the roster (Adelyn Reierson, Taylor Kim, Sydney Zaelit, Gigi Mercado, Marley Lipps, Kylie Hannah)

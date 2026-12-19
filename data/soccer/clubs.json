@@ -24326,8 +24326,8 @@
       "name": "Paige Truong",
       "club": "almaden-fc",
       "clubTeam": "AFC U16 GA",
-      "status": "current",
-      "asOf": "2026-27",
+      "status": "unknown",
+      "asOf": null,
       "confidence": "medium",
       "sources": [
         {
@@ -24340,14 +24340,14 @@
         },
         {
           "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819098/afc-u16-ga/roster",
-          "kind": "league-roster",
-          "quote": "AFC U16 GA (Almaden FC) | Paige Truong | Class of 2029",
+          "kind": "other",
+          "quote": "AFC U16 GA (Almaden FC), seasons 2024 and 2025 | Paige Truong | Class of 2029",
           "statedSchool": null,
           "statedClassYear": 2029,
           "sourceDate": null
         }
       ],
-      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl roster lists her with the class of 2029. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+      "basis": "Her own Hudl profile, already linked (Leland's team is on it), shows Almaden FC's AFC U16 GA ('2024 - Present', #37) with the class of 2029, which agrees with her grade; the team's Hudl rosters of 2024 and 2025 list her with the class of 2029, its 2026 roster (the kept copy in club-rosters.json) does not, so the status is unknown and the roster is cited as 'other'. The club is in San Jose. No page names the school and the club together: medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     },
     {
       "playerId": "pda3c21c9f3",
@@ -24465,14 +24465,14 @@
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/74841/roster",
-          "kind": "league-roster",
+          "kind": "other",
           "quote": "N1 G2010/11 Madrid (CA) | MVLA | Stanford | Dahlia",
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": "2026-27"
         }
       ],
-      "basis": "MVLA's N1 G2010/11 Madrid on GotSport Rankings (born 2010/2011, admitting her class of 2029) lists her; added since the kept copy of 2026-11-26, which had one row. She is also on MVLA's N1 G2008/09 Gunners Green (GotSport 74821), with Mountain View's Ayla Millan. The club is in Mountain View; no other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
+      "basis": "MVLA's N1 G2010/11 Madrid on GotSport Rankings (born 2010/2011, admitting her class of 2029) lists her; added since the kept copy of 2026-11-26, which had one row, so the page is cited as 'other'. She is also on MVLA's N1 G2008/09 Gunners Green (GotSport 74821), with Mountain View's Ayla Millan. The club is in Mountain View; no other tracked school has the name. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read three times that day (GotSport's members list twice and the rendered roster)."
     },
     {
       "playerId": "p9971165259",
