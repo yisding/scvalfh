@@ -13668,6 +13668,27 @@
       ]
     },
     {
+      "playerId": "p15cd86b332",
+      "name": "Remi Snead",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/remi_snead",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p15cde3016d",
       "name": "Kaitlyn Yu",
       "accounts": [
@@ -20560,6 +20581,27 @@
           ],
           "classOf": 2027,
           "note": "Her SportsRecruits volleyball profile names her club (18 Power; Lakas Volleyball); class of 2027. On Lakas Volleyball Club's league roster (2025-26 Lakas 18 Power). Found by the 2026-12-14 club round (a SportsRecruits address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p1fce319def",
+      "name": "Alexandra Efstratis",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -32340,6 +32382,27 @@
       ]
     },
     {
+      "playerId": "p31ec74fad1",
+      "name": "Mazzy Barker",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/mazzy_barker3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p31f5e6796e",
       "name": "Leo Lee",
       "accounts": [
@@ -39520,6 +39583,27 @@
       ]
     },
     {
+      "playerId": "p3d87d5d5d4",
+      "name": "Amelia Isabella Sinphanich",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/amelia_isabella_sinphanich",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p3d895f0fb8",
       "name": "Carolyn Cordoni",
       "accounts": [
@@ -44640,6 +44724,27 @@
           ],
           "classOf": null,
           "note": "Her Hudl profile names her club (13 Pink; Absolute 12 Pink; Absolute Volleyball Club); no class year. On Absolute Volleyball Club's league roster (2025-26 Absolute 13 Pink). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p4462a5bb67",
+      "name": "Elena Saint Martin dit Martinon",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -77051,6 +77156,27 @@
       ]
     },
     {
+      "playerId": "p78da9e9b59",
+      "name": "Isla Johnson",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isla_johnson5",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p78e2116dc2",
       "name": "Angie Zhang",
       "accounts": [
@@ -86776,6 +86902,27 @@
       ]
     },
     {
+      "playerId": "p87fb8330c1",
+      "name": "Lola Malloy",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "p8812c0c797",
       "name": "Margot Yan",
       "accounts": [
@@ -88374,6 +88521,27 @@
           ],
           "classOf": 2029,
           "note": "Her Hudl profile names her club (15 White; Absolute Volleyball Club); class of 2029. On Absolute Volleyball Club's league roster (2025-26 Absolute 15 White). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p8abc008c9e",
+      "name": "Sadie Franklin",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sadie_franklin4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -98535,6 +98703,27 @@
           ],
           "classOf": 2027,
           "note": "Her Hudl profile names her club (NorCal 15-1 Black; NorCal 16-1 Black; NorCal 17-1 Black; NorCal Volleyball Club); class of 2027. On NorCal Volleyball Club's league roster (2025-26 NorCal 17-1 Black). Found by the 2026-12-14 club round (Hudl athlete search by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "p9ba315b5fc",
+      "name": "Cecilia Garrett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -112720,6 +112909,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pb2318d2857",
+      "name": "Taylor Hartnett",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/taylor_hartnett3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -127415,6 +127625,10 @@
             {
               "build": "field-hockey",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2027,
@@ -127572,6 +127786,27 @@
           ],
           "classOf": 2028,
           "note": "Prep Dig player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). The page names her club (Rage Volleyball Club); class of 2028. On RAGE VBC's league roster (2025-26 RAGE 16 GARREN). Found by the 2026-12-14 round of the top 25 teams of each age group (a Prep Dig address probe by roster name) and read twice, 2026-12-14."
+        }
+      ]
+    },
+    {
+      "playerId": "pcb77cdd8fc",
+      "name": "Ava Abadou",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ava_abadou",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },
@@ -133504,6 +133739,27 @@
       ]
     },
     {
+      "playerId": "pd51cb9247a",
+      "name": "Keira Bromwell",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/keira_bromwell",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+        }
+      ]
+    },
+    {
       "playerId": "pd5296700a2",
       "name": "Yana Jeleva",
       "accounts": [
@@ -138983,6 +139239,27 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pddb2c2e223",
+      "name": "Quinn Sheehan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
         }
       ]
     },

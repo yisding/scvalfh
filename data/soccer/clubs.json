@@ -23552,13 +23552,13 @@
       "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Keira Bromwell'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
     },
     {
-      "playerId": "pdeb7f388a9",
+      "playerId": "pcae7735de2",
       "name": "Gabriella Colant",
       "club": "sf-glens-soccer-club",
       "clubTeam": "08/09G GA",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/642358/roster",
@@ -23567,9 +23567,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4",
+          "kind": "sportsrecruits",
+          "quote": "Academy 09G GA, San Francisco Glens Soccer Club (club, #99)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27, Northwest conference: 08/09G GA (no class year) lists 'Gabriella Colant'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "Girls Academy 2026-27, Northwest conference: 08/09G GA (no class year) lists 'Gabriella Colant'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p1fce319def",
@@ -23578,7 +23586,7 @@
       "clubTeam": "Marin FC ECNL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/56277/40580",
@@ -23587,9 +23595,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3",
+          "kind": "sportsrecruits",
+          "quote": "Marin FC Blue Team, Marin FC (club, #32)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Alexandra Efstratis'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Marin FC ECNL G2008/09 (class year 2027, First Team Player) lists 'Alexandra Efstratis'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p8abc008c9e",
@@ -23726,7 +23742,7 @@
       "clubTeam": "GA 08/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/287147/roster",
@@ -23735,9 +23751,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "kind": "sportsrecruits",
+          "quote": "2009 GA, Silicon Valley Soccer Academy (club, #64)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27, Northwest conference: GA 08/09 (no class year) lists 'Elena Saint Martin dit Martinon'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "Girls Academy 2026-27, Northwest conference: GA 08/09 (no class year) lists 'Elena Saint Martin dit Martinon'. The page gives no class year; the team's birth years admit the class of 2027 her grade gives. No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "pddb2c2e223",
@@ -23746,7 +23770,7 @@
       "clubTeam": "MVLA ECNL RL G2008/09",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/39345/40778",
@@ -23755,9 +23779,17 @@
           "statedSchool": null,
           "statedClassYear": 2027,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "kind": "sportsrecruits",
+          "quote": "09G ECNL RL Gunners, MVLA SC (club, #18)",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Quinn Sheehan'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL RL Girls Golden State 2026-27: MVLA ECNL RL G2008/09 (class year 2027, First Team Player) lists 'Quinn Sheehan'. Its class year agrees with her grade (2027). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits soccer profile, which St. Ignatius' team page links: its profile JSON names St. Ignatius College Preparatory Girls Soccer (San Francisco), the class of 2027, and this club in its club and team block (the page gives no season or date). One page names school and club: high. Read twice, 2026-12-19, the two fetches agreeing."
     },
     {
       "playerId": "p3d87d5d5d4",

@@ -968,6 +968,28 @@
       "checkedOn": "2026-10-06"
     },
     {
+      "slug": "hobart-william-smith",
+      "name": "Hobart and William Smith Colleges",
+      "shortName": "Hobart & William Smith",
+      "city": "Geneva",
+      "state": "NY",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "Liberty League",
+          "url": "https://hwsathletics.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://hwsathletics.com/sports/womens-soccer",
+          "what": "Hobart and William Smith Colleges Athletics' women's soccer page, titled 'William Smith Soccer - Hobart and William Smith Colleges Athletics' (HTTP 200, read 2026-12-19). Embedded Sidearm metadata reads school_division DIII and school_conference Liberty League; the page gives an address in Geneva, NY. William Smith is the colleges' women's teams' name."
+        }
+      ],
+      "checkedOn": "2026-12-19"
+    },
+    {
       "slug": "illinois",
       "name": "University of Illinois Urbana-Champaign",
       "shortName": "Illinois",
@@ -6192,6 +6214,46 @@
         }
       ],
       "basis": "Prep Girls Lacrosse's player page and its California commitments list name Thomas More (its team page there is 'Thomas More High School Lacrosse | San Jose, CA'), class of 2028 (the roster's grade 11) and Denver, 'Committed on 09/17/2026'. Her own SportsRecruits lacrosse profile (address spelled 'appollonia_cortese') gives class of 2028, San Jose, CA, 'Committed to University of Denver', and says she also plays volleyball: she is on Thomas More's varsity volleyball roster. The only roster row of that name. Found by the 2026-12-13 list pass, every page read twice and again at assembly. Denver women's lacrosse is NCAA Division I, Big East. Not signed: class of 2028."
+    },
+    {
+      "playerId": "p4462a5bb67",
+      "name": "Elena Saint Martin dit Martinon",
+      "college": "hobart-william-smith",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-30",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon",
+          "kind": "sportsrecruits",
+          "quote": "2027 • Defense • St. Ignatius College Preparatory Girls Soccer • Pacifica, CA • Committed to Hobart & William Smith Colleges",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-09-30"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, which St. Ignatius' team page links (the list this roster is built from), names St. Ignatius College Preparatory Girls Soccer and the class of 2027 and says committed to Hobart & William Smith Colleges (NCAA DIII, Liberty League; women's soccer, the colleges' William Smith team); the profile JSON dates the commitment entry 2026-09-30. Its bio calls her Elena Martinon. High. Read twice, 2026-12-19 (the server-rendered meta description and the profile JSON, each fetched twice, agreeing). Not on the school's College Athlete Recognition Day list of Nov 10 (Wildcat Sports Report, Nov 19), which names one soccer senior, Gigi Colant: absence, not contradiction."
+    },
+    {
+      "playerId": "pddb2c2e223",
+      "name": "Quinn Sheehan",
+      "college": "macalester",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-06",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10",
+          "kind": "sportsrecruits",
+          "quote": "2027 • Forward • St. Ignatius College Preparatory Girls Soccer • San Francisco, CA • Committed to Macalester College",
+          "statedSchool": "St. Ignatius College Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-06"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile, which St. Ignatius' team page links (the list this roster is built from), names St. Ignatius College Preparatory Girls Soccer and the class of 2027 and says committed to Macalester College (women's soccer); the profile JSON dates the commitment entry 2026-11-06 (UTC; Nov 5 in California). High. Read twice, 2026-12-19 (the server-rendered meta description and the profile JSON, each fetched twice, agreeing). Not on the school's College Athlete Recognition Day list of Nov 10 (Wildcat Sports Report, Nov 19), which names one soccer senior, Gigi Colant: absence, not contradiction."
     }
   ]
 }

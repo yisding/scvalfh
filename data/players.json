@@ -38,11 +38,11 @@
     "classOfConflicts": 247,
     "clubOnly": 5336,
     "multiSeason": 1850,
-    "multiSport": 195,
-    "nameOnly": 1105,
-    "observations": 34840,
-    "players": 17458,
-    "review": 124,
+    "multiSport": 196,
+    "nameOnly": 1104,
+    "observations": 34853,
+    "players": 17457,
+    "review": 123,
     "stintConflicts": 235,
     "stints": 20577,
     "withCareer": 11017
@@ -89303,6 +89303,12 @@
               "name": "Remi Snead",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/remi_snead"
             }
           ],
           "positions": [],
@@ -131847,6 +131853,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/alexandra_efstratis3"
             }
           ],
           "positions": [
@@ -209620,6 +209632,12 @@
               "name": "Mazzy Barker",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/mazzy_barker3"
             }
           ],
           "positions": [],
@@ -258667,6 +258685,12 @@
               "name": "Amelia Isabella Sinphanich",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/amelia_isabella_sinphanich"
             }
           ],
           "positions": [],
@@ -288100,6 +288124,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/elena_saint_martin_dit_martinon"
             }
           ],
           "positions": [
@@ -503847,6 +503877,12 @@
               "name": "Isla Johnson",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isla_johnson5"
             }
           ],
           "positions": [],
@@ -567072,6 +567108,12 @@
               "name": "Lola Malloy",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lola_malloy2"
             }
           ],
           "positions": [],
@@ -578361,6 +578403,12 @@
               "name": "Sadie Franklin",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sadie_franklin4"
             }
           ],
           "positions": [],
@@ -645197,6 +645245,12 @@
               "name": "Cecilia Garrett",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett3"
             }
           ],
           "positions": [],
@@ -735932,6 +735986,12 @@
               "name": "Taylor Hartnett",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/taylor_hartnett3"
             }
           ],
           "positions": [],
@@ -830872,7 +830932,9 @@
       ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pdeb7f388a9"
+      ],
       "id": "pcae7735de2",
       "identifiers": [
         {
@@ -830969,12 +831031,6 @@
             },
             {
               "classOf": 2027,
-              "kind": "sportsrecruits",
-              "src": "profile",
-              "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4"
-            },
-            {
-              "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23576483"
@@ -830985,6 +831041,40 @@
           ],
           "season": "26-27",
           "sport": "field-hockey",
+          "team": "st-ignatius"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Gabriella Colant",
+          "observations": [
+            {
+              "grade": 12,
+              "jersey": "3",
+              "lastName": "Colant",
+              "name": "Gabriella Colant",
+              "positions": [
+                "Midfield, Defense, Forward"
+              ],
+              "src": "school-roster",
+              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/gabriella_colant4"
+            }
+          ],
+          "positions": [
+            "Midfield, Defense, Forward"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
           "team": "st-ignatius"
         }
       ]
@@ -832960,6 +833050,12 @@
               "name": "Ava Abadou",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/ava_abadou"
             }
           ],
           "positions": [],
@@ -873233,6 +873329,12 @@
               "name": "Keira Bromwell",
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/keira_bromwell"
             }
           ],
           "positions": [],
@@ -906798,6 +906900,12 @@
               ],
               "src": "school-roster",
               "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/quinn_sheehan10"
             }
           ],
           "positions": [
@@ -911083,61 +911191,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "academy-volleyball"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pdeb7f388a9",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "gabriellacolant",
-          "sport": "soccer",
-          "team": "st-ignatius"
-        }
-      ],
-      "name": "Gabriella Colant",
-      "nameParts": {
-        "first": "Gabriella",
-        "last": "Colant",
-        "middle": null,
-        "nickname": null
-      },
-      "names": [
-        "Gabriella Colant"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "Gabriella Colant",
-          "observations": [
-            {
-              "grade": 12,
-              "jersey": "3",
-              "lastName": "Colant",
-              "name": "Gabriella Colant",
-              "positions": [
-                "Midfield, Defense, Forward"
-              ],
-              "src": "school-roster",
-              "url": "https://sportsrecruits.com/organization/stignatiuscollegepreparatorygirlssoccer/girls_varsity_soccer"
-            }
-          ],
-          "positions": [
-            "Midfield, Defense, Forward"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "st-ignatius"
         }
       ]
     },
@@ -1044837,23 +1044890,6 @@
       ],
       "sport": "field-hockey",
       "team": "saint-francis"
-    },
-    {
-      "kind": "same-name-other-sport",
-      "names": [
-        "Gabriella Colant"
-      ],
-      "note": "Gabriella Colant (field-hockey) and Gabriella Colant (soccer) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
-      "players": [
-        "pcae7735de2",
-        "pdeb7f388a9"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "field-hockey",
-      "team": "st-ignatius"
     },
     {
       "kind": "same-name-two-careers",
