@@ -5354,6 +5354,28 @@ above), Texas Pride and Windy City.
 **Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each day of play: the 30-byte
 version check each time, the three pages (about 540 KB) only when it moved.
 
+### 1.16e REGIONAL CLUB CHAMPIONSHIPS, REGIONS 3–10 — TourneyMachine's pages, for a rating (`data/field-hockey/ranking-results/`)
+
+Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, printed nowhere on the site.
+
+- **USA Field Hockey's 2026 RCC page** (`usafieldhockey.com/events/2026/april/04/rcc`): "Results by Region" links
+  Regions 3, 4, 5, 6, 7, 8N, 8S, 9, 10 and 11 (no Region 1 or 2); a table per region gives each division's dates,
+  venue and city; the NCC slot table gives each region two or three of the 24 places per age group ("Slots are assigned
+  based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club
+  Ranking and 2025 NCC regional finish").
+- **Each region's results page** (`…/rcc/r<region>`, `r8n`, `r8s`): per division a "Qualified" list, a "Final
+  Standings" list and a "Full Results" link to the TourneyMachine division, which names its tournament. 21 tournaments:
+  one per age group in Regions 3, 4, 5, 6 and 8N, U-14 with U-19 plus U-16 in Regions 7 and 8S, one each in 9 and 10.
+- **TourneyMachine**: the finished-event HTML pages, as §1.16c reads them (`pnpm fetch-past-results --set ranking`).
+  Every game has a score; a level pool game carries the shoot-out winner's mark, which the pool table does not count.
+- **Where the two disagree or differ**: USA Field Hockey names teams its own way ("Northeast Elite" and "NEE", "Rye"
+  for Rye FHA, "Next Level" for Next Level PA, "Lonestar"); the placements use TourneyMachine's names, matched by hand.
+  Region 3 U-19's venue is printed "Boston University & Tuft University, Boston, Mass." and TourneyMachine's place is
+  "Boston, MA • Medford, MA" (the file: Boston University and Tufts University, Boston and Medford); Region 7's city is
+  printed Baltimore, TourneyMachine's Owings Mills (Garrison Forest School's own town; the file uses Owings Mills);
+  Region 10's TourneyMachine place is "Maryland Heights, MO • St. Louis, MO". Two divisions list two teams first (Region
+  6 U-19, Region 8N U-14).
+
 ## 2. Verified constants for 2026-27
 
 ```ts

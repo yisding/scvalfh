@@ -9,6 +9,13 @@
  *   pnpm fetch-past-results --from <dir>             read saved pages instead of the network
  *   pnpm fetch-past-results --captured-on YYYY-MM-DD stamp the files with this day (default: today, UTC)
  *   pnpm fetch-past-results --dry-run                read and report, write nothing
+ *   pnpm fetch-past-results --set ranking            the ranking-results list instead (below)
+ *
+ * Two lists, each written to its own folder:
+ *   - `past` (the default): scripts/lib/past-results-editions.ts → data/field-hockey/past-results/, the archive
+ *     /club-results prints.
+ *   - `ranking`: scripts/lib/ranking-results-editions.ts → data/field-hockey/ranking-results/, events kept only as
+ *     inputs to a national club rating (DESIGN §50): the site prints none of them.
  *
  * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
  * the tournament page once, then each division's page, through lib/sources/http.ts (one request at a time, a second
@@ -34,12 +41,21 @@ import {
 import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
 import { TM_EDITIONS } from './lib/past-results-editions';
+import { RANKING_TM_EDITIONS } from './lib/ranking-results-editions';
 import { assembleTmEdition, keptTmDivisions, type TmEditionConfig } from './lib/past-results-tm';
 
 const USAGE =
-  'Usage: pnpm fetch-past-results [--edition <id>] [--capture <dir>] [--from <dir>] [--captured-on YYYY-MM-DD] [--dry-run]';
+  'Usage: pnpm fetch-past-results [--set past|ranking] [--edition <id>] [--capture <dir>] [--from <dir>] [--captured-on YYYY-MM-DD] [--dry-run]';
+
+/** Each list of editions and the folder, under data/field-hockey/, its files are written to. */
+export const EDITION_SETS = {
+  past: { editions: TM_EDITIONS, folder: 'past-results' },
+  ranking: { editions: RANKING_TM_EDITIONS, folder: 'ranking-results' },
+} as const satisfies Record<string, { editions: readonly TmEditionConfig[]; folder: string }>;
+type SetName = keyof typeof EDITION_SETS;
 
 interface Args {
+  set: SetName;
   editions: TmEditionConfig[];
   capture: string | null;
   from: string | null;
@@ -49,12 +65,14 @@ interface Args {
 
 function parseArgs(argv: readonly string[]): Args | null {
   const args: Args = {
-    editions: [...TM_EDITIONS],
+    set: 'past',
+    editions: [],
     capture: null,
     from: null,
     capturedOn: new Date().toISOString().slice(0, 10),
     dryRun: false,
   };
+  let edition: string | null = null;
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => {
@@ -62,11 +80,11 @@ function parseArgs(argv: readonly string[]): Args | null {
       if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
       return v;
     };
-    if (flag === '--edition') {
-      const id = value();
-      const one = TM_EDITIONS.find((e) => e.id === id);
-      if (!one) throw new Error(`unknown edition ${id}: expected one of ${TM_EDITIONS.map((e) => e.id).join(', ')}`);
-      args.editions = [one];
+    if (flag === '--edition') edition = value();
+    else if (flag === '--set') {
+      const v = value();
+      if (!Object.hasOwn(EDITION_SETS, v)) throw new Error(`--set takes ${Object.keys(EDITION_SETS).join(' or ')}\n${USAGE}`);
+      args.set = v as SetName;
     } else if (flag === '--capture') args.capture = path.resolve(value());
     else if (flag === '--from') args.from = path.resolve(value());
     else if (flag === '--captured-on') {
@@ -79,6 +97,12 @@ function parseArgs(argv: readonly string[]): Args | null {
       return null;
     } else throw new Error(`unknown flag ${flag}\n${USAGE}`);
   }
+  const list = EDITION_SETS[args.set].editions;
+  if (edition !== null) {
+    const one = list.find((e) => e.id === edition);
+    if (!one) throw new Error(`unknown ${args.set} edition ${edition}: expected one of ${list.map((e) => e.id).join(', ')}`);
+    args.editions = [one];
+  } else args.editions = [...list];
   return args;
 }
 
@@ -102,7 +126,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     return body;
   };
 
-  const outDir = path.resolve(import.meta.dirname, '..', 'data', 'field-hockey', 'past-results');
+  const outDir = path.resolve(import.meta.dirname, '..', 'data', 'field-hockey', EDITION_SETS[args.set].folder);
   for (const config of args.editions) {
     const tournamentUrl = tmTournamentPageUrl(config.tournamentId);
     const tournament = parseTmTournamentPage(await read(config.id, null, tournamentUrl));

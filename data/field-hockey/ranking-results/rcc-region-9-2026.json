@@ -1,0 +1,1248 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "IFHCK, FDL and Pinnacle qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "ifhck"
+        },
+        {
+          "place": 2,
+          "team": "fdl"
+        },
+        {
+          "place": 3,
+          "team": "pinnacle-field-hockey"
+        },
+        {
+          "place": 4,
+          "team": "fhl"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 27,
+              "gf": 29,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "ifhck",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 16,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "fdl",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "pinnacle-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -30,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "louisville-magic",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "louisville-magic",
+          "name": "Louisville Magic"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Louisville Magic",
+              "seed": null,
+              "team": "louisville-magic"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-29",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": 3,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "Louisville Magic",
+              "seed": 3,
+              "team": "louisville-magic"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": 1,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "FHL",
+              "seed": 2,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": 1,
+              "team": "ifhck"
+            },
+            {
+              "label": "FDL",
+              "seed": 2,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "Rachel Baker Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "IFHCK and Pinnacle qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "ifhck"
+        },
+        {
+          "place": 2,
+          "team": "pinnacle-field-hockey"
+        },
+        {
+          "place": 3,
+          "team": "fhl"
+        },
+        {
+          "place": 4,
+          "team": "fdl"
+        },
+        {
+          "place": 5,
+          "team": "bluegrass-premier"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pinnacle-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fdl",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-premier",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 23,
+              "gf": 24,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 11,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -26,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "louisville-magic",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-premier",
+          "name": "Bluegrass Premier"
+        },
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "louisville-magic",
+          "name": "Louisville Magic"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Pittsburgh Venom",
+              "seed": null,
+              "team": "pittsburgh-venom"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Pittsburgh Venom",
+              "seed": null,
+              "team": "pittsburgh-venom"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-30",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": 1,
+              "team": "fdl"
+            },
+            {
+              "label": "FHL",
+              "seed": 2,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": 1,
+              "team": "ifhck"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": 2,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL",
+              "seed": null,
+              "team": "fdl"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-31",
+          "field": "Rachel Baker Field",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": 3,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "Pittsburgh Venom",
+              "seed": 3,
+              "team": "pittsburgh-venom"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-31",
+          "field": "University of Louisville",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "IFHCK, FHL and Pinnacle qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "ifhck"
+        },
+        {
+          "place": 2,
+          "team": "fhl"
+        },
+        {
+          "place": 3,
+          "team": "pinnacle-field-hockey"
+        },
+        {
+          "place": 4,
+          "team": "fdl"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fdl",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-elite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pittsburgh-venom",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-elite",
+          "name": "Bluegrass Elite"
+        },
+        {
+          "club": null,
+          "key": "fdl",
+          "name": "FDL"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "pittsburgh-venom",
+          "name": "Pittsburgh Venom"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-31",
+  "id": "rcc-region-9-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 9",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Louisville, Ky.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260428205408517bfd94bc868214e",
+  "series": "rcc-region-9",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 9 RCC May 29 - 31, 2026 Louisville, KY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260428205408517bfd94bc868214e",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 9 RCC"
+    },
+    {
+      "quote": "U-14 Qualified IFHCK FDL Pinnacle Final Standings IFHCK FDL Pinnacle FHL … U-16 Qualified IFHCK Pinnacle Final Standings IFHCK Pinnacle FHL FDL Bluegrass Premier … U-19 Qualified IFHCK FHL Pinnacle Final Standings IFHCK FHL Pinnacle FDL",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r9",
+      "what": "USA Field Hockey’s Region 9 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 May 29-31 University of Louisville Louisville, Ky. … U-16 May 29-31 University of Louisville Louisville, Ky. … U-19 May 29-31 University of Louisville Louisville, Ky. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-29",
+  "venue": "University of Louisville"
+}

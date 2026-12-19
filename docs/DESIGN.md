@@ -6916,6 +6916,8 @@ hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SO
   Devils" (a RUSH and VCRD squad), HTC teams that do not say which coast, "Lightning" outside California.
 - **Left out**: the NIT U-10/U-12 weekend and the fifteen NIT qualifiers (no calendar entry, no California team), and
   Roseville's fall 2026 league (this season, and its printed tables contradict its games).
+- **Kept elsewhere** (§50): the 2026 Regional Club Championships of Regions 3 to 10, captured as inputs to a national
+  club rating into `data/field-hockey/ranking-results/`, which no page reads.
 
 ### 44.2 Pages
 
@@ -7324,3 +7326,34 @@ committed file and the same file with every game final and every crossover side 
 
 First-load JS is held to `standings` + 24 KB like the other events' (475–479 KB). The data files are 69 KB and 9 KB
 raw, small beside Shooting Star's.
+
+## 50. Regional Club Championships kept for a national rating (2026-12-19)
+
+Owner ask, 2026-12-19, after reading USA Field Hockey's December club rankings against their own results: "Can we add
+the other regional championships to the repo?" The 2026 Regional Club Championships (RCC) of Regions 3 to 10 are kept as
+data for a game-by-game national club rating, and **the site prints none of them** (the owner's choice the same day,
+"Data only"): no California team plays in them, as §44.1 left the NIT qualifiers out for the same reason. Region 11's
+edition stays in the /club-results archive (§44), where it was.
+
+- **One file per TourneyMachine tournament**, `data/field-hockey/ranking-results/<id>.json`, in the archive's shape
+  (`lib/past-results/schema.ts`): 21 files, 27 divisions (U-14, U-16 and U-19 of each region), 522 games, every one
+  with a score. Most regions played each age group on its own weekend, often at its own venue, and an edition has one
+  set of dates and one place, so Region 3's U-14 is `rcc-region-3-u14-2026`; Regions 7 and 8S played U-14 and U-19
+  together (`rcc-region-7-u14-u19-2026`), Regions 9 and 10 all three (`rcc-region-9-2026`). `series` is the region
+  (`rcc-region-3`), shared by its tournaments.
+- **Captured by the archive's script**, from its own list: `scripts/lib/ranking-results-editions.ts` (each division's
+  USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
+  the ranking folder. `scripts/lib/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`,
+  `components/` or `lib/` names it (`tests/ranking-results-file.test.ts`), so the Worker and the pages carry none of it.
+- **Places are USA Field Hockey's "Final Standings"**, in TourneyMachine's spelling of each team, and they can differ
+  from a round robin's table order (Region 10 U-14: Lone Star 4th, Aim 5th, though the table prints Aim first). Two
+  divisions list two teams first (Region 6 U-19, whose final was 0–0, and Region 8N U-14): their first two places are
+  left open and the division note quotes the page.
+- **No team is tied to a club**: none of these clubs is on the site, and HTC's Region 4 teams do not say which coast.
+  `next` is empty (no page here holds a next edition); `region` is `national`.
+- **For a rating**: a pool game level at full time was decided by a shoot-out, and TourneyMachine marks the shoot-out's
+  winner on the game while its table counts the game a tie (40 such games). A rating should read the score, a draw;
+  the test holds every pool table to its games counted that way. USA Field Hockey's 2026 RCC pages list Regions 3 to 11
+  only: there is no Region 1 or 2 event to capture.
+- **Not built here**: the rating itself, and the team identity it needs across events: a club's "U19 Red" at a
+  showcase need not be the team it sends to its RCC, and a club may rest its best players at an event.

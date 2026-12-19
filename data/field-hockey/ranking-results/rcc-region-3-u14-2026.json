@@ -1,0 +1,1216 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree",
+              "seed": null,
+              "team": "pine-tree"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Pine Tree",
+              "seed": null,
+              "team": "pine-tree"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCU",
+              "seed": null,
+              "team": "wcu"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Maine Styx",
+              "seed": null,
+              "team": "maine-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "WCU",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree",
+              "seed": 1,
+              "team": "pine-tree"
+            },
+            {
+              "label": "Premier",
+              "seed": 2,
+              "team": "premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": 1,
+              "team": "strikers"
+            },
+            {
+              "label": "Patriot",
+              "seed": 2,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 1,
+              "team": "wizards"
+            },
+            {
+              "label": "Summit",
+              "seed": 2,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": 1,
+              "team": "nee"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": 2,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maine Styx",
+              "seed": 4,
+              "team": "maine-styx"
+            },
+            {
+              "label": "Seacoast",
+              "seed": 4,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": 3,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": 3,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCU",
+              "seed": 3,
+              "team": "wcu"
+            },
+            {
+              "label": "Allegiance",
+              "seed": 3,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree",
+              "seed": null,
+              "team": "pine-tree"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "WCU",
+              "seed": null,
+              "team": "wcu"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B47",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree",
+              "seed": null,
+              "team": "pine-tree"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Northeast Elite and Pine Tree Premier qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "nee"
+        },
+        {
+          "place": 2,
+          "team": "pine-tree"
+        },
+        {
+          "place": 3,
+          "team": "wizards"
+        },
+        {
+          "place": 4,
+          "team": "patriot"
+        },
+        {
+          "place": 5,
+          "team": "strikers"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pine-tree",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "patriot",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "nee",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "summit",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "wcu",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "cape-ann",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "allegiance",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "maine-styx",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "premier",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-cod",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance"
+        },
+        {
+          "club": null,
+          "key": "cape-ann",
+          "name": "Cape Ann"
+        },
+        {
+          "club": null,
+          "key": "cape-cod",
+          "name": "Cape Cod"
+        },
+        {
+          "club": null,
+          "key": "maine-styx",
+          "name": "Maine Styx"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "patriot",
+          "name": "Patriot"
+        },
+        {
+          "club": null,
+          "key": "pine-tree",
+          "name": "Pine Tree"
+        },
+        {
+          "club": null,
+          "key": "premier",
+          "name": "Premier"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "summit",
+          "name": "Summit"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcu",
+          "name": "WCU"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-07",
+  "id": "rcc-region-3-u14-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 3 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Epping, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026050615245515138739a521e1946",
+  "series": "rcc-region-3",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 3 U14 RCC Jun 6 - 7, 2026 Epping, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026050615245515138739a521e1946",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 3 U14 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Northeast Elite Pine Tree Premier Final Standings NEE Pine Tree Wizards Patriot Strikers",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r3",
+      "what": "USA Field Hockey’s Region 3 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 June 6-7 Seacoast United Outdoor Complex Epping, N.H. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-06-06",
+  "venue": "Seacoast United Outdoor Complex"
+}

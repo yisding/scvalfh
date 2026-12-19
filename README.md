@@ -407,6 +407,18 @@ A hand-read edition (a Northern California tournament's organizer page, a league
 `lib/past-results/schema.ts` directly; DATA-SOURCES §1.16c lists the sources. `pnpm test` validates every file and its
 joins to the clubs and the club calendar.
 
+**Regional championships kept for a rating** (DESIGN §50). The 2026 Regional Club Championships of Regions 3 to 10 (21
+TourneyMachine tournaments, 522 games) are in `data/field-hockey/ranking-results/`, in the same file shape, as inputs
+to a national club rating; no page reads them. Their list is `scripts/lib/ranking-results-editions.ts`, and the same
+script captures them into that folder:
+
+```
+pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --edition <id> for one
+```
+
+`tests/ranking-results-file.test.ts` checks every file against the list and USA Field Hockey's pages (DATA-SOURCES
+§1.16e), and that no module of the site names the folder.
+
 **Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published
 them, a name and a shirt number each, and only in a division whose `age` is U14 or older (open, adult, U19, U18, U16,
 U14). The file check refuses a roster in a U12 or younger division, or in one with no age given; never add a grade,

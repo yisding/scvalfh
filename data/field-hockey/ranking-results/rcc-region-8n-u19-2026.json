@@ -1,0 +1,559 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            },
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Elevate U19",
+              "seed": null,
+              "team": "elevate-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            },
+            {
+              "label": "Elevate U19",
+              "seed": null,
+              "team": "elevate-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u19-saints-hockey-rocks"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            },
+            {
+              "label": "Elevate U19",
+              "seed": null,
+              "team": "elevate-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "U19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u19-saints-hockey-rocks"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": 1,
+              "team": "focus-black"
+            },
+            {
+              "label": "Metro HC",
+              "seed": 2,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": 1,
+              "team": "relentless-u19-blaze"
+            },
+            {
+              "label": "U19 Saints Hockey Rocks",
+              "seed": 2,
+              "team": "u19-saints-hockey-rocks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": 3,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": 3,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "U19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u19-saints-hockey-rocks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Focus and Relentless qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "focus-black"
+        },
+        {
+          "place": 2,
+          "team": "relentless-u19-blaze"
+        },
+        {
+          "place": 3,
+          "team": "metro-hc"
+        },
+        {
+          "place": 4,
+          "team": "u19-saints-hockey-rocks"
+        },
+        {
+          "place": 5,
+          "team": "hammers-u19-blue"
+        },
+        {
+          "place": 6,
+          "team": "nova-field-hockey-xtreme"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-saints-hockey-rocks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nova-field-hockey-xtreme",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "relentless-u19-blaze",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "elevate-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "elevate-u19",
+          "name": "Elevate U19"
+        },
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-blue",
+          "name": "Hammers U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "NoVa Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "relentless-u19-blaze",
+          "name": "Relentless U19 Blaze"
+        },
+        {
+          "club": null,
+          "key": "u19-saints-hockey-rocks",
+          "name": "U19 Saints Hockey Rocks"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-03",
+  "id": "rcc-region-8n-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 8N (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202604101506286169e2fb693552842",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 8N U19 RCC May 2 - 3, 2026 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202604101506286169e2fb693552842",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 8N U19 RCC"
+    },
+    {
+      "quote": "U-19 Qualified Focus Relentless Final Standings Focus Relentless Metro HC Saints Hockey Hammers NoVa Xtreme",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r8n",
+      "what": "USA Field Hockey’s Region 8N results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-19 May 2-3 Regional Training Center Virginia Beach, Va. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-02",
+  "venue": "Regional Training Center"
+}

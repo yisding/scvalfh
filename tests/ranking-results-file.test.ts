@@ -1,0 +1,202 @@
+/**
+ * The 2026 Regional Club Championships of Regions 3 to 10, kept as inputs to a national club rating only
+ * (data/field-hockey/ranking-results/, DESIGN §50, DATA-SOURCES §1.16e): every file is the capture list's, validates
+ * and holds what USA Field Hockey's pages state; the site never reads or imports the folder.
+ */
+
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { getPastEditions } from '../lib/past-results/past-results';
+import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
+import { RANKING_RESULTS_DIR, readRankingEditions } from '../scripts/lib/ranking-results';
+import { REPO } from './helpers';
+
+const editions = readRankingEditions(REPO);
+const edition = (id: string) => editions.find((e) => e.id === id)!;
+const teamName = (id: string, age: string, key: string | undefined) =>
+  edition(id)
+    .divisions.find((d) => d.name.startsWith(age))!
+    .teams.find((t) => t.key === key)?.name;
+
+describe('the files', () => {
+  it('are the capture list’s, one per TourneyMachine tournament, each named for its id', () => {
+    const files = readdirSync(path.join(REPO, RANKING_RESULTS_DIR))
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.slice(0, -'.json'.length))
+      .sort();
+    expect(files).toEqual(RANKING_TM_EDITIONS.map((c) => c.id).sort());
+    expect(files).toHaveLength(21);
+    for (const c of RANKING_TM_EDITIONS) expect(edition(c.id).resultsUrl, c.id).toContain(c.tournamentId);
+  });
+
+  it('are national events tied to no club, with no next edition on this site, read after they ended', () => {
+    for (const e of editions) {
+      expect(e.kind, e.id).toBe('national-event');
+      expect(e.region, e.id).toBe('national');
+      expect(e.next, e.id).toEqual({ calendarId: null, href: null });
+      expect(e.calendarId, e.id).toBeNull();
+      expect(e.clubNote, e.id).toBeNull();
+      expect(
+        e.divisions.every((d) => d.teams.every((t) => t.club === null)),
+        e.id,
+      ).toBe(true);
+      expect(e.capturedOn >= (e.end ?? e.start), e.id).toBe(true);
+      expect(
+        e.sources.map((s) => s.url).filter((u) => u.includes('usafieldhockey.com')),
+        e.id,
+      ).toHaveLength(2);
+    }
+  });
+
+  it('hold every age group of every region once: 27 divisions, 522 games, each with a score', () => {
+    const divisions = editions.flatMap((e) => e.divisions.map((d) => `${e.series} ${d.name}`));
+    expect(divisions).toHaveLength(27);
+    expect(new Set(divisions).size).toBe(27);
+    const games = editions.flatMap((e) => e.divisions.flatMap((d) => d.games));
+    expect(games).toHaveLength(522);
+    expect(games.every((g) => g.score !== null)).toBe(true);
+  });
+
+  it('are not the archive’s: no id or series of /club-results, Region 11 included', () => {
+    const archive = getPastEditions();
+    const ids = new Set(archive.map((e) => e.id));
+    const series = new Set(archive.map((e) => e.series));
+    for (const e of editions) {
+      expect(ids.has(e.id), e.id).toBe(false);
+      expect(series.has(e.series), e.series).toBe(false);
+    }
+  });
+});
+
+describe('what USA Field Hockey states', () => {
+  it('every division places at least its top four, and names its NCC qualifiers in its note', () => {
+    for (const e of editions) {
+      for (const d of e.divisions) {
+        const places = d.placements.map((p) => p.place);
+        expect(Math.max(...places), `${e.id} ${d.name}`).toBeGreaterThanOrEqual(4);
+        expect(d.note, `${e.id} ${d.name}`).toMatch(/qualified for the National Club Championship\./);
+      }
+    }
+  });
+
+  it('leaves a shared first place open, and says why: Region 6 U-19 (a 0–0 final) and Region 8N U-14', () => {
+    const open = editions.flatMap((e) => e.divisions.filter((d) => !d.placements.some((p) => p.place === 1)).map((d) => `${e.id} ${d.name}`));
+    expect(open).toEqual(['rcc-region-8n-u14-2026 U-14 Girls', 'rcc-region-6-u19-2026 U-19 Girls']);
+    const r6 = edition('rcc-region-6-u19-2026').divisions[0];
+    expect(r6.placements.map((p) => p.place)).toEqual([3, 4]);
+    expect(r6.note).toContain('1. New Heights 1. Jersey Intensity');
+    const final = r6.games.find((g) => g.number === 'B11')!;
+    expect(final.sides.map((s) => s.label)).toEqual(['New Heights', 'Jersey Intensity']);
+    expect(final.score).toEqual([0, 0]);
+  });
+
+  it('the champions, in TourneyMachine’s spelling where USA Field Hockey’s differs', () => {
+    const champion = (id: string, age: string) =>
+      teamName(
+        id,
+        age,
+        edition(id)
+          .divisions.find((d) => d.name.startsWith(age))!
+          .placements.find((p) => p.place === 1)?.team,
+      );
+    expect(champion('rcc-region-3-u14-2026', 'U-14')).toBe('NEE');
+    expect(champion('rcc-region-5-u19-2026', 'U-19')).toBe('WC Eagles');
+    expect(champion('rcc-region-8s-u14-u19-2026', 'U-14')).toBe('Key Biscayne Field Hockey');
+    expect(champion('rcc-region-10-2026', 'U-16')).toBe('Windy City');
+  });
+
+  it('places are USA Field Hockey’s, not the pool table’s order (Region 10 U-14: Lone Star 4th, Aim 5th)', () => {
+    const d = edition('rcc-region-10-2026').divisions.find((x) => x.name === 'U-14 Girls')!;
+    const name = (key: string) => d.teams.find((t) => t.key === key)!.name;
+    expect(d.pools[0].rows.map((r) => name(r.team))).toEqual(['Texas Pride', 'Gateway', 'Windy City', 'Aim', 'Lone Star']);
+    expect(d.placements.map((p) => name(p.team))).toEqual(['Texas Pride', 'Gateway', 'Windy City', 'Lone Star', 'Aim']);
+  });
+});
+
+describe('the games', () => {
+  it('every pool table agrees with its pool games counted by the score: a level game is a tie in the table', () => {
+    for (const e of editions) {
+      for (const d of e.divisions) {
+        for (const row of d.pools.flatMap((p) => p.rows)) {
+          const games = d.games.filter((g) => g.stage === 'pool' && g.sides.some((s) => s.team === row.team));
+          const mine = (g: (typeof games)[number]) => g.score![g.sides.findIndex((s) => s.team === row.team)];
+          const theirs = (g: (typeof games)[number]) => g.score![1 - g.sides.findIndex((s) => s.team === row.team)];
+          const at = `${e.id} ${d.name} ${row.team}`;
+          expect(games.filter((g) => mine(g) > theirs(g)).length, at).toBe(row.w);
+          expect(games.filter((g) => mine(g) < theirs(g)).length, at).toBe(row.l);
+          expect(games.filter((g) => mine(g) === theirs(g)).length, at).toBe(row.t);
+          expect(
+            games.reduce((n, g) => n + mine(g), 0),
+            at,
+          ).toBe(row.gf);
+        }
+      }
+    }
+  });
+
+  it('a level game can still name a winner, the shoot-out’s: 40 of them, which a rating reads as draws', () => {
+    const shootouts = editions.flatMap((e) => e.divisions.flatMap((d) => d.games)).filter((g) => g.score![0] === g.score![1] && g.winner !== null);
+    expect(shootouts).toHaveLength(40);
+  });
+});
+
+describe('the capture list', () => {
+  it('names an edition for its region and the age groups its tournament held, all three left unsaid', () => {
+    const base = {
+      tournamentId: 'h1',
+      start: '2026-05-01',
+      end: '2026-05-02',
+      venue: 'V',
+      place: 'P',
+    };
+    const div = (tmName: string) => ({
+      tmName,
+      schedule: 's',
+      results: 'r',
+      placements: [],
+      qualified: ['A', 'B'],
+    });
+    expect(
+      rccEdition({
+        ...base,
+        region: '8S',
+        divisions: [div('U-14 Girls'), div('U-19 Girls')],
+      }),
+    ).toMatchObject({
+      id: 'rcc-region-8s-u14-u19-2026',
+      series: 'rcc-region-8s',
+      name: '2026 Regional Club Championship, Region 8S (U-14 and U-19)',
+      divisionNotes: {
+        'U-14 Girls': 'A and B qualified for the National Club Championship.',
+      },
+    });
+    expect(
+      rccEdition({
+        ...base,
+        region: '9',
+        divisions: ['U-14 Girls', 'U-16 Girls', 'U-19 Girls'].map(div),
+      }).id,
+    ).toBe('rcc-region-9-2026');
+    expect(() => rccEdition({ ...base, region: '9', divisions: [div('Open')] })).toThrow(/no age/);
+  });
+});
+
+describe('read by scripts, never by the site', () => {
+  function* sourceFiles(dir: string): Generator<string> {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) yield* sourceFiles(p);
+      else if (/\.(ts|tsx|mts|js|mjs)$/.test(e.name)) yield p;
+    }
+  }
+
+  it('no module of the site names the folder or its reader', () => {
+    const files = ['app', 'components', 'lib'].flatMap((r) => [...sourceFiles(path.join(REPO, r))]);
+    expect(files.length).toBeGreaterThan(300);
+    const offenders = files.filter((f) => /ranking-results/.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+});

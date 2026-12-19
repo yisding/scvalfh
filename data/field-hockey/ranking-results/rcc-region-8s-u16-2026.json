@@ -1,0 +1,416 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-23",
+          "field": "Queens University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            },
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Queens University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Tankers",
+              "seed": null,
+              "team": "charlotte-ambush-tankers"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Queens University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne FH U16",
+              "seed": null,
+              "team": "key-biscayne-fh-u16"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Queens University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Queens University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Tankers",
+              "seed": null,
+              "team": "charlotte-ambush-tankers"
+            },
+            {
+              "label": "Key Biscayne FH U16",
+              "seed": null,
+              "team": "key-biscayne-fh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            },
+            {
+              "label": "Key Biscayne FH U16",
+              "seed": null,
+              "team": "key-biscayne-fh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            },
+            {
+              "label": "Charlotte Ambush Tankers",
+              "seed": null,
+              "team": "charlotte-ambush-tankers"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Key Biscayne FH U16",
+              "seed": null,
+              "team": "key-biscayne-fh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Tankers",
+              "seed": null,
+              "team": "charlotte-ambush-tankers"
+            },
+            {
+              "label": "Florida United U16",
+              "seed": null,
+              "team": "florida-united-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "Florida United and BULL CITY qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "florida-united-u16"
+        },
+        {
+          "place": 2,
+          "team": "bull-city"
+        },
+        {
+          "place": 3,
+          "team": "key-biscayne-fh-u16"
+        },
+        {
+          "place": 4,
+          "team": "charlotte-ambush-tankers"
+        },
+        {
+          "place": 5,
+          "team": "rise-up-fhc"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "florida-united-u16",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 12,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "bull-city",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "key-biscayne-fh-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "charlotte-ambush-tankers",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "rise-up-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-tankers",
+          "name": "Charlotte Ambush Tankers"
+        },
+        {
+          "club": null,
+          "key": "florida-united-u16",
+          "name": "Florida United U16"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-fh-u16",
+          "name": "Key Biscayne FH U16"
+        },
+        {
+          "club": null,
+          "key": "rise-up-fhc",
+          "name": "Rise Up FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-24",
+  "id": "rcc-region-8s-u16-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 8S (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260428150635608ef883fab73384c",
+  "series": "rcc-region-8s",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 8S U16 RCC May 23 - 24, 2026 Charlotte, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260428150635608ef883fab73384c",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 8S U16 RCC"
+    },
+    {
+      "quote": "U-16 Qualified Florida United BULL CITY Final Standings Florida United BULL CITY Key Biscayne Charlotte Ambush Rise Up",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r8s",
+      "what": "USA Field Hockey’s Region 8S results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-16 May 23-24 Queens University of Charlotte Charlotte, N.C. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-23",
+  "venue": "Queens University of Charlotte"
+}

@@ -1,0 +1,938 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "James Vick Dragons",
+              "seed": null,
+              "team": "james-vick-dragons"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Marabona Field Hockey",
+              "seed": null,
+              "team": "marabona-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "James Vick Dragons",
+              "seed": null,
+              "team": "james-vick-dragons"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "Marabona Field Hockey",
+              "seed": null,
+              "team": "marabona-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "James Vick Dragons",
+              "seed": null,
+              "team": "james-vick-dragons"
+            },
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "DIME",
+              "seed": null,
+              "team": "dime"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "DIME",
+              "seed": null,
+              "team": "dime"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "DIME",
+              "seed": null,
+              "team": "dime"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Marabona Field Hockey",
+              "seed": null,
+              "team": "marabona-field-hockey"
+            },
+            {
+              "label": "James Vick Dragons",
+              "seed": null,
+              "team": "james-vick-dragons"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "DIME",
+              "seed": null,
+              "team": "dime"
+            },
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Marabona Field Hockey",
+              "seed": null,
+              "team": "marabona-field-hockey"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": 1,
+              "team": "agh"
+            },
+            {
+              "label": "FHCC",
+              "seed": 2,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Smith Field",
+          "label": null,
+          "number": "B16",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DIME",
+              "seed": 5,
+              "team": "dime"
+            },
+            {
+              "label": "James Vick Dragons",
+              "seed": 5,
+              "team": "james-vick-dragons"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": 1,
+              "team": "htc"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": 2,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Smith Field",
+          "label": null,
+          "number": "B14",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": 4,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": 4,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": 3,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Marabona Field Hockey",
+              "seed": 3,
+              "team": "marabona-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Hicks Field",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "AGH and Rye FHA qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "agh"
+        },
+        {
+          "place": 2,
+          "team": "rye-fha"
+        },
+        {
+          "place": 3,
+          "team": "htc"
+        },
+        {
+          "place": 4,
+          "team": "fhcc"
+        },
+        {
+          "place": 5,
+          "team": "ct-elite"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 31,
+              "gf": 32,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "agh",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 13,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "rye-fha",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 12,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "ct-elite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 6,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "aim-athletes",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -29,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "dime",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 17,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "htc",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 13,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "fhcc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "marabona-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "new-york-h-c",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "james-vick-dragons",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim-athletes",
+          "name": "AIM Athletes"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "dime",
+          "name": "DIME"
+        },
+        {
+          "club": null,
+          "key": "fhcc",
+          "name": "FHCC"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "james-vick-dragons",
+          "name": "James Vick Dragons"
+        },
+        {
+          "club": null,
+          "key": "marabona-field-hockey",
+          "name": "Marabona Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "rye-fha",
+          "name": "Rye FHA"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-14",
+  "id": "rcc-region-4-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 4 (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Middletown, Conn.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260518201649856dd6e0242a17841",
+  "series": "rcc-region-4",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 4 U19 RCC Jun 13 - 14, 2026 Middletown, CT",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260518201649856dd6e0242a17841",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 4 U19 RCC"
+    },
+    {
+      "quote": "U-19 Qualified AGH Rye FHA Final Standings AGH Rye FHA HTC FHCC CT Elite",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r4",
+      "what": "USA Field Hockey’s Region 4 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-19 June 13-14 Wesleyan University Middletown, Conn. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-06-13",
+  "venue": "Wesleyan University"
+}

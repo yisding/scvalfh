@@ -1,0 +1,769 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Cavalry",
+              "seed": null,
+              "team": "charlotte-ambush-cavalry"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Cavalry",
+              "seed": null,
+              "team": "charlotte-ambush-cavalry"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Cavalry",
+              "seed": null,
+              "team": "charlotte-ambush-cavalry"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Cavalry",
+              "seed": 3,
+              "team": "charlotte-ambush-cavalry"
+            },
+            {
+              "label": "Florida United",
+              "seed": 4,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": 1,
+              "team": "bull-city"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": 2,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Key Biscayne and BULL CITY qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "key-biscayne-field-hockey"
+        },
+        {
+          "place": 2,
+          "team": "bull-city"
+        },
+        {
+          "place": 3,
+          "team": "charlotte-ambush-cavalry"
+        },
+        {
+          "place": 4,
+          "team": "florida-united"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "bull-city",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "key-biscayne-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "charlotte-ambush-cavalry",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "florida-united",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-cavalry",
+          "name": "Charlotte Ambush Cavalry"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-field-hockey",
+          "name": "Key Biscayne Field Hockey"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            },
+            {
+              "label": "Charlotte Ambush Camo",
+              "seed": null,
+              "team": "charlotte-ambush-camo"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-02",
+          "field": "Duke University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Camo",
+              "seed": null,
+              "team": "charlotte-ambush-camo"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": 3,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": 3,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": 1,
+              "team": "bull-city"
+            },
+            {
+              "label": "Charlotte Ambush Camo",
+              "seed": 2,
+              "team": "charlotte-ambush-camo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United",
+              "seed": 1,
+              "team": "florida-united"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": 2,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush Camo",
+              "seed": null,
+              "team": "charlotte-ambush-camo"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Duke University",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Florida United",
+              "seed": null,
+              "team": "florida-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "BULL CITY and Florida United qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "bull-city"
+        },
+        {
+          "place": 2,
+          "team": "florida-united"
+        },
+        {
+          "place": 3,
+          "team": "charlotte-ambush-camo"
+        },
+        {
+          "place": 4,
+          "team": "key-biscayne-field-hockey"
+        },
+        {
+          "place": 5,
+          "team": "atlanta-fhc"
+        },
+        {
+          "place": 6,
+          "team": "rise-up-fhc"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "bull-city",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "key-biscayne-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "atlanta-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "florida-united",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 1,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "charlotte-ambush-camo",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "rise-up-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "atlanta-fhc",
+          "name": "Atlanta FHC"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-camo",
+          "name": "Charlotte Ambush Camo"
+        },
+        {
+          "club": null,
+          "key": "florida-united",
+          "name": "Florida United"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-field-hockey",
+          "name": "Key Biscayne Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "rise-up-fhc",
+          "name": "Rise Up FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-03",
+  "id": "rcc-region-8s-u14-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 8S (U-14 and U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Durham, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260410130720232e46b712ce95349",
+  "series": "rcc-region-8s",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 8S U14 & U19 RCC May 2 - 3, 2026 Durham, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260410130720232e46b712ce95349",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 8S U14 & U19 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Key Biscayne BULL CITY Final Standings Key Biscayne BULL CITY Charlotte Ambush Florida United … U-19 Qualified BULL CITY Florida United Final Standings BULL CITY Florida United Charlotte Ambush Key Biscayne Atlanta FHC Rise Up FHC",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r8s",
+      "what": "USA Field Hockey’s Region 8S results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 May 2-3 Duke University Durham, N.C. … U-19 May 2-3 Duke University Durham, N.C. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-02",
+  "venue": "Duke University"
+}
