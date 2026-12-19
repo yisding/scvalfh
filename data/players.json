@@ -40,7 +40,7 @@
     "multiSeason": 1850,
     "multiSport": 197,
     "nameOnly": 1118,
-    "observations": 34888,
+    "observations": 34895,
     "players": 17471,
     "review": 123,
     "stintConflicts": 235,
@@ -86142,6 +86142,12 @@
               "kind": "prepsoccer",
               "src": "profile",
               "url": "https://prepsoccer.com/player/sophie-dettling/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/sophie_dettling3"
             }
           ],
           "positions": [
@@ -504403,6 +504409,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/isla_johnson5"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/isla_johnson4"
             }
           ],
           "positions": [],
@@ -520004,6 +520016,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/kali-ventura1"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/kali_ventura"
             }
           ],
           "positions": [
@@ -567634,6 +567652,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/lola_malloy2"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/lola_malloy"
             }
           ],
           "positions": [],
@@ -624182,6 +624206,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-francisco/sacred-heart-cathedral-preparatory/arden-dumbleton1"
+            },
+            {
+              "classOf": 2028,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/arden_dumbleton2"
             }
           ],
           "positions": [
@@ -641261,6 +641291,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512648"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/francesca_rinaudo"
             }
           ],
           "positions": [
@@ -984209,6 +984245,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29512625"
+            },
+            {
+              "classOf": 2027,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/margaret_manuel"
             }
           ],
           "positions": [

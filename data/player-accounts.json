@@ -13292,6 +13292,21 @@
           ],
           "classOf": 2027,
           "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its SCHOOL field names \"Saint Francis Mountain View\" in plain text, with no school link: the school and its city, which counts (owner decision, 2026-12-05); class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sophie_dettling3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'St. Francis Mountain View', club De Anza Force (09G ECNL), hometown Campbell, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -77330,7 +77345,23 @@
             }
           ],
           "classOf": 2027,
-          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2027, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree).",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isla_johnson4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "A second SportsRecruits soccer profile: high school St. Ignatius College Preparatory School, hometown San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -79658,6 +79689,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA soccer page that names Sacred Heart Cathedral Preparatory (San Francisco, CA); class of 2027 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Kali Ventura '27 Recruiting Profile”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kali_ventura",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school Sacred Heart Cathedral Preparatory, club San Francisco Glens Academy (09G GA), hometown Daly City, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -87076,7 +87122,23 @@
             }
           ],
           "classOf": 2028,
-          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree)."
+          "note": "SportsRecruits soccer profile listed on St. Ignatius' own team page (St. Ignatius College Preparatory Girls Soccer, Girls Varsity Soccer), the list this roster is built from; the page's profile JSON names St. Ignatius College Preparatory Girls Soccer in San Francisco and its Girls Varsity Soccer team, class of 2028, which agrees with the roster. Read twice, 2026-12-19 (the team page's athlete link, then two separate fetches of the profile JSON that agree).",
+          "primary": true
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "A second SportsRecruits soccer profile: high school 'St. Ignatius College Prepatory' (sic), De Anza Force SC-Girls' 2010G ECNL, hometown San Francisco, class of 2028, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -95335,6 +95397,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA soccer page that names Sacred Heart Cathedral Preparatory (San Francisco, CA); class of 2028 agrees with the roster. Found by the 2026-12-18 sweep of NCSA's school pages (each school's “Select an athlete” list gives the page's address) and read twice; the two reads agree (“Arden Dumbleton '28 Recruiting Profile”)."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/arden_dumbleton2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits soccer profile: high school Sacred Heart Cathedral Prep, club San Francisco Glens Girls Academy, hometown San Francisco, class of 2028, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -98128,6 +98205,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/francesca_rinaudo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'Sacred Heart Cathedral Prepatory' (sic), San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },
@@ -151206,6 +151298,21 @@
           ],
           "classOf": 2027,
           "note": "On Sacred Heart Cathedral High School's own girls soccer team on Hudl (Girls Varsity Soccer (2025 - Present)); class of 2027 on the page; the roster row has no grade, so the school's own team is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/margaret_manuel",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits soccer profile: high school 'Sacred Heard Cathedral' (sic), San Francisco, class of 2027, which agrees with the roster. Found by the 2026-12-19 round of the 15 teams rated highest by Elo (an address probe of the rows' names) and read twice, 2026-12-19."
         }
       ]
     },

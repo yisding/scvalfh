@@ -19970,7 +19970,7 @@
       "clubTeam": "08/09G GA",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://rankings.gotsport.com/teams/642358/roster",
@@ -19979,9 +19979,17 @@
           "statedSchool": null,
           "statedClassYear": null,
           "sourceDate": null
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kali_ventura",
+          "kind": "sportsrecruits",
+          "quote": "club: San Francisco Glens Academy (San Francisco Glens SC - Academy 09G GA) | high school: Sacred Heart Cathedral Preparatory | class of 2027 | Daly City",
+          "statedSchool": "Sacred Heart Cathedral Preparatory",
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Girls Academy 2026-27 on GotSport Rankings: 08/09G GA (born 2008/2009; the page gives no class year or date): a player of this name. The school's roster row has no grade (MaxPreps gives none and the school's list none) and the club roster gives no class year, so the class year could not be checked; the team's birth years (2008/2009) admit a high school class this season. No other tracked school has the name, varsity or JV; every roster row of the name is at this club (San Francisco, in San Francisco). No page names the school. Linked on the owner's decisions of 2026-12-08 (link the rows left only for want of a grade, as the San Francisco AAA's were) and 2026-12-12 (link club ties by best judgment): medium. Status current: a club roster read this season lists the player. Found 2026-12-12 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), which lists the row as no-grade; every cited roster read again live the same day (the data GotSport's roster page loads, its members API)."
+      "basis": "Girls Academy 2026-27 on GotSport Rankings: 08/09G GA (born 2008/2009; the page gives no class year or date): a player of this name. The school's roster row has no grade (MaxPreps gives none and the school's list none) and the club roster gives no class year, so the class year could not be checked; the team's birth years (2008/2009) admit a high school class this season. No other tracked school has the name, varsity or JV; every roster row of the name is at this club (San Francisco, in San Francisco). No page names the school. Linked on the owner's decisions of 2026-12-08 (link the rows left only for want of a grade, as the San Francisco AAA's were) and 2026-12-12 (link club ties by best judgment): medium. Status current: a club roster read this season lists the player. Found 2026-12-12 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), which lists the row as no-grade; every cited roster read again live the same day (the data GotSport's roster page loads, its members API). Since 2026-12-19 also her own SportsRecruits page, which names the school and the club: high. Read twice that day."
     },
     {
       "playerId": "p6170faa255",
@@ -23711,7 +23719,7 @@
       "clubTeam": "Force (CA) ECNL G2009/10",
       "status": "current",
       "asOf": "2026-27",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
         {
           "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/60044/40579",
@@ -23720,9 +23728,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://my.sportsrecruits.com/athlete/lola_malloy",
+          "kind": "sportsrecruits",
+          "quote": "De Anza Force SC-Girls | 2010G ECNL | high school: St. Ignatius College Prepatory | class of 2028 | San Francisco",
+          "statedSchool": "St. Ignatius College Prepatory",
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2009/10 (class year 2028, First Team Player) lists 'Lola Malloy'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day."
+      "basis": "ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2009/10 (class year 2028, First Team Player) lists 'Lola Malloy'. Its class year agrees with her grade (2028). No other tracked school has the name on its varsity or JV rows. No page names the school: medium. Status current: the season's roster lists her. Found 2026-12-19 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json, read 2026-12-12) once St. Ignatius' roster was built from its SportsRecruits team page (2026-12-18); the roster page itself was not opened again that day. Since 2026-12-19 also her own SportsRecruits page, which names the school and the club: high. Read twice that day."
     },
     {
       "playerId": "p4462a5bb67",
@@ -24577,6 +24593,26 @@
         }
       ],
       "basis": "Burlingame SC's (G11) Burlingame SC ECNL RL G11 on SportsRecruits lists her (no other tracked row has the name); born 2011 admits her class of 2029. Her row's other tie, SF Aftershocks' ECNL RL G2010/11, is the current one from a league roster; this undated page is likely an earlier season, so the status is unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
+    },
+    {
+      "playerId": "p9ba315b5fc",
+      "name": "Cecilia Garrett",
+      "club": "burlingame-soccer-club",
+      "clubTeam": "(G09) Burlingame SC ECNL RL G09",
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/cecilia_garrett",
+          "kind": "sportsrecruits",
+          "quote": "Burlingame SC Girls | (G09) Burlingame SC ECNL RL G09 | Cecilia Garrett",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "A SportsRecruits soccer page of Cecilia Garrett (no class year or school) on Burlingame SC's (G09) Burlingame SC ECNL RL G09, the team Burlingame High's Kiley Lyons, Haley Winter and others are on; born 2009 admits her class of 2027, and no other tracked row has the name. Her linked page (cecilia_garrett3) is St. Ignatius' team page's. Undated: status unknown. Medium. Found by the 2026-12-19 round of the 15 teams rated highest by Elo; read twice that day."
     }
   ],
   "notSame": [

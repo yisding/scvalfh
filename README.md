@@ -3332,13 +3332,13 @@ or more players are found with high probability.
 the varsity rows of Saint Francis, Los Gatos, Sacred Heart Prep, Mountain View, Mitty, Sacred Heart Cathedral, St.
 Ignatius, Los Altos, Willow Glen, Leland, Leigh, Monterey, Crystal Springs, Aptos and Burlingame (`getRatings()`,
 soccer), the new SI and SHP rows first. On the 14 teams with a list, 297 varsity rows: 97 had no page, now 74; 84
-had no club tie, now 71. Every page and source kept was read twice on 2026-12-19.
+had no club tie, now 70. Every page and source kept was read twice on 2026-12-19.
 
 - **St. Ignatius.** The SportsRecruits profiles the team's page lists: 13 new, and Gabriella Colant's, already on
   her field hockey record, now linked for soccer as well (`player-identity.json` joins her two rows). Two
   commitments from those pages: Elena Saint Martin dit Martinon to Hobart and William Smith (D3, new college record)
   and Quinn Sheehan to Macalester. The same pages name the club of four ties made from league rosters (Efstratis,
-  Colant, Sheehan, Saint Martin dit Martinon), which are now high. Cecilia Garrett and Remi Snead still have no club.
+  Colant, Sheehan, Saint Martin dit Martinon), which are now high. Remi Snead still has no club (Cecilia Garrett's, below).
 - **Aptos: a roster put together, 15 players** (owner's ask, as for SI and SHP; `otherRosters` listed, the list of
   record while MaxPreps lists nobody this season). Ten are named in the Santa Cruz Sentinel's
   stories of the first six games (Dec. 1-14, 2026); four are returning non-seniors of MaxPreps' 2025-26 roster
@@ -3358,13 +3358,16 @@ had no club tie, now 71. Every page and source kept was read twice on 2026-12-19
     Hudl as Marie Djacga, a claimed PrepSoccer page, and a De Anza Force Hudl page), Jordyn Bernabe and Sakura Kapla
     (SHC), Brooke Klemens (SHP; her Hudl page is flag football, shown under the owner's decision of 2026-12-16), and
     Gigi Mercado (Willow Glen; Hudl's Giselle Mercado, by the Hudl rule's club test). Second pages for Paige Truong,
-    Gia Galante, Zoe Levitt, Kiley Lyons and Simone Myers.
+    Gia Galante, Zoe Levitt, Kiley Lyons and Simone Myers. SportsRecruits pages that name the school, from an address
+    probe of the juniors' and seniors' names: Sophie Dettling (Saint Francis), Margaret Manuel, Kali Ventura,
+    Francesca Rinaudo and Arden Dumbleton (SHC), and second pages for Isla Johnson and Lola Malloy (SI).
   - Club ties, new: Riggs and Emmie Sevounts (Leigh) at De Anza Force and Ariya Prasad (Crystal Springs) at MVLA,
     high, each from her own page naming school and club; medium from rosters: Truong, Mercado and both Galantes at
     Almaden FC, Hailey Macek at Bay Area Surf, Dahlia Stanford and Sydney Shen at MVLA, Samhitha Bellamkonda at Palo
     Alto SC, Lyons, Gabby Hurin and Whitney O'Reilly at Burlingame SC (O'Reilly's is likely an earlier season).
-    Raised to high: Sadie Arya's MVLA tie (SoccerWire names Los Gatos and the club) and Djacga's De Anza Force tie
-    (SoccerWire).
+    Cecilia Garrett (SI) at Burlingame SC, medium, from a SportsRecruits page on its G09 ECNL RL team. Raised to
+    high: Sadie Arya's MVLA tie (SoccerWire names Los Gatos and the club), Djacga's De Anza Force tie (SoccerWire),
+    Lola Malloy's De Anza Force and Kali Ventura's SF Glens ties (their own SportsRecruits pages).
   - Commitments: Djacga to Harvard (SHP's student paper, 2026-03-18; Harvard's soccer program added) and Aris Yu
     to Brown (the paper, 2026-09-11, and TopDrawerSoccer's roundup of August 3), high; Emmy Salita (Saint Francis)
     to Chicago and Keira Bromwell (SI) to Babson (new college record), medium, from TopDrawerSoccer's weekly roundups
