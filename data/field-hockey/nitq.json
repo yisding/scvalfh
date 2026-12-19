@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T19:34:44.227Z",
+  "fetchedAt": "2026-12-19T20:04:45.410Z",
   "fields": [
     {
       "id": "field-1",
@@ -947,7 +947,10 @@
       "layout": null,
       "number": "P29",
       "poolId": "h20261210104552322bd80185d1d3046-e",
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
           "label": "Texas Pride White",
@@ -962,7 +965,7 @@
       ],
       "start": "2026-12-19T14:30:00",
       "startUtc": "2026-12-19T19:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -973,7 +976,10 @@
       "layout": null,
       "number": "P30",
       "poolId": "h20261210104552322bd80185d1d3046-e",
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
           "label": "SF Hawks U16",
@@ -988,7 +994,7 @@
       ],
       "start": "2026-12-19T14:30:00",
       "startUtc": "2026-12-19T19:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -1005,20 +1011,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool B 4th Place",
+          "label": "Pinnacle Blue",
           "source": {
             "place": 4,
             "poolId": "h20261210104552322bd80185d1d3046-b"
           },
-          "teamId": null
+          "teamId": "h20261210104747869c8d9331b25674d"
         },
         {
-          "label": "Pool E 4th Place",
+          "label": "SF Hawks U16",
           "source": {
             "place": 4,
             "poolId": "h20261210104552322bd80185d1d3046-e"
           },
-          "teamId": null
+          "teamId": "h202612101047478691a108817215642"
         }
       ],
       "start": "2026-12-19T15:00:00",
@@ -1040,20 +1046,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool B 1st Place",
+          "label": "FHL Red",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-b"
           },
-          "teamId": null
+          "teamId": "h20261210104747869c88bc7a564a64f"
         },
         {
-          "label": "Pool E 1st Place",
+          "label": "Texas Pride White",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-e"
           },
-          "teamId": null
+          "teamId": "h202612101047478696251d701e54b46"
         }
       ],
       "start": "2026-12-19T15:00:00",
@@ -1075,20 +1081,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool B 2nd Place",
+          "label": "IFHCK Pegasus",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-b"
           },
-          "teamId": null
+          "teamId": "h2026121010474786971b84a587c2b40"
         },
         {
-          "label": "Pool E 3rd Place",
+          "label": "FDL U16 Cypress",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-e"
           },
-          "teamId": null
+          "teamId": "h202612101047478693fa5e51a4f5746"
         }
       ],
       "start": "2026-12-19T15:30:00",
@@ -1110,20 +1116,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool E 2nd Place",
+          "label": "Gateway Stars U16",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-e"
           },
-          "teamId": null
+          "teamId": "h20261210104747869da0c52f557a346"
         },
         {
-          "label": "Pool B 3rd Place",
+          "label": "Aim Orange U16",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-b"
           },
-          "teamId": null
+          "teamId": "h202612101047478692822c6c2ad7249"
         }
       ],
       "start": "2026-12-19T15:30:00",
@@ -2253,7 +2259,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 7:30:03 PM",
+  "sourceVersion": "v6_12/19/2026 7:58:53 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2293,10 +2299,10 @@
       "name": "FDL U16 Cypress",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 4,
-        "gd": -1,
+        "ga": 5,
+        "gd": -2,
         "gf": 3,
-        "l": 1,
+        "l": 2,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -2373,13 +2379,13 @@
       "name": "Gateway Stars U16",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 2,
-        "gd": 2,
-        "gf": 4,
+        "ga": 4,
+        "gd": 3,
+        "gf": 7,
         "l": 1,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-gateway-stars"
     },
@@ -2517,10 +2523,10 @@
       "name": "SF Hawks U16",
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
-        "ga": 7,
-        "gd": -2,
-        "gf": 5,
-        "l": 1,
+        "ga": 10,
+        "gd": -3,
+        "gf": 7,
+        "l": 2,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -2566,12 +2572,12 @@
       "poolId": "h20261210104552322bd80185d1d3046-e",
       "record": {
         "ga": 5,
-        "gd": 1,
-        "gf": 6,
+        "gd": 2,
+        "gf": 7,
         "l": 0,
-        "pts": 4,
+        "pts": 7,
         "t": 1,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-texas-pride-white"
     },
