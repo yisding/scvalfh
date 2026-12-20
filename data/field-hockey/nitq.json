@@ -79,8 +79,8 @@
           "name": "Pool A",
           "teamIds": [
             "h202612120016376913a26b465dcfb4a",
-            "h20261212001637692a6c96600121544",
-            "h20261212001637692d093432fd2bf4a"
+            "h20261212001637692d093432fd2bf4a",
+            "h20261212001637692a6c96600121544"
           ]
         },
         {
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T01:04:50.200Z",
+  "fetchedAt": "2026-12-20T13:34:49.034Z",
   "fields": [
     {
       "id": "field-1",
@@ -1445,7 +1445,10 @@
       "layout": null,
       "number": "P8",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
-      "score": null,
+      "score": [
+        1,
+        7
+      ],
       "sides": [
         {
           "label": "Pinnacle Graphite",
@@ -1460,7 +1463,7 @@
       ],
       "start": "2026-12-20T08:00:00",
       "startUtc": "2026-12-20T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1471,7 +1474,10 @@
       "layout": null,
       "number": "P14",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
-      "score": null,
+      "score": [
+        0,
+        2
+      ],
       "sides": [
         {
           "label": "FHL U19 White",
@@ -1486,7 +1492,7 @@
       ],
       "start": "2026-12-20T08:00:00",
       "startUtc": "2026-12-20T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2298,7 +2304,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 12:59:45 AM",
+  "sourceVersion": "v6_12/20/2026 1:29:40 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2691,12 +2697,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
         "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "gd": 2,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-fdl-orange"
     },
@@ -2754,10 +2760,10 @@
       "name": "FHL U19 White",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
-        "ga": 0,
-        "gd": 0,
+        "ga": 2,
+        "gd": -2,
         "gf": 0,
-        "l": 0,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2834,10 +2840,10 @@
       "name": "Pinnacle Graphite",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
+        "ga": 7,
+        "gd": -6,
+        "gf": 1,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2882,13 +2888,13 @@
       "name": "Texas Pride Red",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 1,
+        "gd": 6,
+        "gf": 7,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-texas-pride-red"
     },
