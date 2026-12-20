@@ -7,95 +7,95 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "508a9d8218a083f35e8384bad587a1ede5dfb79ddbfe441781ff39fe2a4faa9d",
+  "contentHash": "1bc0777000c4b6c7943c16f15619e19bbb943bee53b5e5c1df24c3e9d369b9fa",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 85,
+        "finals": 92,
         "games": 192,
         "leagueGames": 87,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 158,
+        "finals": 163,
         "games": 367,
         "leagueGames": 140,
         "teams": 26
       },
       "independents": {
         "backfilled": 0,
-        "finals": 29,
+        "finals": 31,
         "games": 82,
         "leagueGames": 20,
         "teams": 8
       },
       "pal": {
         "backfilled": 0,
-        "finals": 97,
+        "finals": 101,
         "games": 247,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 1,
-        "finals": 142,
+        "finals": 147,
         "games": 341,
         "leagueGames": 155,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 112,
+        "finals": 114,
         "games": 290,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 1,
-        "finals": 49,
+        "finals": 51,
         "games": 99,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 91,
-        "games": 234,
+        "finals": 97,
+        "games": 235,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 60,
+        "finals": 65,
         "games": 140,
         "leagueGames": 41,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 46,
+        "finals": 49,
         "games": 121,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 603,
-    "games": 1721,
+    "finals": 634,
+    "games": 1723,
     "leagueGames": 840,
     "mismatches": 14,
-    "pending": 20,
+    "pending": 24,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 71,
+    "agreements": 98,
     "backfilled": 1,
-    "compared": 188,
-    "conflicts": 5,
-    "sbliveOnlyScored": 3
+    "compared": 190,
+    "conflicts": 4,
+    "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-19T19:04:35.961Z",
+  "fetchedAt": "2026-12-20T11:56:54.812Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -658,7 +658,7 @@
     },
     {
       "label": "carlmont schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -1268,7 +1268,7 @@
     },
     {
       "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-19",
-      "rowCount": 1,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1318,7 +1318,7 @@
     },
     {
       "label": "sblive 2263-pal-bay scoreboard 2026-12-19",
-      "rowCount": 4,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1348,7 +1348,7 @@
     },
     {
       "label": "sblive 2282-scval-de-anza scoreboard 2026-12-19",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -1358,7 +1358,7 @@
     },
     {
       "label": "sblive 2283-scval-el-camino scoreboard 2026-12-19",
-      "rowCount": 3,
+      "rowCount": 4,
       "status": "ok"
     },
     {
@@ -1373,7 +1373,7 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-19",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
@@ -1383,7 +1383,7 @@
     },
     {
       "label": "sblive 2327-wcal scoreboard 2026-12-19",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1409,11 +1409,6 @@
     {
       "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-19",
       "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-12-05",
-      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1533,7 +1528,7 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 318,
+      "rowCount": 319,
       "status": "ok"
     },
     {
@@ -1543,7 +1538,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 665,
+      "rowCount": 664,
       "status": "ok"
     },
     {
@@ -1557,8 +1552,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-19",
-  "warnings": 31,
+  "today": "2026-12-20",
+  "warnings": 29,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",

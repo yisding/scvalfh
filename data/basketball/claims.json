@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T19:04:35.961Z",
+  "fetchedAt": "2026-12-20T11:56:54.812Z",
   "fixtures": [
     {
       "claims": {
@@ -436,7 +436,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T21:13:13",
+              "maxprepsModifiedOn": "2026-12-20T00:52:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -2020,7 +2020,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T04:16:23",
+              "maxprepsModifiedOn": "2026-12-20T07:45:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -6035,7 +6035,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T05:40:04",
+              "maxprepsModifiedOn": "2026-12-20T07:15:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -11545,7 +11545,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T04:25:56",
+              "maxprepsModifiedOn": "2026-12-20T07:58:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19739,7 +19739,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -27253,7 +27253,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T18:10:08",
+              "maxprepsModifiedOn": "2026-12-19T21:19:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -29748,7 +29748,7 @@
               "city": "San Jose",
               "name": "Oak Grove",
               "result": "L",
-              "score": 25,
+              "score": 27,
               "slug": "oak-grove",
               "teamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a"
             },
@@ -29767,7 +29767,7 @@
               "city": "Fremont",
               "name": "Washington",
               "result": "W",
-              "score": 72,
+              "score": 74,
               "slug": null,
               "teamId": "bb43fa85-7361-4fa4-9194-d4c5b5011b52"
             },
@@ -29780,7 +29780,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T22:19:15",
+              "maxprepsModifiedOn": "2026-12-20T00:49:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -30572,7 +30572,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T18:18:48",
+              "maxprepsModifiedOn": "2026-12-19T23:19:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -33344,7 +33344,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-14T04:33:57",
+              "maxprepsModifiedOn": "2026-12-20T05:58:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36313,7 +36313,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T17:06:32",
+              "maxprepsModifiedOn": "2026-12-20T00:27:14",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -37093,7 +37093,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-19T19:04:35.961Z",
+          "builtAt": "2026-12-20T11:56:54.812Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -37666,7 +37666,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T06:02:20",
+              "maxprepsModifiedOn": "2026-12-20T02:02:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38930,26 +38930,7 @@
             }
           },
           "ref": "de368860-fdb4-4913-96ff-460930d61fad"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "de368860-fdb4-4913-96ff-460930d61fad",
-              "published": {
-                "away": 74,
-                "home": 26
-              },
-              "scoreConflict": {
-                "note": "Sources disagree: we show MaxPreps’ 74-26 (Burlingame–Mt. Eden); si.com reports 74-29. MaxPreps’ score stands.",
-                "sblive": {
-                  "away": 74,
-                  "home": 29
-                }
-              }
-            },
-            "ref": "contest:de368860-fdb4-4913-96ff-460930d61fad"
-          }
-        ]
+        }
       },
       "id": "2026-12-18-burlingame-at-name:mteden",
       "published": [
@@ -39459,8 +39440,8 @@
             "away": {
               "city": "San Jose",
               "name": "Independence",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 53,
               "slug": "independence",
               "teamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6"
             },
@@ -39473,13 +39454,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T19:00:00",
             "dateUtc": "2026-12-19T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Sunnyvale",
               "name": "Fremont",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 46,
               "slug": "fremont",
               "teamId": "a97c219c-2fbe-4fa4-9a0c-cc18502a8d24"
             },
@@ -39492,13 +39473,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-19T12:26:38",
+              "maxprepsModifiedOn": "2026-12-20T00:24:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/fremont-sunnyvale-vs-independence-san-jose/12-18-2026/?c=3c592757-de90-45bf-a03f-7f0db83c3855",
@@ -40218,7 +40199,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T06:02:28",
+              "maxprepsModifiedOn": "2026-12-20T02:02:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -40251,8 +40232,8 @@
             "away": {
               "city": "Oakland",
               "name": "Cristo Rey De La Salle",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 72,
               "slug": null,
               "teamId": "89f5c83d-241d-4b68-b20b-89b18c5b1854"
             },
@@ -40265,13 +40246,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T16:30:00",
             "dateUtc": "2026-12-19T00:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Rise University Prep",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 62,
               "slug": "rise-university-prep",
               "teamId": "b691aae4-797d-46d0-9822-7e50bc006373"
             },
@@ -40284,13 +40265,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-22T13:37:42",
+              "maxprepsModifiedOn": "2026-12-19T19:20:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/cristo-rey-de-la-salle-oakland-vs-rise-university-prep-san-francisco/12-18-2026/?c=720ed83d-63c1-4007-959a-a245bccabf9c",
@@ -40581,8 +40562,8 @@
             "away": {
               "city": "Pacific Grove",
               "name": "Pacific Grove",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 54,
               "slug": "pacific-grove",
               "teamId": "5041038f-a821-4209-90af-196b6d756e48"
             },
@@ -40595,13 +40576,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T19:00:00",
             "dateUtc": "2026-12-19T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Pebble Beach",
               "name": "Stevenson",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 43,
               "slug": "stevenson",
               "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
             },
@@ -40614,13 +40595,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-09T13:50:42",
+              "maxprepsModifiedOn": "2026-12-20T01:47:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7096024?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/pacific-grove-vs-stevenson-pebble-beach/12-18-2026/?c=dff18349-0907-48bd-b947-29ca9c7011a0",
@@ -40746,7 +40727,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:49:25",
+              "maxprepsModifiedOn": "2026-12-20T01:10:11",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -40812,7 +40793,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T03:17:20",
+              "maxprepsModifiedOn": "2026-12-19T19:33:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41406,7 +41387,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T05:28:30",
+              "maxprepsModifiedOn": "2026-12-20T05:02:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41439,8 +41420,8 @@
             "away": {
               "city": "Burlingame",
               "name": "Burlingame",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 60,
               "slug": "burlingame",
               "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc"
             },
@@ -41453,13 +41434,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T18:00:00",
             "dateUtc": "2026-12-20T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "South San Francisco",
               "name": "El Camino",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 51,
               "slug": "el-camino-ssf",
               "teamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189"
             },
@@ -41472,17 +41453,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T08:30:20",
+              "maxprepsModifiedOn": "2026-12-20T03:39:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/burlingame-vs-el-camino-south-san-francisco/12-19-2026/?c=791b0761-b6c4-44b7-b2a4-088f4253e04e",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/el-camino-high-school-san-francisco-south-san-francisco-ca/gam7b7fd7c54b?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/el-camino-high-school-san-francisco-south-san-francisco-ca/gam7b7fd7c54b?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "El Camino High School-South San Francisco"
@@ -41503,10 +41484,76 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Cupertino",
-              "name": "Cupertino",
+              "city": "Belmont",
+              "name": "Carlmont",
               "result": null,
               "score": null,
+              "slug": "carlmont",
+              "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
+            },
+            "contestId": "77cc2377-5af0-4915-96f1-0849792ef20f",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T16:30:00",
+            "dateUtc": "2026-12-20T00:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Larkspur",
+              "name": "Redwood",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "12616b84-157c-48d3-b353-434576d9df8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-19T23:47:40",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "score-pending",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-redwood-larkspur/12-19-2026/?c=77cc2377-5af0-4915-96f1-0849792ef20f",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Riley Christiansen Memorial Classic (CVC)"
+            }
+          },
+          "ref": "77cc2377-5af0-4915-96f1-0849792ef20f"
+        }
+      },
+      "id": "2026-12-19-carlmont-at-name:redwood",
+      "published": [
+        {
+          "contestId": "77cc2377-5af0-4915-96f1-0849792ef20f"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Cupertino",
+              "name": "Cupertino",
+              "result": "L",
+              "score": 33,
               "slug": "cupertino",
               "teamId": "97ffffbe-54ba-4c25-86bb-41332627f64e"
             },
@@ -41519,13 +41566,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Sunnyvale",
               "name": "Fremont",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 40,
               "slug": "fremont",
               "teamId": "a97c219c-2fbe-4fa4-9a0c-cc18502a8d24"
             },
@@ -41538,17 +41585,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-19T19:27:27",
+              "maxprepsModifiedOn": "2026-12-20T06:41:02",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/cupertino-vs-fremont-sunnyvale/12-19-2026/?c=f03dd6a1-ca66-45d7-b1f9-5a7fbdcd4d48",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/fremont-high-school-sunnyvale-ca/gamf271ac08be?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/fremont-high-school-sunnyvale-ca/gamf271ac08be?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -41571,8 +41618,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Galileo",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 54,
               "slug": "galileo",
               "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
             },
@@ -41585,13 +41632,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T11:30:00",
             "dateUtc": "2026-12-19T19:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "International",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 55,
               "slug": null,
               "teamId": "302b55d4-87d8-4494-b133-d81b2bb7ed4f"
             },
@@ -41604,17 +41651,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T14:31:50",
+              "maxprepsModifiedOn": "2026-12-19T22:02:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/galileo-san-francisco-vs-international-san-francisco/12-19-2026/?c=8169f3b6-0513-4d48-b023-fd88cbf84a55",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/the-international-school-of-san-francisco-san-francisco-ca/gamefb7b1b873?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/the-international-school-of-san-francisco-san-francisco-ca/gamefb7b1b873?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "International School of San Francisco -151 Oak…"
@@ -41637,8 +41684,8 @@
             "away": {
               "city": "Palo Alto",
               "name": "Gunn",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 75,
               "slug": "gunn",
               "teamId": "bc239f20-79b3-42db-a2f0-0a8ec0ec0821"
             },
@@ -41651,13 +41698,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:30:00",
             "dateUtc": "2026-12-19T23:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Auburn",
               "name": "Placer",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 90,
               "slug": null,
               "teamId": "1cde23d1-12a1-46a3-9ca3-8b166acfbfa9"
             },
@@ -41670,17 +41717,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T09:34:36",
+              "maxprepsModifiedOn": "2026-12-20T04:21:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/gunn-palo-alto-vs-placer-auburn/12-19-2026/?c=91953daa-ef0a-4c10-b817-bc001c594162",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/placer-high-school-auburn-ca/gam2c4b5bc5f2?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": null
             },
             "venue": {
               "text": "Don Nelson Tournament @ Dublin High School"
@@ -41742,7 +41789,7 @@
             },
             "shootout": null,
             "site": "neutral",
-            "status": "scheduled",
+            "status": "score-pending",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aragon-san-mateo-vs-independence-san-jose/12-19-2026/?c=44245ca6-20c5-4d71-9384-02f61c83c3ab",
@@ -41769,8 +41816,8 @@
             "away": {
               "city": "Sunnyvale",
               "name": "The King’s Academy",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 20,
               "slug": "kings-academy",
               "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9"
             },
@@ -41783,13 +41830,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:30:00",
             "dateUtc": "2026-12-19T22:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Archbishop Mitty",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 58,
               "slug": "mitty",
               "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969"
             },
@@ -41802,17 +41849,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-09T08:44:22",
+              "maxprepsModifiedOn": "2026-12-20T07:40:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/6961241?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/6961241?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/archbishop-mitty-san-jose-vs-kings-academy-sunnyvale/12-19-2026/?c=364654c6-0055-4db2-aa9b-549d8d08cf70",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/archbishop-mitty-high-school-san-jose-ca/gam0de14068a5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/archbishop-mitty-high-school-san-jose-ca/gam0de14068a5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -41835,8 +41882,8 @@
             "away": {
               "city": "San Francisco",
               "name": "KIPP SF College Prep",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 27,
               "slug": "kipp-sf",
               "teamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990"
             },
@@ -41849,13 +41896,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:00:00",
             "dateUtc": "2026-12-19T22:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Point Arena",
               "name": "Point Arena",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 67,
               "slug": null,
               "teamId": "aef1a041-a3ad-4226-810c-3be97b2b8e67"
             },
@@ -41868,17 +41915,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T16:42:30",
+              "maxprepsModifiedOn": "2026-12-20T03:10:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/kipp-sf-college-prep-san-francisco-vs-point-arena/12-19-2026/?c=036f1952-3ccb-4553-92e6-78cd03d6b490",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/st-vincent-de-paul-high-school-petaluma-ca/gamfd0f257d8d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/st-vincent-de-paul-high-school-petaluma-ca/gamfd0f257d8d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "St. Vincent's Tourney"
@@ -41901,8 +41948,8 @@
             "away": {
               "city": "San Jose",
               "name": "Leigh",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 53,
               "slug": "leigh",
               "teamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9"
             },
@@ -41915,13 +41962,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Morgan Hill",
               "name": "Ann Sobrato",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 47,
               "slug": "sobrato",
               "teamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc"
             },
@@ -41934,17 +41981,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T23:59:58",
+              "maxprepsModifiedOn": "2026-12-20T06:16:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/6774845?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/6774845?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/ann-sobrato-morgan-hill-vs-leigh-san-jose/12-19-2026/?c=b75ca510-0752-40ba-9a60-95e981d92554",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/ann-sobrato-high-school-morgan-hill-ca/gam9302cb3664?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/ann-sobrato-high-school-morgan-hill-ca/gam9302cb3664?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Ann Sobrato HS"
@@ -41967,8 +42014,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Lincoln (San Francisco)",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 59,
               "slug": "lincoln-sf",
               "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
             },
@@ -41981,13 +42028,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:30:00",
             "dateUtc": "2026-12-19T22:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "University",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 88,
               "slug": null,
               "teamId": "7ad2b4f5-955e-4a92-ac1f-a1acced4df4b"
             },
@@ -42000,13 +42047,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T22:33:28",
+              "maxprepsModifiedOn": "2026-12-20T08:03:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/lincoln-san-francisco-vs-university-san-francisco/12-19-2026/?c=f5aee731-ed82-43f9-a811-75eba1ce471a",
@@ -42033,8 +42080,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Lowell",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 37,
               "slug": "lowell",
               "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
             },
@@ -42047,13 +42094,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:00:00",
             "dateUtc": "2026-12-19T23:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Rafael",
               "name": "San Rafael",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 50,
               "slug": null,
               "teamId": "381f3ecb-256f-4f26-9ca8-2481b0c75419"
             },
@@ -42066,13 +42113,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T18:05:13",
+              "maxprepsModifiedOn": "2026-12-20T08:03:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/lowell-san-francisco-vs-san-rafael/12-19-2026/?c=f3351822-bc95-4c17-a6df-c85e0dbdc6ff",
@@ -42138,11 +42185,11 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "score-pending",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-menlo-school-atherton/12-19-2026/?c=28ccd591-7fc9-4a41-a4be-f8daa1ceb804",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam073dbb7c9a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam073dbb7c9a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -42204,7 +42251,7 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "score-pending",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/milpitas-vs-oakland-tech/12-19-2026/?c=3c277e0a-996e-4e35-ad01-b711e821e43c",
@@ -42231,8 +42278,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Mission",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 59,
               "slug": "mission-sf",
               "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
             },
@@ -42245,13 +42292,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T13:00:00",
             "dateUtc": "2026-12-19T21:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Gateway",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 80,
               "slug": null,
               "teamId": "4dc62968-210a-475d-a125-22eaaf368288"
             },
@@ -42264,17 +42311,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T06:02:28",
+              "maxprepsModifiedOn": "2026-12-20T01:53:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/gateway-san-francisco-vs-mission-san-francisco/12-19-2026/?c=7693e88b-87a2-40fe-ae9c-050ae4fb473e",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/san-marin-high-school-novato-ca/gam0d6bab7916?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/san-marin-high-school-novato-ca/gam0d6bab7916?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -42297,8 +42344,8 @@
             "away": {
               "city": "Mountain View",
               "name": "Mountain View",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 40,
               "slug": "mountain-view",
               "teamId": "09beba1b-240a-45b8-aa6e-281decefa275"
             },
@@ -42311,13 +42358,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T17:30:00",
             "dateUtc": "2026-12-20T01:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Cruz",
               "name": "Santa Cruz",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 34,
               "slug": "santa-cruz",
               "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a"
             },
@@ -42330,17 +42377,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T08:34:05",
+              "maxprepsModifiedOn": "2026-12-20T03:24:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7135285?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7135285?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/mountain-view-vs-santa-cruz/12-19-2026/?c=71b241fc-098f-4e84-bd35-5e08753b98a2",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/santa-cruz-high-school-santa-cruz-ca/gam31486b4afb?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/santa-cruz-high-school-santa-cruz-ca/gam31486b4afb?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Santa Cruz HS"
@@ -42363,8 +42410,8 @@
             "away": {
               "city": "Antelope",
               "name": "Antelope",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 61,
               "slug": null,
               "teamId": "581acf2b-b71e-4eca-b963-35f97121920b"
             },
@@ -42377,13 +42424,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T17:00:00",
             "dateUtc": "2026-12-20T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Carmel",
               "name": "Carmel",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 60,
               "slug": "carmel",
               "teamId": "91994f1e-57af-4fda-9fe0-45c923078af6"
             },
@@ -42396,15 +42443,15 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T05:52:37",
+              "maxprepsModifiedOn": "2026-12-20T03:20:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7166484?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7166484?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/antelope-vs-carmel/12-19-2026/?c=3fe1e5e6-0b4b-44ff-b4d4-e27580c7c0bb",
               "nfhsStream": null
             },
@@ -42427,10 +42474,142 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "San Jose",
-              "name": "Hillbrook",
+              "city": "Oakland",
+              "name": "Castlemont",
+              "result": "L",
+              "score": 31,
+              "slug": null,
+              "teamId": "6f157bd8-54ce-41c7-9162-8430ae539f9d"
+            },
+            "contestId": "01704836-b1f7-495d-81ab-70036cc14335",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T11:30:00",
+            "dateUtc": "2026-12-19T19:30:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Marshall",
+              "result": "W",
+              "score": 84,
+              "slug": "marshall-sf",
+              "teamId": "5d645474-afc8-430b-8723-3dad06ef8854"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-19T23:37:46",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/castlemont-oakland-vs-marshall-san-francisco/12-19-2026/?c=01704836-b1f7-495d-81ab-70036cc14335",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/san-marin-high-school-novato-ca/gamf1c3481e54?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+            },
+            "venue": {
+              "text": "San Marin Mustangs Invitational Rd3"
+            }
+          },
+          "ref": "01704836-b1f7-495d-81ab-70036cc14335"
+        }
+      },
+      "id": "2026-12-19-name:castlemont-at-marshall-sf",
+      "published": [
+        {
+          "contestId": "01704836-b1f7-495d-81ab-70036cc14335"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Castro Valley",
+              "name": "Castro Valley",
               "result": null,
               "score": null,
+              "slug": null,
+              "teamId": "4eab5b4b-436a-4d14-aafd-924608417ceb"
+            },
+            "contestId": "946528d9-9303-4a10-9da8-cad9f10bc52d",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T17:00:00",
+            "dateUtc": "2026-12-20T01:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Cupertino",
+              "name": "Homestead",
+              "result": null,
+              "score": null,
+              "slug": "homestead",
+              "teamId": "738a2432-7acb-4ad6-b041-115ec0f331c2"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T00:24:03",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "score-pending",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/castro-valley-vs-homestead-cupertino/12-19-2026/?c=946528d9-9303-4a10-9da8-cad9f10bc52d",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Dublin High School Tournament"
+            }
+          },
+          "ref": "946528d9-9303-4a10-9da8-cad9f10bc52d"
+        }
+      },
+      "id": "2026-12-19-name:castrovalley-at-homestead",
+      "published": [
+        {
+          "contestId": "946528d9-9303-4a10-9da8-cad9f10bc52d"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Hillbrook",
+              "result": "L",
+              "score": 38,
               "slug": "hillbrook",
               "teamId": "0bb457ed-1498-43b1-a989-e6306fe873b5"
             },
@@ -42443,13 +42622,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:30:00",
             "dateUtc": "2026-12-19T23:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Harker",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 52,
               "slug": "harker",
               "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
             },
@@ -42462,17 +42641,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-18T15:54:25",
+              "maxprepsModifiedOn": "2026-12-20T06:13:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/harker-san-jose-vs-hillbrook-san-jose/12-19-2026/?c=4f809c97-cc3e-4b06-9250-d657e726d207",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/harker-high-school-san-jose-ca/gam10ea3ff849?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/harker-high-school-san-jose-ca/gam10ea3ff849?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -42534,7 +42713,7 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "score-pending",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/irvington-fremont-vs-wilcox-santa-clara/12-19-2026/?c=64cb390a-0885-45e9-860f-5d3bf08a7ce5",
@@ -42561,8 +42740,8 @@
             "away": {
               "city": "Vallejo",
               "name": "Jesse M. Bethel",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 58,
               "slug": null,
               "teamId": "5b04a5f0-ca91-43d3-8116-734e011153b9"
             },
@@ -42575,13 +42754,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T16:30:00",
             "dateUtc": "2026-12-20T00:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Washington",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 52,
               "slug": "washington-sf",
               "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
             },
@@ -42594,13 +42773,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T05:47:19",
+              "maxprepsModifiedOn": "2026-12-20T03:49:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/jesse-m-bethel-vallejo-vs-washington-san-francisco/12-19-2026/?c=df7bcd74-5a21-4b76-bbf8-a42f848e15c5",
@@ -42627,8 +42806,8 @@
             "away": {
               "city": "Walnut Creek",
               "name": "Northgate",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 81,
               "slug": null,
               "teamId": "1c17eb45-514a-4595-acac-36f7eff4fd57"
             },
@@ -42641,13 +42820,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:00:00",
             "dateUtc": "2026-12-19T23:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "San Jose",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 25,
               "slug": "san-jose",
               "teamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62"
             },
@@ -42660,15 +42839,15 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T16:32:21",
+              "maxprepsModifiedOn": "2026-12-20T01:18:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7089013?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7089013?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/northgate-walnut-creek-vs-san-jose/12-19-2026/?c=30cea4aa-18cb-4f4e-b7d9-071f7803fb84",
               "nfhsStream": null
             },
@@ -42693,8 +42872,8 @@
             "away": {
               "city": "Redwood City",
               "name": "Sequoia",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 38,
               "slug": "sequoia",
               "teamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1"
             },
@@ -42707,13 +42886,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T18:00:00",
             "dateUtc": "2026-12-20T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Los Gatos",
               "name": "Los Gatos",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 67,
               "slug": "los-gatos",
               "teamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7"
             },
@@ -42726,15 +42905,15 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:24:04",
+              "maxprepsModifiedOn": "2026-12-20T05:34:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7167066?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7167066?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-gatos-vs-sequoia-redwood-city/12-19-2026/?c=e7caad92-2692-462d-b6d9-898470e1255e",
               "nfhsStream": null
             },
@@ -42759,8 +42938,8 @@
             "away": {
               "city": "Watsonville",
               "name": "St. Francis",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 61,
               "slug": "st-francis-watsonville",
               "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
             },
@@ -42773,13 +42952,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:00:00",
             "dateUtc": "2026-12-19T22:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Hillsborough",
               "name": "Crystal Springs Uplands",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 64,
               "slug": "crystal-springs",
               "teamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939"
             },
@@ -42792,17 +42971,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T00:32:05",
+              "maxprepsModifiedOn": "2026-12-19T23:45:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/crystal-springs-uplands-hillsborough-vs-st-francis-watsonville/12-19-2026/?c=c566fdc5-0047-480d-a6f9-75cfefb48a13",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/crystal-uplands-high-school-hillsborough-ca/gam11ff970052?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/crystal-uplands-high-school-hillsborough-ca/gam11ff970052?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Crystal Springs Uplands (Upper School Campus)"
@@ -42825,8 +43004,8 @@
             "away": {
               "city": "Los Altos Hills",
               "name": "Pinewood",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 69,
               "slug": "pinewood",
               "teamId": "ac9c9167-10bf-4859-bc74-7eb0f69517c6"
             },
@@ -42839,13 +43018,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T13:30:00",
             "dateUtc": "2026-12-19T21:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Pacifica",
               "name": "Oceana",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 37,
               "slug": "oceana",
               "teamId": "96a51c1e-ee84-4714-a22a-f8dd898b5789"
             },
@@ -42858,17 +43037,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-20T18:17:00",
+              "maxprepsModifiedOn": "2026-12-19T22:48:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/oceana-pacifica-vs-pinewood-los-altos-hills/12-19-2026/?c=ee140ec3-ddd5-47f2-a4cd-58afc996f6c5",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/oceana-high-school-pacifica-ca/gam072adf6fae?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/oceana-high-school-pacifica-ca/gam072adf6fae?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -42891,8 +43070,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Archbishop Riordan",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 46,
               "slug": "riordan",
               "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe"
             },
@@ -42905,13 +43084,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T17:00:00",
             "dateUtc": "2026-12-20T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Concord",
               "name": "De La Salle",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 48,
               "slug": null,
               "teamId": "c510b298-3a73-4bcf-8855-96c998d8e26e"
             },
@@ -42924,17 +43103,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-12T10:41:19",
+              "maxprepsModifiedOn": "2026-12-20T04:46:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/archbishop-riordan-san-francisco-vs-de-la-salle-concord/12-19-2026/?c=c355c03a-65a4-4ef1-a7b9-926ce41919b4",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/de-la-salle-high-school-concord-ca/gamff5d2e724c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/de-la-salle-high-school-concord-ca/gamff5d2e724c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -42957,8 +43136,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Sacred Heart Cathedral",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 53,
               "slug": "sacred-heart-cathedral",
               "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
             },
@@ -42971,13 +43150,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T16:00:00",
             "dateUtc": "2026-12-20T00:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Pleasanton",
               "name": "Foothill",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 54,
               "slug": null,
               "teamId": "c3d3c40c-8434-48d8-8561-b6920c22062b"
             },
@@ -42990,17 +43169,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T06:46:46",
+              "maxprepsModifiedOn": "2026-12-20T01:58:53",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/foothill-pleasanton-vs-sacred-heart-cathedral-preparatory-san-francisco/12-19-2026/?c=36d60d4c-2d98-4a50-9123-711698fa620d",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/north-bay-sf-productions/gamab626d6871?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/north-bay-sf-productions/gamab626d6871?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "San Marin HS Tournament"
@@ -43023,8 +43202,8 @@
             "away": {
               "city": "Atherton",
               "name": "Sacred Heart Prep",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 42,
               "slug": "sacred-heart-prep",
               "teamId": "27d82a51-2b44-492e-b2cf-114730027de3"
             },
@@ -43037,13 +43216,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Salinas",
               "name": "Palma",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 66,
               "slug": "palma",
               "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645"
             },
@@ -43056,17 +43235,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:48:45",
+              "maxprepsModifiedOn": "2026-12-20T04:26:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/6850746?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/6850746?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/palma-salinas-vs-sacred-heart-prep-atherton/12-19-2026/?c=ad87771a-e594-4f3f-9e4c-0edba3d9e3f3",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/palma-high-school-salinas-ca/gam522929ec5a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/palma-high-school-salinas-ca/gam522929ec5a?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -43089,8 +43268,8 @@
             "away": {
               "city": "San Jose",
               "name": "Santa Teresa",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 69,
               "slug": "santa-teresa",
               "teamId": "fa386930-cf18-4a7d-8b90-1dbddfd399da"
             },
@@ -43103,13 +43282,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T13:30:00",
             "dateUtc": "2026-12-19T21:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Oak Grove",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 52,
               "slug": "oak-grove",
               "teamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a"
             },
@@ -43122,17 +43301,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T09:43:11",
+              "maxprepsModifiedOn": "2026-12-20T06:35:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/7169531?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7169531?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/oak-grove-san-jose-vs-santa-teresa-san-jose/12-19-2026/?c=afb6c278-3d53-46b4-8e7d-e3007ac051cf",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/oak-grove-high-school-san-jose-san-jose-ca/gam22d855b6bb?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/oak-grove-high-school-san-jose-san-jose-ca/gam22d855b6bb?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Oak Grove High School"
@@ -43155,8 +43334,8 @@
             "away": {
               "city": "Saratoga",
               "name": "Saratoga",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 43,
               "slug": "saratoga",
               "teamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b"
             },
@@ -43169,13 +43348,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T16:00:00",
             "dateUtc": "2026-12-20T00:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Palo Alto",
               "name": "Palo Alto",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 53,
               "slug": "palo-alto",
               "teamId": "a38a628c-c65f-487f-a65e-7264b6804ce0"
             },
@@ -43188,17 +43367,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-17T18:19:39",
+              "maxprepsModifiedOn": "2026-12-20T01:38:24",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/palo-alto-vs-saratoga/12-19-2026/?c=00928cc0-e670-4b7f-9d3b-a044170ca658",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/palo-alto-high-school-palo-alto-ca/game8c6e58d26?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/palo-alto-high-school-palo-alto-ca/game8c6e58d26?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Palo Alto High School"
@@ -43221,8 +43400,8 @@
             "away": {
               "city": "Soquel",
               "name": "Soquel",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 46,
               "slug": "soquel",
               "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a"
             },
@@ -43235,13 +43414,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Salinas",
               "name": "Salinas",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 61,
               "slug": "salinas",
               "teamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4"
             },
@@ -43254,17 +43433,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T00:45:39",
+              "maxprepsModifiedOn": "2026-12-20T05:57:43",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/salinas-vs-soquel/12-19-2026/?c=7d451e34-b8b3-4994-a224-37f1f7e52ec8",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/salinas-high-school-salinas-ca-2/gamf750e4bdf5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/salinas-high-school-salinas-ca-2/gamf750e4bdf5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Salinas High School"
@@ -43287,8 +43466,8 @@
             "away": {
               "city": "Daly City",
               "name": "Summit Shasta",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 72,
               "slug": "summit-shasta",
               "teamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82"
             },
@@ -43301,13 +43480,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T14:00:00",
             "dateUtc": "2026-12-19T22:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "South San Francisco",
               "name": "South San Francisco",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 51,
               "slug": "south-san-francisco",
               "teamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3"
             },
@@ -43320,17 +43499,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T01:25:09",
+              "maxprepsModifiedOn": "2026-12-19T23:46:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/south-san-francisco-vs-summit-shasta-daly-city/12-19-2026/?c=412dcc41-720d-4b1e-b7e3-c4c61ad243a8",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/south-san-francisco-high-school-south-san-francisco-ca/gambc8d88a081?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/south-san-francisco-high-school-south-san-francisco-ca/gambc8d88a081?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -43353,8 +43532,8 @@
             "away": {
               "city": "Campbell",
               "name": "Westmont",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 61,
               "slug": "westmont",
               "teamId": "1959d651-408f-4764-94a5-144cea89c499"
             },
@@ -43367,13 +43546,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T19:00:00",
             "dateUtc": "2026-12-20T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Piedmont Hills",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 47,
               "slug": "piedmont-hills",
               "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
             },
@@ -43386,15 +43565,15 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-17T08:55:34",
+              "maxprepsModifiedOn": "2026-12-20T08:15:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
-              "goFan": "https://gofan.co/event/6797635?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/6797635?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/piedmont-hills-san-jose-vs-westmont-campbell/12-19-2026/?c=8a1c43d2-155b-42c3-ad51-dd7ade1638ae",
               "nfhsStream": null
             },
@@ -43419,8 +43598,8 @@
             "away": {
               "city": "Daly City",
               "name": "Westmoor",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 64,
               "slug": "westmoor",
               "teamId": "d4260a64-7216-4919-8a8f-678899199df8"
             },
@@ -43433,32 +43612,32 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T15:00:00",
             "dateUtc": "2026-12-19T23:00:00Z",
-            "decider": null,
+            "decider": "OT",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Drew",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 68,
               "slug": null,
               "teamId": "0bc7d75c-9c4f-493f-ad2e-7a87edaa725d"
             },
             "isDateTba": false,
             "isForfeit": false,
             "isLeague": false,
-            "isOt": false,
+            "isOt": true,
             "isTimeTba": false,
             "leagueDivision": null,
-            "otPeriods": 0,
+            "otPeriods": 1,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T19:47:13",
+              "maxprepsModifiedOn": "2026-12-20T06:35:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/drew-san-francisco-vs-westmoor-daly-city/12-19-2026/?c=51df099b-61ba-4d4c-b8f4-61a6f880ca41",
@@ -43524,9 +43703,9 @@
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "score-pending",
             "urls": {
-              "goFan": "https://gofan.co/event/6982676?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/6982676?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/san-lorenzo-valley-felton-vs-yerba-buena-san-jose/12-19-2026/?c=5804282f-4265-4722-9305-220cbf5e3d2c",
               "nfhsStream": null
             },
@@ -44135,72 +44314,6 @@
       "published": [
         {
           "contestId": "80de9aa5-c7a5-439f-93d4-f53111e4d73d"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "San Francisco",
-              "name": "Washington",
-              "result": null,
-              "score": null,
-              "slug": "washington-sf",
-              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
-            },
-            "contestId": "99aa70fb-0865-4085-9af1-27599c793d5a",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-21",
-            "dateLocal": "2026-12-21T15:00:00",
-            "dateUtc": "2026-12-21T23:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "South San Francisco",
-              "name": "El Camino",
-              "result": null,
-              "score": null,
-              "slug": "el-camino-ssf",
-              "teamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T14:00:47",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/el-camino-south-san-francisco-vs-washington-san-francisco/12-21-2026/?c=99aa70fb-0865-4085-9af1-27599c793d5a",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "El Camino High School-South San Francisco"
-            }
-          },
-          "ref": "99aa70fb-0865-4085-9af1-27599c793d5a"
-        }
-      },
-      "id": "2026-12-21-washington-sf-at-el-camino-ssf",
-      "published": [
-        {
-          "contestId": "99aa70fb-0865-4085-9af1-27599c793d5a"
         }
       ]
     },
@@ -45374,7 +45487,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
+              "goFan": "https://gofan.co/event/7167067?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-gatos-vs-sacred-heart-prep-atherton/12-22-2026/?c=8f61078f-5746-44f9-8994-2694744665de",
               "nfhsStream": null
             },
@@ -47288,7 +47401,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
+              "goFan": "https://gofan.co/event/7169613?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/acalanes-lafayette-vs-lincoln-san-francisco/12-28-2026/?c=bbb7b19c-d6b3-4bbb-921f-dd75a3093e06",
               "nfhsStream": null
             },
