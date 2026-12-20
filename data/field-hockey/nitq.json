@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T16:32:43.821Z",
+  "fetchedAt": "2026-12-20T17:04:50.760Z",
   "fields": [
     {
       "id": "field-1",
@@ -1872,7 +1872,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        5,
+        1
+      ],
       "sides": [
         {
           "label": "IFHCK THUNDER",
@@ -1893,7 +1896,7 @@
       ],
       "start": "2026-12-20T11:30:00",
       "startUtc": "2026-12-20T16:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1907,7 +1910,10 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        1
+      ],
       "sides": [
         {
           "label": "Windy City Ice",
@@ -1928,7 +1934,7 @@
       ],
       "start": "2026-12-20T11:30:00",
       "startUtc": "2026-12-20T16:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2340,7 +2346,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 4:30:48 PM",
+  "sourceVersion": "v6_12/20/2026 4:59:41 PM",
   "teams": [
     {
       "divisionKey": 1,
