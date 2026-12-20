@@ -15,6 +15,7 @@
     "lambdaClub": 3,
     "lambdaSide": 1,
     "indoorWeight": 1,
+    "festivalWeight": 0.25,
     "priorShrink": {
       "u14": 1,
       "u16": 1,
