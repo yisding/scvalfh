@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T14:32:09.317Z",
+  "fetchedAt": "2026-12-20T14:34:52.198Z",
   "fields": [
     {
       "id": "field-1",
@@ -1561,7 +1561,10 @@
       "layout": null,
       "number": "P21",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Windy City Ice",
@@ -1576,7 +1579,7 @@
       ],
       "start": "2026-12-20T09:00:00",
       "startUtc": "2026-12-20T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2313,7 +2316,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 2:28:40 PM",
+  "sourceVersion": "v6_12/20/2026 2:32:50 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2769,10 +2772,10 @@
       "name": "FHL U19 White",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
-        "ga": 2,
-        "gd": -2,
+        "ga": 4,
+        "gd": -4,
         "gf": 0,
-        "l": 1,
+        "l": 2,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2962,12 +2965,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
         "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "gd": 2,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-windy-city-ice"
     }
