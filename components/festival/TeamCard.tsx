@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { plural } from '../../lib/format';
+import { FESTIVAL_EVENTS, placementNouns } from '../../lib/festival/events';
 import ResultChip from '../ui/ResultChip';
 import FollowButton from './FollowButton';
 import { NowOrNext } from './LiveWords';
@@ -84,9 +85,7 @@ export function TeamCard({
             <dt className="text-ink-2">Next</dt>
             <dd className="m-0 min-w-0 text-ink-2">
               {card.placementAhead
-                ? team.event === 'nitq'
-                  ? 'A crossover, set by its place in the pool'
-                  : `A ${team.event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool`
+                ? `A ${team.event === 'festival' ? 'Saturday ' : ''}${placementNouns(FESTIVAL_EVENTS[team.event]).one}, set by its place in the pool`
                 : card.last
                   ? 'No more games on the schedule'
                   : 'No games on the schedule'}

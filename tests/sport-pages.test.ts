@@ -55,7 +55,7 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     expect(m.expectations.SKIPPED_ROUTES.includes('/club-season')).toBe(!CLUB_HUB[sport]);
   });
 
-  it.each(['festival', 'shootingstar'])('has no %s pages: each is skipped and none is expected', (event) => {
+  it.each(['festival', 'shootingstar', 'nitq', 'winterescape'])('has no %s pages: each is skipped and none is expected', (event) => {
     expect(m.current.HAS_FESTIVAL).toBe(false);
     expect(m.expectations.FIXED_PAGES.filter((p) => p === event || p.startsWith(`${event}/`))).toEqual([]);
     expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(EVENT_ROUTES(event)));
@@ -71,9 +71,9 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     expect(fails).toEqual([]);
   });
 
-  it('has no Winter Escape or Sunshine Showcase page either', () => {
-    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'winterescape' || p === 'sunshine')).toEqual([]);
-    expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(['/winterescape', '/sunshine']));
+  it('has no Sunshine Showcase page either', () => {
+    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'sunshine')).toEqual([]);
+    expect(m.expectations.SKIPPED_ROUTES).toContain('/sunshine');
   });
 
   it('names its own sport in the commitments’ lede, and searches only areas the clubs file can name', () => {

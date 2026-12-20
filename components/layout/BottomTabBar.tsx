@@ -92,8 +92,9 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
         { href: '/shootingstar', label: 'Shooting Star' },
         // USA Field Hockey's National Indoor Tournament Qualifier at Brighton, Dec 19-20 (DESIGN §49).
         { href: '/nitq', label: 'Indoor qualifier' },
-        // The January 2027 events, before their schedules are out (DESIGN §38).
+        // The NFHCA Winter Escape Showcase at Sanford, Fla., Jan 15-17 (DESIGN §54).
         { href: '/winterescape', label: 'Winter Escape' },
+        // The Sunshine Showcase, before its schedule is out (DESIGN §38).
         { href: '/sunshine', label: 'Sunshine Showcase' },
       ]
     : []),

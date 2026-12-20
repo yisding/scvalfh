@@ -129,6 +129,13 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
   const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
   // And the National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq-clubs.json, DESIGN §49).
   const nitq = HAS_FESTIVAL ? festivalClubs('nitq').filter((c) => c.siteClub === slug) : [];
+  // And the NFHCA Winter Escape Showcase (data/field-hockey/winterescape-clubs.json, DESIGN §54), California first as
+  // the festival's are: HTC enters West Coast and East Coast teams.
+  const winterEscape = HAS_FESTIVAL
+    ? festivalClubs('winterescape')
+        .filter((c) => c.siteClub === slug)
+        .sort((a, b) => Number(b.california) - Number(a.california))
+    : [];
   const eventLinks = [
     ...festival.map((club) => ({
       key: `festival-${club.slug}`,
@@ -144,6 +151,11 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       key: `nitq-${club.slug}`,
       href: `${FESTIVAL_EVENTS.nitq.base}/clubs/${club.slug}`,
       label: nitq.length > 1 ? `${club.name} at the National Indoor Tournament Qualifier` : 'At the National Indoor Tournament Qualifier',
+    })),
+    ...winterEscape.map((club) => ({
+      key: `winterescape-${club.slug}`,
+      href: `${FESTIVAL_EVENTS.winterescape.base}/clubs/${club.slug}`,
+      label: winterEscape.length > 1 ? `${club.name} at the NFHCA Winter Escape Showcase` : 'At the NFHCA Winter Escape Showcase',
     })),
   ];
 

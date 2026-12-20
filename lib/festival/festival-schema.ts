@@ -14,8 +14,11 @@
  *   3. every divisionKey, poolId, teamId and fieldId a record names resolves, within the right division
  *   4. a pool's teamIds are exactly the teams whose poolId is that pool
  *   5. a game's startUtc is its start at utcOffset, and its day is inside the tournament's dates
- *   6. a pool game names its pool and two teams of it, and has no source; a placement game has no pool, a source on
- *      both sides (a pool of its division and a place that pool has), and a layout; a crossover game (Shooting
+ *   6. a pool game names its pool and two teams of it, and has no source; a placement game has no pool, a layout, and
+ *      on each side exactly one of: a source (a pool of its division and a place that pool has); a `from` (another
+ *      placement game of its division, by number: the Winter Escape's "Bracket Winner B1"); or `labelOnly`, a side its
+ *      `label` alone describes (the Winter Escape U10's "U12 5th Place", a place in another division); a crossover
+ *      game (Shooting
  *      Star's: two teams of different pools of one division, played in the pool stage and counted in neither table)
  *      has no pool, no source and no layout, and names two teams of different pools
  *   7. score is null exactly when the status is 'scheduled'
@@ -132,12 +135,27 @@ export const FestivalTeamSchema = z.object({
 /** Where a placement game's side comes from: a place in a pool's final table. */
 export const FestivalSourceSchema = z.object({ poolId: text, place: int.min(1) });
 
+/**
+ * A placement side fed by another placement game of the division instead of a pool place: that game's number and
+ * which of its teams goes on. TourneyMachine's "Bracket Winner B1" and "Bracket Loser B1" (the NFHCA Winter Escape's
+ * U12 7v7, DESIGN §54); no earlier event has one, so the key is absent from their files.
+ */
+export const FestivalFromSchema = z.object({ game: text, outcome: z.enum(['winner', 'loser']) });
+
 export const FestivalSideSchema = z.object({
   /** The team, once TourneyMachine names it; null for a placement slot not yet filled. */
   teamId: text.nullable(),
   /** The feed's T1/T2 text verbatim: a team name, or a slot such as 'Pool T 3rd Place'. */
   label: text,
   source: FestivalSourceSchema.nullable(),
+  /** Only on a placement side with no `source`: the placement game that feeds it. */
+  from: FestivalFromSchema.optional(),
+  /**
+   * Only on a placement side with no `source` and no `from`: nothing in the division feeds it, and its `label` is all
+   * that is known ("U12 5th Place", a place of another division, in a U10 game). Said outright, so a side that merely
+   * lost its source still fails.
+   */
+  labelOnly: z.literal(true).optional(),
 });
 
 export const FestivalGameSchema = z.object({
@@ -244,6 +262,7 @@ function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): voi
     }),
   );
 
+  const placementByNumber = new Map(f.games.filter((g) => g.kind === 'placement').map((g) => [`${g.divisionKey}/${g.number}`, g]));
   f.games.forEach((g, i) => {
     const at = (...rest: Path): Path => ['games', i, ...rest];
     if (!divisionKeys.has(g.divisionKey)) issue(ctx, at('divisionKey'), `no division ${g.divisionKey}`);
@@ -268,6 +287,7 @@ function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): voi
       else if (pool.divisionKey !== g.divisionKey) issue(ctx, at('poolId'), `pool ${g.poolId} is not in division ${g.divisionKey}`);
       g.sides.forEach((s, k) => {
         if (s.source !== null) issue(ctx, at('sides', k, 'source'), 'a pool game side has no source');
+        if (s.from !== undefined || s.labelOnly) issue(ctx, at('sides', k, 'from'), 'a pool game side is fed by no game and is no label');
         if (s.teamId === null) issue(ctx, at('sides', k, 'teamId'), 'a pool game side names its team');
         else if (pool && !pool.teamIds.includes(s.teamId)) issue(ctx, at('sides', k, 'teamId'), `${s.teamId} is not in pool ${g.poolId}`);
       });
@@ -277,6 +297,7 @@ function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): voi
       if (g.layout !== null) issue(ctx, at('layout'), 'a crossover game has no bracket layout');
       g.sides.forEach((s, k) => {
         if (s.source !== null) issue(ctx, at('sides', k, 'source'), 'a crossover game side has no source');
+        if (s.from !== undefined || s.labelOnly) issue(ctx, at('sides', k, 'from'), 'a crossover game side is fed by no game and is no label');
         if (s.teamId === null) issue(ctx, at('sides', k, 'teamId'), 'a crossover game side names its team');
       });
       const [a, b] = g.sides.map((s) => (s.teamId === null ? undefined : teams.get(s.teamId)?.poolId));
@@ -285,6 +306,17 @@ function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): voi
       if (g.poolId !== null) issue(ctx, at('poolId'), 'a placement game has no pool');
       if (g.layout === null) issue(ctx, at('layout'), 'a placement game has a bracket layout');
       g.sides.forEach((s, k) => {
+        if (s.labelOnly) {
+          if (s.source !== null || s.from !== undefined) issue(ctx, at('sides', k, 'labelOnly'), 'a label-only side has no source and no feeding game');
+          return;
+        }
+        if (s.from !== undefined) {
+          if (s.source !== null) issue(ctx, at('sides', k, 'from'), 'a placement game side has a source or a feeding game, not both');
+          const feeder = placementByNumber.get(`${g.divisionKey}/${s.from.game}`);
+          if (!feeder) issue(ctx, at('sides', k, 'from', 'game'), `no placement game ${s.from.game} in division ${g.divisionKey}`);
+          else if (feeder === g) issue(ctx, at('sides', k, 'from', 'game'), 'a placement game does not feed itself');
+          return;
+        }
         if (s.source === null) {
           issue(ctx, at('sides', k, 'source'), 'a placement game side has a source');
           return;
@@ -326,6 +358,7 @@ export type FestivalFormat = FestivalDivision['format'];
 export type FestivalRecord = z.infer<typeof FestivalRecordSchema>;
 export type FestivalTeam = z.infer<typeof FestivalTeamSchema>;
 export type FestivalSource = z.infer<typeof FestivalSourceSchema>;
+export type FestivalFrom = z.infer<typeof FestivalFromSchema>;
 export type FestivalSide = z.infer<typeof FestivalSideSchema>;
 export type FestivalGame = z.infer<typeof FestivalGameSchema>;
 export type FestivalGameStatus = FestivalGame['status'];

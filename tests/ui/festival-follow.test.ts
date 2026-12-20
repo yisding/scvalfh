@@ -36,15 +36,17 @@ class FakeHtml {
 
 /**
  * The script the root layout ships (app/layout.tsx), built the same way: the festival's follow stamp and notice
- * close, then Shooting Star Thanksgiving's (DESIGN §37) and the National Indoor Tournament Qualifier's (DESIGN §49),
- * from the committed files.
+ * close, then Shooting Star Thanksgiving's (DESIGN §37), the National Indoor Tournament Qualifier's (DESIGN §49) and
+ * the NFHCA Winter Escape Showcase's (DESIGN §54), from the committed files.
  */
 const CLOSES = festivalNoticeCloses(getFestival().tournament);
 const STAR_CLOSES = festivalNoticeCloses(getFestival('shootingstar').tournament);
 const NITQ_CLOSES = festivalNoticeCloses(getFestival('nitq').tournament);
+const WES_CLOSES = festivalNoticeCloses(getFestival('winterescape').tournament);
 const HEAD_SCRIPT = festivalHeadScript(CLOSES, [
   { event: 'shootingstar', closesMs: STAR_CLOSES },
   { event: 'nitq', closesMs: NITQ_CLOSES },
+  { event: 'winterescape', closesMs: WES_CLOSES },
 ]);
 const STAR = FOLLOW_CONFIG.shootingstar;
 
@@ -82,9 +84,21 @@ describe('the head script', () => {
   // Star's list (DESIGN §37) it is one loop over both events' configs, 779 B on 2026-11-28 (two copies would have
   // been 1,190 B); the line is that measure × 1.12 rounded up to 128 B. It runs on every page of the field hockey
   // site, before first paint, so it stays small: no slug list, no known-slug check (the client's). The National Indoor
-  // Tournament Qualifier's row (DESIGN §49) adds 83 B: 862 B on 2026-12-18, under the same line.
-  it('stays within 896 B, as the layout ships it', () => {
-    expect(Buffer.byteLength(HEAD_SCRIPT, 'utf8')).toBeLessThanOrEqual(896);
+  // Tournament Qualifier's row (DESIGN §49) adds 83 B: 862 B on 2026-12-18, under the same line. The NFHCA Winter
+  // Escape Showcase's row (DESIGN §54) adds 88 B: 950 B on 2026-12-20, over that line, so the line is re-set by the
+  // same rule (950 × 1.12, rounded up to 128 B). A row is all an event costs; the loop is shared.
+  it('stays within 1,088 B, as the layout ships it', () => {
+    expect(Buffer.byteLength(HEAD_SCRIPT, 'utf8')).toBeLessThanOrEqual(1088);
+  });
+
+  it('stamps Winter Escape’s follows and its over-stamp on its own attributes', () => {
+    const WES = FOLLOW_CONFIG.winterescape;
+    const r = run('u16-agh-1', HEAD_SCRIPT, WES_CLOSES - 1, { [WES.key]: 'open-norcal-wolves open-myto' });
+    expect(r.html.attrs.get(WES.attr)).toBe('open-norcal-wolves open-myto');
+    expect(r.html.attrs.get(FEST_FOLLOW_ATTR)).toBe('u16-agh-1');
+    expect(r.html.attrs.has(WES.overAttr)).toBe(false);
+    expect(run(null, HEAD_SCRIPT, WES_CLOSES).html.attrs.get(WES.overAttr)).toBe('');
+    expect(typeof r.context[WES.restamp]).toBe('function');
   });
 
   it('stamps Shooting Star’s follows on its own attribute, never the festival’s, and the reverse', () => {

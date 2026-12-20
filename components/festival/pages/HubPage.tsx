@@ -216,6 +216,8 @@ export function HubPage({ event }: { event: FestivalEventId }) {
             </>
           ) : event === 'nitq' ? (
             <NitqAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} />
+          ) : event === 'winterescape' ? (
+            <WinterEscapeAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} venue={view.venue} minutes={m.event.statedGameMinutes} />
           ) : (
             <ShootingStarAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} hasFinals={hasFinals} />
           )}
@@ -255,6 +257,58 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
         {rulesUrl ? <ExternalLink href={rulesUrl}>indoor regulations</ExternalLink> : 'indoor regulations'} give 3 points
         for a win and 1 for a tie, then rank by matches won, goal difference and goals for. Teams still level share a
         rank (“=1”).
+      </p>
+      <p>
+        While games are on, new scores are checked for every 10 minutes. A game shows only as to come or final. Scores
+        are often entered late, and these results are unofficial.
+      </p>
+    </>
+  );
+}
+
+/** Performance Sport Events' page for the showcase: its divisions, schedule and the list of college coaches attending. */
+const WINTER_ESCAPE_PSE_URL = 'https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/';
+
+/**
+ * The NFHCA Winter Escape Showcase's "About these results" (DESIGN §54): where the results come from (the tournament's
+ * TourneyMachine pages), who runs it (the NFHCA's page and Performance Sport Events'), and the event as those two
+ * pages and the club packet state it: the Open division's years and five games with no pool winners, the 7v7
+ * divisions' medals, Saturday's showcase break, the game length. The packet gives no points or tiebreak order, so
+ * none is claimed: teams level on points share a rank.
+ */
+function WinterEscapeAbout({
+  resultsUrl,
+  infoUrl,
+  rulesUrl,
+  venue,
+  minutes,
+}: {
+  resultsUrl: string;
+  infoUrl: string;
+  rulesUrl: string | null;
+  venue: string;
+  minutes: number | null;
+}) {
+  const packet = rulesUrl ? <ExternalLink href={rulesUrl}>club packet</ExternalLink> : 'club packet';
+  return (
+    <>
+      <p className="m-0">
+        Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
+        where the tournament posts them. The showcase is the <ExternalLink href={infoUrl}>NFHCA’s</ExternalLink>, run with{' '}
+        <ExternalLink href={WINTER_ESCAPE_PSE_URL}>Performance Sport Events</ExternalLink>, whose page lists the college
+        coaches attending. Every game is at the {venue}. Times are Eastern (ET), with Pacific (PT) beside each.
+        {minutes ? ` Games last ${minutes} minutes.` : ''}
+      </p>
+      <p className="m-0">
+        The Open division is 11v11 for the classes of 2027 to 2030: five games for every team, and no pool winners are
+        recognized. U10, U12 and U14 are 7v7: pool games, then placement games by pool place; the {packet} says they
+        “will be awarded medals”. Saturday’s 2 to 4 PM break is for the uncommitted, Ready2Play and goalkeeper and
+        shooter showcases, which are not listed here.
+      </p>
+      <p>
+        Pool tables are in TourneyMachine’s order. The {packet} gives no points or tiebreak order, so teams level on
+        points share a rank (“=1”), and a placement game their place feeds stays open until TourneyMachine names the
+        team.
       </p>
       <p>
         While games are on, new scores are checked for every 10 minutes. A game shows only as to come or final. Scores

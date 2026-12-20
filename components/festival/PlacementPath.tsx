@@ -15,7 +15,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
   if (path.entries.length === 0) {
     return (
       <p className="sx-empty">
-        No {path.placementTitle.toLowerCase()} for {path.poolName}: its pool games are the whole schedule.
+        No {path.placementMany} for {path.poolName}: its pool games are the whole schedule.
       </p>
     );
   }
@@ -29,12 +29,12 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
               <span className="font-semibold">
                 {path.poolComplete ? `Finished ${entry.placeWord} in ${path.poolName}` : `${entry.placeWord} in ${path.poolName}`}:
               </span>{' '}
-              {game.label} v <Opponent side={game.opponent} />
+              {game.lead} <Opponent side={game.opponent} />
             </p>
             <p className="m-0 text-cell text-ink-2">
               {game.when} · {game.field} ·{' '}
               <Link href={game.href} prefetch={false} className="sx-link">
-                {game.number} in the {path.placementTitle.toLowerCase()}
+                {game.number} in the {path.placementMany}
               </Link>
             </p>
           </li>
@@ -46,7 +46,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
     <>
       <p className="sx-note">
         {path.place && path.poolComplete && path.place.tied
-          ? `${teamName} finished ${path.place.words} in ${path.poolName}; the head-to-head result or a shoot-out decides which of these it plays.`
+          ? `${teamName} finished ${path.place.words} in ${path.poolName}; ${path.tieDecider} decides which of these it plays.`
           : path.place
             ? `${teamName} is ${path.place.words} in ${path.poolName} now; the pool’s final order decides which of these it plays.`
             : `${path.poolName}’s final order decides which of these ${teamName} plays.`}
@@ -58,12 +58,12 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
               <div key={game.number}>
                 <p className={['m-0 text-body text-ink', entry.current ? 'font-semibold' : null].filter(Boolean).join(' ')}>
                   {entry.nowWords ? <span className="text-accent-ink">{entry.nowWords} </span> : null}
-                  If {entry.placeWord} in {path.poolName}: {game.label} v <Opponent side={game.opponent} />
+                  If {entry.placeWord} in {path.poolName}: {game.lead} <Opponent side={game.opponent} />
                 </p>
                 <p className="m-0 text-cell text-ink-2">
                   {game.when} · {game.field} ·{' '}
                   <Link href={game.href} prefetch={false} className="sx-link">
-                    {game.number} in the {path.placementTitle.toLowerCase()}
+                    {game.number} in the {path.placementMany}
                   </Link>
                 </p>
               </div>

@@ -166,6 +166,9 @@ console.log(
     `nitq ${membersOf('nitq', expected.nitqDivisions).length}/${expected.nitqDivisions.length} divisions, ` +
     `${pagesIn('nitq/clubs').length}/${expected.nitqClubs.length} clubs, ` +
     `${pagesIn('nitq/teams').length}/${expected.nitqTeams.length} teams; ` +
+    `winterescape ${membersOf('winterescape', expected.wesDivisions).length}/${expected.wesDivisions.length} divisions, ` +
+    `${pagesIn('winterescape/clubs').length}/${expected.wesClubs.length} clubs, ` +
+    `${pagesIn('winterescape/teams').length}/${expected.wesTeams.length} teams; ` +
     `club-results ${pagesIn('club-results').length}/${expected.pastEditions.length} editions, ${expected.pastDivisions.length} divisions; ` +
     `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueDays.length} days, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );

@@ -3,7 +3,8 @@
  * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
  * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
  * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
- * (/shootingstar) is `shootingstar`; the National Indoor Tournament Qualifier at Brighton (/nitq) is `nitq`.
+ * (/shootingstar) is `shootingstar`; the National Indoor Tournament Qualifier at Brighton (/nitq) is `nitq`; the NFHCA
+ * Winter Escape Showcase (/winterescape) is `winterescape`.
  *
  * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
  * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
@@ -23,6 +24,8 @@ import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
 import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
 import bundledNitq from '../../data/field-hockey/nitq.json';
 import bundledNitqClubs from '../../data/field-hockey/nitq-clubs.json';
+import bundledWinterEscape from '../../data/field-hockey/winterescape.json';
+import bundledWinterEscapeClubs from '../../data/field-hockey/winterescape-clubs.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
 import { FESTIVAL_EVENTS, type FestivalEventId } from './events';
@@ -102,14 +105,19 @@ const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], c
 /**
  * Each event's file, validated, in field hockey's build; the empty festival in any other. The test is the literal
  * `process.env.SCVAL_SPORT`, which both builds replace with the sport's name (next.config.ts `env`, vite.config.ts
- * `define`), and not lib/sports/current.ts IS_FIELD_HOCKEY: the bundler folds the literal and leaves the four files
- * (about 1 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
+ * `define`), and not lib/sports/current.ts IS_FIELD_HOCKEY: the bundler folds the literal and leaves the events'
+ * files (about 1.5 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
  * (tests/sport-choices.test.ts). A flag imported from another module is not folded, so the files shipped.
  */
 const FILES: Readonly<Record<FestivalEventId, FestivalFile>> =
   (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? { festival: loadFestival(bundled), shootingstar: loadFestival(bundledShootingStar), nitq: loadFestival(bundledNitq) }
-    : { festival: EMPTY, shootingstar: EMPTY, nitq: EMPTY };
+    ? {
+        festival: loadFestival(bundled),
+        shootingstar: loadFestival(bundledShootingStar),
+        nitq: loadFestival(bundledNitq),
+        winterescape: loadFestival(bundledWinterEscape),
+      }
+    : { festival: EMPTY, shootingstar: EMPTY, nitq: EMPTY, winterescape: EMPTY };
 
 /** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
 const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> =
@@ -118,8 +126,9 @@ const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> =
         festival: loadFestivalClubs(bundledClubs),
         shootingstar: loadFestivalClubs(bundledShootingStarClubs),
         nitq: loadFestivalClubs(bundledNitqClubs),
+        winterescape: loadFestivalClubs(bundledWinterEscapeClubs),
       }
-    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS, nitq: EMPTY_CLUBS };
+    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS, nitq: EMPTY_CLUBS, winterescape: EMPTY_CLUBS };
 
 /** The whole file of an event (the festival's by default). */
 export function getFestival(event: FestivalEventId = 'festival'): FestivalFile {
@@ -243,6 +252,7 @@ const RESOLVED: Readonly<Record<FestivalEventId, ResolvedFestivalClubs>> = {
   festival: resolveFestivalClubs(FILES.festival, CLUBS_FILES.festival),
   shootingstar: resolveFestivalClubs(FILES.shootingstar, CLUBS_FILES.shootingstar),
   nitq: resolveFestivalClubs(FILES.nitq, CLUBS_FILES.nitq),
+  winterescape: resolveFestivalClubs(FILES.winterescape, CLUBS_FILES.winterescape),
 };
 
 /** Every club with a team at the event, A–Z. */

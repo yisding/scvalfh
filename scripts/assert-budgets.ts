@@ -39,6 +39,9 @@
  * | `/nitq`, `/nitq/schedule`, `/nitq/clubs` HTML gzip (field hockey, DESIGN §49) | ≤ NITQ_HUB ×, NITQ_SCHEDULE ×, NITQ_CLUBS × baseline `schedule` |
  * | largest `/nitq/<division>`, `/nitq/clubs/<club>`, `/nitq/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
  * | first-load JS of the same five `/nitq` routes | ≤ baseline `standings` + 24 KB |
+ * | `/winterescape`, `/winterescape/schedule`, `/winterescape/clubs` HTML gzip (field hockey, DESIGN §54) | ≤ WES_HUB ×, WES_SCHEDULE ×, WES_CLUBS × baseline `schedule` |
+ * | largest `/winterescape/<division>`, `/winterescape/clubs/<club>`, `/winterescape/teams/<team>` HTML gzip | ≤ WES_DIVISION ×, WES_CLUB ×, WES_TEAM × baseline `schedule` |
+ * | first-load JS of the same five `/winterescape` routes | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
@@ -183,6 +186,19 @@ const NITQ_CLUBS = 0.2;
 const NITQ_DIVISION = 0.3;
 const NITQ_CLUB = 0.3;
 const NITQ_TEAM = 0.2;
+
+/**
+ * The NFHCA Winter Escape Showcase's pages (/winterescape, DESIGN §54.6), set the same way from the same two builds
+ * (the committed file, no game played; the same file with all 340 games final and every placement side named).
+ * Measured 2026-12-20 (next 16.4.6), baseline `schedule` 117.6 KB: hub 49.1 / 51.5 KB, schedule 60.2 / 66.1, clubs
+ * 34.9 / 35.5, largest division 62.1 / 66.1 (open), club 33.3 / 35.7 (key-biscayne-field-hockey), team 22.9 / 23.3.
+ */
+const WES_HUB = 0.5;
+const WES_SCHEDULE = 0.7;
+const WES_CLUBS = 0.4;
+const WES_DIVISION = 0.7;
+const WES_CLUB = 0.4;
+const WES_TEAM = 0.3;
 
 interface Weights { html: number; htmlGzip: number; rsc: number; rscGzip: number; firstLoadJs: number }
 type BaselineName = 'index' | 'standings' | 'schedule' | 'playoffs' | 'teams';
@@ -345,6 +361,10 @@ if (!workerOnly) {
     check('/nitq HTML gzip', gz(file('nitq.html')), NITQ_HUB * sched, `${NITQ_HUB} × schedule`);
     check('/nitq/schedule HTML gzip', gz(file('nitq/schedule.html')), NITQ_SCHEDULE * sched, `${NITQ_SCHEDULE} × schedule`);
     check('/nitq/clubs HTML gzip', gz(file('nitq/clubs.html')), NITQ_CLUBS * sched, `${NITQ_CLUBS} × schedule`);
+    // The NFHCA Winter Escape Showcase (DESIGN §54): 340 games, 136 teams (WES_* above).
+    check('/winterescape HTML gzip', gz(file('winterescape.html')), WES_HUB * sched, `${WES_HUB} × schedule`);
+    check('/winterescape/schedule HTML gzip', gz(file('winterescape/schedule.html')), WES_SCHEDULE * sched, `${WES_SCHEDULE} × schedule`);
+    check('/winterescape/clubs HTML gzip', gz(file('winterescape/clubs.html')), WES_CLUBS * sched, `${WES_CLUBS} × schedule`);
     // The largest page of each family, by name. festival/schedule.html and festival/clubs.html share the
     // division pages' folder and are not division pages.
     for (const [family, what, times] of [
@@ -357,10 +377,13 @@ if (!workerOnly) {
       ['nitq', 'division', NITQ_DIVISION],
       ['nitq/clubs', 'club', NITQ_CLUB],
       ['nitq/teams', 'team', NITQ_TEAM],
+      ['winterescape', 'division', WES_DIVISION],
+      ['winterescape/clubs', 'club', WES_CLUB],
+      ['winterescape/teams', 'team', WES_TEAM],
     ] as const) {
       const dir = path.join(APP, family);
       const pages = existsSync(dir)
-        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar' || family === 'nitq') && (f === 'schedule.html' || f === 'clubs.html')))
+        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar' || family === 'nitq' || family === 'winterescape') && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
         failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
@@ -518,6 +541,11 @@ if (!workerOnly) {
             '/nitq/[division]',
             '/nitq/clubs/[club]',
             '/nitq/teams/[team]',
+            '/winterescape',
+            '/winterescape/schedule',
+            '/winterescape/[division]',
+            '/winterescape/clubs/[club]',
+            '/winterescape/teams/[team]',
           ].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )
