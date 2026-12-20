@@ -419,17 +419,17 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 `tests/ranking-results-file.test.ts` checks every file against the list and USA Field Hockey's pages (DATA-SOURCES
 §1.16e), and that no module of the site names the folder.
 
-**A national club rating** (DESIGN §52), built from those games and the archive's: `data/field-hockey/club-rating/clubs.json`
+**A national club rating** (DESIGN §52, §53), built from those games, the archive's and the indoor qualifiers': `data/field-hockey/club-rating/club-identity.json`
 ties each TourneyMachine team to a club by hand, and
 
 ```
 pnpm build-club-rating                    # the latest season: data/field-hockey/club-rating/<season>.json
 pnpm build-club-rating --season 2025-26   # another season
-pnpm build-club-rating --check            # how well a rating made before February predicted the spring
+pnpm build-club-rating --check            # the forward-chain test: each event predicted from the season's games before it
 ```
 
 writes each age group's top 10 clubs with rank ranges. No page shows it. A new event is added to
-`scripts/lib/club-rating/events.ts`, and its new team names tied in `clubs.json` (`tests/club-rating-file.test.ts`
+`scripts/lib/club-rating/events.ts`, and its new team names tied in `club-identity.json` (`tests/club-rating-file.test.ts`
 names any that are not).
 
 **Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published

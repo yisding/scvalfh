@@ -5376,7 +5376,7 @@ Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, print
   Region 10's TourneyMachine place is "Maryland Heights, MO • St. Louis, MO". Two divisions list two teams first (Region
   6 U-19, Region 8N U-14).
 
-### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/club-rating/clubs.json`)
+### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/club-rating/club-identity.json`)
 
 Read 2026-12-19 for DESIGN §52.1. Three PDFs, one per age group (`res.cloudinary.com/usopc-prod/…/Club%20Rankings/
 U14_Rankings_-_December_2026.pdf`, `U16_…`, `U19_…`): per club its rank, **name and state**, and the places it scored
@@ -5389,6 +5389,27 @@ places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier 
   (Undertow )" with its space; the U-14 sheet labels both NCC columns "2025"; clubs from Canada and England are ranked
   with a country for a state. The web table can differ from the PDF (WC Eagles U-14: 625 on the web, 675 in the PDF):
   the PDFs are the source.
+
+### 1.16g NATIONAL INDOOR TOURNAMENT QUALIFIERS — results for the club rating (`data/field-hockey/ranking-results/nitq-*.json`)
+
+Read 2026-12-20 for DESIGN §53. USA Field Hockey's indoor qualifiers (U-16 and U-19 girls, December and January, a
+dozen-odd sites a season; the top 12 per age group across all sites go to the NIT) are kept as rating inputs only.
+
+- **2026-27: TourneyMachine**, one tournament per site ("2026 Ursinus College NITQ"), found by TourneyMachine's search
+  (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
+  `scripts/lib/nitq-editions.ts` with the dates USA Field Hockey's season page states
+  (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
+  --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
+  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
+- **2025-26: PDF sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`, `…/hosts` for each
+  site's dates) link no TourneyMachine event; each site's results were posted as one PDF per age group,
+  "National Indoor Tournament Qualifier Game-By-Game Results" (`res.cloudinary.com/usopc-prod/…/2026%20NIT/
+  Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf`). `pnpm fetch-nitq-sheets` reads them with `pdftotext -layout`
+  (Poppler, needed on the PATH). Captured: Meadowbrook (January 3-4, 2026).
+- **Gotchas**: a sheet prints each game's score and court, not its stage, and its crossover rows often shorten a team
+  ("NL Blue", "S. MD Eliminators", "Vipers Pink" for "Viper Pink"); the site's entry names each such alias, and a name
+  printed once with no alias stops the capture. Meadowbrook's U-19 sheet has six 0–0 games, four in a row at the end of
+  its pools; kept as printed, though they may be scores never filled in.
 
 ## 2. Verified constants for 2026-27
 

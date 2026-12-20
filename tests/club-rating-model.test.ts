@@ -106,7 +106,7 @@ describe('sides', () => {
     const g = game('ss', 'Alpha U16 1', 'Alpha U16 2', 0, 0);
     expect(sideOf(g, 'Alpha U16 1', resolver).side).not.toBe(sideOf(g, 'Alpha U16 2', resolver).side);
     expect(sideOf(g, 'Alpha U16 1', resolver).club).toBe('alpha');
-    expect(sideOf(game('ss', 'Mystery', 'Alpha', 0, 1), 'Mystery', resolver)).toMatchObject({ attached: false, club: 'team:ss:u16:Mystery' });
+    expect(sideOf(game('ss', 'Mystery', 'Alpha', 0, 1), 'Mystery', resolver)).toMatchObject({ attached: false, club: 'team:ss:u16:mystery' });
   });
 
   it('keep a club’s age groups apart, and an indoor team apart like a showcase one', () => {
@@ -116,7 +116,7 @@ describe('sides', () => {
     expect(sideOf(game('nit', 'Alpha Blue', 'Bravo', 1, 0, 'indoor'), 'Alpha Blue', resolver)).toMatchObject({
       club: 'alpha',
       event: 'nit',
-      side: 'alpha|u16|nit|Alpha Blue',
+      side: 'alpha|u16|nit|alpha blue',
     });
   });
 });
@@ -147,6 +147,21 @@ describe('the fit', () => {
     expect(alpha.sides.map((s) => s.teams[0])).toEqual(['Alpha U16 2', 'Alpha U16 1']);
     expect(alpha.rating).toBe(alpha.sides[0]!.strength);
     expect(alpha.sides[0]!.strength - alpha.sides[1]!.strength).toBeGreaterThan(2);
+  });
+
+  it('fields one side for a team an event prints in two letter cases, under both names', () => {
+    const games = [game('nit', 'Elite U16 Black', 'Bravo', 2, 0, 'indoor'), game('nit', 'ELITE U16 Black', 'Charlie', 1, 0, 'indoor')];
+    // No club claims 'Elite' here, so the team is a club of its own, keyed by its case-folded name.
+    const sides = fitRatings(games).clubs.get('team:nit:u16:elite u16 black')!.sides;
+    expect(sides).toHaveLength(1);
+    expect([...sides[0]!.teams].sort()).toEqual(['ELITE U16 Black', 'Elite U16 Black']);
+  });
+
+  it('counts a game between two of a club’s teams once among the club’s games', () => {
+    const games = [game('nit', 'Alpha A', 'Alpha B', 2, 1, 'indoor'), game('nit', 'Alpha A', 'Bravo', 1, 0, 'indoor')];
+    const alpha = fitRatings(games).clubs.get('alpha')!;
+    expect(alpha.games).toBe(2);
+    expect(alpha.sides.map((x) => x.games).sort()).toEqual([1, 2]);
   });
 
   it('pulls a club toward its prior', () => {

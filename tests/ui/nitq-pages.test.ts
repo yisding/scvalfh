@@ -140,10 +140,20 @@ describe('crossovers', () => {
     expect(text).not.toContain('alphabetically');
   });
 
-  it('a team page says which crossover each place in its pool feeds', () => {
+  it('a team page says which crossover each place in its pool feeds, or, once named in one, that crossover', () => {
     const text = stripTags(team).replace(/\s+/g, ' ');
-    expect(text).toContain('If 1st in Pool E: 1st v 1st crossover v Pool B 1st');
-    expect(text).toContain('If 4th in Pool E: 4th v 4th crossover v Pool B 4th');
+    // The committed data is a refresh of the live event: before TourneyMachine names SF Hawks U16 in a crossover the
+    // page lists every place's crossover; after, the one it plays.
+    const sf = FILE.teams.find((t) => t.slug === 'u16-sf-hawks')!;
+    const named = FILE.games.find((g) => g.number.startsWith('B') && g.sides.some((x) => x.teamId === sf.id));
+    if (!named) {
+      expect(text).toContain('If 1st in Pool E: 1st v 1st crossover v Pool B 1st');
+      expect(text).toContain('If 4th in Pool E: 4th v 4th crossover v Pool B 4th');
+    } else {
+      expect(text).toMatch(/(Finished )?(1st|2nd|3rd|4th) in Pool E: (1st v 1st|2nd v 3rd|3rd v 2nd|4th v 4th) crossover v /);
+      expect(text).not.toContain('If 1st in Pool E');
+      expect(text).toContain(`${named.number} in the crossovers`);
+    }
   });
 
   it('crossoversSummary of no columns says only what holds for any', () => {
@@ -210,7 +220,11 @@ describe('the event’s names as published on 2026-12-18', () => {
   });
 
   it('lists SF Hawks in both, under San Francisco Hawks', () => {
-    for (const slug of ['u16-sf-hawks', 'u19-sf-hawks']) expect(FILE.teams.some((t) => t.slug === slug), slug).toBe(true);
+    for (const slug of ['u16-sf-hawks', 'u19-sf-hawks'])
+      expect(
+        FILE.teams.some((t) => t.slug === slug),
+        slug,
+      ).toBe(true);
     expect(stripTags(clubs)).toContain('San Francisco Hawks');
     expect(stripTags(club)).toContain('SF Hawks U16');
   });

@@ -1,6 +1,6 @@
 /**
  * Builds a season's national club rating (DESIGN §52): reads the rated events' games (scripts/lib/club-rating/events.ts)
- * and the club identity file (data/field-hockey/club-rating/clubs.json), and writes
+ * and the club identity file (data/field-hockey/club-rating/club-identity.json), and writes
  * data/field-hockey/club-rating/<season>.json, each age group's top clubs with their rank ranges.
  *
  *   pnpm build-club-rating                   the latest season held
@@ -8,8 +8,8 @@
  *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing)
  *   pnpm build-club-rating --resamples 50    fewer resamplings, for a quick look
  *
- * It names every team no club ties (add a prefix or a `teams` entry to clubs.json; tests/club-rating.test.ts fails
- * until each is tied or listed), and it fails when such a team rates into the top (unattachedAbove).
+ * It names every team no club ties (add a prefix or a `teams` entry to club-identity.json; tests/club-rating-file.test.ts fails
+ * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top (unattachedAbove).
  */
 
 import { writeFileSync } from 'node:fs';
@@ -28,9 +28,14 @@ function main(argv: string[]): void {
   let resamples = DEFAULT_BUILD.resamples;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--season') season = argv[++i];
+    const value = () => {
+      const v = argv[++i];
+      if (v === undefined || v.startsWith('--')) throw new Error(`build-club-rating: ${a} needs a value`);
+      return v;
+    };
+    if (a === '--season') season = value();
     else if (a === '--check') check = true;
-    else if (a === '--resamples') resamples = Number(argv[++i]);
+    else if (a === '--resamples') resamples = Number(value());
     else throw new Error(`build-club-rating: unknown argument ${a}`);
   }
   if (season !== undefined && !/^\d{4}-\d{2}$/.test(season)) throw new Error(`build-club-rating: --season takes 2026-27, not ${season}`);
@@ -65,7 +70,6 @@ function main(argv: string[]): void {
 
   const rating = buildRating(games, identity, { ...DEFAULT_BUILD, resamples, season: target });
   const file = path.join(REPO_ROOT, RATING_DIR, `${target}.json`);
-  writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
   for (const age of RATING_AGES) {
     const a = rating.ages[age];
     console.log(`\n${age.toUpperCase()}: ${a.games} games, ${a.ranked} clubs ranked`);
@@ -78,12 +82,17 @@ function main(argv: string[]): void {
       console.log(`      ${c.name.padEnd(34)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  (contender)`);
     for (const u of a.unattachedAbove) console.log(`  !! unattached ${u.team} (${u.event}) rates ${u.rating}`);
   }
-  console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
+  // A team no club ties rating into the top would be published as a hole in it: keep the file there is.
   const unattached = RATING_AGES.flatMap((age) => rating.ages[age].unattachedAbove);
   if (unattached.length > 0) {
     process.exitCode = 1;
-    console.error('build-club-rating: teams with no club rate into the top; tie them in clubs.json');
+    console.error(
+      `build-club-rating: teams with no club rate into the top; tie them in club-identity.json (${path.relative(REPO_ROOT, file)} left as it was)`,
+    );
+    return;
   }
+  writeFileSync(file, `${JSON.stringify(rating, null, 2)}\n`);
+  console.log(`\nwrote ${path.relative(REPO_ROOT, file)}`);
 }
 
 main(process.argv.slice(2));

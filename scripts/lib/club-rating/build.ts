@@ -106,7 +106,8 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
       const ranked = rankedOf[age];
       const describe = (c: ClubResult, rank: number): RatedClub => {
         const club = resolver.club(c.club);
-        const r = draws[age].get(c.club) ?? [rank];
+        // A club no resampling ranked (it played no game drawn) takes its own rank as its range, and no top finish.
+        const r = draws[age].get(c.club) ?? [];
         const flags: RatedClub['flags'] = [];
         if (club.state !== null && WEST.has(club.state)) flags.push('west');
         if (c.events.length < 2) flags.push('one-event');
@@ -118,7 +119,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           state: club.state,
           rating: round(c.rating),
           effect: round(c.effect),
-          range: [quantile(r, 0.1), quantile(r, 0.9)],
+          range: r.length > 0 ? [quantile(r, 0.1), quantile(r, 0.9)] : [rank, rank],
           pTop: round(r.filter((x) => x <= topSize).length / resamples),
           games: c.games,
           events: [...c.events].sort(),
@@ -199,9 +200,10 @@ export function checkRating(games: readonly RatedGame[], identity: RatingIdentit
     const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
     t.n += 1;
     t.sse += (margin - (ra - rb)) ** 2;
-    if (margin !== 0 && ra !== rb) {
+    // A decisive game the rating calls level is a miss, not a game left out.
+    if (margin !== 0) {
       t.decisive += 1;
-      if (ra > rb === margin > 0) t.hits += 1;
+      if (ra !== rb && ra > rb === margin > 0) t.hits += 1;
     }
   }
   const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor'];

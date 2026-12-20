@@ -61,16 +61,20 @@ export interface SideKey {
   attached: boolean;
 }
 
-/** The side a team in a game is. */
+/**
+ * The side a team in a game is. A team's name keys it with its letter case folded: an event that prints one team two
+ * ways ("Elite U16 Black" in the pools, "ELITE U16 Black" in the tiers) fields one side, under both printed names.
+ */
 export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideKey {
   const club = resolver.resolve(team).club;
   const { age } = game;
+  const name = team.trim().toLowerCase();
   if (club === null) {
-    const key = `team:${game.event}:${age}:${team.trim()}`;
+    const key = `team:${game.event}:${age}:${name}`;
     return { club: key, age, side: key, event: game.event, attached: false };
   }
   if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true };
-  return { club, age, side: `${club}|${age}|${game.event}|${team.trim()}`, event: game.event, attached: true };
+  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true };
 }
 
 export interface SideResult {
@@ -124,6 +128,8 @@ interface Design {
   rows: Row[];
   teamsOf: Map<string, Set<string>>;
   gamesOf: Map<string, number>;
+  /** `${club}|${age}` → the indexes of its games, each once (two of its teams meeting is one game of the club's). */
+  clubGames: Map<string, number[]>;
   /** `${club}|${age}` → events. */
   eventsOf: Map<string, Set<string>>;
 }
@@ -139,8 +145,9 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
   const teamsOf = new Map<string, Set<string>>();
   const gamesOf = new Map<string, number>();
   const eventsOf = new Map<string, Set<string>>();
+  const clubGames = new Map<string, number[]>();
   const keyed: Array<{ ab: [SideKey, SideKey]; y: number; w: number }> = [];
-  for (const g of games) {
+  games.forEach((g, gi) => {
     const ab: [SideKey, SideKey] = [sideOf(g, g.teams[0], resolver), sideOf(g, g.teams[1], resolver)];
     ab.forEach((s, k) => {
       if (s.attached && !programIndex.has(s.club)) programIndex.set(s.club, programIndex.size);
@@ -158,10 +165,13 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
       gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
       if (!eventsOf.has(ca)) eventsOf.set(ca, new Set());
       eventsOf.get(ca)!.add(g.event);
+      if (!clubGames.has(ca)) clubGames.set(ca, []);
+      const list = clubGames.get(ca)!;
+      if (list.at(-1) !== gi) list.push(gi);
     });
     const margin = g.score[0] - g.score[1];
     keyed.push({ ab, y: Math.max(-p.cap, Math.min(p.cap, margin)), w: g.role === 'indoor' ? p.indoorWeight : 1 });
-  }
+  });
   const nP = programIndex.size;
   const nC = clubAgeIndex.size;
   const rows = keyed.map(({ ab, y, w }): Row => {
@@ -176,7 +186,7 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const kept = [...v].filter(([, c]) => c !== 0);
     return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
   });
-  return { programs: [...programIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, eventsOf };
+  return { programs: [...programIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
 }
 
 /**
@@ -296,9 +306,14 @@ function collect(d: Design, x: Float64Array, weights?: ArrayLike<number>): Seaso
       clubs.set(s.club, club);
     }
     club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games });
-    club.games += games;
     club.rating = Math.max(club.rating, strength);
   });
+  for (const age of RATING_AGES) {
+    for (const c of out[age].clubs.values()) {
+      const idx = d.clubGames.get(clubAgeKey(c.club, age))!;
+      c.games = weights ? idx.reduce((n, i) => n + weights[i]!, 0) : idx.length;
+    }
+  }
   for (const age of RATING_AGES) for (const c of out[age].clubs.values()) c.sides.sort((a, b) => b.strength - a.strength);
   return out;
 }

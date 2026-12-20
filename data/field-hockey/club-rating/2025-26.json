@@ -69,7 +69,7 @@
             1
           ],
           "pTop": 1,
-          "games": 61,
+          "games": 60,
           "events": [
             "ncc-2026",
             "nit-u14-2026",
@@ -997,7 +997,7 @@
               "teams": [
                 "AGH U14 1"
               ],
-              "rating": 2.54,
+              "rating": 2.53,
               "games": 5
             },
             {
@@ -1482,7 +1482,7 @@
             2
           ],
           "pTop": 1,
-          "games": 98,
+          "games": 97,
           "events": [
             "ncc-2026",
             "nit-u16-2026",
@@ -1513,7 +1513,7 @@
               "teams": [
                 "WC Eagles U14"
               ],
-              "rating": 4.96,
+              "rating": 4.9,
               "games": 5
             },
             {
@@ -1609,7 +1609,7 @@
               "teams": [
                 "WC EAGLES U16 3"
               ],
-              "rating": 2.56,
+              "rating": 2.55,
               "games": 5
             },
             {
@@ -1824,7 +1824,7 @@
               "teams": [
                 "Spirit of USA"
               ],
-              "rating": 1.95,
+              "rating": 1.96,
               "games": 11
             },
             {
@@ -2031,7 +2031,7 @@
               "teams": [
                 "Mayhem Blizzard"
               ],
-              "rating": 2.88,
+              "rating": 2.86,
               "games": 5
             },
             {
@@ -2126,7 +2126,7 @@
               "teams": [
                 "CPFH BLACK"
               ],
-              "rating": 2.73,
+              "rating": 2.72,
               "games": 5
             },
             {
@@ -2424,7 +2424,7 @@
             8,
             26
           ],
-          "pTop": 0.3,
+          "pTop": 0.31,
           "games": 40,
           "events": [
             "national-hockey-festival-2025",
@@ -2504,7 +2504,7 @@
             5,
             17
           ],
-          "pTop": 0.59,
+          "pTop": 0.58,
           "games": 53,
           "events": [
             "ncc-2026",
@@ -2665,7 +2665,7 @@
           "club": "h2o",
           "name": "H2O",
           "state": "MD",
-          "rating": 3.68,
+          "rating": 3.69,
           "effect": 1.15,
           "range": [
             9,
@@ -2686,7 +2686,7 @@
               "teams": [
                 "H2O Pink"
               ],
-              "rating": 3.68,
+              "rating": 3.69,
               "games": 5
             },
             {
@@ -2814,7 +2814,7 @@
               "teams": [
                 "CT Elite U16 Blue"
               ],
-              "rating": 2.91,
+              "rating": 2.92,
               "games": 6
             },
             {
@@ -2852,7 +2852,7 @@
           "effect": 0.82,
           "range": [
             9,
-            38
+            39
           ],
           "pTop": 0.12,
           "games": 34,
@@ -2934,7 +2934,7 @@
             1
           ],
           "pTop": 1,
-          "games": 88,
+          "games": 87,
           "events": [
             "ncc-2026",
             "nit-richmond-2026",
@@ -2989,7 +2989,7 @@
               "teams": [
                 "WC Eagles U19 Red"
               ],
-              "rating": 4.81,
+              "rating": 4.8,
               "games": 5
             },
             {
@@ -3327,7 +3327,7 @@
               "teams": [
                 "AGH U19 1"
               ],
-              "rating": -0.22,
+              "rating": -0.23,
               "games": 5
             }
           ]
@@ -3683,7 +3683,7 @@
           "club": "windy-city",
           "name": "Windy City",
           "state": "IL",
-          "rating": 3.82,
+          "rating": 3.81,
           "effect": 1.52,
           "range": [
             5,
@@ -3705,7 +3705,7 @@
               "teams": [
                 "Windy City Freeze"
               ],
-              "rating": 3.82,
+              "rating": 3.81,
               "games": 5
             },
             {
@@ -3882,7 +3882,7 @@
               "teams": [
                 "CPFH PURPLE"
               ],
-              "rating": 2.51,
+              "rating": 2.5,
               "games": 5
             },
             {
@@ -4316,7 +4316,7 @@
           "rating": 2.83,
           "effect": 1.21,
           "range": [
-            8,
+            9,
             36
           ],
           "pTop": 0.14,
@@ -4350,7 +4350,7 @@
               "teams": [
                 "Mayhem Fury"
               ],
-              "rating": 1.65,
+              "rating": 1.64,
               "games": 5
             },
             {

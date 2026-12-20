@@ -1,6 +1,6 @@
 /**
  * The Zod contracts of a national club rating (DESIGN §52): the club identity file written by hand
- * (data/field-hockey/club-rating/clubs.json) and the rating a season's games make
+ * (data/field-hockey/club-rating/club-identity.json) and the rating a season's games make
  * (data/field-hockey/club-rating/<season>.json, written by `pnpm build-club-rating`).
  *
  * **Identity.** TourneyMachine names teams, not clubs, so which club a team plays for is research, kept as
@@ -48,8 +48,8 @@ export const RatingClubSchema = z.object({
 });
 
 export const RatingTeamSchema = z.object({
-  /** The team's name exactly as its event prints it. */
-  name: text,
+  /** The team's name exactly as its event prints it, with no space around it (the resolver trims what it looks up). */
+  name: text.refine((n) => n === n.trim(), 'a team name has no space before or after it'),
   club: slugId.nullable(),
   note: text.optional(),
 });
@@ -150,14 +150,14 @@ export const RatedClubSchema = z.object({
 export const RatedAgeSchema = z.object({
   games: z.number().int().min(0),
   /**
-   * Clubs ranked: tied to a club of clubs.json, in the United States (or of unknown state), with `minGames` games this
+   * Clubs ranked: tied to a club of club-identity.json, in the United States (or of unknown state), with `minGames` games this
    * season. Unattached teams and clubs from abroad are rated (their games count) and never ranked.
    */
   ranked: z.number().int().min(0),
   top: z.array(RatedClubSchema),
   /** Clubs below the top whose range reaches into it, best first. */
   contenders: z.array(RatedClubSchema),
-  /** Unattached teams (no club in clubs.json) rated above the last club of the top: they need a club before publishing. */
+  /** Unattached teams (no club in club-identity.json) rated above the last club of the top: they need a club before publishing. */
   unattachedAbove: z.array(z.object({ event: slugId, team: text, rating })),
 });
 

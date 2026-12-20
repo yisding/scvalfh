@@ -1,5 +1,5 @@
 /**
- * Which club a team plays for, from data/field-hockey/club-rating/clubs.json (DESIGN §52; the file's contract is
+ * Which club a team plays for, from data/field-hockey/club-rating/club-identity.json (DESIGN §52; the file's contract is
  * lib/club-rating/schema.ts). For scripts and tests (node:fs).
  *
  * A team's name is tried in this order: an exact `teams` entry; else the club whose `match` prefix is the longest one
@@ -14,7 +14,7 @@ import path from 'node:path';
 import { RatingIdentitySchema, type RatingClub, type RatingIdentity } from '../../../lib/club-rating/schema';
 import { REPO_ROOT } from './games';
 
-export const IDENTITY_FILE = 'data/field-hockey/club-rating/clubs.json';
+export const IDENTITY_FILE = 'data/field-hockey/club-rating/club-identity.json';
 
 export function readIdentity(root: string = REPO_ROOT): RatingIdentity {
   return RatingIdentitySchema.parse(JSON.parse(readFileSync(path.join(root, IDENTITY_FILE), 'utf8')));
@@ -32,7 +32,8 @@ export function matchText(team: string): string {
 }
 
 function startsAtWord(text: string, prefix: string): boolean {
-  return text.startsWith(prefix) && (text.length === prefix.length || !/[a-z0-9]/.test(text.charAt(prefix.length)));
+  // Any letter, mark or digit continues the word ("Aimé" is not "Aim"); a space, hyphen or other sign ends it.
+  return text.startsWith(prefix) && (text.length === prefix.length || !/^[\p{L}\p{M}\p{N}]/u.test(text.slice(prefix.length)));
 }
 
 export interface Resolution {

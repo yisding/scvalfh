@@ -7501,7 +7501,7 @@ together? If it's a lot we can rank the joint team instead of the individual tea
 scripts and data; **no page shows it** (§51.8 item 1 is still open), and the season it rates today is provisional until
 the Sunshine Showcase (52.6).
 
-- `data/field-hockey/club-rating/clubs.json`: the club identity file (52.1), contract `lib/club-rating/schema.ts`.
+- `data/field-hockey/club-rating/club-identity.json`: the club identity file (52.1), contract `lib/club-rating/schema.ts`.
 - `scripts/lib/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
   club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
 - `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
@@ -7568,7 +7568,9 @@ age group; an event or division not listed is not read. 2025-26: Shooting Star 2
 21 regional files of §50 and Region 11's, Cal Cup 2026 (U-16 and U-19 11v11) and the NCC: 2,162 games. 2026-27 so far:
 Festival 2026 and Shooting Star 2026, read from the live files (`festival.json`, `shootingstar.json`), which must hold
 the tournament the entry names: 765 games. Left out: the Winter Escape's open division (its teams mostly name no age),
-Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions.
+Cal Cup 2025 (May 2025, a season with nothing else held), indoor, 7v7, co-ed and adult divisions. *Revised by §53.2: the
+build now also reads the 2026 National Indoor Tournament and the indoor qualifiers, as indoor events (4,565 games in
+all).*
 
 **Before Festival 2027 replaces `festival.json`** (and Shooting Star 2027 `shootingstar.json`), the 2026 events must be
 archived and their entries moved to `archive`, or the build stops: it checks the tournament id.
@@ -7591,11 +7593,11 @@ So a club's effect is pulled toward its prior with three games' weight, and a si
 The weak pull of §51's exploratory model let a club seen at one showcase float: Elevate/SURGE, 5–0 at Shooting Star
 2026 U-14, rated second.
 
-- **Prior** (§51.5): a club's new U-14 effect is half its old U-14's; its U-16 half the mean of its old U-16 and U-14;
+- **Prior** (§51.5; *the half is now whole, §53.5*): a club's new U-14 effect is half its old U-14's; its U-16 half the mean of its old U-16 and U-14;
   its U-19 half the mean of its old U-19 and U-16 (one of the two where it had only one). Half because Thanksgiving
   2026's games fit 2025-26's aged-up effects best at 0.58 (U-14), 0.31 (U-16) and 0.49 (U-19) of their size. A club last
   season did not see starts at 0, an average club.
-- **A club's rating** is its best side's strength; it is ranked when it is in clubs.json, of a US state (or of unknown
+- **A club's rating** is its best side's strength; it is ranked when it is in club-identity.json, of a US state (or of unknown
   state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
   their games count, and not ranked.
 - **Ranges**: 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
@@ -7604,7 +7606,7 @@ The weak pull of §51's exploratory model let a club seen at one showcase float:
 
 ### 52.5 The checks (§51.7)
 
-`pnpm build-club-rating --check`:
+*Superseded by §53.1: `pnpm build-club-rating --check` now runs the forward-chain test.* As first built, it printed:
 
 | Check | U-14 | U-16 | U-19 |
 |---|---|---|---|
@@ -7630,3 +7632,101 @@ rebuilt here: USA Field Hockey's table is not in the repo).
 `sunshine-showcase-2026` in `scripts/lib/past-results-editions.ts`), add it to `RATED_EVENTS`, tie its new team names
 (the test lists them), run `pnpm build-club-rating`, and read every top-10 club's flags and sides before anything is
 shown. The Winter Escape 2027's open division stays out unless its teams name their ages.
+
+## 53. The national club rating, sharpened: indoor games, programs, the forward-chain test (2026-12-20)
+
+Owner asks, 2026-12-20, after the experiments of that day: "Go ahead and do it. Also add the other NITQ data then
+because we will have more of those in the coming weeks." And: "Collect the additional data also." This revises §52's
+model in four ways and replaces its checks with a stricter test; **no page shows the rating** still (§51.8 item 1).
+
+### 53.1 The forward-chain test
+
+§52.5's checks each made one cut (February 1, or the season's start); too coarse to tell two models apart. `pnpm
+build-club-rating --check` (`checkRating` in `scripts/lib/club-rating/build.ts`) now predicts **every event of a
+season from the season's games dated before its first day**, with the season's priors, never from its own or later
+games, and reports each season, kind of event (championship, showcase, indoor) and age group: the share of decisive
+games whose winner the rating picked (a level prediction of a decisive game is a miss) and the root-mean-square error
+of the capped margin, draws included. A game counts when both teams' clubs are tied and known beforehand, from the
+season's earlier games or the prior.
+
+| As built today | Winners picked | Margin error (goals) |
+|---|---|---|
+| 2025-26 championships (RCC, NCC) | 75.2% of 618 | 2.29 |
+| 2025-26 showcases | 60.7% of 323 | 2.95 |
+| 2025-26 indoor | 62.8% of 980 | 3.16 |
+| 2026-27 showcases (Thanksgiving, from 2025-26 alone) | 68.4% of 579 | 2.52 |
+
+How each change moved 2025-26's championships, on the 527 games where both clubs were known from outdoor games or the
+prior (the experiments' set) and on all 618:
+
+| Model | 527 games | All 618 |
+|---|---|---|
+| §52's (no indoor games, no program) | 71.0% (2.42) | 70.4% (2.50) |
+| + indoor games | 77.0% (2.23) | 76.1% (2.32) |
+| + program only | 72.5% (2.37) | 72.5% (2.43) |
+| **+ both, as built** | **76.1% (2.20)** | **75.2% (2.29)** |
+
+The program costs about a point of championship winners against indoor games alone, and buys margin error there and
+about two points of showcase and indoor winners (2026-27's showcases 68.0% against 65.6% without it, before Meadowbrook
+was added), so it stays. The experiments' scratch harness reached 77.8% with indoor games alone on the same 527 games;
+the build is a point under it, from the hand review of the indoor teams' clubs (53.6) and the qualifiers added since.
+With so many close games and draws, about three in four to four in five championship winners is likely the ceiling of
+any rating from these data.
+
+### 53.2 Indoor games
+
+The 2026 National Indoor Tournament (U-14's two waves, U-16's and U-19's pools and tiers, archived for /club-results)
+and every National Indoor Tournament Qualifier captured (DATA-SOURCES §1.16g) are rated as `indoor` events: each team
+of each event its own side, like a showcase's, and each game at `indoorWeight` 1, an outdoor game's weight. Indoor
+results are evidence of a club's strength only: USA Field Hockey's indoor ranking, if any, is not this. Weights 0, 0.5,
+1 and 1.5 were tried: 0 lost four points of championship winners, 0.5 to 1.5 were within a point of each other.
+
+### 53.3 A program across age groups
+
+A side's strength is now **program + age-group effect + the side's deviation**, all three age groups of a season fit
+at once (`fitSeason`). The program, shared by a club's U-14, U-16 and U-19, is pulled toward 0 with `lambdaProgram` 3
+(three games' worth; 1 and 10 were worse), so a club strong at one age group starts above average at the others until
+their own games say otherwise. A team no club claims has no program. The normal equations are solved by conjugate
+gradients with the diagonal as preconditioner (`solveNormal`): a season holds some 3,000 sides, too many for §52's
+dense solve two hundred times over, and a season with resampling builds in about six seconds.
+
+### 53.4 How a game is predicted
+
+`predictStrength`: at a championship, the club's championship side if it has played, else its best side (its rating);
+at a showcase or indoor event, its **effect** (program + age-group effect), since a club need not bring its best there
+(§51.4): showcase margin error 3.12 against 3.00 in the experiments. Best side stays the rating and the ranking order:
+at championships it picked 71.2% against the effect's 66.8%. The rating file now carries each club's `effect` beside
+its `rating`.
+
+### 53.5 Last season's weight
+
+`priorShrink` is 1 at every age group (§52.4's 0.5 was set under a weaker club pull). On 2026-27's showcases, the one
+season with a prior, 0.75 edges 1 on margin error (2.50 against 2.53) with the same winners picked, and 0.5 ties 1;
+with one season to judge by it stays 1, to be set again when a second season has a prior (2024-25's events, not yet
+captured, would give 2025-26 one).
+
+### 53.6 The indoor teams' clubs
+
+Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (renamed from
+`clubs.json`: `scripts/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
+folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
+and others it does not (CNY, Capital District Stampede, Recon, Norlanco Stix, Stateline, TGT, Long Island); prefixes for
+"Next Level (PA)", "MJK" (Mid-Jersey Knights), "PGH Venom", "SOMD" and others; and `teams` entries for names a prefix
+cannot settle (Freedom HKY's "FREEDOM 1", ELITE's "ELITE U16 Black", Hartford Havoc's "Havoc Blue"), each with why.
+Left out, with why: "Stampede U14" and "Stampede U16 Lime" (two New York Stampedes), "Power Blue" (PA Power or
+PowerHouse), "U 19 SHR". A team an event prints in two letter cases is one side under both names, and a game between
+two teams of one club is one of the club's games.
+
+### 53.7 Adding a qualifier, and what is still to collect
+
+- **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `scripts/lib/nitq-editions.ts`
+  (its id, dates and venue; Brighton and Ithaca, December 19-20, are named there to add), then `pnpm fetch-past-results
+  --set ranking --edition nitq-<site>-<year>`, tie its new team names (the test lists them) and `pnpm
+  build-club-rating`. The rating reads every qualifier listed.
+- **2025-26's** were not on TourneyMachine: `pnpm fetch-nitq-sheets` reads USA Field Hockey's PDF sheets
+  (`scripts/lib/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
+  crossovers need ("NL Blue" for "Next Level u16 Blue"). Meadowbrook is in; the other sites' sheets are to find.
+- **2024-25** (Festival 2024, Shooting Star 2024, Sunshine 2025, the 2025 regionals, NCC and NIT): to find and capture;
+  it gives 2025-26 a prior and a second season to set §53.5's weight.
+- The Winter Escape 2026's open division has no game whose two teams both name their age: it stays out.
+

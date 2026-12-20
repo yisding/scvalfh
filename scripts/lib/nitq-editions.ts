@@ -9,7 +9,7 @@
  * add a line below with the dates USA Field Hockey's season page states, then run
  * `pnpm fetch-past-results --set ranking --edition nitq-<site>-<year>` and `pnpm build-club-rating`. The rating reads
  * every edition here (scripts/lib/club-rating/events.ts), so nothing else needs editing; a team name the club identity
- * file does not know fails the rating's tests until it is tied to a club or listed (data/field-hockey/club-rating/clubs.json).
+ * file does not know fails the rating's tests until it is tied to a club or listed (data/field-hockey/club-rating/club-identity.json).
  *
  * The 2025-26 qualifiers were not on TourneyMachine: USA Field Hockey posted each site's results as PDF sheets, listed
  * in NITQ_SHEET_SITES below and captured by `pnpm fetch-nitq-sheets` (scripts/lib/nitq-sheets.ts).

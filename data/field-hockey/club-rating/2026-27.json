@@ -688,7 +688,7 @@
           "name": "Next Level (PA)",
           "state": "PA",
           "rating": 3.73,
-          "effect": 2.52,
+          "effect": 2.51,
           "range": [
             2,
             9
@@ -775,7 +775,7 @@
               "teams": [
                 "Pa Revs Garnet"
               ],
-              "rating": 0.97,
+              "rating": 0.98,
               "games": 3
             },
             {
@@ -850,7 +850,7 @@
               "teams": [
                 "New Heights U16 Black"
               ],
-              "rating": 2.49,
+              "rating": 2.5,
               "games": 3
             },
             {
@@ -949,7 +949,7 @@
               "teams": [
                 "X-Calibur FHC U16 Steel"
               ],
-              "rating": 1.66,
+              "rating": 1.67,
               "games": 3
             }
           ]
@@ -962,7 +962,7 @@
           "rating": 2.53,
           "effect": 1.01,
           "range": [
-            6,
+            5,
             24
           ],
           "pTop": 0.46,
@@ -1072,36 +1072,6 @@
         },
         {
           "rank": 12,
-          "club": "maryland-legacy",
-          "name": "Maryland Legacy",
-          "state": "MD",
-          "rating": 2.31,
-          "effect": 0.51,
-          "range": [
-            6,
-            32
-          ],
-          "pTop": 0.34,
-          "games": 5,
-          "events": [
-            "shootingstar-2026"
-          ],
-          "flags": [
-            "one-event"
-          ],
-          "sides": [
-            {
-              "event": "shootingstar-2026",
-              "teams": [
-                "Maryland Legacy U16"
-              ],
-              "rating": 2.31,
-              "games": 5
-            }
-          ]
-        },
-        {
-          "rank": 13,
           "club": "mayhem",
           "name": "Main Line (Mayhem)",
           "state": "PA",
@@ -1166,6 +1136,36 @@
               ],
               "rating": -0.74,
               "games": 3
+            }
+          ]
+        },
+        {
+          "rank": 13,
+          "club": "maryland-legacy",
+          "name": "Maryland Legacy",
+          "state": "MD",
+          "rating": 2.31,
+          "effect": 0.51,
+          "range": [
+            6,
+            32
+          ],
+          "pTop": 0.34,
+          "games": 5,
+          "events": [
+            "shootingstar-2026"
+          ],
+          "flags": [
+            "one-event"
+          ],
+          "sides": [
+            {
+              "event": "shootingstar-2026",
+              "teams": [
+                "Maryland Legacy U16"
+              ],
+              "rating": 2.31,
+              "games": 5
             }
           ]
         },
@@ -1280,7 +1280,7 @@
           "club": "pa-united",
           "name": "PA United",
           "state": "PA",
-          "rating": 2.1,
+          "rating": 2.09,
           "effect": 1.22,
           "range": [
             9,
@@ -1299,7 +1299,7 @@
               "teams": [
                 "PA United U16"
               ],
-              "rating": 2.1,
+              "rating": 2.09,
               "games": 5
             },
             {
@@ -1521,7 +1521,7 @@
           "name": "Windy City",
           "state": "IL",
           "rating": 3.15,
-          "effect": 1.81,
+          "effect": 1.8,
           "range": [
             2,
             13
@@ -1548,7 +1548,7 @@
               "teams": [
                 "Windy City Storm"
               ],
-              "rating": 1.98,
+              "rating": 1.97,
               "games": 5
             }
           ]
@@ -1843,7 +1843,7 @@
           "effect": 2.08,
           "range": [
             9,
-            23
+            22
           ],
           "pTop": 0.15,
           "games": 5,
