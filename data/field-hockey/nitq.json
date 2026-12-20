@@ -96,9 +96,9 @@
           "id": "h202612101045523229c7f5a32d33c4b-c",
           "name": "Pool C",
           "teamIds": [
-            "h2026121200163769286b1b1e29f0a44",
+            "h20261212001637692e7bec1d48dd546",
             "h20261212001637692901e0d6648324f",
-            "h20261212001637692e7bec1d48dd546"
+            "h2026121200163769286b1b1e29f0a44"
           ]
         },
         {
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T18:34:48.155Z",
+  "fetchedAt": "2026-12-20T19:14:49.193Z",
   "fields": [
     {
       "id": "field-1",
@@ -2108,7 +2108,10 @@
       "layout": null,
       "number": "P18",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
-      "score": null,
+      "score": [
+        3,
+        2
+      ],
       "sides": [
         {
           "label": "Texas Pride Blue",
@@ -2123,7 +2126,7 @@
       ],
       "start": "2026-12-20T13:30:00",
       "startUtc": "2026-12-20T18:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2361,7 +2364,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 6:31:53 PM",
+  "sourceVersion": "v6_12/20/2026 7:08:13 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2913,10 +2916,10 @@
       "name": "SF Hawks U19",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 2,
-        "gd": 0,
-        "gf": 2,
-        "l": 0,
+        "ga": 5,
+        "gd": -1,
+        "gf": 4,
+        "l": 1,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -2929,13 +2932,13 @@
       "name": "Texas Pride Blue",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 2,
+        "gd": 1,
+        "gf": 3,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-texas-pride-blue"
     },
