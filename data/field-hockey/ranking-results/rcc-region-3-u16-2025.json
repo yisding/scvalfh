@@ -1,0 +1,1454 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Coastal FHC - U16",
+              "seed": null,
+              "team": "coastal-fhc-u16"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit U16",
+              "seed": null,
+              "team": "summit-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Patriot U16",
+              "seed": null,
+              "team": "patriot-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAINE STYX u16",
+              "seed": null,
+              "team": "maine-styx-u16"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Pine Tree Premier U16",
+              "seed": null,
+              "team": "pine-tree-premier-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Summit U16",
+              "seed": null,
+              "team": "summit-u16"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Coastal FHC - U16",
+              "seed": null,
+              "team": "coastal-fhc-u16"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "MAINE STYX u16",
+              "seed": null,
+              "team": "maine-styx-u16"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "Patriot U16",
+              "seed": null,
+              "team": "patriot-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier U16",
+              "seed": null,
+              "team": "pine-tree-premier-u16"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit U16",
+              "seed": null,
+              "team": "summit-u16"
+            },
+            {
+              "label": "Coastal FHC - U16",
+              "seed": null,
+              "team": "coastal-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier U16",
+              "seed": null,
+              "team": "pine-tree-premier-u16"
+            },
+            {
+              "label": "MAINE STYX u16",
+              "seed": null,
+              "team": "maine-styx-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16",
+              "seed": null,
+              "team": "patriot-u16"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": 4,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "Pine Tree Premier U16",
+              "seed": 4,
+              "team": "pine-tree-premier-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 1,
+              "team": "wizards"
+            },
+            {
+              "label": "MAINE STYX u16",
+              "seed": 2,
+              "team": "maine-styx-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16",
+              "seed": 1,
+              "team": "patriot-u16"
+            },
+            {
+              "label": "True Grit",
+              "seed": 2,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B38",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit U16",
+              "seed": 4,
+              "team": "summit-u16"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": 4,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": 3,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Seacoast",
+              "seed": 3,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": 1,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": 2,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Coastal FHC - U16",
+              "seed": 3,
+              "team": "coastal-fhc-u16"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": 3,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": 1,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": 2,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAINE STYX u16",
+              "seed": null,
+              "team": "maine-styx-u16"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B36",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier U16",
+              "seed": null,
+              "team": "pine-tree-premier-u16"
+            },
+            {
+              "label": "Summit U16",
+              "seed": null,
+              "team": "summit-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B37",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Coastal FHC - U16",
+              "seed": null,
+              "team": "coastal-fhc-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "Patriot U16",
+              "seed": null,
+              "team": "patriot-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier U16",
+              "seed": null,
+              "team": "premier-u16"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 2",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "MAINE STYX u16",
+              "seed": null,
+              "team": "maine-styx-u16"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16",
+              "seed": null,
+              "team": "patriot-u16"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Bryant University - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "north-east-elite"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cape-cod-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "premier-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cape-ann-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "north-east-elite",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "true-grit",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 1,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "coastal-fhc-u16",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 1,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "summit-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "patriot-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "allegiance-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers-stars",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "maine-styx-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "seacoast",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pine-tree-premier-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-field-hockey",
+          "name": "Allegiance Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc",
+          "name": "Cape Ann FHC"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc",
+          "name": "Cape Cod FHC"
+        },
+        {
+          "club": null,
+          "key": "coastal-fhc-u16",
+          "name": "Coastal FHC - U16"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "maine-styx-u16",
+          "name": "MAINE STYX u16"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite",
+          "name": "North East Elite"
+        },
+        {
+          "club": null,
+          "key": "patriot-u16",
+          "name": "Patriot U16"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier-u16",
+          "name": "Pine Tree Premier U16"
+        },
+        {
+          "club": null,
+          "key": "premier-u16",
+          "name": "Premier U16"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers-stars",
+          "name": "Strikers Stars"
+        },
+        {
+          "club": null,
+          "key": "summit-u16",
+          "name": "Summit U16"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2025-06-01",
+  "id": "rcc-region-3-u16-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 3 (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Smithfield, R.I.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250520182043740f8e1be9fce9941",
+  "series": "rcc-region-3",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 3 U16 RCC May 31 - Jun 1, 2025 Smithfield, RI",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250520182043740f8e1be9fce9941",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 3 U16 RCC"
+    }
+  ],
+  "start": "2025-05-31",
+  "venue": null
+}

@@ -1,0 +1,670 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Elevate",
+              "seed": null,
+              "team": "elevate"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers Field Hockey",
+              "seed": null,
+              "team": "hammers-field-hockey"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers Field Hockey",
+              "seed": null,
+              "team": "hammers-field-hockey"
+            },
+            {
+              "label": "Elevate",
+              "seed": null,
+              "team": "elevate"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Hammers Field Hockey",
+              "seed": null,
+              "team": "hammers-field-hockey"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "Elevate",
+              "seed": null,
+              "team": "elevate"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": 1,
+              "team": "focus"
+            },
+            {
+              "label": "Relentless",
+              "seed": 2,
+              "team": "relentless"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": 1,
+              "team": "saints"
+            },
+            {
+              "label": "TCOYO",
+              "seed": 2,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elevate",
+              "seed": 3,
+              "team": "elevate"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": 3,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers Field Hockey",
+              "seed": 4,
+              "team": "hammers-field-hockey"
+            },
+            {
+              "label": "Metro HC",
+              "seed": 4,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless",
+              "seed": null,
+              "team": "relentless"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "Relentless and Saints qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "relentless"
+        },
+        {
+          "place": 2,
+          "team": "saints"
+        },
+        {
+          "place": 3,
+          "team": "focus"
+        },
+        {
+          "place": 4,
+          "team": "tcoyo"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "focus",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "tcoyo",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "elevate",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-field-hockey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 8,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "saints",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "relentless",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "nova-field-hockey-xtreme",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "metro-hc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "elevate",
+          "name": "Elevate"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "hammers-field-hockey",
+          "name": "Hammers Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "NoVa Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "relentless",
+          "name": "Relentless"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "tcoyo",
+          "name": "TCOYO"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-24",
+  "id": "rcc-region-8n-u16-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 8N (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026050114020758843b11e70651a4d",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 8N U16 RCC May 23 - 24, 2026 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026050114020758843b11e70651a4d",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 8N U16 RCC"
+    },
+    {
+      "quote": "U-16 Qualified Relentless Saints Final Standings Relentless Saints Focus TCOYO",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r8n",
+      "what": "USA Field Hockey’s Region 8N results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-16 May 23-24 Regional Training Center Virginia Beach, Va. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-23",
+  "venue": "Regional Training Center"
+}

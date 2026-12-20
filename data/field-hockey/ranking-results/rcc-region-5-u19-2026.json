@@ -1,0 +1,881 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Next Level PA",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "High Styx",
+              "seed": null,
+              "team": "high-styx"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": 1,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "PA United",
+              "seed": 2,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": 1,
+              "team": "x-calibur"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": 2,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": 1,
+              "team": "mayhem"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": 2,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": 1,
+              "team": "cpfh"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": 2,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 3,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Next Level PA",
+              "seed": 3,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level PA",
+              "seed": 3,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "High Styx",
+              "seed": 3,
+              "team": "high-styx"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx",
+              "seed": 3,
+              "team": "high-styx"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": 3,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:45",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "WC Eagles, CPFH and X-Calibur qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "wc-eagles"
+        },
+        {
+          "place": 2,
+          "team": "cpfh"
+        },
+        {
+          "place": 3,
+          "team": "x-calibur"
+        },
+        {
+          "place": 4,
+          "team": "alley-cats"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 21,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revolution",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "next-level-pa",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "x-calibur",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "alley-cats",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "high-styx",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "cpfh",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "high-styx",
+          "name": "High Styx"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa",
+          "name": "Next Level PA"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution",
+          "name": "PA Revolution"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "x-calibur",
+          "name": "X-Calibur"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-10",
+  "id": "rcc-region-5-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 5 (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Easton, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026042217474373372fad871733e44",
+  "series": "rcc-region-5",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 5 U19 RCC May 9 - 10, 2026 Easton, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026042217474373372fad871733e44",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 5 U19 RCC"
+    },
+    {
+      "quote": "U-19 Qualified WC Eagles CPFH X-Calibur Final Standings WC Eagles CPFH X-Calibur Alley Cats",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r5",
+      "what": "USA Field Hockey’s Region 5 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-19 May 9-10 Lafayette College Easton, Pa. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-09",
+  "venue": "Lafayette College"
+}

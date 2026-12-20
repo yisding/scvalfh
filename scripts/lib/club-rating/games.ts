@@ -1,0 +1,114 @@
+/**
+ * The games a national club rating reads (DESIGN §52): every scored game of every division RATED_EVENTS names, as one
+ * flat list. For scripts and tests (node:fs); no page imports it.
+ *
+ * - A game counts only with a score and two teams. A level score is a draw, whatever shoot-out followed (§50, §51.4).
+ * - A live file must hold the tournament its entry names, so next year's festival never stands in for this year's.
+ * - An exhibition game in a live file is skipped.
+ */
+
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { FestivalFileSchema } from '../../../lib/festival/festival-schema';
+import { PastEditionSchema, type PastEdition } from '../../../lib/past-results/schema';
+import { RANKING_RESULTS_DIR } from '../ranking-results';
+import { RATED_EVENTS, seasonOf, type RatedEvent, type RatedEventRole, type RatingAge } from './events';
+
+export interface RatedGame {
+  event: string;
+  role: RatedEventRole;
+  season: string;
+  age: RatingAge;
+  /** YYYY-MM-DD. */
+  date: string;
+  /** The two teams' names as the source prints them. */
+  teams: [string, string];
+  score: [number, number];
+}
+
+export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
+
+function readArchived(root: string, folder: string, ev: RatedEvent): PastEdition {
+  const file = path.join(root, folder, `${ev.id}.json`);
+  const edition = PastEditionSchema.parse(JSON.parse(readFileSync(file, 'utf8')));
+  if (edition.id !== ev.id) throw new Error(`club rating: ${file} holds ${edition.id}`);
+  return edition;
+}
+
+function archivedGames(edition: PastEdition, ev: RatedEvent): RatedGame[] {
+  const out: RatedGame[] = [];
+  const seen = new Set<string>();
+  for (const division of edition.divisions) {
+    const age = ev.divisions[division.name];
+    if (!age) continue;
+    seen.add(division.name);
+    const names = new Map(division.teams.map((t) => [t.key, t.name]));
+    for (const g of division.games) {
+      const [a, b] = g.sides;
+      if (!g.score || !a.team || !b.team) continue;
+      const date = g.date ?? edition.start;
+      out.push({
+        event: ev.id,
+        role: ev.role,
+        season: seasonOf(date),
+        age,
+        date,
+        teams: [names.get(a.team)!, names.get(b.team)!],
+        score: [g.score[0], g.score[1]],
+      });
+    }
+  }
+  checkDivisions(ev, seen);
+  return out;
+}
+
+function liveGames(root: string, ev: RatedEvent): RatedGame[] {
+  const live = ev.live!;
+  const file = FestivalFileSchema.parse(JSON.parse(readFileSync(path.join(root, 'data/field-hockey', live.file), 'utf8')));
+  if (file.tournament.id !== live.tournamentId) {
+    throw new Error(`club rating: ${live.file} holds tournament ${file.tournament.id}, not ${ev.id}'s ${live.tournamentId}`);
+  }
+  const ages = new Map<number, RatingAge>();
+  const seen = new Set<string>();
+  for (const d of file.divisions) {
+    const age = ev.divisions[d.name];
+    if (age) {
+      ages.set(d.key, age);
+      seen.add(d.name);
+    }
+  }
+  checkDivisions(ev, seen);
+  const names = new Map(file.teams.map((t) => [t.id, t.name]));
+  const out: RatedGame[] = [];
+  for (const g of file.games) {
+    const age = ages.get(g.divisionKey);
+    const [a, b] = g.sides;
+    if (!age || g.status !== 'final' || !g.score || g.exhibition || !a.teamId || !b.teamId) continue;
+    const date = g.start.slice(0, 10);
+    out.push({
+      event: ev.id,
+      role: ev.role,
+      season: seasonOf(date),
+      age,
+      date,
+      teams: [names.get(a.teamId)!, names.get(b.teamId)!],
+      score: [g.score[0], g.score[1]],
+    });
+  }
+  return out;
+}
+
+function checkDivisions(ev: RatedEvent, seen: Set<string>): void {
+  const missing = Object.keys(ev.divisions).filter((d) => !seen.has(d));
+  if (missing.length > 0) throw new Error(`club rating: ${ev.id} has no division ${missing.join(', ')}`);
+}
+
+/** Every rated game, in event-list order. Throws on a missing file, division or tournament. */
+export function readRatedGames(root: string = REPO_ROOT, events: readonly RatedEvent[] = RATED_EVENTS): RatedGame[] {
+  return events.flatMap((ev) => {
+    if (ev.source === 'live') return liveGames(root, ev);
+    const folder = ev.source === 'archive' ? 'data/field-hockey/past-results' : RANKING_RESULTS_DIR;
+    return archivedGames(readArchived(root, folder, ev), ev);
+  });
+}

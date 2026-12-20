@@ -1,0 +1,3339 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            },
+            {
+              "label": "WC Eagles U16 D",
+              "seed": null,
+              "team": "wc-eagles-u16-d"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink U14",
+              "seed": null,
+              "team": "pa-united-pink-u14"
+            },
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            },
+            {
+              "label": "Krossfire FHC16",
+              "seed": null,
+              "team": "krossfire-fhc16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            },
+            {
+              "label": "PA United Pink U14",
+              "seed": null,
+              "team": "pa-united-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 D",
+              "seed": null,
+              "team": "wc-eagles-u16-d"
+            },
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            },
+            {
+              "label": "Krossfire FHC16",
+              "seed": null,
+              "team": "krossfire-fhc16"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 D",
+              "seed": null,
+              "team": "wc-eagles-u16-d"
+            },
+            {
+              "label": "PA United Pink U14",
+              "seed": null,
+              "team": "pa-united-pink-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC16",
+              "seed": null,
+              "team": "krossfire-fhc16"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 D",
+              "seed": null,
+              "team": "wc-eagles-u16-d"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC16",
+              "seed": null,
+              "team": "krossfire-fhc16"
+            },
+            {
+              "label": "PA United Pink U14",
+              "seed": null,
+              "team": "pa-united-pink-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Rise",
+              "seed": null,
+              "team": "ppa-rise"
+            },
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "NJ STARZ U16 Blue",
+              "seed": null,
+              "team": "nj-starz-u16-blue"
+            },
+            {
+              "label": "WC Eagles U16 E",
+              "seed": null,
+              "team": "wc-eagles-u16-e"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy U14",
+              "seed": null,
+              "team": "pa-united-navy-u14"
+            },
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 16",
+              "seed": null,
+              "team": "krossfire-16"
+            },
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 E",
+              "seed": null,
+              "team": "wc-eagles-u16-e"
+            },
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ STARZ U16 Blue",
+              "seed": null,
+              "team": "nj-starz-u16-blue"
+            },
+            {
+              "label": "PPA Rise",
+              "seed": null,
+              "team": "ppa-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Krossfire 16",
+              "seed": null,
+              "team": "krossfire-16"
+            },
+            {
+              "label": "PA United Navy U14",
+              "seed": null,
+              "team": "pa-united-navy-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            },
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            },
+            {
+              "label": "NJ STARZ U16 Blue",
+              "seed": null,
+              "team": "nj-starz-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 E",
+              "seed": null,
+              "team": "wc-eagles-u16-e"
+            },
+            {
+              "label": "PPA Rise",
+              "seed": null,
+              "team": "ppa-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            },
+            {
+              "label": "PA United Navy U14",
+              "seed": null,
+              "team": "pa-united-navy-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            },
+            {
+              "label": "Krossfire 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 E",
+              "seed": null,
+              "team": "wc-eagles-u16-e"
+            },
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ STARZ U16 Blue",
+              "seed": null,
+              "team": "nj-starz-u16-blue"
+            },
+            {
+              "label": "Krossfire 16",
+              "seed": null,
+              "team": "krossfire-16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PPA Rise",
+              "seed": null,
+              "team": "ppa-rise"
+            },
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy U14",
+              "seed": null,
+              "team": "pa-united-navy-u14"
+            },
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "H2O 3 (White)",
+              "seed": null,
+              "team": "h2o-3-white"
+            },
+            {
+              "label": "WC Eagles U16 F",
+              "seed": null,
+              "team": "wc-eagles-u16-f"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U14 Gold",
+              "seed": null,
+              "team": "uprise-u14-gold"
+            },
+            {
+              "label": "PA REVS TUNGSTEN",
+              "seed": null,
+              "team": "pa-revs-tungsten"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            },
+            {
+              "label": "Warhawks U16 Rose",
+              "seed": null,
+              "team": "warhawks-u16-rose"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PPA TORCH",
+              "seed": null,
+              "team": "ppa-torch"
+            },
+            {
+              "label": "X-Calibur Lancers",
+              "seed": null,
+              "team": "x-calibur-lancers"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "H2O 3 (White)",
+              "seed": null,
+              "team": "h2o-3-white"
+            },
+            {
+              "label": "UPRISE U14 Gold",
+              "seed": null,
+              "team": "uprise-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 F",
+              "seed": null,
+              "team": "wc-eagles-u16-f"
+            },
+            {
+              "label": "PA REVS TUNGSTEN",
+              "seed": null,
+              "team": "pa-revs-tungsten"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Rose",
+              "seed": null,
+              "team": "warhawks-u16-rose"
+            },
+            {
+              "label": "PPA TORCH",
+              "seed": null,
+              "team": "ppa-torch"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            },
+            {
+              "label": "X-Calibur Lancers",
+              "seed": null,
+              "team": "x-calibur-lancers"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA REVS TUNGSTEN",
+              "seed": null,
+              "team": "pa-revs-tungsten"
+            },
+            {
+              "label": "H2O 3 (White)",
+              "seed": null,
+              "team": "h2o-3-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 F",
+              "seed": null,
+              "team": "wc-eagles-u16-f"
+            },
+            {
+              "label": "UPRISE U14 Gold",
+              "seed": null,
+              "team": "uprise-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Rose",
+              "seed": null,
+              "team": "warhawks-u16-rose"
+            },
+            {
+              "label": "X-Calibur Lancers",
+              "seed": null,
+              "team": "x-calibur-lancers"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA TORCH",
+              "seed": null,
+              "team": "ppa-torch"
+            },
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS TUNGSTEN",
+              "seed": null,
+              "team": "pa-revs-tungsten"
+            },
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 F",
+              "seed": null,
+              "team": "wc-eagles-u16-f"
+            },
+            {
+              "label": "X-Calibur Lancers",
+              "seed": null,
+              "team": "x-calibur-lancers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O 3 (White)",
+              "seed": null,
+              "team": "h2o-3-white"
+            },
+            {
+              "label": "Warhawks U16 Rose",
+              "seed": null,
+              "team": "warhawks-u16-rose"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PPA TORCH",
+              "seed": null,
+              "team": "ppa-torch"
+            },
+            {
+              "label": "UPRISE U14 Gold",
+              "seed": null,
+              "team": "uprise-u14-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 30,
+              "gf": 32,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u16-d",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 10,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-united-pink-u14",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "de-sharks-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "red-knots-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u16-e",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "total-dutch-light-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "ppa-rise",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-starz-u16-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u16-f",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "uprise-u14-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "h2o-3-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-tungsten",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "x-calibur-lancers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u16-rose",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "ppa-torch",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "total-dutch-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 22,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "uprise-u16-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "de-sharks-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-navy-u14",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "krossfire-16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "h2o-1-pink",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revs-coral",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "krossfire-fhc16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "de-sharks-blue",
+          "name": "DE Sharks Blue"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-white",
+          "name": "DE Sharks White"
+        },
+        {
+          "club": null,
+          "key": "h2o-1-pink",
+          "name": "H2O 1 (Pink)"
+        },
+        {
+          "club": null,
+          "key": "h2o-3-white",
+          "name": "H2O 3 (White)"
+        },
+        {
+          "club": null,
+          "key": "krossfire-16",
+          "name": "Krossfire 16"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc16",
+          "name": "Krossfire FHC16"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "nj-starz-u16-blue",
+          "name": "NJ STARZ U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-coral",
+          "name": "PA REVS CORAL"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-tungsten",
+          "name": "PA REVS TUNGSTEN"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy-u14",
+          "name": "PA United Navy U14"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink-u14",
+          "name": "PA United Pink U14"
+        },
+        {
+          "club": null,
+          "key": "ppa-rise",
+          "name": "PPA Rise"
+        },
+        {
+          "club": null,
+          "key": "ppa-torch",
+          "name": "PPA TORCH"
+        },
+        {
+          "club": null,
+          "key": "red-knots-fhc",
+          "name": "Red Knots FHC"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-light-blue",
+          "name": "Total Dutch Light Blue"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-white",
+          "name": "Total Dutch White"
+        },
+        {
+          "club": null,
+          "key": "uprise-u14-gold",
+          "name": "UPRISE U14 Gold"
+        },
+        {
+          "club": null,
+          "key": "uprise-u16-gold",
+          "name": "UPRISE U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16-rose",
+          "name": "Warhawks U16 Rose"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16-d",
+          "name": "WC Eagles U16 D"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16-e",
+          "name": "WC Eagles U16 E"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16-f",
+          "name": "WC Eagles U16 F"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-lancers",
+          "name": "X-Calibur Lancers"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "WC Eagles U19 I",
+              "seed": null,
+              "team": "wc-eagles-u19-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "X-Calibur Liberty",
+              "seed": null,
+              "team": "x-calibur-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Liberty",
+              "seed": null,
+              "team": "x-calibur-liberty"
+            },
+            {
+              "label": "WC Eagles U19 I",
+              "seed": null,
+              "team": "wc-eagles-u19-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 I",
+              "seed": null,
+              "team": "wc-eagles-u19-i"
+            },
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Liberty",
+              "seed": null,
+              "team": "x-calibur-liberty"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "WC Eagles U19 I",
+              "seed": null,
+              "team": "wc-eagles-u19-i"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "X-Calibur Liberty",
+              "seed": null,
+              "team": "x-calibur-liberty"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "Total Dutch Orange",
+              "seed": null,
+              "team": "total-dutch-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            },
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Warhawks U19 Scarlett",
+              "seed": null,
+              "team": "warhawks-u19-scarlett"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NJ Starz U19 Blue",
+              "seed": null,
+              "team": "nj-starz-u19-blue"
+            },
+            {
+              "label": "WC Eagles U19 H",
+              "seed": null,
+              "team": "wc-eagles-u19-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            },
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Scarlett",
+              "seed": null,
+              "team": "warhawks-u19-scarlett"
+            },
+            {
+              "label": "NJ Starz U19 Blue",
+              "seed": null,
+              "team": "nj-starz-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "WC Eagles U19 H",
+              "seed": null,
+              "team": "wc-eagles-u19-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 H",
+              "seed": null,
+              "team": "wc-eagles-u19-h"
+            },
+            {
+              "label": "Warhawks U19 Scarlett",
+              "seed": null,
+              "team": "warhawks-u19-scarlett"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "NJ Starz U19 Blue",
+              "seed": null,
+              "team": "nj-starz-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            },
+            {
+              "label": "WC Eagles U19 H",
+              "seed": null,
+              "team": "wc-eagles-u19-h"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Red Knots FHC",
+              "seed": null,
+              "team": "red-knots-fhc"
+            },
+            {
+              "label": "NJ Starz U19 Blue",
+              "seed": null,
+              "team": "nj-starz-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Viper Gold",
+              "seed": null,
+              "team": "viper-gold"
+            },
+            {
+              "label": "Warhawks U19 Scarlett",
+              "seed": null,
+              "team": "warhawks-u19-scarlett"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "H2O 1 (Pink)",
+              "seed": null,
+              "team": "h2o-1-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Vermillion",
+              "seed": null,
+              "team": "warhawks-u19-vermillion"
+            },
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite",
+              "seed": null,
+              "team": "elite"
+            },
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "Viper Black",
+              "seed": null,
+              "team": "viper-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "WC Eagles U19 G",
+              "seed": null,
+              "team": "wc-eagles-u19-g"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            },
+            {
+              "label": "Warhawks U19 Vermillion",
+              "seed": null,
+              "team": "warhawks-u19-vermillion"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "Elite",
+              "seed": null,
+              "team": "elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Black",
+              "seed": null,
+              "team": "viper-black"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "WC Eagles U19 G",
+              "seed": null,
+              "team": "wc-eagles-u19-g"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Vermillion",
+              "seed": null,
+              "team": "warhawks-u19-vermillion"
+            },
+            {
+              "label": "Elite",
+              "seed": null,
+              "team": "elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            },
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 G",
+              "seed": null,
+              "team": "wc-eagles-u19-g"
+            },
+            {
+              "label": "Viper Black",
+              "seed": null,
+              "team": "viper-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Horizon Storm",
+              "seed": null,
+              "team": "horizon-storm"
+            },
+            {
+              "label": "WC Eagles U19 G",
+              "seed": null,
+              "team": "wc-eagles-u19-g"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Vermillion",
+              "seed": null,
+              "team": "warhawks-u19-vermillion"
+            },
+            {
+              "label": "Viper Black",
+              "seed": null,
+              "team": "viper-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-27",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "Elite",
+              "seed": null,
+              "team": "elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-rage",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "total-dutch-orange",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 17,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "mayhem-fury",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 14,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "h2o-1-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "viper-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "red-knots-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "horizon-storm",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "elite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "warhawks-u19-vermillion",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ppa-scorch",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u19-g",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "viper-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "high-styx-pride",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u19-h",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-u19-scarlett",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-starz-u19-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "wc-eagles-u19-i",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "x-calibur-liberty",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "horizon-hurricane",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "delaware-sharks",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "elite",
+          "name": "Elite"
+        },
+        {
+          "club": null,
+          "key": "h2o-1-pink",
+          "name": "H2O 1 (Pink)"
+        },
+        {
+          "club": null,
+          "key": "high-styx-pride",
+          "name": "High Styx Pride"
+        },
+        {
+          "club": null,
+          "key": "horizon-hurricane",
+          "name": "Horizon Hurricane"
+        },
+        {
+          "club": null,
+          "key": "horizon-storm",
+          "name": "Horizon Storm"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "mayhem-fury",
+          "name": "Mayhem Fury"
+        },
+        {
+          "club": null,
+          "key": "mayhem-rage",
+          "name": "Mayhem Rage"
+        },
+        {
+          "club": null,
+          "key": "nj-starz-u19-blue",
+          "name": "NJ Starz U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "ppa-scorch",
+          "name": "PPA Scorch"
+        },
+        {
+          "club": null,
+          "key": "red-knots-fhc",
+          "name": "Red Knots FHC"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-orange",
+          "name": "Total Dutch Orange"
+        },
+        {
+          "club": null,
+          "key": "viper-black",
+          "name": "Viper Black"
+        },
+        {
+          "club": null,
+          "key": "viper-gold",
+          "name": "Viper Gold"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-scarlett",
+          "name": "Warhawks U19 Scarlett"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-vermillion",
+          "name": "Warhawks U19 Vermillion"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-g",
+          "name": "WC Eagles U19 G"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-h",
+          "name": "WC Eagles U19 H"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-i",
+          "name": "WC Eagles U19 I"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-liberty",
+          "name": "X-Calibur Liberty"
+        }
+      ]
+    }
+  ],
+  "end": "2025-12-27",
+  "id": "nitq-downingtown-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Downingtown, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251210172303469ef554a79a31c4d",
+  "series": "nitq-downingtown",
+  "sources": [
+    {
+      "quote": "2025 United Sports NITQ Dec 27, 2025 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251210172303469ef554a79a31c4d",
+      "what": "TourneyMachine’s results for the 2025 United Sports NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … United Sports (PA) December 27, 2025 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2025-12-27",
+  "venue": "United Sports"
+}

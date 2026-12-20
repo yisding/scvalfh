@@ -1,0 +1,3220 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            },
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "New Heights Blue",
+              "seed": null,
+              "team": "new-heights-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Blizzard",
+              "seed": null,
+              "team": "mayhem-blizzard"
+            },
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Mayhem Blizzard",
+              "seed": null,
+              "team": "mayhem-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New Heights Blue",
+              "seed": null,
+              "team": "new-heights-blue"
+            },
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            },
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            },
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Blizzard",
+              "seed": null,
+              "team": "mayhem-blizzard"
+            },
+            {
+              "label": "New Heights Blue",
+              "seed": null,
+              "team": "new-heights-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": 4,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": 4,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": 1,
+              "team": "spirit-of-usa-stripes"
+            },
+            {
+              "label": "Electric Surge Green",
+              "seed": 1,
+              "team": "electric-surge-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": 3,
+              "team": "cny-blue"
+            },
+            {
+              "label": "Mayhem Blizzard",
+              "seed": 2,
+              "team": "mayhem-blizzard"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Blue",
+              "seed": 3,
+              "team": "new-heights-blue"
+            },
+            {
+              "label": "Strikers Blue",
+              "seed": 2,
+              "team": "strikers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            },
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "NJ GRIT Emerald",
+              "seed": null,
+              "team": "nj-grit-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            },
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Red",
+              "seed": null,
+              "team": "spirit-of-usa-red"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT Emerald",
+              "seed": null,
+              "team": "nj-grit-emerald"
+            },
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            },
+            {
+              "label": "Spirit of USA Red",
+              "seed": null,
+              "team": "spirit-of-usa-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT Emerald",
+              "seed": null,
+              "team": "nj-grit-emerald"
+            },
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Red",
+              "seed": null,
+              "team": "spirit-of-usa-red"
+            },
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": 1,
+              "team": "cape-cod-fhc-u16-blue"
+            },
+            {
+              "label": "Spirit of USA Red",
+              "seed": 1,
+              "team": "spirit-of-usa-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": 4,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "East End Blue",
+              "seed": 4,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT Emerald",
+              "seed": 3,
+              "team": "nj-grit-emerald"
+            },
+            {
+              "label": "High Styx Hurricane",
+              "seed": 2,
+              "team": "high-styx-hurricane"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SYR U16",
+              "seed": 3,
+              "team": "syr-u16"
+            },
+            {
+              "label": "CNY Green",
+              "seed": 2,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "NJ GRIT Ruby",
+              "seed": null,
+              "team": "nj-grit-ruby"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "SYRindoorFH 16u Green",
+              "seed": null,
+              "team": "syrindoorfh-16u-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            },
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            },
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT Ruby",
+              "seed": null,
+              "team": "nj-grit-ruby"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SYRindoorFH 16u Green",
+              "seed": null,
+              "team": "syrindoorfh-16u-green"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            },
+            {
+              "label": "Spirit Of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "SYRindoorFH 16u Green",
+              "seed": null,
+              "team": "syrindoorfh-16u-green"
+            },
+            {
+              "label": "NJ GRIT Ruby",
+              "seed": null,
+              "team": "nj-grit-ruby"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Huskies",
+              "seed": null,
+              "team": "strong-island-huskies"
+            },
+            {
+              "label": "Blue Star Pink",
+              "seed": null,
+              "team": "blue-star-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYRindoorFH 16u Green",
+              "seed": 4,
+              "team": "syrindoorfh-16u-green"
+            },
+            {
+              "label": "Strong Island Huskies",
+              "seed": 4,
+              "team": "strong-island-huskies"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": 1,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": 1,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": 3,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Spirit Of USA White",
+              "seed": 2,
+              "team": "spirit-of-usa-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Blue Star Pink",
+              "seed": 3,
+              "team": "blue-star-pink"
+            },
+            {
+              "label": "NJ GRIT Ruby",
+              "seed": 2,
+              "team": "nj-grit-ruby"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 26,
+              "gf": 28,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "spirit-of-usa-stripes",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "strikers-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "cny-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "buffalo-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "cape-cod-fhc-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cny-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "nj-grit-emerald",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 1,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "nj-grit-ruby",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-lightning",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "syrindoorfh-16u-green",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "spirit-of-usa-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-pink",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "strong-island-huskies",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "spirit-of-usa-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "high-styx-hurricane",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "syr-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "east-end-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-green",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "mayhem-blizzard",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 1,
+              "pts": null,
+              "t": 2,
+              "team": "new-heights-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 6,
+              "l": 2,
+              "pts": null,
+              "t": 1,
+              "team": "pa-united-pink",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-pink",
+          "name": "Blue Star Pink"
+        },
+        {
+          "club": null,
+          "key": "buffalo-fhc",
+          "name": "Buffalo FHC"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc-u16-blue",
+          "name": "Cape Cod FHC U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "cny-blue",
+          "name": "CNY Blue"
+        },
+        {
+          "club": null,
+          "key": "cny-green",
+          "name": "CNY Green"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-black",
+          "name": "Electric Surge Black"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-green",
+          "name": "Electric Surge Green"
+        },
+        {
+          "club": null,
+          "key": "high-styx-hurricane",
+          "name": "High Styx Hurricane"
+        },
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "mayhem-blizzard",
+          "name": "Mayhem Blizzard"
+        },
+        {
+          "club": null,
+          "key": "new-heights-blue",
+          "name": "New Heights Blue"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-emerald",
+          "name": "NJ GRIT Emerald"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-ruby",
+          "name": "NJ GRIT Ruby"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-red",
+          "name": "Spirit of USA Red"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-stripes",
+          "name": "Spirit of USA Stripes"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-white",
+          "name": "Spirit Of USA White"
+        },
+        {
+          "club": null,
+          "key": "strikers-blue",
+          "name": "Strikers Blue"
+        },
+        {
+          "club": null,
+          "key": "strong-island-huskies",
+          "name": "Strong Island Huskies"
+        },
+        {
+          "club": null,
+          "key": "syr-u16",
+          "name": "SYR U16"
+        },
+        {
+          "club": null,
+          "key": "syrindoorfh-16u-green",
+          "name": "SYRindoorFH 16u Green"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 NJ GRIT Tanzanite",
+              "seed": null,
+              "team": "u19-nj-grit-tanzanite"
+            },
+            {
+              "label": "Strong Island Wolves",
+              "seed": null,
+              "team": "strong-island-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            },
+            {
+              "label": "North East Elite U19 White",
+              "seed": null,
+              "team": "north-east-elite-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cowtown Field Hockey Club U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-club-u19"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            },
+            {
+              "label": "U19 NJ GRIT Tanzanite",
+              "seed": null,
+              "team": "u19-nj-grit-tanzanite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cowtown Field Hockey Club U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-club-u19"
+            },
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "North East Elite U19 White",
+              "seed": null,
+              "team": "north-east-elite-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Wolves",
+              "seed": null,
+              "team": "strong-island-wolves"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 White",
+              "seed": null,
+              "team": "north-east-elite-u19-white"
+            },
+            {
+              "label": "Cowtown Field Hockey Club U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-club-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strong Island Wolves",
+              "seed": 1,
+              "team": "strong-island-wolves"
+            },
+            {
+              "label": "Spirit of USA North",
+              "seed": 1,
+              "team": "spirit-of-usa-north"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U19 NJ GRIT Tanzanite",
+              "seed": 3,
+              "team": "u19-nj-grit-tanzanite"
+            },
+            {
+              "label": "PA United",
+              "seed": 2,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 White",
+              "seed": 3,
+              "team": "north-east-elite-u19-white"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": 2,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            },
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SYR U19",
+              "seed": null,
+              "team": "syr-u19"
+            },
+            {
+              "label": "Spirit of USA Stripes 16",
+              "seed": null,
+              "team": "spirit-of-usa-stripes-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blaze",
+              "seed": null,
+              "team": "electric-surge-blaze"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blaze",
+              "seed": null,
+              "team": "electric-surge-blaze"
+            },
+            {
+              "label": "SYR U19",
+              "seed": null,
+              "team": "syr-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Spirit of USA Stripes 16",
+              "seed": null,
+              "team": "spirit-of-usa-stripes-16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": null,
+              "team": "northeast-elite-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SYR U19",
+              "seed": null,
+              "team": "syr-u19"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stripes 16",
+              "seed": null,
+              "team": "spirit-of-usa-stripes-16"
+            },
+            {
+              "label": "Electric Surge Blaze",
+              "seed": null,
+              "team": "electric-surge-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": 1,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Electric Surge Blaze",
+              "seed": 1,
+              "team": "electric-surge-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite U19 Red",
+              "seed": 4,
+              "team": "northeast-elite-u19-red"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": 4,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": 3,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "Spirit of USA Stripes 16",
+              "seed": 2,
+              "team": "spirit-of-usa-stripes-16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SYR U19",
+              "seed": 3,
+              "team": "syr-u19"
+            },
+            {
+              "label": "CNY Green",
+              "seed": 2,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "Rye Academy U19",
+              "seed": null,
+              "team": "rye-academy-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA DT6",
+              "seed": null,
+              "team": "spirit-of-usa-dt6"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            },
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy U19",
+              "seed": null,
+              "team": "rye-academy-u19"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA DT6",
+              "seed": null,
+              "team": "spirit-of-usa-dt6"
+            },
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            },
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy U19",
+              "seed": null,
+              "team": "rye-academy-u19"
+            },
+            {
+              "label": "Blue Star FHC",
+              "seed": null,
+              "team": "blue-star-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            },
+            {
+              "label": "Spirit Of USA DT6",
+              "seed": null,
+              "team": "spirit-of-usa-dt6"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": null,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy U19",
+              "seed": 4,
+              "team": "rye-academy-u19"
+            },
+            {
+              "label": "Long Island White",
+              "seed": 4,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 1,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Spirit Of USA DT6",
+              "seed": 1,
+              "team": "spirit-of-usa-dt6"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Blue Star FHC",
+              "seed": 3,
+              "team": "blue-star-fhc"
+            },
+            {
+              "label": "NJGRIT",
+              "seed": 2,
+              "team": "njgrit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-22",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Scorch",
+              "seed": 3,
+              "team": "ppa-scorch"
+            },
+            {
+              "label": "Buffalo FHC",
+              "seed": 2,
+              "team": "buffalo-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "strong-island-wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "cny-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "u19-nj-grit-tanzanite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "east-end-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "cny-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "un1tedfh",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "northeast-elite-u19-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "buffalo-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "blue-star-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "rye-academy-u19",
+              "w": 1
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 21,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "spirit-of-usa-dt6",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 20,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "njgrit",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "ppa-scorch",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -28,
+              "gf": 0,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "long-island-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": null,
+              "t": 0,
+              "team": "electric-surge-blaze",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": null,
+              "t": 0,
+              "team": "spirit-of-usa-stripes-16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 10,
+              "l": 2,
+              "pts": null,
+              "t": 0,
+              "team": "syr-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": null,
+              "t": 1,
+              "team": "spirit-of-usa-north",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 0,
+              "pts": null,
+              "t": 2,
+              "team": "pa-united",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": null,
+              "t": 1,
+              "team": "north-east-elite-u19-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 3,
+              "l": 3,
+              "pts": null,
+              "t": 0,
+              "team": "cowtown-field-hockey-club-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star-fhc",
+          "name": "Blue Star FHC"
+        },
+        {
+          "club": null,
+          "key": "buffalo-fhc",
+          "name": "Buffalo FHC"
+        },
+        {
+          "club": null,
+          "key": "cny-blue",
+          "name": "CNY Blue"
+        },
+        {
+          "club": null,
+          "key": "cny-green",
+          "name": "CNY Green"
+        },
+        {
+          "club": null,
+          "key": "cowtown-field-hockey-club-u19",
+          "name": "Cowtown Field Hockey Club U19"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-blaze",
+          "name": "Electric Surge Blaze"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-white",
+          "name": "Long Island White"
+        },
+        {
+          "club": null,
+          "key": "njgrit",
+          "name": "NJGRIT"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u19-white",
+          "name": "North East Elite U19 White"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite-u19-red",
+          "name": "NorthEast Elite U19 Red"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "ppa-scorch",
+          "name": "PPA Scorch"
+        },
+        {
+          "club": null,
+          "key": "rye-academy-u19",
+          "name": "Rye Academy U19"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-dt6",
+          "name": "Spirit Of USA DT6"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-north",
+          "name": "Spirit of USA North"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-stripes-16",
+          "name": "Spirit of USA Stripes 16"
+        },
+        {
+          "club": null,
+          "key": "strong-island-wolves",
+          "name": "Strong Island Wolves"
+        },
+        {
+          "club": null,
+          "key": "syr-u19",
+          "name": "SYR U19"
+        },
+        {
+          "club": null,
+          "key": "u19-nj-grit-tanzanite",
+          "name": "U19 NJ GRIT Tanzanite"
+        },
+        {
+          "club": null,
+          "key": "un1tedfh",
+          "name": "UN1TEDFH"
+        }
+      ]
+    }
+  ],
+  "end": "2024-12-22",
+  "id": "nitq-ithaca-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Ithaca, N.Y.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ithaca, N.Y.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241209180937071748fbe3e321f46",
+  "series": "nitq-ithaca",
+  "sources": [
+    {
+      "quote": "2024 Ithaca College NITQ Dec 21 - 22, 2024 Ithaca, NY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241209180937071748fbe3e321f46",
+      "what": "TourneyMachine’s results for the 2024 Ithaca College NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Ithaca College | December 21 | … U-19 Girls NIT Qualified Teams: … Ithaca College | December 22 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2024-12-21",
+  "venue": "Ithaca College"
+}

@@ -1,0 +1,3327 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 3",
+              "seed": null,
+              "team": "wcufha-u16-3"
+            },
+            {
+              "label": "Allegiance U16 Orange",
+              "seed": null,
+              "team": "allegiance-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "GMG 16U",
+              "seed": null,
+              "team": "gmg-16u"
+            },
+            {
+              "label": "Patriot 16 Red 2",
+              "seed": null,
+              "team": "patriot-16-red-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Capital District Stampede",
+              "seed": null,
+              "team": "capital-district-stampede"
+            },
+            {
+              "label": "U16 Premier White",
+              "seed": null,
+              "team": "u16-premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 3",
+              "seed": null,
+              "team": "wcufha-u16-3"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Allegiance U16 Orange",
+              "seed": null,
+              "team": "allegiance-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "GMG 16U",
+              "seed": null,
+              "team": "gmg-16u"
+            },
+            {
+              "label": "Capital District Stampede",
+              "seed": null,
+              "team": "capital-district-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Premier White",
+              "seed": null,
+              "team": "u16-premier-white"
+            },
+            {
+              "label": "Patriot 16 Red 2",
+              "seed": null,
+              "team": "patriot-16-red-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "WCUFHA U16 3",
+              "seed": null,
+              "team": "wcufha-u16-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U16 Orange",
+              "seed": null,
+              "team": "allegiance-u16-orange"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U16 Premier White",
+              "seed": null,
+              "team": "u16-premier-white"
+            },
+            {
+              "label": "GMG 16U",
+              "seed": null,
+              "team": "gmg-16u"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot 16 Red 2",
+              "seed": null,
+              "team": "patriot-16-red-2"
+            },
+            {
+              "label": "Capital District Stampede",
+              "seed": null,
+              "team": "capital-district-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 3",
+              "seed": 4,
+              "team": "wcufha-u16-3"
+            },
+            {
+              "label": "Capital District Stampede",
+              "seed": 4,
+              "team": "capital-district-stampede"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Patriot 16 Red 2",
+              "seed": 1,
+              "team": "patriot-16-red-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": 3,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "GMG 16U",
+              "seed": 2,
+              "team": "gmg-16u"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Premier White",
+              "seed": 3,
+              "team": "u16-premier-white"
+            },
+            {
+              "label": "Allegiance U16 Orange",
+              "seed": 2,
+              "team": "allegiance-u16-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "AGH U16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Premier",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            },
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16 Red Stripes",
+              "seed": null,
+              "team": "patriot-u16-red-stripes"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC U16 Premier",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            },
+            {
+              "label": "Patriot U16 Red Stripes",
+              "seed": null,
+              "team": "patriot-u16-red-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "FHCC U16 Premier",
+              "seed": null,
+              "team": "fhcc-u16-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            },
+            {
+              "label": "Patriot U16 Red Stripes",
+              "seed": null,
+              "team": "patriot-u16-red-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": 1,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Seacoast NHS 1",
+              "seed": 1,
+              "team": "seacoast-nhs-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": 4,
+              "team": "summit-major"
+            },
+            {
+              "label": "HTC 2",
+              "seed": 4,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 4",
+              "seed": 3,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 2,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16 Red Stripes",
+              "seed": 3,
+              "team": "patriot-u16-red-stripes"
+            },
+            {
+              "label": "FHCC U16 Premier",
+              "seed": 2,
+              "team": "fhcc-u16-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            },
+            {
+              "label": "AGH U16 5",
+              "seed": null,
+              "team": "agh-u16-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "Cape Ann FHC Silver",
+              "seed": null,
+              "team": "cape-ann-fhc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WMASS U16",
+              "seed": null,
+              "team": "wmass-u16"
+            },
+            {
+              "label": "Patriot U16 Red Stars",
+              "seed": null,
+              "team": "patriot-u16-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16#2 IND",
+              "seed": null,
+              "team": "strikers-u16-2-ind"
+            },
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 5",
+              "seed": null,
+              "team": "agh-u16-5"
+            },
+            {
+              "label": "Cape Ann FHC Silver",
+              "seed": null,
+              "team": "cape-ann-fhc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16 Red Stars",
+              "seed": null,
+              "team": "patriot-u16-red-stars"
+            },
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16#2 IND",
+              "seed": null,
+              "team": "strikers-u16-2-ind"
+            },
+            {
+              "label": "WMASS U16",
+              "seed": null,
+              "team": "wmass-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 5",
+              "seed": null,
+              "team": "agh-u16-5"
+            },
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Silver",
+              "seed": null,
+              "team": "cape-ann-fhc-silver"
+            },
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Patriot U16 Red Stars",
+              "seed": null,
+              "team": "patriot-u16-red-stars"
+            },
+            {
+              "label": "Strikers u16#2 IND",
+              "seed": null,
+              "team": "strikers-u16-2-ind"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            },
+            {
+              "label": "WMASS U16",
+              "seed": null,
+              "team": "wmass-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 5",
+              "seed": 4,
+              "team": "agh-u16-5"
+            },
+            {
+              "label": "Seacoast NHS 2",
+              "seed": 4,
+              "team": "seacoast-nhs-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U16",
+              "seed": 1,
+              "team": "rye-fha-u16"
+            },
+            {
+              "label": "Patriot U16 Red Stars",
+              "seed": 1,
+              "team": "patriot-u16-red-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": 3,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "Strikers u16#2 IND",
+              "seed": 2,
+              "team": "strikers-u16-2-ind"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WMASS U16",
+              "seed": 3,
+              "team": "wmass-u16"
+            },
+            {
+              "label": "Cape Ann FHC Silver",
+              "seed": 2,
+              "team": "cape-ann-fhc-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 16,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "cape-ann-fhc-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "allegiance-u16-orange",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "long-island-mint",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha-u16-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-cod-fhc",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fhcc-u16-premier",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "agh-u16-4",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-major",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "rye-fha-u16",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cape-ann-fhc-silver",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "aim-athletes",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "agh-u16-5",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "patriot-u16-red-stars",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-u16-2-ind",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "wmass-u16",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "seacoast-nhs-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "seacoast-nhs-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "cape-ann-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "patriot-u16-red-stripes",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "htc-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "patriot-16-red-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "gmg-16u",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-premier-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "capital-district-stampede",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-4",
+          "name": "AGH U16 4"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-5",
+          "name": "AGH U16 5"
+        },
+        {
+          "club": null,
+          "key": "aim-athletes",
+          "name": "AIM Athletes"
+        },
+        {
+          "club": null,
+          "key": "allegiance-u16-orange",
+          "name": "Allegiance U16 Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-silver",
+          "name": "Cape Ann FHC Silver"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc",
+          "name": "Cape Cod FHC"
+        },
+        {
+          "club": null,
+          "key": "capital-district-stampede",
+          "name": "Capital District Stampede"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u16-premier",
+          "name": "FHCC U16 Premier"
+        },
+        {
+          "club": null,
+          "key": "gmg-16u",
+          "name": "GMG 16U"
+        },
+        {
+          "club": null,
+          "key": "htc-2",
+          "name": "HTC 2"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "patriot-16-red-2",
+          "name": "Patriot 16 Red 2"
+        },
+        {
+          "club": null,
+          "key": "patriot-u16-red-stars",
+          "name": "Patriot U16 Red Stars"
+        },
+        {
+          "club": null,
+          "key": "patriot-u16-red-stripes",
+          "name": "Patriot U16 Red Stripes"
+        },
+        {
+          "club": null,
+          "key": "rye-fha-u16",
+          "name": "Rye FHA U16"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-1",
+          "name": "Seacoast NHS 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-2",
+          "name": "Seacoast NHS 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-2-ind",
+          "name": "Strikers u16#2 IND"
+        },
+        {
+          "club": null,
+          "key": "summit-major",
+          "name": "Summit Major"
+        },
+        {
+          "club": null,
+          "key": "u16-premier-white",
+          "name": "U16 Premier White"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u16-3",
+          "name": "WCUFHA U16 3"
+        },
+        {
+          "club": null,
+          "key": "wmass-u16",
+          "name": "WMASS U16"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #3",
+              "seed": null,
+              "team": "strikers-u19-ind-3"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U19 Orange",
+              "seed": null,
+              "team": "allegiance-u19-orange"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Patriot U19 Stripes",
+              "seed": null,
+              "team": "patriot-u19-stripes"
+            },
+            {
+              "label": "HTC 6",
+              "seed": null,
+              "team": "htc-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #3",
+              "seed": null,
+              "team": "strikers-u19-ind-3"
+            },
+            {
+              "label": "Allegiance U19 Orange",
+              "seed": null,
+              "team": "allegiance-u19-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot U19 Stripes",
+              "seed": null,
+              "team": "patriot-u19-stripes"
+            },
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "HTC 6",
+              "seed": null,
+              "team": "htc-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Allegiance U19 Orange",
+              "seed": null,
+              "team": "allegiance-u19-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Strikers U19 IND #3",
+              "seed": null,
+              "team": "strikers-u19-ind-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Patriot U19 Stripes",
+              "seed": null,
+              "team": "patriot-u19-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC 6",
+              "seed": null,
+              "team": "htc-6"
+            },
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #3",
+              "seed": 4,
+              "team": "strikers-u19-ind-3"
+            },
+            {
+              "label": "Capital District Stampede U19",
+              "seed": 4,
+              "team": "capital-district-stampede-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U19 Orange",
+              "seed": 1,
+              "team": "allegiance-u19-orange"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 1,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": 3,
+              "team": "agh"
+            },
+            {
+              "label": "HTC 6",
+              "seed": 2,
+              "team": "htc-6"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Patriot U19 Stripes",
+              "seed": 3,
+              "team": "patriot-u19-stripes"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": 2,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            },
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            },
+            {
+              "label": "Strikers U19 IND #4",
+              "seed": null,
+              "team": "strikers-u19-ind-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "HTC 7",
+              "seed": null,
+              "team": "htc-7"
+            },
+            {
+              "label": "Patriot U19 Red Stars",
+              "seed": null,
+              "team": "patriot-u19-red-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Patriot U19 Red Stars",
+              "seed": null,
+              "team": "patriot-u19-red-stars"
+            },
+            {
+              "label": "Strikers U19 IND #4",
+              "seed": null,
+              "team": "strikers-u19-ind-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            },
+            {
+              "label": "HTC 7",
+              "seed": null,
+              "team": "htc-7"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Seacoast NHS 2",
+              "seed": null,
+              "team": "seacoast-nhs-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #4",
+              "seed": null,
+              "team": "strikers-u19-ind-4"
+            },
+            {
+              "label": "HTC 7",
+              "seed": null,
+              "team": "htc-7"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Patriot U19 Red Stars",
+              "seed": null,
+              "team": "patriot-u19-red-stars"
+            },
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Patriot U19 Red Stars",
+              "seed": 1,
+              "team": "patriot-u19-red-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": 4,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "HTC 7",
+              "seed": 4,
+              "team": "htc-7"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier White",
+              "seed": 3,
+              "team": "u19-premier-white"
+            },
+            {
+              "label": "Strikers U19 IND #4",
+              "seed": 2,
+              "team": "strikers-u19-ind-4"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Premier",
+              "seed": 3,
+              "team": "fhcc-u19-premier"
+            },
+            {
+              "label": "Seacoast NHS 2",
+              "seed": 2,
+              "team": "seacoast-nhs-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "GMG 19U",
+              "seed": null,
+              "team": "gmg-19u"
+            },
+            {
+              "label": "Cape Ann FHC Grey",
+              "seed": null,
+              "team": "cape-ann-fhc-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Patriot u19",
+              "seed": null,
+              "team": "patriot-u19"
+            },
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "WCUFHA U19 2",
+              "seed": null,
+              "team": "wcufha-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "WMASS U19",
+              "seed": null,
+              "team": "wmass-u19"
+            },
+            {
+              "label": "Strikers U19 IND #2",
+              "seed": null,
+              "team": "strikers-u19-ind-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            },
+            {
+              "label": "Cape Ann FHC Grey",
+              "seed": null,
+              "team": "cape-ann-fhc-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "GMG 19U",
+              "seed": null,
+              "team": "gmg-19u"
+            },
+            {
+              "label": "Patriot u19",
+              "seed": null,
+              "team": "patriot-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #2",
+              "seed": null,
+              "team": "strikers-u19-ind-2"
+            },
+            {
+              "label": "WCUFHA U19 2",
+              "seed": null,
+              "team": "wcufha-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "WMASS U19",
+              "seed": null,
+              "team": "wmass-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Grey",
+              "seed": null,
+              "team": "cape-ann-fhc-grey"
+            },
+            {
+              "label": "Patriot u19",
+              "seed": null,
+              "team": "patriot-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 1",
+              "seed": null,
+              "team": "seacoast-nhs-1"
+            },
+            {
+              "label": "GMG 19U",
+              "seed": null,
+              "team": "gmg-19u"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U19 2",
+              "seed": null,
+              "team": "wcufha-u19-2"
+            },
+            {
+              "label": "WMASS U19",
+              "seed": null,
+              "team": "wmass-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers U19 IND #2",
+              "seed": null,
+              "team": "strikers-u19-ind-2"
+            },
+            {
+              "label": "AIM Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Cape Ann FHC Grey",
+              "seed": 4,
+              "team": "cape-ann-fhc-grey"
+            },
+            {
+              "label": "WCUFHA U19 2",
+              "seed": 4,
+              "team": "wcufha-u19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Seacoast NHS 1",
+              "seed": 1,
+              "team": "seacoast-nhs-1"
+            },
+            {
+              "label": "Strikers U19 IND #2",
+              "seed": 1,
+              "team": "strikers-u19-ind-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Patriot u19",
+              "seed": 3,
+              "team": "patriot-u19"
+            },
+            {
+              "label": "AIM Athletes",
+              "seed": 2,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "WMASS U19",
+              "seed": 3,
+              "team": "wmass-u19"
+            },
+            {
+              "label": "GMG 19U",
+              "seed": 2,
+              "team": "gmg-19u"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": null
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "allegiance-u19-orange",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cape-cod-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "agh",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "strikers-u19-ind-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "cape-ann-fhc-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "seacoast-nhs-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-premier-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-mint",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 21,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "seacoast-nhs-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "gmg-19u",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "patriot-u19",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "cape-ann-fhc-grey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers-u19-ind-2",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "aim-athletes",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "wmass-u19",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "wcufha-u19-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "patriot-u19-red-stars",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-u19-ind-4",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 13,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "fhcc-u19-premier",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -24,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-7",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "htc-6",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "patriot-u19-stripes",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "capital-district-stampede-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "aim-athletes",
+          "name": "AIM Athletes"
+        },
+        {
+          "club": null,
+          "key": "allegiance-u19-orange",
+          "name": "Allegiance U19 Orange"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-grey",
+          "name": "Cape Ann FHC Grey"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc",
+          "name": "Cape Cod FHC"
+        },
+        {
+          "club": null,
+          "key": "capital-district-stampede-u19",
+          "name": "Capital District Stampede U19"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u19-premier",
+          "name": "FHCC U19 Premier"
+        },
+        {
+          "club": null,
+          "key": "gmg-19u",
+          "name": "GMG 19U"
+        },
+        {
+          "club": null,
+          "key": "htc-6",
+          "name": "HTC 6"
+        },
+        {
+          "club": null,
+          "key": "htc-7",
+          "name": "HTC 7"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "patriot-u19",
+          "name": "Patriot u19"
+        },
+        {
+          "club": null,
+          "key": "patriot-u19-red-stars",
+          "name": "Patriot U19 Red Stars"
+        },
+        {
+          "club": null,
+          "key": "patriot-u19-stripes",
+          "name": "Patriot U19 Stripes"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-1",
+          "name": "Seacoast NHS 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-2",
+          "name": "Seacoast NHS 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-ind-2",
+          "name": "Strikers U19 IND #2"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-ind-3",
+          "name": "Strikers U19 IND #3"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-ind-4",
+          "name": "Strikers U19 IND #4"
+        },
+        {
+          "club": null,
+          "key": "u19-premier-white",
+          "name": "U19 Premier White"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u19-2",
+          "name": "WCUFHA U19 2"
+        },
+        {
+          "club": null,
+          "key": "wmass-u19",
+          "name": "WMASS U19"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-04",
+  "id": "nitq-fitchburg-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Fitchburg, Mass.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Fitchburg, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251222135106379ec73904888524e",
+  "series": "nitq-fitchburg",
+  "sources": [
+    {
+      "quote": "2026 Game On Fitchburg NITQ Jan 3 - 4, 2026 Fitchburg, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251222135106379ec73904888524e",
+      "what": "TourneyMachine’s results for the 2026 Game On Fitchburg NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Game On Fitchburg (MA) January 3-4, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-03",
+  "venue": "Game On Fitchburg"
+}

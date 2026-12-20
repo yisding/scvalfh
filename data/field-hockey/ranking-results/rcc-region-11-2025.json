@@ -1,0 +1,743 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            },
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "Coastal Clash U16",
+              "seed": null,
+              "team": "coastal-clash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "NorCal Impact Wolves U16",
+              "seed": null,
+              "team": "norcal-impact-wolves-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            },
+            {
+              "label": "Coastal Clash U16",
+              "seed": null,
+              "team": "coastal-clash-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact Wolves U16",
+              "seed": null,
+              "team": "norcal-impact-wolves-u16"
+            },
+            {
+              "label": "HTC-CA U16",
+              "seed": null,
+              "team": "htc-ca-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            },
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA U16",
+              "seed": null,
+              "team": "htc-ca-u16"
+            },
+            {
+              "label": "SF Hawks",
+              "seed": null,
+              "team": "sf-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Coastal Clash U16",
+              "seed": null,
+              "team": "coastal-clash-u16"
+            },
+            {
+              "label": "VCRD",
+              "seed": null,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": 1,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "NorCal Impact Wolves U16",
+              "seed": 2,
+              "team": "norcal-impact-wolves-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA U16",
+              "seed": 1,
+              "team": "htc-ca-u16"
+            },
+            {
+              "label": "Colorado Bears U16",
+              "seed": 2,
+              "team": "colorado-bears-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks",
+              "seed": 3,
+              "team": "sf-hawks"
+            },
+            {
+              "label": "VCRD",
+              "seed": 3,
+              "team": "vcrd"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "HTC-CA U16",
+              "seed": null,
+              "team": "htc-ca-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact Wolves U16",
+              "seed": null,
+              "team": "norcal-impact-wolves-u16"
+            },
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "htc-ca-u16",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "norcal-impact-wolves-u16",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "sf-hawks",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "rush-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": 2,
+              "gd": 10,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "colorado-bears-u16",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "vcrd",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "coastal-clash-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "coastal-clash-u16",
+          "name": "Coastal Clash U16"
+        },
+        {
+          "club": null,
+          "key": "colorado-bears-u16",
+          "name": "Colorado Bears U16"
+        },
+        {
+          "club": null,
+          "key": "htc-ca-u16",
+          "name": "HTC-CA U16"
+        },
+        {
+          "club": null,
+          "key": "norcal-impact-wolves-u16",
+          "name": "NorCal Impact Wolves U16"
+        },
+        {
+          "club": null,
+          "key": "rush-field-hockey",
+          "name": "Rush Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "sf-hawks",
+          "name": "SF Hawks"
+        },
+        {
+          "club": null,
+          "key": "vcrd",
+          "name": "VCRD"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "NorCal Impact Wolves",
+              "seed": null,
+              "team": "norcal-impact-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact Wolves",
+              "seed": null,
+              "team": "norcal-impact-wolves"
+            },
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            },
+            {
+              "label": "NorCal Impact Wolves",
+              "seed": null,
+              "team": "norcal-impact-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorCal Impact Wolves",
+              "seed": null,
+              "team": "norcal-impact-wolves"
+            },
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Chula Vista Elite Training Center",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC-CA",
+              "seed": null,
+              "team": "htc-ca"
+            },
+            {
+              "label": "Rush Field Hockey",
+              "seed": null,
+              "team": "rush-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "htc-ca",
+              "w": 3
+            },
+            {
+              "ga": 6,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "rush-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "norcal-impact-wolves",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "htc-ca",
+          "name": "HTC-CA"
+        },
+        {
+          "club": null,
+          "key": "norcal-impact-wolves",
+          "name": "NorCal Impact Wolves"
+        },
+        {
+          "club": null,
+          "key": "rush-field-hockey",
+          "name": "Rush Field Hockey"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-04",
+  "id": "rcc-region-11-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 11",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Chula Vista, Calif.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250501154904299ccd75ed73c644a",
+  "series": "rcc-region-11",
+  "sources": [
+    {
+      "quote": "Regional Club Championship Region 11 May 3 - 4, 2025 Chula Vista, CA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250501154904299ccd75ed73c644a",
+      "what": "TourneyMachine’s results for the Regional Club Championship Region 11"
+    }
+  ],
+  "start": "2025-05-03",
+  "venue": null
+}

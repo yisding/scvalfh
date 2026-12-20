@@ -1,0 +1,2703 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "FDL Fang",
+              "seed": null,
+              "team": "fdl-fang"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "Metro HC Leopards",
+              "seed": null,
+              "team": "metro-hc-leopards"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            },
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Leopards",
+              "seed": null,
+              "team": "metro-hc-leopards"
+            },
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FDL Fang",
+              "seed": null,
+              "team": "fdl-fang"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Leopards",
+              "seed": null,
+              "team": "metro-hc-leopards"
+            },
+            {
+              "label": "FDL Fang",
+              "seed": null,
+              "team": "fdl-fang"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FDL Fang",
+              "seed": 4,
+              "team": "fdl-fang"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": 4,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": 1,
+              "team": "fhl-red"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": 1,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": 2,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "Metro HC Leopards",
+              "seed": 3,
+              "team": "metro-hc-leopards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": 2,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": 3,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lions",
+              "seed": null,
+              "team": "metro-hc-lions"
+            },
+            {
+              "label": "u16 Koa",
+              "seed": null,
+              "team": "u16-koa"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            },
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL Coil",
+              "seed": null,
+              "team": "fdl-coil"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            },
+            {
+              "label": "Metro HC Lions",
+              "seed": null,
+              "team": "metro-hc-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "u16 Koa",
+              "seed": null,
+              "team": "u16-koa"
+            },
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            },
+            {
+              "label": "FDL Coil",
+              "seed": null,
+              "team": "fdl-coil"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lions",
+              "seed": null,
+              "team": "metro-hc-lions"
+            },
+            {
+              "label": "IFHCK Fire",
+              "seed": null,
+              "team": "ifhck-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            },
+            {
+              "label": "u16 Koa",
+              "seed": null,
+              "team": "u16-koa"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "FDL Coil",
+              "seed": null,
+              "team": "fdl-coil"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lions",
+              "seed": 1,
+              "team": "metro-hc-lions"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": 1,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "u16 Koa",
+              "seed": 4,
+              "team": "u16-koa"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": 4,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL Coil",
+              "seed": 2,
+              "team": "fdl-coil"
+            },
+            {
+              "label": "FHL Gold",
+              "seed": 3,
+              "team": "fhl-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Fire",
+              "seed": 2,
+              "team": "ifhck-fire"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": 3,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Spirit",
+              "seed": null,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "U16 Hawks",
+              "seed": null,
+              "team": "u16-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "Metro HC Lynx",
+              "seed": null,
+              "team": "metro-hc-lynx"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            },
+            {
+              "label": "Dynasty FHC Elite U16",
+              "seed": null,
+              "team": "dynasty-fhc-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lynx",
+              "seed": null,
+              "team": "metro-hc-lynx"
+            },
+            {
+              "label": "IFHCK Spirit",
+              "seed": null,
+              "team": "ifhck-spirit"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Hawks",
+              "seed": null,
+              "team": "u16-hawks"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC Elite U16",
+              "seed": null,
+              "team": "dynasty-fhc-elite-u16"
+            },
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Spirit",
+              "seed": null,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lynx",
+              "seed": null,
+              "team": "metro-hc-lynx"
+            },
+            {
+              "label": "U16 Hawks",
+              "seed": null,
+              "team": "u16-hawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC Elite U16",
+              "seed": null,
+              "team": "dynasty-fhc-elite-u16"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lynx",
+              "seed": 4,
+              "team": "metro-hc-lynx"
+            },
+            {
+              "label": "Dynasty FHC Elite U16",
+              "seed": 4,
+              "team": "dynasty-fhc-elite-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Spirit",
+              "seed": 1,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "CPFH Black",
+              "seed": 1,
+              "team": "cpfh-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL White",
+              "seed": 2,
+              "team": "fhl-white"
+            },
+            {
+              "label": "U16 Hawks",
+              "seed": 3,
+              "team": "u16-hawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": 2,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": 3,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "fhl-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "maryland-legacy-platinum",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "metro-hc-leopards",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl-fang",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 21,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "metro-hc-lions",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-fire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "u16-koa",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "ifhck-spirit",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "maryland-legacy-aqua",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "u16-hawks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "metro-hc-lynx",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 31,
+              "gf": 31,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cpfh-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "tgt-emerald",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "dynasty-fhc-elite-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cpfh-lilac",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fdl-coil",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-steel",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "ifhck-pegasus",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "stealth-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "texas-pride-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "cpfh-orchid",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-black",
+          "name": "CPFH Black"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac",
+          "name": "CPFH Lilac"
+        },
+        {
+          "club": null,
+          "key": "cpfh-orchid",
+          "name": "CPFH Orchid"
+        },
+        {
+          "club": null,
+          "key": "dynasty-fhc-elite-u16",
+          "name": "Dynasty FHC Elite U16"
+        },
+        {
+          "club": null,
+          "key": "fdl-coil",
+          "name": "FDL Coil"
+        },
+        {
+          "club": null,
+          "key": "fdl-fang",
+          "name": "FDL Fang"
+        },
+        {
+          "club": null,
+          "key": "fhl-gold",
+          "name": "FHL Gold"
+        },
+        {
+          "club": null,
+          "key": "fhl-red",
+          "name": "FHL Red"
+        },
+        {
+          "club": null,
+          "key": "fhl-white",
+          "name": "FHL White"
+        },
+        {
+          "club": null,
+          "key": "ifhck-fire",
+          "name": "IFHCK Fire"
+        },
+        {
+          "club": null,
+          "key": "ifhck-pegasus",
+          "name": "IFHCK Pegasus"
+        },
+        {
+          "club": null,
+          "key": "ifhck-spirit",
+          "name": "IFHCK Spirit"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-aqua",
+          "name": "Maryland Legacy Aqua"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-platinum",
+          "name": "Maryland Legacy Platinum"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-steel",
+          "name": "Maryland Legacy Steel"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-leopards",
+          "name": "Metro HC Leopards"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-lions",
+          "name": "Metro HC Lions"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-lynx",
+          "name": "Metro HC Lynx"
+        },
+        {
+          "club": null,
+          "key": "stealth-pink",
+          "name": "Stealth Pink"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-silver",
+          "name": "Texas Pride Silver"
+        },
+        {
+          "club": null,
+          "key": "tgt-emerald",
+          "name": "TGT Emerald"
+        },
+        {
+          "club": null,
+          "key": "u16-hawks",
+          "name": "U16 Hawks"
+        },
+        {
+          "club": null,
+          "key": "u16-koa",
+          "name": "u16 Koa"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Thunder",
+              "seed": null,
+              "team": "ifhck-thunder"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": null,
+              "team": "maryland-legacy-turquoise"
+            },
+            {
+              "label": "FHL Brick",
+              "seed": null,
+              "team": "fhl-brick"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lions",
+              "seed": null,
+              "team": "metro-hc-lions"
+            },
+            {
+              "label": "TGT Sapphire",
+              "seed": null,
+              "team": "tgt-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "Metro HC Ocelots",
+              "seed": null,
+              "team": "metro-hc-ocelots"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL Brick",
+              "seed": null,
+              "team": "fhl-brick"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool E",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "TGT Sapphire",
+              "seed": null,
+              "team": "tgt-sapphire"
+            },
+            {
+              "label": "IFHCK Warriors",
+              "seed": null,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Ocelots",
+              "seed": null,
+              "team": "metro-hc-ocelots"
+            },
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "IFHCK Thunder",
+              "seed": null,
+              "team": "ifhck-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool E",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Warriors",
+              "seed": null,
+              "team": "ifhck-warriors"
+            },
+            {
+              "label": "Metro HC Lions",
+              "seed": null,
+              "team": "metro-hc-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": null,
+              "team": "maryland-legacy-turquoise"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Thunder",
+              "seed": 1,
+              "team": "ifhck-thunder"
+            },
+            {
+              "label": "Metro HC Ocelots",
+              "seed": 1,
+              "team": "metro-hc-ocelots"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Brick",
+              "seed": 1,
+              "team": "fhl-brick"
+            },
+            {
+              "label": "IFHCK Warriors",
+              "seed": 1,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": 2,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "Stealth Pink",
+              "seed": 3,
+              "team": "stealth-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": 2,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "CPFH",
+              "seed": 3,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": 2,
+              "team": "maryland-legacy-turquoise"
+            },
+            {
+              "label": "TGT Sapphire",
+              "seed": 3,
+              "team": "tgt-sapphire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Lions",
+              "seed": 2,
+              "team": "metro-hc-lions"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": 3,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "Metro HC Panthers",
+              "seed": null,
+              "team": "metro-hc-panthers"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Force",
+              "seed": null,
+              "team": "ifhck-force"
+            },
+            {
+              "label": "u19 Koa",
+              "seed": null,
+              "team": "u19-koa"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Panthers",
+              "seed": null,
+              "team": "metro-hc-panthers"
+            },
+            {
+              "label": "CPFH Stars",
+              "seed": null,
+              "team": "cpfh-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "u19 Koa",
+              "seed": null,
+              "team": "u19-koa"
+            },
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Stars",
+              "seed": null,
+              "team": "cpfh-stars"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "IFHCK Force",
+              "seed": null,
+              "team": "ifhck-force"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH Stars",
+              "seed": 1,
+              "team": "cpfh-stars"
+            },
+            {
+              "label": "FHL Red",
+              "seed": 1,
+              "team": "fhl-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": 2,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "u19 Koa",
+              "seed": 3,
+              "team": "u19-koa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-19",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Force",
+              "seed": 2,
+              "team": "ifhck-force"
+            },
+            {
+              "label": "Metro HC Panthers",
+              "seed": 3,
+              "team": "metro-hc-panthers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-thunder",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-aqua",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "cpfh",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl-brick",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-turquoise",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "cpfh-lilac",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "cpfh-stars",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-platinum",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "metro-hc-panthers",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck-force",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "u19-koa",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-warriors",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "metro-hc-lions",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "tgt-sapphire",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc-ocelots",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "fhl-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "stealth-pink",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac",
+          "name": "CPFH Lilac"
+        },
+        {
+          "club": null,
+          "key": "cpfh-stars",
+          "name": "CPFH Stars"
+        },
+        {
+          "club": null,
+          "key": "fhl-blue",
+          "name": "FHL Blue"
+        },
+        {
+          "club": null,
+          "key": "fhl-brick",
+          "name": "FHL Brick"
+        },
+        {
+          "club": null,
+          "key": "fhl-red",
+          "name": "FHL Red"
+        },
+        {
+          "club": null,
+          "key": "ifhck-force",
+          "name": "IFHCK Force"
+        },
+        {
+          "club": null,
+          "key": "ifhck-thunder",
+          "name": "IFHCK Thunder"
+        },
+        {
+          "club": null,
+          "key": "ifhck-warriors",
+          "name": "IFHCK Warriors"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-aqua",
+          "name": "Maryland Legacy Aqua"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-platinum",
+          "name": "Maryland Legacy Platinum"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-turquoise",
+          "name": "Maryland Legacy Turquoise"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-lions",
+          "name": "Metro HC Lions"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-ocelots",
+          "name": "Metro HC Ocelots"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-panthers",
+          "name": "Metro HC Panthers"
+        },
+        {
+          "club": null,
+          "key": "stealth-pink",
+          "name": "Stealth Pink"
+        },
+        {
+          "club": null,
+          "key": "tgt-sapphire",
+          "name": "TGT Sapphire"
+        },
+        {
+          "club": null,
+          "key": "u19-koa",
+          "name": "u19 Koa"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-19",
+  "id": "nitq-louisville-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Louisville, Ky.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Louisville, Ky.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250108213641990716a5840fc1248",
+  "series": "nitq-louisville",
+  "sources": [
+    {
+      "quote": "2025 Kentucky Expo Center NITQ Jan 18 - 19, 2025 Louisville, KY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250108213641990716a5840fc1248",
+      "what": "TourneyMachine’s results for the 2025 Kentucky Expo Center NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Kentucky Expo Center | January 18 | … U-19 Girls NIT Qualified Teams: … Kentucky Expo Center | January 19 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-18",
+  "venue": "Kentucky Expo Center"
+}

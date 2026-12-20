@@ -1,0 +1,1216 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "WMASS",
+              "seed": null,
+              "team": "wmass"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Coastal",
+              "seed": null,
+              "team": "coastal"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Coastal",
+              "seed": null,
+              "team": "coastal"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "WMASS",
+              "seed": null,
+              "team": "wmass"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "WMASS",
+              "seed": null,
+              "team": "wmass"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Coastal",
+              "seed": null,
+              "team": "coastal"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Boston University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-13",
+          "field": "Tufts University",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Boston University",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": 3,
+              "team": "wcufha"
+            },
+            {
+              "label": "Cape Cod",
+              "seed": 3,
+              "team": "cape-cod"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE",
+              "seed": 1,
+              "team": "nee"
+            },
+            {
+              "label": "Patriot",
+              "seed": 2,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Boston University",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann",
+              "seed": 3,
+              "team": "cape-ann"
+            },
+            {
+              "label": "Premier",
+              "seed": 3,
+              "team": "premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": 1,
+              "team": "strikers"
+            },
+            {
+              "label": "Seacoast",
+              "seed": 2,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Boston University",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Coastal",
+              "seed": 4,
+              "team": "coastal"
+            },
+            {
+              "label": "WMASS",
+              "seed": 4,
+              "team": "wmass"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 1,
+              "team": "wizards"
+            },
+            {
+              "label": "Summit",
+              "seed": 2,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": 1,
+              "team": "allegiance"
+            },
+            {
+              "label": "True Grit",
+              "seed": 2,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Boston University",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod",
+              "seed": null,
+              "team": "cape-cod"
+            },
+            {
+              "label": "Cape Ann",
+              "seed": null,
+              "team": "cape-ann"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Boston University",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Premier",
+              "seed": null,
+              "team": "premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B41",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B40",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "NEE",
+              "seed": null,
+              "team": "nee"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B44",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-14",
+          "field": "Tufts University",
+          "label": null,
+          "number": "B47",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance",
+              "seed": null,
+              "team": "allegiance"
+            },
+            {
+              "label": "Patriot",
+              "seed": null,
+              "team": "patriot"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Northeast Elite and Wizards qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "nee"
+        },
+        {
+          "place": 2,
+          "team": "wizards"
+        },
+        {
+          "place": 3,
+          "team": "true-grit"
+        },
+        {
+          "place": 4,
+          "team": "strikers"
+        },
+        {
+          "place": 5,
+          "team": "allegiance"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wizards",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "true-grit",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "patriot",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "cape-ann",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "seacoast",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "premier",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "coastal",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "allegiance",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "summit",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 10,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-cod",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -33,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wmass",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance",
+          "name": "Allegiance"
+        },
+        {
+          "club": null,
+          "key": "cape-ann",
+          "name": "Cape Ann"
+        },
+        {
+          "club": null,
+          "key": "cape-cod",
+          "name": "Cape Cod"
+        },
+        {
+          "club": null,
+          "key": "coastal",
+          "name": "Coastal"
+        },
+        {
+          "club": null,
+          "key": "nee",
+          "name": "NEE"
+        },
+        {
+          "club": null,
+          "key": "patriot",
+          "name": "Patriot"
+        },
+        {
+          "club": null,
+          "key": "premier",
+          "name": "Premier"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "summit",
+          "name": "Summit"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        },
+        {
+          "club": null,
+          "key": "wmass",
+          "name": "WMASS"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-14",
+  "id": "rcc-region-3-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 3 (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Boston and Medford, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260515134304327e29e422d9bca4e",
+  "series": "rcc-region-3",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 3 U19 RCC Jun 13 - 14, 2026 Boston, MA • Medford, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260515134304327e29e422d9bca4e",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 3 U19 RCC"
+    },
+    {
+      "quote": "U-19 Qualified Northeast Elite Wizards Final Standings Northeast Elite Wizards True Grit Strikers Allegiance",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r3",
+      "what": "USA Field Hockey’s Region 3 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-19 June 13-14 Boston University & Tuft University Boston, Mass. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-06-13",
+  "venue": "Boston University and Tufts University"
+}

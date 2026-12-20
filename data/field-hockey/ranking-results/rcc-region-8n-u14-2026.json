@@ -1,0 +1,408 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-04-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U14 Blaze",
+              "seed": null,
+              "team": "relentless-u14-blaze"
+            },
+            {
+              "label": "Elevate U14",
+              "seed": null,
+              "team": "elevate-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Relentless U14 Blaze",
+              "seed": null,
+              "team": "relentless-u14-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Prana U14",
+              "seed": null,
+              "team": "tcoyo-prana-u14"
+            },
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elevate U14",
+              "seed": null,
+              "team": "elevate-u14"
+            },
+            {
+              "label": "TCOYO Prana U14",
+              "seed": null,
+              "team": "tcoyo-prana-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-05",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U14 Blaze",
+              "seed": null,
+              "team": "relentless-u14-blaze"
+            },
+            {
+              "label": "TCOYO Prana U14",
+              "seed": null,
+              "team": "tcoyo-prana-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-05",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Elevate U14",
+              "seed": null,
+              "team": "elevate-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-05",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Prana U14",
+              "seed": null,
+              "team": "tcoyo-prana-u14"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-04-05",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            },
+            {
+              "label": "Elevate U14",
+              "seed": null,
+              "team": "elevate-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-04-05",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            },
+            {
+              "label": "Relentless U14 Blaze",
+              "seed": null,
+              "team": "relentless-u14-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Focus and Relentless qualified for the National Club Championship. USA Field Hockey lists Focus Pink and Relentless Blaze both first (“1. Focus Pink 1. Relentless Blaze”), so the first two places are left open.",
+      "placements": [
+        {
+          "place": 3,
+          "team": "hammers-u14-blue"
+        },
+        {
+          "place": 4,
+          "team": "tcoyo-prana-u14"
+        },
+        {
+          "place": 5,
+          "team": "elevate-u14"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "focus-pink",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "relentless-u14-blaze",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers-u14-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "tcoyo-prana-u14",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "elevate-u14",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "elevate-u14",
+          "name": "Elevate U14"
+        },
+        {
+          "club": null,
+          "key": "focus-pink",
+          "name": "Focus Pink"
+        },
+        {
+          "club": null,
+          "key": "hammers-u14-blue",
+          "name": "Hammers U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "relentless-u14-blaze",
+          "name": "Relentless U14 Blaze"
+        },
+        {
+          "club": null,
+          "key": "tcoyo-prana-u14",
+          "name": "TCOYO Prana U14"
+        }
+      ]
+    }
+  ],
+  "end": "2026-04-05",
+  "id": "rcc-region-8n-u14-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 8N (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202603201755240329015ad5398c147",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 8N U14 RCC Apr 4 - 5, 2026 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202603201755240329015ad5398c147",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 8N U14 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Focus Relentless Final Standings 1. Focus Pink 1. Relentless Blaze 3. Hammers Blue 4. TCOYO Prana 5. Elevate",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r8n",
+      "what": "USA Field Hockey’s Region 8N results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 April 4-5 Regional Training Center Virginia Beach, Va. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-04-04",
+  "venue": "Regional Training Center"
+}

@@ -1,0 +1,3127 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles F",
+              "seed": null,
+              "team": "u16-wc-eagles-f"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Pink",
+              "seed": null,
+              "team": "h2o-pink"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Fire",
+              "seed": null,
+              "team": "electric-surge-fire"
+            },
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "H2O Pink",
+              "seed": null,
+              "team": "h2o-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "U16 WC Eagles F",
+              "seed": null,
+              "team": "u16-wc-eagles-f"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "Electric Surge Fire",
+              "seed": null,
+              "team": "electric-surge-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            },
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "UPRISE Purple",
+              "seed": null,
+              "team": "uprise-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles F",
+              "seed": null,
+              "team": "u16-wc-eagles-f"
+            },
+            {
+              "label": "H2O Pink",
+              "seed": null,
+              "team": "h2o-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            },
+            {
+              "label": "Electric Surge Fire",
+              "seed": null,
+              "team": "electric-surge-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": null,
+              "team": "total-dutch-light-blue"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": 4,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "Electric Surge Fire",
+              "seed": 4,
+              "team": "electric-surge-fire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles F",
+              "seed": 1,
+              "team": "u16-wc-eagles-f"
+            },
+            {
+              "label": "Freedom HKY 5",
+              "seed": 1,
+              "team": "freedom-hky-5"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Purple",
+              "seed": 3,
+              "team": "uprise-purple"
+            },
+            {
+              "label": "Total Dutch Light Blue",
+              "seed": 2,
+              "team": "total-dutch-light-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": 3,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "H2O Pink",
+              "seed": 2,
+              "team": "h2o-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles G",
+              "seed": null,
+              "team": "u16-wc-eagles-g"
+            },
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HUSEL Field Hockey",
+              "seed": null,
+              "team": "husel-field-hockey"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            },
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            },
+            {
+              "label": "U16 WC Eagles G",
+              "seed": null,
+              "team": "u16-wc-eagles-g"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "HUSEL Field Hockey",
+              "seed": null,
+              "team": "husel-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            },
+            {
+              "label": "Total Dutch White",
+              "seed": null,
+              "team": "total-dutch-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles G",
+              "seed": null,
+              "team": "u16-wc-eagles-g"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HUSEL Field Hockey",
+              "seed": null,
+              "team": "husel-field-hockey"
+            },
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles G",
+              "seed": 1,
+              "team": "u16-wc-eagles-g"
+            },
+            {
+              "label": "HUSEL Field Hockey",
+              "seed": 1,
+              "team": "husel-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch White",
+              "seed": 4,
+              "team": "total-dutch-white"
+            },
+            {
+              "label": "Horizon Fury",
+              "seed": 4,
+              "team": "horizon-fury"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": 3,
+              "team": "oranje-gottaloveit"
+            },
+            {
+              "label": "DE Sharks Blue",
+              "seed": 2,
+              "team": "de-sharks-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": 3,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": 2,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            },
+            {
+              "label": "PPA Spark",
+              "seed": null,
+              "team": "ppa-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 6",
+              "seed": null,
+              "team": "freedom-hky-6"
+            },
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Aqua",
+              "seed": null,
+              "team": "marojoka-aqua"
+            },
+            {
+              "label": "UPRISE Gold",
+              "seed": null,
+              "team": "uprise-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Spark",
+              "seed": null,
+              "team": "ppa-spark"
+            },
+            {
+              "label": "Freedom HKY 6",
+              "seed": null,
+              "team": "freedom-hky-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            },
+            {
+              "label": "Marojoka Aqua",
+              "seed": null,
+              "team": "marojoka-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "UPRISE Gold",
+              "seed": null,
+              "team": "uprise-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "PPA Spark",
+              "seed": null,
+              "team": "ppa-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles H",
+              "seed": null,
+              "team": "u16-wc-eagles-h"
+            },
+            {
+              "label": "Freedom HKY 6",
+              "seed": null,
+              "team": "freedom-hky-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "Marojoka Aqua",
+              "seed": null,
+              "team": "marojoka-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Gold",
+              "seed": null,
+              "team": "uprise-gold"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PPA Spark",
+              "seed": 4,
+              "team": "ppa-spark"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": 4,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles H",
+              "seed": 1,
+              "team": "u16-wc-eagles-h"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": 1,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 6",
+              "seed": 3,
+              "team": "freedom-hky-6"
+            },
+            {
+              "label": "UPRISE Gold",
+              "seed": 2,
+              "team": "uprise-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Aqua",
+              "seed": 3,
+              "team": "marojoka-aqua"
+            },
+            {
+              "label": "Horizon Fire",
+              "seed": 2,
+              "team": "horizon-fire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 22,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-f",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "uprise-purple",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "alleycats-jaguars",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 27,
+              "gf": 27,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-g",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "oranje-gottaloveit",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "total-dutch-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-h",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-fire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "freedom-hky-6",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "ppa-spark",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 23,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "cpfh-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "uprise-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "marojoka-aqua",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-thunder",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "husel-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "de-sharks-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-fury",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky-5",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "total-dutch-light-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "electric-surge-fire",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "AlleyCats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "cpfh-purple",
+          "name": "CPFH Purple"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-blue",
+          "name": "DE Sharks Blue"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-fire",
+          "name": "Electric Surge Fire"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-5",
+          "name": "Freedom HKY 5"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-6",
+          "name": "Freedom HKY 6"
+        },
+        {
+          "club": null,
+          "key": "h2o-pink",
+          "name": "H2O Pink"
+        },
+        {
+          "club": null,
+          "key": "horizon-fire",
+          "name": "Horizon Fire"
+        },
+        {
+          "club": null,
+          "key": "horizon-fury",
+          "name": "Horizon Fury"
+        },
+        {
+          "club": null,
+          "key": "husel-field-hockey",
+          "name": "HUSEL Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "marojoka-aqua",
+          "name": "Marojoka Aqua"
+        },
+        {
+          "club": null,
+          "key": "oranje-gottaloveit",
+          "name": "Oranje-Gottaloveit!"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver",
+          "name": "PowerHouse Silver"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder",
+          "name": "PowerHouse Thunder"
+        },
+        {
+          "club": null,
+          "key": "ppa-spark",
+          "name": "PPA Spark"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-light-blue",
+          "name": "Total Dutch Light Blue"
+        },
+        {
+          "club": null,
+          "key": "total-dutch-white",
+          "name": "Total Dutch White"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-f",
+          "name": "U16 WC Eagles F"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-g",
+          "name": "U16 WC Eagles G"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-h",
+          "name": "U16 WC Eagles H"
+        },
+        {
+          "club": null,
+          "key": "uprise-gold",
+          "name": "UPRISE Gold"
+        },
+        {
+          "club": null,
+          "key": "uprise-purple",
+          "name": "UPRISE Purple"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Hail",
+              "seed": null,
+              "team": "electric-surge-hail"
+            },
+            {
+              "label": "U19 H2O Pink",
+              "seed": null,
+              "team": "u19-h2o-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            },
+            {
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 H2O Pink",
+              "seed": null,
+              "team": "u19-h2o-pink"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            },
+            {
+              "label": "U19 WC Eagles D",
+              "seed": null,
+              "team": "u19-wc-eagles-d"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Electric Surge Hail",
+              "seed": null,
+              "team": "electric-surge-hail"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles D",
+              "seed": null,
+              "team": "u19-wc-eagles-d"
+            },
+            {
+              "label": "Mayhem Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U19 H2O Pink",
+              "seed": 1,
+              "team": "u19-h2o-pink"
+            },
+            {
+              "label": "Mayhem Fever",
+              "seed": 1,
+              "team": "mayhem-fever"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Hail",
+              "seed": 3,
+              "team": "electric-surge-hail"
+            },
+            {
+              "label": "U19 WC Eagles D",
+              "seed": 2,
+              "team": "u19-wc-eagles-d"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Black",
+              "seed": 3,
+              "team": "de-sharks-black"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": 2,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "Lions Cub Club",
+              "seed": null,
+              "team": "lions-cub-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            },
+            {
+              "label": "Red Knots",
+              "seed": null,
+              "team": "red-knots"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            },
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Lions Cub Club",
+              "seed": null,
+              "team": "lions-cub-club"
+            },
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Red Knots",
+              "seed": null,
+              "team": "red-knots"
+            },
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            },
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black",
+              "seed": null,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "Electric Surge Green",
+              "seed": null,
+              "team": "electric-surge-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "Lions Cub Club",
+              "seed": null,
+              "team": "lions-cub-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Red Knots",
+              "seed": null,
+              "team": "red-knots"
+            },
+            {
+              "label": "DE Sharks White",
+              "seed": null,
+              "team": "de-sharks-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles C",
+              "seed": null,
+              "team": "u19-wc-eagles-c"
+            },
+            {
+              "label": "Freedom HKY 5",
+              "seed": null,
+              "team": "freedom-hky-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "CPFH Black",
+              "seed": 1,
+              "team": "cpfh-black"
+            },
+            {
+              "label": "U19 WC Eagles C",
+              "seed": 1,
+              "team": "u19-wc-eagles-c"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lions Cub Club",
+              "seed": 4,
+              "team": "lions-cub-club"
+            },
+            {
+              "label": "Red Knots",
+              "seed": 4,
+              "team": "red-knots"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Green",
+              "seed": 3,
+              "team": "electric-surge-green"
+            },
+            {
+              "label": "Freedom HKY 5",
+              "seed": 2,
+              "team": "freedom-hky-5"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks White",
+              "seed": 3,
+              "team": "de-sharks-white"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": 2,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool C",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            },
+            {
+              "label": "Krossfire U19 White",
+              "seed": null,
+              "team": "krossfire-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles H",
+              "seed": null,
+              "team": "u19-wc-eagles-h"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            },
+            {
+              "label": "Warhawks U19 Scarlet",
+              "seed": null,
+              "team": "warhawks-u19-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Krossfire U19 White",
+              "seed": null,
+              "team": "krossfire-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool D",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Scarlet",
+              "seed": null,
+              "team": "warhawks-u19-scarlet"
+            },
+            {
+              "label": "U19 WC Eagles H",
+              "seed": null,
+              "team": "u19-wc-eagles-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": null,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "Krossfire U19 White",
+              "seed": null,
+              "team": "krossfire-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Warhawks U19 Scarlet",
+              "seed": null,
+              "team": "warhawks-u19-scarlet"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            18
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            },
+            {
+              "label": "U19 WC Eagles H",
+              "seed": null,
+              "team": "u19-wc-eagles-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19 White",
+              "seed": 4,
+              "team": "krossfire-u19-white"
+            },
+            {
+              "label": "Electric Surge Drought",
+              "seed": 4,
+              "team": "electric-surge-drought"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": 1,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "U19 WC Eagles H",
+              "seed": 1,
+              "team": "u19-wc-eagles-h"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 3",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Horizon Hurricane",
+              "seed": 3,
+              "team": "horizon-hurricane"
+            },
+            {
+              "label": "Warhawks U19 Scarlet",
+              "seed": 2,
+              "team": "warhawks-u19-scarlet"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-29",
+          "field": "United Sports Training Center - Court 4",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": 3,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Mayhem Power",
+              "seed": 2,
+              "team": "mayhem-power"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-h2o-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "electric-surge-hail",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cpfh-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "electric-surge-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "lions-cub-club",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-power",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "horizon-hurricane",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "krossfire-u19-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 36,
+              "gf": 37,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-h",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-u19-scarlet",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "elite-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -26,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "electric-surge-drought",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 32,
+              "gf": 32,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-c",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky-5",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "de-sharks-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "red-knots",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-fever",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-wc-eagles-d",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "de-sharks-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-black",
+          "name": "CPFH Black"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-black",
+          "name": "DE Sharks Black"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-white",
+          "name": "DE Sharks White"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-drought",
+          "name": "Electric Surge Drought"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-green",
+          "name": "Electric Surge Green"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-hail",
+          "name": "Electric Surge Hail"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc",
+          "name": "ELITE FHC"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-5",
+          "name": "Freedom HKY 5"
+        },
+        {
+          "club": null,
+          "key": "horizon-hurricane",
+          "name": "Horizon Hurricane"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u19-white",
+          "name": "Krossfire U19 White"
+        },
+        {
+          "club": null,
+          "key": "lions-cub-club",
+          "name": "Lions Cub Club"
+        },
+        {
+          "club": null,
+          "key": "mayhem-fever",
+          "name": "Mayhem Fever"
+        },
+        {
+          "club": null,
+          "key": "mayhem-power",
+          "name": "Mayhem Power"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "red-knots",
+          "name": "Red Knots"
+        },
+        {
+          "club": null,
+          "key": "u19-h2o-pink",
+          "name": "U19 H2O Pink"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-c",
+          "name": "U19 WC Eagles C"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-d",
+          "name": "U19 WC Eagles D"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-h",
+          "name": "U19 WC Eagles H"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-scarlet",
+          "name": "Warhawks U19 Scarlet"
+        }
+      ]
+    }
+  ],
+  "end": "2024-12-29",
+  "id": "nitq-downingtown-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Downingtown, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Downingtown, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241217155830380703ec305ca5142",
+  "series": "nitq-downingtown",
+  "sources": [
+    {
+      "quote": "2024 USTC NITQ Dec 29, 2024 Downingtown, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241217155830380703ec305ca5142",
+      "what": "TourneyMachine’s results for the 2024 USTC NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … United Sports Training Center | December 29 | … U-19 Girls NIT Qualified Teams: … United Sports Training Center | December 29 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2024-12-29",
+  "venue": "United Sports Training Center"
+}

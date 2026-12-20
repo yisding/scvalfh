@@ -1,0 +1,1814 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": 3,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": 3,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": 3,
+              "team": "hymax"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": 3,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": 2,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": 1,
+              "team": "warhawks"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": 2,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wolves",
+              "seed": 1,
+              "team": "wolves"
+            },
+            {
+              "label": "Alpha",
+              "seed": 2,
+              "team": "alpha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": 1,
+              "team": "h2o"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": 2,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Warhawks, H2O and Freedom HKY qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "warhawks"
+        },
+        {
+          "place": 2,
+          "team": "h2o"
+        },
+        {
+          "place": 3,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 4,
+          "team": "wolves"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "alpha",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "dmv-prime",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "md-legacy",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "hymax",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "warhawks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "de-sharks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "somd-eliminators",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 1,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "next-level-md",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "shore-byrds",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "md-legacy",
+          "name": "MD Legacy"
+        },
+        {
+          "club": null,
+          "key": "next-level-md",
+          "name": "Next Level MD"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds",
+          "name": "Shore Byrds"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SoMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wolves",
+          "name": "Wolves"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Alpha",
+              "seed": null,
+              "team": "alpha"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wolves",
+              "seed": null,
+              "team": "wolves"
+            },
+            {
+              "label": "MD Legacy",
+              "seed": null,
+              "team": "md-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": null,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level MD",
+              "seed": 1,
+              "team": "next-level-md"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": 2,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": 1,
+              "team": "warhawks"
+            },
+            {
+              "label": "H2O",
+              "seed": 2,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": 3,
+              "team": "de-sharks"
+            },
+            {
+              "label": "SoMD Eliminators",
+              "seed": 3,
+              "team": "somd-eliminators"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": 4,
+              "team": "hymax"
+            },
+            {
+              "label": "Wolves",
+              "seed": 4,
+              "team": "wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Garrison Forest School - Field 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Next Level MD",
+              "seed": null,
+              "team": "next-level-md"
+            }
+          ],
+          "stage": "bracket",
+          "time": "20:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Warhawks and Freedom HKY qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "warhawks"
+        },
+        {
+          "place": 2,
+          "team": "freedom-hky"
+        },
+        {
+          "place": 3,
+          "team": "next-level-md"
+        },
+        {
+          "place": 4,
+          "team": "h2o"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "warhawks",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 2,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "de-sharks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "hymax",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "alpha",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "next-level-md",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "h2o",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "somd-eliminators",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 5,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "md-legacy",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha",
+          "name": "Alpha"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "md-legacy",
+          "name": "MD Legacy"
+        },
+        {
+          "club": null,
+          "key": "next-level-md",
+          "name": "Next Level MD"
+        },
+        {
+          "club": null,
+          "key": "somd-eliminators",
+          "name": "SoMD Eliminators"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "wolves",
+          "name": "Wolves"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-24",
+  "id": "rcc-region-7-u14-u19-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 7 (U-14 and U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Owings Mills, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260429161754136f870b92bb5e34b",
+  "series": "rcc-region-7",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 7 U14 and U19 RCC May 23 - 24, 2026 Owings Mills, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260429161754136f870b92bb5e34b",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 7 U14 and U19 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Warhawks H2O Freedom HKY Final Standings Warhawks H2O Freedom HKY Wolves … U-19 Qualified Warhawks Freedom HKY Final Standings Warhawks Freedom HKY Next Level MD H2O",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r7",
+      "what": "USA Field Hockey’s Region 7 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 May 23-24 Garrison Forest School Baltimore, Md. … U-19 May 23-24 Garrison Forest School Baltimore, Md. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-23",
+  "venue": "Garrison Forest School"
+}

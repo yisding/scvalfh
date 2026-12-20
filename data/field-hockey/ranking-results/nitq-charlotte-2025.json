@@ -1,0 +1,2064 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Storm",
+              "seed": null,
+              "team": "ifhck-storm"
+            },
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool F",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Ambush U14 Gold",
+              "seed": null,
+              "team": "ambush-u14-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Focus Fury",
+              "seed": null,
+              "team": "focus-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Jackals Blue",
+              "seed": null,
+              "team": "jackals-blue"
+            },
+            {
+              "label": "U16 BULL CITY BRONZE",
+              "seed": null,
+              "team": "u16-bull-city-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool F",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            },
+            {
+              "label": "U16 BULL CITY BLACK",
+              "seed": null,
+              "team": "u16-bull-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U16 BULL CITY BRONZE",
+              "seed": null,
+              "team": "u16-bull-city-bronze"
+            },
+            {
+              "label": "PA REVS Onyx",
+              "seed": null,
+              "team": "pa-revs-onyx"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ambush Purple",
+              "seed": null,
+              "team": "ambush-purple"
+            },
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 BULL CITY BLACK",
+              "seed": null,
+              "team": "u16-bull-city-black"
+            },
+            {
+              "label": "IFHCK Storm",
+              "seed": null,
+              "team": "ifhck-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Ambush U14 Gold",
+              "seed": null,
+              "team": "ambush-u14-gold"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Focus Fury",
+              "seed": null,
+              "team": "focus-fury"
+            },
+            {
+              "label": "Ambush Purple",
+              "seed": null,
+              "team": "ambush-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS Onyx",
+              "seed": null,
+              "team": "pa-revs-onyx"
+            },
+            {
+              "label": "Jackals Blue",
+              "seed": null,
+              "team": "jackals-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 BULL CITY BLACK",
+              "seed": 1,
+              "team": "u16-bull-city-black"
+            },
+            {
+              "label": "Focus Black",
+              "seed": 1,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Ambush Purple",
+              "seed": 1,
+              "team": "ambush-purple"
+            },
+            {
+              "label": "PA REVS Onyx",
+              "seed": 1,
+              "team": "pa-revs-onyx"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Storm",
+              "seed": 2,
+              "team": "ifhck-storm"
+            },
+            {
+              "label": "Ambush U14 Gold",
+              "seed": 3,
+              "team": "ambush-u14-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": 2,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Jackals",
+              "seed": 3,
+              "team": "jackals"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Fury",
+              "seed": 2,
+              "team": "focus-fury"
+            },
+            {
+              "label": "Jackals Blue",
+              "seed": 3,
+              "team": "jackals-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 BULL CITY BRONZE",
+              "seed": 2,
+              "team": "u16-bull-city-bronze"
+            },
+            {
+              "label": "Atlanta FHC",
+              "seed": 3,
+              "team": "atlanta-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Relentless Flame",
+              "seed": null,
+              "team": "u16-relentless-flame"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:05",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Ambush U14 Violet",
+              "seed": null,
+              "team": "ambush-u14-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "PA REVS Quartz",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:35",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Ambush White",
+              "seed": null,
+              "team": "ambush-white"
+            },
+            {
+              "label": "U16 Relentless Flame",
+              "seed": null,
+              "team": "u16-relentless-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:05",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Ambush U14 Violet",
+              "seed": null,
+              "team": "ambush-u14-violet"
+            },
+            {
+              "label": "PA REVS Quartz",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": null,
+              "team": "perfect-performance-mustangs-u16-black"
+            },
+            {
+              "label": "Ambush White",
+              "seed": null,
+              "team": "ambush-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:05",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Ambush U14 Violet",
+              "seed": null,
+              "team": "ambush-u14-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS Quartz",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Ambush White",
+              "seed": 1,
+              "team": "ambush-white"
+            },
+            {
+              "label": "PA REVS Quartz",
+              "seed": 1,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:05",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U16 Relentless Flame",
+              "seed": 2,
+              "team": "u16-relentless-flame"
+            },
+            {
+              "label": "Focus",
+              "seed": 3,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:35",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": 2,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Perfect Performance Mustangs U16 Black",
+              "seed": 3,
+              "team": "perfect-performance-mustangs-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:35",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 4,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-bull-city-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck-storm",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jackals",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ambush-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "focus-fury",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "atlanta-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ambush-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u16-relentless-flame",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "perfect-performance-mustangs-u16-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-revs-quartz",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "typhoon-elite",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "focus",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -34,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-u14-violet",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-revs-onyx",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u16-bull-city-bronze",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jackals-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "high-voltage-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-u14-gold",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "ambush-purple",
+          "name": "Ambush Purple"
+        },
+        {
+          "club": null,
+          "key": "ambush-u14-gold",
+          "name": "Ambush U14 Gold"
+        },
+        {
+          "club": null,
+          "key": "ambush-u14-violet",
+          "name": "Ambush U14 Violet"
+        },
+        {
+          "club": null,
+          "key": "ambush-white",
+          "name": "Ambush White"
+        },
+        {
+          "club": null,
+          "key": "atlanta-fhc",
+          "name": "Atlanta FHC"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "focus-fury",
+          "name": "Focus Fury"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-gold",
+          "name": "High Voltage Gold"
+        },
+        {
+          "club": null,
+          "key": "ifhck-storm",
+          "name": "IFHCK Storm"
+        },
+        {
+          "club": null,
+          "key": "jackals",
+          "name": "Jackals"
+        },
+        {
+          "club": null,
+          "key": "jackals-blue",
+          "name": "Jackals Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-onyx",
+          "name": "PA REVS Onyx"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-quartz",
+          "name": "PA REVS Quartz"
+        },
+        {
+          "club": null,
+          "key": "perfect-performance-mustangs-u16-black",
+          "name": "Perfect Performance Mustangs U16 Black"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite",
+          "name": "Typhoon Elite"
+        },
+        {
+          "club": null,
+          "key": "u16-bull-city-black",
+          "name": "U16 BULL CITY BLACK"
+        },
+        {
+          "club": null,
+          "key": "u16-bull-city-bronze",
+          "name": "U16 BULL CITY BRONZE"
+        },
+        {
+          "club": null,
+          "key": "u16-relentless-flame",
+          "name": "U16 Relentless Flame"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 Green",
+              "seed": null,
+              "team": "ambush-u19-green"
+            },
+            {
+              "label": "U19 BULL CITY BLACK",
+              "seed": null,
+              "team": "u19-bull-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            },
+            {
+              "label": "Club Lewy",
+              "seed": null,
+              "team": "club-lewy"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 White",
+              "seed": null,
+              "team": "ambush-u19-white"
+            },
+            {
+              "label": "Jackals Midnight",
+              "seed": null,
+              "team": "jackals-midnight"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U19 Relentless Flame",
+              "seed": null,
+              "team": "u19-relentless-flame"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Club Lewy",
+              "seed": null,
+              "team": "club-lewy"
+            },
+            {
+              "label": "U19 BULL CITY BLACK",
+              "seed": null,
+              "team": "u19-bull-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 Green",
+              "seed": null,
+              "team": "ambush-u19-green"
+            },
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 Relentless Flame",
+              "seed": null,
+              "team": "u19-relentless-flame"
+            },
+            {
+              "label": "Ambush U19 White",
+              "seed": null,
+              "team": "ambush-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Jackals Midnight",
+              "seed": null,
+              "team": "jackals-midnight"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 BULL CITY BLACK",
+              "seed": null,
+              "team": "u19-bull-city-black"
+            },
+            {
+              "label": "Focus Pink",
+              "seed": null,
+              "team": "focus-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Club Lewy",
+              "seed": null,
+              "team": "club-lewy"
+            },
+            {
+              "label": "Ambush U19 Green",
+              "seed": null,
+              "team": "ambush-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            },
+            {
+              "label": "Ambush U19 White",
+              "seed": null,
+              "team": "ambush-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jackals Midnight",
+              "seed": null,
+              "team": "jackals-midnight"
+            },
+            {
+              "label": "U19 Relentless Flame",
+              "seed": null,
+              "team": "u19-relentless-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 BULL CITY BLACK",
+              "seed": 1,
+              "team": "u19-bull-city-black"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": 1,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 Platinum",
+              "seed": null,
+              "team": "ambush-u19-platinum"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            },
+            {
+              "label": "U19 BULL CITY BRONZE",
+              "seed": null,
+              "team": "u19-bull-city-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Pink",
+              "seed": 2,
+              "team": "focus-pink"
+            },
+            {
+              "label": "Jackals Midnight",
+              "seed": 3,
+              "team": "jackals-midnight"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 White",
+              "seed": 2,
+              "team": "ambush-u19-white"
+            },
+            {
+              "label": "Club Lewy",
+              "seed": 3,
+              "team": "club-lewy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 BULL CITY BRONZE",
+              "seed": null,
+              "team": "u19-bull-city-bronze"
+            },
+            {
+              "label": "Ambush U19 Purple",
+              "seed": null,
+              "team": "ambush-u19-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jackals Midnight",
+              "seed": null,
+              "team": "jackals-midnight"
+            },
+            {
+              "label": "U19 Relentless Flame",
+              "seed": 4,
+              "team": "u19-relentless-flame"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Club Lewy",
+              "seed": null,
+              "team": "club-lewy"
+            },
+            {
+              "label": "Ambush U19 Green",
+              "seed": 4,
+              "team": "ambush-u19-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 Purple",
+              "seed": null,
+              "team": "ambush-u19-purple"
+            },
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus",
+              "seed": null,
+              "team": "focus"
+            },
+            {
+              "label": "Ambush U19 Platinum",
+              "seed": null,
+              "team": "ambush-u19-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": 2,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Jackals",
+              "seed": 3,
+              "team": "jackals"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Ambush U19 Purple",
+              "seed": 1,
+              "team": "ambush-u19-purple"
+            },
+            {
+              "label": "Focus",
+              "seed": 1,
+              "team": "focus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 BULL CITY BRONZE",
+              "seed": 2,
+              "team": "u19-bull-city-bronze"
+            },
+            {
+              "label": "Ambush U19 Platinum",
+              "seed": 3,
+              "team": "ambush-u19-platinum"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 17,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ambush-u19-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-bull-city-bronze",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jackals",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-bull-city-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-pink",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "club-lewy",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-u19-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "saints-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "ambush-u19-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "jackals-midnight",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "u19-relentless-flame",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "typhoon-elite",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-u19-platinum",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "ambush-u19-green",
+          "name": "Ambush U19 Green"
+        },
+        {
+          "club": null,
+          "key": "ambush-u19-platinum",
+          "name": "Ambush U19 Platinum"
+        },
+        {
+          "club": null,
+          "key": "ambush-u19-purple",
+          "name": "Ambush U19 Purple"
+        },
+        {
+          "club": null,
+          "key": "ambush-u19-white",
+          "name": "Ambush U19 White"
+        },
+        {
+          "club": null,
+          "key": "club-lewy",
+          "name": "Club Lewy"
+        },
+        {
+          "club": null,
+          "key": "focus",
+          "name": "Focus"
+        },
+        {
+          "club": null,
+          "key": "focus-pink",
+          "name": "Focus Pink"
+        },
+        {
+          "club": null,
+          "key": "jackals",
+          "name": "Jackals"
+        },
+        {
+          "club": null,
+          "key": "jackals-midnight",
+          "name": "Jackals Midnight"
+        },
+        {
+          "club": null,
+          "key": "saints-blue",
+          "name": "Saints Blue"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite",
+          "name": "Typhoon Elite"
+        },
+        {
+          "club": null,
+          "key": "u19-bull-city-black",
+          "name": "U19 BULL CITY BLACK"
+        },
+        {
+          "club": null,
+          "key": "u19-bull-city-bronze",
+          "name": "U19 BULL CITY BRONZE"
+        },
+        {
+          "club": null,
+          "key": "u19-relentless-flame",
+          "name": "U19 Relentless Flame"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-05",
+  "id": "nitq-charlotte-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Charlotte, N.C.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241230205047324b7172af25d9e4d",
+  "series": "nitq-charlotte",
+  "sources": [
+    {
+      "quote": "2025 Sports Connection - Northlake NITQ Jan 4 - 5, 2025 Charlotte, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241230205047324b7172af25d9e4d",
+      "what": "TourneyMachine’s results for the 2025 Sports Connection - Northlake NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Sports Connection North Lake | January 4 | … U-19 Girls NIT Qualified Teams: … Sports Connection North Lake | January 5 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-04",
+  "venue": "Sports Connection North Lake"
+}

@@ -1,0 +1,2915 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Ambush Black",
+              "seed": null,
+              "team": "ambush-black"
+            },
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool F",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool F",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "FSC - Black",
+              "seed": null,
+              "team": "fsc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            },
+            {
+              "label": "Ambush Black",
+              "seed": null,
+              "team": "ambush-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "FSC - Black",
+              "seed": null,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 3",
+              "seed": 1,
+              "team": "agh-u16-3"
+            },
+            {
+              "label": "Saints",
+              "seed": 1,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": 3,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": 2,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FSC - Black",
+              "seed": 3,
+              "team": "fsc-black"
+            },
+            {
+              "label": "Ambush Black",
+              "seed": 2,
+              "team": "ambush-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Relentless Blaze",
+              "seed": null,
+              "team": "u16-relentless-blaze"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH u16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Ambush Violet",
+              "seed": null,
+              "team": "ambush-violet"
+            },
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": null,
+              "team": "saints-hockey-rocks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Black",
+              "seed": null,
+              "team": "panthers-united-black"
+            },
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "AGH u16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            },
+            {
+              "label": "U16 Relentless Blaze",
+              "seed": null,
+              "team": "u16-relentless-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            },
+            {
+              "label": "Ambush Violet",
+              "seed": null,
+              "team": "ambush-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": null,
+              "team": "saints-hockey-rocks"
+            },
+            {
+              "label": "Panthers United Black",
+              "seed": null,
+              "team": "panthers-united-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH u16 4",
+              "seed": null,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "U16 Relentless Blaze",
+              "seed": null,
+              "team": "u16-relentless-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Black",
+              "seed": null,
+              "team": "panthers-united-black"
+            },
+            {
+              "label": "Ambush Violet",
+              "seed": null,
+              "team": "ambush-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": null,
+              "team": "saints-hockey-rocks"
+            },
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus White",
+              "seed": 4,
+              "team": "focus-white"
+            },
+            {
+              "label": "Ambush Violet",
+              "seed": 4,
+              "team": "ambush-violet"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AGH u16 4",
+              "seed": 1,
+              "team": "agh-u16-4"
+            },
+            {
+              "label": "Panthers United Black",
+              "seed": 1,
+              "team": "panthers-united-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Relentless Blaze",
+              "seed": 3,
+              "team": "u16-relentless-blaze"
+            },
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": 2,
+              "team": "saints-hockey-rocks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Omega Yellow",
+              "seed": 3,
+              "team": "omega-yellow"
+            },
+            {
+              "label": "TCOYO",
+              "seed": 2,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints Silver",
+              "seed": null,
+              "team": "saints-silver"
+            },
+            {
+              "label": "Shore Byrds Cranes",
+              "seed": null,
+              "team": "shore-byrds-cranes"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            },
+            {
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Panthers United Royal",
+              "seed": null,
+              "team": "panthers-united-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Saints Silver",
+              "seed": null,
+              "team": "saints-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Cranes",
+              "seed": null,
+              "team": "shore-byrds-cranes"
+            },
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Royal",
+              "seed": null,
+              "team": "panthers-united-royal"
+            },
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Saints Silver",
+              "seed": null,
+              "team": "saints-silver"
+            },
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Shore Byrds Cranes",
+              "seed": null,
+              "team": "shore-byrds-cranes"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            },
+            {
+              "label": "Panthers United Royal",
+              "seed": null,
+              "team": "panthers-united-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Cranes",
+              "seed": 4,
+              "team": "shore-byrds-cranes"
+            },
+            {
+              "label": "DE Sharks Black",
+              "seed": 4,
+              "team": "de-sharks-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue",
+              "seed": 1,
+              "team": "omega-blue"
+            },
+            {
+              "label": "AGH U16 6",
+              "seed": 1,
+              "team": "agh-u16-6"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Saints Silver",
+              "seed": 3,
+              "team": "saints-silver"
+            },
+            {
+              "label": "Focus Black",
+              "seed": 2,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Royal",
+              "seed": 3,
+              "team": "panthers-united-royal"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": 2,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u16-3",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ambush-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jhs-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "agh-u16-4",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "tcoyo",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "u16-relentless-blaze",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "focus-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "omega-blue",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "high-voltage-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "saints-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-cranes",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "agh-u16-6",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "panthers-united-royal",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "de-sharks-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "panthers-united-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "saints-hockey-rocks",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "omega-yellow",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-violet",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "saints",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "shore-byrds-owls",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fsc-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-3",
+          "name": "AGH U16 3"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-4",
+          "name": "AGH u16 4"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-6",
+          "name": "AGH U16 6"
+        },
+        {
+          "club": null,
+          "key": "ambush-black",
+          "name": "Ambush Black"
+        },
+        {
+          "club": null,
+          "key": "ambush-violet",
+          "name": "Ambush Violet"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-black",
+          "name": "DE Sharks Black"
+        },
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "focus-white",
+          "name": "Focus White"
+        },
+        {
+          "club": null,
+          "key": "fsc-black",
+          "name": "FSC - Black"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-black",
+          "name": "High Voltage Black"
+        },
+        {
+          "club": null,
+          "key": "jhs-fhc",
+          "name": "JHS FHC"
+        },
+        {
+          "club": null,
+          "key": "omega-blue",
+          "name": "Omega Blue"
+        },
+        {
+          "club": null,
+          "key": "omega-yellow",
+          "name": "Omega Yellow"
+        },
+        {
+          "club": null,
+          "key": "panthers-united-black",
+          "name": "Panthers United Black"
+        },
+        {
+          "club": null,
+          "key": "panthers-united-royal",
+          "name": "Panthers United Royal"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "saints-hockey-rocks",
+          "name": "Saints Hockey Rocks"
+        },
+        {
+          "club": null,
+          "key": "saints-silver",
+          "name": "Saints Silver"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-cranes",
+          "name": "Shore Byrds Cranes"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-owls",
+          "name": "Shore Byrds Owls"
+        },
+        {
+          "club": null,
+          "key": "tcoyo",
+          "name": "TCOYO"
+        },
+        {
+          "club": null,
+          "key": "u16-relentless-blaze",
+          "name": "U16 Relentless Blaze"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            },
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool F",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints White",
+              "seed": null,
+              "team": "saints-white"
+            },
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": null,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": null,
+              "team": "shore-byrds-woodpeckers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": null,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "AGH U19 Black",
+              "seed": null,
+              "team": "agh-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": null,
+              "team": "shore-byrds-woodpeckers"
+            },
+            {
+              "label": "TCOYO",
+              "seed": null,
+              "team": "tcoyo"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 Black",
+              "seed": null,
+              "team": "agh-u19-black"
+            },
+            {
+              "label": "Saints White",
+              "seed": null,
+              "team": "saints-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TCOYO",
+              "seed": 1,
+              "team": "tcoyo"
+            },
+            {
+              "label": "AGH U19 Black",
+              "seed": 1,
+              "team": "agh-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Black",
+              "seed": 3,
+              "team": "high-voltage-black"
+            },
+            {
+              "label": "Saints White",
+              "seed": 2,
+              "team": "saints-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "JHS FHC",
+              "seed": 3,
+              "team": "jhs-fhc"
+            },
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": 2,
+              "team": "shore-byrds-woodpeckers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "XTREME BLUE",
+              "seed": null,
+              "team": "xtreme-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            },
+            {
+              "label": "Tidewater Undertow",
+              "seed": null,
+              "team": "tidewater-undertow"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P0",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints Gold",
+              "seed": null,
+              "team": "saints-gold"
+            },
+            {
+              "label": "Panthers United U19 Royal",
+              "seed": null,
+              "team": "panthers-united-u19-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 Hammers Gray",
+              "seed": null,
+              "team": "u19-hammers-gray"
+            },
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "XTREME BLUE",
+              "seed": null,
+              "team": "xtreme-blue"
+            },
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Tidewater Undertow",
+              "seed": null,
+              "team": "tidewater-undertow"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P0",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Panthers United U19 Royal",
+              "seed": null,
+              "team": "panthers-united-u19-royal"
+            },
+            {
+              "label": "U19 Hammers Gray",
+              "seed": null,
+              "team": "u19-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool E",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "Saints Gold",
+              "seed": null,
+              "team": "saints-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Tidewater Undertow",
+              "seed": null,
+              "team": "tidewater-undertow"
+            },
+            {
+              "label": "XTREME BLUE",
+              "seed": null,
+              "team": "xtreme-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P0",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "Panthers United U19 Royal",
+              "seed": null,
+              "team": "panthers-united-u19-royal"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints Gold",
+              "seed": null,
+              "team": "saints-gold"
+            },
+            {
+              "label": "U19 Hammers Gray",
+              "seed": null,
+              "team": "u19-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "XTREME BLUE",
+              "seed": 4,
+              "team": "xtreme-blue"
+            },
+            {
+              "label": "U19 Hammers Gray",
+              "seed": 4,
+              "team": "u19-hammers-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": 1,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Panthers United U19 Royal",
+              "seed": 1,
+              "team": "panthers-united-u19-royal"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Tidewater Undertow",
+              "seed": 3,
+              "team": "tidewater-undertow"
+            },
+            {
+              "label": "Saints Gold",
+              "seed": 2,
+              "team": "saints-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": 3,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "Omega U19",
+              "seed": 2,
+              "team": "omega-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless Field Hockey U19 Blaze",
+              "seed": null,
+              "team": "relentless-field-hockey-u19-blaze"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Black U19",
+              "seed": null,
+              "team": "panthers-united-black-u19"
+            },
+            {
+              "label": "U19 SWS",
+              "seed": null,
+              "team": "u19-sws"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            },
+            {
+              "label": "Relentless Field Hockey U19 Blaze",
+              "seed": null,
+              "team": "relentless-field-hockey-u19-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U19 SWS",
+              "seed": null,
+              "team": "u19-sws"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "Panthers United Black U19",
+              "seed": null,
+              "team": "panthers-united-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": null,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "Relentless Field Hockey U19 Blaze",
+              "seed": null,
+              "team": "relentless-field-hockey-u19-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Panthers United Black U19",
+              "seed": null,
+              "team": "panthers-united-black-u19"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Voltage Gold",
+              "seed": null,
+              "team": "high-voltage-gold"
+            },
+            {
+              "label": "U19 SWS",
+              "seed": null,
+              "team": "u19-sws"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": 4,
+              "team": "xtreme"
+            },
+            {
+              "label": "High Voltage Gold",
+              "seed": 4,
+              "team": "high-voltage-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Magenta",
+              "seed": 1,
+              "team": "focus-magenta"
+            },
+            {
+              "label": "Panthers United Black U19",
+              "seed": 1,
+              "team": "panthers-united-black-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue",
+              "seed": 3,
+              "team": "de-sharks-blue"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": 2,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 SWS",
+              "seed": 3,
+              "team": "u19-sws"
+            },
+            {
+              "label": "Relentless Field Hockey U19 Blaze",
+              "seed": 2,
+              "team": "relentless-field-hockey-u19-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "tcoyo",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "shore-byrds-woodpeckers",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "high-voltage-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "delaware-sharks",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "omega-u19",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "tidewater-undertow",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "xtreme-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "focus-magenta",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "relentless-field-hockey-u19-blaze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "de-sharks-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "xtreme",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "panthers-united-black-u19",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 18,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-hammers-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-sws",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "high-voltage-gold",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "panthers-united-u19-royal",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "saints-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "shore-byrds-parrots",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "u19-hammers-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u19-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "saints-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jhs-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u19-black",
+          "name": "AGH U19 Black"
+        },
+        {
+          "club": null,
+          "key": "de-sharks-blue",
+          "name": "DE Sharks Blue"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "focus-magenta",
+          "name": "Focus Magenta"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-black",
+          "name": "High Voltage Black"
+        },
+        {
+          "club": null,
+          "key": "high-voltage-gold",
+          "name": "High Voltage Gold"
+        },
+        {
+          "club": null,
+          "key": "jhs-fhc",
+          "name": "JHS FHC"
+        },
+        {
+          "club": null,
+          "key": "omega-u19",
+          "name": "Omega U19"
+        },
+        {
+          "club": null,
+          "key": "panthers-united-black-u19",
+          "name": "Panthers United Black U19"
+        },
+        {
+          "club": null,
+          "key": "panthers-united-u19-royal",
+          "name": "Panthers United U19 Royal"
+        },
+        {
+          "club": null,
+          "key": "relentless-field-hockey-u19-blaze",
+          "name": "Relentless Field Hockey U19 Blaze"
+        },
+        {
+          "club": null,
+          "key": "saints-gold",
+          "name": "Saints Gold"
+        },
+        {
+          "club": null,
+          "key": "saints-white",
+          "name": "Saints White"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-parrots",
+          "name": "Shore Byrds Parrots"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-woodpeckers",
+          "name": "Shore Byrds Woodpeckers"
+        },
+        {
+          "club": null,
+          "key": "tcoyo",
+          "name": "TCOYO"
+        },
+        {
+          "club": null,
+          "key": "tidewater-undertow",
+          "name": "Tidewater Undertow"
+        },
+        {
+          "club": null,
+          "key": "u19-hammers-blue",
+          "name": "U19 Hammers Blue"
+        },
+        {
+          "club": null,
+          "key": "u19-hammers-gray",
+          "name": "U19 Hammers Gray"
+        },
+        {
+          "club": null,
+          "key": "u19-sws",
+          "name": "U19 SWS"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        },
+        {
+          "club": null,
+          "key": "xtreme-blue",
+          "name": "XTREME BLUE"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-05",
+  "id": "nitq-virginia-beach-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Virginia Beach, Va.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241227214012833926be7fe86aa42",
+  "series": "nitq-virginia-beach",
+  "sources": [
+    {
+      "quote": "2025 Virginia Beach Field House NITQ Jan 4 - 5, 2025 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241227214012833926be7fe86aa42",
+      "what": "TourneyMachine’s results for the 2025 Virginia Beach Field House NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Virginia Beach Field House | January 4 | … U-19 Girls NIT Qualified Teams: … Virginia Beach Field House | January 5 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-04",
+  "venue": "Virginia Beach Field House"
+}

@@ -1,0 +1,318 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-04-26",
+          "field": "Queens University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Altanta FHC",
+              "seed": null,
+              "team": "altanta-fhc"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Queens University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Queens University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "Queens University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Altanta FHC",
+              "seed": null,
+              "team": "altanta-fhc"
+            },
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Queens University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Altanta FHC",
+              "seed": null,
+              "team": "altanta-fhc"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Queens University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Queens University",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": 3,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "Altanta FHC",
+              "seed": 4,
+              "team": "altanta-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "Queens University",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": 1,
+              "team": "bull-city"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": 2,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "bull-city",
+              "w": 3
+            },
+            {
+              "ga": 4,
+              "gd": 9,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "charlotte-ambush",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "florida-united-fh",
+              "w": 1
+            },
+            {
+              "ga": 20,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "altanta-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "altanta-fhc",
+          "name": "Altanta FHC"
+        },
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "florida-united-fh",
+          "name": "Florida United FH"
+        }
+      ]
+    }
+  ],
+  "end": "2025-04-27",
+  "id": "rcc-region-8s-u19-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 8S (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025041620464926791601c02c0224c",
+  "series": "rcc-region-8s",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 8S U19 RCC Apr 26 - 27, 2025 Charlotte, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025041620464926791601c02c0224c",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 8S U19 RCC"
+    }
+  ],
+  "start": "2025-04-26",
+  "venue": null
+}

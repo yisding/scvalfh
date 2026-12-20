@@ -1,0 +1,854 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Total Dutch",
+              "seed": null,
+              "team": "total-dutch"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch",
+              "seed": null,
+              "team": "total-dutch"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": 3,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Total Dutch",
+              "seed": 3,
+              "team": "total-dutch"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": 1,
+              "team": "njgrit"
+            },
+            {
+              "label": "Blue Star",
+              "seed": 2,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Total Dutch",
+              "seed": 3,
+              "team": "total-dutch"
+            },
+            {
+              "label": "Princeton",
+              "seed": 3,
+              "team": "princeton"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": 1,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Centercourt",
+              "seed": 2,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton",
+              "seed": 3,
+              "team": "princeton"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": 3,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": 1,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "New Heights",
+              "seed": 2,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": 1,
+              "team": "uprise"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": 2,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT",
+              "seed": null,
+              "team": "njgrit"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:30",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "njgrit",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "elite-fhc",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -3,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "jersey-intensity",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -7,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "centercourt",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "total-dutch",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "spirit-of-usa",
+              "w": 1
+            },
+            {
+              "ga": 2,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "new-heights",
+              "w": 1
+            },
+            {
+              "ga": 13,
+              "gd": -13,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "princeton",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "uprise",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -13,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-star",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star",
+          "name": "Blue Star"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc",
+          "name": "ELITE FHC"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "njgrit",
+          "name": "NJGRIT"
+        },
+        {
+          "club": null,
+          "key": "princeton",
+          "name": "Princeton"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "total-dutch",
+          "name": "Total Dutch"
+        },
+        {
+          "club": null,
+          "key": "uprise",
+          "name": "UPRISE"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-04",
+  "id": "rcc-region-6-u14-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 6 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "West Long Branch, N.J.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250416210356780132bcfc0a85445",
+  "series": "rcc-region-6",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 6 U14 RCC May 3 - 4, 2025 West Long Branch, NJ",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250416210356780132bcfc0a85445",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 6 U14 RCC"
+    }
+  ],
+  "start": "2025-05-03",
+  "venue": null
+}

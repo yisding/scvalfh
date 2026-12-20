@@ -1,0 +1,3339 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "North East Elite U16 Red",
+              "seed": null,
+              "team": "north-east-elite-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Bolt",
+              "seed": null,
+              "team": "electric-surge-bolt"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 Red",
+              "seed": null,
+              "team": "north-east-elite-u16-red"
+            },
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            },
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "Electric Surge Bolt",
+              "seed": null,
+              "team": "electric-surge-bolt"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "North East Elite U16 Red",
+              "seed": null,
+              "team": "north-east-elite-u16-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "Electric Surge Bolt",
+              "seed": null,
+              "team": "electric-surge-bolt"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-black"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": 4,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Black",
+              "seed": 4,
+              "team": "seacoast-field-hockey-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": 1,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "Electric Surge Bolt",
+              "seed": 1,
+              "team": "electric-surge-bolt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U16 Red",
+              "seed": 3,
+              "team": "north-east-elite-u16-red"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": 2,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": 3,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "CT Elite Green",
+              "seed": 2,
+              "team": "ct-elite-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            },
+            {
+              "label": "CT Elite Black",
+              "seed": null,
+              "team": "ct-elite-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite Gold",
+              "seed": null,
+              "team": "northeast-elite-gold"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHCC Select",
+              "seed": null,
+              "team": "fhcc-select"
+            },
+            {
+              "label": "Hudson Valley II",
+              "seed": null,
+              "team": "hudson-valley-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Black",
+              "seed": null,
+              "team": "ct-elite-black"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "FHCC Select",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley II",
+              "seed": null,
+              "team": "hudson-valley-ii"
+            },
+            {
+              "label": "NorthEast Elite Gold",
+              "seed": null,
+              "team": "northeast-elite-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Black",
+              "seed": null,
+              "team": "ct-elite-black"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            },
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u16-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley II",
+              "seed": null,
+              "team": "hudson-valley-ii"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite Gold",
+              "seed": null,
+              "team": "northeast-elite-gold"
+            },
+            {
+              "label": "FHCC Select",
+              "seed": null,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U16 Gold",
+              "seed": 1,
+              "team": "seacoast-field-hockey-u16-gold"
+            },
+            {
+              "label": "NorthEast Elite Gold",
+              "seed": 1,
+              "team": "northeast-elite-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": 4,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "FHCC Select",
+              "seed": 4,
+              "team": "fhcc-select"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Black",
+              "seed": 3,
+              "team": "ct-elite-black"
+            },
+            {
+              "label": "Hudson Valley II",
+              "seed": 2,
+              "team": "hudson-valley-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": 3,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": 2,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Gold",
+              "seed": null,
+              "team": "wizards-gold"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            },
+            {
+              "label": "Hudson Valley 3",
+              "seed": null,
+              "team": "hudson-valley-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Red Souderton Strikers",
+              "seed": null,
+              "team": "u16-red-souderton-strikers"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            },
+            {
+              "label": "North East Elite White",
+              "seed": null,
+              "team": "north-east-elite-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley 3",
+              "seed": null,
+              "team": "hudson-valley-3"
+            },
+            {
+              "label": "Wizards Gold",
+              "seed": null,
+              "team": "wizards-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "North East Elite White",
+              "seed": null,
+              "team": "north-east-elite-white"
+            },
+            {
+              "label": "U16 Red Souderton Strikers",
+              "seed": null,
+              "team": "u16-red-souderton-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Drought",
+              "seed": null,
+              "team": "electric-surge-drought"
+            },
+            {
+              "label": "Wizards Gold",
+              "seed": null,
+              "team": "wizards-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Hudson Valley 3",
+              "seed": null,
+              "team": "hudson-valley-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite White",
+              "seed": null,
+              "team": "north-east-elite-white"
+            },
+            {
+              "label": "Summit Major",
+              "seed": null,
+              "team": "summit-major"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Red Souderton Strikers",
+              "seed": null,
+              "team": "u16-red-souderton-strikers"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": null,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley 3",
+              "seed": 4,
+              "team": "hudson-valley-3"
+            },
+            {
+              "label": "FHCC Premier",
+              "seed": 4,
+              "team": "fhcc-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wizards Gold",
+              "seed": 1,
+              "team": "wizards-gold"
+            },
+            {
+              "label": "U16 Red Souderton Strikers",
+              "seed": 1,
+              "team": "u16-red-souderton-strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Drought",
+              "seed": 3,
+              "team": "electric-surge-drought"
+            },
+            {
+              "label": "North East Elite White",
+              "seed": 2,
+              "team": "north-east-elite-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Major",
+              "seed": 3,
+              "team": "summit-major"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": 2,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 25,
+              "gf": 25,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-u16-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ct-elite-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "north-east-elite-u16-red",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "true-grit-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "seacoast-field-hockey-u16-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u16-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "ct-elite-black",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "summit-monroe",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 10,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "electric-surge-drought",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hudson-valley-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "u16-red-souderton-strikers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "north-east-elite-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "summit-major",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "fhcc-premier",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "northeast-elite-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hudson-valley-ii",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "allegiance-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhcc-select",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "electric-surge-bolt",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "summit-monadnock",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hudson-valley-i",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-field-hockey-u16-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-1",
+          "name": "AGH U16 1"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-2",
+          "name": "AGH U16 2"
+        },
+        {
+          "club": null,
+          "key": "allegiance-field-hockey",
+          "name": "Allegiance Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-black",
+          "name": "CT Elite Black"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-green",
+          "name": "CT Elite Green"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-bolt",
+          "name": "Electric Surge Bolt"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-drought",
+          "name": "Electric Surge Drought"
+        },
+        {
+          "club": null,
+          "key": "fhcc-premier",
+          "name": "FHCC Premier"
+        },
+        {
+          "club": null,
+          "key": "fhcc-select",
+          "name": "FHCC Select"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-3",
+          "name": "Hudson Valley 3"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-i",
+          "name": "Hudson Valley I"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-ii",
+          "name": "Hudson Valley II"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u16-red",
+          "name": "North East Elite U16 Red"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-white",
+          "name": "North East Elite White"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite-gold",
+          "name": "NorthEast Elite Gold"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u16-black",
+          "name": "Seacoast Field Hockey U16 Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u16-gold",
+          "name": "Seacoast Field Hockey U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "summit-major",
+          "name": "Summit Major"
+        },
+        {
+          "club": null,
+          "key": "summit-monadnock",
+          "name": "Summit Monadnock"
+        },
+        {
+          "club": null,
+          "key": "summit-monroe",
+          "name": "Summit Monroe"
+        },
+        {
+          "club": null,
+          "key": "true-grit-blue",
+          "name": "True Grit Blue"
+        },
+        {
+          "club": null,
+          "key": "u16-red-souderton-strikers",
+          "name": "U16 Red Souderton Strikers"
+        },
+        {
+          "club": null,
+          "key": "wizards-gold",
+          "name": "Wizards Gold"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH Elite 1",
+              "seed": null,
+              "team": "agh-elite-1"
+            },
+            {
+              "label": "Summit Kersarge",
+              "seed": null,
+              "team": "summit-kersarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite Gold",
+              "seed": null,
+              "team": "north-east-elite-gold"
+            },
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Summit Kersarge",
+              "seed": null,
+              "team": "summit-kersarge"
+            },
+            {
+              "label": "North East Elite Gold",
+              "seed": null,
+              "team": "north-east-elite-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            17
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "AGH Elite 1",
+              "seed": null,
+              "team": "agh-elite-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "Summit Kersarge",
+              "seed": null,
+              "team": "summit-kersarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH Elite 1",
+              "seed": null,
+              "team": "agh-elite-1"
+            },
+            {
+              "label": "North East Elite Gold",
+              "seed": null,
+              "team": "north-east-elite-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Select",
+              "seed": null,
+              "team": "fhcc-u19-select"
+            },
+            {
+              "label": "U19 Premier White",
+              "seed": null,
+              "team": "u19-premier-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": 4,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "FHCC U19 Select",
+              "seed": 4,
+              "team": "fhcc-u19-select"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH Elite 1",
+              "seed": 1,
+              "team": "agh-elite-1"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": 1,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit Kersarge",
+              "seed": 3,
+              "team": "summit-kersarge"
+            },
+            {
+              "label": "U19 Premier White",
+              "seed": 2,
+              "team": "u19-premier-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": 3,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "North East Elite Gold",
+              "seed": 2,
+              "team": "north-east-elite-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            },
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH Elite 2",
+              "seed": null,
+              "team": "agh-elite-2"
+            },
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 White Souderton Strikers",
+              "seed": null,
+              "team": "u19-white-souderton-strikers"
+            },
+            {
+              "label": "HTC U19",
+              "seed": null,
+              "team": "htc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            },
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            },
+            {
+              "label": "U19 White Souderton Strikers",
+              "seed": null,
+              "team": "u19-white-souderton-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "HTC U19",
+              "seed": null,
+              "team": "htc-u19"
+            },
+            {
+              "label": "AGH Elite 2",
+              "seed": null,
+              "team": "agh-elite-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-gold"
+            },
+            {
+              "label": "New York H.C. 2",
+              "seed": null,
+              "team": "new-york-h-c-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            },
+            {
+              "label": "FHCC U19 Premier",
+              "seed": null,
+              "team": "fhcc-u19-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers Blue",
+              "seed": null,
+              "team": "strikers-blue"
+            },
+            {
+              "label": "HTC U19",
+              "seed": null,
+              "team": "htc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U19 White Souderton Strikers",
+              "seed": null,
+              "team": "u19-white-souderton-strikers"
+            },
+            {
+              "label": "AGH Elite 2",
+              "seed": null,
+              "team": "agh-elite-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Gold",
+              "seed": 1,
+              "team": "seacoast-field-hockey-u19-gold"
+            },
+            {
+              "label": "AGH Elite 2",
+              "seed": 1,
+              "team": "agh-elite-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New York H.C. 2",
+              "seed": 4,
+              "team": "new-york-h-c-2"
+            },
+            {
+              "label": "Strikers Blue",
+              "seed": 4,
+              "team": "strikers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHCC U19 Premier",
+              "seed": 3,
+              "team": "fhcc-u19-premier"
+            },
+            {
+              "label": "U19 White Souderton Strikers",
+              "seed": 2,
+              "team": "u19-white-souderton-strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC U19",
+              "seed": 3,
+              "team": "htc-u19"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": 2,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            },
+            {
+              "label": "U19 Premier Blue",
+              "seed": null,
+              "team": "u19-premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite Black",
+              "seed": null,
+              "team": "north-east-elite-black"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AGH Elite 3",
+              "seed": null,
+              "team": "agh-elite-3"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier Blue",
+              "seed": null,
+              "team": "u19-premier-blue"
+            },
+            {
+              "label": "North East Elite Black",
+              "seed": null,
+              "team": "north-east-elite-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "AGH Elite 3",
+              "seed": null,
+              "team": "agh-elite-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-black"
+            },
+            {
+              "label": "North East Elite Black",
+              "seed": null,
+              "team": "north-east-elite-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "U19 Premier Blue",
+              "seed": null,
+              "team": "u19-premier-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers White",
+              "seed": null,
+              "team": "strikers-white"
+            },
+            {
+              "label": "AGH Elite 3",
+              "seed": null,
+              "team": "agh-elite-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": 4,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Strikers White",
+              "seed": 4,
+              "team": "strikers-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "North East Elite Black",
+              "seed": 1,
+              "team": "north-east-elite-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": 1,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "U19 Premier Blue",
+              "seed": 3,
+              "team": "u19-premier-blue"
+            },
+            {
+              "label": "AGH Elite 3",
+              "seed": 2,
+              "team": "agh-elite-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": 3,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 Black",
+              "seed": 2,
+              "team": "seacoast-field-hockey-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 25,
+              "gf": 27,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-elite-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "north-east-elite-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "summit-kersarge",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -26,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hudson-valley-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "seacoast-field-hockey-u19-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "hudson-valley-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fhcc-u19-premier",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "new-york-h-c-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "north-east-elite-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "seacoast-field-hockey-u19-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-premier-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "green-mountain-girls",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "true-grit",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-elite-3",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "summit-washington",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 24,
+              "gf": 24,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-elite-2",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-white-souderton-strikers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "htc-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "striker-stars-2",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-premier-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards-purple",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -19,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhcc-u19-select",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-elite-1",
+          "name": "AGH Elite 1"
+        },
+        {
+          "club": null,
+          "key": "agh-elite-2",
+          "name": "AGH Elite 2"
+        },
+        {
+          "club": null,
+          "key": "agh-elite-3",
+          "name": "AGH Elite 3"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u19-premier",
+          "name": "FHCC U19 Premier"
+        },
+        {
+          "club": null,
+          "key": "fhcc-u19-select",
+          "name": "FHCC U19 Select"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "htc-u19",
+          "name": "HTC U19"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-green",
+          "name": "Hudson Valley Green"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-white",
+          "name": "Hudson Valley White"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c-2",
+          "name": "New York H.C. 2"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-black",
+          "name": "North East Elite Black"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-gold",
+          "name": "North East Elite Gold"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-black",
+          "name": "Seacoast Field Hockey U19 Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-gold",
+          "name": "Seacoast Field Hockey U19 Gold"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-2",
+          "name": "Striker Stars 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-blue",
+          "name": "Strikers Blue"
+        },
+        {
+          "club": null,
+          "key": "strikers-white",
+          "name": "Strikers White"
+        },
+        {
+          "club": null,
+          "key": "summit-kersarge",
+          "name": "Summit Kersarge"
+        },
+        {
+          "club": null,
+          "key": "summit-washington",
+          "name": "Summit Washington"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "u19-premier-blue",
+          "name": "U19 Premier Blue"
+        },
+        {
+          "club": null,
+          "key": "u19-premier-white",
+          "name": "U19 Premier White"
+        },
+        {
+          "club": null,
+          "key": "u19-white-souderton-strikers",
+          "name": "U19 White Souderton Strikers"
+        },
+        {
+          "club": null,
+          "key": "wizards-purple",
+          "name": "Wizards Purple"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-05",
+  "id": "nitq-hampton-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Hampton, N.H.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202412201733100053fade101286d47",
+  "series": "nitq-hampton",
+  "sources": [
+    {
+      "quote": "2025 Rim Sports Complex NITQ Jan 4 - 5, 2025 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202412201733100053fade101286d47",
+      "what": "TourneyMachine’s results for the 2025 Rim Sports Complex NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … The Rim Sports Complex | January 4 | … U-19 Girls NIT Qualified Teams: … The Rim Sports Complex | January 5 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-04",
+  "venue": "The Rim Sports Complex"
+}

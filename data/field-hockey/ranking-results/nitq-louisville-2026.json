@@ -1,0 +1,1979 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK SPIRIT",
+              "seed": null,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "DMV Prime U16",
+              "seed": null,
+              "team": "dmv-prime-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Stealth Fire",
+              "seed": null,
+              "team": "stealth-fire"
+            },
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U16 2",
+              "seed": null,
+              "team": "dmv-prime-u16-2"
+            },
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK SPIRIT",
+              "seed": null,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "Stealth Fire",
+              "seed": null,
+              "team": "stealth-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "DMV Prime U16",
+              "seed": null,
+              "team": "dmv-prime-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            },
+            {
+              "label": "DMV Prime U16 2",
+              "seed": null,
+              "team": "dmv-prime-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "IFHCK SPIRIT",
+              "seed": null,
+              "team": "ifhck-spirit"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U16",
+              "seed": null,
+              "team": "dmv-prime-u16"
+            },
+            {
+              "label": "Stealth Fire",
+              "seed": null,
+              "team": "stealth-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            },
+            {
+              "label": "DMV Prime U16 2",
+              "seed": null,
+              "team": "dmv-prime-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": null,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK SPIRIT",
+              "seed": 1,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "Maryland Legacy Aqua",
+              "seed": 1,
+              "team": "maryland-legacy-aqua"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": 2,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "IFHCK Phoenix",
+              "seed": 2,
+              "team": "ifhck-phoenix"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stealth Fire",
+              "seed": 3,
+              "team": "stealth-fire"
+            },
+            {
+              "label": "FHL White",
+              "seed": 4,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U16 2",
+              "seed": 3,
+              "team": "dmv-prime-u16-2"
+            },
+            {
+              "label": "DMV Prime U16",
+              "seed": 4,
+              "team": "dmv-prime-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK STORM",
+              "seed": null,
+              "team": "ifhck-storm"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Bluegrass Premier",
+              "seed": null,
+              "team": "u16-bluegrass-premier"
+            },
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            },
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": null,
+              "team": "maryland-legacy-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK STORM",
+              "seed": null,
+              "team": "ifhck-storm"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": null,
+              "team": "maryland-legacy-gold"
+            },
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U16 Bluegrass Premier",
+              "seed": null,
+              "team": "u16-bluegrass-premier"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": null,
+              "team": "maryland-legacy-steel"
+            },
+            {
+              "label": "DMV Prime",
+              "seed": null,
+              "team": "dmv-prime"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "IFHCK STORM",
+              "seed": null,
+              "team": "ifhck-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": null,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": null,
+              "team": "maryland-legacy-gold"
+            },
+            {
+              "label": "U16 Bluegrass Premier",
+              "seed": null,
+              "team": "u16-bluegrass-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK STORM",
+              "seed": 2,
+              "team": "ifhck-storm"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": 2,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": 1,
+              "team": "fhl-red"
+            },
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": 1,
+              "team": "maryland-legacy-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime",
+              "seed": 3,
+              "team": "dmv-prime"
+            },
+            {
+              "label": "U16 Bluegrass Premier",
+              "seed": 4,
+              "team": "u16-bluegrass-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Stealth Pink",
+              "seed": 3,
+              "team": "stealth-pink"
+            },
+            {
+              "label": "Maryland Legacy Steel",
+              "seed": 4,
+              "team": "maryland-legacy-steel"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "fhl-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-storm",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "dmv-prime",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "maryland-legacy-steel",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "ifhck-spirit",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "stealth-fire",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "dmv-prime-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "maryland-legacy-aqua",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-phoenix",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "dmv-prime-u16-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "maryland-legacy-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-pegasus",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "stealth-pink",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "u16-bluegrass-premier",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "dmv-prime",
+          "name": "DMV Prime"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime-u16",
+          "name": "DMV Prime U16"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime-u16-2",
+          "name": "DMV Prime U16 2"
+        },
+        {
+          "club": null,
+          "key": "fhl-blue",
+          "name": "FHL Blue"
+        },
+        {
+          "club": null,
+          "key": "fhl-red",
+          "name": "FHL Red"
+        },
+        {
+          "club": null,
+          "key": "fhl-white",
+          "name": "FHL White"
+        },
+        {
+          "club": null,
+          "key": "ifhck-pegasus",
+          "name": "IFHCK Pegasus"
+        },
+        {
+          "club": null,
+          "key": "ifhck-phoenix",
+          "name": "IFHCK Phoenix"
+        },
+        {
+          "club": null,
+          "key": "ifhck-spirit",
+          "name": "IFHCK SPIRIT"
+        },
+        {
+          "club": null,
+          "key": "ifhck-storm",
+          "name": "IFHCK STORM"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-aqua",
+          "name": "Maryland Legacy Aqua"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-gold",
+          "name": "Maryland Legacy Gold"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-steel",
+          "name": "Maryland Legacy Steel"
+        },
+        {
+          "club": null,
+          "key": "stealth-fire",
+          "name": "Stealth Fire"
+        },
+        {
+          "club": null,
+          "key": "stealth-pink",
+          "name": "Stealth Pink"
+        },
+        {
+          "club": null,
+          "key": "u16-bluegrass-premier",
+          "name": "U16 Bluegrass Premier"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U19 2",
+              "seed": null,
+              "team": "dmv-prime-u19-2"
+            },
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": null,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": null,
+              "team": "maryland-legacy-gold"
+            },
+            {
+              "label": "FHL U19 Red",
+              "seed": null,
+              "team": "fhl-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 White",
+              "seed": null,
+              "team": "fhl-u19-white"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U19 1",
+              "seed": null,
+              "team": "dmv-prime-u19-1"
+            },
+            {
+              "label": "FHL U19 Blue",
+              "seed": null,
+              "team": "fhl-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Tide",
+              "seed": null,
+              "team": "ifhck-tide"
+            },
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": null,
+              "team": "maryland-legacy-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            },
+            {
+              "label": "DMV Prime U19 2",
+              "seed": null,
+              "team": "dmv-prime-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "DMV Prime U19 1",
+              "seed": null,
+              "team": "dmv-prime-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": null,
+              "team": "maryland-legacy-turquoise"
+            },
+            {
+              "label": "FHL U19 White",
+              "seed": null,
+              "team": "fhl-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Red",
+              "seed": null,
+              "team": "fhl-u19-red"
+            },
+            {
+              "label": "IFHCK Tide",
+              "seed": null,
+              "team": "ifhck-tide"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": null,
+              "team": "ifhck-warriors"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": null,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": null,
+              "team": "maryland-legacy-turquoise"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Blue",
+              "seed": null,
+              "team": "fhl-u19-blue"
+            },
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Tide",
+              "seed": 1,
+              "team": "ifhck-tide"
+            },
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": 1,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": 2,
+              "team": "maryland-legacy-gold"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": 2,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Red",
+              "seed": 3,
+              "team": "fhl-u19-red"
+            },
+            {
+              "label": "DMV Prime U19 2",
+              "seed": 3,
+              "team": "dmv-prime-u19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Blue",
+              "seed": 1,
+              "team": "fhl-u19-blue"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U19 1",
+              "seed": 2,
+              "team": "dmv-prime-u19-1"
+            },
+            {
+              "label": "FHL U19 White",
+              "seed": 2,
+              "team": "fhl-u19-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": 3,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": 3,
+              "team": "maryland-legacy-turquoise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Tide",
+              "seed": 1,
+              "team": "ifhck-tide"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Blue",
+              "seed": 1,
+              "team": "fhl-u19-blue"
+            },
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": 1,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy Gold",
+              "seed": 2,
+              "team": "maryland-legacy-gold"
+            },
+            {
+              "label": "FHL U19 White",
+              "seed": 2,
+              "team": "fhl-u19-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "DMV Prime U19 1",
+              "seed": 2,
+              "team": "dmv-prime-u19-1"
+            },
+            {
+              "label": "Maryland Legacy Platinum",
+              "seed": 2,
+              "team": "maryland-legacy-platinum"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL U19 Red",
+              "seed": 3,
+              "team": "fhl-u19-red"
+            },
+            {
+              "label": "Maryland Legacy Turquoise",
+              "seed": 3,
+              "team": "maryland-legacy-turquoise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Kentucky Expo Center - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": 3,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "DMV Prime U19 2",
+              "seed": 3,
+              "team": "dmv-prime-u19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-tide",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "maryland-legacy-gold",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "fhl-u19-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl-u19-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "dmv-prime-u19-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-premier",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "fhl-u19-white",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "maryland-legacy-turquoise",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-warriors",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 8,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "maryland-legacy-platinum",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "dmv-prime-u19-2",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-premier",
+          "name": "Bluegrass Premier"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime-u19-1",
+          "name": "DMV Prime U19 1"
+        },
+        {
+          "club": null,
+          "key": "dmv-prime-u19-2",
+          "name": "DMV Prime U19 2"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-blue",
+          "name": "FHL U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-red",
+          "name": "FHL U19 Red"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-white",
+          "name": "FHL U19 White"
+        },
+        {
+          "club": null,
+          "key": "ifhck-tide",
+          "name": "IFHCK Tide"
+        },
+        {
+          "club": null,
+          "key": "ifhck-warriors",
+          "name": "IFHCK WARRIORS"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-gold",
+          "name": "Maryland Legacy Gold"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-platinum",
+          "name": "Maryland Legacy Platinum"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy-turquoise",
+          "name": "Maryland Legacy Turquoise"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-18",
+  "id": "nitq-louisville-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Louisville, Ky.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Louisville, Ky.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260106223355459e2154bb670c747",
+  "series": "nitq-louisville",
+  "sources": [
+    {
+      "quote": "2026 Kentucky Expo Center NITQ Jan 17 - 18, 2026 Louisville, KY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260106223355459e2154bb670c747",
+      "what": "TourneyMachine’s results for the 2026 Kentucky Expo Center NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Kentucky Expo Center (KY) January 17-18, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-17",
+  "venue": "Kentucky Expo Center"
+}

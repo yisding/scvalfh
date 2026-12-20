@@ -1,0 +1,1183 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Bluegrass Bermuda",
+              "seed": null,
+              "team": "bluegrass-bermuda"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Bermuda",
+              "seed": null,
+              "team": "bluegrass-bermuda"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-09",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Bermuda",
+              "seed": 3,
+              "team": "bluegrass-bermuda"
+            },
+            {
+              "label": "FHL",
+              "seed": 3,
+              "team": "fhl"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": 1,
+              "team": "ifhck"
+            },
+            {
+              "label": "Stealth",
+              "seed": 2,
+              "team": "stealth"
+            }
+          ],
+          "stage": "bracket",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": 1,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": 2,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 6,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -16,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-bermuda",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fer-de-lance",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -4,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "stealth",
+              "w": 1
+            },
+            {
+              "ga": 6,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-bermuda",
+          "name": "Bluegrass Bermuda"
+        },
+        {
+          "club": null,
+          "key": "fer-de-lance",
+          "name": "Fer De Lance"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "stealth",
+          "name": "Stealth"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": null,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Stealth",
+              "seed": null,
+              "team": "stealth"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": 1,
+              "team": "fhl"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": 2,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - Greenhills HS",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Premier",
+              "seed": 3,
+              "team": "bluegrass-premier"
+            },
+            {
+              "label": "Stealth",
+              "seed": 3,
+              "team": "stealth"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": 1,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "IFHCK",
+              "seed": 2,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:50",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 0,
+              "gd": 5,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl",
+              "w": 2
+            },
+            {
+              "ga": 1,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "ifhck",
+              "w": 1
+            },
+            {
+              "ga": 9,
+              "gd": -9,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-premier",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "fer-de-lance",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 7,
+              "gf": 10,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -16,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "stealth",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-premier",
+          "name": "Bluegrass Premier"
+        },
+        {
+          "club": null,
+          "key": "fer-de-lance",
+          "name": "Fer De Lance"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "stealth",
+          "name": "Stealth"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            },
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            },
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Fer De Lance",
+              "seed": null,
+              "team": "fer-de-lance"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL",
+              "seed": null,
+              "team": "fhl"
+            },
+            {
+              "label": "Bluegrass Elite",
+              "seed": null,
+              "team": "bluegrass-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Ann Arbor - UM - Ocker Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Field Hockey",
+              "seed": null,
+              "team": "pinnacle-field-hockey"
+            },
+            {
+              "label": "IFHCK",
+              "seed": null,
+              "team": "ifhck"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        }
+      ],
+      "name": "U19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 13,
+              "gf": 16,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "pinnacle-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": 5,
+              "gd": 14,
+              "gf": 19,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "ifhck",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "fhl",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": 1,
+              "gf": 8,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "fer-de-lance",
+              "w": 1
+            },
+            {
+              "ga": 36,
+              "gd": -36,
+              "gf": 0,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "bluegrass-elite",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bluegrass-elite",
+          "name": "Bluegrass Elite"
+        },
+        {
+          "club": null,
+          "key": "fer-de-lance",
+          "name": "Fer De Lance"
+        },
+        {
+          "club": null,
+          "key": "fhl",
+          "name": "FHL"
+        },
+        {
+          "club": null,
+          "key": "ifhck",
+          "name": "IFHCK"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-field-hockey",
+          "name": "Pinnacle Field Hockey"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-11",
+  "id": "rcc-region-9-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 9",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ann Arbor, Mich.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250423190939320253be5e8bf4e40",
+  "series": "rcc-region-9",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 9 RCC May 9 - 11, 2025 Ann Arbor, MI",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250423190939320253be5e8bf4e40",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 9 RCC"
+    }
+  ],
+  "start": "2025-05-09",
+  "venue": null
+}

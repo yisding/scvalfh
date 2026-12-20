@@ -5354,6 +5354,97 @@ above), Texas Pride and Windy City.
 **Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each day of play: the 30-byte
 version check each time, the three pages (about 540 KB) only when it moved.
 
+### 1.16e REGIONAL CLUB CHAMPIONSHIPS, REGIONS 3–10 — TourneyMachine's pages, for a rating (`data/field-hockey/ranking-results/`)
+
+Read 2026-12-19 for DESIGN §50: kept as inputs to a national club rating, printed nowhere on the site.
+
+- **USA Field Hockey's 2026 RCC page** (`usafieldhockey.com/events/2026/april/04/rcc`): "Results by Region" links
+  Regions 3, 4, 5, 6, 7, 8N, 8S, 9, 10 and 11 (no Region 1 or 2); a table per region gives each division's dates,
+  venue and city; the NCC slot table gives each region two or three of the 24 places per age group ("Slots are assigned
+  based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club
+  Ranking and 2025 NCC regional finish").
+- **Each region's results page** (`…/rcc/r<region>`, `r8n`, `r8s`): per division a "Qualified" list, a "Final
+  Standings" list and a "Full Results" link to the TourneyMachine division, which names its tournament. 21 tournaments:
+  one per age group in Regions 3, 4, 5, 6 and 8N, U-14 with U-19 plus U-16 in Regions 7 and 8S, one each in 9 and 10.
+- **TourneyMachine**: the finished-event HTML pages, as §1.16c reads them (`pnpm fetch-past-results --set ranking`).
+  Every game has a score; a level pool game carries the shoot-out winner's mark, which the pool table does not count.
+- **Where the two disagree or differ**: USA Field Hockey names teams its own way ("Northeast Elite" and "NEE", "Rye"
+  for Rye FHA, "Next Level" for Next Level PA, "Lonestar"); the placements use TourneyMachine's names, matched by hand.
+  Region 3 U-19's venue is printed "Boston University & Tuft University, Boston, Mass." and TourneyMachine's place is
+  "Boston, MA • Medford, MA" (the file: Boston University and Tufts University, Boston and Medford); Region 7's city is
+  printed Baltimore, TourneyMachine's Owings Mills (Garrison Forest School's own town; the file uses Owings Mills);
+  Region 10's TourneyMachine place is "Maryland Heights, MO • St. Louis, MO". Two divisions list two teams first (Region
+  6 U-19, Region 8N U-14).
+
+### 1.16f USA FIELD HOCKEY'S CLUB RANKINGS, DECEMBER 2026 — for the club identity file (`data/field-hockey/club-rating/club-identity.json`)
+
+Read 2026-12-19 for DESIGN §52.1. Three PDFs, one per age group (`res.cloudinary.com/usopc-prod/…/Club%20Rankings/
+U14_Rankings_-_December_2026.pdf`, `U16_…`, `U19_…`): per club its rank, **name and state**, and the places it scored
+at each event of 2025 and 2026 ("R3 5th" at a regional, "U14F1 1" for Sunshine's U-14 flight 1, "U16O 1" for the
+Festival's pool O, "6th" at the NCC). The identity file takes each club's names and state from them (`usafh`), and the
+places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier FHC, which the U-14 PDF gives "R3 8th").
+
+- **Gotchas**: one club under several names across the three PDFs ("Cape Cod FHC", "Cape Cod Field Hockey Club") and
+  states ("H2O" Del. at U-14, Md. at U-16 and U-19; Metro HC Va. and D.C.; Rise Up FHC N.C. and S.C.); "Tidewater FHC
+  (Undertow )" with its space; the U-14 sheet labels both NCC columns "2025"; clubs from Canada and England are ranked
+  with a country for a state. The web table can differ from the PDF (WC Eagles U-14: 625 on the web, 675 in the PDF):
+  the PDFs are the source.
+
+### 1.16g NATIONAL INDOOR TOURNAMENT QUALIFIERS — results for the club rating (`data/field-hockey/ranking-results/nitq-*.json`)
+
+Read 2026-12-20 for DESIGN §53. USA Field Hockey's indoor qualifiers (U-16 and U-19 girls, December and January, a
+dozen-odd sites a season; the top 12 per age group across all sites go to the NIT) are kept as rating inputs only.
+
+- **2026-27: TourneyMachine**, one tournament per site ("2026 Ursinus College NITQ"), found by TourneyMachine's search
+  (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
+  `scripts/lib/nitq-editions.ts` with the dates USA Field Hockey's season page states
+  (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
+  --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
+  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
+- **2025-26: TourneyMachine and one site's sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`,
+  `…/hosts` for each site's dates, quoted per site) link no TourneyMachine event, but 13 of its 15 sites ran on
+  TourneyMachine all the same ("2025 Ursinus College NITQ", "2026 Kentucky Expo Center NITQ"; ids from the links on
+  `…/events/2026/February/13/nit/qualified-teams`). Meadowbrook (January 3-4, 2026) posted one PDF per age group,
+  "National Indoor Tournament Qualifier Game-By-Game Results" (`res.cloudinary.com/usopc-prod/…/2026%20NIT/
+  Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf`), read by `pnpm fetch-nitq-sheets` with `pdftotext -layout`
+  (Poppler, needed on the PATH). The Training Center's (Spring City, Pa., January 17-18, 2026) results are on neither.
+- **2024-25: both.** `…/events/2025/february/14/nit/qualified-teams` ("2025 NIT Qualified Teams") lists 14 sites, each
+  with its day per age group and a Results link: ten to TourneyMachine, four (York, Nittany Valley in State College,
+  Meadowbrook, The Training Center) to sheets under `…/2024%20NIT/2024%20NITQ/`, linked through Cloudinary share pages.
+- **Ids**: `nitq-<site>-<year>`, the year of the NIT the qualifier leads to (USA Field Hockey's own naming: 2024-25's
+  are the "2025 NIT Qualified Teams"), so a site hosting in January and again in December of one calendar year keeps
+  two ids: December 2026's Collegeville is `nitq-collegeville-2027`.
+- **Gotchas**: a sheet prints each game's score and court, not its stage, and its crossover rows often shorten a team
+  ("NL Blue", "S. MD Eliminators", "Vipers Pink" for "Viper Pink"); the site's entry names each such alias, and a name
+  printed once with no alias stops the capture. Meadowbrook's U-19 sheet has six 0–0 games, four in a row at the end of
+  its pools; kept as printed, though they may be scores never filled in. 2024-25's sheets differ: some print a crossover
+  after its pool place ("A4 - MID-JERSEY KNIGHTS WHITE", read without it), some only by places ("A4 v F4", not read:
+  the sheet never says who finished there), some leave rows unfilled (not read), and State College's U-16 has an
+  empty pool slot printed "0" whose games are 3-0 forfeits (not read). A few TourneyMachine crossovers were never
+  scored (Lock Haven 2025's "Pool A 4th Place" v "Pool F 4th Place"; Fitchburg's last games) and stay unscored.
+
+### 1.16h THE 2024-25 SEASON — TourneyMachine's pages, for the club rating (`data/field-hockey/ranking-results/`)
+
+Read 2026-12-20 for DESIGN §53.8, so that 2025-26 is rated with a prior. Listed in
+`scripts/lib/rating-history-editions.ts` and captured by `pnpm fetch-past-results --set ranking`, each with only
+TourneyMachine's page as its source: the rating reads games, not placements.
+
+- **Ids from USA Field Hockey's event pages**: the 2024 Festival (`…/events/2024/november/29/festival`,
+  h20241017200032839f8cc8601e7ae40, Naples, Nov. 29-Dec. 1), the 2025 Sunshine Showcase
+  (`…/2025/january/24/sunshine-showcase`, Orlando, Jan. 24-26), the 2025 NIT (`…/2025/February/14/nit`: U-14 Manheim
+  Feb. 14-17, U-19 Richmond Feb. 21-23, U-16 Manheim Feb. 28-Mar. 2), the 2025 NCC (`…/2025/June/24/ncc`, Virginia
+  Beach, June 24-July 2) and the 2025 RCC (`…/2025/april/26/rcc/results/r<region>`, 17 tournaments from Apr. 26 to
+  June 15).
+- **Not found**: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no page links a
+  TourneyMachine event, and a search of TourneyMachine's sequential short codes over the likely creation dates found
+  neither); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
+  U-16's tournament) brackets; Region 5's 2025 U-19, posted only as a PDF sheet
+  (`…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`, not read: the sheet reader is the qualifiers').
+- **Gotchas**: TourneyMachine's Tournament pages answer a Cloudflare challenge after a few dozen quick requests; the
+  capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
+  division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
+  tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
+
 ## 2. Verified constants for 2026-27
 
 ```ts

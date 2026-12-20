@@ -1,0 +1,767 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Relentless Field Hockey U16",
+              "seed": null,
+              "team": "relentless-field-hockey-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Hammers Blue",
+              "seed": null,
+              "team": "u16-hammers-blue"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless Field Hockey U16",
+              "seed": null,
+              "team": "relentless-field-hockey-u16"
+            },
+            {
+              "label": "TCOYO Chi",
+              "seed": null,
+              "team": "tcoyo-chi"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "U16 Hammers Blue",
+              "seed": null,
+              "team": "u16-hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Chi",
+              "seed": null,
+              "team": "tcoyo-chi"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-03",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": 8,
+              "team": "panthers-united"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": 9,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": 1,
+              "team": "focus-black"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Hammers Blue",
+              "seed": 4,
+              "team": "u16-hammers-blue"
+            },
+            {
+              "label": "High Voltage",
+              "seed": 5,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": 2,
+              "team": "metro-hc"
+            },
+            {
+              "label": "TCOYO Chi",
+              "seed": 7,
+              "team": "tcoyo-chi"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": 3,
+              "team": "saints"
+            },
+            {
+              "label": "Relentless Field Hockey U16",
+              "seed": 6,
+              "team": "relentless-field-hockey-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "U16 Hammers Blue",
+              "seed": null,
+              "team": "u16-hammers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Chi",
+              "seed": null,
+              "team": "tcoyo-chi"
+            },
+            {
+              "label": "Relentless Field Hockey U16",
+              "seed": null,
+              "team": "relentless-field-hockey-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "TCOYO Chi",
+              "seed": null,
+              "team": "tcoyo-chi"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Voltage",
+              "seed": null,
+              "team": "high-voltage"
+            },
+            {
+              "label": "Relentless Field Hockey U16",
+              "seed": null,
+              "team": "relentless-field-hockey-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-04",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Hammers Blue",
+              "seed": null,
+              "team": "u16-hammers-blue"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u16-hammers-blue",
+              "w": 1
+            },
+            {
+              "ga": 18,
+              "gd": -18,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nova-field-hockey-xtreme",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc",
+              "w": 2
+            },
+            {
+              "ga": 5,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "high-voltage",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "panthers-united",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "saints",
+              "w": 2
+            },
+            {
+              "ga": 4,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "relentless-field-hockey-u16",
+              "w": 1
+            },
+            {
+              "ga": 4,
+              "gd": -2,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "tcoyo-chi",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "high-voltage",
+          "name": "High Voltage"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "NoVa Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "panthers-united",
+          "name": "Panthers United"
+        },
+        {
+          "club": null,
+          "key": "relentless-field-hockey-u16",
+          "name": "Relentless Field Hockey U16"
+        },
+        {
+          "club": null,
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "tcoyo-chi",
+          "name": "TCOYO Chi"
+        },
+        {
+          "club": null,
+          "key": "u16-hammers-blue",
+          "name": "U16 Hammers Blue"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-04",
+  "id": "rcc-region-8n-u16-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 8N (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250418164056885dfb6cb54c1dc44",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 8N U16 RCC May 3 - 4, 2025 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250418164056885dfb6cb54c1dc44",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 8N U16 RCC"
+    }
+  ],
+  "start": "2025-05-03",
+  "venue": null
+}

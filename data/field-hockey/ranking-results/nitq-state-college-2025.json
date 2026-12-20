@@ -1,0 +1,2693 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "New Heights Pink",
+              "seed": null,
+              "team": "new-heights-pink"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            },
+            {
+              "label": "Next Level-PA Blue",
+              "seed": null,
+              "team": "next-level-pa-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            },
+            {
+              "label": "UPRISE White",
+              "seed": null,
+              "team": "uprise-white"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New Heights Pink",
+              "seed": null,
+              "team": "new-heights-pink"
+            },
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level-PA Blue",
+              "seed": null,
+              "team": "next-level-pa-blue"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE White",
+              "seed": null,
+              "team": "uprise-white"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "PowerHouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level-PA Blue",
+              "seed": null,
+              "team": "next-level-pa-blue"
+            },
+            {
+              "label": "New Heights Pink",
+              "seed": null,
+              "team": "new-heights-pink"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "UPRISE White",
+              "seed": null,
+              "team": "uprise-white"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level - PA Blue",
+              "seed": null,
+              "team": "next-level-pa-blue"
+            },
+            {
+              "label": "UPRISE White",
+              "seed": null,
+              "team": "uprise-white"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "New Heights Pink",
+              "seed": null,
+              "team": "new-heights-pink"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Powerhouse Red",
+              "seed": null,
+              "team": "powerhouse-red"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Souderton Strikers Black",
+              "seed": null,
+              "team": "u16-souderton-strikers-black"
+            },
+            {
+              "label": "New Heights Silver",
+              "seed": null,
+              "team": "new-heights-silver"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavender",
+              "seed": null,
+              "team": "cpfh-lavender"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            },
+            {
+              "label": "FHL Silver",
+              "seed": null,
+              "team": "fhl-silver"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "New Heights Silver",
+              "seed": null,
+              "team": "new-heights-silver"
+            },
+            {
+              "label": "Xcalibur 1",
+              "seed": null,
+              "team": "xcalibur-1"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "FHL Silver",
+              "seed": null,
+              "team": "fhl-silver"
+            },
+            {
+              "label": "CPFH Lavender",
+              "seed": null,
+              "team": "cpfh-lavender"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xcalibur 1",
+              "seed": null,
+              "team": "xcalibur-1"
+            },
+            {
+              "label": "U16 Souderton Strikers Black",
+              "seed": null,
+              "team": "u16-souderton-strikers-black"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavender",
+              "seed": null,
+              "team": "cpfh-lavender"
+            },
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "FHL Silver",
+              "seed": null,
+              "team": "fhl-silver"
+            },
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            },
+            {
+              "label": "Excalibur 1",
+              "seed": null,
+              "team": "xcalibur-1"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Storm",
+              "seed": null,
+              "team": "powerhouse-storm"
+            },
+            {
+              "label": "U16 Souderton Strikers Black",
+              "seed": null,
+              "team": "u16-souderton-strikers-black"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavender",
+              "seed": null,
+              "team": "cpfh-lavender"
+            },
+            {
+              "label": "New Heights Silver",
+              "seed": null,
+              "team": "new-heights-silver"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Amethyst",
+              "seed": null,
+              "team": "cpfh-amethyst"
+            },
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Storm",
+              "seed": null,
+              "team": "mayhem-storm"
+            },
+            {
+              "label": "Next Level-PA Maize",
+              "seed": null,
+              "team": "next-level-pa-maize"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "Coyotes",
+              "seed": null,
+              "team": "coyotes"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "Blue Stripe FHC U16",
+              "seed": null,
+              "team": "blue-stripe-fhc-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            },
+            {
+              "label": "Mayhem Storm",
+              "seed": null,
+              "team": "mayhem-storm"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level-PA Maize",
+              "seed": null,
+              "team": "next-level-pa-maize"
+            },
+            {
+              "label": "CPFH Amethyst",
+              "seed": null,
+              "team": "cpfh-amethyst"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            0,
+            15
+          ],
+          "sides": [
+            {
+              "label": "Coyotes",
+              "seed": null,
+              "team": "coyotes"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC U16",
+              "seed": null,
+              "team": "blue-stripe-fhc-u16"
+            },
+            {
+              "label": "Spirit Of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Amethyst",
+              "seed": null,
+              "team": "cpfh-amethyst"
+            },
+            {
+              "label": "Mayhem Storm",
+              "seed": null,
+              "team": "mayhem-storm"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level-PA Maize",
+              "seed": null,
+              "team": "next-level-pa-maize"
+            },
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe FHC U16",
+              "seed": null,
+              "team": "blue-stripe-fhc-u16"
+            },
+            {
+              "label": "Coyotes",
+              "seed": null,
+              "team": "coyotes"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Storm",
+              "seed": null,
+              "team": "mayhem-storm"
+            },
+            {
+              "label": "Coyotes",
+              "seed": null,
+              "team": "coyotes"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level - PA Maize",
+              "seed": null,
+              "team": "next-level-pa-maize"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Amethyst",
+              "seed": null,
+              "team": "cpfh-amethyst"
+            },
+            {
+              "label": "Blue Stripe FHC U16",
+              "seed": null,
+              "team": "blue-stripe-fhc-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "NEPA Force Sierra",
+              "seed": null,
+              "team": "nepa-force-sierra"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-pumas",
+          "name": "AlleyCats Pumas"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc",
+          "name": "Blue Lions FHC"
+        },
+        {
+          "club": null,
+          "key": "blue-stripe-fhc-u16",
+          "name": "Blue Stripe FHC U16"
+        },
+        {
+          "club": null,
+          "key": "coyotes",
+          "name": "Coyotes"
+        },
+        {
+          "club": null,
+          "key": "cpfh-amethyst",
+          "name": "CPFH Amethyst"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lavender",
+          "name": "CPFH Lavender"
+        },
+        {
+          "club": null,
+          "key": "cpfh-violet",
+          "name": "CPFH Violet"
+        },
+        {
+          "club": null,
+          "key": "fhl-silver",
+          "name": "FHL Silver"
+        },
+        {
+          "club": null,
+          "key": "mayhem-storm",
+          "name": "Mayhem Storm"
+        },
+        {
+          "club": null,
+          "key": "nepa-force-sierra",
+          "name": "NEPA Force Sierra"
+        },
+        {
+          "club": null,
+          "key": "new-heights-pink",
+          "name": "New Heights Pink"
+        },
+        {
+          "club": null,
+          "key": "new-heights-silver",
+          "name": "New Heights Silver"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-blue",
+          "name": "Next Level-PA Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-maize",
+          "name": "Next Level-PA Maize"
+        },
+        {
+          "club": null,
+          "key": "pa-power",
+          "name": "Pa Power"
+        },
+        {
+          "club": null,
+          "key": "pa-power-blue",
+          "name": "PA Power Blue"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-red",
+          "name": "PowerHouse Red"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-storm",
+          "name": "PowerHouse Storm"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-black",
+          "name": "Spirit Of USA Black"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-stars",
+          "name": "Spirit of USA Stars"
+        },
+        {
+          "club": null,
+          "key": "u16-souderton-strikers-black",
+          "name": "U16 Souderton Strikers Black"
+        },
+        {
+          "club": null,
+          "key": "uprise-white",
+          "name": "UPRISE White"
+        },
+        {
+          "club": null,
+          "key": "xcalibur-1",
+          "name": "Xcalibur 1"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Drive",
+              "seed": null,
+              "team": "mayhem-drive"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC White",
+              "seed": null,
+              "team": "blue-lions-fhc-white"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA West",
+              "seed": null,
+              "team": "spirit-of-usa-west"
+            },
+            {
+              "label": "FHL Crimson",
+              "seed": null,
+              "team": "fhl-crimson"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "Mayhem Drive",
+              "seed": null,
+              "team": "mayhem-drive"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "Spirit of USA West",
+              "seed": null,
+              "team": "spirit-of-usa-west"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL Crimson",
+              "seed": null,
+              "team": "fhl-crimson"
+            },
+            {
+              "label": "Blue Lions FHC White",
+              "seed": null,
+              "team": "blue-lions-fhc-white"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Mayhem Drive",
+              "seed": null,
+              "team": "mayhem-drive"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC White",
+              "seed": null,
+              "team": "blue-lions-fhc-white"
+            },
+            {
+              "label": "Spirit of USA West",
+              "seed": null,
+              "team": "spirit-of-usa-west"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL Crimson",
+              "seed": null,
+              "team": "fhl-crimson"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite H",
+              "seed": null,
+              "team": "elite-h"
+            },
+            {
+              "label": "FHL Crimson",
+              "seed": null,
+              "team": "fhl-crimson"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Spirit of USA West",
+              "seed": null,
+              "team": "spirit-of-usa-west"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Drive",
+              "seed": null,
+              "team": "mayhem-drive"
+            },
+            {
+              "label": "Blue Lions FHC White",
+              "seed": null,
+              "team": "blue-lions-fhc-white"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC Navy",
+              "seed": null,
+              "team": "blue-lions-fhc-navy"
+            },
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Xcalibur 2",
+              "seed": null,
+              "team": "xcalibur-2"
+            },
+            {
+              "label": "AlleyCats Lions",
+              "seed": null,
+              "team": "alleycats-lions"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            },
+            {
+              "label": "Coyotes Samoa 1",
+              "seed": null,
+              "team": "coyotes-samoa-1"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            },
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "Xcalibur 2",
+              "seed": null,
+              "team": "xcalibur-2"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Lions",
+              "seed": null,
+              "team": "alleycats-lions"
+            },
+            {
+              "label": "Blue Lions FHC Navy",
+              "seed": null,
+              "team": "blue-lions-fhc-navy"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Coyotes Samoa 1",
+              "seed": null,
+              "team": "coyotes-samoa-1"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            },
+            {
+              "label": "Spirit Of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC Navy",
+              "seed": null,
+              "team": "blue-lions-fhc-navy"
+            },
+            {
+              "label": "Xcalibur 2",
+              "seed": null,
+              "team": "xcalibur-2"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Lions",
+              "seed": null,
+              "team": "alleycats-lions"
+            },
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Spirit Of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            },
+            {
+              "label": "Coyotes Samoa 1",
+              "seed": null,
+              "team": "coyotes-samoa-1"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC Navy",
+              "seed": null,
+              "team": "blue-lions-fhc-navy"
+            },
+            {
+              "label": "Coyotes Samoa 1",
+              "seed": null,
+              "team": "coyotes-samoa-1"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Xcalibur 2",
+              "seed": null,
+              "team": "xcalibur-2"
+            },
+            {
+              "label": "CPFH Purple",
+              "seed": null,
+              "team": "cpfh-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Pride",
+              "seed": null,
+              "team": "high-styx-pride"
+            },
+            {
+              "label": "Spirit of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Power Blue",
+              "seed": null,
+              "team": "pa-power-blue"
+            },
+            {
+              "label": "AlleyCats Lions",
+              "seed": null,
+              "team": "alleycats-lions"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Crew",
+              "seed": null,
+              "team": "cpfh-crew"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            },
+            {
+              "label": "U19 Black Souderton Strikers",
+              "seed": null,
+              "team": "u19-black-souderton-strikers"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "NEPA Force Apex",
+              "seed": null,
+              "team": "nepa-force-apex"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "PA Revolution Amethyst",
+              "seed": null,
+              "team": "pa-revolution-amethyst"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            },
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "U19 Black Souderton Strikers",
+              "seed": null,
+              "team": "u19-black-souderton-strikers"
+            },
+            {
+              "label": "CPFH Crew",
+              "seed": null,
+              "team": "cpfh-crew"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force Apex",
+              "seed": null,
+              "team": "nepa-force-apex"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Amethyst",
+              "seed": null,
+              "team": "pa-revolution-amethyst"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Crew",
+              "seed": null,
+              "team": "cpfh-crew"
+            },
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "U19 Black Souderton Strikers",
+              "seed": null,
+              "team": "u19-black-souderton-strikers"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Amethyst",
+              "seed": null,
+              "team": "pa-revolution-amethyst"
+            },
+            {
+              "label": "NEPA Force Apex",
+              "seed": null,
+              "team": "nepa-force-apex"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "U19 Black Souderton Strikers",
+              "seed": null,
+              "team": "u19-black-souderton-strikers"
+            },
+            {
+              "label": "PA Revolution Amethyst",
+              "seed": null,
+              "team": "pa-revolution-amethyst"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Crew",
+              "seed": null,
+              "team": "cpfh-crew"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-05",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEPA Force Apex",
+              "seed": null,
+              "team": "nepa-force-apex"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "alleycats-lions",
+          "name": "AlleyCats Lions"
+        },
+        {
+          "club": null,
+          "key": "alleycats-pumas",
+          "name": "AlleyCats Pumas"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc-navy",
+          "name": "Blue Lions FHC Navy"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc-white",
+          "name": "Blue Lions FHC White"
+        },
+        {
+          "club": null,
+          "key": "coyotes-samoa-1",
+          "name": "Coyotes Samoa 1"
+        },
+        {
+          "club": null,
+          "key": "cpfh-crew",
+          "name": "CPFH Crew"
+        },
+        {
+          "club": null,
+          "key": "cpfh-purple",
+          "name": "CPFH Purple"
+        },
+        {
+          "club": null,
+          "key": "elite-h",
+          "name": "Elite H"
+        },
+        {
+          "club": null,
+          "key": "fhl-crimson",
+          "name": "FHL Crimson"
+        },
+        {
+          "club": null,
+          "key": "high-styx-pride",
+          "name": "High Styx Pride"
+        },
+        {
+          "club": null,
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
+        },
+        {
+          "club": null,
+          "key": "mayhem-drive",
+          "name": "Mayhem Drive"
+        },
+        {
+          "club": null,
+          "key": "nepa-force-apex",
+          "name": "NEPA Force Apex"
+        },
+        {
+          "club": null,
+          "key": "new-heights-black",
+          "name": "New Heights Black"
+        },
+        {
+          "club": null,
+          "key": "pa-power",
+          "name": "Pa Power"
+        },
+        {
+          "club": null,
+          "key": "pa-power-blue",
+          "name": "PA Power Blue"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-amethyst",
+          "name": "PA Revolution Amethyst"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-east",
+          "name": "Spirit Of USA East"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-south",
+          "name": "Spirit of USA South"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-west",
+          "name": "Spirit of USA West"
+        },
+        {
+          "club": null,
+          "key": "u19-black-souderton-strikers",
+          "name": "U19 Black Souderton Strikers"
+        },
+        {
+          "club": null,
+          "key": "xcalibur-2",
+          "name": "Xcalibur 2"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-05",
+  "id": "nitq-state-college-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, State College, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament, read from USA Field Hockey’s results sheets: the sheets print each game’s score, not its stage, and a crossover game sometimes a shorter name for a team, which is the team its pool games name. A crossover the sheet names only by pool places (“A4 v F4”), and a game against an empty pool slot (printed “0”, scored 3-0), is not kept."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "State College, Pa.",
+  "region": "national",
+  "resultsUrl": "https://res.cloudinary.com/usopc-prod/image/upload/v1736182902/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Nittany_Valley_Saturday_U16_NIQ_Results.pdf",
+  "series": "nitq-state-college",
+  "sources": [
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1736182902/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Nittany_Valley_Saturday_U16_NIQ_Results.pdf",
+      "what": "USA Field Hockey’s U-16 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1736262721/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Nittany_Valley_Sunday_U19_NIQ_Results.pdf",
+      "what": "USA Field Hockey’s U-19 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Nittany Valley Sports Centre | January 4 | … U-19 Girls NIT Qualified Teams: … Nittany Valley Sports Centre | January 5 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-04",
+  "venue": "Nittany Valley Sports Centre"
+}

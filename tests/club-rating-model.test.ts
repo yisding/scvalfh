@@ -1,0 +1,300 @@
+/**
+ * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
+ * rating is read, the margin cap, the program shared across age groups, indoor games, the predictor, the age-up prior
+ * and the resampling (scripts/lib/club-rating/model.ts, identity.ts).
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import type { RatingIdentity } from '../lib/club-rating/schema';
+import type { RatedGame } from '../scripts/lib/club-rating/games';
+import { makeResolver, matchText } from '../scripts/lib/club-rating/identity';
+import {
+  DEFAULT_PARAMS,
+  fitSeason,
+  predictStrength,
+  priorFrom,
+  quantile,
+  resampleRanks,
+  seededRandom,
+  sideOf,
+  solveNormal,
+  type Fit,
+  type SeasonPriors,
+} from '../scripts/lib/club-rating/model';
+import { previousSeason, rccDivisions, seasonOf } from '../scripts/lib/club-rating/events';
+
+const club = (slug: string, match: string[], extra: Partial<RatingIdentity['clubs'][number]> = {}) => ({
+  slug,
+  name: slug,
+  state: 'PA',
+  match,
+  usafh: [],
+  ...extra,
+});
+
+const identity: RatingIdentity = {
+  checkedOn: '2026-12-19',
+  sources: [{ url: 'https://example.com/', what: 'test' }],
+  clubs: [
+    club('alpha', ['alpha']),
+    club('bravo', ['bravo']),
+    club('charlie', ['charlie']),
+    club('delta', ['delta']),
+    club('rush', ['rush']),
+    club('vcrd', ['vcrd']),
+    club('rush-devils', ['rush devils'], { joint: { members: ['rush', 'vcrd'], together: true, note: 'joint' } }),
+    club('next-md', ['next level']),
+    club('next-pa', ['next level pa', 'next level-pa']),
+  ],
+  teams: [
+    { name: 'Next Level Blue (PA)', club: 'next-pa' },
+    { name: 'Mystery', club: null },
+  ],
+};
+const resolver = makeResolver(identity);
+
+function game(
+  event: string,
+  a: string,
+  b: string,
+  ga: number,
+  gb: number,
+  role: RatedGame['role'] = 'showcase',
+  age: RatedGame['age'] = 'u16',
+): RatedGame {
+  return { event, role, season: '2025-26', age, date: '2025-12-01', teams: [a, b], score: [ga, gb] };
+}
+
+const noPriors: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
+/** One age group's fit of made-up games. */
+const fitRatings = (games: RatedGame[], priors: SeasonPriors = noPriors, p = DEFAULT_PARAMS): Fit => fitSeason(games, resolver, priors, p).u16;
+
+describe('which club a team is', () => {
+  it('strips a leading age token, the asterisk and case before matching', () => {
+    expect(matchText('U 16 Saints Hockey Rocks')).toBe('saints hockey rocks');
+    expect(matchText('U14 Gateway Red Stars')).toBe('gateway red stars');
+    expect(matchText('Blue Star U14*')).toBe('blue star u14');
+  });
+
+  it('takes the longest prefix, at a word boundary', () => {
+    expect(resolver.resolve('Next Level-PA U14').club).toBe('next-pa');
+    expect(resolver.resolve('Next Level u16 Grey').club).toBe('next-md');
+    expect(resolver.resolve('Alphabet U16').club).toBeNull();
+  });
+
+  it('lets a teams entry overrule a prefix, including to no club', () => {
+    expect(resolver.resolve('Next Level Blue (PA)')).toEqual({ club: 'next-pa', via: 'team', matched: 'next-pa' });
+    expect(resolver.resolve('Mystery')).toEqual({ club: null, via: 'team', matched: null });
+  });
+
+  it('gives a member of a joint squad ranked together to the squad', () => {
+    expect(resolver.resolve('RUSH')).toEqual({ club: 'rush-devils', via: 'prefix', matched: 'rush' });
+    expect(resolver.resolve('VCRD').club).toBe('rush-devils');
+    expect(resolver.resolve('Rush Devils (Liberty)').club).toBe('rush-devils');
+  });
+});
+
+describe('sides', () => {
+  it('make one championship side of a club across its regional and national entries', () => {
+    const rcc = game('rcc-x', 'Rush Devils', 'Alpha', 1, 0, 'championship');
+    const ncc = game('ncc-x', 'Rush Devils (Liberty)', 'Bravo', 1, 0, 'championship');
+    expect(sideOf(rcc, 'Rush Devils', resolver).side).toBe(sideOf(ncc, 'Rush Devils (Liberty)', resolver).side);
+  });
+
+  it('keep every showcase team apart, and a team no club claims to itself', () => {
+    const g = game('ss', 'Alpha U16 1', 'Alpha U16 2', 0, 0);
+    expect(sideOf(g, 'Alpha U16 1', resolver).side).not.toBe(sideOf(g, 'Alpha U16 2', resolver).side);
+    expect(sideOf(g, 'Alpha U16 1', resolver).club).toBe('alpha');
+    expect(sideOf(game('ss', 'Mystery', 'Alpha', 0, 1), 'Mystery', resolver)).toMatchObject({ attached: false, club: 'team:ss:u16:mystery' });
+  });
+
+  it('keep a club’s age groups apart, and an indoor team apart like a showcase one', () => {
+    const u14 = game('rcc-x', 'Alpha', 'Bravo', 1, 0, 'championship', 'u14');
+    const u16 = game('rcc-x', 'Alpha', 'Bravo', 1, 0, 'championship', 'u16');
+    expect(sideOf(u14, 'Alpha', resolver).side).not.toBe(sideOf(u16, 'Alpha', resolver).side);
+    expect(sideOf(game('nit', 'Alpha Blue', 'Bravo', 1, 0, 'indoor'), 'Alpha Blue', resolver)).toMatchObject({
+      club: 'alpha',
+      event: 'nit',
+      side: 'alpha|u16|nit|alpha blue',
+    });
+  });
+});
+
+describe('the fit', () => {
+  const chain = [game('e', 'Alpha', 'Bravo', 2, 0), game('e', 'Bravo', 'Charlie', 2, 0), game('e', 'Charlie', 'Delta', 2, 0)];
+
+  it('orders a chain of wins', () => {
+    const fit = fitRatings(chain);
+    const order = [...fit.clubs.values()].sort((a, b) => b.rating - a.rating).map((c) => c.club);
+    expect(order).toEqual(['alpha', 'bravo', 'charlie', 'delta']);
+  });
+
+  it('caps a margin at five goals', () => {
+    const big = fitRatings([game('e', 'Alpha', 'Bravo', 12, 0)]);
+    const five = fitRatings([game('e', 'Alpha', 'Bravo', 5, 0)]);
+    expect(big.clubs.get('alpha')!.rating).toBeCloseTo(five.clubs.get('alpha')!.rating, 10);
+  });
+
+  it('reads a level score as a draw', () => {
+    const fit = fitRatings([game('e', 'Alpha', 'Bravo', 1, 1)]);
+    expect(fit.clubs.get('alpha')!.rating).toBeCloseTo(fit.clubs.get('bravo')!.rating, 10);
+  });
+
+  it('rates a club by its best side, and keeps the weaker side apart', () => {
+    const games = [game('ss', 'Alpha U16 1', 'Bravo', 0, 5), game('ss', 'Alpha U16 2', 'Bravo', 5, 0), game('ss', 'Charlie', 'Bravo', 0, 0)];
+    const alpha = fitRatings(games).clubs.get('alpha')!;
+    expect(alpha.sides.map((s) => s.teams[0])).toEqual(['Alpha U16 2', 'Alpha U16 1']);
+    expect(alpha.rating).toBe(alpha.sides[0]!.strength);
+    expect(alpha.sides[0]!.strength - alpha.sides[1]!.strength).toBeGreaterThan(2);
+  });
+
+  it('fields one side for a team an event prints in two letter cases, under both names', () => {
+    const games = [game('nit', 'Elite U16 Black', 'Bravo', 2, 0, 'indoor'), game('nit', 'ELITE U16 Black', 'Charlie', 1, 0, 'indoor')];
+    // No club claims 'Elite' here, so the team is a club of its own, keyed by its case-folded name.
+    const sides = fitRatings(games).clubs.get('team:nit:u16:elite u16 black')!.sides;
+    expect(sides).toHaveLength(1);
+    expect([...sides[0]!.teams].sort()).toEqual(['ELITE U16 Black', 'Elite U16 Black']);
+  });
+
+  it('counts a game between two of a club’s teams once among the club’s games', () => {
+    const games = [game('nit', 'Alpha A', 'Alpha B', 2, 1, 'indoor'), game('nit', 'Alpha A', 'Bravo', 1, 0, 'indoor')];
+    const alpha = fitRatings(games).clubs.get('alpha')!;
+    expect(alpha.games).toBe(2);
+    expect(alpha.sides.map((x) => x.games).sort()).toEqual([1, 2]);
+  });
+
+  it('pulls a club toward its prior', () => {
+    const even = [game('e', 'Alpha', 'Bravo', 0, 0)];
+    const fit = fitRatings(even, { ...noPriors, u16: new Map([['alpha', 2]]) });
+    expect(fit.clubs.get('alpha')!.rating).toBeGreaterThan(fit.clubs.get('bravo')!.rating);
+  });
+
+  it('carries a club’s strength across its age groups through its program, and not without it', () => {
+    // Alpha beats Bravo at U-14; at U-16 the two never meet, each only drawing Charlie's and Delta's teams.
+    const games = [
+      game('e', 'Alpha', 'Bravo', 4, 0, 'showcase', 'u14'),
+      game('e', 'Alpha', 'Charlie', 0, 0, 'showcase', 'u16'),
+      game('e', 'Bravo', 'Charlie', 0, 0, 'showcase', 'u16'),
+    ];
+    const withProgram = fitSeason(games, resolver).u16.clubs;
+    expect(withProgram.get('alpha')!.program).toBeGreaterThan(0);
+    expect(withProgram.get('alpha')!.rating).toBeGreaterThan(withProgram.get('bravo')!.rating + 0.2);
+    const without = fitSeason(games, resolver, noPriors, { ...DEFAULT_PARAMS, lambdaProgram: 1e12 }).u16.clubs;
+    expect(without.get('alpha')!.rating).toBeCloseTo(without.get('bravo')!.rating, 6);
+  });
+
+  it('weighs an indoor game by indoorWeight, so 0 leaves it out', () => {
+    const games = [game('nit', 'Alpha', 'Bravo', 3, 0, 'indoor')];
+    const out = fitRatings(games, noPriors, { ...DEFAULT_PARAMS, indoorWeight: 0 });
+    expect(out.clubs.get('alpha')!.rating).toBeCloseTo(0, 10);
+    const half = fitRatings(games, noPriors, { ...DEFAULT_PARAMS, indoorWeight: 0.5 });
+    const full = fitRatings(games, noPriors, { ...DEFAULT_PARAMS, indoorWeight: 1 });
+    expect(full.clubs.get('alpha')!.rating).toBeGreaterThan(half.clubs.get('alpha')!.rating);
+    expect(half.clubs.get('alpha')!.rating).toBeGreaterThan(0);
+  });
+
+  it('solves a positive-definite system by conjugate gradients', () => {
+    const a = [4, 2, 2, 3];
+    const apply = (x: Float64Array, out: Float64Array) => {
+      out[0] = a[0]! * x[0]! + a[1]! * x[1]!;
+      out[1] = a[2]! * x[0]! + a[3]! * x[1]!;
+    };
+    const x = solveNormal(apply, new Float64Array([4, 3]), new Float64Array([2, 1]));
+    expect(x[0]).toBeCloseTo(0.5, 10);
+    expect(x[1]).toBeCloseTo(0, 10);
+    expect([...solveNormal(apply, new Float64Array([4, 3]), new Float64Array([0, 0]))]).toEqual([0, 0]);
+  });
+});
+
+describe('the predictor', () => {
+  const games = [
+    game('ss', 'Alpha U16 1', 'Bravo', 4, 0),
+    game('ss', 'Alpha U16 2', 'Bravo', 0, 2),
+    game('rcc', 'Charlie', 'Bravo', 1, 0, 'championship'),
+  ];
+  const fit = fitSeason(games, resolver);
+  const priors: SeasonPriors = { ...noPriors, u16: new Map([['delta', 1.25]]) };
+  const at = (g: RatedGame, team: string) => predictStrength(fit, priors, g, team, resolver);
+
+  it('reads a championship side where it has played, else the club’s best side, at a championship', () => {
+    const alpha = fit.u16.clubs.get('alpha')!;
+    expect(at(game('ncc', 'Alpha', 'Charlie', 0, 0, 'championship'), 'Alpha')).toBe(alpha.rating);
+    expect(at(game('ncc', 'Alpha', 'Charlie', 0, 0, 'championship'), 'Charlie')).toBe(fit.u16.clubs.get('charlie')!.sides[0]!.strength);
+  });
+
+  it('reads the club’s effect at a showcase or indoor event, the prior for a club not yet seen, nothing for an unknown', () => {
+    const alpha = fit.u16.clubs.get('alpha')!;
+    expect(alpha.effect).toBeLessThan(alpha.rating);
+    expect(at(game('fest', 'Alpha U16 3', 'Delta', 0, 0), 'Alpha U16 3')).toBe(alpha.effect);
+    expect(at(game('nit', 'Alpha Blue', 'Delta', 0, 0, 'indoor'), 'Alpha Blue')).toBe(alpha.effect);
+    expect(at(game('fest', 'Alpha U16 3', 'Delta', 0, 0), 'Delta')).toBe(1.25);
+    expect(at(game('fest', 'Echo', 'Delta', 0, 0), 'Echo')).toBeUndefined();
+    expect(at(game('fest', 'Mystery', 'Delta', 0, 0), 'Mystery')).toBeUndefined();
+  });
+});
+
+describe('the age-up prior', () => {
+  const fitOf = (effects: Record<string, number>): Fit => ({
+    clubs: new Map(
+      Object.entries(effects).map(([c, effect]) => [
+        c,
+        { club: c, attached: true, program: 0, effect, rating: effect, games: 5, events: ['e'], sides: [] },
+      ]),
+    ),
+  });
+
+  it('builds U-16 from old U-16 and U-14, U-19 from old U-19 and U-16, U-14 from old U-14', () => {
+    const p = { ...DEFAULT_PARAMS, priorShrink: { u14: 0.5, u16: 0.5, u19: 0.5 } };
+    const prior = priorFrom({ u14: fitOf({ alpha: 2 }), u16: fitOf({ alpha: 4, bravo: 2 }), u19: fitOf({ bravo: 6 }) }, p);
+    expect(prior.u14.get('alpha')).toBe(1);
+    expect(prior.u16.get('alpha')).toBe(1.5);
+    expect(prior.u16.get('bravo')).toBe(1);
+    expect(prior.u19.get('alpha')).toBe(2);
+    expect(prior.u19.get('bravo')).toBe(2);
+  });
+});
+
+describe('resampling', () => {
+  const games = [
+    game('e', 'Alpha', 'Bravo', 3, 0),
+    game('e', 'Bravo', 'Charlie', 1, 0),
+    game('f', 'Charlie', 'Delta', 2, 1),
+    game('f', 'Alpha', 'Delta', 4, 0),
+  ];
+  const all = new Set(['alpha', 'bravo', 'charlie', 'delta']);
+  const rankable = { u14: new Set<string>(), u16: all, u19: new Set<string>() };
+
+  it('is the same for the same seed', () => {
+    const a = resampleRanks(games, resolver, noPriors, rankable, 20, 7);
+    const b = resampleRanks(games, resolver, noPriors, rankable, 20, 7);
+    expect([...a.u16]).toEqual([...b.u16]);
+    expect(a.u16.get('alpha')!.length).toBeGreaterThan(0);
+    expect(a.u14.size).toBe(0);
+  });
+
+  it('draws from a seeded generator and reads quantiles by nearest rank', () => {
+    const r1 = seededRandom(1);
+    const r2 = seededRandom(1);
+    expect([r1(), r1(), r1()]).toEqual([r2(), r2(), r2()]);
+    expect(quantile([5, 1, 3, 2, 4], 0.1)).toBe(1);
+    expect(quantile([5, 1, 3, 2, 4], 0.9)).toBe(5);
+    expect(quantile([5, 1, 3, 2, 4], 0.5)).toBe(3);
+  });
+});
+
+describe('seasons and the regional files', () => {
+  it('runs a season from August 1 to July 31', () => {
+    expect(seasonOf('2026-07-31')).toBe('2025-26');
+    expect(seasonOf('2026-08-01')).toBe('2026-27');
+    expect(seasonOf('2027-01-23')).toBe('2026-27');
+    expect(previousSeason('2026-27')).toBe('2025-26');
+    expect(previousSeason('2000-01')).toBe('1999-00');
+  });
+
+  it('reads a regional file’s age groups from its id', () => {
+    expect(rccDivisions('rcc-region-3-u14-2026')).toEqual({ 'U-14 Girls': 'u14' });
+    expect(rccDivisions('rcc-region-7-u14-u19-2026')).toEqual({ 'U-14 Girls': 'u14', 'U-19 Girls': 'u19' });
+    expect(Object.values(rccDivisions('rcc-region-9-2026'))).toEqual(['u14', 'u16', 'u19']);
+  });
+});

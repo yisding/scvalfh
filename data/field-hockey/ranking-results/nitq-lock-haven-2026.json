@@ -1,0 +1,2982 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Purple",
+              "seed": null,
+              "team": "uprise-u16-purple"
+            },
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Brave Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            },
+            {
+              "label": "Philly HC 5",
+              "seed": null,
+              "team": "philly-hc-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Havoc Neon U16",
+              "seed": null,
+              "team": "havoc-neon-u16"
+            },
+            {
+              "label": "Spirit of USA Silver",
+              "seed": null,
+              "team": "spirit-of-usa-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Purple",
+              "seed": null,
+              "team": "uprise-u16-purple"
+            },
+            {
+              "label": "Brave Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            },
+            {
+              "label": "Havoc Neon U16",
+              "seed": null,
+              "team": "havoc-neon-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Silver",
+              "seed": null,
+              "team": "spirit-of-usa-silver"
+            },
+            {
+              "label": "Philly HC 5",
+              "seed": null,
+              "team": "philly-hc-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            },
+            {
+              "label": "Brave Atlas",
+              "seed": null,
+              "team": "brave-atlas"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "UPRISE U16 Purple",
+              "seed": null,
+              "team": "uprise-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Silver",
+              "seed": null,
+              "team": "spirit-of-usa-silver"
+            },
+            {
+              "label": "FHL Gold",
+              "seed": null,
+              "team": "fhl-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 5",
+              "seed": null,
+              "team": "philly-hc-5"
+            },
+            {
+              "label": "Havoc Neon U16",
+              "seed": null,
+              "team": "havoc-neon-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave Atlas",
+              "seed": 4,
+              "team": "brave-atlas"
+            },
+            {
+              "label": "FHL Gold",
+              "seed": 4,
+              "team": "fhl-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": 1,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Spirit of USA Silver",
+              "seed": 1,
+              "team": "spirit-of-usa-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Purple",
+              "seed": 3,
+              "team": "uprise-u16-purple"
+            },
+            {
+              "label": "Havoc Neon U16",
+              "seed": 2,
+              "team": "havoc-neon-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 5",
+              "seed": 3,
+              "team": "philly-hc-5"
+            },
+            {
+              "label": "X-Calibur Freedom",
+              "seed": 2,
+              "team": "x-calibur-freedom"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SWS FH PURPLE",
+              "seed": null,
+              "team": "sws-fh-purple"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Marojoka Lavender",
+              "seed": null,
+              "team": "marojoka-lavender"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "Philly HC 3",
+              "seed": null,
+              "team": "philly-hc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "Marojoka Lavender",
+              "seed": null,
+              "team": "marojoka-lavender"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "SWS FH PURPLE",
+              "seed": null,
+              "team": "sws-fh-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Black",
+              "seed": null,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "Brave Rockies",
+              "seed": null,
+              "team": "brave-rockies"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Lavender",
+              "seed": null,
+              "team": "marojoka-lavender"
+            },
+            {
+              "label": "SWS FH PURPLE",
+              "seed": null,
+              "team": "sws-fh-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 3",
+              "seed": null,
+              "team": "philly-hc-3"
+            },
+            {
+              "label": "Brave Rockies",
+              "seed": null,
+              "team": "brave-rockies"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": 1,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "Brave Rockies",
+              "seed": 1,
+              "team": "brave-rockies"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Marojoka Lavender",
+              "seed": 3,
+              "team": "marojoka-lavender"
+            },
+            {
+              "label": "Philly HC 3",
+              "seed": 2,
+              "team": "philly-hc-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Black",
+              "seed": 3,
+              "team": "spirit-of-usa-black"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": 2,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "SWS FH",
+              "seed": null,
+              "team": "sws-fh"
+            },
+            {
+              "label": "X-Calibur Steel",
+              "seed": null,
+              "team": "x-calibur-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Gray",
+              "seed": null,
+              "team": "uprise-u16-gray"
+            },
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            },
+            {
+              "label": "SWS FH",
+              "seed": null,
+              "team": "sws-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            },
+            {
+              "label": "UPRISE U16 Gray",
+              "seed": null,
+              "team": "uprise-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Steel",
+              "seed": null,
+              "team": "x-calibur-steel"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": null,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            },
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            },
+            {
+              "label": "UPRISE U16 Gray",
+              "seed": null,
+              "team": "uprise-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Steel",
+              "seed": 1,
+              "team": "x-calibur-steel"
+            },
+            {
+              "label": "Spirit of USA Gold",
+              "seed": 1,
+              "team": "spirit-of-usa-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS FH",
+              "seed": 3,
+              "team": "sws-fh"
+            },
+            {
+              "label": "UPRISE U16 Gray",
+              "seed": 2,
+              "team": "uprise-u16-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-17",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": 3,
+              "team": "stateline-field-hockey"
+            },
+            {
+              "label": "PA United Gold",
+              "seed": 2,
+              "team": "pa-united-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "x-calibur-freedom",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "uprise-u16-purple",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "brave-atlas",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united-pink",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "blue-lions-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "marojoka-lavender",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 5,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "sws-fh-purple",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "x-calibur-steel",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-united-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "sws-fh",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "uprise-u16-gray",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "stateline-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "irondequoit-fury",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "brave-rockies",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "philly-hc-3",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-silver",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "havoc-neon-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "philly-hc-5",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-gold",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-lions-fhc",
+          "name": "Blue Lions FHC"
+        },
+        {
+          "club": null,
+          "key": "brave-atlas",
+          "name": "Brave Atlas"
+        },
+        {
+          "club": null,
+          "key": "brave-rockies",
+          "name": "Brave Rockies"
+        },
+        {
+          "club": null,
+          "key": "fhl-gold",
+          "name": "FHL Gold"
+        },
+        {
+          "club": null,
+          "key": "havoc-neon-u16",
+          "name": "Havoc Neon U16"
+        },
+        {
+          "club": null,
+          "key": "irondequoit-fury",
+          "name": "Irondequoit Fury"
+        },
+        {
+          "club": null,
+          "key": "marojoka-lavender",
+          "name": "Marojoka Lavender"
+        },
+        {
+          "club": null,
+          "key": "pa-united-gold",
+          "name": "PA United Gold"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-3",
+          "name": "Philly HC 3"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-5",
+          "name": "Philly HC 5"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-black",
+          "name": "Spirit of USA Black"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-gold",
+          "name": "Spirit of USA Gold"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-silver",
+          "name": "Spirit of USA Silver"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey",
+          "name": "Stateline Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "sws-fh",
+          "name": "SWS FH"
+        },
+        {
+          "club": null,
+          "key": "sws-fh-purple",
+          "name": "SWS FH PURPLE"
+        },
+        {
+          "club": null,
+          "key": "uprise-u16-gray",
+          "name": "UPRISE U16 Gray"
+        },
+        {
+          "club": null,
+          "key": "uprise-u16-purple",
+          "name": "UPRISE U16 Purple"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-freedom",
+          "name": "X-Calibur Freedom"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-steel",
+          "name": "X-Calibur Steel"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            },
+            {
+              "label": "PPA HEAT",
+              "seed": null,
+              "team": "ppa-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "WC Eagles U19 M",
+              "seed": null,
+              "team": "wc-eagles-u19-m"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Buffalo FHC",
+              "seed": null,
+              "team": "buffalo-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            },
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 M",
+              "seed": null,
+              "team": "wc-eagles-u19-m"
+            },
+            {
+              "label": "PPA HEAT",
+              "seed": null,
+              "team": "ppa-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 M",
+              "seed": null,
+              "team": "wc-eagles-u19-m"
+            },
+            {
+              "label": "Spirit of USA North",
+              "seed": null,
+              "team": "spirit-of-usa-north"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PPA HEAT",
+              "seed": null,
+              "team": "ppa-heat"
+            },
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": 1,
+              "team": "pa-united"
+            },
+            {
+              "label": "Spirit of USA North",
+              "seed": 1,
+              "team": "spirit-of-usa-north"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Buffalo FHC",
+              "seed": 3,
+              "team": "buffalo-fhc"
+            },
+            {
+              "label": "WC Eagles U19 M",
+              "seed": 2,
+              "team": "wc-eagles-u19-m"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": 3,
+              "team": "sws-u19"
+            },
+            {
+              "label": "Souderton Strikers Red",
+              "seed": 2,
+              "team": "souderton-strikers-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "Spirit of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U19 Purple",
+              "seed": null,
+              "team": "uprise-u19-purple"
+            },
+            {
+              "label": "Philly HC 2",
+              "seed": null,
+              "team": "philly-hc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "X-Calibur Dragons",
+              "seed": null,
+              "team": "x-calibur-dragons"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "Spirit of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "UPRISE U19 Purple",
+              "seed": null,
+              "team": "uprise-u19-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 2",
+              "seed": null,
+              "team": "philly-hc-2"
+            },
+            {
+              "label": "X-Calibur Dragons",
+              "seed": null,
+              "team": "x-calibur-dragons"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA East",
+              "seed": null,
+              "team": "spirit-of-usa-east"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "AlleyCats Pumas",
+              "seed": null,
+              "team": "alleycats-pumas"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Dragons",
+              "seed": null,
+              "team": "x-calibur-dragons"
+            },
+            {
+              "label": "UPRISE U19 Purple",
+              "seed": null,
+              "team": "uprise-u19-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 2",
+              "seed": null,
+              "team": "philly-hc-2"
+            },
+            {
+              "label": "PA United Pink",
+              "seed": null,
+              "team": "pa-united-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas",
+              "seed": 1,
+              "team": "alleycats-pumas"
+            },
+            {
+              "label": "X-Calibur Dragons",
+              "seed": 1,
+              "team": "x-calibur-dragons"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA East",
+              "seed": 4,
+              "team": "spirit-of-usa-east"
+            },
+            {
+              "label": "UPRISE U19 Purple",
+              "seed": 4,
+              "team": "uprise-u19-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": 3,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "Philly HC 2",
+              "seed": 2,
+              "team": "philly-hc-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Pink",
+              "seed": 3,
+              "team": "pa-united-pink"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": 2,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            },
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            },
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": null,
+              "team": "stampede-field-hockey-black"
+            },
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC 2",
+              "seed": null,
+              "team": "blue-lions-fhc-2"
+            },
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC 2",
+              "seed": null,
+              "team": "blue-lions-fhc-2"
+            },
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": null,
+              "team": "stampede-field-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": null,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "Spirit of USA South",
+              "seed": null,
+              "team": "spirit-of-usa-south"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            },
+            {
+              "label": "Stateline Field Hockey",
+              "seed": null,
+              "team": "stateline-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "Blue Lions FHC 2",
+              "seed": null,
+              "team": "blue-lions-fhc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            },
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": null,
+              "team": "stampede-field-hockey-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Irondequoit Fury",
+              "seed": 4,
+              "team": "irondequoit-fury"
+            },
+            {
+              "label": "Blue Lions FHC 2",
+              "seed": 4,
+              "team": "blue-lions-fhc-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United Navy",
+              "seed": 1,
+              "team": "pa-united-navy"
+            },
+            {
+              "label": "AlleyCats",
+              "seed": 1,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Stateline Field Hockey",
+              "seed": 3,
+              "team": "stateline-field-hockey"
+            },
+            {
+              "label": "Power Blue",
+              "seed": 2,
+              "team": "power-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-18",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": 3,
+              "team": "stampede-field-hockey-black"
+            },
+            {
+              "label": "Spirit of USA South",
+              "seed": 2,
+              "team": "spirit-of-usa-south"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-united",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "souderton-strikers-red",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "buffalo-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "alleycats-pumas",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "h2o-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "blue-lions-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-east",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united-navy",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "spirit-of-usa-south",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "stateline-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "irondequoit-fury",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "alleycats",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "power-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "stampede-field-hockey-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "blue-lions-fhc-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 10,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "x-calibur-dragons",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "philly-hc-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-united-pink",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "uprise-u19-purple",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-north",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "wc-eagles-u19-m",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "sws-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ppa-heat",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats",
+          "name": "AlleyCats"
+        },
+        {
+          "club": null,
+          "key": "alleycats-pumas",
+          "name": "AlleyCats Pumas"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc",
+          "name": "Blue Lions FHC"
+        },
+        {
+          "club": null,
+          "key": "blue-lions-fhc-2",
+          "name": "Blue Lions FHC 2"
+        },
+        {
+          "club": null,
+          "key": "buffalo-fhc",
+          "name": "Buffalo FHC"
+        },
+        {
+          "club": null,
+          "key": "h2o-blue",
+          "name": "H2O Blue"
+        },
+        {
+          "club": null,
+          "key": "irondequoit-fury",
+          "name": "Irondequoit Fury"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "pa-united-navy",
+          "name": "PA United Navy"
+        },
+        {
+          "club": null,
+          "key": "pa-united-pink",
+          "name": "PA United Pink"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-2",
+          "name": "Philly HC 2"
+        },
+        {
+          "club": null,
+          "key": "power-blue",
+          "name": "Power Blue"
+        },
+        {
+          "club": null,
+          "key": "ppa-heat",
+          "name": "PPA HEAT"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-red",
+          "name": "Souderton Strikers Red"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-east",
+          "name": "Spirit of USA East"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-north",
+          "name": "Spirit of USA North"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-south",
+          "name": "Spirit of USA South"
+        },
+        {
+          "club": null,
+          "key": "stampede-field-hockey-black",
+          "name": "Stampede Field Hockey Black"
+        },
+        {
+          "club": null,
+          "key": "stateline-field-hockey",
+          "name": "Stateline Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "sws-u19",
+          "name": "SWS U19"
+        },
+        {
+          "club": null,
+          "key": "uprise-u19-purple",
+          "name": "UPRISE U19 Purple"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-m",
+          "name": "WC Eagles U19 M"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-dragons",
+          "name": "X-Calibur Dragons"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-18",
+  "id": "nitq-lock-haven-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Lock Haven, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Lock Haven, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202601062031594542c04640df55449",
+  "series": "nitq-lock-haven",
+  "sources": [
+    {
+      "quote": "2026 Lock Haven NITQ Jan 17 - 18, 2026 Lock Haven, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202601062031594542c04640df55449",
+      "what": "TourneyMachine’s results for the 2026 Lock Haven NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Lock Haven University (PA) January 17-18, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-17",
+  "venue": "Lock Haven University"
+}

@@ -1,0 +1,2802 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ Starz U16 Black",
+              "seed": null,
+              "team": "nj-starz-u16-black"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Knights",
+              "seed": null,
+              "team": "x-calibur-knights"
+            },
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Empower Green",
+              "seed": null,
+              "team": "empower-green"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            },
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ Starz U16 Black",
+              "seed": null,
+              "team": "nj-starz-u16-black"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Empower Green",
+              "seed": null,
+              "team": "empower-green"
+            },
+            {
+              "label": "X-Calibur Knights",
+              "seed": null,
+              "team": "x-calibur-knights"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            },
+            {
+              "label": "NJ Starz U16 Black",
+              "seed": null,
+              "team": "nj-starz-u16-black"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            },
+            {
+              "label": "Empower Green",
+              "seed": null,
+              "team": "empower-green"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            },
+            {
+              "label": "X-Calibur Knights",
+              "seed": null,
+              "team": "x-calibur-knights"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Recon",
+              "seed": null,
+              "team": "recon"
+            },
+            {
+              "label": "X-Calibur Knights",
+              "seed": null,
+              "team": "x-calibur-knights"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NL Blue",
+              "seed": null,
+              "team": "next-level-u16-blue"
+            },
+            {
+              "label": "S. MD Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "Omega Blue",
+              "seed": null,
+              "team": "omega-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Empower Green",
+              "seed": null,
+              "team": "empower-green"
+            },
+            {
+              "label": "NJ Starz U16 Black",
+              "seed": null,
+              "team": "nj-starz-u16-black"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Steel",
+              "seed": null,
+              "team": "viper-steel"
+            },
+            {
+              "label": "Oranje U16",
+              "seed": null,
+              "team": "oranje-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            },
+            {
+              "label": "Wolves Green",
+              "seed": null,
+              "team": "wolves-green"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "Oranje U16",
+              "seed": null,
+              "team": "oranje-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Steel",
+              "seed": null,
+              "team": "viper-steel"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            },
+            {
+              "label": "Wolves Green",
+              "seed": null,
+              "team": "wolves-green"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            },
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "Viper Steel",
+              "seed": null,
+              "team": "viper-steel"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Oranje U16",
+              "seed": null,
+              "team": "oranje-u16"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            },
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wolves Green",
+              "seed": null,
+              "team": "wolves-green"
+            },
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NL U16 Gray",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "PPA Flame",
+              "seed": null,
+              "team": "ppa-flame"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Oranje U16",
+              "seed": null,
+              "team": "oranje-u16"
+            },
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wolves Green",
+              "seed": null,
+              "team": "wolves-green"
+            },
+            {
+              "label": "Vipers Steel",
+              "seed": null,
+              "team": "viper-steel"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic",
+              "seed": null,
+              "team": "ava-magic"
+            },
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA RISE",
+              "seed": null,
+              "team": "ppa-rise"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Blue",
+              "seed": null,
+              "team": "metro-hc-blue"
+            },
+            {
+              "label": "Viper Pink",
+              "seed": null,
+              "team": "viper-pink"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wolves Black",
+              "seed": null,
+              "team": "wolves-black"
+            },
+            {
+              "label": "Alpha White",
+              "seed": null,
+              "team": "alpha-white"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA RISE",
+              "seed": null,
+              "team": "ppa-rise"
+            },
+            {
+              "label": "AVA Magic",
+              "seed": null,
+              "team": "ava-magic"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Pink",
+              "seed": null,
+              "team": "viper-pink"
+            },
+            {
+              "label": "Alpha White",
+              "seed": null,
+              "team": "alpha-white"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wolves Black",
+              "seed": null,
+              "team": "wolves-black"
+            },
+            {
+              "label": "Metro HC Blue",
+              "seed": null,
+              "team": "metro-hc-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            },
+            {
+              "label": "PPA RISE",
+              "seed": null,
+              "team": "ppa-rise"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "AVA Magic",
+              "seed": null,
+              "team": "ava-magic"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Viper Pink",
+              "seed": null,
+              "team": "viper-pink"
+            },
+            {
+              "label": "Wolves Black",
+              "seed": null,
+              "team": "wolves-black"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha White",
+              "seed": null,
+              "team": "alpha-white"
+            },
+            {
+              "label": "Metro HC Blue",
+              "seed": null,
+              "team": "metro-hc-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic",
+              "seed": null,
+              "team": "ava-magic"
+            },
+            {
+              "label": "Metro HC Blue",
+              "seed": null,
+              "team": "metro-hc-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PPA Rise",
+              "seed": null,
+              "team": "ppa-rise"
+            },
+            {
+              "label": "Wolves Black",
+              "seed": null,
+              "team": "wolves-black"
+            }
+          ],
+          "stage": "other",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Vipers Pink",
+              "seed": null,
+              "team": "viper-pink"
+            }
+          ],
+          "stage": "other",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha White",
+              "seed": null,
+              "team": "alpha-white"
+            },
+            {
+              "label": "Souderton Strikers Red",
+              "seed": null,
+              "team": "souderton-strikers-red"
+            }
+          ],
+          "stage": "other",
+          "time": "20:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-lime",
+          "name": "Alpha Lime"
+        },
+        {
+          "club": null,
+          "key": "alpha-purple",
+          "name": "Alpha Purple"
+        },
+        {
+          "club": null,
+          "key": "alpha-white",
+          "name": "Alpha White"
+        },
+        {
+          "club": null,
+          "key": "ava-magic",
+          "name": "AVA Magic"
+        },
+        {
+          "club": null,
+          "key": "blue-star-u16",
+          "name": "Blue Star U16"
+        },
+        {
+          "club": null,
+          "key": "empower-green",
+          "name": "Empower Green"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-blue",
+          "name": "Metro HC Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-blue",
+          "name": "Next Level u16 Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-grey",
+          "name": "Next Level u16 Grey"
+        },
+        {
+          "club": null,
+          "key": "nj-starz-u16-black",
+          "name": "NJ Starz U16 Black"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "Nova Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "omega-blue",
+          "name": "Omega Blue"
+        },
+        {
+          "club": null,
+          "key": "oranje-u16",
+          "name": "Oranje U16"
+        },
+        {
+          "club": null,
+          "key": "ppa-flame",
+          "name": "PPA FLAME"
+        },
+        {
+          "club": null,
+          "key": "ppa-rise",
+          "name": "PPA RISE"
+        },
+        {
+          "club": null,
+          "key": "recon",
+          "name": "Recon"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-red",
+          "name": "Souderton Strikers Red"
+        },
+        {
+          "club": null,
+          "key": "southern-maryland-eliminators",
+          "name": "Southern Maryland Eliminators"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "viper-pink",
+          "name": "Viper Pink"
+        },
+        {
+          "club": null,
+          "key": "viper-steel",
+          "name": "Viper Steel"
+        },
+        {
+          "club": null,
+          "key": "wolves-black",
+          "name": "Wolves Black"
+        },
+        {
+          "club": null,
+          "key": "wolves-green",
+          "name": "Wolves Green"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-knights",
+          "name": "X-Calibur Knights"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19",
+              "seed": null,
+              "team": "blue-star-u19"
+            },
+            {
+              "label": "Mayhem Might",
+              "seed": null,
+              "team": "mayhem-might"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            },
+            {
+              "label": "Metro HC Platinum",
+              "seed": null,
+              "team": "metro-hc-platinum"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue U16",
+              "seed": null,
+              "team": "omega-blue-u16"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            },
+            {
+              "label": "Mayhem Might",
+              "seed": null,
+              "team": "mayhem-might"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19",
+              "seed": null,
+              "team": "blue-star-u19"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Platinum",
+              "seed": null,
+              "team": "metro-hc-platinum"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Omega Blue U16",
+              "seed": null,
+              "team": "omega-blue-u16"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            },
+            {
+              "label": "Blue Star U19",
+              "seed": null,
+              "team": "blue-star-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Might",
+              "seed": null,
+              "team": "mayhem-might"
+            },
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Platinum",
+              "seed": null,
+              "team": "metro-hc-platinum"
+            },
+            {
+              "label": "Omega Blue U16",
+              "seed": null,
+              "team": "omega-blue-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple",
+              "seed": null,
+              "team": "alpha-purple"
+            },
+            {
+              "label": "Omega Blue U16",
+              "seed": null,
+              "team": "omega-blue-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level Blue",
+              "seed": null,
+              "team": "next-level-u19-blue"
+            },
+            {
+              "label": "S. MD Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U19",
+              "seed": null,
+              "team": "blue-star-u19"
+            },
+            {
+              "label": "Metro HC Platinum",
+              "seed": null,
+              "team": "metro-hc-platinum"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Mayhem Might",
+              "seed": null,
+              "team": "mayhem-might"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "17",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Next Level u19 Grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJ Starz U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            },
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Black",
+              "seed": null,
+              "team": "alpha-black"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "20",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            },
+            {
+              "label": "Metro HC Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ Starz U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            },
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "23",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            },
+            {
+              "label": "Metro HC Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            },
+            {
+              "label": "Alpha Black",
+              "seed": null,
+              "team": "alpha-black"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "NJ Starz U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "26",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            },
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            },
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            },
+            {
+              "label": "Alpha Black",
+              "seed": null,
+              "team": "alpha-black"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Nova Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Mayhem Power",
+              "seed": null,
+              "team": "mayhem-power"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U16 Gold",
+              "seed": null,
+              "team": "uprise-u16-gold"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level Grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "Alpha Black",
+              "seed": null,
+              "team": "alpha-black"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Metro Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            },
+            {
+              "label": "NJ Starz U19 Black",
+              "seed": null,
+              "team": "nj-starz-u19-black"
+            }
+          ],
+          "stage": "other",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "33",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "Oranje U19",
+              "seed": null,
+              "team": "oranje-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "UPRISE U19 Gold",
+              "seed": null,
+              "team": "uprise-u19-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "36",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Justice",
+              "seed": null,
+              "team": "x-calibur-justice"
+            },
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Oranje U19",
+              "seed": null,
+              "team": "oranje-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "other",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "39",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U19 Gold",
+              "seed": null,
+              "team": "uprise-u19-gold"
+            },
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Justice",
+              "seed": null,
+              "team": "x-calibur-justice"
+            },
+            {
+              "label": "Krossfire U19",
+              "seed": null,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "42",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Oranje U19",
+              "seed": null,
+              "team": "oranje-u19"
+            },
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            }
+          ],
+          "stage": "other",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE U19 Gold",
+              "seed": null,
+              "team": "uprise-u19-gold"
+            },
+            {
+              "label": "X-Calibur Justice",
+              "seed": null,
+              "team": "x-calibur-justice"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            },
+            {
+              "label": "Krossfire U19",
+              "seed": null,
+              "team": "krossfire-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "19:30",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "45",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Oranje U19",
+              "seed": null,
+              "team": "oranje-u19"
+            },
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "20:00",
+          "winner": null
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "46",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha Lime",
+              "seed": null,
+              "team": "alpha-lime"
+            },
+            {
+              "label": "X-Calibur Justice",
+              "seed": null,
+              "team": "x-calibur-justice"
+            }
+          ],
+          "stage": "other",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 1",
+          "label": null,
+          "number": "47",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "UPRISE U19 Gold",
+              "seed": null,
+              "team": "uprise-u19-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Court 2",
+          "label": null,
+          "number": "48",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U19",
+              "seed": null,
+              "team": "krossfire-u19"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "other",
+          "time": "20:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-black",
+          "name": "Alpha Black"
+        },
+        {
+          "club": null,
+          "key": "alpha-lime",
+          "name": "Alpha Lime"
+        },
+        {
+          "club": null,
+          "key": "alpha-purple",
+          "name": "Alpha Purple"
+        },
+        {
+          "club": null,
+          "key": "blue-star-u19",
+          "name": "Blue Star U19"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u19",
+          "name": "Krossfire U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-might",
+          "name": "Mayhem Might"
+        },
+        {
+          "club": null,
+          "key": "mayhem-power",
+          "name": "Mayhem Power"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-black",
+          "name": "Metro HC Black"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-platinum",
+          "name": "Metro HC Platinum"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-blue",
+          "name": "Next Level u19 Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-grey",
+          "name": "Next Level u19 Grey"
+        },
+        {
+          "club": null,
+          "key": "nj-starz-u19-black",
+          "name": "NJ Starz U19 Black"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "Nova Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "omega-blue-u16",
+          "name": "Omega Blue U16"
+        },
+        {
+          "club": null,
+          "key": "oranje-u19",
+          "name": "Oranje U19"
+        },
+        {
+          "club": null,
+          "key": "ppa-fury",
+          "name": "PPA Fury"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        },
+        {
+          "club": null,
+          "key": "southern-maryland-eliminators",
+          "name": "Southern Maryland Eliminators"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "uprise-u16-gold",
+          "name": "UPRISE U16 Gold"
+        },
+        {
+          "club": null,
+          "key": "uprise-u19-gold",
+          "name": "UPRISE U19 Gold"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-u19",
+          "name": "Washington Wolves U19"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-justice",
+          "name": "X-Calibur Justice"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-04",
+  "id": "nitq-meadowbrook-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Ellicott City, Md.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament, read from USA Field Hockey’s results sheets: the sheets print each game’s score, not its stage, and a crossover game sometimes a shorter name for a team, which is the team its pool games name. A crossover the sheet names only by pool places (“A4 v F4”), and a game against an empty pool slot (printed “0”, scored 3-0), is not kept."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ellicott City, Md.",
+  "region": "national",
+  "resultsUrl": "https://res.cloudinary.com/usopc-prod/image/upload/v1768227753/NGB%20Field%20Hockey/Events/2026%20NIT/Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf",
+  "series": "nitq-meadowbrook",
+  "sources": [
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1768227753/NGB%20Field%20Hockey/Events/2026%20NIT/Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf",
+      "what": "USA Field Hockey’s U-16 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1768227603/NGB%20Field%20Hockey/Events/2026%20NIT/Qualifiers/2026_Meadowbrook_Sunday_U19_NITQ.pdf",
+      "what": "USA Field Hockey’s U-19 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Meadowbrook Athletic Center (MD) January 3-4, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-03",
+  "venue": "Meadowbrook Athletic Center"
+}

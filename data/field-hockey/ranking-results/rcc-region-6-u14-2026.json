@@ -1,0 +1,934 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:50",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-23",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            },
+            {
+              "label": "Princeton",
+              "seed": null,
+              "team": "princeton"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": null,
+              "team": "mid-jersey-knights"
+            },
+            {
+              "label": "New Heights",
+              "seed": null,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Princeton",
+              "seed": 5,
+              "team": "princeton"
+            },
+            {
+              "label": "Mid-Jersey Knights",
+              "seed": 5,
+              "team": "mid-jersey-knights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": 4,
+              "team": "centercourt"
+            },
+            {
+              "label": "New Heights",
+              "seed": 4,
+              "team": "new-heights"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": 1,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "NJ GRIT",
+              "seed": 2,
+              "team": "nj-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UPRISE",
+              "seed": 1,
+              "team": "uprise"
+            },
+            {
+              "label": "Blue Star",
+              "seed": 2,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": 3,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": 3,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:50",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA",
+              "seed": null,
+              "team": "spirit-of-usa"
+            },
+            {
+              "label": "UPRISE",
+              "seed": null,
+              "team": "uprise"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-24",
+          "field": "Monmouth University",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT",
+              "seed": null,
+              "team": "nj-grit"
+            },
+            {
+              "label": "Blue Star",
+              "seed": null,
+              "team": "blue-star"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Spirit of USA, UPRISE and NJ GRIT qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "spirit-of-usa"
+        },
+        {
+          "place": 2,
+          "team": "uprise"
+        },
+        {
+          "place": 3,
+          "team": "nj-grit"
+        },
+        {
+          "place": 4,
+          "team": "blue-star"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "spirit-of-usa",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "blue-star",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 2,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "centercourt",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "princeton",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 11,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "uprise",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "nj-grit",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "elite-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "new-heights",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "mid-jersey-knights",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-star",
+          "name": "Blue Star"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "elite-fhc",
+          "name": "ELITE FHC"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights",
+          "name": "Mid-Jersey Knights"
+        },
+        {
+          "club": null,
+          "key": "new-heights",
+          "name": "New Heights"
+        },
+        {
+          "club": null,
+          "key": "nj-grit",
+          "name": "NJ GRIT"
+        },
+        {
+          "club": null,
+          "key": "princeton",
+          "name": "Princeton"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa",
+          "name": "Spirit of USA"
+        },
+        {
+          "club": null,
+          "key": "uprise",
+          "name": "UPRISE"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-24",
+  "id": "rcc-region-6-u14-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 6 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "West Long Branch, N.J.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260424183638020cff6f0ad64c04a",
+  "series": "rcc-region-6",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 6 U14 RCC May 23 - 24, 2026 West Long Branch, NJ",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260424183638020cff6f0ad64c04a",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 6 U14 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Spirit of USA UPRISE NJ GRIT Final Standings Spirit of USA UPRISE NJ GRIT Blue Star",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r6",
+      "what": "USA Field Hockey’s Region 6 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 May 23-24 Monmouth University West Long Branch, N.J. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-23",
+  "venue": "Monmouth University"
+}

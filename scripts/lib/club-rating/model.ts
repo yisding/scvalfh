@@ -1,0 +1,427 @@
+/**
+ * The national club rating's model (DESIGN §52, revised in §53): ridge least squares on capped goal margins, one fit
+ * per season across its three age groups. Pure: games and a resolver in, ratings out.
+ *
+ * - **A game** says side A beat side B by `min(cap, |margin|)` goals (a level game is 0: a shoot-out is a draw). An
+ *   indoor game weighs `indoorWeight` (§53.2).
+ * - **A side** is what took the field: at a championship (RCC, NCC) a club's one entry per age group, shared across
+ *   the season's championships; at a showcase or an indoor event each team of each event on its own (§51.4: "WC Eagles
+ *   U19 1" at Shooting Star is not the side that won the NCC). A team no club claims is a club of its own, rated and
+ *   never ranked.
+ * - **Strength** of a side = the club's program + the club's age-group effect + the side's own deviation (§53.3). The
+ *   program, shared by a club's three age groups, is pulled toward 0 with weight `lambdaProgram`; the age-group effect
+ *   toward its prior (last season's, aged up: priorFrom) with `lambdaClub`, or toward 0, an average club, for a club last
+ *   season did not see; the side's deviation toward 0 with `lambdaSide`. A team no club claims has no program.
+ * - **A club's effect** at an age group is program + age-group effect: what predicts a showcase or indoor game, where the
+ *   club need not bring its best (§53.4). **A club's rating** is its best side's strength (USA Field Hockey counts a
+ *   club's best team), what predicts a championship game and what ranks clubs.
+ * - **Ranges** come from resampling each event's games with replacement and refitting (resampleRanks).
+ *
+ * The normal equations are solved by conjugate gradients (solveNormal): a season holds thousands of sides, too many for
+ * a dense solve two hundred times over.
+ */
+
+import { RATING_AGES, type RatingAge } from './events';
+import type { RatedGame } from './games';
+import type { Resolver } from './identity';
+
+export interface RatingParams {
+  /** Margins above this many goals count as this many. */
+  cap: number;
+  lambdaProgram: number;
+  lambdaClub: number;
+  lambdaSide: number;
+  /** An indoor game's weight against an outdoor one's 1. */
+  indoorWeight: number;
+  /** How far last season's club effect carries into this season's prior, per age group (§51.5, §53.5). */
+  priorShrink: Record<RatingAge, number>;
+  /** Games a club needs this season, in the age group, to be ranked. */
+  minGames: number;
+}
+
+/** Chosen on 2025-26 and 2026-27 by the forward-chain test (§53): each event predicted from the games before it. */
+export const DEFAULT_PARAMS: RatingParams = {
+  cap: 5,
+  lambdaProgram: 3,
+  lambdaClub: 3,
+  lambdaSide: 1,
+  indoorWeight: 1,
+  priorShrink: { u14: 1, u16: 1, u19: 1 },
+  minGames: 4,
+};
+
+export interface SideKey {
+  /** The club the side counts for: a club slug, or `team:<event>:<age>:<name>` for a team no club claims. */
+  club: string;
+  age: RatingAge;
+  /** Unique within the fit. */
+  side: string;
+  /** The side's event, or null for a championship side. */
+  event: string | null;
+  attached: boolean;
+}
+
+/**
+ * The side a team in a game is. A team's name keys it with its letter case folded: an event that prints one team two
+ * ways ("Elite U16 Black" in the pools, "ELITE U16 Black" in the tiers) fields one side, under both printed names.
+ */
+export function sideOf(game: RatedGame, team: string, resolver: Resolver): SideKey {
+  const club = resolver.resolve(team).club;
+  const { age } = game;
+  const name = team.trim().toLowerCase();
+  if (club === null) {
+    const key = `team:${game.event}:${age}:${name}`;
+    return { club: key, age, side: key, event: game.event, attached: false };
+  }
+  if (game.role === 'championship') return { club, age, side: `${club}|${age}|championship`, event: null, attached: true };
+  return { club, age, side: `${club}|${age}|${game.event}|${name}`, event: game.event, attached: true };
+}
+
+export interface SideResult {
+  side: string;
+  club: string;
+  event: string | null;
+  teams: string[];
+  strength: number;
+  games: number;
+}
+
+export interface ClubResult {
+  club: string;
+  attached: boolean;
+  /** The program shared by the club's age groups (0 for a team no club claims). */
+  program: number;
+  /** Program + age-group effect: the prior's subject next season, and the showcase predictor. */
+  effect: number;
+  /** Best side's strength. */
+  rating: number;
+  games: number;
+  events: string[];
+  sides: SideResult[];
+}
+
+/** One age group of a season's fit. */
+export interface Fit {
+  clubs: Map<string, ClubResult>;
+}
+
+export type SeasonFit = Record<RatingAge, Fit>;
+
+/** Club priors for one age group: club slug → prior club effect. */
+export type Priors = ReadonlyMap<string, number>;
+export type SeasonPriors = Readonly<Record<RatingAge, Priors>>;
+
+interface Row {
+  /** Parameter indexes with their coefficients (+1 side A, −1 side B), merged and nonzero. */
+  idx: Int32Array;
+  coef: Float64Array;
+  y: number;
+  /** The game's own weight (indoor or not). */
+  w: number;
+}
+
+interface Design {
+  programs: string[];
+  /** `${club}|${age}`. */
+  clubAges: Array<{ club: string; age: RatingAge }>;
+  sides: SideKey[];
+  rows: Row[];
+  teamsOf: Map<string, Set<string>>;
+  gamesOf: Map<string, number>;
+  /** `${club}|${age}` → the indexes of its games, each once (two of its teams meeting is one game of the club's). */
+  clubGames: Map<string, number[]>;
+  /** `${club}|${age}` → events. */
+  eventsOf: Map<string, Set<string>>;
+}
+
+const clubAgeKey = (club: string, age: RatingAge) => `${club}|${age}`;
+
+function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams): Design {
+  const programIndex = new Map<string, number>();
+  const clubAgeIndex = new Map<string, number>();
+  const sideIndex = new Map<string, number>();
+  const clubAges: Design['clubAges'] = [];
+  const sides: SideKey[] = [];
+  const teamsOf = new Map<string, Set<string>>();
+  const gamesOf = new Map<string, number>();
+  const eventsOf = new Map<string, Set<string>>();
+  const clubGames = new Map<string, number[]>();
+  const keyed: Array<{ ab: [SideKey, SideKey]; y: number; w: number }> = [];
+  games.forEach((g, gi) => {
+    const ab: [SideKey, SideKey] = [sideOf(g, g.teams[0], resolver), sideOf(g, g.teams[1], resolver)];
+    ab.forEach((s, k) => {
+      if (s.attached && !programIndex.has(s.club)) programIndex.set(s.club, programIndex.size);
+      const ca = clubAgeKey(s.club, s.age);
+      if (!clubAgeIndex.has(ca)) {
+        clubAgeIndex.set(ca, clubAgeIndex.size);
+        clubAges.push({ club: s.club, age: s.age });
+      }
+      if (!sideIndex.has(s.side)) {
+        sideIndex.set(s.side, sideIndex.size);
+        sides.push(s);
+        teamsOf.set(s.side, new Set());
+      }
+      teamsOf.get(s.side)!.add(g.teams[k]!.trim());
+      gamesOf.set(s.side, (gamesOf.get(s.side) ?? 0) + 1);
+      if (!eventsOf.has(ca)) eventsOf.set(ca, new Set());
+      eventsOf.get(ca)!.add(g.event);
+      if (!clubGames.has(ca)) clubGames.set(ca, []);
+      const list = clubGames.get(ca)!;
+      if (list.at(-1) !== gi) list.push(gi);
+    });
+    const margin = g.score[0] - g.score[1];
+    keyed.push({ ab, y: Math.max(-p.cap, Math.min(p.cap, margin)), w: g.role === 'indoor' ? p.indoorWeight : 1 });
+  });
+  const nP = programIndex.size;
+  const nC = clubAgeIndex.size;
+  const rows = keyed.map(({ ab, y, w }): Row => {
+    const v = new Map<number, number>();
+    ab.forEach((s, k) => {
+      const sign = k === 0 ? 1 : -1;
+      const add = (i: number) => v.set(i, (v.get(i) ?? 0) + sign);
+      if (s.attached) add(programIndex.get(s.club)!);
+      add(nP + clubAgeIndex.get(clubAgeKey(s.club, s.age))!);
+      add(nP + nC + sideIndex.get(s.side)!);
+    });
+    const kept = [...v].filter(([, c]) => c !== 0);
+    return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
+  });
+  return { programs: [...programIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
+}
+
+/**
+ * Solves A x = b for a symmetric positive-definite A given as a product (`apply(x, out)` writes A x into out) by
+ * conjugate gradients with the diagonal as preconditioner, from `start` (or 0). Stops when the residual is below
+ * `tol` times |b|; throws if it has not after `maxIterations`.
+ */
+export function solveNormal(
+  apply: (x: Float64Array, out: Float64Array) => void,
+  diagonal: Float64Array,
+  b: Float64Array,
+  start?: Float64Array,
+  tol = 1e-12,
+  maxIterations = 10 * b.length + 100,
+): Float64Array {
+  const n = b.length;
+  const x = start ? new Float64Array(start) : new Float64Array(n);
+  const bNorm = Math.sqrt(b.reduce((s, v) => s + v * v, 0));
+  if (bNorm === 0) return new Float64Array(n);
+  const r = new Float64Array(n);
+  const ap = new Float64Array(n);
+  apply(x, ap);
+  for (let i = 0; i < n; i++) r[i] = b[i]! - ap[i]!;
+  const z = new Float64Array(n);
+  for (let i = 0; i < n; i++) z[i] = r[i]! / diagonal[i]!;
+  const d = new Float64Array(z);
+  let rz = 0;
+  for (let i = 0; i < n; i++) rz += r[i]! * z[i]!;
+  for (let it = 0; it <= maxIterations; it++) {
+    let rr = 0;
+    for (let i = 0; i < n; i++) rr += r[i]! * r[i]!;
+    if (Math.sqrt(rr) <= tol * bNorm) return x;
+    apply(d, ap);
+    let dAd = 0;
+    for (let i = 0; i < n; i++) dAd += d[i]! * ap[i]!;
+    const alpha = rz / dAd;
+    for (let i = 0; i < n; i++) {
+      x[i] += alpha * d[i]!;
+      r[i] -= alpha * ap[i]!;
+      z[i] = r[i]! / diagonal[i]!;
+    }
+    let rzNext = 0;
+    for (let i = 0; i < n; i++) rzNext += r[i]! * z[i]!;
+    const beta = rzNext / rz;
+    rz = rzNext;
+    for (let i = 0; i < n; i++) d[i] = z[i]! + beta * d[i]!;
+  }
+  throw new Error('club rating: the normal equations did not converge');
+}
+
+const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
+
+function solve(d: Design, priors: SeasonPriors, p: RatingParams, weights?: ArrayLike<number>, start?: Float64Array): Float64Array {
+  const nP = d.programs.length;
+  const nC = d.clubAges.length;
+  const n = nP + nC + d.sides.length;
+  const penalty = new Float64Array(n);
+  const b = new Float64Array(n);
+  penalty.fill(p.lambdaProgram, 0, nP);
+  d.clubAges.forEach(({ club, age }, i) => {
+    penalty[nP + i] = p.lambdaClub;
+    b[nP + i] = p.lambdaClub * (priors[age].get(club) ?? 0);
+  });
+  penalty.fill(p.lambdaSide, nP + nC);
+  const diagonal = new Float64Array(penalty);
+  const rw = d.rows.map((row, r) => row.w * (weights ? weights[r]! : 1));
+  d.rows.forEach((row, r) => {
+    const w = rw[r]!;
+    if (w === 0) return;
+    for (let k = 0; k < row.idx.length; k++) {
+      b[row.idx[k]!] += w * row.coef[k]! * row.y;
+      diagonal[row.idx[k]!] += w * row.coef[k]! * row.coef[k]!;
+    }
+  });
+  const apply = (x: Float64Array, out: Float64Array) => {
+    for (let i = 0; i < n; i++) out[i] = penalty[i]! * x[i]!;
+    d.rows.forEach((row, r) => {
+      const w = rw[r]!;
+      if (w === 0) return;
+      let s = 0;
+      for (let k = 0; k < row.idx.length; k++) s += row.coef[k]! * x[row.idx[k]!]!;
+      s *= w;
+      for (let k = 0; k < row.idx.length; k++) out[row.idx[k]!] += s * row.coef[k]!;
+    });
+  };
+  return solveNormal(apply, diagonal, b, start);
+}
+
+function collect(d: Design, x: Float64Array, weights?: ArrayLike<number>): SeasonFit {
+  const nP = d.programs.length;
+  const nC = d.clubAges.length;
+  const programIdx = new Map(d.programs.map((c, i) => [c, i]));
+  const clubAgeIdx = new Map(d.clubAges.map(({ club, age }, i) => [clubAgeKey(club, age), i]));
+  const played = new Map<string, number>();
+  if (weights) {
+    d.rows.forEach((row, r) => {
+      if (!weights[r]) return;
+      for (const i of row.idx) {
+        if (i < nP + nC) continue;
+        const side = d.sides[i - nP - nC]!.side;
+        played.set(side, (played.get(side) ?? 0) + weights[r]!);
+      }
+    });
+  }
+  const out = Object.fromEntries(RATING_AGES.map((age) => [age, { clubs: new Map<string, ClubResult>() }])) as SeasonFit;
+  d.sides.forEach((s, k) => {
+    const games = weights ? (played.get(s.side) ?? 0) : d.gamesOf.get(s.side)!;
+    if (games === 0) return;
+    const ca = clubAgeKey(s.club, s.age);
+    const program = s.attached ? x[programIdx.get(s.club)!]! : 0;
+    const effect = program + x[nP + clubAgeIdx.get(ca)!]!;
+    const strength = effect + x[nP + nC + k]!;
+    const clubs = out[s.age].clubs;
+    let club = clubs.get(s.club);
+    if (!club) {
+      club = { club: s.club, attached: s.attached, program, effect, rating: -Infinity, games: 0, events: [...d.eventsOf.get(ca)!], sides: [] };
+      clubs.set(s.club, club);
+    }
+    club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games });
+    club.rating = Math.max(club.rating, strength);
+  });
+  for (const age of RATING_AGES) {
+    for (const c of out[age].clubs.values()) {
+      const idx = d.clubGames.get(clubAgeKey(c.club, age))!;
+      c.games = weights ? idx.reduce((n, i) => n + weights[i]!, 0) : idx.length;
+    }
+  }
+  for (const age of RATING_AGES) for (const c of out[age].clubs.values()) c.sides.sort((a, b) => b.strength - a.strength);
+  return out;
+}
+
+/** Fits one season's games, all age groups at once. Games of other seasons must already be filtered out. */
+export function fitSeason(
+  games: readonly RatedGame[],
+  resolver: Resolver,
+  priors: SeasonPriors = EMPTY_PRIORS,
+  p: RatingParams = DEFAULT_PARAMS,
+): SeasonFit {
+  const d = design(games, resolver, p);
+  return collect(d, solve(d, priors, p));
+}
+
+/**
+ * The strength the rating gives one team of a game before it is played (§53.4): its championship side's when the game
+ * is a championship's and the side has played; else, at a championship, the club's rating (its best side), and at a
+ * showcase or indoor event the club's effect; else the club's prior. Undefined for a team no club claims, or a club
+ * neither the fit nor the prior knows.
+ */
+export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: RatedGame, team: string, resolver: Resolver): number | undefined {
+  const side = sideOf(game, team, resolver);
+  if (!side.attached) return undefined;
+  const club = fit[game.age].clubs.get(side.club);
+  if (club) {
+    if (game.role === 'championship') return club.sides.find((s) => s.side === side.side)?.strength ?? club.rating;
+    return club.effect;
+  }
+  return priors[game.age].get(side.club);
+}
+
+/**
+ * The priors a new season starts from (§51.5): each age group is two birth cohorts and half of it moves up every
+ * August 1, so a club's new U-16 is half its old U-16 and half its old U-14, its U-19 half its old U-19 and half its old
+ * U-16, and its U-14 its old U-14 (U-12 is not rated), each times `priorShrink`. A club seen in only one of the two
+ * takes that one.
+ */
+export function priorFrom(previous: SeasonFit, p: RatingParams = DEFAULT_PARAMS): Record<RatingAge, Map<string, number>> {
+  const effect = (age: RatingAge) => new Map([...previous[age].clubs.values()].filter((c) => c.attached).map((c) => [c.club, c.effect]));
+  const blend = (age: RatingAge, sources: Array<Map<string, number>>) => {
+    const out = new Map<string, number>();
+    const clubs = new Set(sources.flatMap((s) => [...s.keys()]));
+    for (const c of clubs) {
+      const vals = sources.map((s) => s.get(c)).filter((v): v is number => v !== undefined);
+      out.set(c, (p.priorShrink[age] * vals.reduce((a, b) => a + b, 0)) / vals.length);
+    }
+    return out;
+  };
+  const [e14, e16, e19] = [effect('u14'), effect('u16'), effect('u19')];
+  return { u14: blend('u14', [e14]), u16: blend('u16', [e16, e14]), u19: blend('u19', [e19, e16]) };
+}
+
+/** A small seeded generator (mulberry32), so a rating file is the same every time it is built. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Per age group: club → its rank in each resampling it played in. */
+export type RankDraws = Record<RatingAge, Map<string, number[]>>;
+
+/**
+ * Resamples each event's games of each age group with replacement (`resamples` times), refits the season with the
+ * same priors and ranks each age group's `rankable` clubs by rating. A resampled game drawn k times weighs k.
+ */
+export function resampleRanks(
+  games: readonly RatedGame[],
+  resolver: Resolver,
+  priors: SeasonPriors,
+  rankable: Readonly<Record<RatingAge, ReadonlySet<string>>>,
+  resamples: number,
+  seed: number,
+  p: RatingParams = DEFAULT_PARAMS,
+): RankDraws {
+  const d = design(games, resolver, p);
+  const full = solve(d, priors, p);
+  const groups = new Map<string, number[]>();
+  games.forEach((g, i) => {
+    const key = `${g.event}|${g.age}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(i);
+  });
+  const random = seededRandom(seed);
+  const ranks = Object.fromEntries(RATING_AGES.map((age) => [age, new Map<string, number[]>()])) as RankDraws;
+  for (let r = 0; r < resamples; r++) {
+    const w = new Float64Array(games.length);
+    for (const idx of groups.values()) for (let k = 0; k < idx.length; k++) w[idx[Math.floor(random() * idx.length)]!] += 1;
+    const fit = collect(d, solve(d, priors, p, w, full), w);
+    for (const age of RATING_AGES) {
+      const order = [...fit[age].clubs.values()].filter((c) => rankable[age].has(c.club)).sort((a, b) => b.rating - a.rating);
+      order.forEach((c, i) => {
+        if (!ranks[age].has(c.club)) ranks[age].set(c.club, []);
+        ranks[age].get(c.club)!.push(i + 1);
+      });
+    }
+  }
+  return ranks;
+}
+
+/** The q-quantile (0..1) of a list, by the nearest-rank method. */
+export function quantile(values: readonly number[], q: number): number {
+  const s = [...values].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.max(0, Math.ceil(q * s.length) - 1))]!;
+}

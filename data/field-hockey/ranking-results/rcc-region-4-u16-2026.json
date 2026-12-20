@@ -1,0 +1,674 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            },
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            },
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC",
+              "seed": null,
+              "team": "fhcc"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-06",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc",
+              "seed": null,
+              "team": "hartford-havoc"
+            },
+            {
+              "label": "SYR U16",
+              "seed": null,
+              "team": "syr-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": 1,
+              "team": "agh"
+            },
+            {
+              "label": "HTC",
+              "seed": 2,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite",
+              "seed": 1,
+              "team": "ct-elite"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": 2,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC",
+              "seed": 4,
+              "team": "dynasty-fhc"
+            },
+            {
+              "label": "Hartford Havoc",
+              "seed": 4,
+              "team": "hartford-havoc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHCC",
+              "seed": 3,
+              "team": "fhcc"
+            },
+            {
+              "label": "SYR U16",
+              "seed": 3,
+              "team": "syr-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-06-07",
+          "field": "Sacred Heart Greenwich",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "CT Elite",
+              "seed": null,
+              "team": "ct-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "AGH and CT Elite qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "agh"
+        },
+        {
+          "place": 2,
+          "team": "ct-elite"
+        },
+        {
+          "place": 3,
+          "team": "rye-fha"
+        },
+        {
+          "place": 4,
+          "team": "htc"
+        },
+        {
+          "place": 5,
+          "team": "fhcc"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 32,
+              "gf": 32,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "rye-fha",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fhcc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -34,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "dynasty-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "ct-elite",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "htc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "syr-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hartford-havoc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "ct-elite",
+          "name": "CT Elite"
+        },
+        {
+          "club": null,
+          "key": "dynasty-fhc",
+          "name": "Dynasty FHC"
+        },
+        {
+          "club": null,
+          "key": "fhcc",
+          "name": "FHCC"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc",
+          "name": "Hartford Havoc"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "rye-fha",
+          "name": "Rye FHA"
+        },
+        {
+          "club": null,
+          "key": "syr-u16",
+          "name": "SYR U16"
+        }
+      ]
+    }
+  ],
+  "end": "2026-06-07",
+  "id": "rcc-region-4-u16-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 4 (U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Greenwich, Conn.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202605181321302099291abb022cf43",
+  "series": "rcc-region-4",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 4 U16 RCC Jun 6 - 7, 2026 Greenwich, CT",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202605181321302099291abb022cf43",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 4 U16 RCC"
+    },
+    {
+      "quote": "U-16 Qualified AGH CT Elite Final Standings AGH CT Elite Rye HTC FHCC",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r4",
+      "what": "USA Field Hockey’s Region 4 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-16 June 6-7 Sacred Heart Greenwich & Greenwich Academy Greenwich Conn. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-06-06",
+  "venue": "Sacred Heart Greenwich and Greenwich Academy"
+}

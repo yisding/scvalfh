@@ -1,0 +1,767 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saint",
+              "seed": null,
+              "team": "saint"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Relentless Field Hockey U19",
+              "seed": null,
+              "team": "relentless-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Relentless Field Hockey U19",
+              "seed": null,
+              "team": "relentless-field-hockey-u19"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saint",
+              "seed": null,
+              "team": "saint"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-26",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": 8,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": 9,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": 1,
+              "team": "focus-black"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": 4,
+              "team": "panthers-united"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": 5,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Saint",
+              "seed": 2,
+              "team": "saint"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": 7,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC",
+              "seed": 3,
+              "team": "metro-hc"
+            },
+            {
+              "label": "Relentless Field Hockey U19",
+              "seed": 6,
+              "team": "relentless-field-hockey-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saint",
+              "seed": null,
+              "team": "saint"
+            },
+            {
+              "label": "Relentless Field Hockey U19",
+              "seed": null,
+              "team": "relentless-field-hockey-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Panthers United",
+              "seed": null,
+              "team": "panthers-united"
+            },
+            {
+              "label": "Saint",
+              "seed": null,
+              "team": "saint"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Relentless Field Hockey U19",
+              "seed": null,
+              "team": "relentless-field-hockey-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Metro HC",
+              "seed": null,
+              "team": "metro-hc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-04-27",
+          "field": "USA Regional Field Hockey Training Center - Field 2",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Hammers Blue",
+              "seed": null,
+              "team": "u19-hammers-blue"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:40",
+          "winner": 0
+        }
+      ],
+      "name": "U19 RCC",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 15,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": 7,
+              "gd": -4,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-hammers-blue",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "nova-field-hockey-xtreme",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": 2,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "saint",
+              "w": 2
+            },
+            {
+              "ga": 3,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "panthers-united",
+              "w": 1
+            },
+            {
+              "ga": 21,
+              "gd": -21,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "typhoon-elite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "metro-hc",
+              "w": 1
+            },
+            {
+              "ga": 7,
+              "gd": -5,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "relentless-field-hockey-u19",
+              "w": 1
+            },
+            {
+              "ga": 3,
+              "gd": -2,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "tcoyo-yang",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-rcc",
+      "teams": [
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "metro-hc",
+          "name": "Metro HC"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "NoVa Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "panthers-united",
+          "name": "Panthers United"
+        },
+        {
+          "club": null,
+          "key": "relentless-field-hockey-u19",
+          "name": "Relentless Field Hockey U19"
+        },
+        {
+          "club": null,
+          "key": "saint",
+          "name": "Saint"
+        },
+        {
+          "club": null,
+          "key": "tcoyo-yang",
+          "name": "TCOYO Yang"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite",
+          "name": "Typhoon Elite"
+        },
+        {
+          "club": null,
+          "key": "u19-hammers-blue",
+          "name": "U19 Hammers Blue"
+        }
+      ]
+    }
+  ],
+  "end": "2025-04-27",
+  "id": "rcc-region-8n-u19-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 8N (U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202504151540279713c5cf2db09e34e",
+  "series": "rcc-region-8n",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 8N U19 RCC Apr 26 - 27, 2025 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202504151540279713c5cf2db09e34e",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 8N U19 RCC"
+    }
+  ],
+  "start": "2025-04-26",
+  "venue": null
+}

@@ -407,6 +407,34 @@ A hand-read edition (a Northern California tournament's organizer page, a league
 `lib/past-results/schema.ts` directly; DATA-SOURCES §1.16c lists the sources. `pnpm test` validates every file and its
 joins to the clubs and the club calendar.
 
+**Regional championships kept for a rating** (DESIGN §50). The 2026 Regional Club Championships of Regions 3 to 10 (21
+TourneyMachine tournaments, 522 games) are in `data/field-hockey/ranking-results/`, in the same file shape, as inputs
+to a national club rating; no page reads them. Their list is `scripts/lib/ranking-results-editions.ts`, and the same
+script captures them into that folder:
+
+```
+pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --edition <id> for one
+```
+
+`tests/ranking-results-file.test.ts` checks every file against the list and USA Field Hockey's pages (DATA-SOURCES
+§1.16e), and that no module of the site names the folder. The same folder holds the 2024-25 season (the 2024 Festival,
+the 2025 Sunshine Showcase, NIT, regionals and NCC: `scripts/lib/rating-history-editions.ts`, DATA-SOURCES §1.16h) and
+the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1.16g), captured the same way, the
+qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`.
+
+**A national club rating** (DESIGN §52, §53; where it stands, §53.8), built from those games, the archive's and the indoor qualifiers': `data/field-hockey/club-rating/club-identity.json`
+ties each TourneyMachine team to a club by hand, and
+
+```
+pnpm build-club-rating                    # the latest season: data/field-hockey/club-rating/<season>.json
+pnpm build-club-rating --season 2025-26   # another season
+pnpm build-club-rating --check            # the forward-chain test: each event predicted from the season's games before it
+```
+
+writes each age group's top 10 clubs with rank ranges. No page shows it. A new event is added to
+`scripts/lib/club-rating/events.ts`, and its new team names tied in `club-identity.json` (`tests/club-rating-file.test.ts`
+names any that are not).
+
 **Rosters** (DESIGN §45): a division's `rosters` list a team's players as an organizer, a club or a report published
 them, a name and a shirt number each, and only in a division whose `age` is U14 or older (open, adult, U19, U18, U16,
 U14). The file check refuses a roster in a U12 or younger division, or in one with no age given; never add a grade,

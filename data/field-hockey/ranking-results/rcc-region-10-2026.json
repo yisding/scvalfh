@@ -1,0 +1,1164 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-19",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P4",
+          "pool": "U14 Pool",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P10",
+          "pool": "U14 Pool",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P9",
+          "pool": "U14 Pool",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P5",
+          "pool": "U14 Pool",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P6",
+          "pool": "U14 Pool",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P7",
+          "pool": "U14 Pool",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P8",
+          "pool": "U14 Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P2",
+          "pool": "U14 Pool",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P3",
+          "pool": "U14 Pool",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P1",
+          "pool": "U14 Pool",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": "Texas Pride, Gateway and Windy City qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "texas-pride"
+        },
+        {
+          "place": 2,
+          "team": "gateway"
+        },
+        {
+          "place": 3,
+          "team": "windy-city"
+        },
+        {
+          "place": 4,
+          "team": "lone-star"
+        },
+        {
+          "place": 5,
+          "team": "aim"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U14 Pool",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 18,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 14,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "gateway",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "windy-city",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "aim",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 3,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "lone-star",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P4",
+          "pool": "U16 Pool",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P9",
+          "pool": "U16 Pool",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P10",
+          "pool": "U16 Pool",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P2",
+          "pool": "U16 Pool",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P3",
+          "pool": "U16 Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P1",
+          "pool": "U16 Pool",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P5",
+          "pool": "U16 Pool",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P7",
+          "pool": "U16 Pool",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P8",
+          "pool": "U16 Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P6",
+          "pool": "U16 Pool",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": "Windy City, Texas Pride and Aim qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "windy-city"
+        },
+        {
+          "place": 2,
+          "team": "texas-pride"
+        },
+        {
+          "place": 3,
+          "team": "aim"
+        },
+        {
+          "place": 4,
+          "team": "lone-star"
+        },
+        {
+          "place": 5,
+          "team": "gateway"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U16 Pool",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "windy-city",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 16,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "aim",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "lone-star",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "gateway",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P9",
+          "pool": "U19 Pool",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P7",
+          "pool": "U19 Pool",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P10",
+          "pool": "U19 Pool",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Villa",
+          "label": null,
+          "number": "P2",
+          "pool": "U19 Pool",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-09",
+          "field": "Sportport",
+          "label": null,
+          "number": "P1",
+          "pool": "U19 Pool",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P5",
+          "pool": "U19 Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P6",
+          "pool": "U19 Pool",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P4",
+          "pool": "U19 Pool",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Aim",
+              "seed": null,
+              "team": "aim"
+            },
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P3",
+          "pool": "U19 Pool",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride",
+              "seed": null,
+              "team": "texas-pride"
+            },
+            {
+              "label": "Windy City",
+              "seed": null,
+              "team": "windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P8",
+          "pool": "U19 Pool",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway",
+              "seed": null,
+              "team": "gateway"
+            },
+            {
+              "label": "Lone Star",
+              "seed": null,
+              "team": "lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": "Windy City, Texas Pride and Gateway qualified for the National Club Championship.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "windy-city"
+        },
+        {
+          "place": 2,
+          "team": "texas-pride"
+        },
+        {
+          "place": 3,
+          "team": "gateway"
+        },
+        {
+          "place": 4,
+          "team": "aim"
+        },
+        {
+          "place": 5,
+          "team": "lone-star"
+        }
+      ],
+      "pools": [
+        {
+          "name": "U19 Pool",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "windy-city",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "gateway",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "aim",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "lone-star",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim",
+          "name": "Aim"
+        },
+        {
+          "club": null,
+          "key": "gateway",
+          "name": "Gateway"
+        },
+        {
+          "club": null,
+          "key": "lone-star",
+          "name": "Lone Star"
+        },
+        {
+          "club": null,
+          "key": "texas-pride",
+          "name": "Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "windy-city",
+          "name": "Windy City"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-10",
+  "id": "rcc-region-10-2026",
+  "kind": "national-event",
+  "name": "2026 Regional Club Championship, Region 10",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "USA Field Hockey ranks each division’s teams under “Final Standings” and names the ones that qualified for the National Club Championship: its 24 places per age group are shared out among the regions by a weighting of team counts, its club ranking and the 2025 NCC."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Maryland Heights and St. Louis, Mo.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202604131948150905de1d63c187d4b",
+  "series": "rcc-region-10",
+  "sources": [
+    {
+      "quote": "2026 USAFH Region 10 RCC May 9 - 10, 2026 Maryland Heights, MO • St. Louis, MO",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202604131948150905de1d63c187d4b",
+      "what": "TourneyMachine’s results for the 2026 USAFH Region 10 RCC"
+    },
+    {
+      "quote": "U-14 Qualified Texas Pride Gateway Windy City Final Standings Texas Pride Gateway Windy City Lone Star Aim … U-16 Qualified Windy City Texas Pride Aim Final Standings Windy City Texas Pride Aim Lone Star Gateway … U-19 Qualified Windy City Texas Pride Gateway Final Standings Windy City Texas Pride Gateway Aim Lonestar",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc/r10",
+      "what": "USA Field Hockey’s Region 10 results page (final standings, and the teams that qualified for the NCC)"
+    },
+    {
+      "quote": "U-14 May 9-10 Sport Port & Villa Duchesne St. Louis, Mo. … U-16 May 9-10 Sport Port & Villa Duchesne St. Louis, Mo. … U-19 May 9-10 Sport Port & Villa Duchesne St. Louis, Mo. … NCC advancements are based off of qualified finish placements. Slots are assigned based off of region weight, which is different per age division, factoring in team counts, USA Field Hockey Club Ranking and 2025 NCC regional finish.",
+      "url": "https://www.usafieldhockey.com/events/2026/april/04/rcc",
+      "what": "USA Field Hockey’s 2026 RCC page (each division’s dates and venue, and how NCC places are shared out)"
+    }
+  ],
+  "start": "2026-05-09",
+  "venue": "Sport Port and Villa Duchesne"
+}

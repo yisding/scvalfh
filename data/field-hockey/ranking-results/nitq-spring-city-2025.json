@@ -1,0 +1,2178 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles J",
+              "seed": null,
+              "team": "u16-wc-eagles-j"
+            },
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            }
+          ],
+          "stage": "other",
+          "time": "07:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "other",
+          "time": "07:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "South Jersey Edge U14 Black",
+              "seed": null,
+              "team": "south-jersey-edge-u14-black"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "U16 WC Eagles J",
+              "seed": null,
+              "team": "u16-wc-eagles-j"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge U14 Black",
+              "seed": null,
+              "team": "south-jersey-edge-u14-black"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles J",
+              "seed": null,
+              "team": "u16-wc-eagles-j"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "PowerHouse Hurricanes",
+              "seed": null,
+              "team": "powerhouse-hurricanes"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "South Jersey Edge U14 Black",
+              "seed": null,
+              "team": "south-jersey-edge-u14-black"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "Viper Purple",
+              "seed": null,
+              "team": "viper-purple"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 7",
+              "seed": null,
+              "team": "freedom-hky-7"
+            },
+            {
+              "label": "Philly Hockey Club 2",
+              "seed": null,
+              "team": "philly-hockey-club-2"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            },
+            {
+              "label": "South Jersey Edge Gold",
+              "seed": null,
+              "team": "south-jersey-edge-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Purple",
+              "seed": null,
+              "team": "viper-purple"
+            },
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club 2",
+              "seed": null,
+              "team": "philly-hockey-club-2"
+            },
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge Gold",
+              "seed": null,
+              "team": "south-jersey-edge-gold"
+            },
+            {
+              "label": "Freedom HKY 7",
+              "seed": null,
+              "team": "freedom-hky-7"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles K",
+              "seed": null,
+              "team": "u16-wc-eagles-k"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Viper Purple",
+              "seed": null,
+              "team": "viper-purple"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 7",
+              "seed": null,
+              "team": "freedom-hky-7"
+            },
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge Gold",
+              "seed": null,
+              "team": "south-jersey-edge-gold"
+            },
+            {
+              "label": "Philly Hockey Club 2",
+              "seed": null,
+              "team": "philly-hockey-club-2"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles L",
+              "seed": null,
+              "team": "u16-wc-eagles-l"
+            },
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            },
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            },
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            },
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            },
+            {
+              "label": "U16 WC Eagles L",
+              "seed": null,
+              "team": "u16-wc-eagles-l"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            },
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            },
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles L",
+              "seed": null,
+              "team": "u16-wc-eagles-l"
+            },
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Gold",
+              "seed": null,
+              "team": "spirit-of-usa-gold"
+            },
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            },
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": null
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-tigers",
+          "name": "AlleyCats Tigers"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "cpfh-iris",
+          "name": "CPFH Iris"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-3",
+          "name": "Freedom HKY 3"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-4",
+          "name": "Freedom HKY 4"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-7",
+          "name": "Freedom HKY 7"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-u16",
+          "name": "Jersey Intensity U16"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-black",
+          "name": "Next Level u16 Black"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-2",
+          "name": "Philly Hockey Club 2"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-hurricanes",
+          "name": "PowerHouse Hurricanes"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc-black",
+          "name": "Princeton FHC Black"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-blue-jays",
+          "name": "Shore Byrds Blue Jays"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-ravens",
+          "name": "Shore Byrds Ravens"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-5",
+          "name": "South Jersey Edge 5"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-gold",
+          "name": "South Jersey Edge Gold"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-u14-black",
+          "name": "South Jersey Edge U14 Black"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-gold",
+          "name": "Spirit of USA Gold"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-j",
+          "name": "U16 WC Eagles J"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-k",
+          "name": "U16 WC Eagles K"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-l",
+          "name": "U16 WC Eagles L"
+        },
+        {
+          "club": null,
+          "key": "viper-purple",
+          "name": "Viper Purple"
+        },
+        {
+          "club": null,
+          "key": "viper-red",
+          "name": "Viper Red"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "1",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "New Heights Navy",
+              "seed": null,
+              "team": "new-heights-navy"
+            }
+          ],
+          "stage": "other",
+          "time": "07:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "2",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles G",
+              "seed": null,
+              "team": "u19-wc-eagles-g"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "other",
+          "time": "07:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            },
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "4",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            }
+          ],
+          "stage": "other",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "5",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "New Heights Navy",
+              "seed": null,
+              "team": "new-heights-navy"
+            },
+            {
+              "label": "U19 WC Eagles G",
+              "seed": null,
+              "team": "u19-wc-eagles-g"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "6",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            }
+          ],
+          "stage": "other",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "7",
+          "pool": null,
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "8",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            },
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            }
+          ],
+          "stage": "other",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "9",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "U19 WC Eagles G",
+              "seed": null,
+              "team": "u19-wc-eagles-g"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "10",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "New Heights Navy",
+              "seed": null,
+              "team": "new-heights-navy"
+            }
+          ],
+          "stage": "other",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "12",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Oranje-Gottaloveit!",
+              "seed": null,
+              "team": "oranje-gottaloveit"
+            },
+            {
+              "label": "Philly Hockey Club U19 2",
+              "seed": null,
+              "team": "philly-hockey-club-u19-2"
+            }
+          ],
+          "stage": "other",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "13",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "UPRISE Gray",
+              "seed": null,
+              "team": "uprise-gray"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "14",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            },
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            }
+          ],
+          "stage": "other",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "15",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles E",
+              "seed": null,
+              "team": "u19-wc-eagles-e"
+            },
+            {
+              "label": "New Heights White",
+              "seed": null,
+              "team": "new-heights-white"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "16",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "AGH U19",
+              "seed": null,
+              "team": "agh-u19"
+            }
+          ],
+          "stage": "other",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "18",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "UPRISE Gray",
+              "seed": null,
+              "team": "uprise-gray"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "19",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "other",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "21",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights White",
+              "seed": null,
+              "team": "new-heights-white"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "22",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AGH U19",
+              "seed": null,
+              "team": "agh-u19"
+            },
+            {
+              "label": "U19 WC Eagles E",
+              "seed": null,
+              "team": "u19-wc-eagles-e"
+            }
+          ],
+          "stage": "other",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "24",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "25",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 5",
+              "seed": null,
+              "team": "south-jersey-edge-5"
+            },
+            {
+              "label": "UPRISE Gray",
+              "seed": null,
+              "team": "uprise-gray"
+            }
+          ],
+          "stage": "other",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "27",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles E",
+              "seed": null,
+              "team": "u19-wc-eagles-e"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "28",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U19",
+              "seed": null,
+              "team": "agh-u19"
+            },
+            {
+              "label": "New Heights White",
+              "seed": null,
+              "team": "new-heights-white"
+            }
+          ],
+          "stage": "other",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "29",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "Jersey Intensity Blue",
+              "seed": null,
+              "team": "jersey-intensity-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "30",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            },
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            }
+          ],
+          "stage": "other",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "31",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Shore Byrd Pelicans",
+              "seed": null,
+              "team": "shore-byrd-pelicans"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "32",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles F",
+              "seed": null,
+              "team": "u19-wc-eagles-f"
+            },
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            }
+          ],
+          "stage": "other",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "34",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity Blue",
+              "seed": null,
+              "team": "jersey-intensity-blue"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "35",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "other",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "37",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrd Pelicans",
+              "seed": null,
+              "team": "shore-byrd-pelicans"
+            },
+            {
+              "label": "U19 WC Eagles F",
+              "seed": null,
+              "team": "u19-wc-eagles-f"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "38",
+          "pool": null,
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "other",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "40",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "41",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Viper Red",
+              "seed": null,
+              "team": "viper-red"
+            },
+            {
+              "label": "Jersey Intensity Blue",
+              "seed": null,
+              "team": "jersey-intensity-blue"
+            }
+          ],
+          "stage": "other",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 1",
+          "label": null,
+          "number": "43",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "U19 WC Eagles F",
+              "seed": null,
+              "team": "u19-wc-eagles-f"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Court 2",
+          "label": null,
+          "number": "44",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Tigers",
+              "seed": null,
+              "team": "alleycats-tigers"
+            },
+            {
+              "label": "Shore Byrd Pelicans",
+              "seed": null,
+              "team": "shore-byrd-pelicans"
+            }
+          ],
+          "stage": "other",
+          "time": "16:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-1",
+          "name": "AGH U16 1"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-2",
+          "name": "AGH U16 2"
+        },
+        {
+          "club": null,
+          "key": "agh-u19",
+          "name": "AGH U19"
+        },
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "AlleyCats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "alleycats-tigers",
+          "name": "AlleyCats Tigers"
+        },
+        {
+          "club": null,
+          "key": "cpfh-orchid",
+          "name": "CPFH Orchid"
+        },
+        {
+          "club": null,
+          "key": "cpfh-violet",
+          "name": "CPFH Violet"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-3",
+          "name": "Freedom HKY 3"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-blue",
+          "name": "Jersey Intensity Blue"
+        },
+        {
+          "club": null,
+          "key": "new-heights-navy",
+          "name": "New Heights Navy"
+        },
+        {
+          "club": null,
+          "key": "new-heights-white",
+          "name": "New Heights White"
+        },
+        {
+          "club": null,
+          "key": "oranje-gottaloveit",
+          "name": "Oranje-Gottaloveit!"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u19-2",
+          "name": "Philly Hockey Club U19 2"
+        },
+        {
+          "club": null,
+          "key": "shore-byrd-pelicans",
+          "name": "Shore Byrd Pelicans"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-4",
+          "name": "South Jersey Edge 4"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-5",
+          "name": "South Jersey Edge 5"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-e",
+          "name": "U19 WC Eagles E"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-f",
+          "name": "U19 WC Eagles F"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-g",
+          "name": "U19 WC Eagles G"
+        },
+        {
+          "club": null,
+          "key": "uprise-gray",
+          "name": "UPRISE Gray"
+        },
+        {
+          "club": null,
+          "key": "viper-red",
+          "name": "Viper Red"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-12",
+  "id": "nitq-spring-city-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Spring City, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament, read from USA Field Hockey’s results sheets: the sheets print each game’s score, not its stage, and a crossover game sometimes a shorter name for a team, which is the team its pool games name. A crossover the sheet names only by pool places (“A4 v F4”), and a game against an empty pool slot (printed “0”, scored 3-0), is not kept."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Spring City, Pa.",
+  "region": "national",
+  "resultsUrl": "https://res.cloudinary.com/usopc-prod/image/upload/v1736798292/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Training_Center_Saturday_U16_NIQ_Results.pdf",
+  "series": "nitq-spring-city",
+  "sources": [
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1736798292/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Training_Center_Saturday_U16_NIQ_Results.pdf",
+      "what": "USA Field Hockey’s U-16 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "National Indoor Tournament Qualifier Game-By-Game Results",
+      "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1736798291/NGB%20Field%20Hockey/Events/2024%20NIT/2024%20NITQ/2025_Training_Center_Sunday_U19_Results.pdf",
+      "what": "USA Field Hockey’s U-19 Girls game-by-game results sheet for the qualifier (PDF)"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … The Training Center | January 11 | … U-19 Girls NIT Qualified Teams: … The Training Center | January 12 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-11",
+  "venue": "The Training Center"
+}

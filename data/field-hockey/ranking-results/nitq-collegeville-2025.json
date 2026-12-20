@@ -1,0 +1,3008 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            },
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Blue",
+              "seed": null,
+              "team": "powerhouse-blue"
+            },
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            0,
+            23
+          ],
+          "sides": [
+            {
+              "label": "FSC Purple",
+              "seed": null,
+              "team": "fsc-purple"
+            },
+            {
+              "label": "U16 WC Eagles A",
+              "seed": null,
+              "team": "u16-wc-eagles-a"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            },
+            {
+              "label": "PowerHouse Blue",
+              "seed": null,
+              "team": "powerhouse-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            },
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles A",
+              "seed": null,
+              "team": "u16-wc-eagles-a"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": null,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hymax Bengals",
+              "seed": null,
+              "team": "hymax-bengals"
+            },
+            {
+              "label": "PowerHouse Blue",
+              "seed": null,
+              "team": "powerhouse-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": null,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles A",
+              "seed": 1,
+              "team": "u16-wc-eagles-a"
+            },
+            {
+              "label": "Mayhem Tempest",
+              "seed": 1,
+              "team": "mayhem-tempest"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FSC Purple",
+              "seed": 3,
+              "team": "fsc-purple"
+            },
+            {
+              "label": "Next Level u16 Grey",
+              "seed": 2,
+              "team": "next-level-u16-grey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Blue",
+              "seed": 3,
+              "team": "powerhouse-blue"
+            },
+            {
+              "label": "New Heights Black",
+              "seed": 2,
+              "team": "new-heights-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Rose",
+              "seed": null,
+              "team": "warhawks-rose"
+            },
+            {
+              "label": "Hymax Lions",
+              "seed": null,
+              "team": "hymax-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles B",
+              "seed": null,
+              "team": "u16-wc-eagles-b"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Lightning",
+              "seed": null,
+              "team": "lightning"
+            },
+            {
+              "label": "Saints Copper",
+              "seed": null,
+              "team": "saints-copper"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level U16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax Lions",
+              "seed": null,
+              "team": "hymax-lions"
+            },
+            {
+              "label": "U16 WC Eagles B",
+              "seed": null,
+              "team": "u16-wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Rose",
+              "seed": null,
+              "team": "warhawks-rose"
+            },
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints Copper",
+              "seed": null,
+              "team": "saints-copper"
+            },
+            {
+              "label": "Next Level U16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Lightning",
+              "seed": null,
+              "team": "lightning"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": null,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Hymax Lions",
+              "seed": null,
+              "team": "hymax-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks Rose",
+              "seed": null,
+              "team": "warhawks-rose"
+            },
+            {
+              "label": "U16 WC Eagles B",
+              "seed": null,
+              "team": "u16-wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            },
+            {
+              "label": "Saints Copper",
+              "seed": null,
+              "team": "saints-copper"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Lightning",
+              "seed": null,
+              "team": "lightning"
+            },
+            {
+              "label": "Next Level U16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "ELITE FHC",
+              "seed": 4,
+              "team": "elite-fhc"
+            },
+            {
+              "label": "Lightning",
+              "seed": 4,
+              "team": "lightning"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles B",
+              "seed": 1,
+              "team": "u16-wc-eagles-b"
+            },
+            {
+              "label": "Saints Copper",
+              "seed": 1,
+              "team": "saints-copper"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax Lions",
+              "seed": 3,
+              "team": "hymax-lions"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": 2,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Next Level U16 White",
+              "seed": 3,
+              "team": "next-level-u16-white"
+            },
+            {
+              "label": "Warhawks Rose",
+              "seed": 2,
+              "team": "warhawks-rose"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse White",
+              "seed": null,
+              "team": "powerhouse-white"
+            },
+            {
+              "label": "U16 WC Eagles C",
+              "seed": null,
+              "team": "u16-wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax Wildcats",
+              "seed": null,
+              "team": "hymax-wildcats"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            0,
+            18
+          ],
+          "sides": [
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            },
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Thunder",
+              "seed": null,
+              "team": "thunder"
+            },
+            {
+              "label": "Next level U16 Silver",
+              "seed": null,
+              "team": "next-level-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles C",
+              "seed": null,
+              "team": "u16-wc-eagles-c"
+            },
+            {
+              "label": "Hymax Wildcats",
+              "seed": null,
+              "team": "hymax-wildcats"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse White",
+              "seed": null,
+              "team": "powerhouse-white"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Thunder",
+              "seed": null,
+              "team": "thunder"
+            },
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next level U16 Silver",
+              "seed": null,
+              "team": "next-level-u16-silver"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "U16 WC Eagles C",
+              "seed": null,
+              "team": "u16-wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse White",
+              "seed": null,
+              "team": "powerhouse-white"
+            },
+            {
+              "label": "Hymax Wildcats",
+              "seed": null,
+              "team": "hymax-wildcats"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
+            },
+            {
+              "label": "Next level U16 Silver",
+              "seed": null,
+              "team": "next-level-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Thunder",
+              "seed": null,
+              "team": "thunder"
+            },
+            {
+              "label": "Long Island White",
+              "seed": null,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse White",
+              "seed": 4,
+              "team": "powerhouse-white"
+            },
+            {
+              "label": "Long Island White",
+              "seed": 4,
+              "team": "long-island-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 WC Eagles C",
+              "seed": 1,
+              "team": "u16-wc-eagles-c"
+            },
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": 1,
+              "team": "warhawks-u16-cardinal"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": 3,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Next level U16 Silver",
+              "seed": 2,
+              "team": "next-level-u16-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Thunder",
+              "seed": 3,
+              "team": "thunder"
+            },
+            {
+              "label": "Hymax Wildcats",
+              "seed": 2,
+              "team": "hymax-wildcats"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 28,
+              "gf": 28,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-wc-eagles-a",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "new-heights-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -34,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "fsc-purple",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-b",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-rose",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hymax-lions",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "elite-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-wc-eagles-c",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hymax-wildcats",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 34,
+              "gf": 34,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "warhawks-u16-cardinal",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "next-level-u16-silver",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "thunder",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -25,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 23,
+              "gf": 24,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "saints-copper",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-u16-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "lightning",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 23,
+              "gf": 24,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-tempest",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "next-level-u16-grey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hymax-bengals",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "elite-fhc",
+          "name": "ELITE FHC"
+        },
+        {
+          "club": null,
+          "key": "fsc-purple",
+          "name": "FSC Purple"
+        },
+        {
+          "club": null,
+          "key": "h2o-blue",
+          "name": "H2O Blue"
+        },
+        {
+          "club": null,
+          "key": "hymax-bengals",
+          "name": "Hymax Bengals"
+        },
+        {
+          "club": null,
+          "key": "hymax-lions",
+          "name": "Hymax Lions"
+        },
+        {
+          "club": null,
+          "key": "hymax-wildcats",
+          "name": "Hymax Wildcats"
+        },
+        {
+          "club": null,
+          "key": "lightning",
+          "name": "Lightning"
+        },
+        {
+          "club": null,
+          "key": "long-island-white",
+          "name": "Long Island White"
+        },
+        {
+          "club": null,
+          "key": "mayhem-tempest",
+          "name": "Mayhem Tempest"
+        },
+        {
+          "club": null,
+          "key": "new-heights-black",
+          "name": "New Heights Black"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-grey",
+          "name": "Next Level u16 Grey"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-silver",
+          "name": "Next level U16 Silver"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-white",
+          "name": "Next Level U16 White"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-blue",
+          "name": "PowerHouse Blue"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-white",
+          "name": "PowerHouse White"
+        },
+        {
+          "club": null,
+          "key": "saints-copper",
+          "name": "Saints Copper"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "thunder",
+          "name": "Thunder"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-a",
+          "name": "U16 WC Eagles A"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-b",
+          "name": "U16 WC Eagles B"
+        },
+        {
+          "club": null,
+          "key": "u16-wc-eagles-c",
+          "name": "U16 WC Eagles C"
+        },
+        {
+          "club": null,
+          "key": "warhawks-rose",
+          "name": "Warhawks Rose"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16-cardinal",
+          "name": "Warhawks U16 Cardinal"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            },
+            {
+              "label": "Next level u19 grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles",
+              "seed": null,
+              "team": "u19-wc-eagles"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool F",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints Red",
+              "seed": null,
+              "team": "saints-red"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": null,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            },
+            {
+              "label": "U19 WC Eagles",
+              "seed": null,
+              "team": "u19-wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next level u19 grey",
+              "seed": null,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "Saints Red",
+              "seed": null,
+              "team": "saints-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles",
+              "seed": 1,
+              "team": "u19-wc-eagles"
+            },
+            {
+              "label": "Saints Red",
+              "seed": 1,
+              "team": "saints-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC White",
+              "seed": 3,
+              "team": "centercourt-fhc-white"
+            },
+            {
+              "label": "H2O Blue",
+              "seed": 2,
+              "team": "h2o-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Next level u19 grey",
+              "seed": 3,
+              "team": "next-level-u19-grey"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": 2,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            },
+            {
+              "label": "Typhoon",
+              "seed": null,
+              "team": "typhoon"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            },
+            {
+              "label": "Next Level U19 White",
+              "seed": null,
+              "team": "next-level-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            },
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            },
+            {
+              "label": "Typhoon",
+              "seed": null,
+              "team": "typhoon"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level U19 White",
+              "seed": null,
+              "team": "next-level-u19-white"
+            },
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon",
+              "seed": null,
+              "team": "typhoon"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights Red",
+              "seed": null,
+              "team": "new-heights-red"
+            },
+            {
+              "label": "U19 WC Eagles A",
+              "seed": null,
+              "team": "u19-wc-eagles-a"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": null,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Next Level U19 White",
+              "seed": null,
+              "team": "next-level-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Typhoon",
+              "seed": 4,
+              "team": "typhoon"
+            },
+            {
+              "label": "Next Level U19 White",
+              "seed": 4,
+              "team": "next-level-u19-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles A",
+              "seed": 1,
+              "team": "u19-wc-eagles-a"
+            },
+            {
+              "label": "Mayhem Force",
+              "seed": 1,
+              "team": "mayhem-force"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights Red",
+              "seed": 3,
+              "team": "new-heights-red"
+            },
+            {
+              "label": "TC Shore",
+              "seed": 2,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 5",
+              "seed": 3,
+              "team": "powerhouse-5"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": 2,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Sizzle",
+              "seed": null,
+              "team": "mayhem-sizzle"
+            },
+            {
+              "label": "Hymax Sabres",
+              "seed": null,
+              "team": "hymax-sabres"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool C",
+          "score": [
+            0,
+            18
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "U19 WC Eagles B",
+              "seed": null,
+              "team": "u19-wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Tsunami",
+              "seed": null,
+              "team": "tsunami"
+            },
+            {
+              "label": "Warhawk U19 Garnet",
+              "seed": null,
+              "team": "warhawk-u19-garnet"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool D",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Centercourt FHC",
+              "seed": null,
+              "team": "centercourt-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            0,
+            15
+          ],
+          "sides": [
+            {
+              "label": "Hymax Sabres",
+              "seed": null,
+              "team": "hymax-sabres"
+            },
+            {
+              "label": "U19 WC Eagles B",
+              "seed": null,
+              "team": "u19-wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Mayhem Sizzle",
+              "seed": null,
+              "team": "mayhem-sizzle"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Warhawk U19 Garnet",
+              "seed": null,
+              "team": "warhawk-u19-garnet"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC",
+              "seed": null,
+              "team": "centercourt-fhc"
+            },
+            {
+              "label": "Tsunami",
+              "seed": null,
+              "team": "tsunami"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": null,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Hymax Sabres",
+              "seed": null,
+              "team": "hymax-sabres"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles B",
+              "seed": null,
+              "team": "u19-wc-eagles-b"
+            },
+            {
+              "label": "Mayhem Sizzle",
+              "seed": null,
+              "team": "mayhem-sizzle"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawk U19 Garnet",
+              "seed": null,
+              "team": "warhawk-u19-garnet"
+            },
+            {
+              "label": "Centercourt FHC",
+              "seed": null,
+              "team": "centercourt-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Tsunami",
+              "seed": null,
+              "team": "tsunami"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse 4",
+              "seed": 4,
+              "team": "powerhouse-4"
+            },
+            {
+              "label": "Next Level u19 Black",
+              "seed": 4,
+              "team": "next-level-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles B",
+              "seed": 1,
+              "team": "u19-wc-eagles-b"
+            },
+            {
+              "label": "Warhawk U19 Garnet",
+              "seed": 1,
+              "team": "warhawk-u19-garnet"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax Sabres",
+              "seed": 3,
+              "team": "hymax-sabres"
+            },
+            {
+              "label": "Centercourt FHC",
+              "seed": 2,
+              "team": "centercourt-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Tsunami",
+              "seed": 3,
+              "team": "tsunami"
+            },
+            {
+              "label": "Mayhem Sizzle",
+              "seed": 2,
+              "team": "mayhem-sizzle"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-wc-eagles",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-a",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hymax-tigers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "new-heights-red",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "typhoon",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 44,
+              "gf": 44,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-wc-eagles-b",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-sizzle",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "hymax-sabres",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -24,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "powerhouse-4",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "warhawk-u19-garnet",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "centercourt-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "tsunami",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "next-level-u19-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-force",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-5",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "next-level-u19-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "saints-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "h2o-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "next-level-u19-grey",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "centercourt-fhc",
+          "name": "Centercourt FHC"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-white",
+          "name": "Centercourt FHC White"
+        },
+        {
+          "club": null,
+          "key": "h2o-blue",
+          "name": "H2O Blue"
+        },
+        {
+          "club": null,
+          "key": "hymax-sabres",
+          "name": "Hymax Sabres"
+        },
+        {
+          "club": null,
+          "key": "hymax-tigers",
+          "name": "Hymax Tigers"
+        },
+        {
+          "club": null,
+          "key": "mayhem-force",
+          "name": "Mayhem Force"
+        },
+        {
+          "club": null,
+          "key": "mayhem-sizzle",
+          "name": "Mayhem Sizzle"
+        },
+        {
+          "club": null,
+          "key": "new-heights-red",
+          "name": "New Heights Red"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-black",
+          "name": "Next Level u19 Black"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-grey",
+          "name": "Next level u19 grey"
+        },
+        {
+          "club": null,
+          "key": "next-level-u19-white",
+          "name": "Next Level U19 White"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-4",
+          "name": "PowerHouse 4"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-5",
+          "name": "PowerHouse 5"
+        },
+        {
+          "club": null,
+          "key": "saints-red",
+          "name": "Saints Red"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "tsunami",
+          "name": "Tsunami"
+        },
+        {
+          "club": null,
+          "key": "typhoon",
+          "name": "Typhoon"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles",
+          "name": "U19 WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-a",
+          "name": "U19 WC Eagles A"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-b",
+          "name": "U19 WC Eagles B"
+        },
+        {
+          "club": null,
+          "key": "warhawk-u19-garnet",
+          "name": "Warhawk U19 Garnet"
+        }
+      ]
+    }
+  ],
+  "end": "2024-12-15",
+  "id": "nitq-collegeville-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Collegeville, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Collegeville, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241127183259009e71364416ec047",
+  "series": "nitq-collegeville",
+  "sources": [
+    {
+      "quote": "2024 Ursinus College NITQ Dec 14 - 15, 2024 Collegeville, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241127183259009e71364416ec047",
+      "what": "TourneyMachine’s results for the 2024 Ursinus College NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Ursinus College | December 14 | … U-19 Girls NIT Qualified Teams: … Ursinus College | December 15 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2024-12-14",
+  "venue": "Ursinus College"
+}
