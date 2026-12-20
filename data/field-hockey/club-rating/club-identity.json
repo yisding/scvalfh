@@ -129,7 +129,8 @@
       "name": "Atlanta Field Hockey Club",
       "state": "GA",
       "match": [
-        "atlanta fhc"
+        "atlanta fhc",
+        "altanta fhc"
       ],
       "usafh": [
         "Atlanta Field Hockey Club"
@@ -141,6 +142,15 @@
       "state": null,
       "match": [
         "ava magic"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "ballyhoo",
+      "name": "Ballyhoo",
+      "state": null,
+      "match": [
+        "ballyhoo"
       ],
       "usafh": []
     },
@@ -170,6 +180,15 @@
       "state": null,
       "match": [
         "bearcats"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "bison",
+      "name": "Bison Field Hockey Club",
+      "state": null,
+      "match": [
+        "bison"
       ],
       "usafh": []
     },
@@ -243,6 +262,15 @@
       "state": null,
       "match": [
         "bsc gryphons"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "buffalo-fhc",
+      "name": "Buffalo FHC",
+      "state": "NY",
+      "match": [
+        "buffalo fhc"
       ],
       "usafh": []
     },
@@ -326,6 +354,15 @@
       ]
     },
     {
+      "slug": "club-lewy",
+      "name": "Club Lewy",
+      "state": null,
+      "match": [
+        "club lewy"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "cny",
       "name": "CNY",
       "state": null,
@@ -381,6 +418,15 @@
       ]
     },
     {
+      "slug": "coyotes",
+      "name": "Coyotes",
+      "state": null,
+      "match": [
+        "coyotes"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "ct-elite",
       "name": "CT Elite",
       "state": "CT",
@@ -412,6 +458,15 @@
       "usafh": [
         "Delaware Sharks"
       ]
+    },
+    {
+      "slug": "delta",
+      "name": "DELTA",
+      "state": null,
+      "match": [
+        "delta"
+      ],
+      "usafh": []
     },
     {
       "slug": "dime",
@@ -514,7 +569,8 @@
       "name": "Elite H",
       "state": null,
       "match": [
-        "elite h"
+        "elite h",
+        "eliteh"
       ],
       "usafh": []
     },
@@ -528,6 +584,15 @@
       "usafh": [
         "Empower FHA"
       ]
+    },
+    {
+      "slug": "evolution",
+      "name": "Evolution",
+      "state": null,
+      "match": [
+        "evolution"
+      ],
+      "usafh": []
     },
     {
       "slug": "falcon",
@@ -633,6 +698,15 @@
       "usafh": []
     },
     {
+      "slug": "fsc",
+      "name": "FSC",
+      "state": null,
+      "match": [
+        "fsc"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "gateway",
       "name": "Gateway FH",
       "state": "MO",
@@ -648,7 +722,8 @@
       "name": "GoA Reds",
       "state": "Canada",
       "match": [
-        "goa reds"
+        "goa reds",
+        "goa"
       ],
       "usafh": [
         "GoA Reds"
@@ -696,12 +771,22 @@
       "name": "Hartford Havoc",
       "state": "CT",
       "match": [
-        "hartford havoc"
+        "hartford havoc",
+        "hhfhc"
       ],
       "usafh": [
         "Hartford Havoc",
         "Hartford Havoc Field Hockey Club LLC"
       ]
+    },
+    {
+      "slug": "hb-field-hockey",
+      "name": "HB Field Hockey",
+      "state": null,
+      "match": [
+        "hb field hockey"
+      ],
+      "usafh": []
     },
     {
       "slug": "hereford",
@@ -757,6 +842,15 @@
       ]
     },
     {
+      "slug": "houston-velocity",
+      "name": "Houston Velocity",
+      "state": "TX",
+      "match": [
+        "houston velocity"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "htc-ca",
       "name": "HTC-CA",
       "state": "CA",
@@ -790,6 +884,15 @@
       "state": null,
       "match": [
         "hudson valley"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "husel",
+      "name": "HUSEL Field Hockey",
+      "state": null,
+      "match": [
+        "husel"
       ],
       "usafh": []
     },
@@ -838,6 +941,24 @@
       ]
     },
     {
+      "slug": "irondequoit-fury",
+      "name": "Irondequoit Fury",
+      "state": "NY",
+      "match": [
+        "irondequoit"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "jackals",
+      "name": "Jackals",
+      "state": null,
+      "match": [
+        "jackals"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "james-vick-dragons",
       "name": "James Vick Foundation Dragons",
       "state": "CT",
@@ -854,7 +975,8 @@
       "state": "NJ",
       "match": [
         "jersey intensity",
-        "jersey int"
+        "jersey int",
+        "jifh"
       ],
       "usafh": [
         "Jersey Intensity",
@@ -961,6 +1083,15 @@
       ]
     },
     {
+      "slug": "maine-rapids",
+      "name": "Maine Rapids",
+      "state": "ME",
+      "match": [
+        "maine rapids"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "maine-styx",
       "name": "Maine Styx",
       "state": "ME",
@@ -1030,6 +1161,15 @@
       ]
     },
     {
+      "slug": "md-rebels",
+      "name": "MD Rebels",
+      "state": "MD",
+      "match": [
+        "md rebels"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "metro-hc",
       "name": "Metro HC",
       "state": "VA",
@@ -1060,6 +1200,15 @@
       "state": null,
       "match": [
         "myto"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "nepa-force",
+      "name": "NEPA Force",
+      "state": "PA",
+      "match": [
+        "nepa force"
       ],
       "usafh": []
     },
@@ -1237,6 +1386,24 @@
       "usafh": []
     },
     {
+      "slug": "owego",
+      "name": "Owego",
+      "state": "NY",
+      "match": [
+        "owego"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "pa-accelerated",
+      "name": "PA Accelerated",
+      "state": "PA",
+      "match": [
+        "pa accelerated"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "pa-power",
       "name": "PA Power",
       "state": "PA",
@@ -1314,6 +1481,15 @@
       "usafh": [
         "Peninsula Field Hockey"
       ]
+    },
+    {
+      "slug": "perfect-performance",
+      "name": "Perfect Performance Mustangs",
+      "state": null,
+      "match": [
+        "perfect performance"
+      ],
+      "usafh": []
     },
     {
       "slug": "pfhc",
@@ -1571,7 +1747,9 @@
       "name": "Rye Field Hockey Academy",
       "state": "NY",
       "match": [
-        "rye fha"
+        "rye fha",
+        "rye academy",
+        "rye fh academy"
       ],
       "usafh": [
         "Rye FHA",
@@ -1639,6 +1817,15 @@
       ]
     },
     {
+      "slug": "socal-whipits",
+      "name": "SoCal Whipits",
+      "state": null,
+      "match": [
+        "socal whipits"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "somd-eliminators",
       "name": "Southern Maryland Eliminators",
       "state": "MD",
@@ -1700,7 +1887,8 @@
       "state": null,
       "match": [
         "st james",
-        "st. james"
+        "st. james",
+        "the st. james"
       ],
       "usafh": []
     },
@@ -1739,12 +1927,22 @@
       "name": "Strikers Field Hockey",
       "state": "MA",
       "match": [
-        "strikers"
+        "strikers",
+        "striker stars"
       ],
       "usafh": [
         "Strikers Field Hockey"
       ],
       "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took; the two Shooting Star \"Strikers\" teams no page ties to it are left out (teams)."
+    },
+    {
+      "slug": "strong-island",
+      "name": "Strong Island",
+      "state": "NY",
+      "match": [
+        "strong island"
+      ],
+      "usafh": []
     },
     {
       "slug": "summit",
@@ -1757,6 +1955,15 @@
         "Summit",
         "Summit Field Hockey"
       ]
+    },
+    {
+      "slug": "sun-field-hockey",
+      "name": "Sun Field Hockey",
+      "state": null,
+      "match": [
+        "sun field hockey"
+      ],
+      "usafh": []
     },
     {
       "slug": "surf-and-sand",
@@ -1783,7 +1990,8 @@
       "name": "SYRindoorFH",
       "state": "NY",
       "match": [
-        "syr"
+        "syr",
+        "syrindoorfh"
       ],
       "usafh": [
         "SYRindoorFH"
@@ -1868,6 +2076,15 @@
       ]
     },
     {
+      "slug": "true-north",
+      "name": "True North Field Hockey",
+      "state": null,
+      "match": [
+        "true north"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "typhoon-elite",
       "name": "Typhoon Elite",
       "state": "VA",
@@ -1915,7 +2132,8 @@
       "name": "Warhawks",
       "state": "MD",
       "match": [
-        "warhawks"
+        "warhawks",
+        "warhawk"
       ],
       "usafh": [
         "Warhawks"
@@ -1939,7 +2157,8 @@
       "name": "WC Eagles",
       "state": "PA",
       "match": [
-        "wc eagles"
+        "wc eagles",
+        "w c eagles"
       ],
       "usafh": [
         "WC Eagles"
@@ -2189,6 +2408,136 @@
       "name": "U 19 SHR",
       "club": null,
       "note": "NIT 2026 U-19: no page says whose."
+    },
+    {
+      "name": "Havoc Neon U16",
+      "club": "hartford-havoc",
+      "note": "Lock Haven NITQ 2026 U-16: as \"Havoc Neon\"."
+    },
+    {
+      "name": "Lightning Norlanco Stix",
+      "club": "norlanco-stix",
+      "note": "NIT 2025 U-14: names Norlanco Stix; \"Lightning\" is its team."
+    },
+    {
+      "name": "Metro",
+      "club": "metro-hc",
+      "note": "NCC 2025 U-19: Metro HC is the one Metro at the NCC (\"Metro HC Black\" at Meadowbrook's qualifier)."
+    },
+    {
+      "name": "U16 Red Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-16: Souderton Strikers name their teams by color before the club (\"U16 Souderton Strikers Black\" at State College's qualifier)."
+    },
+    {
+      "name": "U19 Black Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "State College NITQ 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "U19 Red Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "U19 White Souderton Strikers",
+      "club": "souderton-strikers",
+      "note": "NIT 2025 U-19: as \"U16 Red Souderton Strikers\"."
+    },
+    {
+      "name": "Bulldogs",
+      "club": null,
+      "note": "Sunshine 2025 U-19: no page says whose."
+    },
+    {
+      "name": "College Connection*",
+      "club": null,
+      "note": "Festival 2024 U-16: a showcase team, no page says whose."
+    },
+    {
+      "name": "Elite",
+      "club": null,
+      "note": "Downingtown NITQ 2026 U-19: ELITE FHC and Elite H both play qualifiers; no page says whose."
+    },
+    {
+      "name": "Lightning",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: no page says whose."
+    },
+    {
+      "name": "Lions Cub Club",
+      "club": null,
+      "note": "Downingtown NITQ 2025 U-19: no page says whose."
+    },
+    {
+      "name": "NEON",
+      "club": null,
+      "note": "Fitchburg NITQ 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Saint",
+      "club": null,
+      "note": "RCC Region 8N 2025 U-19: no page says whose."
+    },
+    {
+      "name": "Shore Field Hockey",
+      "club": null,
+      "note": "Sunshine 2025: Shore Byrds and TC Shore are both clubs; no page says whose."
+    },
+    {
+      "name": "Stampede Field Hockey Black",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\" (two New York Stampedes)."
+    },
+    {
+      "name": "Stampede Field Hockey Lime",
+      "club": null,
+      "note": "Monroeville NITQ 2026 U-19: as \"Stampede U14\"."
+    },
+    {
+      "name": "U19 Stampede Lime",
+      "club": null,
+      "note": "NIT 2025 U-19: as \"Stampede U14\"."
+    },
+    {
+      "name": "Storm",
+      "club": null,
+      "note": "Brighton NITQ 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Surge Orange",
+      "club": null,
+      "note": "Monroeville NITQ 2026 U-16: Electric Surge and Elevate/SURGE both play; no page says whose."
+    },
+    {
+      "name": "Thunder",
+      "club": null,
+      "note": "NIT 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Tsunami",
+      "club": null,
+      "note": "NIT 2025 U-19: no page says whose."
+    },
+    {
+      "name": "U16 Chi",
+      "club": null,
+      "note": "Virginia Beach NITQ 2026 U-16: no page says whose."
+    },
+    {
+      "name": "U16 Hawks",
+      "club": null,
+      "note": "Sunshine 2025 and NIT 2025 U-16: not SF Hawks, who play as \"SF Hawks\"; no page says whose."
+    },
+    {
+      "name": "U16 Rise",
+      "club": null,
+      "note": "RCC Region 10 2025 U-16: no page says whose."
+    },
+    {
+      "name": "UN1TEDFH",
+      "club": null,
+      "note": "NIT 2025 U-16: no page says whose."
     }
   ]
 }

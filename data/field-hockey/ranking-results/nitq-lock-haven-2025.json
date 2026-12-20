@@ -1,0 +1,2514 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            },
+            {
+              "label": "AGH U16 Silver",
+              "seed": null,
+              "team": "agh-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U16",
+              "seed": null,
+              "team": "krossfire-fhc-u16"
+            },
+            {
+              "label": "Blue Lions",
+              "seed": null,
+              "team": "blue-lions"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt Elite Blue",
+              "seed": null,
+              "team": "centercourt-elite-blue"
+            },
+            {
+              "label": "PA United White",
+              "seed": null,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Blaze",
+              "seed": null,
+              "team": "mayhem-blaze"
+            },
+            {
+              "label": "Krossfire FHC U16",
+              "seed": null,
+              "team": "krossfire-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 Silver",
+              "seed": null,
+              "team": "agh-u16-silver"
+            },
+            {
+              "label": "Centercourt Elite Blue",
+              "seed": null,
+              "team": "centercourt-elite-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions",
+              "seed": null,
+              "team": "blue-lions"
+            },
+            {
+              "label": "Mayhem Blaze",
+              "seed": null,
+              "team": "mayhem-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt Elite Blue",
+              "seed": 1,
+              "team": "centercourt-elite-blue"
+            },
+            {
+              "label": "Mayhem Blaze",
+              "seed": 1,
+              "team": "mayhem-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 4th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 Silver",
+              "seed": 2,
+              "team": "agh-u16-silver"
+            },
+            {
+              "label": "Krossfire FHC U16",
+              "seed": 3,
+              "team": "krossfire-fhc-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions",
+              "seed": 2,
+              "team": "blue-lions"
+            },
+            {
+              "label": "PA United White",
+              "seed": 3,
+              "team": "pa-united-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool B",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Krossfire U16 Black",
+              "seed": null,
+              "team": "krossfire-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Tungsten",
+              "seed": null,
+              "team": "pa-revolution-tungsten"
+            },
+            {
+              "label": "AGH U14 Elite 1",
+              "seed": null,
+              "team": "agh-u14-elite-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": null,
+              "team": "williamsville-stampede-lime"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            },
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Tungsten",
+              "seed": null,
+              "team": "pa-revolution-tungsten"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Krossfire U16 Black",
+              "seed": null,
+              "team": "krossfire-u16-black"
+            },
+            {
+              "label": "AGH U14 Elite 1",
+              "seed": null,
+              "team": "agh-u14-elite-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool E",
+          "score": [
+            7,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": null,
+              "team": "williamsville-stampede-lime"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool B",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "AGH U14 Elite 1",
+              "seed": null,
+              "team": "agh-u14-elite-1"
+            },
+            {
+              "label": "Alley Cats",
+              "seed": null,
+              "team": "alley-cats"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Tungsten",
+              "seed": null,
+              "team": "pa-revolution-tungsten"
+            },
+            {
+              "label": "Krossfire U16 Black",
+              "seed": null,
+              "team": "krossfire-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": null,
+              "team": "williamsville-stampede-lime"
+            },
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alley Cats",
+              "seed": 1,
+              "team": "alley-cats"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": 1,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution Tungsten",
+              "seed": 4,
+              "team": "pa-revolution-tungsten"
+            },
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": 4,
+              "team": "williamsville-stampede-lime"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U14 Elite 1",
+              "seed": 2,
+              "team": "agh-u14-elite-1"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": 3,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": 2,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "Krossfire U16 Black",
+              "seed": 3,
+              "team": "krossfire-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            },
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": null,
+              "team": "williamsville-stampede-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U14 Elite 2",
+              "seed": null,
+              "team": "agh-u14-elite-2"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FSC 2",
+              "seed": null,
+              "team": "fsc-2"
+            },
+            {
+              "label": "Rye Academy U16",
+              "seed": null,
+              "team": "rye-academy-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AGH U14 Elite 2",
+              "seed": null,
+              "team": "agh-u14-elite-2"
+            },
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": null,
+              "team": "williamsville-stampede-black"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "FSC 2",
+              "seed": null,
+              "team": "fsc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy U16",
+              "seed": null,
+              "team": "rye-academy-u16"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            },
+            {
+              "label": "X-Calibur Freedom",
+              "seed": null,
+              "team": "x-calibur-freedom"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U14 Elite 2",
+              "seed": null,
+              "team": "agh-u14-elite-2"
+            },
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": null,
+              "team": "williamsville-stampede-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            },
+            {
+              "label": "FSC 2",
+              "seed": null,
+              "team": "fsc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool D",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hail",
+              "seed": null,
+              "team": "high-styx-hail"
+            },
+            {
+              "label": "Rye Academy U16",
+              "seed": null,
+              "team": "rye-academy-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur Freedom",
+              "seed": 1,
+              "team": "x-calibur-freedom"
+            },
+            {
+              "label": "FSC 2",
+              "seed": 1,
+              "team": "fsc-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": 4,
+              "team": "williamsville-stampede-black"
+            },
+            {
+              "label": "High Styx Hail",
+              "seed": 4,
+              "team": "high-styx-hail"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Burn",
+              "seed": 2,
+              "team": "mayhem-burn"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": 3,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-14",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy U16",
+              "seed": 2,
+              "team": "rye-academy-u16"
+            },
+            {
+              "label": "AGH U14 Elite 2",
+              "seed": 3,
+              "team": "agh-u14-elite-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "centercourt-elite-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "agh-u16-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 25,
+              "gf": 27,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "alley-cats",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u14-elite-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "krossfire-u16-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revolution-tungsten",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 21,
+              "gf": 22,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "x-calibur-freedom",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "mayhem-burn",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "agh-u14-elite-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -19,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "williamsville-stampede-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "fsc-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "rye-academy-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "centercourt-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "high-styx-hail",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-wildfire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "centercourt-fhc-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "rye-fha",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "williamsville-stampede-lime",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-blaze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-lions",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "krossfire-fhc-u16",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u14-elite-1",
+          "name": "AGH U14 Elite 1"
+        },
+        {
+          "club": null,
+          "key": "agh-u14-elite-2",
+          "name": "AGH U14 Elite 2"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-silver",
+          "name": "AGH U16 Silver"
+        },
+        {
+          "club": null,
+          "key": "alley-cats",
+          "name": "Alley Cats"
+        },
+        {
+          "club": null,
+          "key": "blue-lions",
+          "name": "Blue Lions"
+        },
+        {
+          "club": null,
+          "key": "centercourt-elite-blue",
+          "name": "Centercourt Elite Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-green",
+          "name": "Centercourt FHC Green"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-white",
+          "name": "Centercourt FHC White"
+        },
+        {
+          "club": null,
+          "key": "fsc-2",
+          "name": "FSC 2"
+        },
+        {
+          "club": null,
+          "key": "high-styx-hail",
+          "name": "High Styx Hail"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc-u16",
+          "name": "Krossfire FHC U16"
+        },
+        {
+          "club": null,
+          "key": "krossfire-u16-black",
+          "name": "Krossfire U16 Black"
+        },
+        {
+          "club": null,
+          "key": "mayhem-blaze",
+          "name": "Mayhem Blaze"
+        },
+        {
+          "club": null,
+          "key": "mayhem-burn",
+          "name": "Mayhem Burn"
+        },
+        {
+          "club": null,
+          "key": "mayhem-wildfire",
+          "name": "Mayhem Wildfire"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution-tungsten",
+          "name": "PA Revolution Tungsten"
+        },
+        {
+          "club": null,
+          "key": "pa-united-white",
+          "name": "PA United White"
+        },
+        {
+          "club": null,
+          "key": "rye-academy-u16",
+          "name": "Rye Academy U16"
+        },
+        {
+          "club": null,
+          "key": "rye-fha",
+          "name": "Rye FHA"
+        },
+        {
+          "club": null,
+          "key": "williamsville-stampede-black",
+          "name": "Williamsville Stampede Black"
+        },
+        {
+          "club": null,
+          "key": "williamsville-stampede-lime",
+          "name": "Williamsville Stampede Lime"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-freedom",
+          "name": "X-Calibur Freedom"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            },
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": null,
+              "team": "williamsville-stampede-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            },
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            },
+            {
+              "label": "Krossfire FHC U19",
+              "seed": null,
+              "team": "krossfire-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": null,
+              "team": "williamsville-stampede-black"
+            },
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": null,
+              "team": "williamsville-stampede-lime"
+            },
+            {
+              "label": "U19 WC Eagles J",
+              "seed": null,
+              "team": "u19-wc-eagles-j"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U19",
+              "seed": null,
+              "team": "krossfire-fhc-u19"
+            },
+            {
+              "label": "U19 WC Eagles K",
+              "seed": null,
+              "team": "u19-wc-eagles-k"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles J",
+              "seed": null,
+              "team": "u19-wc-eagles-j"
+            },
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fury",
+              "seed": null,
+              "team": "mayhem-fury"
+            },
+            {
+              "label": "Centercourt FHC Green",
+              "seed": null,
+              "team": "centercourt-fhc-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles K",
+              "seed": null,
+              "team": "u19-wc-eagles-k"
+            },
+            {
+              "label": "Irondequoit Fury",
+              "seed": null,
+              "team": "irondequoit-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            },
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": null,
+              "team": "williamsville-stampede-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": 1,
+              "team": "pa-revs-graphite"
+            },
+            {
+              "label": "Mayhem Fury",
+              "seed": 1,
+              "team": "mayhem-fury"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC U19",
+              "seed": 1,
+              "team": "krossfire-fhc-u19"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": 1,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles J",
+              "seed": 2,
+              "team": "u19-wc-eagles-j"
+            },
+            {
+              "label": "AGH U16 3",
+              "seed": 3,
+              "team": "agh-u16-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Green",
+              "seed": 2,
+              "team": "centercourt-fhc-green"
+            },
+            {
+              "label": "Williamsville Stampede Lime",
+              "seed": 3,
+              "team": "williamsville-stampede-lime"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles K",
+              "seed": 2,
+              "team": "u19-wc-eagles-k"
+            },
+            {
+              "label": "Williamsville Stampede Black",
+              "seed": 3,
+              "team": "williamsville-stampede-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Rage",
+              "seed": 2,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Irondequoit Fury",
+              "seed": 3,
+              "team": "irondequoit-fury"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            },
+            {
+              "label": "Blue Stripe U19",
+              "seed": null,
+              "team": "blue-stripe-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles L",
+              "seed": null,
+              "team": "u19-wc-eagles-l"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": null,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe U19",
+              "seed": null,
+              "team": "blue-stripe-u19"
+            },
+            {
+              "label": "U19 WC Eagles L",
+              "seed": null,
+              "team": "u19-wc-eagles-l"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt",
+              "seed": null,
+              "team": "centercourt"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 WC Eagles L",
+              "seed": 1,
+              "team": "u19-wc-eagles-l"
+            },
+            {
+              "label": "Centercourt",
+              "seed": 1,
+              "team": "centercourt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe U19",
+              "seed": 2,
+              "team": "blue-stripe-u19"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": 3,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2024-12-15",
+          "field": "Lock Haven University - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": 2,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "Princeton FHC Black",
+              "seed": 3,
+              "team": "princeton-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-revs-graphite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-wc-eagles-j",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "williamsville-stampede-lime",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "krossfire-fhc-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "u19-wc-eagles-k",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "irondequoit-fury",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-wc-eagles-l",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-stripe-u19",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "princeton-fhc-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "centercourt",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "high-styx-wolfpack",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "centercourt-fhc-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "mayhem-rage",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "williamsville-stampede-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "mayhem-fury",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "centercourt-fhc-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "agh-u16-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-3",
+          "name": "AGH U16 3"
+        },
+        {
+          "club": null,
+          "key": "blue-stripe-u19",
+          "name": "Blue Stripe U19"
+        },
+        {
+          "club": null,
+          "key": "centercourt",
+          "name": "Centercourt"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-blue",
+          "name": "Centercourt FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-green",
+          "name": "Centercourt FHC Green"
+        },
+        {
+          "club": null,
+          "key": "high-styx-wolfpack",
+          "name": "High Styx Wolfpack"
+        },
+        {
+          "club": null,
+          "key": "irondequoit-fury",
+          "name": "Irondequoit Fury"
+        },
+        {
+          "club": null,
+          "key": "krossfire-fhc-u19",
+          "name": "Krossfire FHC U19"
+        },
+        {
+          "club": null,
+          "key": "mayhem-fury",
+          "name": "Mayhem Fury"
+        },
+        {
+          "club": null,
+          "key": "mayhem-rage",
+          "name": "Mayhem Rage"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-graphite",
+          "name": "PA REVS GRAPHITE"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "princeton-fhc-black",
+          "name": "Princeton FHC Black"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-j",
+          "name": "U19 WC Eagles J"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-k",
+          "name": "U19 WC Eagles K"
+        },
+        {
+          "club": null,
+          "key": "u19-wc-eagles-l",
+          "name": "U19 WC Eagles L"
+        },
+        {
+          "club": null,
+          "key": "williamsville-stampede-black",
+          "name": "Williamsville Stampede Black"
+        },
+        {
+          "club": null,
+          "key": "williamsville-stampede-lime",
+          "name": "Williamsville Stampede Lime"
+        }
+      ]
+    }
+  ],
+  "end": "2024-12-15",
+  "id": "nitq-lock-haven-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Lock Haven, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Lock Haven, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241202131922999752699fdf90947",
+  "series": "nitq-lock-haven",
+  "sources": [
+    {
+      "quote": "2024 Lock Haven NITQ Dec 14 - 15, 2024 Lock Haven, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20241202131922999752699fdf90947",
+      "what": "TourneyMachine’s results for the 2024 Lock Haven NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Lock Haven | December 14 | … U-19 Girls NIT Qualified Teams: … Lock Haven | December 15 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2024-12-14",
+  "venue": "Lock Haven University"
+}

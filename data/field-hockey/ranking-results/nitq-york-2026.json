@@ -1,0 +1,3220 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            },
+            {
+              "label": "Next Level (PA) U16 Maize",
+              "seed": null,
+              "team": "next-level-pa-u16-maize"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flame",
+              "seed": null,
+              "team": "horizon-flame"
+            },
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "South Jersey Edge 2",
+              "seed": null,
+              "team": "south-jersey-edge-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            },
+            {
+              "label": "WC Eagles U16 G",
+              "seed": null,
+              "team": "wc-eagles-u16-g"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U16 Maize",
+              "seed": null,
+              "team": "next-level-pa-u16-maize"
+            },
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flame",
+              "seed": null,
+              "team": "horizon-flame"
+            },
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 G",
+              "seed": null,
+              "team": "wc-eagles-u16-g"
+            },
+            {
+              "label": "South Jersey Edge 2",
+              "seed": null,
+              "team": "south-jersey-edge-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U16 Maize",
+              "seed": null,
+              "team": "next-level-pa-u16-maize"
+            },
+            {
+              "label": "Horizon Flame",
+              "seed": null,
+              "team": "horizon-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CARBON",
+              "seed": null,
+              "team": "pa-revs-carbon"
+            },
+            {
+              "label": "Power Blue",
+              "seed": null,
+              "team": "power-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 2",
+              "seed": null,
+              "team": "south-jersey-edge-2"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": null,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 G",
+              "seed": null,
+              "team": "wc-eagles-u16-g"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Power Blue",
+              "seed": 4,
+              "team": "power-blue"
+            },
+            {
+              "label": "PA United Silver",
+              "seed": 4,
+              "team": "pa-united-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U16 Maize",
+              "seed": 1,
+              "team": "next-level-pa-u16-maize"
+            },
+            {
+              "label": "WC Eagles U16 G",
+              "seed": 1,
+              "team": "wc-eagles-u16-g"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CARBON",
+              "seed": 3,
+              "team": "pa-revs-carbon"
+            },
+            {
+              "label": "South Jersey Edge 2",
+              "seed": 2,
+              "team": "south-jersey-edge-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": 3,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "Horizon Flame",
+              "seed": 2,
+              "team": "horizon-flame"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "PA REVS TITANIUM",
+              "seed": null,
+              "team": "pa-revs-titanium"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U16 Blue",
+              "seed": null,
+              "team": "next-level-pa-u16-blue"
+            },
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Centercourt FHC U16 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u16-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            16,
+            0
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            },
+            {
+              "label": "PA REVS TITANIUM",
+              "seed": null,
+              "team": "pa-revs-titanium"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Next Level (PA) U16 Blue",
+              "seed": null,
+              "team": "next-level-pa-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            },
+            {
+              "label": "Centercourt FHC U16 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u16-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS TITANIUM",
+              "seed": null,
+              "team": "pa-revs-titanium"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Horizon Flash",
+              "seed": null,
+              "team": "horizon-flash"
+            },
+            {
+              "label": "South Jersey Edge",
+              "seed": null,
+              "team": "south-jersey-edge"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u16-green"
+            },
+            {
+              "label": "Next Level (PA) U16 Blue",
+              "seed": null,
+              "team": "next-level-pa-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            },
+            {
+              "label": "Jersey Intensity",
+              "seed": null,
+              "team": "jersey-intensity"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            8,
+            5
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge",
+              "seed": 1,
+              "team": "south-jersey-edge"
+            },
+            {
+              "label": "Next Level (PA) U16 Blue",
+              "seed": 1,
+              "team": "next-level-pa-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": 4,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Centercourt FHC U16 Green",
+              "seed": 4,
+              "team": "centercourt-fhc-u16-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA REVS TITANIUM",
+              "seed": 3,
+              "team": "pa-revs-titanium"
+            },
+            {
+              "label": "Philly HC 1",
+              "seed": 2,
+              "team": "philly-hc-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity",
+              "seed": 3,
+              "team": "jersey-intensity"
+            },
+            {
+              "label": "Horizon Flash",
+              "seed": 2,
+              "team": "horizon-flash"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "PA REVS GARNET",
+              "seed": null,
+              "team": "pa-revs-garnet"
+            },
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Poppy",
+              "seed": null,
+              "team": "warhawks-u16-poppy"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Cyclone",
+              "seed": null,
+              "team": "mayhem-cyclone"
+            },
+            {
+              "label": "Centercourt FHC U16 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            },
+            {
+              "label": "PA REVS GARNET",
+              "seed": null,
+              "team": "pa-revs-garnet"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u16-blue"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U16 Poppy",
+              "seed": null,
+              "team": "warhawks-u16-poppy"
+            },
+            {
+              "label": "Mayhem Cyclone",
+              "seed": null,
+              "team": "mayhem-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity U16",
+              "seed": null,
+              "team": "jersey-intensity-u16"
+            },
+            {
+              "label": "PA REVS GARNET",
+              "seed": null,
+              "team": "pa-revs-garnet"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats",
+              "seed": null,
+              "team": "alleycats"
+            },
+            {
+              "label": "Horizon Fire",
+              "seed": null,
+              "team": "horizon-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Mayhem Cyclone",
+              "seed": null,
+              "team": "mayhem-cyclone"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U16 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u16-blue"
+            },
+            {
+              "label": "Warhawks U16 Poppy",
+              "seed": null,
+              "team": "warhawks-u16-poppy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Jersey Intensity U16",
+              "seed": 4,
+              "team": "jersey-intensity-u16"
+            },
+            {
+              "label": "Mayhem Cyclone",
+              "seed": 4,
+              "team": "mayhem-cyclone"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats",
+              "seed": 1,
+              "team": "alleycats"
+            },
+            {
+              "label": "Centercourt FHC U16 Blue",
+              "seed": 1,
+              "team": "centercourt-fhc-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA REVS GARNET",
+              "seed": 3,
+              "team": "pa-revs-garnet"
+            },
+            {
+              "label": "Warhawks U16 Poppy",
+              "seed": 2,
+              "team": "warhawks-u16-poppy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": 3,
+              "team": "pa-power"
+            },
+            {
+              "label": "Horizon Fire",
+              "seed": 2,
+              "team": "horizon-fire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 29,
+              "gf": 30,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "next-level-pa-u16-maize",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-flame",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revs-carbon",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "power-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 35,
+              "gf": 35,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "south-jersey-edge",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-flash",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revs-titanium",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -25,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "high-styx-thunder",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 24,
+              "gf": 25,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "alleycats",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "horizon-fire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revs-garnet",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "jersey-intensity-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "centercourt-fhc-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-u16-poppy",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-power",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "mayhem-cyclone",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "next-level-pa-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "philly-hc-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "jersey-intensity",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "centercourt-fhc-u16-green",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u16-g",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "alleycats-jaguars",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-united-silver",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats",
+          "name": "AlleyCats"
+        },
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "AlleyCats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u16-blue",
+          "name": "Centercourt FHC U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u16-green",
+          "name": "Centercourt FHC U16 Green"
+        },
+        {
+          "club": null,
+          "key": "high-styx-thunder",
+          "name": "High Styx Thunder"
+        },
+        {
+          "club": null,
+          "key": "horizon-fire",
+          "name": "Horizon Fire"
+        },
+        {
+          "club": null,
+          "key": "horizon-flame",
+          "name": "Horizon Flame"
+        },
+        {
+          "club": null,
+          "key": "horizon-flash",
+          "name": "Horizon Flash"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity",
+          "name": "Jersey Intensity"
+        },
+        {
+          "club": null,
+          "key": "jersey-intensity-u16",
+          "name": "Jersey Intensity U16"
+        },
+        {
+          "club": null,
+          "key": "mayhem-cyclone",
+          "name": "Mayhem Cyclone"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-u16-blue",
+          "name": "Next Level (PA) U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-u16-maize",
+          "name": "Next Level (PA) U16 Maize"
+        },
+        {
+          "club": null,
+          "key": "pa-power",
+          "name": "Pa Power"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-carbon",
+          "name": "PA REVS CARBON"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-garnet",
+          "name": "PA REVS GARNET"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-titanium",
+          "name": "PA REVS TITANIUM"
+        },
+        {
+          "club": null,
+          "key": "pa-united-silver",
+          "name": "PA United Silver"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-1",
+          "name": "Philly HC 1"
+        },
+        {
+          "club": null,
+          "key": "power-blue",
+          "name": "Power Blue"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge",
+          "name": "South Jersey Edge"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-2",
+          "name": "South Jersey Edge 2"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u16-poppy",
+          "name": "Warhawks U16 Poppy"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16-g",
+          "name": "WC Eagles U16 G"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 2",
+              "seed": null,
+              "team": "south-jersey-edge-2"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            },
+            {
+              "label": "JIFH",
+              "seed": null,
+              "team": "jifh"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u19-green"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 2",
+              "seed": null,
+              "team": "south-jersey-edge-2"
+            },
+            {
+              "label": "WC Eagles U19 L",
+              "seed": null,
+              "team": "wc-eagles-u19-l"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "JIFH",
+              "seed": null,
+              "team": "jifh"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            },
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 L",
+              "seed": null,
+              "team": "wc-eagles-u19-l"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "JIFH",
+              "seed": null,
+              "team": "jifh"
+            },
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 1",
+              "seed": null,
+              "team": "philly-hc-1"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 2",
+              "seed": 1,
+              "team": "south-jersey-edge-2"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": 1,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Burn",
+              "seed": 3,
+              "team": "mayhem-burn"
+            },
+            {
+              "label": "Philly HC 1",
+              "seed": 2,
+              "team": "philly-hc-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "JIFH",
+              "seed": 3,
+              "team": "jifh"
+            },
+            {
+              "label": "WC Eagles U19 L",
+              "seed": 2,
+              "team": "wc-eagles-u19-l"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            11,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 K",
+              "seed": null,
+              "team": "wc-eagles-u19-k"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u19-blue"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            },
+            {
+              "label": "South Jersey Edge 1",
+              "seed": null,
+              "team": "south-jersey-edge-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Tsunami",
+              "seed": null,
+              "team": "norlanco-stix-tsunami"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u19-blue"
+            },
+            {
+              "label": "WC Eagles U19 K",
+              "seed": null,
+              "team": "wc-eagles-u19-k"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            },
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Tsunami",
+              "seed": null,
+              "team": "norlanco-stix-tsunami"
+            },
+            {
+              "label": "South Jersey Edge 1",
+              "seed": null,
+              "team": "south-jersey-edge-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            },
+            {
+              "label": "WC Eagles U19 K",
+              "seed": null,
+              "team": "wc-eagles-u19-k"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Blue",
+              "seed": null,
+              "team": "centercourt-fhc-u19-blue"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Tsunami",
+              "seed": null,
+              "team": "norlanco-stix-tsunami"
+            },
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": null,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 1",
+              "seed": null,
+              "team": "south-jersey-edge-1"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": null,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 K",
+              "seed": 1,
+              "team": "wc-eagles-u19-k"
+            },
+            {
+              "label": "AlleyCats Jaguars",
+              "seed": 1,
+              "team": "alleycats-jaguars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": 4,
+              "team": "majestx"
+            },
+            {
+              "label": "PA REVS GRAPHITE",
+              "seed": 4,
+              "team": "pa-revs-graphite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Blue",
+              "seed": 3,
+              "team": "centercourt-fhc-u19-blue"
+            },
+            {
+              "label": "South Jersey Edge 1",
+              "seed": 2,
+              "team": "south-jersey-edge-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Tsunami",
+              "seed": 3,
+              "team": "norlanco-stix-tsunami"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": 2,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            },
+            {
+              "label": "Philly HC 3",
+              "seed": null,
+              "team": "philly-hc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "WC Eagles U19 J",
+              "seed": null,
+              "team": "wc-eagles-u19-j"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U19 Maize",
+              "seed": null,
+              "team": "next-level-pa-u19-maize"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Horizon Thunder",
+              "seed": null,
+              "team": "horizon-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 3",
+              "seed": null,
+              "team": "philly-hc-3"
+            },
+            {
+              "label": "WC Eagles U19 J",
+              "seed": null,
+              "team": "wc-eagles-u19-j"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Horizon Thunder",
+              "seed": null,
+              "team": "horizon-thunder"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U19 Maize",
+              "seed": null,
+              "team": "next-level-pa-u19-maize"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 J",
+              "seed": null,
+              "team": "wc-eagles-u19-j"
+            },
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": null,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "Philly HC 3",
+              "seed": null,
+              "team": "philly-hc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": null,
+              "team": "centercourt-fhc-blue"
+            },
+            {
+              "label": "Pa Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA) U19 Maize",
+              "seed": null,
+              "team": "next-level-pa-u19-maize"
+            },
+            {
+              "label": "Horizon Thunder",
+              "seed": null,
+              "team": "horizon-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly HC 3",
+              "seed": 4,
+              "team": "philly-hc-3"
+            },
+            {
+              "label": "Horizon Thunder",
+              "seed": 4,
+              "team": "horizon-thunder"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U19 J",
+              "seed": 1,
+              "team": "wc-eagles-u19-j"
+            },
+            {
+              "label": "Next Level (PA) U19 Maize",
+              "seed": 1,
+              "team": "next-level-pa-u19-maize"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": 3,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "Centercourt FHC Blue",
+              "seed": 2,
+              "team": "centercourt-fhc-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "York College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pa Power",
+              "seed": 3,
+              "team": "pa-power"
+            },
+            {
+              "label": "PA REVS QUARTZ",
+              "seed": 2,
+              "team": "pa-revs-quartz"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "wc-eagles-u19-l",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "mayhem-burn",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u19-k",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-wildfire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 15,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "centercourt-fhc-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -30,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "majestx",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u19-j",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 11,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revs-quartz",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "souderton-strikers-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "philly-hc-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 22,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "next-level-pa-u19-maize",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "centercourt-fhc-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-power",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "horizon-thunder",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "alleycats-jaguars",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 22,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "south-jersey-edge-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 10,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "norlanco-stix-tsunami",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -27,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-graphite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cpfh-lilac",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "philly-hc-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "jifh",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-u19-green",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-jaguars",
+          "name": "AlleyCats Jaguars"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-blue",
+          "name": "Centercourt FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u19-blue",
+          "name": "Centercourt FHC U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u19-green",
+          "name": "Centercourt FHC U19 Green"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac",
+          "name": "CPFH Lilac"
+        },
+        {
+          "club": null,
+          "key": "horizon-thunder",
+          "name": "Horizon Thunder"
+        },
+        {
+          "club": null,
+          "key": "jifh",
+          "name": "JIFH"
+        },
+        {
+          "club": null,
+          "key": "majestx",
+          "name": "Majestx"
+        },
+        {
+          "club": null,
+          "key": "mayhem-burn",
+          "name": "Mayhem Burn"
+        },
+        {
+          "club": null,
+          "key": "mayhem-wildfire",
+          "name": "Mayhem Wildfire"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa-u19-maize",
+          "name": "Next Level (PA) U19 Maize"
+        },
+        {
+          "club": null,
+          "key": "norlanco-stix-tsunami",
+          "name": "Norlanco Stix Tsunami"
+        },
+        {
+          "club": null,
+          "key": "pa-power",
+          "name": "Pa Power"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-graphite",
+          "name": "PA REVS GRAPHITE"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-quartz",
+          "name": "PA REVS QUARTZ"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-1",
+          "name": "Philly HC 1"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-3",
+          "name": "Philly HC 3"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-gold",
+          "name": "Souderton Strikers Gold"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-1",
+          "name": "South Jersey Edge 1"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-2",
+          "name": "South Jersey Edge 2"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-j",
+          "name": "WC Eagles U19 J"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-k",
+          "name": "WC Eagles U19 K"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u19-l",
+          "name": "WC Eagles U19 L"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-04",
+  "id": "nitq-york-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, York, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "York, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512222035425041ce239ccead741",
+  "series": "nitq-york",
+  "sources": [
+    {
+      "quote": "2026 York College NITQ Jan 3 - 4, 2026 York, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512222035425041ce239ccead741",
+      "what": "TourneyMachine’s results for the 2026 York College NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … York College of PA (PA) January 3-4, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-03",
+  "venue": "York College of Pennsylvania"
+}

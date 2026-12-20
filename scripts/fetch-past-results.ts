@@ -44,6 +44,7 @@ import { runCliIfMain } from './cli';
 import { TM_EDITIONS } from './lib/past-results-editions';
 import { NITQ_TM_EDITIONS } from './lib/nitq-editions';
 import { RANKING_TM_EDITIONS } from './lib/ranking-results-editions';
+import { HISTORY_TM_EDITIONS } from './lib/rating-history-editions';
 import { assembleTmEdition, keptTmDivisions, type TmEditionConfig } from './lib/past-results-tm';
 
 const USAGE =
@@ -52,7 +53,7 @@ const USAGE =
 /** Each list of editions and the folder, under data/field-hockey/, its files are written to. */
 export const EDITION_SETS = {
   past: { editions: TM_EDITIONS, folder: 'past-results' },
-  ranking: { editions: [...RANKING_TM_EDITIONS, ...NITQ_TM_EDITIONS], folder: 'ranking-results' },
+  ranking: { editions: [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS], folder: 'ranking-results' },
 } as const satisfies Record<string, { editions: readonly TmEditionConfig[]; folder: string }>;
 type SetName = keyof typeof EDITION_SETS;
 

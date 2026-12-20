@@ -2773,7 +2773,7 @@
     "href": null
   },
   "notes": [
-    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament, read from USA Field Hockey’s results sheets: the sheets print each game’s score, not its stage, and a crossover game sometimes a shorter name for a team, which is the team its pool games name."
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament, read from USA Field Hockey’s results sheets: the sheets print each game’s score, not its stage, and a crossover game sometimes a shorter name for a team, which is the team its pool games name. A crossover the sheet names only by pool places (“A4 v F4”), and a game against an empty pool slot (printed “0”, scored 3-0), is not kept."
   ],
   "organizer": "USA Field Hockey",
   "place": "Ellicott City, Md.",
@@ -2792,7 +2792,7 @@
       "what": "USA Field Hockey’s U-19 Girls game-by-game results sheet for the qualifier (PDF)"
     },
     {
-      "quote": "Meadowbrook Athletic Center (MD) January 3-4, 2026 U-16 & U-19",
+      "quote": "2025-26 NITQ Host Locations … Meadowbrook Athletic Center (MD) January 3-4, 2026 U-16 & U-19",
       "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
       "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
     }

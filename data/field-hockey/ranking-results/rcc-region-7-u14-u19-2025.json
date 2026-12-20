@@ -1,0 +1,1924 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": 3,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Hymax",
+              "seed": 3,
+              "team": "hymax"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Jackals",
+              "seed": 3,
+              "team": "jackals"
+            },
+            {
+              "label": "TC Shore",
+              "seed": 3,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": 1,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": 2,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": 1,
+              "team": "h2o"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": 2,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Jackals",
+              "seed": null,
+              "team": "jackals"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": 1,
+              "team": "warhawks"
+            },
+            {
+              "label": "Next Level",
+              "seed": 2,
+              "team": "next-level"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Empower",
+              "seed": 2,
+              "team": "empower"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "H2O",
+              "seed": null,
+              "team": "h2o"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks",
+              "seed": null,
+              "team": "de-sharks"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "freedom-hky"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "de-sharks",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "maryland-legacy",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "jackals",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "h2o",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "empower",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 5,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 1,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "washington-wolves",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "hymax",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "de-sharks",
+          "name": "DE Sharks"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h2o",
+          "name": "H2O"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "jackals",
+          "name": "Jackals"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy",
+          "name": "Maryland Legacy"
+        },
+        {
+          "club": null,
+          "key": "next-level",
+          "name": "Next Level"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H20 U19",
+              "seed": null,
+              "team": "h20-u19"
+            },
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "H20 U19",
+              "seed": null,
+              "team": "h20-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": 3,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "Maryland Legacy",
+              "seed": 3,
+              "team": "maryland-legacy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks",
+              "seed": 3,
+              "team": "warhawks"
+            },
+            {
+              "label": "TC Shore",
+              "seed": 3,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": 1,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Delaware Sharks",
+              "seed": 2,
+              "team": "delaware-sharks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": 1,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": 2,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Maryland Legacy",
+              "seed": null,
+              "team": "maryland-legacy"
+            },
+            {
+              "label": "Warhawks",
+              "seed": null,
+              "team": "warhawks"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level",
+              "seed": 1,
+              "team": "next-level"
+            },
+            {
+              "label": "H20 U19",
+              "seed": 2,
+              "team": "h20-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": 1,
+              "team": "southern-maryland-eliminators"
+            },
+            {
+              "label": "Hymax",
+              "seed": 2,
+              "team": "hymax"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 4",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Hockey",
+              "seed": null,
+              "team": "alpha-hockey"
+            },
+            {
+              "label": "TC Shore",
+              "seed": null,
+              "team": "tc-shore"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "H20 U19",
+              "seed": null,
+              "team": "h20-u19"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves",
+              "seed": null,
+              "team": "washington-wolves"
+            },
+            {
+              "label": "Next Level",
+              "seed": null,
+              "team": "next-level"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Southern Maryland Eliminators",
+              "seed": null,
+              "team": "southern-maryland-eliminators"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 1",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Delaware Sharks",
+              "seed": null,
+              "team": "delaware-sharks"
+            },
+            {
+              "label": "H20 U19",
+              "seed": null,
+              "team": "h20-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Troy Park - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds",
+              "seed": null,
+              "team": "shore-byrds"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "next-level"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "h20-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "alpha-hockey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "southern-maryland-eliminators",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "shore-byrds",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "washington-wolves",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "hymax",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "tc-shore",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "next-level",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "delaware-sharks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "maryland-legacy",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-hockey",
+          "name": "Alpha Hockey"
+        },
+        {
+          "club": null,
+          "key": "delaware-sharks",
+          "name": "Delaware Sharks"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "h20-u19",
+          "name": "H20 U19"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "maryland-legacy",
+          "name": "Maryland Legacy"
+        },
+        {
+          "club": null,
+          "key": "next-level",
+          "name": "Next Level"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds",
+          "name": "Shore Byrds"
+        },
+        {
+          "club": null,
+          "key": "southern-maryland-eliminators",
+          "name": "Southern Maryland Eliminators"
+        },
+        {
+          "club": null,
+          "key": "tc-shore",
+          "name": "TC Shore"
+        },
+        {
+          "club": null,
+          "key": "warhawks",
+          "name": "Warhawks"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves",
+          "name": "Washington Wolves"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-25",
+  "id": "rcc-region-7-u14-u19-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 7 (U-14, U-19)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Elkridge, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202505121304106943696a2b3ddf748",
+  "series": "rcc-region-7",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 7 U14 and U19 Club Championship May 24 - 25, 2025 Elkridge, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202505121304106943696a2b3ddf748",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 7 U14 and U19 Club Championship"
+    }
+  ],
+  "start": "2025-05-24",
+  "venue": null
+}

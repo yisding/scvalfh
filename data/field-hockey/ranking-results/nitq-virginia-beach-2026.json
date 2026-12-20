@@ -1,0 +1,3339 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            },
+            {
+              "label": "Relentless U16 Torch",
+              "seed": null,
+              "team": "relentless-u16-torch"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "Saints Red",
+              "seed": null,
+              "team": "saints-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U16 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u16-orange"
+            },
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 7",
+              "seed": null,
+              "team": "agh-u16-7"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints Red",
+              "seed": null,
+              "team": "saints-red"
+            },
+            {
+              "label": "Relentless U16 Torch",
+              "seed": null,
+              "team": "relentless-u16-torch"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 7",
+              "seed": null,
+              "team": "agh-u16-7"
+            },
+            {
+              "label": "Elevate FHC U16 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints Red",
+              "seed": null,
+              "team": "saints-red"
+            },
+            {
+              "label": "Omega Yellow",
+              "seed": null,
+              "team": "omega-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless U16 Torch",
+              "seed": null,
+              "team": "relentless-u16-torch"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": null,
+              "team": "shore-byrds-ravens"
+            },
+            {
+              "label": "AGH U16 7",
+              "seed": null,
+              "team": "agh-u16-7"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Silver",
+              "seed": null,
+              "team": "texas-pride-silver"
+            },
+            {
+              "label": "Elevate FHC U16 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": 4,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "Texas Pride Silver",
+              "seed": 4,
+              "team": "texas-pride-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Saints Red",
+              "seed": 1,
+              "team": "saints-red"
+            },
+            {
+              "label": "AGH U16 7",
+              "seed": 1,
+              "team": "agh-u16-7"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Omega Yellow",
+              "seed": 3,
+              "team": "omega-yellow"
+            },
+            {
+              "label": "Shore Byrds Ravens",
+              "seed": 2,
+              "team": "shore-byrds-ravens"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U16 Orange",
+              "seed": 3,
+              "team": "elevate-fhc-u16-orange"
+            },
+            {
+              "label": "Relentless U16 Torch",
+              "seed": 2,
+              "team": "relentless-u16-torch"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            },
+            {
+              "label": "BULL CITY BLACK",
+              "seed": null,
+              "team": "bull-city-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "U16 High Voltage",
+              "seed": null,
+              "team": "u16-high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Gold",
+              "seed": null,
+              "team": "focus-gold"
+            },
+            {
+              "label": "Elevate FHC U16 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u16-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            },
+            {
+              "label": "Next Level u16 Navy",
+              "seed": null,
+              "team": "next-level-u16-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY BLACK",
+              "seed": null,
+              "team": "bull-city-black"
+            },
+            {
+              "label": "U16 High Voltage",
+              "seed": null,
+              "team": "u16-high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            },
+            {
+              "label": "Focus Gold",
+              "seed": null,
+              "team": "focus-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U16 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u16-yellow"
+            },
+            {
+              "label": "Next Level u16 Navy",
+              "seed": null,
+              "team": "next-level-u16-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY BLACK",
+              "seed": null,
+              "team": "bull-city-black"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 High Voltage",
+              "seed": null,
+              "team": "u16-high-voltage"
+            },
+            {
+              "label": "Freedom HKY 3",
+              "seed": null,
+              "team": "freedom-hky-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Navy",
+              "seed": null,
+              "team": "next-level-u16-navy"
+            },
+            {
+              "label": "Focus Gold",
+              "seed": null,
+              "team": "focus-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U16 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u16-yellow"
+            },
+            {
+              "label": "AGH U16 6",
+              "seed": null,
+              "team": "agh-u16-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY BLACK",
+              "seed": 1,
+              "team": "bull-city-black"
+            },
+            {
+              "label": "Elevate FHC U16 Yellow",
+              "seed": 1,
+              "team": "elevate-fhc-u16-yellow"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": 4,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "Next Level u16 Navy",
+              "seed": 4,
+              "team": "next-level-u16-navy"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 3",
+              "seed": 3,
+              "team": "freedom-hky-3"
+            },
+            {
+              "label": "Focus Gold",
+              "seed": 2,
+              "team": "focus-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 6",
+              "seed": 3,
+              "team": "agh-u16-6"
+            },
+            {
+              "label": "U16 High Voltage",
+              "seed": 2,
+              "team": "u16-high-voltage"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "BULL CITY BRONZE",
+              "seed": null,
+              "team": "bull-city-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "JHS U16",
+              "seed": null,
+              "team": "jhs-u16"
+            },
+            {
+              "label": "Saints White",
+              "seed": null,
+              "team": "saints-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 9",
+              "seed": null,
+              "team": "freedom-hky-9"
+            },
+            {
+              "label": "Relentless U16 Flame",
+              "seed": null,
+              "team": "relentless-u16-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Chi",
+              "seed": null,
+              "team": "u16-chi"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "JHS U16",
+              "seed": null,
+              "team": "jhs-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Saints White",
+              "seed": null,
+              "team": "saints-white"
+            },
+            {
+              "label": "BULL CITY BRONZE",
+              "seed": null,
+              "team": "bull-city-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U16 Flame",
+              "seed": null,
+              "team": "relentless-u16-flame"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Chi",
+              "seed": null,
+              "team": "u16-chi"
+            },
+            {
+              "label": "Freedom HKY 9",
+              "seed": null,
+              "team": "freedom-hky-9"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Saints White",
+              "seed": null,
+              "team": "saints-white"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY BRONZE",
+              "seed": null,
+              "team": "bull-city-bronze"
+            },
+            {
+              "label": "JHS U16",
+              "seed": null,
+              "team": "jhs-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless U16 Flame",
+              "seed": null,
+              "team": "relentless-u16-flame"
+            },
+            {
+              "label": "U16 Chi",
+              "seed": null,
+              "team": "u16-chi"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "Freedom HKY 9",
+              "seed": null,
+              "team": "freedom-hky-9"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "JHS U16",
+              "seed": 4,
+              "team": "jhs-u16"
+            },
+            {
+              "label": "Freedom HKY 9",
+              "seed": 4,
+              "team": "freedom-hky-9"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY BRONZE",
+              "seed": 1,
+              "team": "bull-city-bronze"
+            },
+            {
+              "label": "Relentless U16 Flame",
+              "seed": 1,
+              "team": "relentless-u16-flame"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Saints White",
+              "seed": 3,
+              "team": "saints-white"
+            },
+            {
+              "label": "U16 Chi",
+              "seed": 2,
+              "team": "u16-chi"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": 3,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": 2,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "saints-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "relentless-u16-torch",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "omega-yellow",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "powerhouse-thunder",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "bull-city-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-high-voltage",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "freedom-hky-3",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-owls",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "bull-city-bronze",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "shore-byrds-blue-jays",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "saints-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "jhs-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "relentless-u16-flame",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-chi",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "freedom-hky-9",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "elevate-fhc-u16-yellow",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 10,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "focus-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "agh-u16-6",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "next-level-u16-navy",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-u16-7",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "shore-byrds-ravens",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "elevate-fhc-u16-orange",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-silver",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-6",
+          "name": "AGH U16 6"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-7",
+          "name": "AGH U16 7"
+        },
+        {
+          "club": null,
+          "key": "bull-city-black",
+          "name": "BULL CITY BLACK"
+        },
+        {
+          "club": null,
+          "key": "bull-city-bronze",
+          "name": "BULL CITY BRONZE"
+        },
+        {
+          "club": null,
+          "key": "elevate-fhc-u16-orange",
+          "name": "Elevate FHC U16 Orange"
+        },
+        {
+          "club": null,
+          "key": "elevate-fhc-u16-yellow",
+          "name": "Elevate FHC U16 Yellow"
+        },
+        {
+          "club": null,
+          "key": "focus-gold",
+          "name": "Focus Gold"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-3",
+          "name": "Freedom HKY 3"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-9",
+          "name": "Freedom HKY 9"
+        },
+        {
+          "club": null,
+          "key": "jhs-u16",
+          "name": "JHS U16"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-navy",
+          "name": "Next Level u16 Navy"
+        },
+        {
+          "club": null,
+          "key": "omega-yellow",
+          "name": "Omega Yellow"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-silver",
+          "name": "PowerHouse Silver"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-thunder",
+          "name": "PowerHouse Thunder"
+        },
+        {
+          "club": null,
+          "key": "relentless-u16-flame",
+          "name": "Relentless U16 Flame"
+        },
+        {
+          "club": null,
+          "key": "relentless-u16-torch",
+          "name": "Relentless U16 Torch"
+        },
+        {
+          "club": null,
+          "key": "saints-red",
+          "name": "Saints Red"
+        },
+        {
+          "club": null,
+          "key": "saints-white",
+          "name": "Saints White"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-blue-jays",
+          "name": "Shore Byrds Blue Jays"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-owls",
+          "name": "Shore Byrds Owls"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-ravens",
+          "name": "Shore Byrds Ravens"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-silver",
+          "name": "Texas Pride Silver"
+        },
+        {
+          "club": null,
+          "key": "u16-chi",
+          "name": "U16 Chi"
+        },
+        {
+          "club": null,
+          "key": "u16-high-voltage",
+          "name": "U16 High Voltage"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "JHS U19",
+              "seed": null,
+              "team": "jhs-u19"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Relentless U19 Torch",
+              "seed": null,
+              "team": "relentless-u19-torch"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": null,
+              "team": "shore-byrds-woodpeckers"
+            },
+            {
+              "label": "U 19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u-19-saints-hockey-rocks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "BULL CITY U19 BRONZE",
+              "seed": null,
+              "team": "bull-city-u19-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "JHS U19",
+              "seed": null,
+              "team": "jhs-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Relentless U19 Torch",
+              "seed": null,
+              "team": "relentless-u19-torch"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY U19 BRONZE",
+              "seed": null,
+              "team": "bull-city-u19-bronze"
+            },
+            {
+              "label": "U 19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u-19-saints-hockey-rocks"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": null,
+              "team": "shore-byrds-woodpeckers"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Torch",
+              "seed": null,
+              "team": "relentless-u19-torch"
+            },
+            {
+              "label": "JHS U19",
+              "seed": null,
+              "team": "jhs-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U 19 Saints Hockey Rocks",
+              "seed": null,
+              "team": "u-19-saints-hockey-rocks"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY U19 BRONZE",
+              "seed": null,
+              "team": "bull-city-u19-bronze"
+            },
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": null,
+              "team": "shore-byrds-woodpeckers"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "JHS U19",
+              "seed": 4,
+              "team": "jhs-u19"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": 4,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Torch",
+              "seed": 1,
+              "team": "relentless-u19-torch"
+            },
+            {
+              "label": "Shore Byrds Woodpeckers",
+              "seed": 1,
+              "team": "shore-byrds-woodpeckers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": 3,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "BULL CITY U19 BRONZE",
+              "seed": 2,
+              "team": "bull-city-u19-bronze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U 19 Saints Hockey Rocks",
+              "seed": 3,
+              "team": "u-19-saints-hockey-rocks"
+            },
+            {
+              "label": "Focus Black",
+              "seed": 2,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U19 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u19-yellow"
+            },
+            {
+              "label": "U 19 SHR",
+              "seed": null,
+              "team": "u-19-shr"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 High Voltage",
+              "seed": null,
+              "team": "u19-high-voltage"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U 19 SHR",
+              "seed": null,
+              "team": "u-19-shr"
+            },
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            },
+            {
+              "label": "Elevate FHC U19 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u19-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "U19 High Voltage",
+              "seed": null,
+              "team": "u19-high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": null,
+              "team": "agh"
+            },
+            {
+              "label": "Elevate FHC U19 Yellow",
+              "seed": null,
+              "team": "elevate-fhc-u19-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U 19 SHR",
+              "seed": null,
+              "team": "u-19-shr"
+            },
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TCOYO Yang",
+              "seed": null,
+              "team": "tcoyo-yang"
+            },
+            {
+              "label": "U19 High Voltage",
+              "seed": null,
+              "team": "u19-high-voltage"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U 19 SHR",
+              "seed": 1,
+              "team": "u-19-shr"
+            },
+            {
+              "label": "TCOYO Yang",
+              "seed": 1,
+              "team": "tcoyo-yang"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AGH",
+              "seed": 4,
+              "team": "agh"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": 4,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U19 Yellow",
+              "seed": 3,
+              "team": "elevate-fhc-u19-yellow"
+            },
+            {
+              "label": "U19 High Voltage",
+              "seed": 2,
+              "team": "u19-high-voltage"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": 3,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": 2,
+              "team": "shore-byrds-parrotts"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Undertow FHC",
+              "seed": null,
+              "team": "undertow-fhc"
+            },
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Elevate FHC U19 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u19-orange"
+            },
+            {
+              "label": "BULL CITY U19 BLACK",
+              "seed": null,
+              "team": "bull-city-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "Relentless U19 Flame",
+              "seed": null,
+              "team": "relentless-u19-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            },
+            {
+              "label": "Undertow FHC",
+              "seed": null,
+              "team": "undertow-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "Elevate FHC U19 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u19-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY U19 BLACK",
+              "seed": null,
+              "team": "bull-city-u19-black"
+            },
+            {
+              "label": "Relentless U19 Flame",
+              "seed": null,
+              "team": "relentless-u19-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Omega U19",
+              "seed": null,
+              "team": "omega-u19"
+            },
+            {
+              "label": "Freedom HKY 4",
+              "seed": null,
+              "team": "freedom-hky-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints Blue",
+              "seed": null,
+              "team": "saints-blue"
+            },
+            {
+              "label": "Undertow FHC",
+              "seed": null,
+              "team": "undertow-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Flame",
+              "seed": null,
+              "team": "relentless-u19-flame"
+            },
+            {
+              "label": "Elevate FHC U19 Orange",
+              "seed": null,
+              "team": "elevate-fhc-u19-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY U19 BLACK",
+              "seed": null,
+              "team": "bull-city-u19-black"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Undertow FHC",
+              "seed": 4,
+              "team": "undertow-fhc"
+            },
+            {
+              "label": "Elevate FHC U19 Orange",
+              "seed": 4,
+              "team": "elevate-fhc-u19-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Omega U19",
+              "seed": 1,
+              "team": "omega-u19"
+            },
+            {
+              "label": "BULL CITY U19 BLACK",
+              "seed": 1,
+              "team": "bull-city-u19-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 4",
+              "seed": 3,
+              "team": "freedom-hky-4"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": 2,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "Virginia Beach Field House - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Flame",
+              "seed": 3,
+              "team": "relentless-u19-flame"
+            },
+            {
+              "label": "Saints Blue",
+              "seed": 2,
+              "team": "saints-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 12,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "relentless-u19-torch",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "focus-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "texas-pride-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -25,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "jhs-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "u-19-shr",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "shore-byrds-parrotts",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 6,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "elevate-fhc-u19-yellow",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 1,
+              "l": 1,
+              "pts": 2,
+              "t": 2,
+              "team": "agh",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "omega-u19",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "saints-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky-4",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "undertow-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "bull-city-u19-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "shore-byrds-pelicans",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "relentless-u19-flame",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "elevate-fhc-u19-orange",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 8,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "tcoyo-yang",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-high-voltage",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 4,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "shore-byrds-woodpeckers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "bull-city-u19-bronze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "u-19-saints-hockey-rocks",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh",
+          "name": "AGH"
+        },
+        {
+          "club": null,
+          "key": "bull-city-u19-black",
+          "name": "BULL CITY U19 BLACK"
+        },
+        {
+          "club": null,
+          "key": "bull-city-u19-bronze",
+          "name": "BULL CITY U19 BRONZE"
+        },
+        {
+          "club": null,
+          "key": "elevate-fhc-u19-orange",
+          "name": "Elevate FHC U19 Orange"
+        },
+        {
+          "club": null,
+          "key": "elevate-fhc-u19-yellow",
+          "name": "Elevate FHC U19 Yellow"
+        },
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-4",
+          "name": "Freedom HKY 4"
+        },
+        {
+          "club": null,
+          "key": "jhs-u19",
+          "name": "JHS U19"
+        },
+        {
+          "club": null,
+          "key": "omega-u19",
+          "name": "Omega U19"
+        },
+        {
+          "club": null,
+          "key": "relentless-u19-flame",
+          "name": "Relentless U19 Flame"
+        },
+        {
+          "club": null,
+          "key": "relentless-u19-torch",
+          "name": "Relentless U19 Torch"
+        },
+        {
+          "club": null,
+          "key": "saints-blue",
+          "name": "Saints Blue"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-parrotts",
+          "name": "Shore Byrds Parrotts"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-pelicans",
+          "name": "Shore Byrds Pelicans"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-woodpeckers",
+          "name": "Shore Byrds Woodpeckers"
+        },
+        {
+          "club": null,
+          "key": "tcoyo-yang",
+          "name": "TCOYO Yang"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "u-19-saints-hockey-rocks",
+          "name": "U 19 Saints Hockey Rocks"
+        },
+        {
+          "club": null,
+          "key": "u-19-shr",
+          "name": "U 19 SHR"
+        },
+        {
+          "club": null,
+          "key": "u19-high-voltage",
+          "name": "U19 High Voltage"
+        },
+        {
+          "club": null,
+          "key": "undertow-fhc",
+          "name": "Undertow FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-11",
+  "id": "nitq-virginia-beach-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Virginia Beach, Va.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Virginia Beach, Va.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512261912499193c79e481c3d14a",
+  "series": "nitq-virginia-beach",
+  "sources": [
+    {
+      "quote": "2026 Virginia Beach Field House NITQ Jan 10 - 11, 2026 Virginia Beach, VA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512261912499193c79e481c3d14a",
+      "what": "TourneyMachine’s results for the 2026 Virginia Beach Field House NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Virginia Beach Field House (VA) January 10-11, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-10",
+  "venue": "Virginia Beach Field House"
+}

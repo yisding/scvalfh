@@ -1,0 +1,1381 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U14 Lone Star",
+              "seed": null,
+              "team": "u14-lone-star"
+            },
+            {
+              "label": "U14 Windy City",
+              "seed": null,
+              "team": "u14-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Texas Pride",
+              "seed": null,
+              "team": "u14-texas-pride"
+            },
+            {
+              "label": "U14 Gateway",
+              "seed": null,
+              "team": "u14-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Aim",
+              "seed": null,
+              "team": "u14-aim"
+            },
+            {
+              "label": "U14 Louisville Magic",
+              "seed": null,
+              "team": "u14-louisville-magic"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Texas Pride",
+              "seed": null,
+              "team": "u14-texas-pride"
+            },
+            {
+              "label": "U14 Windy City",
+              "seed": null,
+              "team": "u14-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway",
+              "seed": null,
+              "team": "u14-gateway"
+            },
+            {
+              "label": "U14 Aim",
+              "seed": null,
+              "team": "u14-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "U14 Louisville Magic",
+              "seed": null,
+              "team": "u14-louisville-magic"
+            },
+            {
+              "label": "U14 Lone Star",
+              "seed": null,
+              "team": "u14-lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            20,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Windy City",
+              "seed": null,
+              "team": "u14-windy-city"
+            },
+            {
+              "label": "U14 Louisville Magic",
+              "seed": null,
+              "team": "u14-louisville-magic"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway",
+              "seed": null,
+              "team": "u14-gateway"
+            },
+            {
+              "label": "U14 Lone Star",
+              "seed": null,
+              "team": "u14-lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U14 Texas Pride",
+              "seed": null,
+              "team": "u14-texas-pride"
+            },
+            {
+              "label": "U14 Aim",
+              "seed": null,
+              "team": "u14-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U14 Windy City",
+              "seed": null,
+              "team": "u14-windy-city"
+            },
+            {
+              "label": "U14 Aim",
+              "seed": null,
+              "team": "u14-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "U14 Louisville Magic",
+              "seed": null,
+              "team": "u14-louisville-magic"
+            },
+            {
+              "label": "U14 Gateway",
+              "seed": null,
+              "team": "u14-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U14 Lone Star",
+              "seed": null,
+              "team": "u14-lone-star"
+            },
+            {
+              "label": "U14 Texas Pride",
+              "seed": null,
+              "team": "u14-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            16
+          ],
+          "sides": [
+            {
+              "label": "U14 Louisville Magic",
+              "seed": null,
+              "team": "u14-louisville-magic"
+            },
+            {
+              "label": "U14 Texas Pride",
+              "seed": null,
+              "team": "u14-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U14 Lone Star",
+              "seed": null,
+              "team": "u14-lone-star"
+            },
+            {
+              "label": "U14 Aim",
+              "seed": null,
+              "team": "u14-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U14 Gateway",
+              "seed": null,
+              "team": "u14-gateway"
+            },
+            {
+              "label": "U14 Windy City",
+              "seed": null,
+              "team": "u14-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 32,
+              "gf": 32,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "u14-windy-city",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 18,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "u14-gateway",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 23,
+              "gf": 25,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "u14-texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 17,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "u14-aim",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 7,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "u14-lone-star",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -65,
+              "gf": 0,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "u14-louisville-magic",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "u14-aim",
+          "name": "U14 Aim"
+        },
+        {
+          "club": null,
+          "key": "u14-gateway",
+          "name": "U14 Gateway"
+        },
+        {
+          "club": null,
+          "key": "u14-lone-star",
+          "name": "U14 Lone Star"
+        },
+        {
+          "club": null,
+          "key": "u14-louisville-magic",
+          "name": "U14 Louisville Magic"
+        },
+        {
+          "club": null,
+          "key": "u14-texas-pride",
+          "name": "U14 Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "u14-windy-city",
+          "name": "U14 Windy City"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Gateway",
+              "seed": null,
+              "team": "u16-gateway"
+            },
+            {
+              "label": "U16 Texas Pride",
+              "seed": null,
+              "team": "u16-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Windy City",
+              "seed": null,
+              "team": "u16-windy-city"
+            },
+            {
+              "label": "U16 Lonestar",
+              "seed": null,
+              "team": "u16-lonestar"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U16 Rise",
+              "seed": null,
+              "team": "u16-rise"
+            },
+            {
+              "label": "U16 Aim",
+              "seed": null,
+              "team": "u16-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Lonestar",
+              "seed": null,
+              "team": "u16-lonestar"
+            },
+            {
+              "label": "U16 Rise",
+              "seed": null,
+              "team": "u16-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Windy City",
+              "seed": null,
+              "team": "u16-windy-city"
+            },
+            {
+              "label": "U16 Texas Pride",
+              "seed": null,
+              "team": "u16-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U16 Aim",
+              "seed": null,
+              "team": "u16-aim"
+            },
+            {
+              "label": "U16 Gateway",
+              "seed": null,
+              "team": "u16-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Gateway",
+              "seed": null,
+              "team": "u16-gateway"
+            },
+            {
+              "label": "U16 Lonestar",
+              "seed": null,
+              "team": "u16-lonestar"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U16 Aim",
+              "seed": null,
+              "team": "u16-aim"
+            },
+            {
+              "label": "U16 Texas Pride",
+              "seed": null,
+              "team": "u16-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Windy City",
+              "seed": null,
+              "team": "u16-windy-city"
+            },
+            {
+              "label": "U16 Rise",
+              "seed": null,
+              "team": "u16-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U16 Aim",
+              "seed": null,
+              "team": "u16-aim"
+            },
+            {
+              "label": "U16 Windy City",
+              "seed": null,
+              "team": "u16-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U16 Texas Pride",
+              "seed": null,
+              "team": "u16-texas-pride"
+            },
+            {
+              "label": "U16 Lonestar",
+              "seed": null,
+              "team": "u16-lonestar"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Gateway",
+              "seed": null,
+              "team": "u16-gateway"
+            },
+            {
+              "label": "U16 Rise",
+              "seed": null,
+              "team": "u16-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U16 Lonestar",
+              "seed": null,
+              "team": "u16-lonestar"
+            },
+            {
+              "label": "U16 Aim",
+              "seed": null,
+              "team": "u16-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U16 Windy City",
+              "seed": null,
+              "team": "u16-windy-city"
+            },
+            {
+              "label": "U16 Gateway",
+              "seed": null,
+              "team": "u16-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U16 Texas Pride",
+              "seed": null,
+              "team": "u16-texas-pride"
+            },
+            {
+              "label": "U16 Rise",
+              "seed": null,
+              "team": "u16-rise"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 20,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "u16-gateway",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 19,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "u16-windy-city",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 14,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "u16-texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 9,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "u16-aim",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 4,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "u16-lonestar",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -24,
+              "gf": 2,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "u16-rise",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "u16-aim",
+          "name": "U16 Aim"
+        },
+        {
+          "club": null,
+          "key": "u16-gateway",
+          "name": "U16 Gateway"
+        },
+        {
+          "club": null,
+          "key": "u16-lonestar",
+          "name": "U16 Lonestar"
+        },
+        {
+          "club": null,
+          "key": "u16-rise",
+          "name": "U16 Rise"
+        },
+        {
+          "club": null,
+          "key": "u16-texas-pride",
+          "name": "U16 Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "u16-windy-city",
+          "name": "U16 Windy City"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Windy City",
+              "seed": null,
+              "team": "u19-windy-city"
+            },
+            {
+              "label": "U19 Lone Star",
+              "seed": null,
+              "team": "u19-lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Texas Pride",
+              "seed": null,
+              "team": "u19-texas-pride"
+            },
+            {
+              "label": "U19 Gateway",
+              "seed": null,
+              "team": "u19-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Aim",
+              "seed": null,
+              "team": "u19-aim"
+            },
+            {
+              "label": "U19 Lone Star",
+              "seed": null,
+              "team": "u19-lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Sportport",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 Texas Pride",
+              "seed": null,
+              "team": "u19-texas-pride"
+            },
+            {
+              "label": "U19 Windy City",
+              "seed": null,
+              "team": "u19-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-10",
+          "field": "Villa",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 Gateway",
+              "seed": null,
+              "team": "u19-gateway"
+            },
+            {
+              "label": "U19 Aim",
+              "seed": null,
+              "team": "u19-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U19 Gateway",
+              "seed": null,
+              "team": "u19-gateway"
+            },
+            {
+              "label": "U19 Windy City",
+              "seed": null,
+              "team": "u19-windy-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "U19 Texas Pride",
+              "seed": null,
+              "team": "u19-texas-pride"
+            },
+            {
+              "label": "U19 Lone Star",
+              "seed": null,
+              "team": "u19-lone-star"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 Windy City",
+              "seed": null,
+              "team": "u19-windy-city"
+            },
+            {
+              "label": "U19 Aim",
+              "seed": null,
+              "team": "u19-aim"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Villa",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 Lone Star",
+              "seed": null,
+              "team": "u19-lone-star"
+            },
+            {
+              "label": "U19 Gateway",
+              "seed": null,
+              "team": "u19-gateway"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-11",
+          "field": "Sportport",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U19 Aim",
+              "seed": null,
+              "team": "u19-aim"
+            },
+            {
+              "label": "U19 Texas Pride",
+              "seed": null,
+              "team": "u19-texas-pride"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "u19-windy-city",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "u19-texas-pride",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "u19-aim",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-gateway",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "u19-lone-star",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "u19-aim",
+          "name": "U19 Aim"
+        },
+        {
+          "club": null,
+          "key": "u19-gateway",
+          "name": "U19 Gateway"
+        },
+        {
+          "club": null,
+          "key": "u19-lone-star",
+          "name": "U19 Lone Star"
+        },
+        {
+          "club": null,
+          "key": "u19-texas-pride",
+          "name": "U19 Texas Pride"
+        },
+        {
+          "club": null,
+          "key": "u19-windy-city",
+          "name": "U19 Windy City"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-11",
+  "id": "rcc-region-10-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 10",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Maryland Heights, Mo.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202504251432104402e951715cba242",
+  "series": "rcc-region-10",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 10 RCC May 10 - 11, 2025 Maryland Heights, MO • St. Louis, MO",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202504251432104402e951715cba242",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 10 RCC"
+    }
+  ],
+  "start": "2025-05-10",
+  "venue": null
+}

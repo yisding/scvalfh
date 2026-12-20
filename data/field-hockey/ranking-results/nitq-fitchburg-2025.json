@@ -1,0 +1,3333 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "North East Elite Silver",
+              "seed": null,
+              "team": "north-east-elite-silver"
+            },
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "NEON",
+              "seed": null,
+              "team": "neon"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "North East Elite Silver",
+              "seed": null,
+              "team": "north-east-elite-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            },
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NEON",
+              "seed": null,
+              "team": "neon"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": null,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "North East Elite Silver",
+              "seed": null,
+              "team": "north-east-elite-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEON",
+              "seed": null,
+              "team": "neon"
+            },
+            {
+              "label": "Wizards White",
+              "seed": null,
+              "team": "wizards-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": 4,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Wizards White",
+              "seed": 4,
+              "team": "wizards-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Blue",
+              "seed": 1,
+              "team": "ct-elite-blue"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 1,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 2",
+              "seed": 3,
+              "team": "striker-stars-2"
+            },
+            {
+              "label": "East End Black",
+              "seed": 2,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NEON",
+              "seed": 3,
+              "team": "neon"
+            },
+            {
+              "label": "North East Elite Silver",
+              "seed": 2,
+              "team": "north-east-elite-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "HTC Black U16",
+              "seed": null,
+              "team": "htc-black-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite Black",
+              "seed": null,
+              "team": "northeast-elite-black"
+            },
+            {
+              "label": "Seacoast U16 NHS",
+              "seed": null,
+              "team": "seacoast-u16-nhs"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            },
+            {
+              "label": "Strikers Stars 3",
+              "seed": null,
+              "team": "strikers-stars-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Black U16",
+              "seed": null,
+              "team": "htc-black-u16"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast U16 NHS",
+              "seed": null,
+              "team": "seacoast-u16-nhs"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars 3",
+              "seed": null,
+              "team": "strikers-stars-3"
+            },
+            {
+              "label": "NorthEast Elite Black",
+              "seed": null,
+              "team": "northeast-elite-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Black U16",
+              "seed": null,
+              "team": "htc-black-u16"
+            },
+            {
+              "label": "Aim Athletes",
+              "seed": null,
+              "team": "aim-athletes"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars 3",
+              "seed": null,
+              "team": "strikers-stars-3"
+            },
+            {
+              "label": "Seacoast U16 NHS",
+              "seed": null,
+              "team": "seacoast-u16-nhs"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NorthEast Elite Black",
+              "seed": null,
+              "team": "northeast-elite-black"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": null,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "HTC Black U16",
+              "seed": 1,
+              "team": "htc-black-u16"
+            },
+            {
+              "label": "NorthEast Elite Black",
+              "seed": 1,
+              "team": "northeast-elite-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Aim Athletes",
+              "seed": 4,
+              "team": "aim-athletes"
+            },
+            {
+              "label": "Strikers Stars 3",
+              "seed": 4,
+              "team": "strikers-stars-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": 3,
+              "team": "wizards-black"
+            },
+            {
+              "label": "Hartford Havoc FHC",
+              "seed": 2,
+              "team": "hartford-havoc-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast U16 NHS",
+              "seed": 3,
+              "team": "seacoast-u16-nhs"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": 2,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "North East Elite Green",
+              "seed": null,
+              "team": "north-east-elite-green"
+            },
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club 1",
+              "seed": null,
+              "team": "philly-hockey-club-1"
+            },
+            {
+              "label": "Seacoast U16 MA",
+              "seed": null,
+              "team": "seacoast-u16-ma"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            },
+            {
+              "label": "North East Elite Green",
+              "seed": null,
+              "team": "north-east-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "Philly Hockey Club 1",
+              "seed": null,
+              "team": "philly-hockey-club-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Seacoast U16 MA",
+              "seed": null,
+              "team": "seacoast-u16-ma"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "North East Elite Green",
+              "seed": null,
+              "team": "north-east-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": null,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast U16 MA",
+              "seed": null,
+              "team": "seacoast-u16-ma"
+            },
+            {
+              "label": "Long Island Gray",
+              "seed": null,
+              "team": "long-island-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Philly Hockey Club 1",
+              "seed": null,
+              "team": "philly-hockey-club-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue",
+              "seed": 4,
+              "team": "htc-blue"
+            },
+            {
+              "label": "Seacoast U16 MA",
+              "seed": 4,
+              "team": "seacoast-u16-ma"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "UN1TEDFH",
+              "seed": 1,
+              "team": "un1tedfh"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": 1,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 3,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Philly Hockey Club 1",
+              "seed": 2,
+              "team": "philly-hockey-club-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-11",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Long Island Gray",
+              "seed": 3,
+              "team": "long-island-gray"
+            },
+            {
+              "label": "North East Elite Green",
+              "seed": 2,
+              "team": "north-east-elite-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ct-elite-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "north-east-elite-silver",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "striker-stars-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "long-island-mint",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-black-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "new-york-h-c",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "wizards-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "aim-athletes",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "un1tedfh",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "north-east-elite-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers-stars",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "philly-hockey-club-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "long-island-gray",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-u16-ma",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "northeast-elite-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hartford-havoc-fhc",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-u16-nhs",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers-stars-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "east-end-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "neon",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wizards-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-athletes",
+          "name": "Aim Athletes"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-blue",
+          "name": "CT Elite Blue"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc-fhc",
+          "name": "Hartford Havoc FHC"
+        },
+        {
+          "club": null,
+          "key": "htc-black-u16",
+          "name": "HTC Black U16"
+        },
+        {
+          "club": null,
+          "key": "htc-blue",
+          "name": "HTC Blue"
+        },
+        {
+          "club": null,
+          "key": "long-island-gray",
+          "name": "Long Island Gray"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "neon",
+          "name": "NEON"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-green",
+          "name": "North East Elite Green"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-silver",
+          "name": "North East Elite Silver"
+        },
+        {
+          "club": null,
+          "key": "northeast-elite-black",
+          "name": "NorthEast Elite Black"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-1",
+          "name": "Philly Hockey Club 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-u16-ma",
+          "name": "Seacoast U16 MA"
+        },
+        {
+          "club": null,
+          "key": "seacoast-u16-nhs",
+          "name": "Seacoast U16 NHS"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-2",
+          "name": "Striker Stars 2"
+        },
+        {
+          "club": null,
+          "key": "strikers-stars",
+          "name": "Strikers Stars"
+        },
+        {
+          "club": null,
+          "key": "strikers-stars-3",
+          "name": "Strikers Stars 3"
+        },
+        {
+          "club": null,
+          "key": "un1tedfh",
+          "name": "UN1TEDFH"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        },
+        {
+          "club": null,
+          "key": "wizards-white",
+          "name": "Wizards White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            },
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 3",
+              "seed": null,
+              "team": "striker-stars-3"
+            },
+            {
+              "label": "New York H.C. Blue",
+              "seed": null,
+              "team": "new-york-h-c-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Green",
+              "seed": null,
+              "team": "north-east-elite-u19-green"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 NHW",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhw"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "Striker Stars 3",
+              "seed": null,
+              "team": "striker-stars-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New York H.C. Blue",
+              "seed": null,
+              "team": "new-york-h-c-blue"
+            },
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "North East Elite U19 Green",
+              "seed": null,
+              "team": "north-east-elite-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 NHW",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhw"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": null,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "New York H.C. Blue",
+              "seed": null,
+              "team": "new-york-h-c-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Striker Stars 3",
+              "seed": null,
+              "team": "striker-stars-3"
+            },
+            {
+              "label": "CT Elite Green",
+              "seed": null,
+              "team": "ct-elite-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "North East Elite U19 Green",
+              "seed": null,
+              "team": "north-east-elite-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 NHW",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhw"
+            },
+            {
+              "label": "Long Island Mint",
+              "seed": null,
+              "team": "long-island-mint"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "New York H.C. Blue",
+              "seed": 4,
+              "team": "new-york-h-c-blue"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 NHW",
+              "seed": 4,
+              "team": "seacoast-field-hockey-u19-nhw"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC White",
+              "seed": 1,
+              "team": "cape-ann-fhc-white"
+            },
+            {
+              "label": "North East Elite U19 Green",
+              "seed": 1,
+              "team": "north-east-elite-u19-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Green",
+              "seed": 3,
+              "team": "ct-elite-green"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": 2,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Long Island Mint",
+              "seed": 3,
+              "team": "long-island-mint"
+            },
+            {
+              "label": "Striker Stars 3",
+              "seed": 2,
+              "team": "striker-stars-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "HTC Blue U19",
+              "seed": null,
+              "team": "htc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19 1",
+              "seed": null,
+              "team": "philly-hockey-club-u19-1"
+            },
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite U19 Silver",
+              "seed": null,
+              "team": "north-east-elite-u19-silver"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 NHS",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhs"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue U19",
+              "seed": null,
+              "team": "htc-blue-u19"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 NHS",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhs"
+            },
+            {
+              "label": "Philly Hockey Club U19 1",
+              "seed": null,
+              "team": "philly-hockey-club-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            },
+            {
+              "label": "North East Elite U19 Silver",
+              "seed": null,
+              "team": "north-east-elite-u19-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "HTC Blue U19",
+              "seed": null,
+              "team": "htc-blue-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": null,
+              "team": "cape-ann-fhc-black"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19 1",
+              "seed": null,
+              "team": "philly-hockey-club-u19-1"
+            },
+            {
+              "label": "North East Elite U19 Silver",
+              "seed": null,
+              "team": "north-east-elite-u19-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Seacoast Field Hockey U19 NHS",
+              "seed": null,
+              "team": "seacoast-field-hockey-u19-nhs"
+            },
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": 1,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "North East Elite U19 Silver",
+              "seed": 1,
+              "team": "north-east-elite-u19-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue U19",
+              "seed": 4,
+              "team": "htc-blue-u19"
+            },
+            {
+              "label": "Seacoast Field Hockey U19 NHS",
+              "seed": 4,
+              "team": "seacoast-field-hockey-u19-nhs"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": 3,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Cape Cod FHC U16 Blue",
+              "seed": 2,
+              "team": "cape-cod-fhc-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Philly Hockey Club U19 1",
+              "seed": 3,
+              "team": "philly-hockey-club-u19-1"
+            },
+            {
+              "label": "Cape Ann FHC Black",
+              "seed": 2,
+              "team": "cape-ann-fhc-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Gray",
+              "seed": null,
+              "team": "cape-ann-fhc-gray"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            },
+            {
+              "label": "Rye Academy Black",
+              "seed": null,
+              "team": "rye-academy-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Black U19",
+              "seed": null,
+              "team": "htc-black-u19"
+            },
+            {
+              "label": "Cape Cod FHC U19 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Gray",
+              "seed": null,
+              "team": "cape-ann-fhc-gray"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy Black",
+              "seed": null,
+              "team": "rye-academy-black"
+            },
+            {
+              "label": "HTC Black U19",
+              "seed": null,
+              "team": "htc-black-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC U19 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u19-blue"
+            },
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "Cape Ann FHC Gray",
+              "seed": null,
+              "team": "cape-ann-fhc-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "True Grit Blue",
+              "seed": null,
+              "team": "true-grit-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Rye Academy Black",
+              "seed": null,
+              "team": "rye-academy-black"
+            },
+            {
+              "label": "Cape Cod FHC U19 Blue",
+              "seed": null,
+              "team": "cape-cod-fhc-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Black U19",
+              "seed": null,
+              "team": "htc-black-u19"
+            },
+            {
+              "label": "CT Elite Blue",
+              "seed": null,
+              "team": "ct-elite-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "True Grit Blue",
+              "seed": 4,
+              "team": "true-grit-blue"
+            },
+            {
+              "label": "Cape Cod FHC U19 Blue",
+              "seed": 4,
+              "team": "cape-cod-fhc-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": 1,
+              "team": "wizards-black"
+            },
+            {
+              "label": "Rye Academy Black",
+              "seed": 1,
+              "team": "rye-academy-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC Gray",
+              "seed": 3,
+              "team": "cape-ann-fhc-gray"
+            },
+            {
+              "label": "HTC Black U19",
+              "seed": 2,
+              "team": "htc-black-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-01-12",
+          "field": "Game On - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite Blue",
+              "seed": 3,
+              "team": "ct-elite-blue"
+            },
+            {
+              "label": "East End Black",
+              "seed": 2,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cape-ann-fhc-white",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "striker-stars-3",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "ct-elite-green",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 4,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "new-york-h-c-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "allegiance-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cape-ann-fhc-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "new-york-h-c",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "htc-blue-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wizards-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "east-end-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-ann-fhc-gray",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 6,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "true-grit-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "rye-academy-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 5,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-black-u19",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "ct-elite-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cape-cod-fhc-u19-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 11,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "north-east-elite-u19-silver",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "cape-cod-fhc-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 7,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "philly-hockey-club-u19-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-field-hockey-u19-nhs",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "north-east-elite-u19-green",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "texas-pride-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "long-island-mint",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-field-hockey-u19-nhw",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-field-hockey",
+          "name": "Allegiance Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-black",
+          "name": "Cape Ann FHC Black"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-gray",
+          "name": "Cape Ann FHC Gray"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc-white",
+          "name": "Cape Ann FHC White"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc-u16-blue",
+          "name": "Cape Cod FHC U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc-u19-blue",
+          "name": "Cape Cod FHC U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-blue",
+          "name": "CT Elite Blue"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-green",
+          "name": "CT Elite Green"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "htc-black-u19",
+          "name": "HTC Black U19"
+        },
+        {
+          "club": null,
+          "key": "htc-blue-u19",
+          "name": "HTC Blue U19"
+        },
+        {
+          "club": null,
+          "key": "long-island-mint",
+          "name": "Long Island Mint"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c-blue",
+          "name": "New York H.C. Blue"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u19-green",
+          "name": "North East Elite U19 Green"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite-u19-silver",
+          "name": "North East Elite U19 Silver"
+        },
+        {
+          "club": null,
+          "key": "philly-hockey-club-u19-1",
+          "name": "Philly Hockey Club U19 1"
+        },
+        {
+          "club": null,
+          "key": "rye-academy-black",
+          "name": "Rye Academy Black"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-nhs",
+          "name": "Seacoast Field Hockey U19 NHS"
+        },
+        {
+          "club": null,
+          "key": "seacoast-field-hockey-u19-nhw",
+          "name": "Seacoast Field Hockey U19 NHW"
+        },
+        {
+          "club": null,
+          "key": "striker-stars-3",
+          "name": "Striker Stars 3"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "true-grit-blue",
+          "name": "True Grit Blue"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        }
+      ]
+    }
+  ],
+  "end": "2025-01-12",
+  "id": "nitq-fitchburg-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Tournament Qualifier, Fitchburg, Mass.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Fitchburg, Mass.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202501022053041708fe4b3a13c2149",
+  "series": "nitq-fitchburg",
+  "sources": [
+    {
+      "quote": "2025 Game On Fitchburg NITQ Jan 11 - 12, 2025 Fitchburg, MA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202501022053041708fe4b3a13c2149",
+      "what": "TourneyMachine’s results for the 2025 Game On Fitchburg NITQ"
+    },
+    {
+      "quote": "2025 NIT Qualified Teams … U-16 Girls NIT Qualified Teams: … Game On Fitchburg | January 11 | … U-19 Girls NIT Qualified Teams: … Game On Fitchburg | January 12 |",
+      "url": "https://www.usafieldhockey.com/events/2025/february/14/nit/qualified-teams",
+      "what": "USA Field Hockey’s page of the teams that qualified for the 2025 National Indoor Tournament (each site and its day per age group)"
+    }
+  ],
+  "start": "2025-01-11",
+  "venue": "Game On Fitchburg"
+}

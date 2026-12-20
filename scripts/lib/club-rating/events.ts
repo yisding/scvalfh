@@ -14,11 +14,12 @@
  * weight (§53.2).
  *
  * Left out on purpose: the Winter Escape's open division (no game of 2026's has two teams that name their age), indoor
- * events other than USA Field Hockey's, 7v7 divisions, adult and boys' divisions, and Cal Cup 2025 (May 2025: a season
- * with no other event here to tie it to).
+ * events other than USA Field Hockey's, 7v7 divisions, and adult and boys' divisions. Cal Cup 2025 (May 2025), left out
+ * while 2024-25 had no other event to tie it to, is rated since 2024-25 was captured (DESIGN §53.8).
  */
 
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from '../nitq-editions';
+import { HISTORY_RATED_EVENTS } from '../rating-history-editions';
 
 export const RATING_AGES = ['u14', 'u16', 'u19'] as const;
 export type RatingAge = (typeof RATING_AGES)[number];
@@ -71,6 +72,9 @@ const RCC_2026_IDS = [
 ] as const;
 
 export const RATED_EVENTS: readonly RatedEvent[] = [
+  // 2024-25, the prior of 2025-26 (scripts/lib/rating-history-editions.ts), and Cal Cup 2025's one youth division.
+  ...HISTORY_RATED_EVENTS,
+  { id: 'cal-cup-2025', source: 'archive', role: 'showcase', divisions: { 'Women’s U19': 'u19' } },
   // 2025-26
   {
     id: 'shootingstar-2025',

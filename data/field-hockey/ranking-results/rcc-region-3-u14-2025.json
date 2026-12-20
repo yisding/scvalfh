@@ -1,0 +1,1179 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            },
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot Field Hockey",
+              "seed": null,
+              "team": "patriot-field-hockey"
+            },
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool C",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Patriot Field Hockey",
+              "seed": null,
+              "team": "patriot-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": null,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA",
+              "seed": null,
+              "team": "wcufha"
+            },
+            {
+              "label": "Patriot Field Hockey",
+              "seed": null,
+              "team": "patriot-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-31",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B20",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": 3,
+              "team": "seacoast"
+            },
+            {
+              "label": "Cape Ann FHC",
+              "seed": 3,
+              "team": "cape-ann-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B21",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": 3,
+              "team": "true-grit"
+            },
+            {
+              "label": "Premier U14",
+              "seed": 3,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B19",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Cape Cod FHC",
+              "seed": 4,
+              "team": "cape-cod-fhc"
+            },
+            {
+              "label": "WCUFHA",
+              "seed": 4,
+              "team": "wcufha"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B26",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast",
+              "seed": null,
+              "team": "seacoast"
+            },
+            {
+              "label": "Premier U14",
+              "seed": null,
+              "team": "premier-u14"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B27",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Cape Ann FHC",
+              "seed": null,
+              "team": "cape-ann-fhc"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B22",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": 1,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Green Mountain Girls",
+              "seed": 2,
+              "team": "green-mountain-girls"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B23",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": 1,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Summit",
+              "seed": 2,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B24",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Patriot Field Hockey",
+              "seed": 1,
+              "team": "patriot-field-hockey"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": 2,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B25",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards",
+              "seed": 1,
+              "team": "wizards"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": 2,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B28",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B30",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B29",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B31",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            },
+            {
+              "label": "Patriot Field Hockey",
+              "seed": null,
+              "team": "patriot-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B32",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit",
+              "seed": null,
+              "team": "summit"
+            },
+            {
+              "label": "Allegiance Field Hockey",
+              "seed": null,
+              "team": "allegiance-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B33",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Green Mountain Girls",
+              "seed": null,
+              "team": "green-mountain-girls"
+            },
+            {
+              "label": "Wizards",
+              "seed": null,
+              "team": "wizards"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 1",
+          "label": null,
+          "number": "B34",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "North East Elite",
+              "seed": null,
+              "team": "north-east-elite"
+            },
+            {
+              "label": "Patriot Field Hockey",
+              "seed": null,
+              "team": "patriot-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2025-06-01",
+          "field": "Seacoast United Outdoor Complex - Field 2",
+          "label": null,
+          "number": "B35",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pine Tree Premier",
+              "seed": null,
+              "team": "pine-tree-premier"
+            },
+            {
+              "label": "Strikers Stars",
+              "seed": null,
+              "team": "strikers-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:30",
+          "winner": null
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 18,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "north-east-elite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "allegiance-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -19,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 2,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "wizards",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "summit",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "true-grit",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pine-tree-premier",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-stars",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "premier-u14",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cape-cod-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 16,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "patriot-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "green-mountain-girls",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cape-ann-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "allegiance-field-hockey",
+          "name": "Allegiance Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "cape-ann-fhc",
+          "name": "Cape Ann FHC"
+        },
+        {
+          "club": null,
+          "key": "cape-cod-fhc",
+          "name": "Cape Cod FHC"
+        },
+        {
+          "club": null,
+          "key": "green-mountain-girls",
+          "name": "Green Mountain Girls"
+        },
+        {
+          "club": null,
+          "key": "north-east-elite",
+          "name": "North East Elite"
+        },
+        {
+          "club": null,
+          "key": "patriot-field-hockey",
+          "name": "Patriot Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "pine-tree-premier",
+          "name": "Pine Tree Premier"
+        },
+        {
+          "club": null,
+          "key": "premier-u14",
+          "name": "Premier U14"
+        },
+        {
+          "club": null,
+          "key": "seacoast",
+          "name": "Seacoast"
+        },
+        {
+          "club": null,
+          "key": "strikers-stars",
+          "name": "Strikers Stars"
+        },
+        {
+          "club": null,
+          "key": "summit",
+          "name": "Summit"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha",
+          "name": "WCUFHA"
+        },
+        {
+          "club": null,
+          "key": "wizards",
+          "name": "Wizards"
+        }
+      ]
+    }
+  ],
+  "end": "2025-06-01",
+  "id": "rcc-region-3-u14-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 3 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Epping, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250519124805069a8428c46fb2942",
+  "series": "rcc-region-3",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 3 U14 RCC May 31 - Jun 1, 2025 Epping, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250519124805069a8428c46fb2942",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 3 U14 RCC"
+    }
+  ],
+  "start": "2025-05-31",
+  "venue": null
+}

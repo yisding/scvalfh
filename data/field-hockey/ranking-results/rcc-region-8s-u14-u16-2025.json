@@ -1,0 +1,738 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears",
+              "seed": null,
+              "team": "colorado-bears"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:40",
+          "winner": 0
+        }
+      ],
+      "name": "U14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "bull-city",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "key-biscayne-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 6,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "charlotte-ambush",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "colorado-bears",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "florida-united-fh",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "colorado-bears",
+          "name": "Colorado Bears"
+        },
+        {
+          "club": null,
+          "key": "florida-united-fh",
+          "name": "Florida United FH"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-field-hockey",
+          "name": "Key Biscayne Field Hockey"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            },
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Queens University",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            },
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:10",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Florida United FH",
+              "seed": null,
+              "team": "florida-united-fh"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush",
+              "seed": null,
+              "team": "charlotte-ambush"
+            },
+            {
+              "label": "Key Biscayne Field Hockey",
+              "seed": null,
+              "team": "key-biscayne-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Queens University",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Rise Up FHC",
+              "seed": null,
+              "team": "rise-up-fhc"
+            },
+            {
+              "label": "BULL CITY",
+              "seed": null,
+              "team": "bull-city"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        }
+      ],
+      "name": "U16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "florida-united-fh",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "charlotte-ambush",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 1,
+              "pts": 5,
+              "t": 2,
+              "team": "bull-city",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "key-biscayne-field-hockey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "rise-up-fhc",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "bull-city",
+          "name": "BULL CITY"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush",
+          "name": "Charlotte Ambush"
+        },
+        {
+          "club": null,
+          "key": "florida-united-fh",
+          "name": "Florida United FH"
+        },
+        {
+          "club": null,
+          "key": "key-biscayne-field-hockey",
+          "name": "Key Biscayne Field Hockey"
+        },
+        {
+          "club": null,
+          "key": "rise-up-fhc",
+          "name": "Rise Up FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-25",
+  "id": "rcc-region-8s-u14-u16-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 8S (U-14, U-16)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202505091629025436c482f4f7e7a46",
+  "series": "rcc-region-8s",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 8S U14 & U16 RCC May 24 - 25, 2025 Charlotte, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202505091629025436c482f4f7e7a46",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 8S U14 & U16 RCC"
+    }
+  ],
+  "start": "2025-05-24",
+  "venue": null
+}

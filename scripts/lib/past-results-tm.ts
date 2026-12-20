@@ -144,22 +144,25 @@ export function assembleTmEdition(
       return team;
     };
     const poolOf = new Map<string, string>();
-    const pools = page.pools.map((p) => ({
-      name: p.name,
-      rows: p.rows.map((r) => {
-        poolOf.set(r.teamId, p.name);
-        return {
-          team: teamFor(r.teamId, r.name).key,
-          w: r.w,
-          l: r.l,
-          t: r.t,
-          pts: r.pts,
-          gd: r.gd,
-          gf: r.gf,
-          ga: r.ga,
-        };
-      }),
-    }));
+    // A pool TourneyMachine lists with no team (2025 U-19 NIT's "Pool KK", left over from its setup) holds nothing.
+    const pools = page.pools
+      .filter((p) => p.rows.length > 0)
+      .map((p) => ({
+        name: p.name,
+        rows: p.rows.map((r) => {
+          poolOf.set(r.teamId, p.name);
+          return {
+            team: teamFor(r.teamId, r.name).key,
+            w: r.w,
+            l: r.l,
+            t: r.t,
+            pts: r.pts,
+            gd: r.gd,
+            gf: r.gf,
+            ga: r.ga,
+          };
+        }),
+      }));
     const games: PastGame[] = page.games.map((g) => {
       const sides = g.sides.map((s) => ({
         team: s.teamId ? teamFor(s.teamId, s.name).key : null,

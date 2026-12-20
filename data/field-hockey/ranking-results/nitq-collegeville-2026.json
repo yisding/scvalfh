@@ -7,25 +7,25 @@
       "format": null,
       "games": [
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P6",
-          "pool": "Pool F",
+          "number": "P13",
+          "pool": "Pool A",
           "score": [
-            1,
+            19,
             0
           ],
           "sides": [
             {
-              "label": "PA United U16 Silver",
+              "label": "WC Eagles A",
               "seed": null,
-              "team": "pa-united-u16-silver"
+              "team": "wc-eagles-a"
             },
             {
-              "label": "Pa Revs Garnet",
+              "label": "Stampede Field Hockey Black",
               "seed": null,
-              "team": "pa-revs-garnet"
+              "team": "stampede-field-hockey-black"
             }
           ],
           "stage": "pool",
@@ -33,10 +33,10 @@
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P7",
+          "number": "P14",
           "pool": "Pool A",
           "score": [
             0,
@@ -44,14 +44,14 @@
           ],
           "sides": [
             {
-              "label": "New Heights U16 Blue",
+              "label": "Hudson Valley 2",
               "seed": null,
-              "team": "new-heights-u16-blue"
+              "team": "hudson-valley-2"
             },
             {
-              "label": "Electric Surge",
+              "label": "New Heights U16 Black",
               "seed": null,
-              "team": "electric-surge"
+              "team": "new-heights-u16-black"
             }
           ],
           "stage": "pool",
@@ -59,25 +59,25 @@
           "winner": 1
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P3",
-          "pool": "Pool E",
+          "number": "P23",
+          "pool": "Pool F",
           "score": [
-            1,
-            1
+            2,
+            2
           ],
           "sides": [
             {
-              "label": "New York Elite U16",
+              "label": "DE Sharks Black",
               "seed": null,
-              "team": "new-york-elite-u16"
+              "team": "de-sharks-black"
             },
             {
-              "label": "Pa Revs Titanium",
+              "label": "High Styx Tornado",
               "seed": null,
-              "team": "pa-revs-titanium"
+              "team": "high-styx-tornado"
             }
           ],
           "stage": "pool",
@@ -85,36 +85,36 @@
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P8",
-          "pool": "Pool B",
+          "number": "P24",
+          "pool": "Pool F",
           "score": [
-            1,
-            3
+            2,
+            1
           ],
           "sides": [
             {
-              "label": "Hymax U16 Lions",
+              "label": "Hymax Lions",
               "seed": null,
-              "team": "hymax-u16-lions"
+              "team": "hymax-lions"
             },
             {
-              "label": "Next Level (PA) U16 Maize",
+              "label": "Mayhem Blizzard",
               "seed": null,
-              "team": "next-level-pa-u16-maize"
+              "team": "mayhem-blizzard"
             }
           ],
           "stage": "pool",
           "time": "08:30",
-          "winner": 1
+          "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P1",
+          "number": "P25",
           "pool": "Pool A",
           "score": [
             1,
@@ -122,14 +122,14 @@
           ],
           "sides": [
             {
-              "label": "MAYHEM Tempest",
+              "label": "New Heights U16 Black",
               "seed": null,
-              "team": "mayhem-tempest"
+              "team": "new-heights-u16-black"
             },
             {
-              "label": "New Heights U16 Blue",
+              "label": "WC Eagles A",
               "seed": null,
-              "team": "new-heights-u16-blue"
+              "team": "wc-eagles-a"
             }
           ],
           "stage": "pool",
@@ -137,363 +137,389 @@
           "winner": 1
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P12",
-          "pool": "Pool F",
-          "score": [
-            1,
-            0
-          ],
-          "sides": [
-            {
-              "label": "Hammers U16 Blue",
-              "seed": null,
-              "team": "hammers-u16-blue"
-            },
-            {
-              "label": "PA United U16 Silver",
-              "seed": null,
-              "team": "pa-united-u16-silver"
-            }
-          ],
-          "stage": "pool",
-          "time": "09:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "P2",
-          "pool": "Pool B",
-          "score": [
-            0,
-            7
-          ],
-          "sides": [
-            {
-              "label": "Stampede U16 Lime",
-              "seed": null,
-              "team": "stampede-u16-lime"
-            },
-            {
-              "label": "Hymax U16 Lions",
-              "seed": null,
-              "team": "hymax-u16-lions"
-            }
-          ],
-          "stage": "pool",
-          "time": "09:30",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P15",
-          "pool": "Pool E",
-          "score": [
-            0,
-            0
-          ],
-          "sides": [
-            {
-              "label": "MAYHEM Blaze",
-              "seed": null,
-              "team": "mayhem-blaze"
-            },
-            {
-              "label": "New York Elite U16",
-              "seed": null,
-              "team": "new-york-elite-u16"
-            }
-          ],
-          "stage": "pool",
-          "time": "09:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P13",
+          "number": "P26",
           "pool": "Pool A",
           "score": [
-            8,
+            7,
             0
           ],
           "sides": [
             {
-              "label": "Electric Surge",
+              "label": "Hudson Valley 2",
               "seed": null,
-              "team": "electric-surge"
+              "team": "hudson-valley-2"
             },
             {
-              "label": "MAYHEM Tempest",
+              "label": "Stampede Field Hockey Black",
               "seed": null,
-              "team": "mayhem-tempest"
+              "team": "stampede-field-hockey-black"
             }
           ],
           "stage": "pool",
-          "time": "10:00",
+          "time": "09:00",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P18",
+          "number": "P35",
           "pool": "Pool F",
           "score": [
-            1,
+            9,
             0
           ],
           "sides": [
             {
-              "label": "Pa Revs Garnet",
+              "label": "Mayhem Blizzard",
               "seed": null,
-              "team": "pa-revs-garnet"
+              "team": "mayhem-blizzard"
             },
             {
-              "label": "Hammers U16 Blue",
+              "label": "DE Sharks Black",
               "seed": null,
-              "team": "hammers-u16-blue"
+              "team": "de-sharks-black"
             }
           ],
           "stage": "pool",
-          "time": "10:00",
+          "time": "09:30",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P9",
-          "pool": "Pool E",
-          "score": [
-            0,
-            1
-          ],
-          "sides": [
-            {
-              "label": "Pa Revs Titanium",
-              "seed": null,
-              "team": "pa-revs-titanium"
-            },
-            {
-              "label": "MAYHEM Blaze",
-              "seed": null,
-              "team": "mayhem-blaze"
-            }
-          ],
-          "stage": "pool",
-          "time": "10:30",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P14",
-          "pool": "Pool B",
-          "score": [
-            8,
-            0
-          ],
-          "sides": [
-            {
-              "label": "Next Level (PA) U16 Maize",
-              "seed": null,
-              "team": "next-level-pa-u16-maize"
-            },
-            {
-              "label": "Stampede U16 Lime",
-              "seed": null,
-              "team": "stampede-u16-lime"
-            }
-          ],
-          "stage": "pool",
-          "time": "10:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "B1",
-          "pool": null,
-          "score": [
-            7,
-            0
-          ],
-          "sides": [
-            {
-              "label": "Electric Surge",
-              "seed": 1,
-              "team": "electric-surge"
-            },
-            {
-              "label": "PA United U16 Silver",
-              "seed": 1,
-              "team": "pa-united-u16-silver"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B4",
-          "pool": null,
-          "score": [
-            7,
-            0
-          ],
-          "sides": [
-            {
-              "label": "Next Level (PA) U16 Maize",
-              "seed": 1,
-              "team": "next-level-pa-u16-maize"
-            },
-            {
-              "label": "MAYHEM Blaze",
-              "seed": 1,
-              "team": "mayhem-blaze"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "B2",
-          "pool": null,
-          "score": [
-            3,
-            2
-          ],
-          "sides": [
-            {
-              "label": "New Heights U16 Blue",
-              "seed": 2,
-              "team": "new-heights-u16-blue"
-            },
-            {
-              "label": "Pa Revs Garnet",
-              "seed": 3,
-              "team": "pa-revs-garnet"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B3",
-          "pool": null,
+          "number": "P36",
+          "pool": "Pool F",
           "score": [
             2,
             0
           ],
           "sides": [
             {
-              "label": "Hammers U16 Blue",
-              "seed": 2,
-              "team": "hammers-u16-blue"
+              "label": "Hymax Lions",
+              "seed": null,
+              "team": "hymax-lions"
             },
             {
-              "label": "MAYHEM Tempest",
-              "seed": 3,
-              "team": "mayhem-tempest"
+              "label": "High Styx Tornado",
+              "seed": null,
+              "team": "high-styx-tornado"
             }
           ],
-          "stage": "bracket",
-          "time": "11:30",
+          "stage": "pool",
+          "time": "09:30",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "B5",
-          "pool": null,
+          "number": "P1",
+          "pool": "Pool A",
           "score": [
-            4,
-            1
+            0,
+            14
           ],
           "sides": [
             {
-              "label": "Hymax U16 Lions",
-              "seed": 2,
-              "team": "hymax-u16-lions"
+              "label": "Hudson Valley 2",
+              "seed": null,
+              "team": "hudson-valley-2"
             },
             {
-              "label": "Pa Revs Titanium",
-              "seed": 3,
-              "team": "pa-revs-titanium"
+              "label": "WC Eagles A",
+              "seed": null,
+              "team": "wc-eagles-a"
             }
           ],
-          "stage": "bracket",
-          "time": "12:00",
-          "winner": 0
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "B6",
-          "pool": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": null,
+              "team": "stampede-field-hockey-black"
+            },
+            {
+              "label": "New Heights U16 Black",
+              "seed": null,
+              "team": "new-heights-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
           "score": [
             3,
             0
           ],
           "sides": [
             {
-              "label": "New York Elite U16",
-              "seed": 2,
-              "team": "new-york-elite-u16"
+              "label": "Hymax Lions",
+              "seed": null,
+              "team": "hymax-lions"
             },
             {
-              "label": "Stampede U16 Lime",
-              "seed": 3,
-              "team": "stampede-u16-lime"
+              "label": "DE Sharks Black",
+              "seed": null,
+              "team": "de-sharks-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "High Styx Tornado",
+              "seed": null,
+              "team": "high-styx-tornado"
+            },
+            {
+              "label": "Mayhem Blizzard",
+              "seed": null,
+              "team": "mayhem-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Black",
+              "seed": 4,
+              "team": "stampede-field-hockey-black"
+            },
+            {
+              "label": "DE Sharks Black",
+              "seed": 4,
+              "team": "de-sharks-black"
             }
           ],
           "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles A",
+              "seed": 1,
+              "team": "wc-eagles-a"
+            },
+            {
+              "label": "Hymax Lions",
+              "seed": 1,
+              "team": "hymax-lions"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley 2",
+              "seed": 3,
+              "team": "hudson-valley-2"
+            },
+            {
+              "label": "Mayhem Blizzard",
+              "seed": 2,
+              "team": "mayhem-blizzard"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Tornado",
+              "seed": 3,
+              "team": "high-styx-tornado"
+            },
+            {
+              "label": "New Heights U16 Black",
+              "seed": 2,
+              "team": "new-heights-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Hymax Wildcats",
+              "seed": null,
+              "team": "hymax-wildcats"
+            },
+            {
+              "label": "WC Eagles B",
+              "seed": null,
+              "team": "wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Wildfire",
+              "seed": null,
+              "team": "mayhem-wildfire"
+            },
+            {
+              "label": "Rye FHA",
+              "seed": null,
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
           "time": "12:00",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P17",
-          "pool": "Pool C",
+          "number": "P21",
+          "pool": "Pool E",
           "score": [
-            0,
-            5
+            3,
+            1
           ],
           "sides": [
             {
-              "label": "Elite H U16",
+              "label": "Saints Hockey Rocks",
               "seed": null,
-              "team": "elite-h-u16"
+              "team": "saints-hockey-rocks"
             },
             {
-              "label": "X-Calibur FHC U16 Steel",
+              "label": "PA REVS COBALT",
               "seed": null,
-              "team": "x-calibur-fhc-u16-steel"
+              "team": "pa-revs-cobalt"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Stampede U16 Lime",
+              "seed": null,
+              "team": "stampede-u16-lime"
+            },
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
             }
           ],
           "stage": "pool",
@@ -501,25 +527,25 @@
           "winner": 1
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P16",
-          "pool": "Pool D",
+          "number": "P3",
+          "pool": "Pool B",
           "score": [
             7,
             1
           ],
           "sides": [
             {
-              "label": "Pa Revs Ignite",
+              "label": "Mayhem Wildfire",
               "seed": null,
-              "team": "pa-revs-ignite"
+              "team": "mayhem-wildfire"
             },
             {
-              "label": "Elite FHC 2",
+              "label": "Hymax Wildcats",
               "seed": null,
-              "team": "elite-fhc-2"
+              "team": "hymax-wildcats"
             }
           ],
           "stage": "pool",
@@ -527,25 +553,77 @@
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P5",
-          "pool": "Pool C",
+          "number": "P4",
+          "pool": "Pool B",
           "score": [
-            5,
-            1
+            12,
+            0
           ],
           "sides": [
             {
-              "label": "New Heights U16 Black",
+              "label": "WC Eagles B",
               "seed": null,
-              "team": "new-heights-u16-black"
+              "team": "wc-eagles-b"
             },
             {
-              "label": "Elite H U16",
+              "label": "Rye FHA",
               "seed": null,
-              "team": "elite-h-u16"
+              "team": "rye-fha"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Stampede U16 Lime",
+              "seed": null,
+              "team": "stampede-u16-lime"
+            },
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": null,
+              "team": "saints-hockey-rocks"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS COBALT",
+              "seed": null,
+              "team": "pa-revs-cobalt"
+            },
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
             }
           ],
           "stage": "pool",
@@ -553,25 +631,25 @@
           "winner": 0
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P4",
-          "pool": "Pool D",
+          "number": "P27",
+          "pool": "Pool B",
           "score": [
             0,
-            5
+            3
           ],
           "sides": [
             {
-              "label": "Elite FHC 2",
+              "label": "Rye FHA",
               "seed": null,
-              "team": "elite-fhc-2"
+              "team": "rye-fha"
             },
             {
-              "label": "MAYHEM Blizzard",
+              "label": "Hymax Wildcats",
               "seed": null,
-              "team": "mayhem-blizzard"
+              "team": "hymax-wildcats"
             }
           ],
           "stage": "pool",
@@ -579,25 +657,51 @@
           "winner": 1
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P11",
-          "pool": "Pool C",
+          "number": "P28",
+          "pool": "Pool B",
           "score": [
             2,
-            4
+            5
           ],
           "sides": [
             {
-              "label": "X-Calibur FHC U16 Steel",
+              "label": "Mayhem Wildfire",
               "seed": null,
-              "team": "x-calibur-fhc-u16-steel"
+              "team": "mayhem-wildfire"
             },
             {
-              "label": "New Heights U16 Black",
+              "label": "WC Eagles B",
               "seed": null,
-              "team": "new-heights-u16-black"
+              "team": "wc-eagles-b"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hurricane",
+              "seed": null,
+              "team": "high-styx-hurricane"
+            },
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": null,
+              "team": "saints-hockey-rocks"
             }
           ],
           "stage": "pool",
@@ -605,107 +709,549 @@
           "winner": 1
         },
         {
-          "date": "2026-12-12",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P10",
-          "pool": "Pool D",
+          "number": "P34",
+          "pool": "Pool E",
           "score": [
-            2,
-            0
+            0,
+            5
           ],
           "sides": [
             {
-              "label": "MAYHEM Blizzard",
+              "label": "Stampede U16 Lime",
               "seed": null,
-              "team": "mayhem-blizzard"
+              "team": "stampede-u16-lime"
             },
             {
-              "label": "Pa Revs Ignite",
+              "label": "PA REVS COBALT",
               "seed": null,
-              "team": "pa-revs-ignite"
+              "team": "pa-revs-cobalt"
             }
           ],
           "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles B",
+              "seed": 1,
+              "team": "wc-eagles-b"
+            },
+            {
+              "label": "Saints Hockey Rocks",
+              "seed": 1,
+              "team": "saints-hockey-rocks"
+            }
+          ],
+          "stage": "bracket",
           "time": "15:00",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA",
+              "seed": 4,
+              "team": "rye-fha"
+            },
+            {
+              "label": "Stampede U16 Lime",
+              "seed": 4,
+              "team": "stampede-u16-lime"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
           "number": "B7",
           "pool": null,
           "score": [
-            5,
-            4
+            0,
+            8
           ],
           "sides": [
             {
-              "label": "New Heights U16 Black",
-              "seed": 1,
-              "team": "new-heights-u16-black"
+              "label": "Hymax Wildcats",
+              "seed": 3,
+              "team": "hymax-wildcats"
             },
             {
-              "label": "MAYHEM Blizzard",
-              "seed": 1,
-              "team": "mayhem-blizzard"
+              "label": "PA REVS COBALT",
+              "seed": 2,
+              "team": "pa-revs-cobalt"
             }
           ],
           "stage": "bracket",
           "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Hurricane",
+              "seed": 3,
+              "team": "high-styx-hurricane"
+            },
+            {
+              "label": "Mayhem Wildfire",
+              "seed": 2,
+              "team": "mayhem-wildfire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles C",
+              "seed": null,
+              "team": "wc-eagles-c"
+            },
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "High Styx Earthquake",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            },
+            {
+              "label": "Blue Stripe",
+              "seed": null,
+              "team": "blue-stripe"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "B8",
-          "pool": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            },
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "High Styx Earthquake",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            },
+            {
+              "label": "WC Eagles C",
+              "seed": null,
+              "team": "wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            1,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe",
+              "seed": null,
+              "team": "blue-stripe"
+            },
+            {
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "WC Eagles C",
+              "seed": null,
+              "team": "wc-eagles-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            },
+            {
+              "label": "High Styx Earthquake",
+              "seed": null,
+              "team": "high-styx-earthquake"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U16",
+              "seed": null,
+              "team": "rye-fha-u16"
+            },
+            {
+              "label": "Blue Stripe",
+              "seed": null,
+              "team": "blue-stripe"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
           "score": [
             4,
             0
           ],
           "sides": [
             {
-              "label": "X-Calibur FHC U16 Steel",
-              "seed": 2,
-              "team": "x-calibur-fhc-u16-steel"
+              "label": "Warhawks U16 Cardinal",
+              "seed": null,
+              "team": "warhawks-u16-cardinal"
             },
             {
-              "label": "Elite FHC 2",
-              "seed": 3,
-              "team": "elite-fhc-2"
+              "label": "Mayhem Burn",
+              "seed": null,
+              "team": "mayhem-burn"
             }
           ],
-          "stage": "bracket",
-          "time": "16:00",
+          "stage": "pool",
+          "time": "18:30",
           "winner": 0
         },
         {
-          "date": "2026-12-12",
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Silver",
+              "seed": 4,
+              "team": "new-heights-u16-silver"
+            },
+            {
+              "label": "Rye FHA U16",
+              "seed": 4,
+              "team": "rye-fha-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
           "field": "Ursinus College - Court 2",
           "label": null,
           "number": "B9",
           "pool": null,
           "score": [
-            8,
-            0
+            1,
+            2
           ],
           "sides": [
             {
-              "label": "Pa Revs Ignite",
-              "seed": 2,
-              "team": "pa-revs-ignite"
+              "label": "WC Eagles C",
+              "seed": 1,
+              "team": "wc-eagles-c"
             },
             {
-              "label": "Elite H U16",
-              "seed": 3,
-              "team": "elite-h-u16"
+              "label": "Warhawks U16 Cardinal",
+              "seed": 1,
+              "team": "warhawks-u16-cardinal"
             }
           ],
           "stage": "bracket",
-          "time": "16:00",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Earthquake",
+              "seed": 3,
+              "team": "high-styx-earthquake"
+            },
+            {
+              "label": "Mayhem Burn",
+              "seed": 2,
+              "team": "mayhem-burn"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-13",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe",
+              "seed": 3,
+              "team": "blue-stripe"
+            },
+            {
+              "label": "PA REVS SLATE",
+              "seed": 2,
+              "team": "pa-revs-slate"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
           "winner": 0
         }
       ],
@@ -718,32 +1264,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 12,
-              "gf": 12,
+              "gd": 37,
+              "gf": 38,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-a",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 15,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "electric-surge",
+              "team": "new-heights-u16-black",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 5,
-              "l": 1,
+              "gd": -11,
+              "gf": 7,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "new-heights-u16-blue",
+              "team": "hudson-valley-2",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -12,
-              "gf": 1,
-              "l": 2,
+              "gd": -36,
+              "gf": 0,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "mayhem-tempest",
+              "team": "stampede-field-hockey-black",
               "w": 0
             }
           ]
@@ -753,32 +1309,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 10,
-              "gf": 11,
+              "gd": 28,
+              "gf": 30,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-b",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 19,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "next-level-pa-u16-maize",
+              "team": "mayhem-wildfire",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 5,
-              "gf": 8,
-              "l": 1,
+              "gd": -16,
+              "gf": 4,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "hymax-u16-lions",
+              "team": "hymax-wildcats",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -15,
+              "gd": -25,
               "gf": 0,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "stampede-u16-lime",
+              "team": "rye-fha",
               "w": 0
             }
           ]
@@ -788,32 +1354,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 6,
-              "gf": 9,
+              "gd": 13,
+              "gf": 15,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-c",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "new-heights-u16-black",
+              "team": "pa-revs-slate",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 3,
-              "gf": 7,
-              "l": 1,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "x-calibur-fhc-u16-steel",
+              "team": "high-styx-earthquake",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -9,
-              "gf": 1,
-              "l": 2,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "elite-h-u16",
+              "team": "new-heights-u16-silver",
               "w": 0
             }
           ]
@@ -823,32 +1399,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 7,
-              "gf": 7,
+              "gd": 20,
+              "gf": 21,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "warhawks-u16-cardinal",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "mayhem-blizzard",
+              "team": "mayhem-burn",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 4,
+              "gd": -5,
               "gf": 7,
-              "l": 1,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "pa-revs-ignite",
+              "team": "blue-stripe",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -11,
+              "gd": -18,
               "gf": 1,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "elite-fhc-2",
+              "team": "rye-fha-u16",
               "w": 0
             }
           ]
@@ -858,32 +1444,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 1,
-              "gf": 1,
+              "gd": 11,
+              "gf": 14,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "saints-hockey-rocks",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
               "pts": 4,
               "t": 1,
-              "team": "mayhem-blaze",
+              "team": "pa-revs-cobalt",
               "w": 1
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 1,
-              "l": 0,
-              "pts": 2,
-              "t": 2,
-              "team": "new-york-elite-u16",
-              "w": 0
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "high-styx-hurricane",
+              "w": 1
             },
             {
               "ga": null,
-              "gd": -1,
-              "gf": 1,
-              "l": 1,
-              "pts": 1,
-              "t": 1,
-              "team": "pa-revs-titanium",
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "stampede-u16-lime",
               "w": 0
             }
           ]
@@ -893,33 +1489,43 @@
           "rows": [
             {
               "ga": null,
-              "gd": 0,
-              "gf": 1,
-              "l": 1,
-              "pts": 3,
+              "gd": 6,
+              "gf": 7,
+              "l": 0,
+              "pts": 9,
               "t": 0,
-              "team": "pa-united-u16-silver",
-              "w": 1
+              "team": "hymax-lions",
+              "w": 3
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 1,
+              "gd": 15,
+              "gf": 17,
               "l": 1,
-              "pts": 3,
+              "pts": 6,
               "t": 0,
-              "team": "hammers-u16-blue",
-              "w": 1
+              "team": "mayhem-blizzard",
+              "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 1,
-              "l": 1,
-              "pts": 3,
-              "t": 0,
-              "team": "pa-revs-garnet",
-              "w": 1
+              "gd": -9,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "high-styx-tornado",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "de-sharks-black",
+              "w": 0
             }
           ]
         }
@@ -928,43 +1534,58 @@
       "teams": [
         {
           "club": null,
-          "key": "electric-surge",
-          "name": "Electric Surge"
+          "key": "blue-stripe",
+          "name": "Blue Stripe"
         },
         {
           "club": null,
-          "key": "elite-fhc-2",
-          "name": "Elite FHC 2"
+          "key": "de-sharks-black",
+          "name": "DE Sharks Black"
         },
         {
           "club": null,
-          "key": "elite-h-u16",
-          "name": "Elite H U16"
+          "key": "high-styx-earthquake",
+          "name": "High Styx Earthquake"
         },
         {
           "club": null,
-          "key": "hammers-u16-blue",
-          "name": "Hammers U16 Blue"
+          "key": "high-styx-hurricane",
+          "name": "High Styx Hurricane"
         },
         {
           "club": null,
-          "key": "hymax-u16-lions",
-          "name": "Hymax U16 Lions"
+          "key": "high-styx-tornado",
+          "name": "High Styx Tornado"
         },
         {
           "club": null,
-          "key": "mayhem-blaze",
-          "name": "MAYHEM Blaze"
+          "key": "hudson-valley-2",
+          "name": "Hudson Valley 2"
+        },
+        {
+          "club": null,
+          "key": "hymax-lions",
+          "name": "Hymax Lions"
+        },
+        {
+          "club": null,
+          "key": "hymax-wildcats",
+          "name": "Hymax Wildcats"
         },
         {
           "club": null,
           "key": "mayhem-blizzard",
-          "name": "MAYHEM Blizzard"
+          "name": "Mayhem Blizzard"
         },
         {
           "club": null,
-          "key": "mayhem-tempest",
-          "name": "MAYHEM Tempest"
+          "key": "mayhem-burn",
+          "name": "Mayhem Burn"
+        },
+        {
+          "club": null,
+          "key": "mayhem-wildfire",
+          "name": "Mayhem Wildfire"
         },
         {
           "club": null,
@@ -973,38 +1594,38 @@
         },
         {
           "club": null,
-          "key": "new-heights-u16-blue",
-          "name": "New Heights U16 Blue"
+          "key": "new-heights-u16-silver",
+          "name": "New Heights U16 Silver"
         },
         {
           "club": null,
-          "key": "new-york-elite-u16",
-          "name": "New York Elite U16"
+          "key": "pa-revs-cobalt",
+          "name": "PA REVS COBALT"
         },
         {
           "club": null,
-          "key": "next-level-pa-u16-maize",
-          "name": "Next Level (PA) U16 Maize"
+          "key": "pa-revs-slate",
+          "name": "PA REVS SLATE"
         },
         {
           "club": null,
-          "key": "pa-revs-garnet",
-          "name": "Pa Revs Garnet"
+          "key": "rye-fha",
+          "name": "Rye FHA"
         },
         {
           "club": null,
-          "key": "pa-revs-ignite",
-          "name": "Pa Revs Ignite"
+          "key": "rye-fha-u16",
+          "name": "Rye FHA U16"
         },
         {
           "club": null,
-          "key": "pa-revs-titanium",
-          "name": "Pa Revs Titanium"
+          "key": "saints-hockey-rocks",
+          "name": "Saints Hockey Rocks"
         },
         {
           "club": null,
-          "key": "pa-united-u16-silver",
-          "name": "PA United U16 Silver"
+          "key": "stampede-field-hockey-black",
+          "name": "Stampede Field Hockey Black"
         },
         {
           "club": null,
@@ -1013,8 +1634,23 @@
         },
         {
           "club": null,
-          "key": "x-calibur-fhc-u16-steel",
-          "name": "X-Calibur FHC U16 Steel"
+          "key": "warhawks-u16-cardinal",
+          "name": "Warhawks U16 Cardinal"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-a",
+          "name": "WC Eagles A"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-b",
+          "name": "WC Eagles B"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-c",
+          "name": "WC Eagles C"
         }
       ]
     },
@@ -1022,296 +1658,426 @@
       "format": null,
       "games": [
         {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "P6",
-          "pool": "Pool F",
-          "score": [
-            0,
-            13
-          ],
-          "sides": [
-            {
-              "label": "Elite H u19",
-              "seed": null,
-              "team": "elite-h-u19"
-            },
-            {
-              "label": "MAYHEM Fusion",
-              "seed": null,
-              "team": "mayhem-fusion"
-            }
-          ],
-          "stage": "pool",
-          "time": "08:00",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P13",
-          "pool": "Pool A",
-          "score": [
-            2,
-            5
-          ],
-          "sides": [
-            {
-              "label": "New Heights U19 White",
-              "seed": null,
-              "team": "new-heights-u19-white"
-            },
-            {
-              "label": "Pa Revs Graphite",
-              "seed": null,
-              "team": "pa-revs-graphite"
-            }
-          ],
-          "stage": "pool",
-          "time": "08:00",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P10",
-          "pool": "Pool B",
-          "score": [
-            3,
-            2
-          ],
-          "sides": [
-            {
-              "label": "Empower Red U19",
-              "seed": null,
-              "team": "empower-red-u19"
-            },
-            {
-              "label": "MAYHEM Firecrackers",
-              "seed": null,
-              "team": "mayhem-firecrackers"
-            }
-          ],
-          "stage": "pool",
-          "time": "08:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "P11",
-          "pool": "Pool E",
-          "score": [
-            0,
-            11
-          ],
-          "sides": [
-            {
-              "label": "DE Sharks Blue",
-              "seed": null,
-              "team": "de-sharks-blue"
-            },
-            {
-              "label": "Next Level PA",
-              "seed": null,
-              "team": "next-level-pa"
-            }
-          ],
-          "stage": "pool",
-          "time": "08:30",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
           "label": null,
           "number": "P1",
           "pool": "Pool A",
           "score": [
             2,
-            1
+            4
           ],
           "sides": [
             {
-              "label": "PowerHouse U19 Bronze",
+              "label": "PPA Fire",
               "seed": null,
-              "team": "powerhouse-u19-bronze"
+              "team": "ppa-fire"
             },
             {
-              "label": "New Heights U19 White",
+              "label": "Next Level u19 White",
               "seed": null,
-              "team": "new-heights-u19-white"
+              "team": "next-level-u19-white"
             }
           ],
           "stage": "pool",
-          "time": "09:00",
-          "winner": 0
+          "time": "10:00",
+          "winner": 1
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P18",
-          "pool": "Pool F",
+          "number": "P2",
+          "pool": "Pool A",
           "score": [
-            11,
+            5,
             0
           ],
           "sides": [
             {
-              "label": "X-Calibur FHC U19 Scorpions",
+              "label": "W C EAGLES D",
               "seed": null,
-              "team": "x-calibur-fhc-u19-scorpions"
+              "team": "w-c-eagles-d"
             },
             {
-              "label": "Elite H u19",
+              "label": "PowerHouse Thunder",
               "seed": null,
-              "team": "elite-h-u19"
+              "team": "powerhouse-thunder"
             }
           ],
           "stage": "pool",
-          "time": "09:00",
+          "time": "10:00",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P4",
-          "pool": "Pool B",
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye FH Academy U19",
+              "seed": null,
+              "team": "rye-fh-academy-u19"
+            },
+            {
+              "label": "X-Calibur FHC U19",
+              "seed": null,
+              "team": "x-calibur-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax Sabres",
+              "seed": null,
+              "team": "hymax-sabres"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            },
+            {
+              "label": "Next Level u19 White",
+              "seed": null,
+              "team": "next-level-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PPA Fire",
+              "seed": null,
+              "team": "ppa-fire"
+            },
+            {
+              "label": "W C EAGLES D",
+              "seed": null,
+              "team": "w-c-eagles-d"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Rye FH Academy U19",
+              "seed": null,
+              "team": "rye-fh-academy-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hymax Sabres",
+              "seed": null,
+              "team": "hymax-sabres"
+            },
+            {
+              "label": "X-Calibur FHC U19",
+              "seed": null,
+              "team": "x-calibur-fhc-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
           "score": [
             0,
             8
           ],
           "sides": [
             {
-              "label": "Blue Star",
+              "label": "Next Level u19 White",
               "seed": null,
-              "team": "blue-star"
+              "team": "next-level-u19-white"
             },
             {
-              "label": "Empower Red U19",
+              "label": "W C EAGLES D",
               "seed": null,
-              "team": "empower-red-u19"
+              "team": "w-c-eagles-d"
             }
           ],
           "stage": "pool",
-          "time": "09:30",
+          "time": "12:00",
           "winner": 1
         },
         {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P17",
-          "pool": "Pool E",
+          "number": "P14",
+          "pool": "Pool A",
           "score": [
-            5,
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA Fire",
+              "seed": null,
+              "team": "ppa-fire"
+            },
+            {
+              "label": "PowerHouse Thunder",
+              "seed": null,
+              "team": "powerhouse-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            3,
             0
           ],
           "sides": [
             {
-              "label": "Pa Revs Coral",
+              "label": "Hymax Sabres",
               "seed": null,
-              "team": "pa-revs-coral"
+              "team": "hymax-sabres"
             },
             {
-              "label": "DE Sharks Blue",
+              "label": "Rye FH Academy U19",
               "seed": null,
-              "team": "de-sharks-blue"
+              "team": "rye-fh-academy-u19"
             }
           ],
           "stage": "pool",
-          "time": "09:30",
+          "time": "12:30",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P7",
-          "pool": "Pool A",
-          "score": [
-            4,
-            2
-          ],
-          "sides": [
-            {
-              "label": "Pa Revs Graphite",
-              "seed": null,
-              "team": "pa-revs-graphite"
-            },
-            {
-              "label": "PowerHouse U19 Bronze",
-              "seed": null,
-              "team": "powerhouse-u19-bronze"
-            }
-          ],
-          "stage": "pool",
-          "time": "10:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
           "label": null,
           "number": "P12",
           "pool": "Pool F",
           "score": [
-            3,
+            2,
             2
           ],
           "sides": [
             {
-              "label": "MAYHEM Fusion",
+              "label": "X-Calibur FHC U19",
               "seed": null,
-              "team": "mayhem-fusion"
+              "team": "x-calibur-fhc-u19"
             },
             {
-              "label": "X-Calibur FHC U19 Scorpions",
+              "label": "High Styx Stampede",
               "seed": null,
-              "team": "x-calibur-fhc-u19-scorpions"
+              "team": "high-styx-stampede"
             }
           ],
           "stage": "pool",
-          "time": "10:00",
+          "time": "12:30",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P5",
-          "pool": "Pool E",
+          "number": "B4",
+          "pool": null,
           "score": [
-            5,
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "W C EAGLES D",
+              "seed": 1,
+              "team": "w-c-eagles-d"
+            },
+            {
+              "label": "X-Calibur FHC U19",
+              "seed": 1,
+              "team": "x-calibur-fhc-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 White",
+              "seed": 3,
+              "team": "next-level-u19-white"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": 2,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
             0
           ],
           "sides": [
             {
-              "label": "Next Level PA",
-              "seed": null,
-              "team": "next-level-pa"
+              "label": "Hymax Sabres",
+              "seed": 3,
+              "team": "hymax-sabres"
             },
             {
-              "label": "Pa Revs Coral",
-              "seed": null,
-              "team": "pa-revs-coral"
+              "label": "PowerHouse Thunder",
+              "seed": 2,
+              "team": "powerhouse-thunder"
             }
           ],
-          "stage": "pool",
-          "time": "10:30",
+          "stage": "bracket",
+          "time": "13:30",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "P16",
+          "number": "P28",
           "pool": "Pool B",
           "score": [
             3,
@@ -1319,274 +2085,14 @@
           ],
           "sides": [
             {
-              "label": "MAYHEM Firecrackers",
+              "label": "W C EAGLES E",
               "seed": null,
-              "team": "mayhem-firecrackers"
+              "team": "w-c-eagles-e"
             },
             {
-              "label": "Blue Star",
+              "label": "Rye FHA U19",
               "seed": null,
-              "team": "blue-star"
-            }
-          ],
-          "stage": "pool",
-          "time": "10:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "B1",
-          "pool": null,
-          "score": [
-            0,
-            3
-          ],
-          "sides": [
-            {
-              "label": "Pa Revs Graphite",
-              "seed": 1,
-              "team": "pa-revs-graphite"
-            },
-            {
-              "label": "MAYHEM Fusion",
-              "seed": 1,
-              "team": "mayhem-fusion"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:00",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B4",
-          "pool": null,
-          "score": [
-            0,
-            5
-          ],
-          "sides": [
-            {
-              "label": "Empower Red U19",
-              "seed": 1,
-              "team": "empower-red-u19"
-            },
-            {
-              "label": "Next Level PA",
-              "seed": 1,
-              "team": "next-level-pa"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:00",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "B2",
-          "pool": null,
-          "score": [
-            7,
-            0
-          ],
-          "sides": [
-            {
-              "label": "PowerHouse U19 Bronze",
-              "seed": 2,
-              "team": "powerhouse-u19-bronze"
-            },
-            {
-              "label": "Elite H u19",
-              "seed": 3,
-              "team": "elite-h-u19"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B3",
-          "pool": null,
-          "score": [
-            3,
-            2
-          ],
-          "sides": [
-            {
-              "label": "X-Calibur FHC U19 Scorpions",
-              "seed": 2,
-              "team": "x-calibur-fhc-u19-scorpions"
-            },
-            {
-              "label": "New Heights U19 White",
-              "seed": 3,
-              "team": "new-heights-u19-white"
-            }
-          ],
-          "stage": "bracket",
-          "time": "11:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "B5",
-          "pool": null,
-          "score": [
-            7,
-            0
-          ],
-          "sides": [
-            {
-              "label": "MAYHEM Firecrackers",
-              "seed": 2,
-              "team": "mayhem-firecrackers"
-            },
-            {
-              "label": "DE Sharks Blue",
-              "seed": 3,
-              "team": "de-sharks-blue"
-            }
-          ],
-          "stage": "bracket",
-          "time": "12:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B6",
-          "pool": null,
-          "score": [
-            2,
-            0
-          ],
-          "sides": [
-            {
-              "label": "Pa Revs Coral",
-              "seed": 2,
-              "team": "pa-revs-coral"
-            },
-            {
-              "label": "Blue Star",
-              "seed": 3,
-              "team": "blue-star"
-            }
-          ],
-          "stage": "bracket",
-          "time": "12:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P3",
-          "pool": "Pool C",
-          "score": [
-            0,
-            3
-          ],
-          "sides": [
-            {
-              "label": "New York Elite U19",
-              "seed": null,
-              "team": "new-york-elite-u19"
-            },
-            {
-              "label": "MAYHEM Force",
-              "seed": null,
-              "team": "mayhem-force"
-            }
-          ],
-          "stage": "pool",
-          "time": "12:30",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P2",
-          "pool": "Pool D",
-          "score": [
-            0,
-            4
-          ],
-          "sides": [
-            {
-              "label": "Falcon FHC",
-              "seed": null,
-              "team": "falcon-fhc"
-            },
-            {
-              "label": "Horizon Storm",
-              "seed": null,
-              "team": "horizon-storm"
-            }
-          ],
-          "stage": "pool",
-          "time": "13:00",
-          "winner": 1
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P9",
-          "pool": "Pool C",
-          "score": [
-            4,
-            1
-          ],
-          "sides": [
-            {
-              "label": "Hymax Tigers U19",
-              "seed": null,
-              "team": "hymax-tigers-u19"
-            },
-            {
-              "label": "New York Elite U19",
-              "seed": null,
-              "team": "new-york-elite-u19"
-            }
-          ],
-          "stage": "pool",
-          "time": "13:30",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
-          "label": null,
-          "number": "P14",
-          "pool": "Pool D",
-          "score": [
-            5,
-            0
-          ],
-          "sides": [
-            {
-              "label": "New Heights U19 Red",
-              "seed": null,
-              "team": "new-heights-u19-red"
-            },
-            {
-              "label": "Falcon FHC",
-              "seed": null,
-              "team": "falcon-fhc"
+              "team": "rye-fha-u19"
             }
           ],
           "stage": "pool",
@@ -1594,25 +2100,25 @@
           "winner": 0
         },
         {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 1",
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
           "label": null,
-          "number": "P15",
-          "pool": "Pool C",
+          "number": "P9",
+          "pool": "Pool E",
           "score": [
-            6,
-            1
+            2,
+            0
           ],
           "sides": [
             {
-              "label": "MAYHEM Force",
+              "label": "Mayhem Fever",
               "seed": null,
-              "team": "mayhem-force"
+              "team": "mayhem-fever"
             },
             {
-              "label": "Hymax Tigers U19",
+              "label": "PowerHouse Silver",
               "seed": null,
-              "team": "hymax-tigers-u19"
+              "team": "powerhouse-silver"
             }
           ],
           "stage": "pool",
@@ -1620,8 +2126,502 @@
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Krossfire FHC",
+              "seed": null,
+              "team": "krossfire-fhc"
+            },
+            {
+              "label": "Warhawks U19 Garnett",
+              "seed": null,
+              "team": "warhawks-u19-garnett"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            },
+            {
+              "label": "Rye FHA U19",
+              "seed": null,
+              "team": "rye-fha-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "W C EAGLES E",
+              "seed": null,
+              "team": "w-c-eagles-e"
+            },
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Garnett",
+              "seed": null,
+              "team": "warhawks-u19-garnett"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            },
+            {
+              "label": "Krossfire FHC",
+              "seed": null,
+              "team": "krossfire-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "W C EAGLES E",
+              "seed": null,
+              "team": "w-c-eagles-e"
+            },
+            {
+              "label": "Saints",
+              "seed": null,
+              "team": "saints"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rye FHA U19",
+              "seed": null,
+              "team": "rye-fha-u19"
+            },
+            {
+              "label": "Next Level u19 Black",
+              "seed": null,
+              "team": "next-level-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Silver",
+              "seed": null,
+              "team": "powerhouse-silver"
+            },
+            {
+              "label": "Krossfire FHC",
+              "seed": null,
+              "team": "krossfire-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            },
+            {
+              "label": "Warhawks U19 Garnett",
+              "seed": null,
+              "team": "warhawks-u19-garnett"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "W C EAGLES E",
+              "seed": 1,
+              "team": "w-c-eagles-e"
+            },
+            {
+              "label": "Mayhem Fever",
+              "seed": 1,
+              "team": "mayhem-fever"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Black",
+              "seed": 3,
+              "team": "next-level-u19-black"
+            },
+            {
+              "label": "PowerHouse Silver",
+              "seed": 2,
+              "team": "powerhouse-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Garnett",
+              "seed": 3,
+              "team": "warhawks-u19-garnett"
+            },
+            {
+              "label": "Saints",
+              "seed": 2,
+              "team": "saints"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "W C EAGLES F",
+              "seed": null,
+              "team": "w-c-eagles-f"
+            },
+            {
+              "label": "Next Level u19 Green",
+              "seed": null,
+              "team": "next-level-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue U19",
+              "seed": null,
+              "team": "de-sharks-blue-u19"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            13,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19 Crimson",
+              "seed": null,
+              "team": "warhawks-u19-crimson"
+            },
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue U19",
+              "seed": null,
+              "team": "de-sharks-blue-u19"
+            },
+            {
+              "label": "W C EAGLES F",
+              "seed": null,
+              "team": "w-c-eagles-f"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Green",
+              "seed": null,
+              "team": "next-level-u19-green"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            },
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
           "label": null,
           "number": "P8",
           "pool": "Pool D",
@@ -1631,25 +2631,155 @@
           ],
           "sides": [
             {
-              "label": "Horizon Storm",
+              "label": "Hymax Tigers",
               "seed": null,
-              "team": "horizon-storm"
+              "team": "hymax-tigers"
             },
             {
-              "label": "New Heights U19 Red",
+              "label": "Warhawks U19 Crimson",
               "seed": null,
-              "team": "new-heights-u19-red"
+              "team": "warhawks-u19-crimson"
             }
           ],
           "stage": "pool",
-          "time": "15:00",
+          "time": "19:30",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "B7",
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "W C EAGLES F",
+              "seed": null,
+              "team": "w-c-eagles-f"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue U19",
+              "seed": null,
+              "team": "de-sharks-blue-u19"
+            },
+            {
+              "label": "Next Level u19 Green",
+              "seed": null,
+              "team": "next-level-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "H2O Silver",
+              "seed": null,
+              "team": "h2o-silver"
+            },
+            {
+              "label": "Hymax Tigers",
+              "seed": null,
+              "team": "hymax-tigers"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Force",
+              "seed": null,
+              "team": "mayhem-force"
+            },
+            {
+              "label": "Warhawks U19 Crimson",
+              "seed": null,
+              "team": "warhawks-u19-crimson"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u19 Green",
+              "seed": 4,
+              "team": "next-level-u19-green"
+            },
+            {
+              "label": "H2O Silver",
+              "seed": 4,
+              "team": "h2o-silver"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B9",
           "pool": null,
           "score": [
             1,
@@ -1657,25 +2787,51 @@
           ],
           "sides": [
             {
-              "label": "MAYHEM Force",
+              "label": "W C EAGLES F",
               "seed": 1,
-              "team": "mayhem-force"
+              "team": "w-c-eagles-f"
             },
             {
-              "label": "New Heights U19 Red",
+              "label": "Warhawks U19 Crimson",
               "seed": 1,
-              "team": "new-heights-u19-red"
+              "team": "warhawks-u19-crimson"
             }
           ],
           "stage": "bracket",
-          "time": "15:30",
+          "time": "21:00",
           "winner": 0
         },
         {
-          "date": "2026-12-13",
+          "date": "2025-12-14",
           "field": "Ursinus College - Court 1",
           "label": null,
-          "number": "B8",
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "DE Sharks Blue U19",
+              "seed": 3,
+              "team": "de-sharks-blue-u19"
+            },
+            {
+              "label": "Mayhem Force",
+              "seed": 2,
+              "team": "mayhem-force"
+            }
+          ],
+          "stage": "bracket",
+          "time": "21:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-14",
+          "field": "Ursinus College - Court 2",
+          "label": null,
+          "number": "B11",
           "pool": null,
           "score": [
             2,
@@ -1683,44 +2839,18 @@
           ],
           "sides": [
             {
-              "label": "Hymax Tigers U19",
-              "seed": 2,
-              "team": "hymax-tigers-u19"
+              "label": "Hymax Tigers",
+              "seed": 3,
+              "team": "hymax-tigers"
             },
             {
-              "label": "Falcon FHC",
-              "seed": 3,
-              "team": "falcon-fhc"
+              "label": "High Styx Wolfpack",
+              "seed": 2,
+              "team": "high-styx-wolfpack"
             }
           ],
           "stage": "bracket",
-          "time": "16:00",
-          "winner": 0
-        },
-        {
-          "date": "2026-12-13",
-          "field": "Ursinus College - Court 2",
-          "label": null,
-          "number": "B9",
-          "pool": null,
-          "score": [
-            2,
-            1
-          ],
-          "sides": [
-            {
-              "label": "Horizon Storm",
-              "seed": 2,
-              "team": "horizon-storm"
-            },
-            {
-              "label": "New York Elite U19",
-              "seed": 3,
-              "team": "new-york-elite-u19"
-            }
-          ],
-          "stage": "bracket",
-          "time": "16:00",
+          "time": "21:30",
           "winner": 0
         }
       ],
@@ -1733,32 +2863,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 5,
-              "gf": 9,
+              "gd": 19,
+              "gf": 19,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "w-c-eagles-d",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "pa-revs-graphite",
+              "team": "powerhouse-thunder",
               "w": 2
             },
             {
               "ga": null,
-              "gd": -1,
-              "gf": 4,
-              "l": 1,
+              "gd": -7,
+              "gf": 7,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "powerhouse-u19-bronze",
+              "team": "next-level-u19-white",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -4,
-              "gf": 3,
-              "l": 2,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "new-heights-u19-white",
+              "team": "ppa-fire",
               "w": 0
             }
           ]
@@ -1768,32 +2908,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 9,
-              "gf": 11,
+              "gd": 22,
+              "gf": 22,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "w-c-eagles-e",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 7,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "empower-red-u19",
+              "team": "saints",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 2,
-              "gf": 5,
-              "l": 1,
+              "gd": -10,
+              "gf": 3,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "mayhem-firecrackers",
+              "team": "next-level-u19-black",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -11,
+              "gd": -9,
               "gf": 0,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "blue-star",
+              "team": "rye-fha-u19",
               "w": 0
             }
           ]
@@ -1803,32 +2953,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 8,
-              "gf": 9,
+              "gd": 26,
+              "gf": 26,
               "l": 0,
-              "pts": 6,
+              "pts": 9,
               "t": 0,
-              "team": "mayhem-force",
-              "w": 2
+              "team": "w-c-eagles-f",
+              "w": 3
             },
             {
               "ga": null,
-              "gd": -2,
-              "gf": 5,
+              "gd": 2,
+              "gf": 7,
               "l": 1,
-              "pts": 3,
-              "t": 0,
-              "team": "hymax-tigers-u19",
+              "pts": 4,
+              "t": 1,
+              "team": "high-styx-wolfpack",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -6,
+              "gd": -5,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "de-sharks-blue-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -23,
               "gf": 1,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "new-york-elite-u19",
+              "team": "next-level-u19-green",
               "w": 0
             }
           ]
@@ -1838,32 +2998,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 5,
-              "gf": 6,
+              "gd": 13,
+              "gf": 16,
               "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u19-crimson",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-force",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 10,
+              "l": 1,
               "pts": 4,
               "t": 1,
-              "team": "new-heights-u19-red",
+              "team": "hymax-tigers",
               "w": 1
             },
             {
               "ga": null,
-              "gd": 4,
-              "gf": 5,
-              "l": 0,
-              "pts": 4,
-              "t": 1,
-              "team": "horizon-storm",
-              "w": 1
-            },
-            {
-              "ga": null,
-              "gd": -9,
-              "gf": 0,
-              "l": 2,
+              "gd": -26,
+              "gf": 1,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "falcon-fhc",
+              "team": "h2o-silver",
               "w": 0
             }
           ]
@@ -1873,32 +3043,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 16,
-              "gf": 16,
+              "gd": 17,
+              "gf": 17,
               "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-fever",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
               "pts": 6,
               "t": 0,
-              "team": "next-level-pa",
+              "team": "powerhouse-silver",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 5,
-              "l": 1,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "pa-revs-coral",
+              "team": "warhawks-u19-garnett",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -16,
+              "gd": -19,
               "gf": 0,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "de-sharks-blue",
+              "team": "krossfire-fhc",
               "w": 0
             }
           ]
@@ -1908,32 +3088,42 @@
           "rows": [
             {
               "ga": null,
-              "gd": 14,
-              "gf": 16,
+              "gd": 8,
+              "gf": 11,
               "l": 0,
-              "pts": 6,
-              "t": 0,
-              "team": "mayhem-fusion",
+              "pts": 7,
+              "t": 1,
+              "team": "x-calibur-fhc-u19",
               "w": 2
             },
             {
               "ga": null,
-              "gd": 10,
-              "gf": 13,
-              "l": 1,
+              "gd": 4,
+              "gf": 6,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "high-styx-stampede",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 2,
               "pts": 3,
               "t": 0,
-              "team": "x-calibur-fhc-u19-scorpions",
+              "team": "hymax-sabres",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -24,
+              "gd": -9,
               "gf": 0,
-              "l": 2,
+              "l": 3,
               "pts": 0,
               "t": 0,
-              "team": "elite-h-u19",
+              "team": "rye-fh-academy-u19",
               "w": 0
             }
           ]
@@ -1943,98 +3133,128 @@
       "teams": [
         {
           "club": null,
-          "key": "blue-star",
-          "name": "Blue Star"
+          "key": "de-sharks-blue-u19",
+          "name": "DE Sharks Blue U19"
         },
         {
           "club": null,
-          "key": "de-sharks-blue",
-          "name": "DE Sharks Blue"
+          "key": "h2o-silver",
+          "name": "H2O Silver"
         },
         {
           "club": null,
-          "key": "elite-h-u19",
-          "name": "Elite H u19"
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
         },
         {
           "club": null,
-          "key": "empower-red-u19",
-          "name": "Empower Red U19"
+          "key": "high-styx-wolfpack",
+          "name": "High Styx Wolfpack"
         },
         {
           "club": null,
-          "key": "falcon-fhc",
-          "name": "Falcon FHC"
+          "key": "hymax-sabres",
+          "name": "Hymax Sabres"
         },
         {
           "club": null,
-          "key": "horizon-storm",
-          "name": "Horizon Storm"
+          "key": "hymax-tigers",
+          "name": "Hymax Tigers"
         },
         {
           "club": null,
-          "key": "hymax-tigers-u19",
-          "name": "Hymax Tigers U19"
+          "key": "krossfire-fhc",
+          "name": "Krossfire FHC"
         },
         {
           "club": null,
-          "key": "mayhem-firecrackers",
-          "name": "MAYHEM Firecrackers"
+          "key": "mayhem-fever",
+          "name": "Mayhem Fever"
         },
         {
           "club": null,
           "key": "mayhem-force",
-          "name": "MAYHEM Force"
+          "name": "Mayhem Force"
         },
         {
           "club": null,
-          "key": "mayhem-fusion",
-          "name": "MAYHEM Fusion"
+          "key": "next-level-u19-black",
+          "name": "Next Level u19 Black"
         },
         {
           "club": null,
-          "key": "new-heights-u19-red",
-          "name": "New Heights U19 Red"
+          "key": "next-level-u19-green",
+          "name": "Next Level u19 Green"
         },
         {
           "club": null,
-          "key": "new-heights-u19-white",
-          "name": "New Heights U19 White"
+          "key": "next-level-u19-white",
+          "name": "Next Level u19 White"
         },
         {
           "club": null,
-          "key": "new-york-elite-u19",
-          "name": "New York Elite U19"
+          "key": "powerhouse-silver",
+          "name": "PowerHouse Silver"
         },
         {
           "club": null,
-          "key": "next-level-pa",
-          "name": "Next Level PA"
+          "key": "powerhouse-thunder",
+          "name": "PowerHouse Thunder"
         },
         {
           "club": null,
-          "key": "pa-revs-coral",
-          "name": "Pa Revs Coral"
+          "key": "ppa-fire",
+          "name": "PPA Fire"
         },
         {
           "club": null,
-          "key": "pa-revs-graphite",
-          "name": "Pa Revs Graphite"
+          "key": "rye-fh-academy-u19",
+          "name": "Rye FH Academy U19"
         },
         {
           "club": null,
-          "key": "powerhouse-u19-bronze",
-          "name": "PowerHouse U19 Bronze"
+          "key": "rye-fha-u19",
+          "name": "Rye FHA U19"
         },
         {
           "club": null,
-          "key": "x-calibur-fhc-u19-scorpions",
-          "name": "X-Calibur FHC U19 Scorpions"
+          "key": "saints",
+          "name": "Saints"
+        },
+        {
+          "club": null,
+          "key": "w-c-eagles-d",
+          "name": "W C EAGLES D"
+        },
+        {
+          "club": null,
+          "key": "w-c-eagles-e",
+          "name": "W C EAGLES E"
+        },
+        {
+          "club": null,
+          "key": "w-c-eagles-f",
+          "name": "W C EAGLES F"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-crimson",
+          "name": "Warhawks U19 Crimson"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19-garnett",
+          "name": "Warhawks U19 Garnett"
+        },
+        {
+          "club": null,
+          "key": "x-calibur-fhc-u19",
+          "name": "X-Calibur FHC U19"
         }
       ]
     }
   ],
-  "end": "2026-12-13",
+  "end": "2025-12-14",
   "id": "nitq-collegeville-2026",
   "kind": "national-event",
   "name": "2026 National Indoor Tournament Qualifier, Collegeville, Pa.",
@@ -2048,20 +3268,20 @@
   "organizer": "USA Field Hockey",
   "place": "Collegeville, Pa.",
   "region": "national",
-  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026120222322767611717e9ef87146",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251127204655453b743fd674ad145",
   "series": "nitq-collegeville",
   "sources": [
     {
-      "quote": "2026 Ursinus College NITQ Dec 12 - 13, 2026 Collegeville, PA",
-      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026120222322767611717e9ef87146",
-      "what": "TourneyMachine’s results for the 2026 Ursinus College NITQ"
+      "quote": "2025 Ursinus College NITQ Dec 13 - 14, 2025 Collegeville, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251127204655453b743fd674ad145",
+      "what": "TourneyMachine’s results for the 2025 Ursinus College NITQ"
     },
     {
-      "quote": "The NITQs are regionally held tournaments, for teams in the U-16 Girls and U-19 Girls divisions to qualify for the NIT. … Pool placement varies depending on submitted team ratings. Only the top 12 teams advance to the NIT. … Dec. 12-13, 2026 Collegeville, PA U-16 & U-19",
-      "url": "https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq",
-      "what": "USA Field Hockey’s page for the season’s National Indoor Tournament Qualifiers (each site’s dates and age groups)"
+      "quote": "2025-26 NITQ Host Locations … Ursinus College (PA) December 13-14, 2025 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
     }
   ],
-  "start": "2026-12-12",
+  "start": "2025-12-13",
   "venue": "Ursinus College"
 }

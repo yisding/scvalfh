@@ -32,6 +32,19 @@ describe('reading a result sheet', () => {
     ]);
   });
 
+  it('reads a crossover printed after its pool place, and skips rows naming no team: unfilled, by place alone, or an empty slot', () => {
+    const rows = [
+      '11:00 AM     1       13    A4 - MID-JERSEY KNIGHTS WHITE         4          vs          7      F4 - PA REVS NICKEL        *crossover games',
+      '11:00 AM     1       14                 A4                     2          vs          1                 F4',
+      ' 1:00 PM     1       21                    0                        0         vs          3   U16 Souderton Strikers Black      Pool B',
+      ' 4:30 PM    1        35                                          0          vs          0                                   Pool D',
+      ' 7:00 PM    2        46                                                     vs',
+    ].join('\n');
+    expect(parseSheet(rows)).toEqual([
+      { time: '11:00', court: '1', number: '13', teams: ['MID-JERSEY KNIGHTS WHITE', 'PA REVS NICKEL'], score: [4, 7] },
+    ]);
+  });
+
   it('settles a crossover’s shorter name only by an alias, and another letter case by itself', () => {
     const games = parseSheet(sheet);
     expect(() => teamNames(games)).toThrow(/"NL Blue" is printed once/);
@@ -40,6 +53,24 @@ describe('reading a result sheet', () => {
     expect(names.get('ALPHA PURPLE')).toBe('Alpha Purple');
     expect(() => teamNames(games, { 'NL Blue': 'Next Level Blue' })).toThrow(/no team of the sheet/);
     expect(() => teamNames(games, { 'NL Blue': 'Next Level u19 Blue', 'NL Grey': 'Alpha Purple' })).toThrow(/does not print: NL Grey/);
+  });
+
+  it('gives every spelling of one name in another letter case the same team: the most printed', () => {
+    const game = (a: string, b: string) => ({
+      time: '09:00',
+      court: '1',
+      number: '1',
+      teams: [a, b] as [string, string],
+      score: [0, 0] as [number, number],
+    });
+    const games = [
+      ...Array.from({ length: 2 }, () => game('Alpha', 'Beta')),
+      ...Array.from({ length: 3 }, () => game('ALPHA', 'Beta')),
+      ...Array.from({ length: 4 }, () => game('alpha', 'Beta')),
+      game('AlPhA', 'B'),
+    ];
+    const names = teamNames(games, { B: 'ALPHA' });
+    expect(['Alpha', 'ALPHA', 'alpha', 'AlPhA', 'B'].map((n) => names.get(n))).toEqual(['alpha', 'alpha', 'alpha', 'alpha', 'alpha']);
   });
 });
 
@@ -67,15 +98,19 @@ describe('the qualifier files', () => {
     expect(game14.score).toEqual([3, 3]);
   });
 
-  it('were read after the qualifier ended, with every game scored: a qualifier is captured once it has finished', () => {
+  it('were read after the qualifier ended, every pool game scored: a qualifier is captured once it has finished', () => {
     for (const e of qualifiers) {
       expect(e.capturedOn > (e.end ?? e.start), e.id).toBe(true);
       for (const d of e.divisions) {
         expect(d.games.length, `${e.id} ${d.name}`).toBeGreaterThan(0);
+        // A few crossovers TourneyMachine never scored (Lock Haven 2025's "Pool A 4th Place" v "Pool F 4th Place",
+        // Fitchburg's last bracket games) stay unscored, and the rating skips them.
+        const unscored = d.games.filter((g) => g.score === null);
         expect(
-          d.games.every((g) => g.score !== null),
+          unscored.filter((g) => g.stage !== 'bracket').map((g) => g.number),
           `${e.id} ${d.name}`,
-        ).toBe(true);
+        ).toEqual([]);
+        expect(unscored.length, `${e.id} ${d.name}`).toBeLessThanOrEqual(4);
       }
     }
   });

@@ -7649,7 +7649,7 @@ games whose winner the rating picked (a level prediction of a decisive game is a
 of the capped margin, draws included. A game counts when both teams' clubs are tied and known beforehand, from the
 season's earlier games or the prior.
 
-| As built today | Winners picked | Margin error (goals) |
+| Before §53.8's data | Winners picked | Margin error (goals) |
 |---|---|---|
 | 2025-26 championships (RCC, NCC) | 75.2% of 618 | 2.29 |
 | 2025-26 showcases | 60.7% of 323 | 2.95 |
@@ -7700,10 +7700,10 @@ its `rating`.
 
 ### 53.5 Last season's weight
 
-`priorShrink` is 1 at every age group (§52.4's 0.5 was set under a weaker club pull). On 2026-27's showcases, the one
-season with a prior, 0.75 edges 1 on margin error (2.50 against 2.53) with the same winners picked, and 0.5 ties 1;
-with one season to judge by it stays 1, to be set again when a second season has a prior (2024-25's events, not yet
-captured, would give 2025-26 one).
+`priorShrink` is 1 at every age group (§52.4's 0.5 was set under a weaker club pull). First chosen on 2026-27's
+showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a prior too: over both seasons' events,
+1 picks 65.9% of winners, 0.75 65.5%, 0.5 65.0% and 0.25 64.2%, with margin error within 0.03 of each other (0.75 and
+0.5 edge 1 on showcase margin error alone).
 
 ### 53.6 The indoor teams' clubs
 
@@ -7721,12 +7721,52 @@ two teams of one club is one of the club's games.
 
 - **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `scripts/lib/nitq-editions.ts`
   (its id, dates and venue; Brighton and Ithaca, December 19-20, are named there to add), then `pnpm fetch-past-results
-  --set ranking --edition nitq-<site>-<year>`, tie its new team names (the test lists them) and `pnpm
+  --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
+  2027's), tie its new team names (the test lists them) and `pnpm
   build-club-rating`. The rating reads every qualifier listed.
 - **2025-26's** were not on TourneyMachine: `pnpm fetch-nitq-sheets` reads USA Field Hockey's PDF sheets
   (`scripts/lib/nitq-sheets.ts`), one per site and age group, listed in `NITQ_SHEET_SITES` with the aliases a sheet's
-  crossovers need ("NL Blue" for "Next Level u16 Blue"). Meadowbrook is in; the other sites' sheets are to find.
-- **2024-25** (Festival 2024, Shooting Star 2024, Sunshine 2025, the 2025 regionals, NCC and NIT): to find and capture;
-  it gives 2025-26 a prior and a second season to set §53.5's weight.
+  crossovers need ("NL Blue" for "Next Level u16 Blue"). Most of 2025-26's sites turned out to be on TourneyMachine
+  after all (§53.8); Meadowbrook alone posted sheets, and The Training Center's results are nowhere to be found.
+- **2024-25**: captured (§53.8), but for the 2024 Shooting Star, the 2025 Winter Escape, two 2025 regional brackets
+  and Region 5's U-19 sheet.
 - The Winter Escape 2026's open division has no game whose two teams both name their age: it stays out.
 
+### 53.8 The 2024-25 season, and where the rating stands (2026-12-20)
+
+Owner asks, 2026-12-20, before merging: "So before merging I thought we said we could get the accuracy up to 80+.
+What changed?", then "Ok let's wait for the 24-25 data and see where we are." 80% was never measured: the best was
+77.8% of 2025-26's championship winners in a scratch harness, with "about three in four to four in five" as the likely
+ceiling (§53.1).
+
+**Captured** (DATA-SOURCES §1.16h, `scripts/lib/rating-history-editions.ts`, `scripts/lib/nitq-editions.ts`), all as
+rating inputs only: the 2024 National Hockey Festival, the 2025 Sunshine Showcase, the 2025 National Indoor
+Tournament (U-14, U-16, U-19), 17 TourneyMachine tournaments of the 2025 Regional Club Championships, the 2025 NCC, 14
+of 2024-25's 14 qualifier sites (ten on TourneyMachine, four as sheets) and 13 more of 2025-26's (on TourneyMachine: the
+season's pages link none, but the tournaments exist). The rated games went from 4,565 to 9,651, with Cal Cup 2025's U-19 division, left out while 2024-25 had nothing else (§52.3), now rated beside them. Not found: the 2024
+Shooting Star, the 2025 Winter Escape, the 2025 Region 7 U-16 and Region 8N U-14 brackets (USA Field Hockey links no
+results), Region 5's 2025 U-19 sheet (one PDF, not read) and The Training Center's 2026 qualifier. 87 new team names
+needed a hand tie (`club-identity.json`), and Cal Cup 2025's "SoCal Whipits" one more: 23 new clubs, prefixes for spellings ("HHFHC" is Hartford Havoc, "Rye
+Academy" Rye FHA, "W C EAGLES"), and 19 names left out for want of a source ("Elite", "Thunder", "Surge Orange").
+
+**The forward-chain test**, as built (2024-25 has no prior, so its numbers are a first season's):
+
+| Season, events | Winners picked | Margin error |
+|---|---|---|
+| 2024-25 championships | 71.4% of 569 | 2.46 |
+| 2025-26 championships | 74.5% of 685 | 2.30 |
+| — U-14 / U-16 / U-19 | 71.8% / 78.2% / 72.9% | |
+| 2025-26 showcases | 62.5% of 1,052 | 2.73 |
+| 2025-26 indoor | 64.3% of 2,190 | 3.17 |
+| 2026-27 showcases | 68.7% of 588 | 2.56 |
+| All seasons, all events | 65.8% of 6,569 | 2.89 |
+
+What 2024-25 adds, on the same 2025-26 games predicted with and without it: championships 75.1% against 74.6% (642
+games, margin error 2.29 against 2.31), showcases 65.8% against 62.9% (407), indoor 63.5% against 60.6% (1,682). It also
+lets 2025-26's showcases and indoor games be predicted at all for clubs with no earlier 2025-26 game: 1,052 showcase
+games against 407. 2026-27's showcases are unchanged (68.7%). §53's parameters were swept again on both seasons: no
+change is worth a point (`lambdaClub` 5 gains 0.3 overall; `lambdaProgram` 1 gains 1.3 on championships and loses as
+much on showcases and indoor), so they stay.
+
+So the rating picks about three championship winners in four. A quarter of decisive championship games go against
+the better-rated team, many by a goal; more data has moved that by half a point, not five.

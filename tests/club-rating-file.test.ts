@@ -27,7 +27,7 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(4565);
+    expect(games.length).toBe(9651);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(RATING_AGES).toContain(g.age);
@@ -182,10 +182,10 @@ describe('the rating files', () => {
     });
   }
 
-  it('2025-26: has its championships and WC Eagles first at every age; its point order is today’s fit', () => {
+  it('2025-26: has its championships, starts from 2024-25, and WC Eagles first at every age; its point order is today’s fit', () => {
     const f = ratingFile('2025-26');
     expect(f.championships).toBe(true);
-    expect(f.priorSeason).toBeNull();
+    expect(f.priorSeason).toBe('2024-25');
     for (const age of RATING_AGES) {
       expect(f.ages[age].top[0]!.club).toBe('wc-eagles');
       const fit = fitOf('2025-26')[age];
@@ -197,6 +197,6 @@ describe('the rating files', () => {
     const f = ratingFile('2026-27');
     expect(f.championships).toBe(false);
     expect(f.priorSeason).toBe('2025-26');
-    expect(f.events.sort()).toEqual(['national-hockey-festival-2026', 'nitq-collegeville-2026', 'shootingstar-2026']);
+    expect(f.events.sort()).toEqual(['national-hockey-festival-2026', 'nitq-collegeville-2027', 'shootingstar-2026']);
   });
 });

@@ -1,0 +1,2279 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "St. James U16 Blue",
+              "seed": null,
+              "team": "st-james-u16-blue"
+            },
+            {
+              "label": "Charlotte Ambush U16 Purple",
+              "seed": null,
+              "team": "charlotte-ambush-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            },
+            {
+              "label": "St. James U16 Blue",
+              "seed": null,
+              "team": "st-james-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            },
+            {
+              "label": "Focus Black",
+              "seed": null,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Ambush U16 White",
+              "seed": null,
+              "team": "ambush-u16-white"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": null,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Silver",
+              "seed": null,
+              "team": "focus-silver"
+            },
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U16 Purple",
+              "seed": null,
+              "team": "charlotte-ambush-u16-purple"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": null,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            },
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Focus Silver",
+              "seed": null,
+              "team": "focus-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Ambush U16 White",
+              "seed": null,
+              "team": "ambush-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U16 Purple",
+              "seed": 1,
+              "team": "charlotte-ambush-u16-purple"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": 1,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 1,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Typhoon Elite FHC",
+              "seed": 1,
+              "team": "typhoon-elite-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "St. James U16 Blue",
+              "seed": 2,
+              "team": "st-james-u16-blue"
+            },
+            {
+              "label": "Focus Black",
+              "seed": 3,
+              "team": "focus-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Blue",
+              "seed": 2,
+              "team": "hammers-u16-blue"
+            },
+            {
+              "label": "Centercourt FHC White",
+              "seed": 3,
+              "team": "centercourt-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Focus Silver",
+              "seed": 2,
+              "team": "focus-silver"
+            },
+            {
+              "label": "Ambush U16 White",
+              "seed": 3,
+              "team": "ambush-u16-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": 2,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Hammers U16 Gray",
+              "seed": 3,
+              "team": "hammers-u16-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC Red",
+              "seed": null,
+              "team": "centercourt-fhc-red"
+            },
+            {
+              "label": "Relentless U16 Blaze",
+              "seed": null,
+              "team": "relentless-u16-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool D",
+          "score": [
+            1,
+            13
+          ],
+          "sides": [
+            {
+              "label": "St. James U16 White",
+              "seed": null,
+              "team": "st-james-u16-white"
+            },
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Ambush U16 Gray",
+              "seed": null,
+              "team": "ambush-u16-gray"
+            },
+            {
+              "label": "Centercourt FHC Red",
+              "seed": null,
+              "team": "centercourt-fhc-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "St. James U16 White",
+              "seed": null,
+              "team": "st-james-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U16 Blaze",
+              "seed": null,
+              "team": "relentless-u16-blaze"
+            },
+            {
+              "label": "Ambush U16 Gray",
+              "seed": null,
+              "team": "ambush-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless U16 Blaze",
+              "seed": 1,
+              "team": "relentless-u16-blaze"
+            },
+            {
+              "label": "Focus White",
+              "seed": 1,
+              "team": "focus-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Ambush U16 Gray",
+              "seed": 2,
+              "team": "ambush-u16-gray"
+            },
+            {
+              "label": "St. James U16 White",
+              "seed": 3,
+              "team": "st-james-u16-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-03",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": 2,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Centercourt FHC Red",
+              "seed": 3,
+              "team": "centercourt-fhc-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "charlotte-ambush-u16-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "st-james-u16-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "focus-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-u16-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "relentless-u16-blaze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "ambush-u16-gray",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "centercourt-fhc-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 18,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "focus-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers-u14-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "st-james-u16-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "typhoon-elite-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "cpfh-violet",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "ambush-u16-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers-u16-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "focus-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "ambush-u16-gray",
+          "name": "Ambush U16 Gray"
+        },
+        {
+          "club": null,
+          "key": "ambush-u16-white",
+          "name": "Ambush U16 White"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-red",
+          "name": "Centercourt FHC Red"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-white",
+          "name": "Centercourt FHC White"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-u16-purple",
+          "name": "Charlotte Ambush U16 Purple"
+        },
+        {
+          "club": null,
+          "key": "cpfh-violet",
+          "name": "CPFH Violet"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-black",
+          "name": "Electric Surge Black"
+        },
+        {
+          "club": null,
+          "key": "focus-black",
+          "name": "Focus Black"
+        },
+        {
+          "club": null,
+          "key": "focus-silver",
+          "name": "Focus Silver"
+        },
+        {
+          "club": null,
+          "key": "focus-white",
+          "name": "Focus White"
+        },
+        {
+          "club": null,
+          "key": "hammers-u14-blue",
+          "name": "Hammers U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u16-blue",
+          "name": "Hammers U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u16-gray",
+          "name": "Hammers U16 Gray"
+        },
+        {
+          "club": null,
+          "key": "relentless-u16-blaze",
+          "name": "Relentless U16 Blaze"
+        },
+        {
+          "club": null,
+          "key": "st-james-u16-blue",
+          "name": "St. James U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "st-james-u16-white",
+          "name": "St. James U16 White"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-fhc",
+          "name": "Typhoon Elite FHC"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Blue 2",
+              "seed": null,
+              "team": "hammers-u19-blue-2"
+            },
+            {
+              "label": "Windy City Freeze",
+              "seed": null,
+              "team": "windy-city-freeze"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            },
+            {
+              "label": "Charlotte Ambush U19 Purple",
+              "seed": null,
+              "team": "charlotte-ambush-u19-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U19 White",
+              "seed": null,
+              "team": "charlotte-ambush-u19-white"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool E",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 White",
+              "seed": null,
+              "team": "centercourt-fhc-u19-white"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u19-green"
+            },
+            {
+              "label": "Focus White",
+              "seed": null,
+              "team": "focus-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Hammers U19 Blue 2",
+              "seed": null,
+              "team": "hammers-u19-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Ice",
+              "seed": null,
+              "team": "windy-city-ice"
+            },
+            {
+              "label": "Charlotte Ambush U19 White",
+              "seed": null,
+              "team": "charlotte-ambush-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Centercourt FHC U19 White",
+              "seed": null,
+              "team": "centercourt-fhc-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City Freeze",
+              "seed": null,
+              "team": "windy-city-freeze"
+            },
+            {
+              "label": "Atlanta FHC",
+              "seed": null,
+              "team": "atlanta-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U19 Purple",
+              "seed": null,
+              "team": "charlotte-ambush-u19-purple"
+            },
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": null,
+              "team": "centercourt-fhc-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool E",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            },
+            {
+              "label": "CPFH Violet",
+              "seed": null,
+              "team": "cpfh-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            },
+            {
+              "label": "Windy City Ice",
+              "seed": null,
+              "team": "windy-city-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City Freeze",
+              "seed": 1,
+              "team": "windy-city-freeze"
+            },
+            {
+              "label": "Charlotte Ambush U19 Purple",
+              "seed": 1,
+              "team": "charlotte-ambush-u19-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Ice",
+              "seed": 1,
+              "team": "electric-surge-ice"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": 1,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Atlanta FHC",
+              "seed": 2,
+              "team": "atlanta-fhc"
+            },
+            {
+              "label": "Centercourt FHC U19 Green",
+              "seed": 3,
+              "team": "centercourt-fhc-u19-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus White",
+              "seed": 2,
+              "team": "focus-white"
+            },
+            {
+              "label": "Hammers U19 Blue 2",
+              "seed": 3,
+              "team": "hammers-u19-blue-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Ice",
+              "seed": 2,
+              "team": "windy-city-ice"
+            },
+            {
+              "label": "Centercourt FHC U19 White",
+              "seed": 3,
+              "team": "centercourt-fhc-u19-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Violet",
+              "seed": 2,
+              "team": "cpfh-violet"
+            },
+            {
+              "label": "Charlotte Ambush U19 White",
+              "seed": 3,
+              "team": "charlotte-ambush-u19-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            },
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "The St. James Field Hockey U19",
+              "seed": null,
+              "team": "the-st-james-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U19 Gray",
+              "seed": null,
+              "team": "charlotte-ambush-u19-gray"
+            },
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool C",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            },
+            {
+              "label": "The St. James Field Hockey U19",
+              "seed": null,
+              "team": "the-st-james-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool C",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool D",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            },
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Charlotte Ambush U19 Gray",
+              "seed": null,
+              "team": "charlotte-ambush-u19-gray"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Focus Magenta",
+              "seed": null,
+              "team": "focus-magenta"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "The St. James Field Hockey U19",
+              "seed": null,
+              "team": "the-st-james-field-hockey-u19"
+            },
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": null,
+              "team": "relentless-u19-blaze"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": null,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": null,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "Charlotte Ambush U19 Gray",
+              "seed": null,
+              "team": "charlotte-ambush-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Focus Magenta",
+              "seed": 1,
+              "team": "focus-magenta"
+            },
+            {
+              "label": "Relentless U19 Blaze",
+              "seed": 1,
+              "team": "relentless-u19-blaze"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Gray",
+              "seed": 4,
+              "team": "hammers-u19-gray"
+            },
+            {
+              "label": "CPFH Orchid",
+              "seed": 4,
+              "team": "cpfh-orchid"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": 2,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "Charlotte Ambush U19 Gray",
+              "seed": 3,
+              "team": "charlotte-ambush-u19-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-04",
+          "field": "Sports Connection - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite",
+              "seed": 2,
+              "team": "typhoon-elite"
+            },
+            {
+              "label": "The St. James Field Hockey U19",
+              "seed": 3,
+              "team": "the-st-james-field-hockey-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "windy-city-freeze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "atlanta-fhc",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "hammers-u19-blue-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge-ice",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "windy-city-ice",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "charlotte-ambush-u19-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "focus-magenta",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge-blizzard",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "the-st-james-field-hockey-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-u19-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "relentless-u19-blaze",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "typhoon-elite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "charlotte-ambush-u19-gray",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cpfh-orchid",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "hammers-u19-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "cpfh-violet",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-u19-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "charlotte-ambush-u19-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "focus-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-u19-green",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "atlanta-fhc",
+          "name": "Atlanta FHC"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u19-green",
+          "name": "Centercourt FHC U19 Green"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-u19-white",
+          "name": "Centercourt FHC U19 White"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-u19-gray",
+          "name": "Charlotte Ambush U19 Gray"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-u19-purple",
+          "name": "Charlotte Ambush U19 Purple"
+        },
+        {
+          "club": null,
+          "key": "charlotte-ambush-u19-white",
+          "name": "Charlotte Ambush U19 White"
+        },
+        {
+          "club": null,
+          "key": "cpfh-orchid",
+          "name": "CPFH Orchid"
+        },
+        {
+          "club": null,
+          "key": "cpfh-violet",
+          "name": "CPFH Violet"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-blizzard",
+          "name": "Electric Surge Blizzard"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-ice",
+          "name": "Electric Surge Ice"
+        },
+        {
+          "club": null,
+          "key": "focus-magenta",
+          "name": "Focus Magenta"
+        },
+        {
+          "club": null,
+          "key": "focus-white",
+          "name": "Focus White"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-blue",
+          "name": "Hammers U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-blue-2",
+          "name": "Hammers U19 Blue 2"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-gray",
+          "name": "Hammers U19 Gray"
+        },
+        {
+          "club": null,
+          "key": "relentless-u19-blaze",
+          "name": "Relentless U19 Blaze"
+        },
+        {
+          "club": null,
+          "key": "the-st-james-field-hockey-u19",
+          "name": "The St. James Field Hockey U19"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite",
+          "name": "Typhoon Elite"
+        },
+        {
+          "club": null,
+          "key": "windy-city-freeze",
+          "name": "Windy City Freeze"
+        },
+        {
+          "club": null,
+          "key": "windy-city-ice",
+          "name": "Windy City Ice"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-04",
+  "id": "nitq-charlotte-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Charlotte, N.C.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Charlotte, N.C.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025122220420996223865bd27b4b4b",
+  "series": "nitq-charlotte",
+  "sources": [
+    {
+      "quote": "2026 Sports Connection - Northlake NITQ Jan 3 - 4, 2026 Charlotte, NC",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025122220420996223865bd27b4b4b",
+      "what": "TourneyMachine’s results for the 2026 Sports Connection - Northlake NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Sports Connection North Lake (NC) January 3-4, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-03",
+  "venue": "Sports Connection North Lake"
+}

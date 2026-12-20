@@ -1,0 +1,3220 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            },
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND #5",
+              "seed": null,
+              "team": "strikers-u16-ind-5"
+            },
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            },
+            {
+              "label": "Seacoast MA 1",
+              "seed": null,
+              "team": "seacoast-ma-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND #5",
+              "seed": null,
+              "team": "strikers-u16-ind-5"
+            },
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            },
+            {
+              "label": "Seacoast MA 1",
+              "seed": null,
+              "team": "seacoast-ma-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            },
+            {
+              "label": "Dynasty FHC",
+              "seed": null,
+              "team": "dynasty-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Strikers u16 IND #5",
+              "seed": null,
+              "team": "strikers-u16-ind-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 3",
+              "seed": null,
+              "team": "agh-u16-3"
+            },
+            {
+              "label": "Colorado Bears U16",
+              "seed": null,
+              "team": "colorado-bears-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA 1",
+              "seed": null,
+              "team": "seacoast-ma-1"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC",
+              "seed": 4,
+              "team": "dynasty-fhc"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": 4,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE Gold",
+              "seed": 1,
+              "team": "nee-gold"
+            },
+            {
+              "label": "AGH U16 3",
+              "seed": 1,
+              "team": "agh-u16-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND #5",
+              "seed": 3,
+              "team": "strikers-u16-ind-5"
+            },
+            {
+              "label": "Colorado Bears U16",
+              "seed": 2,
+              "team": "colorado-bears-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Seacoast MA 1",
+              "seed": 3,
+              "team": "seacoast-ma-1"
+            },
+            {
+              "label": "HTC 1",
+              "seed": 2,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Green",
+              "seed": null,
+              "team": "ct-elite-u16-green"
+            },
+            {
+              "label": "WCUFHA U16 4",
+              "seed": null,
+              "team": "wcufha-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            0,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 3",
+              "seed": null,
+              "team": "seacoast-nhs-3"
+            },
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            17,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Strikers u16 IND #6",
+              "seed": null,
+              "team": "strikers-u16-ind-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "WCUFHA U16 4",
+              "seed": null,
+              "team": "wcufha-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Green",
+              "seed": null,
+              "team": "ct-elite-u16-green"
+            },
+            {
+              "label": "Seacoast NHS 3",
+              "seed": null,
+              "team": "seacoast-nhs-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            },
+            {
+              "label": "Strikers u16 IND #6",
+              "seed": null,
+              "team": "strikers-u16-ind-6"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 4",
+              "seed": null,
+              "team": "wcufha-u16-4"
+            },
+            {
+              "label": "Seacoast NHS 3",
+              "seed": null,
+              "team": "seacoast-nhs-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "CT Elite U16 Green",
+              "seed": null,
+              "team": "ct-elite-u16-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND #6",
+              "seed": null,
+              "team": "strikers-u16-ind-6"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 2",
+              "seed": null,
+              "team": "agh-u16-2"
+            },
+            {
+              "label": "Havoc Blue",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE Black",
+              "seed": 1,
+              "team": "nee-black"
+            },
+            {
+              "label": "AGH U16 2",
+              "seed": 1,
+              "team": "agh-u16-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Seacoast NHS 3",
+              "seed": 4,
+              "team": "seacoast-nhs-3"
+            },
+            {
+              "label": "Strikers u16 IND #6",
+              "seed": 4,
+              "team": "strikers-u16-ind-6"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 4",
+              "seed": 3,
+              "team": "wcufha-u16-4"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": 2,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue",
+              "seed": 3,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "CT Elite U16 Green",
+              "seed": 2,
+              "team": "ct-elite-u16-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            },
+            {
+              "label": "Strikers u16 IND#1",
+              "seed": null,
+              "team": "strikers-u16-ind-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Black",
+              "seed": null,
+              "team": "ct-elite-u16-black"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND#1",
+              "seed": null,
+              "team": "strikers-u16-ind-1"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Black",
+              "seed": null,
+              "team": "ct-elite-u16-black"
+            },
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND#1",
+              "seed": null,
+              "team": "strikers-u16-ind-1"
+            },
+            {
+              "label": "CT Elite U16 Black",
+              "seed": null,
+              "team": "ct-elite-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Summit Liberty",
+              "seed": null,
+              "team": "summit-liberty"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": null,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Black",
+              "seed": 4,
+              "team": "ct-elite-u16-black"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": 4,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 IND#1",
+              "seed": 1,
+              "team": "strikers-u16-ind-1"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": 1,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": 3,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "True Grit",
+              "seed": 2,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U16 1",
+              "seed": 3,
+              "team": "agh-u16-1"
+            },
+            {
+              "label": "Summit Liberty",
+              "seed": 2,
+              "team": "summit-liberty"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "htc-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers-u16-ind-5",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "dynasty-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ct-elite-u16-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "wcufha-u16-4",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -34,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-nhs-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "strikers-u16-ind-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 10,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "summit-liberty",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "new-york-h-c",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ct-elite-u16-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "wizards-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "true-grit",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "agh-u16-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 19,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "agh-u16-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "summit-monadnock",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 20,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "havoc-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -39,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers-u16-ind-6",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-u16-3",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "colorado-bears-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-ma-1",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wizards-purple",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u16-1",
+          "name": "AGH U16 1"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-2",
+          "name": "AGH U16 2"
+        },
+        {
+          "club": null,
+          "key": "agh-u16-3",
+          "name": "AGH U16 3"
+        },
+        {
+          "club": null,
+          "key": "colorado-bears-u16",
+          "name": "Colorado Bears U16"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u16-black",
+          "name": "CT Elite U16 Black"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u16-green",
+          "name": "CT Elite U16 Green"
+        },
+        {
+          "club": null,
+          "key": "dynasty-fhc",
+          "name": "Dynasty FHC"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "havoc-blue",
+          "name": "Havoc Blue"
+        },
+        {
+          "club": null,
+          "key": "htc-1",
+          "name": "HTC 1"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE Black"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE Gold"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "seacoast-ma-1",
+          "name": "Seacoast MA 1"
+        },
+        {
+          "club": null,
+          "key": "seacoast-nhs-3",
+          "name": "Seacoast NHS 3"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-ind-5",
+          "name": "Strikers u16 IND #5"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-ind-6",
+          "name": "Strikers u16 IND #6"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-ind-1",
+          "name": "Strikers u16 IND#1"
+        },
+        {
+          "club": null,
+          "key": "summit-liberty",
+          "name": "Summit Liberty"
+        },
+        {
+          "club": null,
+          "key": "summit-monadnock",
+          "name": "Summit Monadnock"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u16-4",
+          "name": "WCUFHA U16 4"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        },
+        {
+          "club": null,
+          "key": "wizards-purple",
+          "name": "Wizards Purple"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U19",
+              "seed": null,
+              "team": "colorado-bears-u19"
+            },
+            {
+              "label": "CT Elite U19 Green",
+              "seed": null,
+              "team": "ct-elite-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc u19 Black",
+              "seed": null,
+              "team": "hartford-havoc-u19-black"
+            },
+            {
+              "label": "NEE GOLD",
+              "seed": null,
+              "team": "nee-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "Allegiance U19 Blue",
+              "seed": null,
+              "team": "allegiance-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC 5",
+              "seed": null,
+              "team": "htc-5"
+            },
+            {
+              "label": "AGH U19 2",
+              "seed": null,
+              "team": "agh-u19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U19",
+              "seed": null,
+              "team": "colorado-bears-u19"
+            },
+            {
+              "label": "Hartford Havoc u19 Black",
+              "seed": null,
+              "team": "hartford-havoc-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE GOLD",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "CT Elite U19 Green",
+              "seed": null,
+              "team": "ct-elite-u19-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "HTC 5",
+              "seed": null,
+              "team": "htc-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 2",
+              "seed": null,
+              "team": "agh-u19-2"
+            },
+            {
+              "label": "Allegiance U19 Blue",
+              "seed": null,
+              "team": "allegiance-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE GOLD",
+              "seed": null,
+              "team": "nee-gold"
+            },
+            {
+              "label": "Colorado Bears U19",
+              "seed": null,
+              "team": "colorado-bears-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U19 Green",
+              "seed": null,
+              "team": "ct-elite-u19-green"
+            },
+            {
+              "label": "Hartford Havoc u19 Black",
+              "seed": null,
+              "team": "hartford-havoc-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 2",
+              "seed": null,
+              "team": "agh-u19-2"
+            },
+            {
+              "label": "Wizards Purple",
+              "seed": null,
+              "team": "wizards-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Allegiance U19 Blue",
+              "seed": null,
+              "team": "allegiance-u19-blue"
+            },
+            {
+              "label": "HTC 5",
+              "seed": null,
+              "team": "htc-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Colorado Bears U19",
+              "seed": 4,
+              "team": "colorado-bears-u19"
+            },
+            {
+              "label": "Allegiance U19 Blue",
+              "seed": 4,
+              "team": "allegiance-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE GOLD",
+              "seed": 1,
+              "team": "nee-gold"
+            },
+            {
+              "label": "AGH U19 2",
+              "seed": 1,
+              "team": "agh-u19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hartford Havoc u19 Black",
+              "seed": 3,
+              "team": "hartford-havoc-u19-black"
+            },
+            {
+              "label": "HTC 5",
+              "seed": 2,
+              "team": "htc-5"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Wizards Purple",
+              "seed": 3,
+              "team": "wizards-purple"
+            },
+            {
+              "label": "CT Elite U19 Green",
+              "seed": 2,
+              "team": "ct-elite-u19-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 IND #5",
+              "seed": null,
+              "team": "strikers-u19-ind-5"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            },
+            {
+              "label": "HTC 4",
+              "seed": null,
+              "team": "htc-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE BLACK",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "Seacoast 4",
+              "seed": null,
+              "team": "seacoast-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            },
+            {
+              "label": "AGH U19 1",
+              "seed": null,
+              "team": "agh-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC 4",
+              "seed": null,
+              "team": "htc-4"
+            },
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 IND #5",
+              "seed": null,
+              "team": "strikers-u19-ind-5"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE BLACK",
+              "seed": null,
+              "team": "nee-black"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            13,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 1",
+              "seed": null,
+              "team": "agh-u19-1"
+            },
+            {
+              "label": "Seacoast 4",
+              "seed": null,
+              "team": "seacoast-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": null,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": null,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC 4",
+              "seed": null,
+              "team": "htc-4"
+            },
+            {
+              "label": "Strikers u19 IND #5",
+              "seed": null,
+              "team": "strikers-u19-ind-5"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 1",
+              "seed": null,
+              "team": "agh-u19-1"
+            },
+            {
+              "label": "NEE BLACK",
+              "seed": null,
+              "team": "nee-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 4",
+              "seed": null,
+              "team": "seacoast-4"
+            },
+            {
+              "label": "True Grit",
+              "seed": null,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "HTC 4",
+              "seed": 1,
+              "team": "htc-4"
+            },
+            {
+              "label": "True Grit",
+              "seed": 1,
+              "team": "true-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New York H.C.",
+              "seed": 4,
+              "team": "new-york-h-c"
+            },
+            {
+              "label": "Seacoast 4",
+              "seed": 4,
+              "team": "seacoast-4"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 IND #5",
+              "seed": 3,
+              "team": "strikers-u19-ind-5"
+            },
+            {
+              "label": "AGH U19 1",
+              "seed": 2,
+              "team": "agh-u19-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE BLACK",
+              "seed": 3,
+              "team": "nee-black"
+            },
+            {
+              "label": "Summit Monadnock",
+              "seed": 2,
+              "team": "summit-monadnock"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 3",
+              "seed": null,
+              "team": "agh-u19-3"
+            },
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Seacoast 3",
+              "seed": null,
+              "team": "seacoast-3"
+            },
+            {
+              "label": "Strikers u19 IND#1",
+              "seed": null,
+              "team": "strikers-u19-ind-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            5,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 3",
+              "seed": null,
+              "team": "agh-u19-3"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue",
+              "seed": null,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Seacoast 3",
+              "seed": null,
+              "team": "seacoast-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Summit Kearsarge",
+              "seed": null,
+              "team": "summit-kearsarge"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Wizards Black",
+              "seed": null,
+              "team": "wizards-black"
+            },
+            {
+              "label": "AGH U19 3",
+              "seed": null,
+              "team": "agh-u19-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u19 IND#1",
+              "seed": null,
+              "team": "strikers-u19-ind-1"
+            },
+            {
+              "label": "Havoc Blue",
+              "seed": null,
+              "team": "havoc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "AGH U19 3",
+              "seed": 1,
+              "team": "agh-u19-3"
+            },
+            {
+              "label": "Strikers u19 IND#1",
+              "seed": 1,
+              "team": "strikers-u19-ind-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Summit Kearsarge",
+              "seed": 3,
+              "team": "summit-kearsarge"
+            },
+            {
+              "label": "Seacoast 3",
+              "seed": 2,
+              "team": "seacoast-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "The Rim - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Havoc Blue",
+              "seed": 3,
+              "team": "havoc-blue"
+            },
+            {
+              "label": "Wizards Black",
+              "seed": 2,
+              "team": "wizards-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 22,
+              "gf": 22,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nee-gold",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ct-elite-u19-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "hartford-havoc-u19-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "colorado-bears-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-4",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "summit-monadnock",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers-u19-ind-5",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "new-york-h-c",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u19-3",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 9,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "wizards-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "summit-kearsarge",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 10,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "nee-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 10,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "strikers-u19-ind-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "seacoast-3",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "havoc-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "true-grit",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "agh-u19-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "nee-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -25,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "seacoast-4",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "agh-u19-2",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "htc-5",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "wizards-purple",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "allegiance-u19-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "agh-u19-1",
+          "name": "AGH U19 1"
+        },
+        {
+          "club": null,
+          "key": "agh-u19-2",
+          "name": "AGH U19 2"
+        },
+        {
+          "club": null,
+          "key": "agh-u19-3",
+          "name": "AGH U19 3"
+        },
+        {
+          "club": null,
+          "key": "allegiance-u19-blue",
+          "name": "Allegiance U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "colorado-bears-u19",
+          "name": "Colorado Bears U19"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u19-green",
+          "name": "CT Elite U19 Green"
+        },
+        {
+          "club": null,
+          "key": "hartford-havoc-u19-black",
+          "name": "Hartford Havoc u19 Black"
+        },
+        {
+          "club": null,
+          "key": "havoc-blue",
+          "name": "Havoc Blue"
+        },
+        {
+          "club": null,
+          "key": "htc-4",
+          "name": "HTC 4"
+        },
+        {
+          "club": null,
+          "key": "htc-5",
+          "name": "HTC 5"
+        },
+        {
+          "club": null,
+          "key": "nee-black",
+          "name": "NEE BLACK"
+        },
+        {
+          "club": null,
+          "key": "nee-gold",
+          "name": "NEE GOLD"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE SILVER"
+        },
+        {
+          "club": null,
+          "key": "new-york-h-c",
+          "name": "New York H.C."
+        },
+        {
+          "club": null,
+          "key": "seacoast-3",
+          "name": "Seacoast 3"
+        },
+        {
+          "club": null,
+          "key": "seacoast-4",
+          "name": "Seacoast 4"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-ind-5",
+          "name": "Strikers u19 IND #5"
+        },
+        {
+          "club": null,
+          "key": "strikers-u19-ind-1",
+          "name": "Strikers u19 IND#1"
+        },
+        {
+          "club": null,
+          "key": "summit-kearsarge",
+          "name": "Summit Kearsarge"
+        },
+        {
+          "club": null,
+          "key": "summit-monadnock",
+          "name": "Summit Monadnock"
+        },
+        {
+          "club": null,
+          "key": "true-grit",
+          "name": "True Grit"
+        },
+        {
+          "club": null,
+          "key": "wizards-black",
+          "name": "Wizards Black"
+        },
+        {
+          "club": null,
+          "key": "wizards-purple",
+          "name": "Wizards Purple"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-11",
+  "id": "nitq-hampton-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Hampton, N.H.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Hampton, N.H.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251226191505253c1de68d7091544",
+  "series": "nitq-hampton",
+  "sources": [
+    {
+      "quote": "2026 Rim Sports Complex NITQ Jan 10 - 11, 2026 Hampton, NH",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251226191505253c1de68d7091544",
+      "what": "TourneyMachine’s results for the 2026 Rim Sports Complex NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … The Rim Sports Complex (NH) January 10-11, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-10",
+  "venue": "The Rim Sports Complex"
+}

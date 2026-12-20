@@ -150,7 +150,14 @@ describe('crossovers', () => {
       expect(text).toContain('If 1st in Pool E: 1st v 1st crossover v Pool B 1st');
       expect(text).toContain('If 4th in Pool E: 4th v 4th crossover v Pool B 4th');
     } else {
-      expect(text).toMatch(/(Finished )?(1st|2nd|3rd|4th) in Pool E: (1st v 1st|2nd v 3rd|3rd v 2nd|4th v 4th) crossover v /);
+      const own = named.sides.find((x) => x.teamId === sf.id)!;
+      const other = named.sides.find((x) => x !== own)!;
+      const place = own.source!.place;
+      const ordinal = ['1st', '2nd', '3rd', '4th'][place - 1]!;
+      const pairing = ['1st v 1st', '2nd v 3rd', '3rd v 2nd', '4th v 4th'][place - 1]!;
+      expect(text).toMatch(
+        new RegExp(`(Finished )?${ordinal} in Pool E: ${pairing} crossover v ${other.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
+      );
       expect(text).not.toContain('If 1st in Pool E');
       expect(text).toContain(`${named.number} in the crossovers`);
     }

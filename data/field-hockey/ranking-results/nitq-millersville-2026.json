@@ -1,0 +1,1688 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool A",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "BAYS U16 Black",
+              "seed": null,
+              "team": "bays-u16-black"
+            },
+            {
+              "label": "WC Eagles U16 H",
+              "seed": null,
+              "team": "wc-eagles-u16-h"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U16 2",
+              "seed": null,
+              "team": "philly-hc-u16-2"
+            },
+            {
+              "label": "South Jersey Edge 3",
+              "seed": null,
+              "team": "south-jersey-edge-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Elite U16 Black",
+              "seed": null,
+              "team": "elite-u16-black"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "BAYS U16 Black",
+              "seed": null,
+              "team": "bays-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 H",
+              "seed": null,
+              "team": "wc-eagles-u16-h"
+            },
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "South Jersey Edge 3",
+              "seed": null,
+              "team": "south-jersey-edge-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U16 2",
+              "seed": null,
+              "team": "philly-hc-u16-2"
+            },
+            {
+              "label": "Elite U16 Black",
+              "seed": null,
+              "team": "elite-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 H",
+              "seed": null,
+              "team": "wc-eagles-u16-h"
+            },
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            },
+            {
+              "label": "BAYS U16 Black",
+              "seed": null,
+              "team": "bays-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 3",
+              "seed": null,
+              "team": "south-jersey-edge-3"
+            },
+            {
+              "label": "Elite U16 Black",
+              "seed": null,
+              "team": "elite-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Philly HC U16 2",
+              "seed": null,
+              "team": "philly-hc-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Empower",
+              "seed": null,
+              "team": "empower"
+            },
+            {
+              "label": "South Jersey Edge 3",
+              "seed": null,
+              "team": "south-jersey-edge-3"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles U16 H",
+              "seed": null,
+              "team": "wc-eagles-u16-h"
+            },
+            {
+              "label": "Elite U16 Black",
+              "seed": null,
+              "team": "elite-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 Black",
+              "seed": null,
+              "team": "next-level-u16-black"
+            },
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U16 2",
+              "seed": null,
+              "team": "philly-hc-u16-2"
+            },
+            {
+              "label": "BAYS U16 Black",
+              "seed": null,
+              "team": "bays-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas U16",
+              "seed": null,
+              "team": "alleycats-pumas-u16"
+            },
+            {
+              "label": "Philly HC U16 4",
+              "seed": null,
+              "team": "philly-hc-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SFH U16",
+              "seed": null,
+              "team": "sfh-u16"
+            },
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            },
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Philly HC U16 4",
+              "seed": null,
+              "team": "philly-hc-u16-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas U16",
+              "seed": null,
+              "team": "alleycats-pumas-u16"
+            },
+            {
+              "label": "SFH U16",
+              "seed": null,
+              "team": "sfh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            4,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            },
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U16 4",
+              "seed": null,
+              "team": "philly-hc-u16-4"
+            },
+            {
+              "label": "SFH U16",
+              "seed": null,
+              "team": "sfh-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "AlleyCats Pumas U16",
+              "seed": null,
+              "team": "alleycats-pumas-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            },
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            },
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "AlleyCats Pumas U16",
+              "seed": null,
+              "team": "alleycats-pumas-u16"
+            },
+            {
+              "label": "Blue Star U16",
+              "seed": null,
+              "team": "blue-star-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SFH U16",
+              "seed": null,
+              "team": "sfh-u16"
+            },
+            {
+              "label": "South Jersey Edge 4",
+              "seed": null,
+              "team": "south-jersey-edge-4"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers White",
+              "seed": null,
+              "team": "souderton-strikers-white"
+            },
+            {
+              "label": "Freedom HKY 2",
+              "seed": null,
+              "team": "freedom-hky-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Horizon Fury",
+              "seed": null,
+              "team": "horizon-fury"
+            },
+            {
+              "label": "Philly HC U16 4",
+              "seed": null,
+              "team": "philly-hc-u16-4"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "SYR Select U16",
+              "seed": null,
+              "team": "syr-select-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "ELITE U16 2",
+              "seed": null,
+              "team": "elite-u16-2"
+            },
+            {
+              "label": "Next Level u16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 Torando",
+              "seed": null,
+              "team": "mayhem-u16-torando"
+            },
+            {
+              "label": "Norlanco Stix Thunder",
+              "seed": null,
+              "team": "norlanco-stix-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Philly HC U14 1",
+              "seed": null,
+              "team": "philly-hc-u14-1"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "ELITE U16 2",
+              "seed": null,
+              "team": "elite-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            },
+            {
+              "label": "SYR Select U16",
+              "seed": null,
+              "team": "syr-select-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "Norlanco Stix Thunder",
+              "seed": null,
+              "team": "norlanco-stix-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM U16 Torando",
+              "seed": null,
+              "team": "mayhem-u16-torando"
+            },
+            {
+              "label": "Philly HC U14 1",
+              "seed": null,
+              "team": "philly-hc-u14-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level u16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            },
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U16",
+              "seed": null,
+              "team": "syr-select-u16"
+            },
+            {
+              "label": "ELITE U16 2",
+              "seed": null,
+              "team": "elite-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Thunder",
+              "seed": null,
+              "team": "norlanco-stix-thunder"
+            },
+            {
+              "label": "Philly HC U14 1",
+              "seed": null,
+              "team": "philly-hc-u14-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            },
+            {
+              "label": "MAYHEM U16 Torando",
+              "seed": null,
+              "team": "mayhem-u16-torando"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Souderton Strikers Gold",
+              "seed": null,
+              "team": "souderton-strikers-gold"
+            },
+            {
+              "label": "Philly HC U14 1",
+              "seed": null,
+              "team": "philly-hc-u14-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "ELITE U16 2",
+              "seed": null,
+              "team": "elite-u16-2"
+            },
+            {
+              "label": "MAYHEM U16 Torando",
+              "seed": null,
+              "team": "mayhem-u16-torando"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U16",
+              "seed": null,
+              "team": "syr-select-u16"
+            },
+            {
+              "label": "Freedom HKY 1",
+              "seed": null,
+              "team": "freedom-hky-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "Millersville University - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Norlanco Stix Thunder",
+              "seed": null,
+              "team": "norlanco-stix-thunder"
+            },
+            {
+              "label": "Next Level u16 White",
+              "seed": null,
+              "team": "next-level-u16-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles-u16-h",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "bays-u16-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "next-level-u16-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "empower",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "alleycats-pumas-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 4,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "philly-hc-u16-4",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "souderton-strikers-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "sfh-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 7,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "elite-u16-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "next-level-u16-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 5,
+              "l": 0,
+              "pts": 5,
+              "t": 2,
+              "team": "syr-select-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "souderton-strikers-gold",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-u16-torando",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky-1",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "norlanco-stix-thunder",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "philly-hc-u14-1",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "blue-star-u16",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 15,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "horizon-fury",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "south-jersey-edge-4",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 9,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "elite-u16-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "freedom-hky",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "philly-hc-u16-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "south-jersey-edge-3",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alleycats-pumas-u16",
+          "name": "AlleyCats Pumas U16"
+        },
+        {
+          "club": null,
+          "key": "bays-u16-black",
+          "name": "BAYS U16 Black"
+        },
+        {
+          "club": null,
+          "key": "blue-star-u16",
+          "name": "Blue Star U16"
+        },
+        {
+          "club": null,
+          "key": "elite-u16-2",
+          "name": "ELITE U16 2"
+        },
+        {
+          "club": null,
+          "key": "elite-u16-black",
+          "name": "Elite U16 Black"
+        },
+        {
+          "club": null,
+          "key": "empower",
+          "name": "Empower"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-1",
+          "name": "Freedom HKY 1"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-2",
+          "name": "Freedom HKY 2"
+        },
+        {
+          "club": null,
+          "key": "horizon-fury",
+          "name": "Horizon Fury"
+        },
+        {
+          "club": null,
+          "key": "mayhem-u16-torando",
+          "name": "MAYHEM U16 Torando"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-black",
+          "name": "Next Level u16 Black"
+        },
+        {
+          "club": null,
+          "key": "next-level-u16-white",
+          "name": "Next Level u16 White"
+        },
+        {
+          "club": null,
+          "key": "norlanco-stix-thunder",
+          "name": "Norlanco Stix Thunder"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-u14-1",
+          "name": "Philly HC U14 1"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-u16-2",
+          "name": "Philly HC U16 2"
+        },
+        {
+          "club": null,
+          "key": "philly-hc-u16-4",
+          "name": "Philly HC U16 4"
+        },
+        {
+          "club": null,
+          "key": "sfh-u16",
+          "name": "SFH U16"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-gold",
+          "name": "Souderton Strikers Gold"
+        },
+        {
+          "club": null,
+          "key": "souderton-strikers-white",
+          "name": "Souderton Strikers White"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-3",
+          "name": "South Jersey Edge 3"
+        },
+        {
+          "club": null,
+          "key": "south-jersey-edge-4",
+          "name": "South Jersey Edge 4"
+        },
+        {
+          "club": null,
+          "key": "syr-select-u16",
+          "name": "SYR Select U16"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles-u16-h",
+          "name": "WC Eagles U16 H"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-10",
+  "id": "nitq-millersville-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Millersville, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Millersville, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512261916469993c2f35937c1040",
+  "series": "nitq-millersville",
+  "sources": [
+    {
+      "quote": "2026 Millersville University NITQ Jan 10, 2026 Millersville, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512261916469993c2f35937c1040",
+      "what": "TourneyMachine’s results for the 2026 Millersville University NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Millersville University (PA) January 10, 2026 U-16",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-10",
+  "venue": "Millersville University"
+}

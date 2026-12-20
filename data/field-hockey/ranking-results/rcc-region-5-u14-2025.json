@@ -1,0 +1,855 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:50",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:40",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Blue Stripe U14",
+              "seed": null,
+              "team": "blue-stripe-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA)",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:25",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:20",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            },
+            {
+              "label": "Next Level (PA)",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:05",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:55",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Blue Stripe U14",
+              "seed": null,
+              "team": "blue-stripe-u14"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-24",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "Next Level (PA)",
+              "seed": null,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": null,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Blue Stripe U14",
+              "seed": null,
+              "team": "blue-stripe-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:50",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            },
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:40",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            },
+            {
+              "label": "X-Calibur",
+              "seed": null,
+              "team": "x-calibur"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:35",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA)",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "Blue Stripe U14",
+              "seed": null,
+              "team": "blue-stripe-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:25",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": 1,
+              "team": "mayhem"
+            },
+            {
+              "label": "Next Level (PA)",
+              "seed": 2,
+              "team": "next-level-pa"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "CPFH",
+              "seed": 1,
+              "team": "cpfh"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": 2,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:05",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA Revolution",
+              "seed": 3,
+              "team": "pa-revolution"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": 3,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:55",
+          "winner": 0
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem",
+              "seed": null,
+              "team": "mayhem"
+            },
+            {
+              "label": "WC Eagles",
+              "seed": null,
+              "team": "wc-eagles"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:10",
+          "winner": 1
+        },
+        {
+          "date": "2025-05-25",
+          "field": "Rappolt Field",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Next Level (PA)",
+              "seed": null,
+              "team": "next-level-pa"
+            },
+            {
+              "label": "CPFH",
+              "seed": null,
+              "team": "cpfh"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:00",
+          "winner": 1
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 11,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "mayhem",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "wc-eagles",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 4,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revolution",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "pa-united",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 2,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "powerhouse",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 17,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "cpfh",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 12,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "next-level-pa",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "x-calibur",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "blue-stripe-u14",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-stripe-u14",
+          "name": "Blue Stripe U14"
+        },
+        {
+          "club": null,
+          "key": "cpfh",
+          "name": "CPFH"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "mayhem",
+          "name": "Mayhem"
+        },
+        {
+          "club": null,
+          "key": "next-level-pa",
+          "name": "Next Level (PA)"
+        },
+        {
+          "club": null,
+          "key": "pa-revolution",
+          "name": "PA Revolution"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "PowerHouse"
+        },
+        {
+          "club": null,
+          "key": "wc-eagles",
+          "name": "WC Eagles"
+        },
+        {
+          "club": null,
+          "key": "x-calibur",
+          "name": "X-Calibur"
+        }
+      ]
+    }
+  ],
+  "end": "2025-05-25",
+  "id": "rcc-region-5-u14-2025",
+  "kind": "national-event",
+  "name": "2025 Regional Club Championship, Region 5 (U-14)",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Easton, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250513173111838ee1114abe2a64e",
+  "series": "rcc-region-5",
+  "sources": [
+    {
+      "quote": "2025 USAFH Region 5 U14 RCC May 24 - 25, 2025 Easton, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20250513173111838ee1114abe2a64e",
+      "what": "TourneyMachine’s results for the 2025 USAFH Region 5 U14 RCC"
+    }
+  ],
+  "start": "2025-05-24",
+  "venue": null
+}

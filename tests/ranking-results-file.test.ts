@@ -12,12 +12,18 @@ import { describe, expect, it } from 'vitest';
 import { getPastEditions } from '../lib/past-results/past-results';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions';
 import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
+import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
+import { HISTORY_RATED_EVENTS, HISTORY_TM_EDITIONS } from '../scripts/lib/rating-history-editions';
 import { RANKING_RESULTS_DIR, readRankingEditions } from '../scripts/lib/ranking-results';
 import { REPO } from './helpers';
 
 const all = readRankingEditions(REPO);
-/** The regional championships; the qualifiers have tests of their own (tests/nitq-results-file.test.ts). */
-const editions = all.filter((e) => e.series.startsWith('rcc-'));
+/**
+ * The 2026 regional championships; the qualifiers have tests of their own (tests/nitq-results-file.test.ts), and the
+ * 2024-25 events theirs below.
+ */
+const rcc2026 = new Set(RANKING_TM_EDITIONS.map((c) => c.id));
+const editions = all.filter((e) => rcc2026.has(e.id));
 const edition = (id: string) => editions.find((e) => e.id === id)!;
 const teamName = (id: string, age: string, key: string | undefined) =>
   edition(id)
@@ -30,7 +36,7 @@ describe('the files', () => {
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
-    const configs = [...RANKING_TM_EDITIONS, ...NITQ_TM_EDITIONS];
+    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS];
     expect(files).toEqual([...configs, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
     expect(editions).toHaveLength(21);
     for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
@@ -185,6 +191,30 @@ describe('the capture list', () => {
       }).id,
     ).toBe('rcc-region-9-2026');
     expect(() => rccEdition({ ...base, region: '9', divisions: [div('Open')] })).toThrow(/no age/);
+  });
+});
+
+describe('the 2024-25 events (scripts/lib/rating-history-editions.ts)', () => {
+  const history = HISTORY_TM_EDITIONS.map((c) => all.find((e) => e.id === c.id)!);
+
+  it('are each its TourneyMachine tournament, in the 2024-25 season, read after it ended', () => {
+    expect(history.every(Boolean)).toBe(true);
+    for (const [i, e] of history.entries()) {
+      expect(e.resultsUrl, e.id).toContain(HISTORY_TM_EDITIONS[i]!.tournamentId);
+      expect(e.start >= '2024-08-01' && (e.end ?? e.start) <= '2025-07-31', e.id).toBe(true);
+      expect(e.capturedOn > (e.end ?? e.start), e.id).toBe(true);
+      expect(e.divisions.every((d) => d.teams.every((t) => t.club === null))).toBe(true);
+    }
+  });
+
+  it('are all rated, every rated division one the file holds', () => {
+    for (const r of HISTORY_RATED_EVENTS) {
+      expect(RATED_EVENTS).toContainEqual(r);
+      const names = all.find((e) => e.id === r.id)!.divisions.map((d) => d.name);
+      for (const division of Object.keys(r.divisions)) expect(names, r.id).toContain(division);
+    }
+    expect(HISTORY_RATED_EVENTS.filter((r) => r.role === 'championship')).toHaveLength(18);
+    expect(RATED_EVENTS.find((r) => r.id === 'cal-cup-2025')?.divisions).toEqual({ 'Women’s U19': 'u19' });
   });
 });
 

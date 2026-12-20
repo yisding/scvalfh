@@ -5401,15 +5401,49 @@ dozen-odd sites a season; the top 12 per age group across all sites go to the NI
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
   --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
   (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
-- **2025-26: PDF sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`, `…/hosts` for each
-  site's dates) link no TourneyMachine event; each site's results were posted as one PDF per age group,
+- **2025-26: TourneyMachine and one site's sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`,
+  `…/hosts` for each site's dates, quoted per site) link no TourneyMachine event, but 13 of its 15 sites ran on
+  TourneyMachine all the same ("2025 Ursinus College NITQ", "2026 Kentucky Expo Center NITQ"; ids from the links on
+  `…/events/2026/February/13/nit/qualified-teams`). Meadowbrook (January 3-4, 2026) posted one PDF per age group,
   "National Indoor Tournament Qualifier Game-By-Game Results" (`res.cloudinary.com/usopc-prod/…/2026%20NIT/
-  Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf`). `pnpm fetch-nitq-sheets` reads them with `pdftotext -layout`
-  (Poppler, needed on the PATH). Captured: Meadowbrook (January 3-4, 2026).
+  Qualifiers/2026_Meadowbrook_Saturday_U16_NITQ.pdf`), read by `pnpm fetch-nitq-sheets` with `pdftotext -layout`
+  (Poppler, needed on the PATH). The Training Center's (Spring City, Pa., January 17-18, 2026) results are on neither.
+- **2024-25: both.** `…/events/2025/february/14/nit/qualified-teams` ("2025 NIT Qualified Teams") lists 14 sites, each
+  with its day per age group and a Results link: ten to TourneyMachine, four (York, Nittany Valley in State College,
+  Meadowbrook, The Training Center) to sheets under `…/2024%20NIT/2024%20NITQ/`, linked through Cloudinary share pages.
+- **Ids**: `nitq-<site>-<year>`, the year of the NIT the qualifier leads to (USA Field Hockey's own naming: 2024-25's
+  are the "2025 NIT Qualified Teams"), so a site hosting in January and again in December of one calendar year keeps
+  two ids: December 2026's Collegeville is `nitq-collegeville-2027`.
 - **Gotchas**: a sheet prints each game's score and court, not its stage, and its crossover rows often shorten a team
   ("NL Blue", "S. MD Eliminators", "Vipers Pink" for "Viper Pink"); the site's entry names each such alias, and a name
   printed once with no alias stops the capture. Meadowbrook's U-19 sheet has six 0–0 games, four in a row at the end of
-  its pools; kept as printed, though they may be scores never filled in.
+  its pools; kept as printed, though they may be scores never filled in. 2024-25's sheets differ: some print a crossover
+  after its pool place ("A4 - MID-JERSEY KNIGHTS WHITE", read without it), some only by places ("A4 v F4", not read:
+  the sheet never says who finished there), some leave rows unfilled (not read), and State College's U-16 has an
+  empty pool slot printed "0" whose games are 3-0 forfeits (not read). A few TourneyMachine crossovers were never
+  scored (Lock Haven 2025's "Pool A 4th Place" v "Pool F 4th Place"; Fitchburg's last games) and stay unscored.
+
+### 1.16h THE 2024-25 SEASON — TourneyMachine's pages, for the club rating (`data/field-hockey/ranking-results/`)
+
+Read 2026-12-20 for DESIGN §53.8, so that 2025-26 is rated with a prior. Listed in
+`scripts/lib/rating-history-editions.ts` and captured by `pnpm fetch-past-results --set ranking`, each with only
+TourneyMachine's page as its source: the rating reads games, not placements.
+
+- **Ids from USA Field Hockey's event pages**: the 2024 Festival (`…/events/2024/november/29/festival`,
+  h20241017200032839f8cc8601e7ae40, Naples, Nov. 29-Dec. 1), the 2025 Sunshine Showcase
+  (`…/2025/january/24/sunshine-showcase`, Orlando, Jan. 24-26), the 2025 NIT (`…/2025/February/14/nit`: U-14 Manheim
+  Feb. 14-17, U-19 Richmond Feb. 21-23, U-16 Manheim Feb. 28-Mar. 2), the 2025 NCC (`…/2025/June/24/ncc`, Virginia
+  Beach, June 24-July 2) and the 2025 RCC (`…/2025/april/26/rcc/results/r<region>`, 17 tournaments from Apr. 26 to
+  June 15).
+- **Not found**: the 2024 Shooting Star Thanksgiving Showcase and the 2025 Winter Escape (no page links a
+  TourneyMachine event, and a search of TourneyMachine's sequential short codes over the likely creation dates found
+  neither); the 2025 Region 7 U-16 (its "Download Full Results" link is `#`) and Region 8N U-14 (its link points at
+  U-16's tournament) brackets; Region 5's 2025 U-19, posted only as a PDF sheet
+  (`…/2025%20NCC/RCC/Results/2025_R5_U19_RCC_Results.pdf`, not read: the sheet reader is the qualifiers').
+- **Gotchas**: TourneyMachine's Tournament pages answer a Cloudflare challenge after a few dozen quick requests; the
+  capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
+  division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
+  tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
 
 ## 2. Verified constants for 2026-27
 

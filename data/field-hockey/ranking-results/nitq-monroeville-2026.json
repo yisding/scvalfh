@@ -1,0 +1,2889 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Frontier Flames",
+              "seed": null,
+              "team": "frontier-flames"
+            },
+            {
+              "label": "Surge Orange",
+              "seed": null,
+              "team": "surge-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool A",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK U16",
+              "seed": null,
+              "team": "mjk-u16"
+            },
+            {
+              "label": "Frontier Flames",
+              "seed": null,
+              "team": "frontier-flames"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Midnight",
+              "seed": null,
+              "team": "pgh-venom-midnight"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": null,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool A",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Surge Orange",
+              "seed": null,
+              "team": "surge-orange"
+            },
+            {
+              "label": "MJK U16",
+              "seed": null,
+              "team": "mjk-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool F",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lilac",
+              "seed": null,
+              "team": "cpfh-lilac"
+            },
+            {
+              "label": "PGH Venom Midnight",
+              "seed": null,
+              "team": "pgh-venom-midnight"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "MJK U16",
+              "seed": 1,
+              "team": "mjk-u16"
+            },
+            {
+              "label": "PowerHouse Strikers",
+              "seed": 1,
+              "team": "powerhouse-strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Frontier Flames",
+              "seed": 3,
+              "team": "frontier-flames"
+            },
+            {
+              "label": "CPFH Lilac",
+              "seed": 2,
+              "team": "cpfh-lilac"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Midnight",
+              "seed": 3,
+              "team": "pgh-venom-midnight"
+            },
+            {
+              "label": "Surge Orange",
+              "seed": 2,
+              "team": "surge-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            },
+            {
+              "label": "PGH Venom Onyx",
+              "seed": null,
+              "team": "pgh-venom-onyx"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavendar",
+              "seed": null,
+              "team": "cpfh-lavendar"
+            },
+            {
+              "label": "Mid-Jersey Knights U16 2",
+              "seed": null,
+              "team": "mid-jersey-knights-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "TGT Turquoise",
+              "seed": null,
+              "team": "tgt-turquoise"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            },
+            {
+              "label": "Metro HC Black",
+              "seed": null,
+              "team": "metro-hc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavendar",
+              "seed": null,
+              "team": "cpfh-lavendar"
+            },
+            {
+              "label": "TGT Turquoise",
+              "seed": null,
+              "team": "tgt-turquoise"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            },
+            {
+              "label": "Mid-Jersey Knights U16 2",
+              "seed": null,
+              "team": "mid-jersey-knights-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Onyx",
+              "seed": null,
+              "team": "pgh-venom-onyx"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": null,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            },
+            {
+              "label": "CPFH Lavendar",
+              "seed": null,
+              "team": "cpfh-lavendar"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mid-Jersey Knights U16 2",
+              "seed": null,
+              "team": "mid-jersey-knights-u16-2"
+            },
+            {
+              "label": "TGT Turquoise",
+              "seed": null,
+              "team": "tgt-turquoise"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Onyx",
+              "seed": 1,
+              "team": "pgh-venom-onyx"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": 1,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Black",
+              "seed": 3,
+              "team": "metro-hc-black"
+            },
+            {
+              "label": "Mid-Jersey Knights U16 2",
+              "seed": 2,
+              "team": "mid-jersey-knights-u16-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CPFH Lavendar",
+              "seed": 3,
+              "team": "cpfh-lavendar"
+            },
+            {
+              "label": "PowerHouse Gold",
+              "seed": 2,
+              "team": "powerhouse-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Blue",
+              "seed": null,
+              "team": "new-heights-u16-blue"
+            },
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Frontier Ember",
+              "seed": null,
+              "team": "frontier-ember"
+            },
+            {
+              "label": "PGH Venom Obsidian",
+              "seed": null,
+              "team": "pgh-venom-obsidian"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool D",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "U16 Koa Field Hockey Club",
+              "seed": null,
+              "team": "u16-koa-field-hockey-club"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Frontier Ember",
+              "seed": null,
+              "team": "frontier-ember"
+            },
+            {
+              "label": "New Heights U16 Blue",
+              "seed": null,
+              "team": "new-heights-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            },
+            {
+              "label": "PGH Venom Obsidian",
+              "seed": null,
+              "team": "pgh-venom-obsidian"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "U16 Koa Field Hockey Club",
+              "seed": null,
+              "team": "u16-koa-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Obsidian",
+              "seed": null,
+              "team": "pgh-venom-obsidian"
+            },
+            {
+              "label": "New Heights U16 Blue",
+              "seed": null,
+              "team": "new-heights-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris",
+              "seed": null,
+              "team": "cpfh-iris"
+            },
+            {
+              "label": "Frontier Ember",
+              "seed": null,
+              "team": "frontier-ember"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse Lightning",
+              "seed": null,
+              "team": "powerhouse-lightning"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "TGT Emerald",
+              "seed": null,
+              "team": "tgt-emerald"
+            },
+            {
+              "label": "U16 Koa Field Hockey Club",
+              "seed": null,
+              "team": "u16-koa-field-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Obsidian",
+              "seed": 4,
+              "team": "pgh-venom-obsidian"
+            },
+            {
+              "label": "U16 Koa Field Hockey Club",
+              "seed": 4,
+              "team": "u16-koa-field-hockey-club"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CPFH Iris",
+              "seed": 1,
+              "team": "cpfh-iris"
+            },
+            {
+              "label": "PowerHouse Lightning",
+              "seed": 1,
+              "team": "powerhouse-lightning"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Frontier Ember",
+              "seed": 3,
+              "team": "frontier-ember"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": 2,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-10",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "TGT Emerald",
+              "seed": 3,
+              "team": "tgt-emerald"
+            },
+            {
+              "label": "New Heights U16 Blue",
+              "seed": 2,
+              "team": "new-heights-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 10,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "mjk-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 5,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "surge-orange",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "frontier-flames",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "pgh-venom-onyx",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 4,
+              "l": 0,
+              "pts": 2,
+              "t": 2,
+              "team": "powerhouse-gold",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 3,
+              "l": 1,
+              "pts": 1,
+              "t": 1,
+              "team": "metro-hc-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cpfh-iris",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "new-heights-u16-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "frontier-ember",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pgh-venom-obsidian",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-lightning",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge-blizzard",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "tgt-emerald",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "u16-koa-field-hockey-club",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "electric-surge-ice",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mid-jersey-knights-u16-2",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cpfh-lavendar",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "tgt-turquoise",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-strikers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "cpfh-lilac",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pgh-venom-midnight",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cpfh-iris",
+          "name": "CPFH Iris"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lavendar",
+          "name": "CPFH Lavendar"
+        },
+        {
+          "club": null,
+          "key": "cpfh-lilac",
+          "name": "CPFH Lilac"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-blizzard",
+          "name": "Electric Surge Blizzard"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-ice",
+          "name": "Electric Surge Ice"
+        },
+        {
+          "club": null,
+          "key": "frontier-ember",
+          "name": "Frontier Ember"
+        },
+        {
+          "club": null,
+          "key": "frontier-flames",
+          "name": "Frontier Flames"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-black",
+          "name": "Metro HC Black"
+        },
+        {
+          "club": null,
+          "key": "mid-jersey-knights-u16-2",
+          "name": "Mid-Jersey Knights U16 2"
+        },
+        {
+          "club": null,
+          "key": "mjk-u16",
+          "name": "MJK U16"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u16-blue",
+          "name": "New Heights U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-midnight",
+          "name": "PGH Venom Midnight"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-obsidian",
+          "name": "PGH Venom Obsidian"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-onyx",
+          "name": "PGH Venom Onyx"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-gold",
+          "name": "PowerHouse Gold"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-lightning",
+          "name": "PowerHouse Lightning"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-strikers",
+          "name": "PowerHouse Strikers"
+        },
+        {
+          "club": null,
+          "key": "surge-orange",
+          "name": "Surge Orange"
+        },
+        {
+          "club": null,
+          "key": "tgt-emerald",
+          "name": "TGT Emerald"
+        },
+        {
+          "club": null,
+          "key": "tgt-turquoise",
+          "name": "TGT Turquoise"
+        },
+        {
+          "club": null,
+          "key": "u16-koa-field-hockey-club",
+          "name": "U16 Koa Field Hockey Club"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 White",
+              "seed": null,
+              "team": "new-heights-u19-white"
+            },
+            {
+              "label": "PGH Venom Black",
+              "seed": null,
+              "team": "pgh-venom-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Metro HC Silver",
+              "seed": null,
+              "team": "metro-hc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MJK White",
+              "seed": null,
+              "team": "mjk-white"
+            },
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            2,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse U19 Gold",
+              "seed": null,
+              "team": "powerhouse-u19-gold"
+            },
+            {
+              "label": "New Heights U19 White",
+              "seed": null,
+              "team": "new-heights-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "MJK White",
+              "seed": null,
+              "team": "mjk-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "Metro HC Silver",
+              "seed": null,
+              "team": "metro-hc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Black",
+              "seed": null,
+              "team": "pgh-venom-black"
+            },
+            {
+              "label": "Powerhouse U19 Gold",
+              "seed": null,
+              "team": "powerhouse-u19-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS SLATE",
+              "seed": null,
+              "team": "pa-revs-slate"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Silver",
+              "seed": null,
+              "team": "metro-hc-silver"
+            },
+            {
+              "label": "MJK White",
+              "seed": null,
+              "team": "mjk-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 White",
+              "seed": 1,
+              "team": "new-heights-u19-white"
+            },
+            {
+              "label": "PA REVS SLATE",
+              "seed": 1,
+              "team": "pa-revs-slate"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Black",
+              "seed": 3,
+              "team": "pgh-venom-black"
+            },
+            {
+              "label": "MJK White",
+              "seed": 2,
+              "team": "mjk-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 3,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Powerhouse U19 Gold",
+              "seed": 2,
+              "team": "powerhouse-u19-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            6,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            },
+            {
+              "label": "Stampede Field Hockey Lime",
+              "seed": null,
+              "team": "stampede-field-hockey-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Brave Everest",
+              "seed": null,
+              "team": "brave-everest"
+            },
+            {
+              "label": "PGH Venom Velociraptors",
+              "seed": null,
+              "team": "pgh-venom-velociraptors"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Frontier Smoke",
+              "seed": null,
+              "team": "frontier-smoke"
+            },
+            {
+              "label": "Koa U19",
+              "seed": null,
+              "team": "koa-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PowerHouse U19 Strikers",
+              "seed": null,
+              "team": "powerhouse-u19-strikers"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            },
+            {
+              "label": "Brave Everest",
+              "seed": null,
+              "team": "brave-everest"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Velociraptors",
+              "seed": null,
+              "team": "pgh-venom-velociraptors"
+            },
+            {
+              "label": "Stampede Field Hockey Lime",
+              "seed": null,
+              "team": "stampede-field-hockey-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Frontier Smoke",
+              "seed": null,
+              "team": "frontier-smoke"
+            },
+            {
+              "label": "PowerHouse U19 Strikers",
+              "seed": null,
+              "team": "powerhouse-u19-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            },
+            {
+              "label": "Koa U19",
+              "seed": null,
+              "team": "koa-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Velociraptors",
+              "seed": null,
+              "team": "pgh-venom-velociraptors"
+            },
+            {
+              "label": "PA REVS CORAL",
+              "seed": null,
+              "team": "pa-revs-coral"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Lime",
+              "seed": null,
+              "team": "stampede-field-hockey-lime"
+            },
+            {
+              "label": "Brave Everest",
+              "seed": null,
+              "team": "brave-everest"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Black",
+              "seed": null,
+              "team": "electric-surge-black"
+            },
+            {
+              "label": "Frontier Smoke",
+              "seed": null,
+              "team": "frontier-smoke"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Koa U19",
+              "seed": null,
+              "team": "koa-u19"
+            },
+            {
+              "label": "PowerHouse U19 Strikers",
+              "seed": null,
+              "team": "powerhouse-u19-strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Velociraptors",
+              "seed": 1,
+              "team": "pgh-venom-velociraptors"
+            },
+            {
+              "label": "Electric Surge Black",
+              "seed": 1,
+              "team": "electric-surge-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Brave Everest",
+              "seed": 4,
+              "team": "brave-everest"
+            },
+            {
+              "label": "Koa U19",
+              "seed": 4,
+              "team": "koa-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Stampede Field Hockey Lime",
+              "seed": 3,
+              "team": "stampede-field-hockey-lime"
+            },
+            {
+              "label": "PowerHouse U19 Strikers",
+              "seed": 2,
+              "team": "powerhouse-u19-strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Frontier Smoke",
+              "seed": 3,
+              "team": "frontier-smoke"
+            },
+            {
+              "label": "PA REVS CORAL",
+              "seed": 2,
+              "team": "pa-revs-coral"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "TGT Sapphire",
+              "seed": null,
+              "team": "tgt-sapphire"
+            },
+            {
+              "label": "Powerhouse U19 Lightning",
+              "seed": null,
+              "team": "powerhouse-u19-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Shadow",
+              "seed": null,
+              "team": "pgh-venom-shadow"
+            },
+            {
+              "label": "Brave Denali",
+              "seed": null,
+              "team": "brave-denali"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Gold",
+              "seed": null,
+              "team": "metro-hc-gold"
+            },
+            {
+              "label": "Ballyhoo",
+              "seed": null,
+              "team": "ballyhoo"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 Navy",
+              "seed": null,
+              "team": "new-heights-u19-navy"
+            },
+            {
+              "label": "PA REVS STEEL",
+              "seed": null,
+              "team": "pa-revs-steel"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Shadow",
+              "seed": null,
+              "team": "pgh-venom-shadow"
+            },
+            {
+              "label": "TGT Sapphire",
+              "seed": null,
+              "team": "tgt-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse U19 Lightning",
+              "seed": null,
+              "team": "powerhouse-u19-lightning"
+            },
+            {
+              "label": "Brave Denali",
+              "seed": null,
+              "team": "brave-denali"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Metro HC Gold",
+              "seed": null,
+              "team": "metro-hc-gold"
+            },
+            {
+              "label": "New Heights U19 Navy",
+              "seed": null,
+              "team": "new-heights-u19-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA REVS STEEL",
+              "seed": null,
+              "team": "pa-revs-steel"
+            },
+            {
+              "label": "Ballyhoo",
+              "seed": null,
+              "team": "ballyhoo"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Brave Denali",
+              "seed": null,
+              "team": "brave-denali"
+            },
+            {
+              "label": "TGT Sapphire",
+              "seed": null,
+              "team": "tgt-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse U19 Lightning",
+              "seed": null,
+              "team": "powerhouse-u19-lightning"
+            },
+            {
+              "label": "PGH Venom Shadow",
+              "seed": null,
+              "team": "pgh-venom-shadow"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA REVS STEEL",
+              "seed": null,
+              "team": "pa-revs-steel"
+            },
+            {
+              "label": "Metro HC Gold",
+              "seed": null,
+              "team": "metro-hc-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Ballyhoo",
+              "seed": null,
+              "team": "ballyhoo"
+            },
+            {
+              "label": "New Heights U19 Navy",
+              "seed": null,
+              "team": "new-heights-u19-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "TGT Sapphire",
+              "seed": 4,
+              "team": "tgt-sapphire"
+            },
+            {
+              "label": "Ballyhoo",
+              "seed": 4,
+              "team": "ballyhoo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse U19 Lightning",
+              "seed": 1,
+              "team": "powerhouse-u19-lightning"
+            },
+            {
+              "label": "PA REVS STEEL",
+              "seed": 1,
+              "team": "pa-revs-steel"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PGH Venom Shadow",
+              "seed": 3,
+              "team": "pgh-venom-shadow"
+            },
+            {
+              "label": "Metro HC Gold",
+              "seed": 2,
+              "team": "metro-hc-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-01-11",
+          "field": "ALL AMERICAN+ Field House - Field 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 Navy",
+              "seed": 3,
+              "team": "new-heights-u19-navy"
+            },
+            {
+              "label": "Brave Denali",
+              "seed": 2,
+              "team": "brave-denali"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "new-heights-u19-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "powerhouse-u19-gold",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pgh-venom-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pgh-venom-velociraptors",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-revs-coral",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "stampede-field-hockey-lime",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 3,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "brave-everest",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 21,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "powerhouse-u19-lightning",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "brave-denali",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pgh-venom-shadow",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "tgt-sapphire",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-revs-steel",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 13,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "metro-hc-gold",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "new-heights-u19-navy",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "ballyhoo",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "electric-surge-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 8,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "powerhouse-u19-strikers",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "frontier-smoke",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "koa-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 6,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-revs-slate",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "mjk-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "electric-surge",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "metro-hc-silver",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "ballyhoo",
+          "name": "Ballyhoo"
+        },
+        {
+          "club": null,
+          "key": "brave-denali",
+          "name": "Brave Denali"
+        },
+        {
+          "club": null,
+          "key": "brave-everest",
+          "name": "Brave Everest"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-black",
+          "name": "Electric Surge Black"
+        },
+        {
+          "club": null,
+          "key": "frontier-smoke",
+          "name": "Frontier Smoke"
+        },
+        {
+          "club": null,
+          "key": "koa-u19",
+          "name": "Koa U19"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-gold",
+          "name": "Metro HC Gold"
+        },
+        {
+          "club": null,
+          "key": "metro-hc-silver",
+          "name": "Metro HC Silver"
+        },
+        {
+          "club": null,
+          "key": "mjk-white",
+          "name": "MJK White"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u19-navy",
+          "name": "New Heights U19 Navy"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u19-white",
+          "name": "New Heights U19 White"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-coral",
+          "name": "PA REVS CORAL"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-slate",
+          "name": "PA REVS SLATE"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-steel",
+          "name": "PA REVS STEEL"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-black",
+          "name": "PGH Venom Black"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-shadow",
+          "name": "PGH Venom Shadow"
+        },
+        {
+          "club": null,
+          "key": "pgh-venom-velociraptors",
+          "name": "PGH Venom Velociraptors"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-u19-gold",
+          "name": "Powerhouse U19 Gold"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-u19-lightning",
+          "name": "Powerhouse U19 Lightning"
+        },
+        {
+          "club": null,
+          "key": "powerhouse-u19-strikers",
+          "name": "PowerHouse U19 Strikers"
+        },
+        {
+          "club": null,
+          "key": "stampede-field-hockey-lime",
+          "name": "Stampede Field Hockey Lime"
+        },
+        {
+          "club": null,
+          "key": "tgt-sapphire",
+          "name": "TGT Sapphire"
+        }
+      ]
+    }
+  ],
+  "end": "2026-01-11",
+  "id": "nitq-monroeville-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Monroeville, Pa.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Monroeville, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251230212936317c4e6f7bd3a064b",
+  "series": "nitq-monroeville",
+  "sources": [
+    {
+      "quote": "2026 All American+ Field House NITQ Jan 10 - 11, 2026 Monroeville, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251230212936317c4e6f7bd3a064b",
+      "what": "TourneyMachine’s results for the 2026 All American+ Field House NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … All American+ Field House (PA) January 10-11, 2026 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-01-10",
+  "venue": "All American+ Field House"
+}

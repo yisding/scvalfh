@@ -1,0 +1,3008 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 1",
+              "seed": null,
+              "team": "wcufha-u16-1"
+            },
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Strikers u16# 3 IND",
+              "seed": null,
+              "team": "strikers-u16-3-ind"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Blaze",
+              "seed": null,
+              "team": "mayhem-blaze"
+            },
+            {
+              "label": "WCUFHA U16 1",
+              "seed": null,
+              "team": "wcufha-u16-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16# 3 IND",
+              "seed": null,
+              "team": "strikers-u16-3-ind"
+            },
+            {
+              "label": "NEE WHITE",
+              "seed": null,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            },
+            {
+              "label": "Mayhem Blaze",
+              "seed": null,
+              "team": "mayhem-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "NEE WHITE",
+              "seed": null,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Blaze",
+              "seed": 1,
+              "team": "mayhem-blaze"
+            },
+            {
+              "label": "NEE WHITE",
+              "seed": 1,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 1",
+              "seed": 3,
+              "team": "wcufha-u16-1"
+            },
+            {
+              "label": "Strikers u16# 3 IND",
+              "seed": 2,
+              "team": "strikers-u16-3-ind"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": 3,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "CNY",
+              "seed": 2,
+              "team": "cny"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            0,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "Hudson Valley 1",
+              "seed": null,
+              "team": "hudson-valley-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #4 IND",
+              "seed": null,
+              "team": "strikers-u16-4-ind"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            12,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            },
+            {
+              "label": "Owego",
+              "seed": null,
+              "team": "owego"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U16 Ruby",
+              "seed": null,
+              "team": "njgrit-u16-ruby"
+            },
+            {
+              "label": "WCUFHA U16 2",
+              "seed": null,
+              "team": "wcufha-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley 1",
+              "seed": null,
+              "team": "hudson-valley-1"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #4 IND",
+              "seed": null,
+              "team": "strikers-u16-4-ind"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U16 2",
+              "seed": null,
+              "team": "wcufha-u16-2"
+            },
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U16 Ruby",
+              "seed": null,
+              "team": "njgrit-u16-ruby"
+            },
+            {
+              "label": "Owego",
+              "seed": null,
+              "team": "owego"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            3,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #4 IND",
+              "seed": null,
+              "team": "strikers-u16-4-ind"
+            },
+            {
+              "label": "Hudson Valley 1",
+              "seed": null,
+              "team": "hudson-valley-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            },
+            {
+              "label": "Summit Monroe",
+              "seed": null,
+              "team": "summit-monroe"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U16 Ruby",
+              "seed": null,
+              "team": "njgrit-u16-ruby"
+            },
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": null,
+              "team": "spirit-of-usa-stripes"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Owego",
+              "seed": null,
+              "team": "owego"
+            },
+            {
+              "label": "WCUFHA U16 2",
+              "seed": null,
+              "team": "wcufha-u16-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley 1",
+              "seed": 1,
+              "team": "hudson-valley-1"
+            },
+            {
+              "label": "Spirit of USA Stripes",
+              "seed": 1,
+              "team": "spirit-of-usa-stripes"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Summit Monroe",
+              "seed": 4,
+              "team": "summit-monroe"
+            },
+            {
+              "label": "WCUFHA U16 2",
+              "seed": 4,
+              "team": "wcufha-u16-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Strikers u16 #4 IND",
+              "seed": 3,
+              "team": "strikers-u16-4-ind"
+            },
+            {
+              "label": "NJGRIT U16 Ruby",
+              "seed": 2,
+              "team": "njgrit-u16-ruby"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Owego",
+              "seed": 3,
+              "team": "owego"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": 2,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "SYR Elite16u",
+              "seed": null,
+              "team": "syr-elite16u"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            },
+            {
+              "label": "NJGRIT U16 Emerald",
+              "seed": null,
+              "team": "njgrit-u16-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            },
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            },
+            {
+              "label": "SYR Elite16u",
+              "seed": null,
+              "team": "syr-elite16u"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U16 Emerald",
+              "seed": null,
+              "team": "njgrit-u16-emerald"
+            },
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            },
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYR Elite16u",
+              "seed": null,
+              "team": "syr-elite16u"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "Mayhem Tempest",
+              "seed": null,
+              "team": "mayhem-tempest"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            },
+            {
+              "label": "NJGRIT U16 Emerald",
+              "seed": null,
+              "team": "njgrit-u16-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "NEE SILVER",
+              "seed": null,
+              "team": "nee-silver"
+            },
+            {
+              "label": "Spirit of USA Stars",
+              "seed": null,
+              "team": "spirit-of-usa-stars"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": 4,
+              "team": "htc"
+            },
+            {
+              "label": "NJGRIT U16 Emerald",
+              "seed": 4,
+              "team": "njgrit-u16-emerald"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Tempest",
+              "seed": 1,
+              "team": "mayhem-tempest"
+            },
+            {
+              "label": "Spirit of USA Stars",
+              "seed": 1,
+              "team": "spirit-of-usa-stars"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": 3,
+              "team": "east-end-black"
+            },
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": 2,
+              "team": "ct-elite-u16-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "NEE SILVER",
+              "seed": 3,
+              "team": "nee-silver"
+            },
+            {
+              "label": "SYR Elite16u",
+              "seed": 2,
+              "team": "syr-elite16u"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-blaze",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "cny",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 3,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha-u16-1",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 23,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "hudson-valley-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "nee-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers-u16-4-ind",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "summit-monroe",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "mayhem-tempest",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "syr-elite16u",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "east-end-black",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 3,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "htc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 12,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-stars",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ct-elite-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 6,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "nee-silver",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "njgrit-u16-emerald",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 23,
+              "gf": 26,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-stripes",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 17,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "njgrit-u16-ruby",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "owego",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -20,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha-u16-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "nee-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers-u16-3-ind",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "east-end-blue",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cny",
+          "name": "CNY"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u16-blue",
+          "name": "CT Elite U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-1",
+          "name": "Hudson Valley 1"
+        },
+        {
+          "club": null,
+          "key": "mayhem-blaze",
+          "name": "Mayhem Blaze"
+        },
+        {
+          "club": null,
+          "key": "mayhem-tempest",
+          "name": "Mayhem Tempest"
+        },
+        {
+          "club": null,
+          "key": "nee-green",
+          "name": "NEE GREEN"
+        },
+        {
+          "club": null,
+          "key": "nee-silver",
+          "name": "NEE SILVER"
+        },
+        {
+          "club": null,
+          "key": "nee-white",
+          "name": "NEE WHITE"
+        },
+        {
+          "club": null,
+          "key": "njgrit-u16-emerald",
+          "name": "NJGRIT U16 Emerald"
+        },
+        {
+          "club": null,
+          "key": "njgrit-u16-ruby",
+          "name": "NJGRIT U16 Ruby"
+        },
+        {
+          "club": null,
+          "key": "owego",
+          "name": "Owego"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-stars",
+          "name": "Spirit of USA Stars"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-stripes",
+          "name": "Spirit of USA Stripes"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-4-ind",
+          "name": "Strikers u16 #4 IND"
+        },
+        {
+          "club": null,
+          "key": "strikers-u16-3-ind",
+          "name": "Strikers u16# 3 IND"
+        },
+        {
+          "club": null,
+          "key": "summit-monroe",
+          "name": "Summit Monroe"
+        },
+        {
+          "club": null,
+          "key": "syr-elite16u",
+          "name": "SYR Elite16u"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u16-1",
+          "name": "WCUFHA U16 1"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u16-2",
+          "name": "WCUFHA U16 2"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool A",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U19 1",
+              "seed": null,
+              "team": "wcufha-u19-1"
+            },
+            {
+              "label": "Spirit of USA Red",
+              "seed": null,
+              "team": "spirit-of-usa-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U19 Sapphire",
+              "seed": null,
+              "team": "njgrit-u19-sapphire"
+            },
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Cowtown Field Hockey U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-u19"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NEE WHITE",
+              "seed": null,
+              "team": "nee-white"
+            },
+            {
+              "label": "WCUFHA U19 1",
+              "seed": null,
+              "team": "wcufha-u19-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Cowtown Field Hockey U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-u19"
+            },
+            {
+              "label": "NJGRIT U19 Sapphire",
+              "seed": null,
+              "team": "njgrit-u19-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Red",
+              "seed": null,
+              "team": "spirit-of-usa-red"
+            },
+            {
+              "label": "NEE WHITE",
+              "seed": null,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool F",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            },
+            {
+              "label": "NJGRIT U19 Sapphire",
+              "seed": null,
+              "team": "njgrit-u19-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool F",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": null,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "Cowtown Field Hockey U19",
+              "seed": null,
+              "team": "cowtown-field-hockey-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Red",
+              "seed": 1,
+              "team": "spirit-of-usa-red"
+            },
+            {
+              "label": "NJGRIT U19 Sapphire",
+              "seed": 1,
+              "team": "njgrit-u19-sapphire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "WCUFHA U19 1",
+              "seed": 3,
+              "team": "wcufha-u19-1"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": 2,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "East End Blue",
+              "seed": 3,
+              "team": "east-end-blue"
+            },
+            {
+              "label": "NEE WHITE",
+              "seed": 2,
+              "team": "nee-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SYR Elite U19",
+              "seed": null,
+              "team": "syr-elite-u19"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "Spirit of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJGRIT U19 Tanzanite",
+              "seed": null,
+              "team": "njgrit-u19-tanzanite"
+            },
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 Red",
+              "seed": null,
+              "team": "new-heights-u19-red"
+            },
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            },
+            {
+              "label": "SYR Elite U19",
+              "seed": null,
+              "team": "syr-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            },
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights U19 Red",
+              "seed": null,
+              "team": "new-heights-u19-red"
+            },
+            {
+              "label": "NJGRIT U19 Tanzanite",
+              "seed": null,
+              "team": "njgrit-u19-tanzanite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA White",
+              "seed": null,
+              "team": "spirit-of-usa-white"
+            },
+            {
+              "label": "NEE GREEN",
+              "seed": null,
+              "team": "nee-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SYR Elite U19",
+              "seed": null,
+              "team": "syr-elite-u19"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": null,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": null,
+              "team": "cny-green"
+            },
+            {
+              "label": "New Heights U19 Red",
+              "seed": null,
+              "team": "new-heights-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "NJGRIT U19 Tanzanite",
+              "seed": null,
+              "team": "njgrit-u19-tanzanite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA White",
+              "seed": 1,
+              "team": "spirit-of-usa-white"
+            },
+            {
+              "label": "New Heights U19 Red",
+              "seed": 1,
+              "team": "new-heights-u19-red"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B13",
+          "pool": null,
+          "score": [
+            6,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SYR Elite U19",
+              "seed": 4,
+              "team": "syr-elite-u19"
+            },
+            {
+              "label": "Hudson Valley White",
+              "seed": 4,
+              "team": "hudson-valley-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "NEE GREEN",
+              "seed": 3,
+              "team": "nee-green"
+            },
+            {
+              "label": "NJGRIT U19 Tanzanite",
+              "seed": 2,
+              "team": "njgrit-u19-tanzanite"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "CNY Green",
+              "seed": 3,
+              "team": "cny-green"
+            },
+            {
+              "label": "Summit Washington",
+              "seed": 2,
+              "team": "summit-washington"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Blue",
+              "seed": null,
+              "team": "spirit-of-usa-blue"
+            },
+            {
+              "label": "NEE RED",
+              "seed": null,
+              "team": "nee-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool D",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            },
+            {
+              "label": "True Grit 19 (2)",
+              "seed": null,
+              "team": "true-grit-19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool D",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U19",
+              "seed": null,
+              "team": "syr-select-u19"
+            },
+            {
+              "label": "Strong Island U19 Wolves",
+              "seed": null,
+              "team": "strong-island-u19-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            },
+            {
+              "label": "Spirit of USA Blue",
+              "seed": null,
+              "team": "spirit-of-usa-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            },
+            {
+              "label": "NEE RED",
+              "seed": null,
+              "team": "nee-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U19",
+              "seed": null,
+              "team": "syr-select-u19"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "True Grit 19 (2)",
+              "seed": null,
+              "team": "true-grit-19-2"
+            },
+            {
+              "label": "Strong Island U19 Wolves",
+              "seed": null,
+              "team": "strong-island-u19-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            },
+            {
+              "label": "NEE RED",
+              "seed": null,
+              "team": "nee-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Blue",
+              "seed": null,
+              "team": "spirit-of-usa-blue"
+            },
+            {
+              "label": "East End Black",
+              "seed": null,
+              "team": "east-end-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            },
+            {
+              "label": "Strong Island U19 Wolves",
+              "seed": null,
+              "team": "strong-island-u19-wolves"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U19",
+              "seed": null,
+              "team": "syr-select-u19"
+            },
+            {
+              "label": "True Grit 19 (2)",
+              "seed": null,
+              "team": "true-grit-19-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NEE RED",
+              "seed": 4,
+              "team": "nee-red"
+            },
+            {
+              "label": "Strong Island U19 Wolves",
+              "seed": 4,
+              "team": "strong-island-u19-wolves"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA Blue",
+              "seed": 1,
+              "team": "spirit-of-usa-blue"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": 1,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "East End Black",
+              "seed": 3,
+              "team": "east-end-black"
+            },
+            {
+              "label": "True Grit 19 (2)",
+              "seed": 2,
+              "team": "true-grit-19-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "SYR Select U19",
+              "seed": 3,
+              "team": "syr-select-u19"
+            },
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": 2,
+              "team": "ct-elite-u19-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 8,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "spirit-of-usa-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 2,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "nee-white",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 2,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "wcufha-u19-1",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-white",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 5,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "summit-washington",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "nee-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "syr-elite-u19",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 15,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-blue",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 12,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "ct-elite-u19-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 11,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "east-end-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -27,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "nee-red",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "cny-blue",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 4,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "true-grit-19-2",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 6,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "syr-select-u19",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "strong-island-u19-wolves",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 14,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "new-heights-u19-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "njgrit-u19-tanzanite",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cny-green",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hudson-valley-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 22,
+              "gf": 22,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "njgrit-u19-sapphire",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 9,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hudson-valley-green",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "east-end-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "cowtown-field-hockey-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "cny-blue",
+          "name": "CNY Blue"
+        },
+        {
+          "club": null,
+          "key": "cny-green",
+          "name": "CNY Green"
+        },
+        {
+          "club": null,
+          "key": "cowtown-field-hockey-u19",
+          "name": "Cowtown Field Hockey U19"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u19-blue",
+          "name": "CT Elite U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "east-end-black",
+          "name": "East End Black"
+        },
+        {
+          "club": null,
+          "key": "east-end-blue",
+          "name": "East End Blue"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-green",
+          "name": "Hudson Valley Green"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-white",
+          "name": "Hudson Valley White"
+        },
+        {
+          "club": null,
+          "key": "nee-green",
+          "name": "NEE GREEN"
+        },
+        {
+          "club": null,
+          "key": "nee-red",
+          "name": "NEE RED"
+        },
+        {
+          "club": null,
+          "key": "nee-white",
+          "name": "NEE WHITE"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u19-red",
+          "name": "New Heights U19 Red"
+        },
+        {
+          "club": null,
+          "key": "njgrit-u19-sapphire",
+          "name": "NJGRIT U19 Sapphire"
+        },
+        {
+          "club": null,
+          "key": "njgrit-u19-tanzanite",
+          "name": "NJGRIT U19 Tanzanite"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-blue",
+          "name": "Spirit of USA Blue"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-red",
+          "name": "Spirit of USA Red"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-white",
+          "name": "Spirit of USA White"
+        },
+        {
+          "club": null,
+          "key": "strong-island-u19-wolves",
+          "name": "Strong Island U19 Wolves"
+        },
+        {
+          "club": null,
+          "key": "summit-washington",
+          "name": "Summit Washington"
+        },
+        {
+          "club": null,
+          "key": "syr-elite-u19",
+          "name": "SYR Elite U19"
+        },
+        {
+          "club": null,
+          "key": "syr-select-u19",
+          "name": "SYR Select U19"
+        },
+        {
+          "club": null,
+          "key": "true-grit-19-2",
+          "name": "True Grit 19 (2)"
+        },
+        {
+          "club": null,
+          "key": "wcufha-u19-1",
+          "name": "WCUFHA U19 1"
+        }
+      ]
+    }
+  ],
+  "end": "2025-12-21",
+  "id": "nitq-ithaca-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Tournament Qualifier, Ithaca, N.Y.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ithaca, N.Y.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512051630403509ee10c8e80664a",
+  "series": "nitq-ithaca",
+  "sources": [
+    {
+      "quote": "2025 Ithaca College NITQ Dec 20 - 21, 2025 Ithaca, NY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202512051630403509ee10c8e80664a",
+      "what": "TourneyMachine’s results for the 2025 Ithaca College NITQ"
+    },
+    {
+      "quote": "2025-26 NITQ Host Locations … Ithaca College (NY) December 20-21, 2025 U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2025/december/13/2025-26-nitq/hosts",
+      "what": "USA Field Hockey’s page of the 2025-26 qualifier sites (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2025-12-20",
+  "venue": "Ithaca College"
+}
