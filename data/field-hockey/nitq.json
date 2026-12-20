@@ -115,9 +115,9 @@
           "id": "h202612101045523229c7f5a32d33c4b-e",
           "name": "Pool E",
           "teamIds": [
-            "h202612120016376920881aedf1e3848",
             "h20261212001637693e791a5ca4ead42",
-            "h20261212001637693fcadaa9e67784b"
+            "h20261212001637693fcadaa9e67784b",
+            "h202612120016376920881aedf1e3848"
           ]
         },
         {
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T13:34:49.034Z",
+  "fetchedAt": "2026-12-20T14:21:07.080Z",
   "fields": [
     {
       "id": "field-1",
@@ -1503,7 +1503,10 @@
       "layout": null,
       "number": "P16",
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "Aim Orange",
@@ -1518,7 +1521,7 @@
       ],
       "start": "2026-12-20T08:30:00",
       "startUtc": "2026-12-20T13:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1529,7 +1532,10 @@
       "layout": null,
       "number": "P10",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
-      "score": null,
+      "score": [
+        3,
+        2
+      ],
       "sides": [
         {
           "label": "Windy City Flame",
@@ -1544,7 +1550,7 @@
       ],
       "start": "2026-12-20T08:30:00",
       "startUtc": "2026-12-20T13:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2304,7 +2310,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 1:29:40 PM",
+  "sourceVersion": "v6_12/20/2026 2:06:32 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2664,10 +2670,10 @@
       "name": "Aim Orange",
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
       "record": {
-        "ga": 0,
-        "gd": 0,
+        "ga": 3,
+        "gd": -3,
         "gf": 0,
-        "l": 0,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2745,12 +2751,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
       "record": {
         "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "gd": 3,
+        "gf": 3,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-fhl-red"
     },
@@ -2808,10 +2814,10 @@
       "name": "Pinnacle Black",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
-        "l": 0,
+        "ga": 3,
+        "gd": -1,
+        "gf": 2,
+        "l": 1,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2920,13 +2926,13 @@
       "name": "Windy City Flame",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
       "record": {
-        "ga": 0,
-        "gd": 0,
-        "gf": 0,
+        "ga": 2,
+        "gd": 1,
+        "gf": 3,
         "l": 0,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-windy-city-flame"
     },
