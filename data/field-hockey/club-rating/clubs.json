@@ -281,6 +281,15 @@
       ]
     },
     {
+      "slug": "capital-district-stampede",
+      "name": "Capital District Stampede",
+      "state": null,
+      "match": [
+        "capital district stampede"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "centercourt",
       "name": "Centercourt FHC",
       "state": "NJ",
@@ -315,6 +324,15 @@
       "usafh": [
         "Charlotte Ambush"
       ]
+    },
+    {
+      "slug": "cny",
+      "name": "CNY",
+      "state": null,
+      "match": [
+        "cny"
+      ],
+      "usafh": []
     },
     {
       "slug": "coastal-clash",
@@ -552,7 +570,8 @@
       "name": "Field Hockey Club of Connecticut (FHCC)",
       "state": "CT",
       "match": [
-        "fhcc"
+        "fhcc",
+        "field hockey club of ct"
       ],
       "usafh": [
         "Field Hockey Club of Connecticut (FHCC)"
@@ -682,6 +701,17 @@
       "usafh": [
         "Hartford Havoc",
         "Hartford Havoc Field Hockey Club LLC"
+      ]
+    },
+    {
+      "slug": "hereford",
+      "name": "Hereford Hockey Club",
+      "state": "MD",
+      "match": [
+        "hereford"
+      ],
+      "usafh": [
+        "Hereford Hockey Club"
       ]
     },
     {
@@ -823,7 +853,8 @@
       "name": "Jersey Intensity",
       "state": "NJ",
       "match": [
-        "jersey intensity"
+        "jersey intensity",
+        "jersey int"
       ],
       "usafh": [
         "Jersey Intensity",
@@ -909,6 +940,15 @@
       ]
     },
     {
+      "slug": "long-island",
+      "name": "Long Island",
+      "state": null,
+      "match": [
+        "long island"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "louisville-magic",
       "name": "Louisville Magic",
       "state": "KY",
@@ -929,6 +969,17 @@
       ],
       "usafh": [
         "MAINE STYX"
+      ]
+    },
+    {
+      "slug": "majestx",
+      "name": "Majestx",
+      "state": "MD",
+      "match": [
+        "majestx"
+      ],
+      "usafh": [
+        "Majestx"
       ]
     },
     {
@@ -996,7 +1047,8 @@
       "state": "NJ",
       "match": [
         "mid-jersey knights",
-        "mid jersey knights"
+        "mid jersey knights",
+        "mjk"
       ],
       "usafh": [
         "Mid-Jersey Knights"
@@ -1097,7 +1149,8 @@
       "state": "PA",
       "match": [
         "next level pa",
-        "next level-pa"
+        "next level-pa",
+        "next level (pa)"
       ],
       "usafh": [
         "Next Level (PA)"
@@ -1128,6 +1181,15 @@
         "NorCal Impact"
       ],
       "note": "NorCal Wolves is a NorCal Impact team (data/field-hockey/clubs.json)."
+    },
+    {
+      "slug": "norlanco-stix",
+      "name": "Norlanco Stix",
+      "state": null,
+      "match": [
+        "norlanco"
+      ],
+      "usafh": []
     },
     {
       "slug": "north-east-elite",
@@ -1320,7 +1382,8 @@
       "name": "Pittsburgh Venom",
       "state": "PA",
       "match": [
-        "pittsburgh venom"
+        "pittsburgh venom",
+        "pgh venom"
       ],
       "usafh": [
         "Pittsburgh Venom"
@@ -1398,6 +1461,15 @@
       "usafh": []
     },
     {
+      "slug": "recon",
+      "name": "Recon",
+      "state": null,
+      "match": [
+        "recon"
+      ],
+      "usafh": []
+    },
+    {
       "slug": "red-knots",
       "name": "South Jersey Red Knots FHC",
       "state": "NJ",
@@ -1428,6 +1500,18 @@
       ],
       "usafh": [
         "Relentless Field Hockey"
+      ]
+    },
+    {
+      "slug": "richmond-panthers-united",
+      "name": "Richmond Panthers United",
+      "state": "VA",
+      "match": [
+        "panthers united",
+        "richmond panthers"
+      ],
+      "usafh": [
+        "Richmond Panthers United"
       ]
     },
     {
@@ -1559,7 +1643,9 @@
       "name": "Southern Maryland Eliminators",
       "state": "MD",
       "match": [
-        "somd eliminators"
+        "somd eliminators",
+        "somd",
+        "southern maryland eliminators"
       ],
       "usafh": [
         "Southern Maryland Eliminators"
@@ -1613,7 +1699,8 @@
       "name": "St James FHC",
       "state": null,
       "match": [
-        "st james"
+        "st james",
+        "st. james"
       ],
       "usafh": []
     },
@@ -1625,6 +1712,27 @@
         "st storm"
       ],
       "usafh": []
+    },
+    {
+      "slug": "stateline",
+      "name": "Stateline",
+      "state": null,
+      "match": [
+        "stateline"
+      ],
+      "usafh": []
+    },
+    {
+      "slug": "stealth",
+      "name": "Stealth FH",
+      "state": "KY",
+      "match": [
+        "stealth"
+      ],
+      "usafh": [
+        "Stealth",
+        "Stealth FH"
+      ]
     },
     {
       "slug": "strikers-fh",
@@ -1714,6 +1822,15 @@
       "usafh": [
         "Texas Pride"
       ]
+    },
+    {
+      "slug": "tgt",
+      "name": "TGT",
+      "state": null,
+      "match": [
+        "tgt"
+      ],
+      "usafh": []
     },
     {
       "slug": "tidewater",
@@ -2002,6 +2119,76 @@
     {
       "name": "Next Level U19 (PA)",
       "club": "next-level-pa"
+    },
+    {
+      "name": "FREEDOM 1",
+      "club": "freedom-hky",
+      "note": "NIT 2026 U-19: Freedom HKY numbers its teams (\"Freedom HKY 1\" to \"Freedom HKY 10\" at the same NIT); no other club is called Freedom there."
+    },
+    {
+      "name": "FREEDOM 7",
+      "club": "freedom-hky",
+      "note": "NIT 2026 U-19: as \"FREEDOM 1\"."
+    },
+    {
+      "name": "ELITE U16 2",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: ELITE Field Hockey Club (N.J.) writes itself \"ELITE\" in capitals (\"ELITE FHC black\" at the U-14 NIT); Elite H, the other Elite, always says \"Elite H\"."
+    },
+    {
+      "name": "ELITE U16 Black",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: as \"ELITE U16 2\"."
+    },
+    {
+      "name": "Elite U16 Black",
+      "club": "elite-fhc",
+      "note": "NIT 2026 U-16: as \"ELITE U16 2\" (the same team, spelled two ways in the pools and the tiers)."
+    },
+    {
+      "name": "Havoc Blue",
+      "club": "hartford-havoc",
+      "note": "NIT 2026 U-16: Hartford Havoc's U-14 team at the same NIT is \"Hartford Havoc U14 Blue\"; no other Havoc plays."
+    },
+    {
+      "name": "Havoc Neon",
+      "club": "hartford-havoc",
+      "note": "NIT 2026 U-14: as \"Havoc Blue\"."
+    },
+    {
+      "name": "Sharks Blue NIT 26 U14",
+      "club": "delaware-sharks",
+      "note": "NIT 2026 U-14: named as Delaware Sharks' \"DE Sharks White NIT 26\" at the same NIT."
+    },
+    {
+      "name": "Venom U14 Black",
+      "club": "pittsburgh-venom",
+      "note": "NIT 2026 U-14: Pittsburgh Venom's teams are \"PGH Venom\" at the same NIT; no other Venom plays."
+    },
+    {
+      "name": "Venom U14 White",
+      "club": "pittsburgh-venom",
+      "note": "NIT 2026 U-14: as \"Venom U14 Black\"."
+    },
+    {
+      "name": "Stampede U14",
+      "club": null,
+      "note": "NIT 2026 U-14: Williamsville Stampede and Capital District Stampede are both New York clubs, and \"Capital District Stampede\" plays at the same NIT; no page says whose this is."
+    },
+    {
+      "name": "Stampede U16 Lime",
+      "club": null,
+      "note": "Collegeville NITQ 2026 U-16: as \"Stampede U14\"."
+    },
+    {
+      "name": "Power Blue",
+      "club": null,
+      "note": "NIT 2026 U-19: PA Power and PowerHouse both play; no page says whose."
+    },
+    {
+      "name": "U 19 SHR",
+      "club": null,
+      "note": "NIT 2026 U-19: no page says whose."
     }
   ]
 }

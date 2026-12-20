@@ -9,16 +9,21 @@
  *   entry moves to `archive`.
  *
  * `championship` events (the Regional and National Club Championships) take one team per club and age group, its A
- * side; at a `showcase` a club may bring several teams and need not bring its best (§51.4).
+ * side; at a `showcase` a club may bring several teams and need not bring its best (§51.4). `indoor` events (the
+ * National Indoor Tournament and its qualifiers) are rated like showcases, each team its own side, with their own
+ * weight (§53.2).
  *
- * Left out on purpose: the Winter Escape's open division (its teams mostly name no age), indoor events, 7v7 and co-ed
- * divisions, adult divisions, and Cal Cup 2025 (May 2025: a season with no other event here to tie it to).
+ * Left out on purpose: the Winter Escape's open division (no game of 2026's has two teams that name their age), indoor
+ * events other than USA Field Hockey's, 7v7 divisions, adult and boys' divisions, and Cal Cup 2025 (May 2025: a season
+ * with no other event here to tie it to).
  */
+
+import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS, nitqDivisions } from '../nitq-editions';
 
 export const RATING_AGES = ['u14', 'u16', 'u19'] as const;
 export type RatingAge = (typeof RATING_AGES)[number];
 
-export type RatedEventRole = 'championship' | 'showcase';
+export type RatedEventRole = 'championship' | 'showcase' | 'indoor';
 
 export interface RatedEvent {
   /** The edition id (archive, ranking) or this list's own id for a live file. */
@@ -87,6 +92,10 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
   },
   { id: 'rcc-region-11-2026', source: 'archive', role: 'championship', divisions: { 'U-16 Girls': 'u16', 'U-19 Girls': 'u19' } },
   ...RCC_2026_IDS.map((id): RatedEvent => ({ id, source: 'ranking', role: 'championship', divisions: rccDivisions(id) })),
+  // The 2026 National Indoor Tournament: U-14's two waves, and U-16's and U-19's pools and the tiers after them.
+  { id: 'nit-u14-2026', source: 'archive', role: 'indoor', divisions: { 'Wave 1': 'u14', 'Wave 2': 'u14' } },
+  { id: 'nit-u16-2026', source: 'archive', role: 'indoor', divisions: { 'U-16 Girls': 'u16', 'U-16 Girls Tiers': 'u16' } },
+  { id: 'nit-richmond-2026', source: 'archive', role: 'indoor', divisions: { 'U-19 Girls': 'u19', 'U-19 Girls Tiers': 'u19' } },
   { id: 'cal-cup-2026', source: 'archive', role: 'showcase', divisions: { 'U16 Girls': 'u16', 'U19 Womens': 'u19' } },
   { id: 'ncc-2026', source: 'archive', role: 'championship', divisions: { 'U14 Girls': 'u14', 'U16 Girls': 'u16', 'U19 Girls': 'u19' } },
   // 2026-27
@@ -104,6 +113,10 @@ export const RATED_EVENTS: readonly RatedEvent[] = [
     live: { file: 'shootingstar.json', tournamentId: 'h20261020204131274ce70eb3d24cd40' },
     divisions: { 'U14 11v11 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' },
   },
+  // Every National Indoor Tournament Qualifier captured (scripts/lib/nitq-editions.ts), whatever its season.
+  ...[...NITQ_SHEET_SITES, ...NITQ_TM_EDITIONS].map(
+    (e): RatedEvent => ({ id: e.id, source: 'ranking', role: 'indoor', divisions: nitqDivisions(e.id) }),
+  ),
 ];
 
 /**

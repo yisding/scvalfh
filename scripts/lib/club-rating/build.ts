@@ -1,14 +1,25 @@
 /**
  * A season's national club rating, from its games and the club identity file (DESIGN §52): the published top of each
  * age group with rank ranges, the clubs whose range reaches into it, and the checks a rating must pass before anyone
- * reads it (§51.7). Pure apart from what it is given.
+ * reads it (§51.7, the forward-chain test of §53.1). Pure apart from what it is given.
  */
 
 import { RatingFileSchema, type RatedClub, type RatingFile, type RatingIdentity } from '../../../lib/club-rating/schema';
-import { previousSeason, RATING_AGES, type RatingAge } from './events';
+import { previousSeason, RATING_AGES, type RatedEventRole, type RatingAge } from './events';
 import type { RatedGame } from './games';
 import { makeResolver, type Resolver } from './identity';
-import { DEFAULT_PARAMS, fitRatings, priorFrom, quantile, resampleRanks, type ClubResult, type Fit, type RatingParams } from './model';
+import {
+  DEFAULT_PARAMS,
+  fitSeason,
+  predictStrength,
+  priorFrom,
+  quantile,
+  resampleRanks,
+  type ClubResult,
+  type RatingParams,
+  type SeasonFit,
+  type SeasonPriors,
+} from './model';
 
 /** States whose clubs reach the rest of the country through few games (§51.6). */
 export const WEST = new Set(['AK', 'AZ', 'CA', 'CO', 'HI', 'ID', 'MT', 'NM', 'NV', 'OR', 'UT', 'WA', 'WY']);
@@ -27,34 +38,43 @@ export const DEFAULT_BUILD: Omit<BuildOptions, 'season'> = { topSize: 10, resamp
 
 const round = (x: number, places = 2) => Math.round(x * 10 ** places) / 10 ** places;
 
-/** Each age group's fit for a season, with the priors its previous season gives (recursively, as far as games go). */
+const NO_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
+
+/** A season's fit, on its games dated before `until` when given, with the priors its previous season gives. */
 export function seasonFits(
   games: readonly RatedGame[],
   resolver: Resolver,
   season: string,
   p: RatingParams = DEFAULT_PARAMS,
   until?: string,
-): { fits: Record<RatingAge, Fit>; priors: Record<RatingAge, Map<string, number>> | null } {
+): { fits: SeasonFit; priors: SeasonPriors | null } {
   const priors = seasonPriors(games, resolver, season, p);
-  const fits = Object.fromEntries(
-    RATING_AGES.map((age) => {
-      const own = games.filter((g) => g.season === season && g.age === age && (until === undefined || g.date < until));
-      return [age, fitRatings(own, resolver, priors?.[age] ?? new Map(), p)];
-    }),
-  ) as Record<RatingAge, Fit>;
-  return { fits, priors };
+  const own = games.filter((g) => g.season === season && (until === undefined || g.date < until));
+  return { fits: fitSeason(own, resolver, priors ?? NO_PRIORS, p), priors };
 }
 
-/** The priors a season starts from: priorFrom of the previous season's fits, or null when no game of it is held. */
-export function seasonPriors(
-  games: readonly RatedGame[],
-  resolver: Resolver,
-  season: string,
-  p: RatingParams = DEFAULT_PARAMS,
-): Record<RatingAge, Map<string, number>> | null {
-  const prev = previousSeason(season);
-  if (!games.some((g) => g.season === prev)) return null;
-  return priorFrom(seasonFits(games, resolver, prev, p).fits, p);
+const priorCache = new WeakMap<readonly RatedGame[], Map<string, SeasonPriors | null>>();
+
+/**
+ * The priors a season starts from: priorFrom of the previous season's whole fit (itself with its own priors, as far back
+ * as games go), or null when no game of the previous season is held. Kept per game list, resolver and params.
+ */
+export function seasonPriors(games: readonly RatedGame[], resolver: Resolver, season: string, p: RatingParams = DEFAULT_PARAMS): SeasonPriors | null {
+  if (!priorCache.has(games)) priorCache.set(games, new Map());
+  const cache = priorCache.get(games)!;
+  const key = `${season} ${JSON.stringify(p)} ${resolverId(resolver)}`;
+  if (!cache.has(key)) {
+    const prev = previousSeason(season);
+    cache.set(key, games.some((g) => g.season === prev) ? priorFrom(seasonFits(games, resolver, prev, p).fits, p) : null);
+  }
+  return cache.get(key)!;
+}
+
+const resolverIds = new WeakMap<Resolver, number>();
+let resolverCount = 0;
+function resolverId(r: Resolver): number {
+  if (!resolverIds.has(r)) resolverIds.set(r, ++resolverCount);
+  return resolverIds.get(r)!;
 }
 
 export function buildRating(games: readonly RatedGame[], identity: RatingIdentity, options: BuildOptions): RatingFile {
@@ -64,21 +84,29 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
   if (own.length === 0) throw new Error(`club rating: no games in ${season}`);
   const { fits, priors } = seasonFits(games, resolver, season, p);
 
+  const isRankable = (c: ClubResult) => {
+    if (!c.attached || c.games < p.minGames) return false;
+    const state = resolver.club(c.club).state;
+    return state === null || US_STATE.test(state);
+  };
+  const order = (age: RatingAge) => [...fits[age].clubs.values()].sort((a, b) => b.rating - a.rating);
+  const rankedOf = Object.fromEntries(RATING_AGES.map((age) => [age, order(age).filter(isRankable)])) as Record<RatingAge, ClubResult[]>;
+  const draws = resampleRanks(
+    own,
+    resolver,
+    priors ?? NO_PRIORS,
+    Object.fromEntries(RATING_AGES.map((age) => [age, new Set(rankedOf[age].map((c) => c.club))])) as Record<RatingAge, Set<string>>,
+    resamples,
+    seed,
+    p,
+  );
+
   const ages = Object.fromEntries(
-    RATING_AGES.map((age, i) => {
-      const ageGames = own.filter((g) => g.age === age);
-      const fit = fits[age];
-      const all = [...fit.clubs.values()].sort((a, b) => b.rating - a.rating);
-      const isRankable = (c: ClubResult) => {
-        if (!c.attached || c.games < p.minGames) return false;
-        const state = resolver.club(c.club).state;
-        return state === null || US_STATE.test(state);
-      };
-      const ranked = all.filter(isRankable);
-      const draws = resampleRanks(ageGames, resolver, priors?.[age] ?? new Map(), new Set(ranked.map((c) => c.club)), resamples, seed + i, p);
+    RATING_AGES.map((age) => {
+      const ranked = rankedOf[age];
       const describe = (c: ClubResult, rank: number): RatedClub => {
         const club = resolver.club(c.club);
-        const r = draws.ranks.get(c.club) ?? [rank];
+        const r = draws[age].get(c.club) ?? [rank];
         const flags: RatedClub['flags'] = [];
         if (club.state !== null && WEST.has(club.state)) flags.push('west');
         if (c.events.length < 2) flags.push('one-event');
@@ -89,6 +117,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           name: club.name,
           state: club.state,
           rating: round(c.rating),
+          effect: round(c.effect),
           range: [quantile(r, 0.1), quantile(r, 0.9)],
           pTop: round(r.filter((x) => x <= topSize).length / resamples),
           games: c.games,
@@ -103,11 +132,11 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
       return [
         age,
         {
-          games: ageGames.length,
+          games: own.filter((g) => g.age === age).length,
           ranked: ranked.length,
           top,
           contenders: described.slice(topSize).filter((c) => c.range[0] <= topSize),
-          unattachedAbove: all
+          unattachedAbove: order(age)
             .filter((c) => !c.attached && c.rating > floor)
             .map((c) => ({ event: c.sides[0]!.event!, team: c.sides[0]!.teams[0]!, rating: round(c.rating) })),
         },
@@ -128,53 +157,73 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
 }
 
 export interface CheckResult {
-  name: string;
+  season: string;
+  role: RatedEventRole;
   age: RatingAge;
-  /** Decisive games predicted (both clubs rated beforehand, different clubs). */
+  /** Games predicted: two different clubs, each known beforehand (from the season's earlier games or the prior). */
   games: number;
-  /** Share whose winner the rating picked. */
+  /** Of those, the decisive ones whose winner the rating picked, as a share. */
   hit: number;
+  decisive: number;
+  /** Root mean square error of the predicted capped margin, draws included. */
+  rmse: number;
 }
 
 /**
- * The checks of §51.7, each the share of decisive games whose winner a rating made beforehand picks:
- * - `before-february`: a season fit on its games before February 1 (Thanksgiving's showcases and January's), against
- *   the season's championships;
- * - `prior-only`: a season's priors alone (last season, aged up), against the season's games.
+ * The forward-chain test (§53.1): every event of a season predicted from the season's games dated before its first day
+ * (and the season's priors), never from its own or later games, by predictStrength. Each age group and kind of event
+ * apart: a rating that predicts the championships well but the showcases badly, or the reverse, shows.
  */
 export function checkRating(games: readonly RatedGame[], identity: RatingIdentity, season: string, p: RatingParams = DEFAULT_PARAMS): CheckResult[] {
   const resolver = makeResolver(identity);
-  const out: CheckResult[] = [];
-  const score = (name: string, age: RatingAge, strength: (club: string) => number | undefined, test: readonly RatedGame[]) => {
-    let n = 0;
-    let hits = 0;
-    for (const g of test) {
-      if (g.score[0] === g.score[1]) continue;
-      const [a, b] = g.teams.map((t) => resolver.resolve(t).club);
-      if (!a || !b || a === b) continue;
-      const [ra, rb] = [strength(a), strength(b)];
-      if (ra === undefined || rb === undefined || ra === rb) continue;
-      n += 1;
-      if (ra > rb === g.score[0] > g.score[1]) hits += 1;
+  const own = games.filter((g) => g.season === season);
+  const starts = new Map<string, string>();
+  for (const g of own) if (!starts.has(g.event) || g.date < starts.get(g.event)!) starts.set(g.event, g.date);
+  const fits = new Map<string, { fits: SeasonFit; priors: SeasonPriors }>();
+  const tally = new Map<string, { role: RatedEventRole; age: RatingAge; n: number; decisive: number; hits: number; sse: number }>();
+  for (const g of own) {
+    const start = starts.get(g.event)!;
+    if (!fits.has(start)) {
+      const f = seasonFits(games, resolver, season, p, start);
+      fits.set(start, { fits: f.fits, priors: f.priors ?? NO_PRIORS });
     }
-    out.push({ name, age, games: n, hit: n === 0 ? 0 : hits / n });
-  };
-  const february = `${Number(season.slice(0, 4)) + 1}-02-01`;
-  const early = seasonFits(games, resolver, season, p, february);
-  const priors = early.priors;
-  for (const age of RATING_AGES) {
-    const fit = early.fits[age];
-    const late = games.filter((g) => g.season === season && g.age === age && g.date >= february && g.role === 'championship');
-    score('before-february', age, (c) => fit.clubs.get(c)?.rating, late);
-    if (priors) {
-      const prior = priors[age];
-      score(
-        'prior-only',
-        age,
-        (c) => prior.get(c),
-        games.filter((g) => g.season === season && g.age === age),
-      );
+    const { fits: fit, priors } = fits.get(start)!;
+    const [a, b] = g.teams.map((t) => resolver.resolve(t).club);
+    if (!a || !b || a === b) continue;
+    const ra = predictStrength(fit, priors, g, g.teams[0], resolver);
+    const rb = predictStrength(fit, priors, g, g.teams[1], resolver);
+    if (ra === undefined || rb === undefined) continue;
+    const key = `${g.role} ${g.age}`;
+    if (!tally.has(key)) tally.set(key, { role: g.role, age: g.age, n: 0, decisive: 0, hits: 0, sse: 0 });
+    const t = tally.get(key)!;
+    const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
+    t.n += 1;
+    t.sse += (margin - (ra - rb)) ** 2;
+    if (margin !== 0 && ra !== rb) {
+      t.decisive += 1;
+      if (ra > rb === margin > 0) t.hits += 1;
     }
   }
-  return out;
+  const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor'];
+  return [...tally.values()]
+    .sort((x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || RATING_AGES.indexOf(x.age) - RATING_AGES.indexOf(y.age))
+    .map((t) => ({
+      season,
+      role: t.role,
+      age: t.age,
+      games: t.n,
+      decisive: t.decisive,
+      hit: t.decisive === 0 ? 0 : t.hits / t.decisive,
+      rmse: Math.sqrt(t.sse / t.n),
+    }));
+}
+
+/** Results pooled over age groups (and roles, when `role` is omitted): what a test or a summary line reads. */
+export function poolChecks(results: readonly CheckResult[], role?: RatedEventRole): { games: number; decisive: number; hit: number; rmse: number } {
+  const rs = results.filter((r) => role === undefined || r.role === role);
+  const games = rs.reduce((s, r) => s + r.games, 0);
+  const decisive = rs.reduce((s, r) => s + r.decisive, 0);
+  const hits = rs.reduce((s, r) => s + r.hit * r.decisive, 0);
+  const sse = rs.reduce((s, r) => s + r.rmse ** 2 * r.games, 0);
+  return { games, decisive, hit: decisive === 0 ? 0 : hits / decisive, rmse: games === 0 ? 0 : Math.sqrt(sse / games) };
 }

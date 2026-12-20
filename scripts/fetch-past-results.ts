@@ -14,8 +14,9 @@
  * Two lists, each written to its own folder:
  *   - `past` (the default): scripts/lib/past-results-editions.ts → data/field-hockey/past-results/, the archive
  *     /club-results prints.
- *   - `ranking`: scripts/lib/ranking-results-editions.ts → data/field-hockey/ranking-results/, events kept only as
- *     inputs to a national club rating (DESIGN §50): the site prints none of them.
+ *   - `ranking`: scripts/lib/ranking-results-editions.ts and scripts/lib/nitq-editions.ts →
+ *     data/field-hockey/ranking-results/, events kept only as inputs to a national club rating (DESIGN §50, §53): the
+ *     site prints none of them.
  *
  * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
  * the tournament page once, then each division's page, through lib/sources/http.ts (one request at a time, a second
@@ -41,6 +42,7 @@ import {
 import { stableStringify } from '../lib/stable-json';
 import { runCliIfMain } from './cli';
 import { TM_EDITIONS } from './lib/past-results-editions';
+import { NITQ_TM_EDITIONS } from './lib/nitq-editions';
 import { RANKING_TM_EDITIONS } from './lib/ranking-results-editions';
 import { assembleTmEdition, keptTmDivisions, type TmEditionConfig } from './lib/past-results-tm';
 
@@ -50,7 +52,7 @@ const USAGE =
 /** Each list of editions and the folder, under data/field-hockey/, its files are written to. */
 export const EDITION_SETS = {
   past: { editions: TM_EDITIONS, folder: 'past-results' },
-  ranking: { editions: RANKING_TM_EDITIONS, folder: 'ranking-results' },
+  ranking: { editions: [...RANKING_TM_EDITIONS, ...NITQ_TM_EDITIONS], folder: 'ranking-results' },
 } as const satisfies Record<string, { editions: readonly TmEditionConfig[]; folder: string }>;
 type SetName = keyof typeof EDITION_SETS;
 

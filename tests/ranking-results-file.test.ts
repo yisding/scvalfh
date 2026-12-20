@@ -10,11 +10,14 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { getPastEditions } from '../lib/past-results/past-results';
+import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions';
 import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
 import { RANKING_RESULTS_DIR, readRankingEditions } from '../scripts/lib/ranking-results';
 import { REPO } from './helpers';
 
-const editions = readRankingEditions(REPO);
+const all = readRankingEditions(REPO);
+/** The regional championships; the qualifiers have tests of their own (tests/nitq-results-file.test.ts). */
+const editions = all.filter((e) => e.series.startsWith('rcc-'));
 const edition = (id: string) => editions.find((e) => e.id === id)!;
 const teamName = (id: string, age: string, key: string | undefined) =>
   edition(id)
@@ -27,9 +30,10 @@ describe('the files', () => {
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
-    expect(files).toEqual(RANKING_TM_EDITIONS.map((c) => c.id).sort());
-    expect(files).toHaveLength(21);
-    for (const c of RANKING_TM_EDITIONS) expect(edition(c.id).resultsUrl, c.id).toContain(c.tournamentId);
+    const configs = [...RANKING_TM_EDITIONS, ...NITQ_TM_EDITIONS];
+    expect(files).toEqual([...configs, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
+    expect(editions).toHaveLength(21);
+    for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);
   });
 
   it('are national events tied to no club, with no next edition on this site, read after they ended', () => {

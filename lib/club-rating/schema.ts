@@ -117,7 +117,7 @@ const rank = z.number().int().min(1);
 export const RATING_FLAGS = ['west', 'one-event', 'state-unknown'] as const;
 
 export const RatedSideSchema = z.object({
-  /** The event the side played (a showcase), or null for the club's championship side across its RCC and NCC. */
+  /** The event the side played (a showcase or an indoor event), or null for the club's championship side across its RCC and NCC. */
   event: slugId.nullable(),
   /** The team's names as printed. */
   teams: z.array(text).min(1),
@@ -132,6 +132,11 @@ export const RatedClubSchema = z.object({
   state: text.nullable(),
   /** Goals a game better than an average team of the age group, for the club's best side. */
   rating,
+  /**
+   * The club's own level at the age group, its sides' deviations left out (program + age-group effect, §53.3): what
+   * predicts a showcase or indoor game, where the club need not bring its best (§53.4).
+   */
+  effect: rating,
   /** The middle 80% of the club's rank over resampled games: [10th percentile, 90th]. */
   range: z.tuple([rank, rank]),
   /** The share of resamplings that put the club in the published top. */
@@ -168,8 +173,10 @@ export const RatingFileSchema = z.object({
   priorSeason: z.string().nullable(),
   method: z.object({
     cap: z.number(),
+    lambdaProgram: z.number(),
     lambdaClub: z.number(),
     lambdaSide: z.number(),
+    indoorWeight: z.number(),
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
     resamples: z.number().int().min(1),

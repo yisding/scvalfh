@@ -5,7 +5,7 @@
  *
  *   pnpm build-club-rating                   the latest season held
  *   pnpm build-club-rating --season 2025-26  another season
- *   pnpm build-club-rating --check           the §51.7 checks instead (prints, writes nothing)
+ *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing)
  *   pnpm build-club-rating --resamples 50    fewer resamplings, for a quick look
  *
  * It names every team no club ties (add a prefix or a `teams` entry to clubs.json; tests/club-rating.test.ts fails
@@ -15,7 +15,7 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { buildRating, checkRating, DEFAULT_BUILD } from './lib/club-rating/build';
+import { buildRating, checkRating, DEFAULT_BUILD, poolChecks } from './lib/club-rating/build';
 import { RATING_AGES } from './lib/club-rating/events';
 import { readRatedGames, REPO_ROOT } from './lib/club-rating/games';
 import { makeResolver, readIdentity } from './lib/club-rating/identity';
@@ -42,11 +42,19 @@ function main(argv: string[]): void {
   const target = season ?? latest;
 
   if (check) {
+    const line = (label: string, r: { hit: number; decisive: number; rmse: number; games: number }) =>
+      console.log(
+        `${label.padEnd(26)} winner ${(r.hit * 100).toFixed(1).padStart(5)}% of ${String(r.decisive).padStart(4)}   margin RMSE ${r.rmse.toFixed(3)} over ${r.games}`,
+      );
+    const all = [];
     for (const s of [...new Set(games.map((g) => g.season))].sort()) {
-      for (const r of checkRating(games, identity, s)) {
-        if (r.games > 0) console.log(`${s} ${r.name.padEnd(16)} ${r.age}: ${(r.hit * 100).toFixed(0)}% of ${r.games} decisive games`);
-      }
+      const results = checkRating(games, identity, s);
+      all.push(...results);
+      for (const r of results) line(`${s} ${r.role} ${r.age}`, r);
+      for (const role of ['championship', 'showcase', 'indoor'] as const)
+        if (results.some((r) => r.role === role)) line(`${s} ${role}`, poolChecks(results, role));
     }
+    line('all seasons, all events', poolChecks(all));
     return;
   }
 
