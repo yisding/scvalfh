@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T20:04:52.633Z",
+  "fetchedAt": "2026-12-20T20:35:03.239Z",
   "fields": [
     {
       "id": "field-1",
@@ -2224,7 +2224,10 @@
       "layout": null,
       "number": "P19",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Windy City Freeze",
@@ -2239,7 +2242,7 @@
       ],
       "start": "2026-12-20T15:00:00",
       "startUtc": "2026-12-20T20:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2250,7 +2253,10 @@
       "layout": null,
       "number": "P20",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "FDL U19 White",
@@ -2265,7 +2271,7 @@
       ],
       "start": "2026-12-20T15:00:00",
       "startUtc": "2026-12-20T20:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2282,20 +2288,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool C 1st Place",
+          "label": "Texas Pride Blue",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-c"
           },
-          "teamId": null
+          "teamId": "h20261212001637692e7bec1d48dd546"
         },
         {
-          "label": "Pool D 1st Place",
+          "label": "FHL U19 Blue",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-d"
           },
-          "teamId": null
+          "teamId": "h202612120016376920ad00ab3d0e945"
         }
       ],
       "start": "2026-12-20T15:30:00",
@@ -2317,20 +2323,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool C 2nd Place",
+          "label": "SF Hawks U19",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-c"
           },
-          "teamId": null
+          "teamId": "h2026121200163769286b1b1e29f0a44"
         },
         {
-          "label": "Pool D 3rd Place",
+          "label": "FDL U19 White",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-d"
           },
-          "teamId": null
+          "teamId": "h202612120016376929d3486acfb9147"
         }
       ],
       "start": "2026-12-20T16:00:00",
@@ -2352,20 +2358,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool D 2nd Place",
+          "label": "Windy City Freeze",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-d"
           },
-          "teamId": null
+          "teamId": "h202612120016376928a5e994aa23a41"
         },
         {
-          "label": "Pool C 3rd Place",
+          "label": "IFHCK WARRIORS",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-c"
           },
-          "teamId": null
+          "teamId": "h20261212001637692901e0d6648324f"
         }
       ],
       "start": "2026-12-20T16:00:00",
@@ -2373,7 +2379,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 7:59:20 PM",
+  "sourceVersion": "v6_12/20/2026 8:29:58 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2782,12 +2788,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
         "ga": 11,
-        "gd": -10,
-        "gf": 1,
+        "gd": -7,
+        "gf": 4,
         "l": 2,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-fdl-white"
     },
@@ -2797,12 +2803,12 @@
       "name": "FHL U19 Blue",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 0,
+        "ga": 1,
         "gd": 12,
-        "gf": 12,
+        "gf": 13,
         "l": 0,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u19-fhl-blue"
@@ -2893,10 +2899,10 @@
       "name": "Pinnacle Charcoal",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 14,
-        "gd": -13,
+        "ga": 17,
+        "gd": -16,
         "gf": 1,
-        "l": 2,
+        "l": 3,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -3005,12 +3011,12 @@
       "name": "Windy City Freeze",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 2,
+        "ga": 3,
         "gd": 11,
-        "gf": 13,
+        "gf": 14,
         "l": 0,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u19-windy-city-freeze"
