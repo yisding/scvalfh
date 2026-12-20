@@ -19,10 +19,11 @@ import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clu
 import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/winterescape/schedule/page';
 import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/winterescape/teams/[team]/page';
 import { placementSummary } from '../../components/festival/division-view';
-import { fedLabel, festivalModel, finalLabel } from '../../components/festival/festival-model';
+import { buildFestivalModel, fedLabel, festivalModel, finalLabel, gameRow, placementGame, sidesOf, teamGame } from '../../components/festival/festival-model';
 import { FestivalNotice } from '../../components/home/FestivalNotice';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
-import { FESTIVAL_EVENTS, festivalClubs, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival, placementNouns } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubOfTeam, festivalClubs, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival, placementNouns } from '../../lib/festival/festival';
+import type { FestivalFile } from '../../lib/festival/festival-schema';
 import { stripTags } from './html-text';
 
 const FILE = getFestival('winterescape');
@@ -219,6 +220,29 @@ describe('the 7v7 divisions', () => {
     expect(finalLabel(game('u12', 'B21'), 'placement')).toBe('Winners of B1 and B2');
     expect(finalLabel(game('u12', 'B22'), 'placement')).toBe('Losers of B1 and B2');
     expect(finalLabel(game('u10', 'P11'), 'placement')).toBe('1st v U12 5th Place');
+  });
+
+  it('a placement game level at the end shows its score and claims no shoot-out: the packet states no rule', () => {
+    expect(EVENT.placementTie).toBe('unstated');
+    const file = structuredClone(FILE) as FestivalFile;
+    const u12 = division('u12');
+    const b1 = file.games.find((g) => g.divisionKey === u12.key && g.number === 'B1')!;
+    const [first, fourth] = [u12.pools[0].teamIds[0], u12.pools[0].teamIds[3]];
+    b1.sides[0].teamId = first;
+    b1.sides[1].teamId = fourth;
+    b1.status = 'final';
+    b1.score = [2, 2];
+    const tied = buildFestivalModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
+    expect(sidesOf(tied, b1).map((side) => [side.score, side.result])).toEqual([['2', null], ['2', null]]);
+    expect(gameRow(tied, b1).note).toBe('U12 · 1st v 4th · B1');
+    expect(placementGame(tied, b1).note).toBeNull();
+    const mine = teamGame(tied, b1, first);
+    expect(mine.chip).toBe('T');
+    expect(mine.note).toBe('1st v 4th · B1');
+    // The game it feeds is not read ahead of TourneyMachine: its side stays "Winner of B1".
+    const b21 = file.games.find((g) => g.divisionKey === u12.key && g.number === 'B21')!;
+    expect(sidesOf(tied, b21)[0]).toMatchObject({ state: 'placeholder', team: null, name: 'Winner of B1' });
+    for (const text of [gameRow(tied, b1).note, mine.note]) expect(text).not.toMatch(/shoot/i);
   });
 
   it('a team page says which placement game each place in its pool plays', () => {

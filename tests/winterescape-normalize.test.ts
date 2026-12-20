@@ -184,6 +184,16 @@ describe('a placement side once the staff fill it with a team', () => {
     expect(side.source).toBeNull();
   });
 
+  it('with no committed file, takes a first-column side’s own pool place, and refuses a later column’s side', () => {
+    const b1 = fill(DIVISIONS[U12], 'A 1st Place', second);
+    expect(gameOf(normalizeFestivalPages(input({ ...DIVISIONS, [U12]: b1 }), options), 5, 'B1').sides[0].source).toEqual({ poolId: poolA.id, place: 2 });
+    // B21 is fed by B1's winner: once the page names the team, nothing on it says so, and a pool place would be a guess.
+    const b21 = fill(DIVISIONS[U12], 'Bracket Winner B1', first);
+    expect(() => normalizeFestivalPages(input({ ...DIVISIONS, [U12]: b21 }), options)).toThrow(
+      /U12 B21 names .* in a later column of the bracket drawing, and no committed file says which game fed that side/,
+    );
+  });
+
   it('keeps the stand-in game a placement game when its entries are renamed, with the committed sources', () => {
     const u10First = plain.teams.find((t) => t.id === plain.divisions[0].pools[0].teamIds[0])!;
     // TourneyMachine renames the stand-in entry itself (same id, a team's name); the other keeps its words.

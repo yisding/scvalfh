@@ -314,6 +314,12 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
         const was = before?.kind === 'placement' ? before.sides[k] : null;
         if (was?.from && page.games.some((o) => o.number === was.from!.game)) return { source: null, from: was.from };
         if (was?.source && pools.has(was.source.poolId)) return { source: was.source };
+        // No committed word. In the drawing's first column the sides come from pool places, so the team's own place in
+        // TourneyMachine's table stands for it. A box in a later column is fed by earlier games ("Bracket Winner B1"),
+        // which the page no longer says once it names the team: refused, not guessed as a pool place.
+        if ((layout.get(key)?.column ?? 0) > 0) {
+          fail(`${where} names ${s.name} in a later column of the bracket drawing, and no committed file says which game fed that side`);
+        }
         const poolId = poolOfTeam.get(ids[k]!)!;
         return { source: { poolId, place: pools.get(poolId)!.teamIds.indexOf(ids[k]!) + 1 } };
       };

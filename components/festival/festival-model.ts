@@ -439,7 +439,7 @@ function sideAt(m: FestivalModel, game: FestivalGame, i: 0 | 1): SideModel {
   if (!side.source) {
     // A pool game always names its teams (the schema). A placement side with no pool place is fed by another game or
     // is its label alone: only the slot, until TourneyMachine names the team (a feeding game's result is not read
-    // ahead of it: a level one goes to a shoot-out the pages do not post).
+    // ahead of it: a level one is settled in a way the pages do not post).
     return { state: 'placeholder', team: null, slot, name: slot ?? side.label, score, result };
   }
   const pool = m.poolById.get(side.source.poolId)!;
@@ -460,9 +460,19 @@ export function sidesOf(m: FestivalModel, game: FestivalGame): [SideModel, SideM
   return [sideAt(m, game, 0), sideAt(m, game, 1)];
 }
 
-/** A placement game level at the end goes to a shoot-out (regs D.4), which the feed does not report. */
-export function isShootoutTie(game: FestivalGame): boolean {
-  return game.kind === 'placement' && game.status === 'final' && game.score !== null && game.score[0] === game.score[1];
+/**
+ * A placement game level at the end goes to a shoot-out (regs D.4), which the feed does not report: only at an event
+ * whose rules say so (`placementTie`). The Winter Escape's packet says nothing of a level placement game, so its row
+ * shows the level score, no winner, and no word of how it is settled.
+ */
+export function isShootoutTie(m: FestivalModel, game: FestivalGame): boolean {
+  return (
+    m.event.placementTie === 'shoot-out' &&
+    game.kind === 'placement' &&
+    game.status === 'final' &&
+    game.score !== null &&
+    game.score[0] === game.score[1]
+  );
 }
 
 export const SHOOTOUT_WORDS = `Tied ${'—'} shoot-out`;
@@ -543,7 +553,7 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
     // The site rides on the note line: the status slot is 4.25rem (3.25rem on a 320px phone) and does not wrap, so
     // "River City Field 12" there ran into the team names on a phone. "Field 12" alone fits, as the festival's do.
     field?.site ?? null,
-    isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)
@@ -688,7 +698,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
   const note = [
     game.kind === 'placement' ? `${finalLabel(game, m.event.placementWord)} · ${game.number}` : null,
     game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
-    isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)
@@ -776,7 +786,7 @@ export function placementGame(m: FestivalModel, game: FestivalGame): PlacementGa
     field: fieldName(m, game.fieldId),
     sides: sidesOf(m, game),
     label: finalLabel(game, m.event.placementWord),
-    note: isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    note: isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
   };
 }
 

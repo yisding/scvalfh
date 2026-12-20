@@ -7846,6 +7846,11 @@ would separate them (no "3 points for a win", no goal difference order, no head-
 side fed by a shared rank stays open until TourneyMachine names the team; the path says the order is the one the
 event staff post.
 
+The packet says nothing of a placement game level at the end either, so `placementTie: 'unstated'` (the other three
+events' rules send one to a shoot-out, `'shoot-out'`): a level final score shows as it is, with no winner and without
+the other events' "Tied — shoot-out" note, and a side that game feeds stays its slot ("Winner of B1") until
+TourneyMachine names the team (review of PR #392).
+
 Games are "55 minute games (2 x 25 min halves)" (`statedGameMinutes` and `scheduleGameMinutes` 55). One venue, so a
 game row shows its field alone ("Field B3"). Saturday's 2 to 4 PM showcase break is said in "About these results";
 only 7v7 games are listed in it.

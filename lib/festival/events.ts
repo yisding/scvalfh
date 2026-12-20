@@ -119,6 +119,13 @@ export interface FestivalEventInfo {
    * club packet says only "7v7 will be awarded medals", so nothing is called a final).
    */
   placementWord: 'finals' | 'crossovers' | 'placement';
+  /**
+   * What the organizer's rules say of a placement game level at the end: 'shoot-out' (USA Field Hockey's regulations
+   * D.4 for the festival, its indoor regulations D.b.viii for the NITQ, and Shooting Star's packet), so a level final
+   * score reads "Tied — shoot-out" with no winner, the shoot-out not being posted; 'unstated' where the rules say
+   * nothing of it (the Winter Escape's club packet), so the row shows the level score and names no way it is settled.
+   */
+  placementTie: 'shoot-out' | 'unstated';
   /** A game's length in words where the organizer states it otherwise than as whole minutes; overrides statedGameMinutes. */
   statedGameWords: string | null;
   /**
@@ -156,6 +163,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'feed',
     venue: null,
     placementWord: 'finals',
+    placementTie: 'shoot-out',
     statedGameWords: null,
     cronClearHoursUtc: [],
   },
@@ -186,6 +194,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'feed',
     venue: null,
     placementWord: 'finals',
+    placementTie: 'shoot-out',
     statedGameWords: null,
     cronClearHoursUtc: [],
   },
@@ -219,6 +228,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'pages',
     venue: { name: 'Legacy Center', address: '9299 Goble Dr', city: 'Brighton', state: 'MI', zip: '48116' },
     placementWord: 'crossovers',
+    placementTie: 'shoot-out',
     cronClearHoursUtc: [13],
   },
   winterescape: {
@@ -253,6 +263,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     // The club packet's "The Fields".
     venue: { name: 'Boombah Sports Complex', address: '3450 E Lake Mary Blvd', city: 'Sanford', state: 'FL', zip: '32773' },
     placementWord: 'placement',
+    placementTie: 'unstated',
     cronClearHoursUtc: [],
   },
 };

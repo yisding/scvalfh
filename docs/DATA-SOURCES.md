@@ -5473,6 +5473,10 @@ time (Dec 14) is what §1.16b expected. The NFHCA page links neither.
     named "Field A1".
   - A placement side reads "A 1st Place" (no "Pool"), or "Bracket Winner B1" / "Bracket Loser B1" (U12's B21 and
     B22, fed by two other placement games).
+    Once TourneyMachine names the team those words are gone, and the committed file's `from` (or `source`) is kept.
+    With no committed file, a side in the bracket drawing's first column takes its team's own pool place (as the
+    NITQ's crossovers do, §1.16d); a side in a later column (B21, B22) is refused, since a pool place there would be
+    a guess the later refreshes would keep (review of PR #392).
   - U10's pool table lists two entries that are no teams, "U10 1st Place*" and "U12 5th Place*", each with one game,
     P11 (Sun 8 AM, C3), against the other. They are left out of the pool and the teams, and P11 is kept as a
     placement game: its first side is U10's Pool A 1st (the division has one pool); its second is the words "U12 5th
