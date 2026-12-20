@@ -420,7 +420,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       s.write('data/volleyball/snapshot.json', { games: [1] });
       s.write('data/volleyball/claims.json', { claims: [] });
       s.write('data/volleyball/jv.json', { counts: { games: 6, finals: 3 } });
-      const r = s.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'false' });
+      const r = s.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'false' });
       expect(r.code, r.log).toBe(0);
       expect(r.output).toEqual({ snapshot: 'true', stats: 'false', jv: 'true', freshman: 'false', rosters: 'false', changed: 'true' });
       const [subject, ...files] = committed(s);
@@ -435,7 +435,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       s.write('data/soccer/snapshot.json', { games: [], fetchedAt: 'later' });
       s.write('data/soccer/claims.json', { claims: [] });
       s.write('data/soccer/freshman.json', { counts: { games: 4, finals: 2 } });
-      const r = s.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      const r = s.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'true' });
       expect(r.code, r.log).toBe(0);
       expect(r.output).toEqual({ snapshot: 'false', stats: 'false', jv: 'false', freshman: 'true', rosters: 'false', changed: 'true' });
       const [subject, ...files] = committed(s);
@@ -446,7 +446,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       rmSync(s.dir, { recursive: true, force: true });
     });
 
-    it('commits the rosters with the registry rebuilt from them, and neither when the registry step did not succeed', () => {
+    it('commits the rosters with the registry rebuilt from them, and neither when the registry step never settled', () => {
       const changed = () => {
         const s = scratch('basketball', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } } });
         s.write('data/basketball/rosters.json', { v: 2 });
@@ -454,7 +454,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
         return s;
       };
       const ok = changed();
-      const r = ok.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      const r = ok.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'true' });
       expect(r.output.rosters, r.log).toBe('true');
       expect(committed(ok).slice(1).sort()).toEqual(['data/basketball/rosters.json', 'data/players.json']);
       rmSync(ok.dir, { recursive: true, force: true });
@@ -466,22 +466,58 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
         return s;
       };
       const fOk = freshman();
-      const fr = fOk.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      const fr = fOk.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'true' });
       expect(fr.output.rosters, fr.log).toBe('true');
       expect(committed(fOk).slice(1).sort()).toEqual(['data/basketball/freshman-rosters.json', 'data/players.json']);
       rmSync(fOk.dir, { recursive: true, force: true });
       const fFailed = freshman();
-      const ff = fFailed.run('Commit the data that changed', { REGISTRY: 'failure', FRESHMAN_LEVEL: 'true' });
-      expect(ff.output, ff.log).toMatchObject({ rosters: 'false', changed: 'false' });
+      const ff = fFailed.run('Commit the data that changed', { REGISTRY_SETTLED: '', FRESHMAN_LEVEL: 'true' });
+      expect(ff.output, ff.log).toMatchObject({ rosters: 'false', changed: 'false', unsettled_rosters: 'true' });
+      expect(ff.output.unsettled_stats).toBeUndefined();
       expect(fFailed.git('status', '--porcelain')).toBe('');
       rmSync(fFailed.dir, { recursive: true, force: true });
       const failed = changed();
-      const f = failed.run('Commit the data that changed', { REGISTRY: 'failure', FRESHMAN_LEVEL: 'true' });
+      const f = failed.run('Commit the data that changed', { REGISTRY_SETTLED: '', FRESHMAN_LEVEL: 'true' });
       expect(f.code, f.log).toBe(0);
-      expect(f.output).toMatchObject({ rosters: 'false', changed: 'false' });
+      expect(f.output).toMatchObject({ rosters: 'false', changed: 'false', unsettled_rosters: 'true' });
       expect(committed(failed)[0]).toBe('init');
       expect(failed.git('status', '--porcelain')).toBe('');
       rmSync(failed.dir, { recursive: true, force: true });
+    });
+
+    it('commits the registry with stats that changed alone: a stat line can name a player no roster lists', () => {
+      // Until 2026-12-20 the registry rode only with the rosters, so stats that added a player were committed ahead of it.
+      const changed = () => {
+        const s = scratch('basketball', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } } });
+        s.write('data/basketball/player-stats.json', { counts: { players: 6 } });
+        s.write('data/players.json', { v: 2 });
+        return s;
+      };
+      const ok = changed();
+      const r = ok.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'true' });
+      expect(r.code, r.log).toBe(0);
+      expect(r.output).toMatchObject({ stats: 'true', rosters: 'false', changed: 'true' });
+      expect(committed(ok).slice(1).sort()).toEqual(['data/basketball/player-stats.json', 'data/players.json']);
+      rmSync(ok.dir, { recursive: true, force: true });
+      // A registry step its timeout killed: the stats go back with the registry they may have half rebuilt.
+      const killed = changed();
+      const k = killed.run('Commit the data that changed', { REGISTRY_SETTLED: '', FRESHMAN_LEVEL: 'true' });
+      expect(k.code, k.log).toBe(0);
+      expect(k.output).toMatchObject({ stats: 'false', rosters: 'false', changed: 'false', unsettled_stats: 'true' });
+      expect(k.output.unsettled_rosters).toBeUndefined();
+      expect(committed(killed)[0]).toBe('init');
+      expect(killed.git('status', '--porcelain')).toBe('');
+      rmSync(killed.dir, { recursive: true, force: true });
+    });
+
+    it('leaves a registry the stats did not change out of the commit, and takes nothing back from a settled step', () => {
+      const s = scratch('basketball', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } } });
+      s.write('data/basketball/player-stats.json', { counts: { players: 5 }, fetchedAt: 'later' });
+      const r = s.run('Commit the data that changed', { REGISTRY_SETTLED: 'true', FRESHMAN_LEVEL: 'true' });
+      expect(r.code, r.log).toBe(0);
+      expect(committed(s).slice(1)).toEqual(['data/basketball/player-stats.json']);
+      expect(r.output.unsettled_stats).toBeUndefined();
+      rmSync(s.dir, { recursive: true, force: true });
     });
   });
 });
@@ -681,7 +717,7 @@ describe('the VAL middle school soccer refresh', () => {
   });
 });
 
-describe.each(WITH_REGISTRY)('the $sport refresh rebuilds the player registry its rosters feed', ({ sport, yml }) => {
+describe.each(WITH_REGISTRY)('the $sport refresh rebuilds the player registry its rosters and player stats feed', ({ sport, yml }) => {
   const at = (name: string) => stepNames(yml).indexOf(name);
 
   it('after the roster fetch and before the gate, by scripts/refresh-player-registry.sh', () => {
@@ -692,17 +728,31 @@ describe.each(WITH_REGISTRY)('the $sport refresh rebuilds the player registry it
     expect(stepBody(yml, 'Report roster drift')).toContain('pnpm -s roster-drift --github');
   });
 
-  it('commits neither rosters nor registry when the registry step did not succeed', () => {
-    // Its timeout included, which kills the script before it restores.
+  it('commits neither rosters, stats nor registry when the registry step never settled', () => {
+    // Its timeout, which kills the script before it restores. A step that held a group back itself did settle: what
+    // it left agrees, and is committed.
     const commit = stepBody(yml, 'Commit the data that changed');
-    expect(commit).toContain('REGISTRY: ${{ steps.registry.outcome }}');
-    const guard = commit.indexOf('"$REGISTRY" != "success"');
+    expect(commit).toContain('REGISTRY_SETTLED: ${{ steps.registry.outputs.settled }}');
+    const guard = commit.indexOf('"$REGISTRY_SETTLED" != "true"');
     expect(guard).toBeGreaterThan(0);
     const restore = commit.slice(guard).match(/git checkout -- ([^\n]+)/);
     expect(restore?.[1]).toContain(`data/${sport}/rosters.json`);
     expect(restore?.[1]).toContain(`data/${sport}/jv-rosters.json`);
+    expect(restore?.[1]).toContain(`data/${sport}/player-stats.json`);
     expect(restore?.[1]).toContain('$registry');
     expect(guard).toBeLessThan(commit.indexOf('git add'));
+  });
+
+  it('tells the held-back issues which group waited, whichever step held it', () => {
+    const held = stepBody(yml, 'Held-back issues');
+    for (const group of ['rosters', 'stats']) {
+      const line = held.split('\n').find((l) => l.includes(`HELD_${group.toUpperCase()}:`));
+      for (const from of [`steps.registry.outputs.${group}_held`, `steps.commit.outputs.unsettled_${group}`, `steps.test.outputs.restored_${group}`, `steps.push.outputs.${group}_held`]) {
+        expect(line, from).toContain(`${from} == 'true'`);
+      }
+    }
+    // Stats the Push step took back out were not committed.
+    expect(held).toMatch(/COMMITTED_STATS: .*steps\.push\.outputs\.stats_held != 'true'/);
   });
 
   it('rebuilds and retests it after a rebase onto changed curation, before it pushes', () => {
