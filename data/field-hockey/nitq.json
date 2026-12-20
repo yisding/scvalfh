@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T00:01:22.805Z",
+  "fetchedAt": "2026-12-20T00:34:47.537Z",
   "fields": [
     {
       "id": "field-1",
@@ -1334,7 +1334,10 @@
       },
       "number": "B7",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
           "label": "Windy City Frost",
@@ -1355,7 +1358,7 @@
       ],
       "start": "2026-12-19T19:00:00",
       "startUtc": "2026-12-20T00:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -2289,7 +2292,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 11:59:15 PM",
+  "sourceVersion": "v6_12/20/2026 12:30:01 AM",
   "teams": [
     {
       "divisionKey": 1,
