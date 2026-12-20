@@ -80,7 +80,9 @@ export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDa
  * is up (AwardsNotice.tsx, above these), else the festival's, else Shooting Star's; and once the reader's clock takes
  * the festival's down (`data-fest-over`), app/globals.css gives Shooting Star's that spacing too, unless the awards
  * notice is above it. The National Indoor Tournament Qualifier's (DESIGN §49), `data-nitq-notice` under
- * `<html data-nitq-over>`, comes after both; its crossovers are no finals, so it too says "Results and pool tables".
+ * `<html data-nitq-over>`, comes after both; its crossovers are no finals, so it too says "Results and pool tables". The NFHCA Winter Escape
+ * Showcase's (DESIGN §54), `data-wes-notice` under `<html data-wes-over>`, comes last and says the same: its 7v7
+ * placement games are not called finals by the event.
  */
 export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;

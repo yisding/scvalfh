@@ -106,6 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
   const nitqStamp = new Date(getFestival('nitq').fetchedAt);
   const nitqClubsStamp = new Date(Math.max(nitqStamp.getTime(), Date.parse(getFestivalClubsFile('nitq').checkedOn)));
+  const wesStamp = new Date(getFestival('winterescape').fetchedAt);
+  const wesClubsStamp = new Date(Math.max(wesStamp.getTime(), Date.parse(getFestivalClubsFile('winterescape').checkedOn)));
 
   // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
   const leagues = leagueEntries();
@@ -333,6 +335,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
+  // The NFHCA Winter Escape Showcase (DESIGN §54): the same family under /winterescape.
+  const wesRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
+    ? [
+        { url: url('/winterescape'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
+        { url: url('/winterescape/schedule'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        { url: url('/winterescape/clubs'), lastModified: wesClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        ...festivalDivisionSlugs('winterescape').map((division) => ({
+          url: url(`/winterescape/${division}`),
+          lastModified: wesStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.5,
+        })),
+        ...festivalClubSlugs('winterescape').map((club) => ({
+          url: url(`/winterescape/clubs/${club}`),
+          lastModified: wesClubsStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+        ...festivalTeamSlugs('winterescape').map((team) => ({
+          url: url(`/winterescape/teams/${team}`),
+          lastModified: wesStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+      ]
+    : [];
+
   // The January 2027 events before their schedules are out (DESIGN §38): one page each, stamped with the day its
   // facts were last read.
   const upcomingRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
@@ -410,6 +439,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...festivalRoutes,
     ...shootingStarRoutes,
     ...nitqRoutes,
+    ...wesRoutes,
     ...upcomingRoutes,
     ...pastRoutes,
     ...leagueRoutes,

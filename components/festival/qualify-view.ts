@@ -61,7 +61,7 @@ function computeStates(m: FestivalModel): ReadonlyMap<string, QualifyModel> {
         else if (mine === 4 && theirs === 4) out.set(id, { state: 'out', how: `4th in ${pool(i)}` });
         else if ((mine === 2 && theirs === 3) || (mine === 3 && theirs === 2)) {
           const result = sides[i].result;
-          if (game.status !== 'final' || isShootoutTie(game) || !result) continue;
+          if (game.status !== 'final' || isShootoutTie(m, game) || !result) continue;
           // 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White': the places in the game's own order, as its row prints them.
           const words = `${ordinal(places[0]!)} v ${ordinal(places[1]!)} crossover, ${game.score![i]}${EN_DASH}${game.score![1 - i]} v ${sides[1 - i].name}`;
           out.set(id, result === 'won' ? { state: 'qualified', how: `Won ${words}` } : { state: 'out', how: `Lost ${words}` });

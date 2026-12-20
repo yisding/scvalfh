@@ -3,7 +3,8 @@
  * Print the cron lines .github/workflows/update-data-festival.yml must carry for the committed
  * data/field-hockey/festival.json (lib/festival/festival-crons.ts), as YAML ready to paste under `schedule:`; with
  * `--event shootingstar`, the lines update-data-shootingstar.yml must carry for shootingstar.json (DESIGN §37);
- * with `--event nitq`, update-data-nitq.yml's for nitq.json (DESIGN §49).
+ * with `--event nitq`, update-data-nitq.yml's for nitq.json (DESIGN §49); with `--event winterescape`,
+ * update-data-winterescape.yml's for winterescape.json (DESIGN §54).
  *
  *   pnpm festival-crons
  *   pnpm festival-crons --event shootingstar

@@ -118,6 +118,14 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
               How ties are broken
             </Link>
           </p>
+        ) : m.event.tiebreak === 'points' ? (
+          <p className="sx-note">
+            In TourneyMachine’s order. The event’s club packet gives no points or tiebreak order, so teams level on
+            points share a rank (“=1”) here.{' '}
+            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+              About these tables
+            </Link>
+          </p>
         ) : (
           <p className="sx-note">
             In TourneyMachine’s order: points (3 for a win, 1 for a tie), then the head-to-head result, goal difference

@@ -4717,6 +4717,10 @@ is quoted in the registry's `sources`.
 
 When an event's schedule is posted it is read as §1.16a was, and gets its own section.
 
+**Winter Escape's schedule, 2026-12-20.** Posted on TourneyMachine on 2026-12-17 and linked from Performance Sport
+Events' page: §1.16i, and `/winterescape` is now an event of `lib/festival/events.ts`. Sunshine's is not posted: its
+event page linked no TourneyMachine tournament on 2026-12-20.
+
 ### 1.16c LAST SEASON'S CLUB RESULTS — finished editions (`data/field-hockey/past-results/`, `data/field-hockey/past-results-missing.json`)
 
 Read 2026-12-13 for DESIGN §44. One file per edition; each file's `sources` quote every fact beyond the results
@@ -5452,6 +5456,84 @@ TourneyMachine's page as its source: the rating reads games, not placements.
   capture's one request a second, one edition at a time, got through. The 2024 Festival has a "Gk/Shooter Showcase"
   division with no games, and the 2025 U-19 NIT a U-17 Boys' pool with no team and a "Pool KK" with none in U-19's
   tiers: the showcase, the adult and boys' divisions are not captured, and an empty pool is dropped.
+
+### 1.16i NFHCA WINTER ESCAPE SHOWCASE — TourneyMachine's HTML pages (`data/field-hockey/winterescape.json`, `data/field-hockey/winterescape-clubs.json`)
+
+The NFHCA Winter Escape Showcase 2027 at the Boombah Sports Complex, Sanford, Fla. (Fri Jan 15 to Sun Jan 17; `/winterescape`,
+DESIGN §54), run by the NFHCA with Performance Sport Events. Its pre-event page's sources are §1.16b. Found
+2026-12-20: Performance Sport Events' event page
+(https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/) now has a "Tourney Machine
+Schedule" button to tournament `h202612141629277157413823fd9174a`, "NFHCA Winter Escape 2027", and a "CLUB PACKET"
+button to https://performancesportevents.com/wp-content/uploads/2026/12/WES-Club-Packet-2027.pdf. The id's creation
+time (Dec 14) is what §1.16b expected. The NFHCA page links neither.
+
+- **The feed is closed**, as the NITQ's was (§1.16d): `TournamentResults.aspx?IDTournament=…&nofile=true` answers a
+  302 to an error page. `TournamentResultsLastUpdated.aspx` answers (`"v6_12\/17\/2026 9:09:49 PM"`), so the version
+  check of §1.16 is unchanged, and the event reads the HTML pages (`source: 'pages'`).
+- **Divisions on the tournament page**, in its (alphabetical) order, which is each division's key: GK/Shooter
+  Showcase (1), OPEN Division (2, `h20261214174311972668b8d26b70e45`), READY2PLAY (3), U10 7v7 Division (4,
+  `h202612141640526636d0406ccac1847`), U12 7v7 Division (5, `h2026121416405266363c9478ce29344`), U14 7v7 Division (6,
+  `h20261214164052664b355c9aea5d641`) and UCS (7). The three showcases are sessions for individual players, not team
+  games: `lib/festival/events.ts` `skipDivisions` leaves them out, and their pages are not fetched.
+- **What these pages have that the NITQ's did not** (DESIGN §54.1):
+  - "OPEN Division" names no age: slug `open`, short "Open", ordered after the aged divisions.
+  - Fields are "Boombah Sports Complex - A1" to "- C4" (A1–A4, B1–B5 for Open; C1–C4 for 7v7): ids `field-a1` …,
+    named "Field A1".
+  - A placement side reads "A 1st Place" (no "Pool"), or "Bracket Winner B1" / "Bracket Loser B1" (U12's B21 and
+    B22, fed by two other placement games).
+    Once TourneyMachine names the team those words are gone, and the committed file's `from` (or `source`) is kept.
+    With no committed file, a side in the bracket drawing's first column takes its team's own pool place (as the
+    NITQ's crossovers do, §1.16d); a side in a later column (B21, B22) is refused, since a pool place there would be
+    a guess the later refreshes would keep (review of PR #392).
+  - U10's pool table lists two entries that are no teams, "U10 1st Place*" and "U12 5th Place*", each with one game,
+    P11 (Sun 8 AM, C3), against the other. They are left out of the pool and the teams, and P11 is kept as a
+    placement game: its first side is U10's Pool A 1st (the division has one pool); its second is the words "U12 5th
+    Place" alone, since U12 has two pools and the page says no more.
+    When TourneyMachine renames an entry (same id) or puts a pool's team in an entry's place (its id replaced), the
+    committed file says P11 is that game: it stays a placement game with its committed sources, the team stays in
+    its pool, and an entry left in the pool table with no game is no team (review of PR #392; neither edit has been
+    seen upstream yet).
+- **Structure on 2026-12-20.** 136 teams, 340 games, none played. Open: 106 teams in 12 pools (A to M, no I) of 8
+  or 10, 265 games; every team plays five games, all against teams of its own pool, so a pool is not a round robin;
+  no placement games. U10: one pool of 5 (10 games), then B1 (2nd v 3rd), B2 (4th v 5th) and P11. U12: Pool A of 4,
+  Pool B of 5 (16 games); B1 (A1 v A4) and B2 (A2 v A3) Saturday 2 PM, B3 (B1 v B2) and B4 (B3 v B4) Sunday, then
+  B21 (winners of B1 and B2) and B22 (their losers) Sunday 10 AM. U14: pools of 6, 5 and 5 (35 games); B1–B5 pair
+  Pools B and C by place on Sunday; Pool A has no placement games. Games start on the hour: Fri 10 AM–9 PM, Sat
+  8 AM–9 PM (only 7v7 games at 2 and 3 PM), Sun 8 AM–1 PM ET.
+- **The club packet** (read 2026-12-20; `rulesUrl`): "Team Game Guarantee: 5 games • 55 minute games (2 x 25 min
+  halves) • 5 minute half time • 5 minutes between games"; "REMINDER: NFHCA Winter Escape does NOT recognize pool
+  winners for the 11 vs 11 age divisions. 7v7 will be awarded medals"; "The Fields: Boombah Sports Complex 3450 E Lake
+  Mary Blvd. Sanford, FL 32773"; the showcases on Saturday, 2pm-4pm (Uncommitted: Fields A1–A4; READY2PLAY clinic: B2
+  and B3; Shot Stopper & Shooter: B1 and B5); "All results and schedule updates will be posted in Tourney Machine".
+  It states **no points system and no tiebreak order**, and not which 7v7 games decide the medals, so the pages
+  claim none (`tiebreak: 'points'`: TourneyMachine's order, teams level on points sharing a rank). Its staff names,
+  phone numbers and email addresses are not read into the site.
+
+**Clubs (`data/field-hockey/winterescape-clubs.json`), 2026-12-20.** 75 curated clubs cover 113 of the 136 teams;
+the other 23 teams' clubs are made from their names, with no region claimed. 68 are clubs of Shooting Star's, the
+festival's or the NITQ's clubs files whose match prefixes fit these team names (the organizer is Shooting Star's, and
+the names are the same strings), copied with their quoted sources; a description that spoke of another event is
+dropped. New:
+
+- **Myto** (site club `myto`): https://mytofieldhockey.com/, "A non-profit field hockey club serving San Diego
+  County".
+- **RUSH Devils**: USA Field Hockey's 2026 National Club Championship qualified teams
+  (https://www.usafieldhockey.com/events/2026/June/22/ncc/qualified-teams), "Rush Devils Encinitas, Calif. 11". A
+  joint squad of RUSH and the Ventura County Red Devils (DESIGN §51.3), so it is a California club with no site club
+  of its own.
+- **Next Level (PA)**: the same page, "Next Level (PA) Lancaster, Pa. 5", beside "Next Level (MD) Kensington, Md. 7":
+  not Shooting Star's Next Level, which is Maryland's, so that entry is not carried over.
+- **Pine Tree Premier**: the same page, "Pine Tree Premier Dover-Foxcroft, Maine 3".
+- **DIME, Louisville Magic, PlayPro Global**: name only, to keep one club's teams together ("DIME" and "DIME FHC";
+  "Louisville Magic 12", "14" and "16"; "PlayPro Global Black" and "White"). "Alleigance BLUE" is matched to
+  Allegiance, which also enters "Allegiance Orange".
+
+California: HTC CA (two teams; HTC's page in §1.16b says it takes two West Coast and two East Coast teams, and "HTC
+East Coast" and "HTC East Coast 2" fall to the Connecticut club), Myto, RUSH Devils and NorCal Wolves (a NorCal Impact
+team, site club `norcal-impact`, the one Northern California entry), all in the Open division.
+
+**Budget.** `.github/workflows/update-data-winterescape.yml`, a run every 10 minutes through each day of play: the
+30-byte version check each time, the five pages (about 1.7 MB, 1.1 MB of it the Open division's) only when it moved.
 
 ## 2. Verified constants for 2026-27
 

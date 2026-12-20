@@ -79,6 +79,8 @@ const updateFestival = read('update-data-festival.yml');
 const updateShootingStar = read('update-data-shootingstar.yml');
 /** The National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq.json), Dec 19-20 2026 (DESIGN §49). */
 const updateNitq = read('update-data-nitq.yml');
+/** The NFHCA Winter Escape Showcase (data/field-hockey/winterescape.json), Jan 15-17 2027 (DESIGN §54). */
+const updateWinterEscape = read('update-data-winterescape.yml');
 
 /**
  * The festival's game slots as TourneyMachine first published them (festivalSlots of data/field-hockey/festival.json on
@@ -89,6 +91,8 @@ const FROZEN_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'te
 const FROZEN_STAR_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'shootingstar', 'slots-2026.json'), 'utf8'));
 /** The NITQ's slots as first published (2026-12-18), frozen the same way. */
 const FROZEN_NITQ_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'nitq', 'slots-2026.json'), 'utf8'));
+/** Winter Escape's slots as first published (2026-12-20), frozen the same way. */
+const FROZEN_WES_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'winterescape', 'slots-2027.json'), 'utf8'));
 
 /** The `run: |` block of a step, dedented: the shell GitHub runs. */
 function runBlock(step: string): string {
@@ -880,6 +884,23 @@ const REFRESH_SUITES: RefreshSuite[] = [
     inside: ['2026-12-19', '2026-12-20'],
     outside: ['2026-12-18', '2026-12-21', '2027-12-19'],
   },
+  {
+    label: 'the Winter Escape refresh',
+    event: 'winterescape',
+    yml: updateWinterEscape,
+    frozen: FROZEN_WES_SLOTS,
+    slots: 32,
+    gateStep: 'Tournament window',
+    fetchStep: 'Fetch the tournament',
+    fetchArgs: 'args=(--event winterescape)',
+    file: 'data/field-hockey/winterescape.json',
+    commit: 'git commit -m "data: refresh winterescape ${DAY} · ${SUMMARY}"',
+    cronsCmd: 'pnpm -s festival-crons --event winterescape |',
+    warnName: "Winter Escape's",
+    testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts', 'tests/winterescape-file.test.ts'],
+    inside: ['2027-01-15', '2027-01-17'],
+    outside: ['2027-01-14', '2027-01-18', '2028-01-15'],
+  },
 ];
 
 describe.each(REFRESH_SUITES)('$label', (suite) => {
@@ -1173,7 +1194,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
     const hours = new Set(crons.flatMap((c) => [...(field(c.split(' ')[1], 0, 23) ?? [])]));
     expect([...hours]).toEqual([10]);
-    for (const other of ['ci.yml', 'update-data.yml', 'update-data-basketball.yml', 'update-data-festival.yml', 'update-data-shootingstar.yml', 'update-data-nitq.yml', 'update-data-soccer.yml', 'update-data-val-soccer.yml', 'update-data-volleyball.yml']) {
+    for (const other of ['ci.yml', 'update-data.yml', 'update-data-basketball.yml', 'update-data-festival.yml', 'update-data-shootingstar.yml', 'update-data-nitq.yml', 'update-data-winterescape.yml', 'update-data-soccer.yml', 'update-data-val-soccer.yml', 'update-data-volleyball.yml']) {
       for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) {
         const theirs = field(m[1].split(' ')[1], 0, 23) ?? new Set<number>();
         expect([...theirs].filter((h) => hours.has(h)), `${other}: ${m[1]}`).toEqual([]);

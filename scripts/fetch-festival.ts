@@ -11,6 +11,8 @@
  *   pnpm fetch-festival --event nitq          the National Indoor Tournament Qualifier, Brighton (DESIGN §49), read
  *                                             from TourneyMachine's HTML pages: its JSON feed is closed
  *                                             (lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d)
+ *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), from the HTML
+ *                                             pages too (DATA-SOURCES §1.16i)
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -58,7 +60,7 @@ import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '.
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from './lib/team-file';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--event festival|shootingstar|nitq] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar|nitq|winterescape] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
   event: FestivalEventInfo;
@@ -162,6 +164,8 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     if (capture) saveCapture(capture, 'tournament.html', tournamentHtml);
     const divisionHtml: Record<string, string> = {};
     for (const d of parseTmTournamentPage(tournamentHtml).divisions) {
+      // A division the event leaves out whole (a showcase session) is not asked for.
+      if (args.event.skipDivisions.some((re) => re.test(d.name))) continue;
       divisionHtml[d.id] = (await http.text(tmDivisionPageUrl(id, d.id), 'text/html')).body;
       if (capture) saveCapture(capture, `division-${d.id}.html`, divisionHtml[d.id]);
     }
@@ -175,6 +179,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
         infoUrl: args.event.infoUrl,
         venue,
         defaultFormat: args.event.defaultFormat,
+        skipDivisions: args.event.skipDivisions,
         previous,
       },
     );

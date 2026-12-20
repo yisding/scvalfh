@@ -187,7 +187,7 @@ describe('pnpm festival-crons', () => {
       const lines = log.mock.calls.map((c) => String(c[0]));
       expect(lines.length).toBeGreaterThan(0);
       for (const line of lines) expect(line).toMatch(/^ {4}- cron: '[\d,-]+ [\d,-]+ \d{1,2} \d{1,2} \*'$/);
-      expect(error).toHaveBeenCalledWith('Usage: pnpm festival-crons [--event festival|shootingstar|nitq]');
+      expect(error).toHaveBeenCalledWith('Usage: pnpm festival-crons [--event festival|shootingstar|nitq|winterescape]');
       // Shooting Star Thanksgiving's lines (DESIGN §37), from its own file.
       log.mockClear();
       expect(main(['--event', 'shootingstar'])).toBe(0);

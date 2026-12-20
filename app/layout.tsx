@@ -126,6 +126,8 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
       { event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },
       // The National Indoor Tournament Qualifier's (data-nitq-follow, data-nitq-over; DESIGN §49).
       { event: 'nitq', closesMs: festivalNoticeCloses(getFestival('nitq').tournament) },
+      // The NFHCA Winter Escape Showcase's (data-wes-follow, data-wes-over; DESIGN §54).
+      { event: 'winterescape', closesMs: festivalNoticeCloses(getFestival('winterescape').tournament) },
     ])
   : '';
 

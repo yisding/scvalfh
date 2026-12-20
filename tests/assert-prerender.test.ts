@@ -67,6 +67,9 @@ beforeAll(async () => {
     ['nitq', expected.nitqDivisions, false],
     ['nitq/clubs', expected.nitqClubs, false],
     ['nitq/teams', expected.nitqTeams, false],
+    ['winterescape', expected.wesDivisions, false],
+    ['winterescape/clubs', expected.wesClubs, false],
+    ['winterescape/teams', expected.wesTeams, false],
     ['club-results', expected.pastEditions, false],
     ['club-results', expected.pastDivisions, false],
   ];
