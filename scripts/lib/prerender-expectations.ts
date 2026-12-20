@@ -19,7 +19,7 @@
 import path from 'node:path';
 
 import { getClub, getClubSlugs } from '../../lib/players/clubs';
-import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
+import { festivalClubSlugs, festivalDivisionSlugs, festivalInfo, festivalTeamSlugs, nitqSites, type FestivalKey } from '../../lib/festival/festival';
 import { gameSlug } from '../../lib/game-slug';
 import { gameAliasTable } from '../../lib/game-urls';
 import { getJvGameSlugs } from '../../lib/jv/jv';
@@ -58,8 +58,6 @@ const ALL_FIXED_PAGES = [
   'shootingstar/schedule',
   'shootingstar/clubs',
   'nitq',
-  'nitq/schedule',
-  'nitq/clubs',
   'winterescape',
   'sunshine',
   'club-results',
@@ -77,9 +75,8 @@ const FESTIVAL_PAGES: readonly string[] = [
   'shootingstar',
   'shootingstar/schedule',
   'shootingstar/clubs',
+  // The NITQ season hub (DESIGN §49.8); each site's pages are the nested families below.
   'nitq',
-  'nitq/schedule',
-  'nitq/clubs',
   // The January 2027 events before their schedules are out (DESIGN §38): one page each.
   'winterescape',
   'sunshine',
@@ -132,8 +129,18 @@ export const SKIPPED_ROUTES: readonly string[] = [
         '/shootingstar/teams/:team',
         '/shootingstar/:division',
       ]),
-  // The National Indoor Tournament Qualifier at Brighton (DESIGN §49), the same family under /nitq.
-  ...(HAS_FESTIVAL ? [] : ['/nitq', '/nitq/schedule', '/nitq/clubs', '/nitq/clubs/:club', '/nitq/teams/:team', '/nitq/:division']),
+  // The National Indoor Tournament Qualifier season (DESIGN §49.8): its hub, and each site's family under /nitq/<site>.
+  ...(HAS_FESTIVAL
+    ? []
+    : [
+        '/nitq',
+        '/nitq/:site',
+        '/nitq/:site/schedule',
+        '/nitq/:site/clubs',
+        '/nitq/:site/clubs/:club',
+        '/nitq/:site/teams/:team',
+        '/nitq/:site/:division',
+      ]),
   // The January 2027 events' pre-event pages (DESIGN §38).
   ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
   // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
@@ -179,8 +186,12 @@ export interface ExpectedFamilies {
   starDivisions: readonly string[];
   starClubs: readonly string[];
   starTeams: readonly string[];
-  /** The /nitq families (DESIGN §49): the Brighton qualifier's divisions, clubs and teams; none elsewhere. */
-  nitqDivisions: readonly string[];
+  /**
+   * The NITQ sites' families (DESIGN §49.8), as paths without `.html`: each posted site's hub (`nitq/<site>`), its
+   * schedule, clubs and division pages (`nitq/<site>/<page>`), its clubs and its teams; none elsewhere.
+   */
+  nitqSites: readonly string[];
+  nitqSitePages: readonly string[];
   nitqClubs: readonly string[];
   nitqTeams: readonly string[];
   /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
@@ -270,12 +281,25 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
     starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
     starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
-    nitqDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('nitq') : [],
-    nitqClubs: HAS_FESTIVAL ? festivalClubSlugs('nitq') : [],
-    nitqTeams: HAS_FESTIVAL ? festivalTeamSlugs('nitq') : [],
+    ...nitqFamilies(HAS_FESTIVAL ? nitqSites() : []),
     pastEditions: pastEditions.map((e) => e.id),
     pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
+  };
+}
+
+/** Each posted NITQ site's pages (DESIGN §49.8), as paths without `.html`. */
+export function nitqFamilies(sites: ReturnType<typeof nitqSites>): Pick<ExpectedFamilies, 'nitqSites' | 'nitqSitePages' | 'nitqClubs' | 'nitqTeams'> {
+  const base = (key: FestivalKey) => festivalInfo(key).base.slice(1);
+  return {
+    nitqSites: sites.map((s) => base(s.key)),
+    nitqSitePages: sites.flatMap((s) => [
+      `${base(s.key)}/schedule`,
+      `${base(s.key)}/clubs`,
+      ...festivalDivisionSlugs(s.key).map((d) => `${base(s.key)}/${d}`),
+    ]),
+    nitqClubs: sites.flatMap((s) => festivalClubSlugs(s.key).map((c) => `${base(s.key)}/clubs/${c}`)),
+    nitqTeams: sites.flatMap((s) => festivalTeamSlugs(s.key).map((t) => `${base(s.key)}/teams/${t}`)),
   };
 }
 
@@ -511,10 +535,12 @@ export function makeFamilyChecker(
     family('shootingstar', expected.starDivisions, { og: false });
     family('shootingstar/clubs', expected.starClubs, { og: false });
     family('shootingstar/teams', expected.starTeams, { og: false });
-    // The National Indoor Tournament Qualifier (DESIGN §49): the same three families under nitq/.
-    family('nitq', expected.nitqDivisions, { og: false });
-    family('nitq/clubs', expected.nitqClubs, { og: false });
-    family('nitq/teams', expected.nitqTeams, { og: false });
+    // The National Indoor Tournament Qualifier season (DESIGN §49.8): each posted site's pages under nitq/<site>/,
+    // on the root OG card. `clubs` and `teams` are no site's division slug (FESTIVAL_RESERVED_SLUGS).
+    nested('nitq sites', /^nitq\/[^/]+$/, expected.nitqSites);
+    nested('nitq site pages', /^nitq\/[^/]+\/[^/]+$/, expected.nitqSitePages);
+    nested('nitq clubs', /^nitq\/[^/]+\/clubs\/[^/]+$/, expected.nitqClubs);
+    nested('nitq teams', /^nitq\/[^/]+\/teams\/[^/]+$/, expected.nitqTeams);
     // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
     family('club-results', expected.pastEditions, { og: false });
     nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));

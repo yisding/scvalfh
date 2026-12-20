@@ -8,9 +8,6 @@
  *
  *   pnpm fetch-festival                       check, and read the feed when it changed
  *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
- *   pnpm fetch-festival --event nitq          the National Indoor Tournament Qualifier, Brighton (DESIGN §49), read
- *                                             from TourneyMachine's HTML pages: its JSON feed is closed
- *                                             (lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d)
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -53,12 +50,10 @@ import {
   tournamentResultsUrl,
 } from '../lib/sources/tourneymachine';
 import { runCliIfMain } from './cli';
-import { normalizeFestivalPages } from '../lib/sources/tourneymachine-pages';
-import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '../lib/sources/tourneymachine-html';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from './lib/team-file';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--event festival|shootingstar|nitq] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
   event: FestivalEventInfo;
@@ -88,7 +83,12 @@ function parseArgs(argv: readonly string[]): Args {
       if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
       return v;
     };
-    if (flag === '--event') args.event = festivalEvent(value());
+    if (flag === '--event') {
+      const id = value();
+      // The NITQ is a season of tournaments, read from their HTML pages by scripts/fetch-nitq.ts (DESIGN §49.8).
+      if (id === 'nitq') throw new Error(`the NITQ's sites are read by pnpm fetch-nitq, not fetch-festival\n${USAGE}`);
+      args.event = festivalEvent(id);
+    }
     else if (flag === '--out') args.out = path.resolve(value());
     else if (flag === '--force') args.force = true;
     else if (flag === '--dry-run') args.dryRun = true;
@@ -154,32 +154,6 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     return 0;
   }
   console.log(`fetch-festival: upstream version ${version}${previous ? ` (committed: ${previous.sourceVersion})` : ''}`);
-
-  if (args.event.source === 'pages') {
-    // The pages are server-rendered on each request (no cached copy older than the version to guard against), so the
-    // file takes the version just read. The tournament page names the divisions; each division page holds the rest.
-    const tournamentHtml = (await http.text(tmTournamentPageUrl(id), 'text/html')).body;
-    if (capture) saveCapture(capture, 'tournament.html', tournamentHtml);
-    const divisionHtml: Record<string, string> = {};
-    for (const d of parseTmTournamentPage(tournamentHtml).divisions) {
-      divisionHtml[d.id] = (await http.text(tmDivisionPageUrl(id, d.id), 'text/html')).body;
-      if (capture) saveCapture(capture, `division-${d.id}.html`, divisionHtml[d.id]);
-    }
-    const venue = args.event.venue;
-    if (!venue) throw new Error(`fetch-festival: ${args.event.id} is read from pages and needs its venue in lib/festival/events.ts`);
-    const file = normalizeFestivalPages(
-      { tournamentId: id, tournamentHtml, divisionHtml },
-      {
-        fetchedAt: args.fetchedAt ?? new Date().toISOString(),
-        sourceVersion: version,
-        infoUrl: args.event.infoUrl,
-        venue,
-        defaultFormat: args.event.defaultFormat,
-        previous,
-      },
-    );
-    return finish(args, previous, file);
-  }
 
   const url = tournamentResultsUrl(id);
   const feed = await http.text(url, 'application/json');

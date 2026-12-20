@@ -36,9 +36,10 @@
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
- * | `/nitq`, `/nitq/schedule`, `/nitq/clubs` HTML gzip (field hockey, DESIGN §49) | ≤ NITQ_HUB ×, NITQ_SCHEDULE ×, NITQ_CLUBS × baseline `schedule` |
- * | largest `/nitq/<division>`, `/nitq/clubs/<club>`, `/nitq/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
- * | first-load JS of the same five `/nitq` routes | ≤ baseline `standings` + 24 KB |
+ * | `/nitq` HTML gzip (field hockey, the NITQ season hub, DESIGN §49.8) | ≤ NITQ_SEASON_HUB × baseline `schedule` |
+ * | largest `/nitq/<site>`, `/nitq/<site>/schedule`, `/nitq/<site>/clubs` HTML gzip (DESIGN §49) | ≤ NITQ_HUB ×, NITQ_SCHEDULE ×, NITQ_CLUBS × baseline `schedule` |
+ * | largest `/nitq/<site>/<division>`, `/nitq/<site>/clubs/<club>`, `/nitq/<site>/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
+ * | first-load JS of the six `/nitq` routes | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
@@ -181,6 +182,8 @@ const VINEXT_RUNTIME = 33 * KB;
  * (largest division 31.2 KB, club 28.9, team 18.9).
  */
 const NITQ_HUB = 0.4;
+/** The season hub, /nitq (DESIGN §49.8): measured below. */
+const NITQ_SEASON_HUB = 0.4;
 const NITQ_SCHEDULE = 0.3;
 const NITQ_CLUBS = 0.2;
 const NITQ_DIVISION = 0.3;
@@ -344,10 +347,28 @@ if (!workerOnly) {
     check('/shootingstar HTML gzip', gz(file('shootingstar.html')), 0.9 * sched, '0.9 × schedule');
     check('/shootingstar/schedule HTML gzip', gz(file('shootingstar/schedule.html')), 1.2 * sched, '1.2 × schedule');
     check('/shootingstar/clubs HTML gzip', gz(file('shootingstar/clubs.html')), 0.5 * sched, '0.5 × schedule');
-    // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): 71 games, 41 teams (NITQ_* above).
-    check('/nitq HTML gzip', gz(file('nitq.html')), NITQ_HUB * sched, `${NITQ_HUB} × schedule`);
-    check('/nitq/schedule HTML gzip', gz(file('nitq/schedule.html')), NITQ_SCHEDULE * sched, `${NITQ_SCHEDULE} × schedule`);
-    check('/nitq/clubs HTML gzip', gz(file('nitq/clubs.html')), NITQ_CLUBS * sched, `${NITQ_CLUBS} × schedule`);
+    // The National Indoor Tournament Qualifier season (DESIGN §49.8; NITQ_* above): the season hub, then the largest
+    // of each kind of site page across every posted site.
+    check('/nitq HTML gzip', gz(file('nitq.html')), NITQ_SEASON_HUB * sched, `${NITQ_SEASON_HUB} × schedule`);
+    const nitqDir = path.join(APP, 'nitq');
+    const nitqSites = existsSync(nitqDir) ? readdirSync(nitqDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+    const htmlIn = (dir: string) => (existsSync(path.join(APP, dir)) ? readdirSync(path.join(APP, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
+    for (const [label, pages, times] of [
+      ['/nitq/<site>', nitqSites.map((s) => `nitq/${s}.html`), NITQ_HUB],
+      ['/nitq/<site>/schedule', nitqSites.map((s) => `nitq/${s}/schedule.html`), NITQ_SCHEDULE],
+      ['/nitq/<site>/clubs', nitqSites.map((s) => `nitq/${s}/clubs.html`), NITQ_CLUBS],
+      ['/nitq/<site>/<division>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}`).filter((f) => !/\/(schedule|clubs)\.html$/.test(f))), NITQ_DIVISION],
+      ['/nitq/<site>/clubs/<club>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}/clubs`)), NITQ_CLUB],
+      ['/nitq/<site>/teams/<team>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}/teams`)), NITQ_TEAM],
+    ] as const) {
+      const found = pages.filter((f) => existsSync(path.join(APP, f)));
+      if (found.length === 0) {
+        failures.push(`${nitqDir} has no prerendered ${label} pages — run ${BUILD_COMMAND} first`);
+        continue;
+      }
+      const largest = found.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`${label} HTML gzip, largest of ${found.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+    }
     // The largest page of each family, by name. festival/schedule.html and festival/clubs.html share the
     // division pages' folder and are not division pages.
     for (const [family, what, times] of [
@@ -357,13 +378,10 @@ if (!workerOnly) {
       ['shootingstar', 'division', 0.7],
       ['shootingstar/clubs', 'club', 0.5],
       ['shootingstar/teams', 'team', 0.3],
-      ['nitq', 'division', NITQ_DIVISION],
-      ['nitq/clubs', 'club', NITQ_CLUB],
-      ['nitq/teams', 'team', NITQ_TEAM],
     ] as const) {
       const dir = path.join(APP, family);
       const pages = existsSync(dir)
-        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar' || family === 'nitq') && (f === 'schedule.html' || f === 'clubs.html')))
+        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar') && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
         failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
@@ -517,10 +535,11 @@ if (!workerOnly) {
             '/shootingstar/clubs/[club]',
             '/shootingstar/teams/[team]',
             '/nitq',
-            '/nitq/schedule',
-            '/nitq/[division]',
-            '/nitq/clubs/[club]',
-            '/nitq/teams/[team]',
+            '/nitq/[site]',
+            '/nitq/[site]/schedule',
+            '/nitq/[site]/[division]',
+            '/nitq/[site]/clubs/[club]',
+            '/nitq/[site]/teams/[team]',
           ].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )

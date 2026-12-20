@@ -41,7 +41,7 @@ export interface PagesOptions {
   fetchedAt: string;
   sourceVersion: string;
   infoUrl: string;
-  venue: { name: string; address: string; city: string; state: string; zip: string };
+  venue: { name: string; address?: string; city: string; state: string; zip?: string };
   defaultFormat: FestivalDivision['format'] | null;
   /** The committed file, whose placement sources outlive TourneyMachine's slot labels. */
   previous: FestivalFile | null;

@@ -204,7 +204,7 @@ facts=$(node_modules/.bin/tsx -e '
   import fs from "node:fs";
   import { getSnapshot } from "./lib/data";
   import { gameIdToParam as param } from "./lib/game-id";
-  import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from "./lib/festival/festival";
+  import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, nitqSites } from "./lib/festival/festival";
   import { HOME_PAGE_PATH } from "./lib/home";
   import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from "./lib/sports/current";
   // The snapshot as the site loads it: lib/data.ts adds a game for each official fixture and each
@@ -215,7 +215,9 @@ facts=$(node_modules/.bin/tsx -e '
     s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
     ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0]),
     ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0]),
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("nitq").length, festivalClubSlugs("nitq").length, festivalTeamSlugs("nitq").length] : [0, 0, 0]),
+    ...(HAS_FESTIVAL ? [nitqSites().length,
+      nitqSites().reduce((n, x) => n + 3 + festivalDivisionSlugs(x.key).length + festivalClubSlugs(x.key).length + festivalTeamSlugs(x.key).length, 0),
+      nitqSites()[0]?.site.slug ?? "none"] : [0, 0, "none"]),
     HOME_PAGE_PATH, HAS_CLUB_HUB ? 1 : 0].join(" "));
   console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
   console.log(s.season.leagues.map((l) => l.id).join(" "));
@@ -227,7 +229,7 @@ facts=$(node_modules/.bin/tsx -e '
   for (const g of s.games) old.delete(g.slug!);
   for (const [segment, slug] of old) console.log(segment + " " + slug);')
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams \
-  n_star_divisions n_star_clubs n_star_teams n_nitq_divisions n_nitq_clubs n_nitq_teams home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
+  n_star_divisions n_star_clubs n_star_teams n_nitq_sites n_nitq_pages nitq_site home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
 league_ids=$(sed -n 3p <<< "$facts")
 aliases=$(sed -n '4,$p' <<< "$facts")
 sport=${SCVAL_SPORT:-field-hockey}
@@ -275,9 +277,9 @@ if [ "$n_star_divisions" != 0 ]; then
 elif grep -qE '^/shootingstar(/|$)' <<< "$paths"; then
   fail /sitemap.xml "lists a /shootingstar page in a build without it"
 fi
-# The National Indoor Tournament Qualifier's (DESIGN §49), the same way.
-if [ "$n_nitq_divisions" != 0 ]; then
-  for path in /nitq /nitq/schedule /nitq/clubs; do
+# The National Indoor Tournament Qualifier season's (DESIGN §49.8): the season hub and a posted site's three.
+if [ "$n_nitq_sites" != 0 ]; then
+  for path in /nitq "/nitq/$nitq_site" "/nitq/$nitq_site/schedule" "/nitq/$nitq_site/clubs"; do
     grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
   done
 elif grep -qE '^/nitq(/|$)' <<< "$paths"; then
@@ -321,11 +323,10 @@ for family in "shootingstar:$n_star_divisions" "shootingstar/clubs:$n_star_clubs
   [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/shootingstar.json)"
   families+=" $n /${family%:*}/"
 done
-for family in "nitq:$n_nitq_divisions" "nitq/clubs:$n_nitq_clubs" "nitq/teams:$n_nitq_teams"; do
-  n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/nitq/(schedule|clubs)' || true)
-  [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/nitq.json)"
-  families+=" $n /${family%:*}/"
-done
+# Every posted NITQ site's pages, all under /nitq/<site>.
+n=$(grep -cE '^/nitq/.+' <<< "$paths" || true)
+[ "$n" = "$n_nitq_pages" ] || fail /sitemap.xml "lists $n /nitq/<site> pages, expected $n_nitq_pages (from data/field-hockey/nitq.json)"
+families+=" $n /nitq/<site>/"
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
 # `day` is no event's key (lib/ncva/events.ts), so the days' pages are counted apart and left out of the age groups'.
 for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
@@ -522,7 +523,7 @@ for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /hi
   /standings/nope /schedule/nope /playoffs/nope /playoffs/scval /playoffs/eal /playoffs/sunset /playoffs/city \
   /playoffs/independents /playoffs/ccs /playoffs/socal /game/sblive-0 /clubs/nope \
   /festival/nope /festival/clubs/nope /festival/teams/nope /shootingstar/nope /shootingstar/clubs/nope /shootingstar/teams/nope \
-  /nitq/nope /nitq/clubs/nope /nitq/teams/nope \
+  /nitq/nope "/nitq/$nitq_site/nope" "/nitq/$nitq_site/clubs/nope" "/nitq/$nitq_site/teams/nope" \
   /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere \
   $(sed -n 's/^nope //p' <<< "$league"); do
   expect "$path" 404 text/html "$nostore"

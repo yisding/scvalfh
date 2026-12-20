@@ -1,4 +1,4 @@
-import { FESTIVAL_EVENTS, festivalSlots, festivalTeamSlugs, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalInfo, festivalSlots, festivalTeamSlugs, getFestival, hasFestival, type FestivalKey } from '../../../lib/festival/festival';
 import { shortRefreshWindows } from '../../../lib/festival/festival-crons';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import FestivalFollowSync from '../FestivalFollowSync';
@@ -25,36 +25,66 @@ const FOOTER_CSS =
   '@media not all and (min-width:48rem){.sx-tabbar,.sx-foot{display:none}' +
   'html{scroll-padding-bottom:0}body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}}';
 
-const SLUGS: Record<FestivalEventId, string[]> = {
+type OwnEvent = 'festival' | 'shootingstar';
+
+const SLUGS: Record<OwnEvent, string[]> = {
   festival: festivalTeamSlugs('festival'),
   shootingstar: festivalTeamSlugs('shootingstar'),
-  nitq: festivalTeamSlugs('nitq'),
 };
-const CSS: Record<FestivalEventId, string> = {
+const CSS: Record<OwnEvent, string> = {
   festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
   shootingstar: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
-  nitq: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.nitq, { event: 'nitq' })}${FOOTER_CSS}` : '',
 };
 
 /**
- * The event's short-refresh windows as FestivalLiveWindow takes them ('start-end,start-end', ms), or null when no
+ * A tournament's short-refresh windows as FestivalLiveWindow takes them ('start-end,start-end', ms), or null when no
  * game in the file is in progress: then no page has a live word to show, and none carries the clock.
  */
-export function liveWindowsOf(event: FestivalEventId): string | null {
-  const file = getFestival(event);
+export function liveWindowsOf(key: FestivalKey): string | null {
+  const file = getFestival(key);
   if (!file.games.some((g) => g.status === 'live')) return null;
-  return shortRefreshWindows(festivalSlots(file, FESTIVAL_EVENTS[event].scheduleGameMinutes))
+  return shortRefreshWindows(festivalSlots(file, festivalInfo(key).scheduleGameMinutes))
     .map((w) => `${w.start}-${w.end}`)
     .join(',');
 }
 
-export function EventLayout({ event, children }: { event: FestivalEventId; children: React.ReactNode }) {
+export function EventLayout({ event, children }: { event: OwnEvent; children: React.ReactNode }) {
   if (!HAS_FESTIVAL) return children;
   const liveWindows = liveWindowsOf(event);
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS[event] }} />
       <FestivalFollowSync knownSlugs={SLUGS[event]} event={event} />
+      {liveWindows !== null ? <FestivalLiveWindow windows={liveWindows} /> : null}
+      {children}
+    </>
+  );
+}
+
+/**
+ * Every /nitq page (DESIGN §49.8): the phone chrome rule. The season's sites share one follow list, but no page
+ * carries every site's slugs: a site's layout (NitqSiteLayout) marks its own teams, and the season hub marks the
+ * teams it lists. So the stale-follow cleanup, which needs every slug the season has, is left out: a followed team
+ * that withdraws simply marks nothing.
+ */
+export function NitqLayout({ children }: { children: React.ReactNode }) {
+  if (!HAS_FESTIVAL) return children;
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: FOOTER_CSS }} />
+      {children}
+    </>
+  );
+}
+
+/** One NITQ site's pages (/nitq/<site>/…): its followed-team marks, and the live clock while a game is in progress. */
+export function NitqSiteLayout({ site, children }: { site: string; children: React.ReactNode }) {
+  const key: FestivalKey = `nitq/${site}`;
+  if (!HAS_FESTIVAL || !hasFestival(key)) return children;
+  const liveWindows = liveWindowsOf(key);
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: buildFestivalFollowCss(festivalTeamSlugs(key), { event: 'nitq' }) }} />
       {liveWindows !== null ? <FestivalLiveWindow windows={liveWindows} /> : null}
       {children}
     </>

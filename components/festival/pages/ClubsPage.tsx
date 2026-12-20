@@ -8,7 +8,7 @@ import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalInfo, getFestival, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -26,9 +26,9 @@ import { festivalModel } from '../festival-model';
  *
  * Heading outline: h1 → h2 per group. Field hockey's alone; takes the root OG card.
  */
-export function clubsMetadata(event: FestivalEventId): Metadata {
+export function clubsMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const PAGE_TITLE = `${info.title} clubs`;
   const view = buildClubIndexView(festivalModel(event));
   const first = view.groups.some((g) => g.id !== 'all') ? ', California clubs first,' : ',';
@@ -41,7 +41,7 @@ export function clubsMetadata(event: FestivalEventId): Metadata {
   };
 }
 
-export function ClubsPage({ event }: { event: FestivalEventId }) {
+export function ClubsPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const view = buildClubIndexView(festivalModel(event));
   return (

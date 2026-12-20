@@ -1,3 +1,6 @@
+import { getNitqOfficial } from '../../lib/festival/festival';
+import { nitqNameWords } from '../../lib/festival/festival-names';
+import type { NitqOfficialList } from '../../lib/festival/nitq-schema';
 import { EN_DASH, ordinal } from '../../lib/format';
 import { isShootoutTie, sidePlays, sidesOf, teamCard, teamRef, type FestivalModel, type TeamCardModel, type TeamRef } from './festival-model';
 
@@ -19,6 +22,11 @@ import { isShootoutTie, sidePlays, sidesOf, teamCard, teamRef, type FestivalMode
  * - a side of a 4th v 4th crossover has not qualified;
  * - every other team is still to be decided until the division's 12 places are taken, and then has not qualified.
  *
+ * USA Field Hockey's own list, once it posts one for a site's age group (data/field-hockey/nitq-qualified.json, tied
+ * to the site by its "Results" link's tournament and to the teams by nitqNameWords), is the word: its teams have
+ * qualified and the division's others have not, whatever the reading above says (tests/nitq-qualify.test.ts holds
+ * the two to agreeing on every committed list, so a site played to another format shows up there).
+ *
  * Only for an event with `qualifying` (the NITQ): every other event's teams are all undecided, and no page asks.
  */
 
@@ -26,6 +34,8 @@ export type QualifyState = 'qualified' | 'out' | 'open';
 
 export interface QualifyModel {
   state: QualifyState;
+  /** Whether USA Field Hockey's own list says so (true), or only the results do so far (false). */
+  official: boolean;
   /**
    * How it was settled: '1st in Pool A', 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White', 'Lost 2nd v 3rd crossover,
    * 2–3 v IFHCK Phoenix', '4th in Pool E'; null while open.
@@ -33,18 +43,55 @@ export interface QualifyModel {
   how: string | null;
 }
 
-const OPEN: QualifyModel = { state: 'open', how: null };
+const OPEN: QualifyModel = { state: 'open', official: false, how: null };
 
 const memo = new WeakMap<FestivalModel, ReadonlyMap<string, QualifyModel>>();
 
 /** Every settled team of the event, by id (once per model: every team card asks). */
-export function qualifyStates(m: FestivalModel): ReadonlyMap<string, QualifyModel> {
+export function qualifyStates(m: FestivalModel, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): ReadonlyMap<string, QualifyModel> {
   let states = memo.get(m);
-  if (!states) memo.set(m, (states = computeStates(m)));
+  if (!states) memo.set(m, (states = withOfficial(m, resultStates(m), lists)));
   return states;
 }
 
-function computeStates(m: FestivalModel): ReadonlyMap<string, QualifyModel> {
+/**
+ * The division's teams USA Field Hockey's list names, by id, when it has a list for the division and every name on it
+ * is one team of the division; null otherwise (no list yet, or one the names cannot be tied to).
+ */
+export function officialIds(m: FestivalModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
+  const d = m.divisionByKey.get(divisionKey);
+  if (!d) return null;
+  const list = lists.find((l) => l.tournamentId === m.file.tournament.id && l.age === d.short.slice(0, 3));
+  if (!list) return null;
+  const teams = m.file.teams.filter((t) => t.divisionKey === divisionKey);
+  const ids = new Set<string>();
+  for (const name of list.teams) {
+    const hits = teams.filter((t) => nitqNameWords(t.name) === nitqNameWords(name));
+    if (hits.length !== 1) return null;
+    ids.add(hits[0]!.id);
+  }
+  return ids.size === list.teams.length ? ids : null;
+}
+
+function withOfficial(m: FestivalModel, derived: Map<string, QualifyModel>, lists: readonly NitqOfficialList[]): ReadonlyMap<string, QualifyModel> {
+  if (!m.event.qualifying) return derived;
+  for (const d of m.file.divisions) {
+    const listed = officialIds(m, d.key, lists);
+    if (!listed) continue;
+    for (const pool of d.pools) {
+      pool.teamIds.forEach((id, i) => {
+        const mine = derived.get(id);
+        const state = listed.has(id) ? 'qualified' : 'out';
+        const how = mine?.state === state ? mine.how : state === 'qualified' ? 'On USA Field Hockey’s list' : `${ordinal(i + 1)} in ${pool.name}`;
+        derived.set(id, { state, official: true, how });
+      });
+    }
+  }
+  return derived;
+}
+
+/** The results' own reading of who has qualified (the rule above), before any list of USA Field Hockey's. */
+export function resultStates(m: FestivalModel): Map<string, QualifyModel> {
   const out = new Map<string, QualifyModel>();
   if (!m.event.qualifying) return out;
   for (const games of m.placementOfDivision.values()) {
@@ -57,14 +104,14 @@ function computeStates(m: FestivalModel): ReadonlyMap<string, QualifyModel> {
         const id = playing(i);
         if (!id) continue;
         const [mine, theirs] = [places[i], places[1 - i]];
-        if (mine === 1 && theirs === 1) out.set(id, { state: 'qualified', how: `1st in ${pool(i)}` });
-        else if (mine === 4 && theirs === 4) out.set(id, { state: 'out', how: `4th in ${pool(i)}` });
+        if (mine === 1 && theirs === 1) out.set(id, { state: 'qualified', official: false, how: `1st in ${pool(i)}` });
+        else if (mine === 4 && theirs === 4) out.set(id, { state: 'out', official: false, how: `4th in ${pool(i)}` });
         else if ((mine === 2 && theirs === 3) || (mine === 3 && theirs === 2)) {
           const result = sides[i].result;
           if (game.status !== 'final' || isShootoutTie(game) || !result) continue;
           // 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White': the places in the game's own order, as its row prints them.
           const words = `${ordinal(places[0]!)} v ${ordinal(places[1]!)} crossover, ${game.score![i]}${EN_DASH}${game.score![1 - i]} v ${sides[1 - i].name}`;
-          out.set(id, result === 'won' ? { state: 'qualified', how: `Won ${words}` } : { state: 'out', how: `Lost ${words}` });
+          out.set(id, result === 'won' ? { state: 'qualified', official: false, how: `Won ${words}` } : { state: 'out', official: false, how: `Lost ${words}` });
         }
       }
     }
@@ -76,7 +123,7 @@ function computeStates(m: FestivalModel): ReadonlyMap<string, QualifyModel> {
     if (ids.filter((id) => out.get(id)?.state === 'qualified').length < m.event.qualifying.perDivision) continue;
     for (const pool of d.pools) {
       pool.teamIds.forEach((id, i) => {
-        if (!out.has(id)) out.set(id, { state: 'out', how: `${ordinal(i + 1)} in ${pool.name}` });
+        if (!out.has(id)) out.set(id, { state: 'out', official: false, how: `${ordinal(i + 1)} in ${pool.name}` });
       });
     }
   }
@@ -111,6 +158,8 @@ export interface QualifiedDivisionModel {
   places: number;
   /** '12 of 12 places decided', '8 of 12 places decided'. */
   meta: string;
+  /** Whether the teams are USA Field Hockey's own list. */
+  official: boolean;
 }
 
 /** Each division's qualified teams so far, for an event with `qualifying`; empty otherwise. */
@@ -120,9 +169,11 @@ export function qualifiedByDivision(m: FestivalModel): QualifiedDivisionModel[] 
   const states = qualifyStates(m);
   return m.file.divisions.map((d) => {
     const teams: QualifiedTeamModel[] = [];
+    let official = false;
     for (const pool of d.pools) {
       for (const id of pool.teamIds) {
         const q = states.get(id);
+        if (q?.official) official = true;
         if (q?.state === 'qualified') teams.push({ team: teamRef(m, id), how: q.how! });
       }
     }
@@ -136,6 +187,7 @@ export function qualifiedByDivision(m: FestivalModel): QualifiedDivisionModel[] 
       teams,
       places: rule.perDivision,
       meta: `${Math.min(teams.length, rule.perDivision)} of ${rule.perDivision} places decided`,
+      official,
     };
   });
 }

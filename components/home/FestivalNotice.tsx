@@ -2,6 +2,7 @@ import { AWARDS_NOTICE_SHOWN } from './AwardsNotice';
 import { BUILD_INSTANT } from '../layout/build-instant';
 import { SectionHeader } from '../ui/SectionHeader';
 import { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, getFestival, type FestivalEventId, type FestivalTournament } from '../../lib/festival/festival';
+import { NITQ_SEASON, nitqSeasonSpan } from '../../lib/festival/nitq-season';
 import { FOLLOW_CONFIG } from '../festival/follow-script';
 import { monthDay } from '../../lib/format';
 import { HAS_FESTIVAL } from '../../lib/sports/current';
@@ -82,24 +83,33 @@ export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDa
  * notice is above it. The National Indoor Tournament Qualifier's (DESIGN §49), `data-nitq-notice` under
  * `<html data-nitq-over>`, comes after both; its crossovers are no finals, so it too says "Results and pool tables".
  */
+/**
+ * The span an event's notice keys off: its file's dates, or for the NITQ the season's (DESIGN §49.8: the notice stays
+ * up from a week before the first site to three days after the last).
+ */
+export function noticeSpan(event: FestivalEventId): Pick<FestivalTournament, 'startDate' | 'endDate' | 'utcOffset'> {
+  return event === 'nitq' ? nitqSeasonSpan() : getFestival(event).tournament;
+}
+
 export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
-  const { tournament, games } = getFestival(event);
-  if (!festivalNoticeShown(now, tournament)) return null;
+  const span = noticeSpan(event);
+  if (!festivalNoticeShown(now, span)) return null;
   const info = FESTIVAL_EVENTS[event];
   const hook = { [FOLLOW_CONFIG[event].noticeAttr]: '' };
   // "Brackets" only where the placement games are finals: the NITQ's crossovers decide no title (DESIGN §49).
-  const finals = info.placementWord === 'finals' && games.some((g) => g.kind === 'placement');
+  const finals = event !== 'nitq' && info.placementWord === 'finals' && getFestival(event).games.some((g) => g.kind === 'placement');
   // First when no event before it in the registry's order shows its notice now.
   const earlier = FESTIVAL_EVENT_IDS.slice(0, FESTIVAL_EVENT_IDS.indexOf(event));
-  const first = !AWARDS_NOTICE_SHOWN && earlier.every((e) => !festivalNoticeShown(now, getFestival(e).tournament));
+  const first = !AWARDS_NOTICE_SHOWN && earlier.every((e) => !festivalNoticeShown(now, noticeSpan(e)));
+  const meta =
+    event === 'nitq'
+      ? `${NITQ_SEASON.sites.length} sites · ${festivalDates(span.startDate, span.endDate)}`
+      : festivalNoticeMeta(getFestival(event).tournament);
+  const label = event === 'nitq' ? 'Results and qualified teams' : finals ? 'Results and brackets' : 'Results and pool tables';
   return (
     <section className="sx-section" data-first={first ? '' : undefined} {...hook}>
-      <SectionHeader
-        kicker={info.title}
-        meta={festivalNoticeMeta(tournament)}
-        action={{ href: info.base, label: finals ? 'Results and brackets' : 'Results and pool tables' }}
-      />
+      <SectionHeader kicker={info.title} meta={meta} action={{ href: info.base, label }} />
     </section>
   );
 }

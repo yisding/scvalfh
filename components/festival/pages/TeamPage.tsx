@@ -14,7 +14,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalTeamSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalEventOf, festivalInfo, festivalTeamSlugs, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -33,16 +33,16 @@ import { festivalModel } from '../festival-model';
  * description and website, as on the club's page (club-view.ts clubProfile).
  */
 
-export function teamStaticParams(event: FestivalEventId): { team: string }[] {
+export function teamStaticParams(event: FestivalKey): { team: string }[] {
   return HAS_FESTIVAL ? festivalTeamSlugs(event).map((team) => ({ team })) : [];
 }
 
-export function teamMetadata(event: FestivalEventId, team: string): Metadata {
+export function teamMetadata(event: FestivalKey, team: string): Metadata {
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildTeamView(team, m) : null;
   // No notFound() here: the page itself 404s.
   if (!view) return { title: 'Team not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const { card } = view;
   const title = `${card.team.name} (${card.team.divisionShort}) at the ${info.short}`;
   const standing = card.record ? `${card.record}${card.place ? `, ${card.place.words} in ${card.team.poolName}` : ''}` : `${card.team.poolName}, no result yet`;
@@ -56,7 +56,7 @@ export function teamMetadata(event: FestivalEventId, team: string): Metadata {
   };
 }
 
-export function TeamPage({ event, team }: { event: FestivalEventId; team: string }) {
+export function TeamPage({ event, team }: { event: FestivalKey; team: string }) {
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildTeamView(team, m) : null;
   if (!view) notFound();
@@ -94,7 +94,7 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
       {/* The club's one-sentence description, as on its club page (owner ask, 2026-11-26: every team page). */}
       {view.club.description ? <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">{view.club.description}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={event} />
+        <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={festivalEventOf(event)} />
         {view.club.website ? (
           <ExternalLink href={view.club.website} className="sx-action">
             Club website
@@ -111,7 +111,7 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
           {card.next
             ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
             : card.placementAhead
-              ? event === 'nitq'
+              ? festivalEventOf(event) === 'nitq'
                 ? 'A crossover, set by its place in the pool (below)'
                 : `A ${event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool (below)`
               : card.last

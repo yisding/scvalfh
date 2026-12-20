@@ -1,12 +1,14 @@
 /**
- * The National Indoor Tournament Qualifier through the HTML pages normalizer and the fetch script (DESIGN §49,
- * DATA-SOURCES §1.16d), on the pages as read on 2026-12-18 (tests/fixtures/nitq: the tournament page and both
- * division pages, as received but for their <script> elements, and TournamentResultsLastUpdated.aspx with them,
- * tests/fixtures/nitq/README.md): the divisions, pools, fields and
- * crossovers the pages hold, the bracket drawing's boxes, where a filled crossover side's source comes from, and
- * `pnpm fetch-festival --event nitq` end to end through its fetchImpl seam, written to a temporary file.
+ * The National Indoor Tournament Qualifiers through the HTML pages normalizer and the season's fetch script (DESIGN
+ * §49, §49.8, DATA-SOURCES §1.16d, §1.16i), on Brighton's pages as read on 2026-12-18 (tests/fixtures/nitq: the
+ * tournament page and both division pages, as received but for their <script> elements, and
+ * TournamentResultsLastUpdated.aspx with them) and USA Field Hockey's qualified-teams page as read on 2026-12-20
+ * (tests/fixtures/nitq/README.md): the divisions, pools, fields and crossovers the pages hold, the bracket drawing's
+ * boxes, where a filled crossover side's source comes from, how a site's tournament is found in TourneyMachine's
+ * search, USA Field Hockey's lists, and `pnpm fetch-nitq` end to end through its fetchImpl seam, written to temporary
+ * files.
  */
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -14,13 +16,19 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { FESTIVAL_EVENTS } from '../lib/festival/events';
 import { FestivalFileSchema, type FestivalFile } from '../lib/festival/festival-schema';
+import { NITQ_SEASON, nitqSite, nitqVenueFromTitle } from '../lib/festival/nitq-season';
+import { NitqOfficialFileSchema, NitqSeasonFileSchema } from '../lib/festival/nitq-schema';
 import { lastUpdatedUrl } from '../lib/sources/tourneymachine';
 import { parseTmBracketBoxes, tmDivisionPageUrl, tmTournamentPageUrl } from '../lib/sources/tourneymachine-html';
 import { normalizeFestivalPages, tmPageDates } from '../lib/sources/tourneymachine-pages';
-import { main } from '../scripts/fetch-festival';
+import { parseNitQualified } from '../lib/sources/usafh-nit-qualified';
+import { main as fetchFestival } from '../scripts/fetch-festival';
+import { findSiteTournament, main, TM_SEARCH_URL, type TmSearchHit } from '../scripts/fetch-nitq';
 import { REPO } from './helpers';
 
-const EVENT = FESTIVAL_EVENTS.nitq;
+/** Brighton, the site the fixtures are. */
+const BRIGHTON = nitqSite('brighton')!;
+const EVENT = { tournamentId: 'h20261210104552317114ec94fb4a946', infoUrl: NITQ_SEASON.infoUrl, venue: BRIGHTON.venue!, defaultFormat: FESTIVAL_EVENTS.nitq.defaultFormat };
 const DIR = path.join(REPO, 'tests', 'fixtures', 'nitq');
 const U16 = 'h20261210104552322bd80185d1d3046';
 const U19 = 'h202612101045523229c7f5a32d33c4b';
@@ -33,7 +41,7 @@ const options = {
   fetchedAt: '2026-12-18T05:00:00.000Z',
   sourceVersion: VERSION,
   infoUrl: EVENT.infoUrl,
-  venue: EVENT.venue!,
+  venue: EVENT.venue,
   defaultFormat: EVENT.defaultFormat,
   previous: null as FestivalFile | null,
 };
@@ -144,34 +152,153 @@ describe('normalizeFestivalPages refuses what it cannot read', () => {
   });
 });
 
-describe('pnpm fetch-festival --event nitq', () => {
-  it('reads the version, the tournament page and each division page, and writes the event’s file', async () => {
+describe('nitqVenueFromTitle', () => {
+  it('takes the venue from the tournament’s title', () => {
+    expect(nitqVenueFromTitle('2026 Ithaca College NITQ')).toBe('Ithaca College');
+    expect(nitqVenueFromTitle('2026 Legacy Center Sports Complex NITQ')).toBe('Legacy Center Sports Complex');
+    expect(nitqVenueFromTitle('Ithaca College')).toBeNull();
+  });
+});
+
+const hit = (over: Partial<TmSearchHit> = {}): TmSearchHit => ({
+  customer: 'USA Field Hockey',
+  title: '2026 Legacy Center Sports Complex NITQ',
+  orderByDate: '20261219',
+  cityStates: ['Brighton, MI'],
+  link: `https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=${EVENT.tournamentId}`,
+  ...over,
+});
+
+describe('findSiteTournament', () => {
+  it('finds the site’s tournament: USA Field Hockey’s, on the site’s first day, in its town', () => {
+    expect(findSiteTournament(BRIGHTON, [hit({ customer: 'Someone Else' }), hit()])).toEqual({ id: EVENT.tournamentId, title: '2026 Legacy Center Sports Complex NITQ' });
+  });
+
+  it('finds none on another day, in another town, with no link, or when two hits fit', () => {
+    expect(findSiteTournament(BRIGHTON, [hit({ orderByDate: '20261220' })])).toBeNull();
+    expect(findSiteTournament(BRIGHTON, [hit({ cityStates: ['Ithaca, NY'] })])).toBeNull();
+    expect(findSiteTournament(BRIGHTON, [hit({ link: 'https://tourneymachine.com/' })])).toBeNull();
+    expect(findSiteTournament(BRIGHTON, [hit(), hit({ link: `${hit().link}x` })])).toBeNull();
+  });
+});
+
+describe('parseNitQualified on USA Field Hockey’s page', () => {
+  const page = read('usafh-qualified.html');
+
+  it('reads each site’s list under its age group: the heading less its link, the tournament, the names as printed', () => {
+    const lists = parseNitQualified(page);
+    expect(lists.map((l) => [l.age, l.heading, l.tournamentId, l.teams.length])).toEqual([
+      ['U16', 'Ursinus College | December 12', 'h2026120222322767611717e9ef87146', 12],
+      ['U19', 'Ursinus College | December 13', 'h2026120222322767611717e9ef87146', 12],
+    ]);
+    expect(lists[0]!.teams).toContain('Next Level (PA) Maize');
+  });
+
+  it('refuses a page with neither heading, or a list with no team', () => {
+    expect(() => parseNitQualified('<html></html>')).toThrow(/neither age group/);
+    expect(() => parseNitQualified(page.replace(/<tbody\b[\s\S]*?<\/tbody>/, '<tbody></tbody>'))).toThrow(/lists no team/);
+  });
+});
+
+/** A fetch that serves the fixtures: the search, Brighton's version and pages, and USA Field Hockey's page. */
+function fixtureFetch(asked: string[], hits: TmSearchHit[] = [hit()]): typeof fetch {
+  return (async (url: unknown) => {
+    const u = String(url);
+    asked.push(u);
+    const json = (body: string) => new Response(body, { status: 200, headers: { 'content-type': 'application/json' } });
+    const html = (body: string) => new Response(body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    if (u === TM_SEARCH_URL) return json(JSON.stringify({ result: hits }));
+    if (u.includes('LastUpdated')) return json(read('last-updated.json'));
+    if (u === NITQ_SEASON.qualifiedUrl) return html(read('usafh-qualified.html'));
+    const hex = /IDDivision=([^&]+)/.exec(u)?.[1];
+    return html(hex ? DIVISIONS[hex]! : TOURNAMENT);
+  }) as typeof fetch;
+}
+
+describe('pnpm fetch-nitq', () => {
+  async function run(argv: string[], setup?: (dir: string) => void) {
     const dir = mkdtempSync(path.join(tmpdir(), 'nitq-fetch-'));
     const out = path.join(dir, 'nitq.json');
+    const officialOut = path.join(dir, 'nitq-qualified.json');
+    setup?.(dir);
     const asked: string[] = [];
-    const fetchImpl = (async (url: unknown) => {
-      const u = String(url);
-      asked.push(u);
-      if (u.includes('LastUpdated')) return new Response(read('last-updated.json'), { status: 200, headers: { 'content-type': 'application/json' } });
-      const hex = /IDDivision=([^&]+)/.exec(u)?.[1];
-      return new Response(hex ? DIVISIONS[hex] : TOURNAMENT, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
-    }) as typeof fetch;
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
-      expect(await main(['--event', 'nitq', '--out', out, '--fetched-at', '2026-12-18T05:00:00Z'], fetchImpl)).toBe(0);
-      expect(asked).toEqual([
-        lastUpdatedUrl(EVENT.tournamentId),
-        tmTournamentPageUrl(EVENT.tournamentId),
-        tmDivisionPageUrl(EVENT.tournamentId, U16),
-        tmDivisionPageUrl(EVENT.tournamentId, U19),
-      ]);
-      const written = FestivalFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
-      expect(written.sourceVersion).toBe(VERSION);
-      expect(written.tournament.infoUrl).toBe(EVENT.infoUrl);
-      expect(written.games.filter((g) => g.kind === 'placement').length).toBe(20);
+      const code = await main([...argv, '--out', out, '--official-out', officialOut, '--fetched-at', '2026-12-18T05:00:00Z'], fixtureFetch(asked));
+      const readOut = (p: string) => {
+        try {
+          return JSON.parse(readFileSync(p, 'utf8')) as unknown;
+        } catch {
+          return null;
+        }
+      };
+      return { code, asked, season: readOut(out), official: readOut(officialOut), dir };
     } finally {
       log.mockRestore();
+      error.mockRestore();
       rmSync(dir, { recursive: true, force: true });
     }
+  }
+
+  it('finds a site new to the file in the search, reads its version and pages, and writes it into the season’s file', async () => {
+    const { code, asked, season } = await run(['--site', 'brighton']);
+    expect(code).toBe(0);
+    expect(asked).toEqual([
+      TM_SEARCH_URL,
+      lastUpdatedUrl(EVENT.tournamentId),
+      tmTournamentPageUrl(EVENT.tournamentId),
+      tmDivisionPageUrl(EVENT.tournamentId, U16),
+      tmDivisionPageUrl(EVENT.tournamentId, U19),
+    ]);
+    const written = NitqSeasonFileSchema.parse(season);
+    expect(Object.keys(written.sites)).toEqual(['brighton']);
+    const brighton = written.sites.brighton!;
+    expect(brighton.sourceVersion).toBe(VERSION);
+    expect(brighton.tournament.infoUrl).toBe(NITQ_SEASON.infoUrl);
+    expect(brighton.tournament.venue).toEqual(BRIGHTON.venue);
+    expect(brighton.games.filter((g) => g.kind === 'placement').length).toBe(20);
+  });
+
+  it('reads only the sites playing around today, and skips one TourneyMachine does not have yet', async () => {
+    // Dec 18: Brighton is within its fortnight; Ithaca (Dec 19-20 too) has no hit in this search.
+    const { code, asked, season } = await run(['--today', '2026-12-18']);
+    expect(code).toBe(0);
+    expect(asked.filter((u) => u === TM_SEARCH_URL)).toHaveLength(1);
+    expect(Object.keys(NitqSeasonFileSchema.parse(season).sites)).toEqual(['brighton']);
+  });
+
+  it('with --official, also reads USA Field Hockey’s lists into their own file', async () => {
+    const { code, official } = await run(['--today', '2026-11-01', '--official']);
+    expect(code).toBe(0);
+    const lists = NitqOfficialFileSchema.parse(official).lists;
+    expect(lists.map((l) => l.age)).toEqual(['U16', 'U19']);
+  });
+
+  it('keeps the committed entry of a site that cannot be read, and exits 1', async () => {
+    const asked: string[] = [];
+    const broken = (async (url: unknown) => {
+      asked.push(String(url));
+      if (String(url) === TM_SEARCH_URL) return new Response(JSON.stringify({ result: [hit()] }), { status: 200 });
+      return new Response('nope', { status: 404 });
+    }) as typeof fetch;
+    const dir = mkdtempSync(path.join(tmpdir(), 'nitq-fetch-'));
+    const out = path.join(dir, 'nitq.json');
+    const committed = readFileSync(path.join(REPO, 'data', 'field-hockey', 'nitq.json'), 'utf8');
+    writeFileSync(out, committed);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await main(['--site', 'brighton', '--out', out], broken)).toBe(1);
+      expect(readFileSync(out, 'utf8')).toBe(committed);
+    } finally {
+      log.mockRestore();
+      error.mockRestore();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('is the only script that reads the NITQ: fetch-festival refuses it', async () => {
+    await expect(fetchFestival(['--event', 'nitq'])).rejects.toThrow(/pnpm fetch-nitq/);
   });
 });

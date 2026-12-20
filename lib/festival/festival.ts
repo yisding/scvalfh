@@ -1,16 +1,18 @@
 /**
- * The read API for the tournaments of lib/festival/events.ts (DESIGN §35, §37): for each event,
+ * The read API for the tournaments of lib/festival/events.ts (DESIGN §35, §37, §49.8), each by its `FestivalKey`:
  * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
  * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
  * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
- * (/shootingstar) is `shootingstar`; the National Indoor Tournament Qualifier at Brighton (/nitq) is `nitq`.
+ * (/shootingstar) is `shootingstar`. Each National Indoor Tournament Qualifier site read so far (/nitq/<site>) is
+ * `nitq/<site>`: its file is its entry in the season's data/field-hockey/nitq.json (scripts/fetch-nitq.ts), all
+ * sites share nitq-clubs.json, and nitq-qualified.json holds USA Field Hockey's own lists of who went on.
  *
- * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
+ * Every file is imported so the build bundles them (a Worker has no project filesystem) and validated once at
  * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
  * data/field-hockey/clubs.json. A bad file fails at import, and so `pnpm test` and the build fail.
  *
- * Field hockey's alone (lib/sports/current.ts HAS_FESTIVAL): another sport's build reads neither file, every getter
- * returns an empty festival, and the routes are 404s there.
+ * Field hockey's alone (lib/sports/current.ts HAS_FESTIVAL): another sport's build reads none of the files, every
+ * getter returns an empty festival (and no NITQ site), and the routes are 404s there.
  *
  * Pure apart from the module-scope load: the helpers take the file as a parameter, so a view test can feed one built
  * in memory. No lib/data import (tests/data-boundary.test.ts) and no lib/sources import (build-only:
@@ -23,9 +25,12 @@ import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
 import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
 import bundledNitq from '../../data/field-hockey/nitq.json';
 import bundledNitqClubs from '../../data/field-hockey/nitq-clubs.json';
+import bundledNitqQualified from '../../data/field-hockey/nitq-qualified.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
-import { FESTIVAL_EVENTS, type FestivalEventId } from './events';
+import { FESTIVAL_EVENTS, nitqSiteEvent, type FestivalEventId, type FestivalEventInfo } from './events';
+import { NITQ_SEASON, type NitqSite } from './nitq-season';
+import { NitqOfficialFileSchema, NitqSeasonFileSchema, type NitqOfficialFile, type NitqSeasonFile } from './nitq-schema';
 import { FestivalClubsFileSchema, type FestivalClubsFile } from './festival-clubs-schema';
 import { automaticClubName, clubMatchText, displayTeamName, matchesPrefix, slugify, uniqueSlug } from './festival-names';
 import { FestivalFileSchema, type FestivalFile, type FestivalGame } from './festival-schema';
@@ -47,6 +52,17 @@ export type {
 } from './festival-schema';
 export type { FestivalClubEvidence, FestivalClubsFile, FestivalCuratedClub } from './festival-clubs-schema';
 export { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, placementNouns, type FestivalEventId, type FestivalEventInfo } from './events';
+
+/**
+ * What the pages of one tournament are built from: the festival's and Shooting Star's own files, or one National
+ * Indoor Tournament Qualifier site of the season, 'nitq/brighton' (DESIGN §49.8), whose pages are /nitq/brighton/….
+ * The NITQ itself is no one tournament: its season hub (/nitq) reads every site.
+ */
+export type NitqSiteKey = `nitq/${string}`;
+export type FestivalKey = Exclude<FestivalEventId, 'nitq'> | NitqSiteKey;
+
+/** The key of a site's pages. */
+export const nitqSiteKey = (slug: string): NitqSiteKey => `nitq/${slug}`;
 
 /**
  * The festival's game length: 55 minutes for both formats (11v11: two 25-minute halves and a 5-minute half time,
@@ -106,29 +122,116 @@ const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], c
  * (about 1 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
  * (tests/sport-choices.test.ts). A flag imported from another module is not folded, so the files shipped.
  */
-const FILES: Readonly<Record<FestivalEventId, FestivalFile>> =
-  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? { festival: loadFestival(bundled), shootingstar: loadFestival(bundledShootingStar), nitq: loadFestival(bundledNitq) }
-    : { festival: EMPTY, shootingstar: EMPTY, nitq: EMPTY };
+const IS_FH = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey';
 
-/** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
-const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> =
-  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
-    ? {
-        festival: loadFestivalClubs(bundledClubs),
-        shootingstar: loadFestivalClubs(bundledShootingStarClubs),
-        nitq: loadFestivalClubs(bundledNitqClubs),
-      }
-    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS, nitq: EMPTY_CLUBS };
-
-/** The whole file of an event (the festival's by default). */
-export function getFestival(event: FestivalEventId = 'festival'): FestivalFile {
-  return FILES[event];
+/**
+ * The NITQ season file (data/field-hockey/nitq.json) validated, then each site's team slugs made unique across the
+ * season: the season's one follow list (`scvalfh.nitqTeams`) and its stylesheet key off a slug alone, and a club's
+ * second team at a later site could otherwise share a slug with its first. A later site's colliding slug takes the
+ * site's slug after it ('u16-hawks-ithaca'); none collide today. Pure: tests feed files built in memory.
+ */
+export function loadNitqSeason(raw: unknown): NitqSeasonFile {
+  const file = validateData('nitq', NitqSeasonFileSchema, raw);
+  const taken = new Set<string>();
+  const sites: Record<string, FestivalFile> = {};
+  // In the host table's order: an earlier site keeps its slugs.
+  for (const slug of NITQ_SEASON.sites.map((s) => s.slug).filter((s) => file.sites[s])) {
+    const site = file.sites[slug]!;
+    const teams = site.teams.map((t) => {
+      const unique = taken.has(t.slug) ? `${t.slug}-${slug}` : t.slug;
+      taken.add(unique);
+      return unique === t.slug ? t : { ...t, slug: unique };
+    });
+    sites[slug] = { ...site, teams };
+  }
+  return { sites };
 }
 
-/** An event's whole curated clubs file (its sources and checkedOn as well as the clubs). */
-export function getFestivalClubsFile(event: FestivalEventId = 'festival'): FestivalClubsFile {
-  return CLUBS_FILES[event];
+/** USA Field Hockey's qualified-team lists (data/field-hockey/nitq-qualified.json), validated. */
+export function loadNitqOfficial(raw: unknown): NitqOfficialFile {
+  return validateData('nitq-qualified', NitqOfficialFileSchema, raw);
+}
+
+const EMPTY_SEASON: NitqSeasonFile = { sites: {} };
+const EMPTY_OFFICIAL: NitqOfficialFile = { fetchedAt: '1970-01-01T00:00:00Z', url: NITQ_SEASON.qualifiedUrl, lists: [] };
+
+const NITQ_FILE: NitqSeasonFile = IS_FH ? loadNitqSeason(bundledNitq) : EMPTY_SEASON;
+const NITQ_OFFICIAL: NitqOfficialFile = IS_FH ? loadNitqOfficial(bundledNitqQualified) : EMPTY_OFFICIAL;
+const NITQ_CLUBS: FestivalClubsFile = IS_FH ? loadFestivalClubs(bundledNitqClubs) : EMPTY_CLUBS;
+
+/** Every NITQ site read so far, in the host table's order, with its file. */
+export interface NitqSiteData {
+  site: NitqSite;
+  key: NitqSiteKey;
+  file: FestivalFile;
+}
+
+const NITQ_SITES: readonly NitqSiteData[] = NITQ_SEASON.sites.flatMap((site) => {
+  const file = NITQ_FILE.sites[site.slug];
+  return file ? [{ site, key: nitqSiteKey(site.slug), file }] : [];
+});
+
+/** The NITQ sites with a file (a posted schedule), in the host table's order. */
+export function nitqSites(): readonly NitqSiteData[] {
+  return NITQ_SITES;
+}
+
+/** USA Field Hockey's own lists of the teams qualified so far. */
+export function getNitqOfficial(): NitqOfficialFile {
+  return NITQ_OFFICIAL;
+}
+
+const FILES: ReadonlyMap<FestivalKey, FestivalFile> = new Map<FestivalKey, FestivalFile>([
+  ['festival', IS_FH ? loadFestival(bundled) : EMPTY],
+  ['shootingstar', IS_FH ? loadFestival(bundledShootingStar) : EMPTY],
+  ...NITQ_SITES.map((s) => [s.key, s.file] as [FestivalKey, FestivalFile]),
+]);
+
+/** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
+const CLUBS_FILES: ReadonlyMap<FestivalKey, FestivalClubsFile> = new Map<FestivalKey, FestivalClubsFile>([
+  ['festival', IS_FH ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS],
+  ['shootingstar', IS_FH ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS],
+  // One curated file for the season: a club is the same club at every site.
+  ...NITQ_SITES.map((s) => [s.key, NITQ_CLUBS] as [FestivalKey, FestivalClubsFile]),
+]);
+
+function known<T>(map: ReadonlyMap<FestivalKey, T>, key: FestivalKey): T {
+  const v = map.get(key);
+  if (v === undefined) throw new Error(`festival: no tournament ${key}`);
+  return v;
+}
+
+/** Whether a key names a tournament with a file: an NITQ site not posted yet has none. */
+export function hasFestival(key: string): key is FestivalKey {
+  return FILES.has(key as FestivalKey);
+}
+
+/** The whole file of a tournament (the festival's by default). */
+export function getFestival(key: FestivalKey = 'festival'): FestivalFile {
+  return known(FILES, key);
+}
+
+/** A tournament's whole curated clubs file (its sources and checkedOn as well as the clubs). */
+export function getFestivalClubsFile(key: FestivalKey = 'festival'): FestivalClubsFile {
+  return known(CLUBS_FILES, key);
+}
+
+/** The NITQ season's curated clubs file. */
+export function getNitqClubsFile(): FestivalClubsFile {
+  return NITQ_CLUBS;
+}
+
+/** The family a tournament's pages belong to: its follow list, notice and copy. */
+export function festivalEventOf(key: FestivalKey): FestivalEventId {
+  return key.startsWith('nitq/') ? 'nitq' : (key as FestivalEventId);
+}
+
+/** A tournament's facts (lib/festival/events.ts): an NITQ site's are the NITQ's, with its own base, place and tournament. */
+export function festivalInfo(key: FestivalKey): FestivalEventInfo {
+  if (!key.startsWith('nitq/')) return FESTIVAL_EVENTS[key as FestivalEventId];
+  const site = NITQ_SITES.find((s) => s.key === key);
+  if (!site) throw new Error(`festival: no NITQ site ${key}`);
+  return nitqSiteEvent(site.site, site.file.tournament);
 }
 
 // ---------------------------------------------------------------- clubs
@@ -239,37 +342,46 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
   };
 }
 
-const RESOLVED: Readonly<Record<FestivalEventId, ResolvedFestivalClubs>> = {
-  festival: resolveFestivalClubs(FILES.festival, CLUBS_FILES.festival),
-  shootingstar: resolveFestivalClubs(FILES.shootingstar, CLUBS_FILES.shootingstar),
-  nitq: resolveFestivalClubs(FILES.nitq, CLUBS_FILES.nitq),
-};
+const RESOLVED: ReadonlyMap<FestivalKey, ResolvedFestivalClubs> = new Map(
+  [...FILES.keys()].map((key) => [key, resolveFestivalClubs(known(FILES, key), known(CLUBS_FILES, key))]),
+);
 
-/** Every club with a team at the event, A–Z. */
-export function festivalClubs(event: FestivalEventId = 'festival'): readonly FestivalClub[] {
-  return RESOLVED[event].clubs;
+/** Every club with a team at the tournament, A–Z. */
+export function festivalClubs(key: FestivalKey = 'festival'): readonly FestivalClub[] {
+  return known(RESOLVED, key).clubs;
 }
 
-/** team id → club slug, for every team of the event. */
-export function festivalClubOfTeam(event: FestivalEventId = 'festival'): ReadonlyMap<string, string> {
-  return RESOLVED[event].clubOfTeam;
+/** team id → club slug, for every team of the tournament. */
+export function festivalClubOfTeam(key: FestivalKey = 'festival'): ReadonlyMap<string, string> {
+  return known(RESOLVED, key).clubOfTeam;
+}
+
+/** Curated NITQ clubs no team at any site matches. */
+export function nitqUnmatchedClubs(): string[] {
+  const matched = new Set(NITQ_SITES.flatMap((s) => known(RESOLVED, s.key).clubs.filter((c) => c.curated).map((c) => c.slug)));
+  return NITQ_CLUBS.clubs.map((c) => c.slug).filter((slug) => !matched.has(slug));
 }
 
 // ---------------------------------------------------------------- route params
 
 /** <base>/[division] params, in display order. */
-export function festivalDivisionSlugs(event: FestivalEventId = 'festival'): string[] {
-  return FILES[event].divisions.map((d) => d.slug);
+export function festivalDivisionSlugs(key: FestivalKey = 'festival'): string[] {
+  return getFestival(key).divisions.map((d) => d.slug);
 }
 
 /** <base>/clubs/[club] params, A–Z. */
-export function festivalClubSlugs(event: FestivalEventId = 'festival'): string[] {
-  return RESOLVED[event].clubs.map((c) => c.slug);
+export function festivalClubSlugs(key: FestivalKey = 'festival'): string[] {
+  return known(RESOLVED, key).clubs.map((c) => c.slug);
 }
 
 /** <base>/teams/[team] params, in the file's order. */
-export function festivalTeamSlugs(event: FestivalEventId = 'festival'): string[] {
-  return FILES[event].teams.map((t) => t.slug);
+export function festivalTeamSlugs(key: FestivalKey = 'festival'): string[] {
+  return getFestival(key).teams.map((t) => t.slug);
+}
+
+/** Every NITQ site's team slugs, in site order: the season's one follow list knows them all. */
+export function nitqTeamSlugs(): string[] {
+  return NITQ_SITES.flatMap((s) => s.file.teams.map((t) => t.slug));
 }
 
 // ---------------------------------------------------------------- slots

@@ -17,7 +17,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { FESTIVAL_EVENTS, getFestival, type FestivalEventId, type FestivalSlot } from '../lib/festival/festival';
+import { FESTIVAL_EVENTS, getFestival, type FestivalSlot } from '../lib/festival/festival';
+import { NITQ_SEASON } from '../lib/festival/nitq-season';
 import { festivalCrons } from '../lib/festival/festival-crons';
 import { lastUpdatedUrl } from '../lib/sources/tourneymachine';
 
@@ -77,7 +78,7 @@ const WITH_REGISTRY = REFRESHES.filter((r) => stepBody(r.yml, 'Rebuild the playe
 const updateFestival = read('update-data-festival.yml');
 /** Shooting Star Thanksgiving's results (field hockey's build, data/field-hockey/shootingstar.json), Nov 27-29 2026. */
 const updateShootingStar = read('update-data-shootingstar.yml');
-/** The National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq.json), Dec 19-20 2026 (DESIGN §49). */
+/** The National Indoor Tournament Qualifier season (data/field-hockey/nitq.json), Dec 12 2026 to Jan 18 2027 (DESIGN §49.8). */
 const updateNitq = read('update-data-nitq.yml');
 
 /**
@@ -87,8 +88,6 @@ const updateNitq = read('update-data-nitq.yml');
 const FROZEN_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'festival', 'slots-2026.json'), 'utf8'));
 /** Shooting Star's slots as first published (2026-11-28), frozen the same way. */
 const FROZEN_STAR_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'shootingstar', 'slots-2026.json'), 'utf8'));
-/** The NITQ's slots as first published (2026-12-18), frozen the same way. */
-const FROZEN_NITQ_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'nitq', 'slots-2026.json'), 'utf8'));
 
 /** The `run: |` block of a step, dedented: the shell GitHub runs. */
 function runBlock(step: string): string {
@@ -811,7 +810,7 @@ describe('the field hockey refresh stops at the season window, before it install
  */
 interface RefreshSuite {
   label: string;
-  event: FestivalEventId;
+  event: 'festival' | 'shootingstar';
   yml: string;
   frozen: FestivalSlot[];
   slots: number;
@@ -862,23 +861,6 @@ const REFRESH_SUITES: RefreshSuite[] = [
     testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts', 'tests/shootingstar-file.test.ts'],
     inside: ['2026-11-27', '2026-11-29'],
     outside: ['2026-11-26', '2026-11-30', '2027-11-27'],
-  },
-  {
-    label: 'the NITQ refresh',
-    event: 'nitq',
-    yml: updateNitq,
-    frozen: FROZEN_NITQ_SLOTS,
-    slots: 41,
-    gateStep: 'Tournament window',
-    fetchStep: 'Fetch the tournament',
-    fetchArgs: 'args=(--event nitq)',
-    file: 'data/field-hockey/nitq.json',
-    commit: 'git commit -m "data: refresh nitq ${DAY} · ${SUMMARY}"',
-    cronsCmd: 'pnpm -s festival-crons --event nitq |',
-    warnName: "the NITQ's",
-    testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts', 'tests/nitq-file.test.ts'],
-    inside: ['2026-12-19', '2026-12-20'],
-    outside: ['2026-12-18', '2026-12-21', '2027-12-19'],
   },
 ];
 
@@ -1111,6 +1093,204 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     const push = stepBody(updateFestival, 'Push');
     expect(push).toContain('for i in 1 2 3; do');
     expect(push).toContain('git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"');
+    expect(push).toContain('git rebase --abort');
+  });
+});
+
+/**
+ * The NITQ season's refresh (update-data-nitq.yml, DESIGN §49.8): every game day of the season's sites still to come
+ * when it was written (Dec 19 on), every 10 minutes from 9:09 AM to 8:59 PM ET, clear of UTC hour 13; one daily run
+ * that reads every site in its window and USA Field Hockey's lists; a window that is the sites' refresh windows end to
+ * end; a change check that asks only the sites playing; and a fetch whose failure still commits what it read.
+ */
+describe('the NITQ season refresh (update-data-nitq.yml)', () => {
+  const yml = updateNitq;
+  const gate = stepBody(yml, 'Season window');
+  const check = stepBody(yml, 'Upstream change check');
+  const crons = [...yml.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]!);
+  const DAILY = '17 11 * 12,1 *';
+  const day = (d: string, add = 0) => new Date(Date.parse(`${d}T00:00:00Z`) + add * 86_400_000).toISOString().slice(0, 10);
+
+  /** Each [month, day] a cron line fires on in the hours given, from its day-of-month and month fields. */
+  function firesOn(hours: (h: number) => boolean): Set<string> {
+    const out = new Set<string>();
+    for (const c of crons.filter((x) => x !== DAILY)) {
+      const [, hour, dom, month] = c.split(' ');
+      const hs = hour!.split(',').flatMap((h) => (h.includes('-') ? range(h) : [Number(h)]));
+      if (!hs.some(hours)) continue;
+      for (const d of dom!.split(',')) out.add(`${month}-${d}`);
+    }
+    return out;
+  }
+  function range(h: string): number[] {
+    const [a, b] = h.split('-').map(Number);
+    return Array.from({ length: b! - a! + 1 }, (_, i) => a! + i);
+  }
+  /** The season's game days from Dec 19 on, as `month-day`, shifted by `add` days. */
+  function gameDays(add: number): Set<string> {
+    const out = new Set<string>();
+    for (const s of NITQ_SEASON.sites.filter((x) => x.endDate >= '2026-12-19')) {
+      for (let d = s.startDate; d <= s.endDate; d = day(d, 1)) {
+        const shifted = day(d, add);
+        out.add(`${Number(shifted.slice(5, 7))}-${Number(shifted.slice(8, 10))}`);
+      }
+    }
+    return out;
+  }
+
+  it('runs every 10 minutes, 9:09 AM to 8:59 PM ET, on every game day of the season from Dec 19, and once a day', () => {
+    expect(crons).toContain(DAILY);
+    for (const c of crons.filter((x) => x !== DAILY)) expect(c.split(' ')[0], c).toBe('9,19,29,39,49,59');
+    expect(firesOn((h) => h >= 14 && h <= 23)).toEqual(gameDays(0));
+    expect(firesOn((h) => h <= 1)).toEqual(gameDays(1));
+    for (const c of crons) expect(c.split(' ')[1]!.split(/[,-]/).map(Number), c).not.toContain(13);
+  });
+
+  it('holds its window to the sites’ refresh windows, end to end (lib/festival/nitq-season.ts nitqSiteActive)', () => {
+    const first = NITQ_SEASON.sites.map((s) => s.startDate).sort()[0]!;
+    const last = NITQ_SEASON.sites.map((s) => s.endDate).sort().at(-1)!;
+    expect(gate).toContain(`SEASON_FIRST: '${day(first, -14)}'`);
+    expect(gate).toContain(`SEASON_LAST: '${day(last, 1)}'`);
+    expect(gate).toContain(`DAILY_CRON: '${DAILY}'`);
+  });
+
+  /** Fake commands in a scratch PATH directory: name → the script's body. */
+  function bin(scripts: Record<string, string>): string {
+    const dir = mkdtempSync(path.join(tmpdir(), 'nitq-refresh-'));
+    for (const [name, body] of Object.entries(scripts)) writeFileSync(path.join(dir, name), `#!/usr/bin/env bash\n${body}\n`, { mode: 0o755 });
+    return dir;
+  }
+  function runStep(step: string, dir: string, env: Record<string, string>): { output: string; stdout: string } {
+    const out = path.join(dir, 'output');
+    writeFileSync(out, '');
+    const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step)], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: path.join(dir, 'summary'), ...env },
+    });
+    expect(r.status, r.stderr).toBe(0);
+    return { output: readFileSync(out, 'utf8').trim(), stdout: r.stdout };
+  }
+
+  function runGate(today: string, opts: { force?: string; schedule?: string; event?: string } = {}): string {
+    const dir = bin({ date: `echo ${today}` });
+    try {
+      return runStep(gate, dir, {
+        SEASON_FIRST: /SEASON_FIRST: '([^']+)'/.exec(gate)![1]!,
+        SEASON_LAST: /SEASON_LAST: '([^']+)'/.exec(gate)![1]!,
+        DAILY_CRON: DAILY,
+        SCHEDULE: opts.schedule ?? crons[0]!,
+        FORCE: opts.force ?? '',
+        GITHUB_EVENT_NAME: opts.event ?? 'schedule',
+      }).output;
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it('runs in the season and not outside it, unless forced; the daily cron and a manual run read everything', () => {
+    expect(runGate('2026-11-28')).toBe('in_window=true\ndaily=false');
+    expect(runGate('2027-01-19')).toBe('in_window=true\ndaily=false');
+    expect(runGate('2026-11-27')).toBe('in_window=false\ndaily=false');
+    expect(runGate('2027-01-20')).toBe('in_window=false\ndaily=false');
+    expect(runGate('2027-12-19')).toBe('in_window=false\ndaily=false');
+    expect(runGate('2027-12-19', { force: '1' })).toBe('in_window=true\ndaily=true');
+    expect(runGate('2027-01-05', { schedule: DAILY })).toBe('in_window=true\ndaily=true');
+    expect(runGate('2027-01-05', { schedule: '', event: 'workflow_dispatch' })).toBe('in_window=true\ndaily=true');
+    expect(gate.slice(gate.indexOf('run: |'))).not.toContain('inputs.');
+  });
+
+  const site = (id: string, start: string, end: string, version: string) => ({ tournament: { id, startDate: start, endDate: end }, sourceVersion: version });
+  const FILE = JSON.stringify({
+    sites: {
+      collegeville: site('hcol', '2026-12-12', '2026-12-13', 'v6_12/13/2026 8:00:00 PM'),
+      brighton: site('hbri', '2026-12-19', '2026-12-20', 'v6_12/20/2026 9:27:40 PM'),
+      ithaca: site('hith', '2026-12-19', '2026-12-20', 'v6_12/20/2026 6:01:02 PM'),
+      downingtown: site('hdow', '2026-12-27', '2026-12-27', 'v6_12/20/2026 1:00:00 PM'),
+    },
+  });
+
+  /** The change check on `today`, against a contents API giving `committed` and TourneyMachine giving `stamps` (id → body). */
+  function runCheck(today: string, committed: string | null, stamps: Record<string, string | null>) {
+    const cases = Object.entries(stamps)
+      .map(([id, body]) => `*IDTournament=${id}) ${body === null ? 'exit 22' : `printf '%s' '${body}'`};;`)
+      .join('\n');
+    const dir = bin({
+      date: `if [ "$*" = "-d yesterday +%F" ]; then echo ${day(today, -1)}; else echo ${today}; fi`,
+      curl: `echo "curl $*" >> "$CALLS"\nurl="\${@: -1}"\ncase "$url" in\n${cases}\n*) exit 22;;\nesac`,
+      gh: `echo "gh $*" >> "$CALLS"\n[ "$GH_FAIL" = 1 ] && exit 1\nprintf '%s' "$GH_BODY"`,
+    });
+    const calls = path.join(dir, 'calls');
+    writeFileSync(calls, '');
+    try {
+      const r = runStep(check, dir, {
+        CALLS: calls,
+        GH_FAIL: committed === null ? '1' : '',
+        GH_BODY: committed ?? '',
+        GITHUB_SERVER_URL: 'https://github.com',
+        GITHUB_REPOSITORY: 'owner/repo',
+        GITHUB_REF_NAME: 'main',
+      });
+      return { ...r, calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean) };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  const body = (v: string) => JSON.stringify(v).replaceAll('/', '\\/');
+
+  it('asks only the sites playing today or yesterday, and skips when every one is unchanged', () => {
+    const same = { hbri: body('v6_12/20/2026 9:27:40 PM'), hith: body('v6_12/20/2026 6:01:02 PM') };
+    const r = runCheck('2026-12-20', FILE, same);
+    expect(r.output).toBe('changed=false');
+    const asked = r.calls.filter((c) => c.startsWith('curl ')).map((c) => /IDTournament=(\w+)/.exec(c)![1]);
+    expect(asked).toEqual(['hbri', 'hith']);
+    expect(r.calls.find((c) => c.startsWith('curl '))).toContain(lastUpdatedUrl('hbri'));
+    expect(r.calls.find((c) => c.startsWith('curl '))).toMatch(/-A scvalfh\/1\.0 \(.*unofficial fan site; \+https:\/\/github\.com\/owner\/repo;/);
+    expect(r.calls.find((c) => c.startsWith('gh '))).toContain('repos/owner/repo/contents/data/field-hockey/nitq.json?ref=main');
+    // The day after a site, its late scores still count; two days after, nothing plays.
+    expect(runCheck('2026-12-21', FILE, same).output).toBe('changed=false');
+    const quiet = runCheck('2026-12-23', FILE, {});
+    expect(quiet.output).toBe('changed=false');
+    expect(quiet.calls.filter((c) => c.startsWith('curl '))).toEqual([]);
+  });
+
+  it('refreshes when a playing site moved, or on any failure', () => {
+    expect(runCheck('2026-12-20', FILE, { hbri: body('v6_12/20/2026 9:27:40 PM'), hith: body('v6_12/20/2026 7:00:00 PM') }).output).toBe('changed=true');
+    expect(runCheck('2026-12-20', FILE, { hbri: body('v6_12/20/2026 9:27:40 PM'), hith: null }).output).toBe('changed=true');
+    expect(runCheck('2026-12-20', FILE, { hbri: '<html>busy</html>', hith: body('v6_12/20/2026 6:01:02 PM') }).output).toBe('changed=true');
+    expect(runCheck('2026-12-20', null, {}).output).toBe('changed=true');
+    expect(runCheck('2026-12-20', 'not json', {}).output).toBe('changed=true');
+    expect(check).toContain('continue-on-error: true');
+    expect(check).toContain("if: steps.check.outputs.in_window == 'true' && steps.check.outputs.daily != 'true'");
+  });
+
+  it('checks nothing out in the window job, and refreshes only in the season with a changed (or unknown) site', () => {
+    const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'));
+    expect(windowJob).not.toMatch(/uses: |pnpm/);
+    expect(yml).toMatch(/\n {2}refresh:\n {4}needs: window\n {4}if: needs\.window\.outputs\.in_window == 'true' && needs\.window\.outputs\.changed != 'false'\n/);
+    expect(stepBody(yml, 'Check out')).toContain('ref: ${{ github.ref_name }}');
+  });
+
+  it('fetches with --official on the daily run and --force on a forced one, through env, and fails the job last when a site failed', () => {
+    const step = stepBody(yml, 'Fetch the season');
+    expect(step).toContain('pnpm fetch-nitq "${args[@]}"');
+    expect(step).toContain('[ "$DAILY" = true ] && args+=(--official)');
+    expect(step).toContain('[ -n "$FORCE" ] && args+=(--force)');
+    expect(step).toContain('continue-on-error: true');
+    expect(step.slice(step.indexOf('run: |'))).not.toContain('inputs.');
+    const fail = stepBody(yml, 'Fail on a site that could not be read');
+    expect(fail).toContain("if: steps.fetch.outcome == 'failure'");
+    expect(yml.indexOf('- name: Push\n')).toBeLessThan(yml.indexOf('- name: Fail on a site that could not be read\n'));
+  });
+
+  it('tests the season’s files with test files that exist, and commits both files under its prefix', () => {
+    const files = [...stepBody(yml, 'Test').matchAll(/tests\/[\w.-]+\.test\.ts/g)].map((m) => m[0]);
+    expect(files).toContain('tests/nitq-file.test.ts');
+    for (const f of files) expect(existsSync(path.join(REPO, f)), f).toBe(true);
+    const commit = stepBody(yml, 'Commit the data that changed');
+    expect(commit).toContain('git add data/field-hockey/nitq.json data/field-hockey/nitq-qualified.json');
+    expect(commit).toContain(`git commit -m "${FESTIVAL_EVENTS.nitq.commitPrefix} \${DAY} · \${SUMMARY}"`);
+    const push = stepBody(yml, 'Push');
+    expect(push).toContain('for i in 1 2 3; do');
     expect(push).toContain('git rebase --abort');
   });
 });

@@ -22,6 +22,7 @@ import {
 } from '../../components/festival/follow-script';
 import { festivalNoticeCloses } from '../../components/home/FestivalNotice';
 import { festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
+import { nitqSeasonSpan } from '../../lib/festival/nitq-season';
 import { REPO } from '../helpers';
 
 class FakeHtml {
@@ -36,12 +37,12 @@ class FakeHtml {
 
 /**
  * The script the root layout ships (app/layout.tsx), built the same way: the festival's follow stamp and notice
- * close, then Shooting Star Thanksgiving's (DESIGN §37) and the National Indoor Tournament Qualifier's (DESIGN §49),
+ * close, then Shooting Star Thanksgiving's (DESIGN §37) and the National Indoor Tournament Qualifier season's (DESIGN §49.8),
  * from the committed files.
  */
 const CLOSES = festivalNoticeCloses(getFestival().tournament);
 const STAR_CLOSES = festivalNoticeCloses(getFestival('shootingstar').tournament);
-const NITQ_CLOSES = festivalNoticeCloses(getFestival('nitq').tournament);
+const NITQ_CLOSES = festivalNoticeCloses(nitqSeasonSpan());
 const HEAD_SCRIPT = festivalHeadScript(CLOSES, [
   { event: 'shootingstar', closesMs: STAR_CLOSES },
   { event: 'nitq', closesMs: NITQ_CLOSES },

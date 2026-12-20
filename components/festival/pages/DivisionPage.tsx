@@ -12,7 +12,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalInfo, festivalDivisionSlugs, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 import { qualifiedByDivision } from '../qualify-view';
@@ -33,15 +33,15 @@ import { qualifiedByDivision } from '../qualify-view';
  * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
  */
 
-export function divisionStaticParams(event: FestivalEventId): { division: string }[] {
+export function divisionStaticParams(event: FestivalKey): { division: string }[] {
   return HAS_FESTIVAL ? festivalDivisionSlugs(event).map((division) => ({ division })) : [];
 }
 
-export function divisionMetadata(event: FestivalEventId, division: string): Metadata {
+export function divisionMetadata(event: FestivalKey, division: string): Metadata {
   const view = HAS_FESTIVAL ? buildDivisionView(division, festivalModel(event)) : null;
   // No notFound() here: the page itself 404s (the club page's pattern).
   if (!view) return { title: 'Division not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const title = `${view.name} at the ${info.short}`;
   const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
@@ -52,7 +52,7 @@ export function divisionMetadata(event: FestivalEventId, division: string): Meta
   };
 }
 
-export function DivisionPage({ event, division }: { event: FestivalEventId; division: string }) {
+export function DivisionPage({ event, division }: { event: FestivalKey; division: string }) {
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
   if (!view) notFound();
