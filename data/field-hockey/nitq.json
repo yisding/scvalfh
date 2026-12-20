@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T17:39:51.965Z",
+  "fetchedAt": "2026-12-20T18:04:47.384Z",
   "fields": [
     {
       "id": "field-1",
@@ -2021,7 +2021,10 @@
       "layout": null,
       "number": "P11",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
-      "score": null,
+      "score": [
+        2,
+        2
+      ],
       "sides": [
         {
           "label": "SF Hawks U19",
@@ -2036,7 +2039,7 @@
       ],
       "start": "2026-12-20T12:30:00",
       "startUtc": "2026-12-20T17:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2352,7 +2355,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 5:33:09 PM",
+  "sourceVersion": "v6_12/20/2026 5:59:53 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2840,12 +2843,12 @@
       "name": "IFHCK WARRIORS",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 0,
+        "ga": 2,
         "gd": 0,
-        "gf": 0,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u19-ifhck-warriors"
@@ -2904,12 +2907,12 @@
       "name": "SF Hawks U19",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 0,
+        "ga": 2,
         "gd": 0,
-        "gf": 0,
+        "gf": 2,
         "l": 0,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u19-sf-hawks"
