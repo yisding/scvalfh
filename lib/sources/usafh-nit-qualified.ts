@@ -17,9 +17,10 @@ function decode(html: string): string {
   return html
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&#39;|&rsquo;|&#8217;/g, '’')
     .replace(/&quot;/g, '"')
+    // Last, so an escaped entity ("&amp;quot;") comes out as written and is not unescaped twice.
+    .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
 }

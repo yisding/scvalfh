@@ -194,6 +194,11 @@ describe('parseNitQualified on USA Field Hockey’s page', () => {
     expect(lists[0]!.teams).toContain('Next Level (PA) Maize');
   });
 
+  it('unescapes each entity once: an escaped entity in a name comes out as written', () => {
+    const page = `<h4 id="U_16_Girls_NIT_Qualified_Teams_">U-16</h4><table><thead><tr><th>A &amp; B | December 12</th></tr></thead><tbody><tr><td>Tom&amp;quot;s &amp; Co&#39;</td></tr></tbody></table>`;
+    expect(parseNitQualified(page)).toEqual([{ age: 'U16', heading: 'A & B | December 12', tournamentId: null, teams: ['Tom&quot;s & Co’'] }]);
+  });
+
   it('refuses a page with neither heading, or a list with no team', () => {
     expect(() => parseNitQualified('<html></html>')).toThrow(/neither age group/);
     expect(() => parseNitQualified(page.replace(/<tbody\b[\s\S]*?<\/tbody>/, '<tbody></tbody>'))).toThrow(/lists no team/);
