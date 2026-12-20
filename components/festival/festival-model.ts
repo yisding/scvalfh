@@ -16,6 +16,7 @@ import {
   type FestivalTeam,
 } from '../../lib/festival/festival';
 import { EN_DASH, listWords, ordinal, plural, recordString, signedGd } from '../../lib/format';
+import type { QualifyModel } from './qualify-view';
 import { clockET, dayKeyET, dayLabelET, slotHeading, bothClocks, weekdayET, whenET } from './festival-time';
 
 /**
@@ -1018,6 +1019,11 @@ export interface TeamCardModel {
    * not put the team in yet: its schedule is not over, whatever `next` says. Null otherwise.
    */
   fedAhead: string | null;
+  /**
+   * At a qualifier (the NITQ's), whether the team has gone on to the NIT (components/festival/qualify-view.ts
+   * `cardOf` fills it); null at any other event.
+   */
+  qualify?: QualifyModel | null;
 }
 
 export function teamCard(m: FestivalModel, teamId: string): TeamCardModel {

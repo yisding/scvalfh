@@ -118,6 +118,22 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
                   ? 'No more games on the schedule'
                   : 'No games on the schedule'}
         </dd>
+        {card.qualify ? (
+          <>
+            <dt className="text-ink-2">NIT</dt>
+            <dd className="m-0 text-ink" data-nit-qualify={card.qualify.state}>
+              {card.qualify.state === 'qualified' ? (
+                <>
+                  <strong className="font-semibold text-win-ink">Qualified</strong> · {card.qualify.how}
+                </>
+              ) : card.qualify.state === 'out' ? (
+                `Did not qualify · ${card.qualify.how}`
+              ) : (
+                'Decided by the crossovers: each pool’s winner and each 2nd v 3rd crossover’s winner qualify'
+              )}
+            </dd>
+          </>
+        ) : null}
       </dl>
       {card.note ? <p className="sx-note">{card.note}</p> : null}
 

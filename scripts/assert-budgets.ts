@@ -179,8 +179,11 @@ const VINEXT_RUNTIME = 33 * KB;
  * builds: the committed file (no game played) and the same file with every game final and every crossover side named.
  * Measured 2026-12-18 (next 16.4.6), baseline `schedule` 117.6 KB: hub 27.3 / 28.9 KB, schedule 24.5 / 25.7, clubs
  * 20.0 / 20.2, largest division 27.2 / 29.2 (u16), club 26.9 / 28.4 (pinnacle-field-hockey), team 18.5 / 18.8.
+ * The hub re-measured 2026-12-20 with every game final, once it gained "Qualified for the NIT" and "Last weekend"
+ * (DESIGN §49.7): 36.5 KB, so 0.4 (36.5 × 1.12 / 117.6 = 0.35, rounded up); the other pages stay under their lines
+ * (largest division 31.2 KB, club 28.9, team 18.9).
  */
-const NITQ_HUB = 0.3;
+const NITQ_HUB = 0.4;
 const NITQ_SCHEDULE = 0.3;
 const NITQ_CLUBS = 0.2;
 const NITQ_DIVISION = 0.3;

@@ -5397,14 +5397,22 @@ places tie bare TourneyMachine names to clubs ("Premier" at Region 3 is Premier 
 ### 1.16g NATIONAL INDOOR TOURNAMENT QUALIFIERS — results for the club rating (`data/field-hockey/ranking-results/nitq-*.json`)
 
 Read 2026-12-20 for DESIGN §53. USA Field Hockey's indoor qualifiers (U-16 and U-19 girls, December and January, a
-dozen-odd sites a season; the top 12 per age group across all sites go to the NIT) are kept as rating inputs only.
+dozen-odd sites a season; 12 per age group from each site go to the NIT) are kept as rating inputs only.
 
 - **2026-27: TourneyMachine**, one tournament per site ("2026 Ursinus College NITQ"), found by TourneyMachine's search
   (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
   `scripts/lib/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
   --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
-  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
+  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. Collegeville's capture also feeds the
+  /nitq hub's "Last weekend" (`data/field-hockey/nitq-previous.json`, written by `pnpm build-nitq-previous`; DESIGN
+  §49.7), with USA Field Hockey's "2027 NIT Qualified Teams" (`…/events/2027/february/12/nit/qualified`: each site, its
+  day per age group, a Results link to the division's TourneyMachine page and the 12 teams, names shortened: "Next
+  Level (PA) Maize" for TourneyMachine's "Next Level (PA) U16 Maize").
+- **Who qualifies**: 12 teams per age group per site, not 12 across all sites (the season page's "Only the top 12 teams
+  advance to the NIT" reads either way). Where a site plays six pools and 1st v 1st, 2nd v 3rd and 4th v 4th
+  crossovers, the 12 listed are each pool's winner and each 2nd v 3rd crossover's winner: Collegeville 2026 and Ithaca
+  2025, both age groups, checked name by name.
 - **2025-26: TourneyMachine and one site's sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`,
   `…/hosts` for each site's dates, quoted per site) link no TourneyMachine event, but 13 of its 15 sites ran on
   TourneyMachine all the same ("2025 Ursinus College NITQ", "2026 Kentucky Expo Center NITQ"; ids from the links on

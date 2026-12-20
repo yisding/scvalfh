@@ -6,6 +6,7 @@ import ResultChip from '../ui/ResultChip';
 import FollowButton from './FollowButton';
 import { NowOrNext } from './LiveWords';
 import type { SideModel, TeamCardModel } from './festival-model';
+import type { QualifyModel } from './qualify-view';
 
 /**
  * One team at a glance (DESIGN §35 §6), for the hub's "Your teams" and "California teams": its name (the team
@@ -55,6 +56,7 @@ export function TeamCard({
         {card.record ? ` · ${card.record}, ${plural(card.pts, 'pt')}` : null}
         {card.place ? ` · ${card.place.words}${card.place.final ? ', final' : ''}` : null}
       </p>
+      {card.qualify && card.qualify.state !== 'open' ? <QualifyLine qualify={card.qualify} /> : null}
       {card.note ? <p className="m-0 text-cell text-ink-2">{card.note}</p> : null}
       <dl className="mt-1 mb-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 text-cell">
         {card.last ? (
@@ -96,6 +98,23 @@ export function TeamCard({
         )}
       </dl>
     </li>
+  );
+}
+
+/**
+ * At a qualifier (the NITQ's), whether the team has gone on to the NIT and how (components/festival/qualify-view.ts):
+ * "Qualified for the NIT · 1st in Pool A" in the win colour, or "Did not qualify for the NIT · Lost 2nd v 3rd
+ * crossover" in the quiet one. The words carry the meaning; the colour only repeats it.
+ */
+export function QualifyLine({ qualify }: { qualify: QualifyModel }) {
+  return qualify.state === 'qualified' ? (
+    <p className="m-0 text-cell text-ink-2" data-nit-qualify="qualified">
+      <strong className="font-semibold text-win-ink">Qualified for the NIT</strong> · {qualify.how}
+    </p>
+  ) : (
+    <p className="m-0 text-cell text-ink-2" data-nit-qualify="out">
+      Did not qualify for the NIT · {qualify.how}
+    </p>
   );
 }
 
