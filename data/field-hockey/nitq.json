@@ -105,8 +105,8 @@
           "id": "h202612101045523229c7f5a32d33c4b-d",
           "name": "Pool D",
           "teamIds": [
-            "h202612120016376928a5e994aa23a41",
             "h202612120016376920ad00ab3d0e945",
+            "h202612120016376928a5e994aa23a41",
             "h202612120016376929d3486acfb9147",
             "h20261212001637692a51863d614a940"
           ]
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T19:14:49.193Z",
+  "fetchedAt": "2026-12-20T19:35:25.186Z",
   "fields": [
     {
       "id": "field-1",
@@ -2137,7 +2137,10 @@
       "layout": null,
       "number": "P6",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
-      "score": null,
+      "score": [
+        0,
+        8
+      ],
       "sides": [
         {
           "label": "Pinnacle Charcoal",
@@ -2152,7 +2155,7 @@
       ],
       "start": "2026-12-20T14:00:00",
       "startUtc": "2026-12-20T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2163,7 +2166,10 @@
       "layout": null,
       "number": "P5",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
-      "score": null,
+      "score": [
+        1,
+        7
+      ],
       "sides": [
         {
           "label": "FDL U19 White",
@@ -2178,7 +2184,7 @@
       ],
       "start": "2026-12-20T14:00:00",
       "startUtc": "2026-12-20T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2364,7 +2370,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 7:08:13 PM",
+  "sourceVersion": "v6_12/20/2026 7:30:00 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2772,10 +2778,10 @@
       "name": "FDL U19 White",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 4,
-        "gd": -4,
-        "gf": 0,
-        "l": 1,
+        "ga": 11,
+        "gd": -10,
+        "gf": 1,
+        "l": 2,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2789,12 +2795,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
         "ga": 0,
-        "gd": 4,
-        "gf": 4,
+        "gd": 12,
+        "gf": 12,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-fhl-blue"
     },
@@ -2884,10 +2890,10 @@
       "name": "Pinnacle Charcoal",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 6,
-        "gd": -5,
+        "ga": 14,
+        "gd": -13,
         "gf": 1,
-        "l": 1,
+        "l": 2,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -2996,13 +3002,13 @@
       "name": "Windy City Freeze",
       "poolId": "h202612101045523229c7f5a32d33c4b-d",
       "record": {
-        "ga": 1,
-        "gd": 5,
-        "gf": 6,
+        "ga": 2,
+        "gd": 11,
+        "gf": 13,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-windy-city-freeze"
     },
