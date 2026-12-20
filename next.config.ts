@@ -10,7 +10,8 @@ import { formerSlugRedirects } from './lib/ncva/club-season';
 import { ncvaEvents } from './lib/ncva/ncva';
 import { getClub } from './lib/players/clubs';
 import { getTeamBySlug } from './lib/teams';
-import { SPORT_HOME } from './lib/sports/current';
+import { nitqLegacyRedirects } from './lib/festival/nitq-season';
+import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
 
 /**
  * The site is static route families built from one JSON snapshot — pages `/`, `/standings`,
@@ -147,7 +148,8 @@ const nextConfig: NextConfig = {
    * build reads none (`ncvaEvents()` is []).
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
-   * Stick Together (lib/awards.ts).
+   * Stick Together (lib/awards.ts); and the single-site /nitq pages' old addresses (Brighton's, Dec 18-20, 2026) are
+   * 308s to the same pages under /nitq/brighton (lib/festival/nitq-season.ts nitqLegacyRedirects, DESIGN §49.8).
    */
   async redirects() {
     return [
@@ -156,6 +158,7 @@ const nextConfig: NextConfig = {
       ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
       ...awardsRedirects(),
       ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
+      ...nitqLegacyRedirects(IS_FIELD_HOCKEY),
     ];
   },
 

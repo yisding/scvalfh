@@ -27,6 +27,8 @@ const CLUB_HUB: Record<string, boolean> = { soccer: false, basketball: false, vo
 
 /** The pages of an event of field hockey's alone: every one skipped, none expected. */
 const EVENT_ROUTES = (event: string) => [`/${event}`, `/${event}/schedule`, `/${event}/clubs`, `/${event}/clubs/:club`, `/${event}/teams/:team`, `/${event}/:division`];
+/** The NITQ season's routes (DESIGN §49.8): its hub, and each site's family under /nitq/:site. */
+const NITQ_ROUTES = ['/nitq', ...EVENT_ROUTES('nitq/:site')];
 
 describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', (sport) => {
   let m: Awaited<ReturnType<typeof load>>;
@@ -55,7 +57,12 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     expect(m.expectations.SKIPPED_ROUTES.includes('/club-season')).toBe(!CLUB_HUB[sport]);
   });
 
-  it.each(['festival', 'shootingstar', 'nitq', 'winterescape'])('has no %s pages: each is skipped and none is expected', (event) => {
+  it('has no NITQ pages: the season hub and every site route are skipped and none is expected', () => {
+    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'nitq' || p.startsWith('nitq/'))).toEqual([]);
+    expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(NITQ_ROUTES));
+  });
+
+  it.each(['festival', 'shootingstar', 'winterescape'])('has no %s pages: each is skipped and none is expected', (event) => {
     expect(m.current.HAS_FESTIVAL).toBe(false);
     expect(m.expectations.FIXED_PAGES.filter((p) => p === event || p.startsWith(`${event}/`))).toEqual([]);
     expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(EVENT_ROUTES(event)));

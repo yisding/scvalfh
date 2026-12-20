@@ -12,5 +12,11 @@ as received; a fresh `--capture` brings the scripts back, so cut them again befo
   played; every crossover side still reads "Pool X Nth Place".
 - `last-updated.json`: `TournamentResultsLastUpdated.aspx`, read with them.
 
-They are the input of `tests/nitq-normalize.test.ts`. `slots-2026.json` is the frozen copy of the event's time slots
-as first published, which `tests/workflows.test.ts` holds the workflow's cron lines to.
+(The capture flag then belonged to fetch-festival; the season's sites are read by `pnpm fetch-nitq` since DESIGN
+§49.8, which has no capture.)
+
+- `usafh-qualified.html`: USA Field Hockey's "NIT Qualified Teams" page (`NITQ_SEASON.qualifiedUrl`) as read on
+  2026-12-20, cut to its two age groups' headings and tables (Collegeville's lists), the permalink icons' SVG paths
+  removed, in a bare document. Every byte of the headings and tables is otherwise as received.
+
+They are the input of `tests/nitq-normalize.test.ts`.

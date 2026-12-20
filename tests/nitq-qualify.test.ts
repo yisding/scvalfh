@@ -1,35 +1,32 @@
 /**
- * Who has qualified for the NIT (components/festival/qualify-view.ts, DESIGN §49.7), and the qualifier the /nitq hub
- * shows as "Last weekend" (data/field-hockey/nitq-previous.json, scripts/build-nitq-previous.ts).
- *
- * The rule (each pool's winner and each 2nd v 3rd crossover's winner) is read off USA Field Hockey's own lists, so it is
- * checked against one here: the list for Collegeville, December 12-13, 2026, played in the same format.
+ * Who has qualified for the NIT (components/festival/qualify-view.ts, DESIGN §49.7, §49.8): the rule read off the
+ * results, on Brighton's committed results and copies of them; and USA Field Hockey's own lists
+ * (data/field-hockey/nitq-qualified.json), which override the rule once posted and which the rule must agree with on
+ * every site committed. The refresh runs this file as its non-blocking copy check, so a site played to another format
+ * warns there.
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { buildFestivalModel, festivalModel, type FestivalModel } from '../components/festival/festival-model';
-import { cardOf, qualifiedByDivision, qualifyOf, qualifyStates } from '../components/festival/qualify-view';
-import { FESTIVAL_EVENTS, getFestival, type FestivalFile } from '../lib/festival/festival';
-import { getNitqPrevious } from '../lib/festival/nitq-previous';
-import { NitqPreviousFileSchema } from '../lib/festival/nitq-previous-schema';
-import { buildNitqPrevious, nameWords, NITQ_PREVIOUS_FILE, PREVIOUS } from '../scripts/build-nitq-previous';
-import { readRankingEditions } from '../scripts/lib/ranking-results';
-import { REPO } from './helpers';
+import { cardOf, officialIds, qualifiedByDivision, qualifyOf, qualifyStates, resultStates } from '../components/festival/qualify-view';
+import { festivalInfo, getFestival, getNitqOfficial, nitqSites, type FestivalFile } from '../lib/festival/festival';
+import { nitqNameWords } from '../lib/festival/festival-names';
+import type { NitqOfficialList } from '../lib/festival/nitq-schema';
 
-const m = festivalModel('nitq');
+const KEY = 'nitq/brighton' as const;
+const m = festivalModel(KEY);
 const teamOf = (model: FestivalModel, name: string, division: number) =>
   model.file.teams.find((t) => t.name === name && t.divisionKey === division)!;
 
-/** The committed file with `edit` applied to a copy, as the NITQ's model. */
+/** The committed Brighton file with `edit` applied to a copy, as a site's model. */
 function modelWith(edit: (file: FestivalFile) => void): FestivalModel {
-  const file = structuredClone(getFestival('nitq'));
+  const file = structuredClone(getFestival(KEY));
   edit(file);
-  return buildFestivalModel(file, { clubs: m.clubs, clubOfTeam: m.clubOfTeam }, FESTIVAL_EVENTS.nitq);
+  return buildFestivalModel(file, { clubs: m.clubs, clubOfTeam: m.clubOfTeam }, festivalInfo(KEY));
 }
+/** Brighton's states with these lists standing for USA Field Hockey's (a fresh model, so nothing is memoized). */
+const statesWith = (lists: NitqOfficialList[]) => qualifyStates(modelWith(() => {}), lists);
 
 describe('the rule, on Brighton’s committed results', () => {
   it('sends 12 teams of each age group: its six pool winners and its six 2nd v 3rd crossover winners', () => {
@@ -46,11 +43,12 @@ describe('the rule, on Brighton’s committed results', () => {
 
   it('settles every team once the places are taken: SF Hawks U19 in, SF Hawks U16 (4th in its pool) not', () => {
     expect(qualifyStates(m).size).toBe(m.file.teams.length);
-    expect(qualifyOf(m, teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', how: 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White' });
-    expect(qualifyOf(m, teamOf(m, 'SF Hawks U16', 1).id)).toEqual({ state: 'out', how: '4th in Pool E' });
+    const states = resultStates(m);
+    expect(states.get(teamOf(m, 'SF Hawks U19', 2).id)).toEqual({ state: 'qualified', official: false, how: 'Won 2nd v 3rd crossover, 4–1 v FDL U19 White' });
+    expect(states.get(teamOf(m, 'SF Hawks U16', 1).id)).toEqual({ state: 'out', official: false, how: '4th in Pool E' });
     // U-19's one pool of four has no 4th v 4th crossover: its 4th is out once the 12 places are taken.
-    expect(qualifyOf(m, teamOf(m, 'Pinnacle Charcoal', 2).id)).toEqual({ state: 'out', how: '4th in Pool D' });
-    expect(qualifyOf(m, teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', how: 'Lost 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
+    expect(states.get(teamOf(m, 'Pinnacle Charcoal', 2).id)).toEqual({ state: 'out', official: false, how: '4th in Pool D' });
+    expect(states.get(teamOf(m, 'FDL U19 White', 2).id)).toEqual({ state: 'out', official: false, how: 'Lost 2nd v 3rd crossover, 1–4 v SF Hawks U19' });
   });
 
   it('counts a pool winner in before its 1st v 1st crossover is played, and a 2nd v 3rd side only once it is won', () => {
@@ -65,7 +63,7 @@ describe('the rule, on Brighton’s committed results', () => {
     const [u16] = qualifiedByDivision(before);
     expect(u16!.teams.map((t) => t.how)).toEqual(['A', 'B', 'C', 'D', 'E', 'F'].map((p) => `1st in Pool ${p}`));
     expect(u16!.meta).toBe('6 of 12 places decided');
-    expect(qualifyOf(before, teamOf(before, 'SF Hawks U19', 2).id)).toEqual({ state: 'open', how: null });
+    expect(qualifyOf(before, teamOf(before, 'SF Hawks U19', 2).id)).toEqual({ state: 'open', official: false, how: null });
   });
 
   it('leaves both sides of a level 2nd v 3rd crossover undecided: TourneyMachine posts no shoot-out', () => {
@@ -87,36 +85,56 @@ describe('the rule, on Brighton’s committed results', () => {
   });
 });
 
-describe('last weekend: Collegeville', () => {
-  const file = getNitqPrevious()!;
 
-  it('is what pnpm build-nitq-previous writes from the capture and USA Field Hockey’s list', () => {
-    expect(NitqPreviousFileSchema.parse(JSON.parse(readFileSync(path.join(REPO, NITQ_PREVIOUS_FILE), 'utf8')))).toEqual(file);
-    expect(buildNitqPrevious(readRankingEditions(REPO))).toEqual(file);
-    expect(file.id).toBe(PREVIOUS.edition);
-    expect([file.name, file.place, file.start, file.end]).toEqual(['2026 Ursinus College NITQ', 'Collegeville, Pa.', '2026-12-12', '2026-12-13']);
-  });
+describe('USA Field Hockey’s lists', () => {
+  const lists = getNitqOfficial().lists;
+  const sites = nitqSites().map((s) => ({ ...s, m: festivalModel(s.key) }));
 
-  it('ties each listed name to one team by its words', () => {
-    expect(nameWords('Next Level (PA) U16 Maize')).toBe(nameWords('Next Level (PA) Maize'));
-    expect(nameWords('PowerHouse U19 Bronze')).toBe(nameWords('Powerhouse Bronze'));
-    expect(nameWords('Hymax Tigers U19')).toBe(nameWords('Hymax Tigers'));
-    expect(nameWords('New Heights U16 Blue')).not.toBe(nameWords('New Heights Black'));
-  });
-
-  it('USA Field Hockey’s 12 per age group are exactly the rule’s: the pool winners and the 2nd v 3rd winners', () => {
-    for (const d of file.divisions) {
-      const rule = new Set<string>();
-      for (const c of d.crossovers) {
-        const places = c.sides.map((s) => s.place).sort().join('v');
-        if (places === '1v1') for (const s of c.sides) rule.add(s.team);
-        if (places === '2v3' && c.winner !== null) rule.add(c.sides[c.winner].team);
-      }
-      expect(d.qualified.length, d.name).toBe(12);
-      expect([...rule].sort(), d.name).toEqual(d.qualified.map((q) => q.team).sort());
-      // Six pool winners, and every pool winner is listed.
-      const winners = d.pools.map((p) => p.rows[0]!.team);
-      expect(winners.every((w) => rule.has(w)), d.name).toBe(true);
+  it('name a committed site’s tournament, each list one age group of it, each name one team of that division', () => {
+    expect(lists.length).toBeGreaterThan(0);
+    for (const list of lists) {
+      const site = sites.find((s) => s.file.tournament.id === list.tournamentId);
+      expect(site, list.heading).toBeTruthy();
+      const division = site!.m.file.divisions.find((d) => d.short.slice(0, 3) === list.age)!;
+      expect(officialIds(site!.m, division.key, lists)?.size, `${site!.site.slug} ${list.age}`).toBe(list.teams.length);
     }
+  });
+
+  it('agree with the rule on every site committed: the same 12 teams, so the rule holds for the format played', () => {
+    for (const { site, m: model } of sites) {
+      for (const d of model.file.divisions) {
+        const listed = officialIds(model, d.key, lists);
+        if (!listed) continue;
+        const derived = [...resultStates(model)].filter(([id, q]) => q.state === 'qualified' && model.teamById.get(id)!.divisionKey === d.key).map(([id]) => id);
+        expect(new Set(derived), `${site.slug} ${d.short}`).toEqual(listed);
+      }
+    }
+  });
+
+  it('mark a listed site’s teams official, and override the rule where they differ', () => {
+    const sfHawks = teamOf(m, 'SF Hawks U19', 2);
+    const fdl = teamOf(m, 'FDL U19 White', 2);
+    const u19 = m.file.teams.filter((t) => t.divisionKey === 2);
+    const derived = [...resultStates(m)].filter(([id, q]) => q.state === 'qualified' && u19.some((t) => t.id === id)).map(([id]) => m.teamById.get(id)!.name);
+    // A made-up list that has FDL in SF Hawks' place.
+    const list: NitqOfficialList = { age: 'U19', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams: derived.map((n) => (n === sfHawks.name ? fdl.name : n)) };
+    const states = statesWith([list]);
+    expect(states.get(fdl.id)).toEqual({ state: 'qualified', official: true, how: 'On USA Field Hockey’s list' });
+    expect(states.get(sfHawks.id)).toEqual({ state: 'out', official: true, how: '2nd in Pool C' });
+    // The other division has no list: its teams stay the rule's.
+    expect(states.get(teamOf(m, 'SF Hawks U16', 1).id)?.official).toBe(false);
+  });
+
+  it('are ignored, the rule standing, when a name cannot be tied to one team', () => {
+    const u19 = m.file.teams.filter((t) => t.divisionKey === 2).slice(0, 12).map((t) => t.name);
+    const list: NitqOfficialList = { age: 'U19', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams: [...u19.slice(0, 11), 'Nobody FHC'] };
+    const states = statesWith([list]);
+    expect([...states.values()].some((q) => q.official)).toBe(false);
+  });
+
+  it('tie names by their words, whatever the age token and punctuation', () => {
+    expect(nitqNameWords('Next Level (PA) Maize')).toBe(nitqNameWords('Next Level PA Maize U16'));
+    expect(nitqNameWords('X-Calibur FHC Steel')).toBe(nitqNameWords('X-Calibur FHC Steel U-16'));
+    expect(nitqNameWords('SF Hawks U19')).toBe('hawks sf');
   });
 });

@@ -5,9 +5,12 @@
  * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), at /festival.
  * - `shootingstar`: Performance Sport Events' Shooting Star Thanksgiving 2026 (Glen Allen and Midlothian, Va.,
  *   Nov 27-29), at /shootingstar (owner ask, 2026-11-28: "do the same things we did for the Festival").
- * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifier at the Legacy Center, Brighton, Mich. (Dec 19-20,
- *   2026), the qualifier SF Hawks enter, at /nitq (owner ask, 2026-12-18: "add a tournament page for the national
- *   indoor qualifier"; DESIGN §49). Read from TourneyMachine's HTML pages: its JSON feed is closed (`source`).
+ * - `nitq`: USA Field Hockey's National Indoor Tournament Qualifiers, 2026-27: fourteen regional sites, Dec 12 to Jan
+ *   18, each its own tournament (lib/festival/nitq-season.ts). The season hub is /nitq; each site's pages are the
+ *   family's, at /nitq/<site>, with this entry's facts and the site's own base, place and tournament (nitqSiteEvent).
+ *   Owner asks, 2026-12-18: "add a tournament page for the national indoor qualifier" (Brighton, DESIGN §49), and
+ *   2026-12-20: "continue to track the qualifiers through each weekend" (DESIGN §49.8). Read from TourneyMachine's
+ *   HTML pages: its JSON feed is closed (`source`).
  * - `winterescape`: the NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027),
  *   run by the NFHCA with Performance Sport Events, at /winterescape. It had a pre-event page (DESIGN §38) until its
  *   schedule went up on TourneyMachine (found 2026-12-20; owner ask that day: "Create a PR for the Winter Escape
@@ -18,11 +21,15 @@
  * data/field-hockey/<dataName>.json.
  */
 
+import type { NitqSite } from './nitq-season';
+
 export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq', 'winterescape'] as const;
 export type FestivalEventId = (typeof FESTIVAL_EVENT_IDS)[number];
 
 export interface FestivalEventInfo {
   id: FestivalEventId;
+  /** An NITQ site's slug (lib/festival/nitq-season.ts) when these are a site's facts; absent for an event's own. */
+  site?: string;
   /** The pages' URL base: '/festival'. */
   base: string;
   /** The event as page titles name it: 'National Hockey Festival'. */
@@ -110,7 +117,7 @@ export interface FestivalEventInfo {
    */
   source: 'feed' | 'pages';
   /** The venue as the organizer's pages give it, for a 'pages' event (the feed's ComplexDictionary otherwise). */
-  venue: { name: string; address: string; city: string; state: string; zip: string } | null;
+  venue: { name: string; address?: string; city: string; state: string; zip?: string } | null;
   /**
    * What the placement games are called: 'finals' (the festival's and Shooting Star's words) or 'crossovers' (the
    * NITQ's: TourneyMachine heads them "Pools A and F Crossovers" and USA Field Hockey's indoor regulations speak of
@@ -207,14 +214,16 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     cronClearHoursUtc: [],
     qualifying: null,
   },
+  // The season's shared facts; each site's base, names, tournament and venue are nitqSiteEvent's.
   nitq: {
     id: 'nitq',
     base: '/nitq',
-    title: 'National Indoor Tournament Qualifier',
-    short: 'National Indoor Tournament Qualifier in Brighton',
-    navLabel: 'Indoor qualifier',
+    title: 'National Indoor Tournament Qualifiers',
+    short: 'National Indoor Tournament Qualifiers',
+    navLabel: 'Indoor qualifiers',
     organizer: 'USA Field Hockey',
-    tournamentId: 'h20261210104552317114ec94fb4a946',
+    // No one tournament: each site's is its file's (scripts/fetch-nitq.ts finds it).
+    tournamentId: '',
     infoUrl: 'https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq',
     infoLabel: 'USA Field Hockey’s site',
     dataName: 'nitq',
@@ -233,9 +242,9 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     dropTeamsWithoutGames: false,
     defaultFormat: 'Indoor',
     siteNames: {},
-    noticeMeta: 'Brighton, Mich. · Dec 19–20',
+    noticeMeta: '14 sites · Dec 12–Jan 18',
     source: 'pages',
-    venue: { name: 'Legacy Center', address: '9299 Goble Dr', city: 'Brighton', state: 'MI', zip: '48116' },
+    venue: null,
     placementWord: 'crossovers',
     placementTie: 'shoot-out',
     cronClearHoursUtc: [13],
@@ -288,6 +297,38 @@ export function festivalEvent(id: string): FestivalEventInfo {
   const info = (FESTIVAL_EVENT_IDS as readonly string[]).includes(id) ? FESTIVAL_EVENTS[id as FestivalEventId] : undefined;
   if (!info) throw new Error(`unknown event ${id}: expected one of ${FESTIVAL_EVENT_IDS.join(', ')}`);
   return info;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** 'Dec 19–20', 'Dec 27', 'Dec 31–Jan 1'. */
+function dates(start: string, end: string): string {
+  const [, sm, sd] = start.split('-').map(Number);
+  const [, em, ed] = end.split('-').map(Number);
+  if (start === end) return `${MONTHS[sm! - 1]} ${sd}`;
+  return sm === em ? `${MONTHS[sm! - 1]} ${sd}–${ed}` : `${MONTHS[sm! - 1]} ${sd}–${MONTHS[em! - 1]} ${ed}`;
+}
+
+/**
+ * One NITQ site's facts (DESIGN §49.8): the NITQ's, with the site's base (/nitq/<slug>), names, tournament and venue.
+ * The id stays 'nitq', so every site shares the season's follow list.
+ */
+export function nitqSiteEvent(
+  site: Pick<NitqSite, 'slug' | 'city' | 'place' | 'startDate' | 'endDate'>,
+  tournament: { id: string; venue: { name: string; address?: string; city: string; state: string; zip?: string } },
+): FestivalEventInfo {
+  const nitq = FESTIVAL_EVENTS.nitq;
+  return {
+    ...nitq,
+    site: site.slug,
+    base: `${nitq.base}/${site.slug}`,
+    title: `Indoor Qualifier: ${site.city}`,
+    short: `National Indoor Tournament Qualifier in ${site.city}`,
+    navLabel: `NITQ ${site.city}`,
+    tournamentId: tournament.id,
+    noticeMeta: `${site.place} · ${dates(site.startDate, site.endDate)}`,
+    venue: tournament.venue,
+  };
 }
 
 /**

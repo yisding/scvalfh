@@ -49,10 +49,11 @@ const utcTime = z
 
 export const FestivalVenueSchema = z.object({
   name: text,
-  address: text,
+  /** Absent for an NITQ site whose venue no source gives beyond its name and town (lib/festival/nitq-season.ts). */
+  address: text.optional(),
   city: text,
   state: text,
-  zip: text,
+  zip: text.optional(),
   /** The feed's coordinates; absent for an event read from TourneyMachine's HTML pages, which print none (the NITQ). */
   lat: z.number().optional(),
   lng: z.number().optional(),

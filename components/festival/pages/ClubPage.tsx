@@ -14,7 +14,7 @@ import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import ExternalLink from '../../ui/ExternalLink';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalClubSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalEventOf, festivalInfo, festivalClubSlugs, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -33,15 +33,15 @@ import { festivalModel } from '../festival-model';
  * day → slot strips) → h2 per team (→ h3 Games, Pool, Finals). Field hockey's alone; takes the root OG card.
  */
 
-export function clubStaticParams(event: FestivalEventId): { club: string }[] {
+export function clubStaticParams(event: FestivalKey): { club: string }[] {
   return HAS_FESTIVAL ? festivalClubSlugs(event).map((club) => ({ club })) : [];
 }
 
-export function clubMetadata(event: FestivalEventId, club: string): Metadata {
+export function clubMetadata(event: FestivalKey, club: string): Metadata {
   const view = HAS_FESTIVAL ? buildClubView(club, festivalModel(event)) : null;
   // No notFound() here: the page itself 404s.
   if (!view) return { title: 'Club not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const hasFinals = festivalModel(event).file.games.some((g) => g.kind === 'placement');
   const title = `${view.name} at the ${info.short}`;
   const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams.length, 'team')} (${view.meta[1]}), every game by day and time, pool tables${hasFinals ? ` and ${placementNouns(info).many}` : ''}, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
@@ -53,7 +53,7 @@ export function clubMetadata(event: FestivalEventId, club: string): Metadata {
   };
 }
 
-export function ClubPage({ event, club }: { event: FestivalEventId; club: string }) {
+export function ClubPage({ event, club }: { event: FestivalKey; club: string }) {
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildClubView(club, m) : null;
   if (!view) notFound();
@@ -77,7 +77,7 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
       />
       {view.description ? <p className="mt-3 mb-0 max-w-prose text-body text-ink-2">{view.description}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-        <FollowClubButton slugs={view.slugs} name={view.name} event={event} />
+        <FollowClubButton slugs={view.slugs} name={view.name} event={festivalEventOf(event)} />
         {view.website ? (
           <ExternalLink href={view.website} className="sx-action">
             Club website
@@ -187,7 +187,7 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
             <p className="m-0 text-cell text-ink-2">
               {[card.team.poolName, card.record ? `${card.record}, ${plural(card.pts, 'pt')}` : null, card.place?.words].filter(Boolean).join(' · ')}
             </p>
-            <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={event} />
+            <FollowButton slug={card.team.slug} name={`${card.team.name} (${card.team.divisionShort})`} event={festivalEventOf(event)} />
           </div>
           {card.note ? <p className="sx-note">{card.note}</p> : null}
           <h3 className="mt-4 mb-1 text-lead text-ink">Games</h3>

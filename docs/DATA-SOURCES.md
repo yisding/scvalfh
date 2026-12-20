@@ -5317,6 +5317,19 @@ which settled the bullets marked "2026-12-12".
 
 ### 1.16d NATIONAL INDOOR TOURNAMENT QUALIFIER — TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, `data/field-hockey/nitq-clubs.json`)
 
+**Since 2026-12-20 the whole season (DESIGN §49.8).** `data/field-hockey/nitq.json` holds every site read so far,
+`{ sites: { <slug>: … } }`, each entry read from its own tournament's pages as below by `pnpm fetch-nitq`
+(`scripts/fetch-nitq.ts`). The sites, their towns, dates and age groups are USA Field Hockey's "2026-27 NITQ Host
+Locations" table on its season page (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, read 2026-12-20),
+kept in `lib/festival/nitq-season.ts`. A site's tournament is found in the search below: the hit whose `customer` is
+"USA Field Hockey", whose `orderByDate` is the site's first day (YYYYMMDD) and whose `cityStates` holds the site's
+"City, ST"; its id is in its `link`. The venue is the tournament's title less the year and "NITQ" ("2026 Ithaca
+College NITQ"), unless the host table's source names it (Brighton's Legacy Center). On 2026-12-20 the search listed
+Collegeville (`h2026120222322767611717e9ef87146`; 36 teams, 54 games, six pools of three per division), Brighton,
+Ithaca (`h20261211142502628f95a89b0a09743`; 48 teams, 96 games, six pools of four) and Downingtown
+(`h202612191954499434c2b27ecd9c841`; 47 teams, 92 games on Dec 27), all in the format below. The feed stayed closed
+for all four. The rest of this section is Brighton's, as first read.
+
 USA Field Hockey's 2026-27 National Indoor Tournament Qualifier at the Legacy Center, 9299 Goble Dr, Brighton, MI 48116
 (Sat Dec 19 U-16 girls, Sun Dec 20 U-19 girls; `/nitq`, DESIGN §49). Found 2026-12-18 through TourneyMachine's public
 search, `https://api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, which listed three 2026-27 NITQ sites
@@ -5334,8 +5347,8 @@ Complex NITQ", divisions "U-16 Girls" (`h20261210104552322bd80185d1d3046`) and "
   each division's name and hex id) and `Public/Results/Division.aspx?IDTournament=…&IDDivision=…` (about 215-260 KB:
   the pool tables in TourneyMachine's order with W, L, T, P, GD and GS, every game row with its number, day, time,
   "Legacy Center - Field 1", sides with `data-teamid` once named, and scores once posted, and the bracket drawing,
-  whose `game selectable` boxes give each crossover's left/top). Read by `scripts/fetch-festival.ts` (`--event nitq`,
-  `source: 'pages'`) through `lib/sources/tourneymachine-pages.ts`; the pages as read on 2026-12-18 are
+  whose `game selectable` boxes give each crossover's left/top). Read by `scripts/fetch-nitq.ts` (first by
+  `scripts/fetch-festival.ts --event nitq`, which now refuses it) through `lib/sources/tourneymachine-pages.ts`; the pages as read on 2026-12-18 are
   `tests/fixtures/nitq/` (`tests/nitq-normalize.test.ts`). They hold no coordinates, no game state but the score,
   no pool or game keys, and, once a crossover side is filled, no word of the pool place it came from (DESIGN §49.1).
 - **Structure on 2026-12-18.** Six pools per division (U-16: 4, 4, 3, 3, 4, 4 teams; U-19: 3, 3, 3, 4, 3, 3), every
@@ -5355,8 +5368,10 @@ club of the festival's or Shooting Star's clubs files, copied with their quoted 
 IFHCK, Pinnacle Field Hockey, San Francisco Hawks (site club `sf-hawks`, Northern California; the winter teams quote
 above), Texas Pride and Windy City.
 
-**Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each day of play: the 30-byte
-version check each time, the three pages (about 540 KB) only when it moved.
+**Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each site's days of play: the
+30-byte version check of each site playing that day (up to four), and a site's pages (about 540 KB for two divisions)
+only when its stamp moved; daily through December and January, one search (about 3 KB) when a site has no tournament
+yet, and USA Field Hockey's qualified-teams page (§1.16j, about 310 KB).
 
 ### 1.16e REGIONAL CLUB CHAMPIONSHIPS, REGIONS 3–10 — TourneyMachine's pages, for a rating (`data/field-hockey/ranking-results/`)
 
@@ -5404,11 +5419,9 @@ dozen-odd sites a season; 12 per age group from each site go to the NIT) are kep
   `scripts/lib/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
   --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
-  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. Collegeville's capture also feeds the
-  /nitq hub's "Last weekend" (`data/field-hockey/nitq-previous.json`, written by `pnpm build-nitq-previous`; DESIGN
-  §49.7), with USA Field Hockey's "2027 NIT Qualified Teams" (`…/events/2027/february/12/nit/qualified`: each site, its
-  day per age group, a Results link to the division's TourneyMachine page and the 12 teams, names shortened: "Next
-  Level (PA) Maize" for TourneyMachine's "Next Level (PA) U16 Maize").
+  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating. (Collegeville's capture fed the /nitq
+  hub's "Last weekend" until DESIGN §49.8 made every site its own pages; USA Field Hockey's "2027 NIT Qualified Teams"
+  is now read by itself, §1.16j.)
 - **Who qualifies**: 12 teams per age group per site, not 12 across all sites (the season page's "Only the top 12 teams
   advance to the NIT" reads either way). Where a site plays six pools and 1st v 1st, 2nd v 3rd and 4th v 4th
   crossovers, the 12 listed are each pool's winner and each 2nd v 3rd crossover's winner: Collegeville 2026 and Ithaca
@@ -5534,6 +5547,23 @@ team, site club `norcal-impact`, the one Northern California entry), all in the 
 
 **Budget.** `.github/workflows/update-data-winterescape.yml`, a run every 10 minutes through each day of play: the
 30-byte version check each time, the five pages (about 1.7 MB, 1.1 MB of it the Open division's) only when it moved.
+
+### 1.16j USA FIELD HOCKEY'S NIT QUALIFIED TEAMS — its page (`data/field-hockey/nitq-qualified.json`)
+
+`https://www.usafieldhockey.com/events/2027/february/12/nit/qualified` ("2027 NIT Qualified Teams"), read 2026-12-20 for
+DESIGN §49.8 by `pnpm fetch-nitq --official` through `lib/sources/usafh-nit-qualified.ts`; the two age groups' headings
+and tables as read are `tests/fixtures/nitq/usafh-qualified.html`.
+
+- **Shape.** One rich-text block: `<h4 id="U_16_Girls_NIT_Qualified_Teams_">`, then one `<table>` per site whose head
+  reads "Ursinus College | December 12 | Results" (the link opens the division on TourneyMachine,
+  `IDTournament=h2026120222322767611717e9ef87146&IDDivision=…`), its body cells the team names three to a row; then the
+  same under `U_19_Girls_NIT_Qualified_Teams_`. On 2026-12-20 it listed Collegeville alone, 12 per age group.
+- **Names.** As USA Field Hockey prints them, often shortened from TourneyMachine's: "Next Level (PA) Maize" for "Next
+  Level (PA) U16 Maize", "Hymax Lions" for "Hymax U16 Lions". A name is tied to the one team of its site and age group
+  with the same words, leaving out "U16"/"U19", punctuation and letter case (`nitqNameWords`); a list with a name that
+  hits no team, or two, is ignored and the results' reading stands.
+- **When.** Posted a day or two after a site plays (Collegeville, December 12-13, was up by December 20). The refresh
+  reads it daily; a page with neither heading, or a table it cannot read, keeps the committed lists.
 
 ## 2. Verified constants for 2026-27
 

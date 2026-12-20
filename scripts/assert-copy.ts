@@ -99,7 +99,7 @@ import { profileLabel } from '../components/teams/roster-view';
 import { SPORT_WORDS } from '../components/commits/commit-view';
 import { getCommitsFile } from '../lib/players/commits';
 import { getSnapshot } from '../lib/data';
-import { FESTIVAL_EVENT_IDS, festivalClubs, getFestival } from '../lib/festival/festival';
+import { festivalClubs, getFestival, nitqSites, type FestivalKey } from '../lib/festival/festival';
 import { readPastEditions } from '../lib/past-results/past-results';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { gameSentence } from '../components/history/bracket-view';
@@ -287,7 +287,7 @@ function ncvaProperNouns(): string[] {
  * Longest first, so a team name goes before its club's shorter one.
  */
 const EVENT_NAMES: string[] = [
-  ...FESTIVAL_EVENT_IDS.flatMap((event) => [
+  ...(['festival', 'shootingstar', ...nitqSites().map((s) => s.key)] as FestivalKey[]).flatMap((event) => [
     ...getFestival(event).teams.flatMap((t) => [t.name, t.slug]),
     ...festivalClubs(event).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
   ]),

@@ -32,12 +32,13 @@ import { liveWindowsOf } from '../../components/festival/pages/EventLayout';
 import { shortRefreshWindows } from '../../lib/festival/festival-crons';
 import {
   FESTIVAL_EVENTS,
-  FESTIVAL_EVENT_IDS,
   festivalSlots,
   getFestival,
   getFestivalClubsFile,
+  nitqSites,
   resolveFestivalClubs,
   type FestivalFile,
+  type FestivalKey,
 } from '../../lib/festival/festival';
 import { REPO } from '../helpers';
 import { stripTags } from './html-text';
@@ -226,6 +227,9 @@ describe('a game in progress on the pages', () => {
   });
 });
 
+/** Every tournament with pages: the two events, and each NITQ site posted (DESIGN §49.8). */
+const ALL_KEYS: FestivalKey[] = ['festival', 'shootingstar', ...nitqSites().map((s) => s.key)];
+
 describe('the stylesheet and the layout', () => {
   const css = readFileSync(path.join(REPO, 'app/globals.css'), 'utf8');
 
@@ -235,7 +239,7 @@ describe('the stylesheet and the layout', () => {
   });
 
   it('an event with no game in progress carries no clock; one with a game in progress carries its windows', () => {
-    for (const event of FESTIVAL_EVENT_IDS) {
+    for (const event of ALL_KEYS) {
       const file = getFestival(event);
       const live = file.games.some((g) => g.status === 'live');
       const windows = liveWindowsOf(event);
@@ -247,7 +251,7 @@ describe('the stylesheet and the layout', () => {
   it('both events are over: every game is final, so no page has a live word and no layout a clock', () => {
     // The last refresh of each event (2026-11-28 and 2026-11-29) left every game final. Should a later season's
     // refresh run through this suite mid-event, the structural tests above still hold; this one is the 2026 record.
-    for (const event of FESTIVAL_EVENT_IDS) {
+    for (const event of ALL_KEYS) {
       const file = getFestival(event);
       if (file.tournament.endDate > '2026-11-29') continue;
       expect(file.games.filter((g) => g.status !== 'final'), event).toEqual([]);

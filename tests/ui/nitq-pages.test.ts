@@ -1,8 +1,12 @@
 /**
- * The /nitq pages (app/nitq/**, DESIGN §49), rendered on the committed data: the same pages as /festival's
- * (components/festival/pages/*), with the event's own params, metadata, links, follow hooks and copy. Its placement
- * games are crossovers, never "finals"; its rules are USA Field Hockey's indoor regulations; and SF Hawks, its one
- * California club, gets the hub's California section.
+ * The /nitq pages (app/nitq/**, DESIGN §49, §49.8), rendered on the committed data: the season hub (/nitq), which
+ * tracks the qualifiers weekend by weekend, and each site's pages (/nitq/<site>/…), the festival family's
+ * (components/festival/pages/*) with the site's own params, metadata, links, follow hooks and copy. Placement games
+ * are crossovers, never "finals"; the rules are USA Field Hockey's indoor regulations; SF Hawks, the one California
+ * club so far, gets both hubs' California section.
+ *
+ * The refresh (.github/workflows/update-data-nitq.yml) runs this file as its non-blocking copy check, so a test here
+ * may depend on what the committed sites hold, never on how far the season has got.
  */
 
 import type { Metadata } from 'next';
@@ -11,48 +15,95 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import NitqLayout from '../../app/nitq/layout';
-import HubPage, { generateMetadata as hubMetadata } from '../../app/nitq/page';
-import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/nitq/[division]/page';
-import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/nitq/clubs/page';
-import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/nitq/clubs/[club]/page';
-import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/nitq/schedule/page';
-import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/nitq/teams/[team]/page';
+import SeasonPage, { generateMetadata as seasonMetadata } from '../../app/nitq/page';
+import SiteLayout from '../../app/nitq/[site]/layout';
+import HubPage, { generateMetadata as hubMetadata, generateStaticParams as hubParams } from '../../app/nitq/[site]/page';
+import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/nitq/[site]/[division]/page';
+import ClubsPage, { generateMetadata as clubsMetadata, generateStaticParams as clubsParams } from '../../app/nitq/[site]/clubs/page';
+import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/nitq/[site]/clubs/[club]/page';
+import SchedulePage, { generateMetadata as scheduleMetadata, generateStaticParams as scheduleParams } from '../../app/nitq/[site]/schedule/page';
+import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/nitq/[site]/teams/[team]/page';
 import { crossoversSummary } from '../../components/festival/division-view';
-import { FESTIVAL_EVENTS, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
+import { buildNitqSeasonView } from '../../components/festival/nitq-season-view';
+import {
+  festivalClubSlugs,
+  festivalDivisionSlugs,
+  festivalInfo,
+  festivalTeamSlugs,
+  getFestival,
+  getNitqOfficial,
+  nitqSites,
+  nitqTeamSlugs,
+} from '../../lib/festival/festival';
+import { NITQ_SEASON, nitqLegacyRedirects, nitqPlaces, nitqWeekends } from '../../lib/festival/nitq-season';
 import { stripTags } from './html-text';
 
-const FILE = getFestival('nitq');
-const EVENT = FESTIVAL_EVENTS.nitq;
+const KEY = 'nitq/brighton' as const;
+const FILE = getFestival(KEY);
+const EVENT = festivalInfo(KEY);
 const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
+const text = (html: string) => stripTags(html).replace(/\s+/g, ' ');
+const SITE = { site: 'brighton' };
 
-const hub = render(createElement(HubPage));
-const schedule = render(createElement(SchedulePage));
-const clubs = render(createElement(ClubsPage));
-const division = render(await DivisionPage(params({ division: 'u16' })));
-const club = render(await ClubPage(params({ club: 'san-francisco-hawks' })));
-const team = render(await TeamPage(params({ team: 'u16-sf-hawks' })));
+const season = render(createElement(SeasonPage));
+const hub = render(await HubPage(params(SITE)));
+const schedule = render(await SchedulePage(params(SITE)));
+const clubs = render(await ClubsPage(params(SITE)));
+const division = render(await DivisionPage(params({ ...SITE, division: 'u16' })));
+const club = render(await ClubPage(params({ ...SITE, club: 'san-francisco-hawks' })));
+const team = render(await TeamPage(params({ ...SITE, team: 'u16-sf-hawks' })));
 const PAGES = { hub, schedule, clubs, division, club, team };
+const collegeville = render(await HubPage(params({ site: 'collegeville' })));
 
 describe('params', () => {
-  it('prerenders every division, club and team of the event, and nothing else', () => {
-    expect(divisionParams().map((p) => p.division)).toEqual(festivalDivisionSlugs('nitq'));
-    expect(divisionParams().map((p) => p.division)).toEqual(['u16', 'u19']);
-    expect(clubParams().map((p) => p.club)).toEqual(festivalClubSlugs('nitq'));
-    expect(clubParams().map((p) => p.club)).toContain('san-francisco-hawks');
-    expect(teamParams().map((p) => p.team)).toEqual(festivalTeamSlugs('nitq'));
-    expect(teamParams().length).toBe(FILE.teams.length);
+  const slugs = nitqSites().map((s) => s.site.slug);
+
+  it('prerenders each site with a posted schedule, and no other', () => {
+    expect(hubParams().map((p) => p.site)).toEqual(slugs);
+    expect(scheduleParams().map((p) => p.site)).toEqual(slugs);
+    expect(clubsParams().map((p) => p.site)).toEqual(slugs);
+    expect(slugs).toContain('brighton');
+    expect(slugs.length).toBeLessThanOrEqual(NITQ_SEASON.sites.length);
+  });
+
+  it('prerenders every division, club and team of each site, under that site', () => {
+    for (const { site, key } of nitqSites()) {
+      const of = <T extends { site: string }>(all: T[]) => all.filter((p) => p.site === site.slug);
+      expect(of(divisionParams()).map((p) => p.division), site.slug).toEqual(festivalDivisionSlugs(key));
+      expect(of(clubParams()).map((p) => p.club), site.slug).toEqual(festivalClubSlugs(key));
+      expect(of(teamParams()).map((p) => p.team), site.slug).toEqual(festivalTeamSlugs(key));
+    }
+    expect(teamParams().length).toBe(nitqTeamSlugs().length);
+    expect(clubParams()).toContainEqual({ site: 'brighton', club: 'san-francisco-hawks' });
+  });
+
+  it('sends each of the old single-site URLs to Brighton’s, permanently, in field hockey’s build alone', () => {
+    const redirects = nitqLegacyRedirects(true);
+    expect(redirects.map((r) => [r.source, r.destination])).toEqual([
+      ['/nitq/schedule', '/nitq/brighton/schedule'],
+      ['/nitq/clubs', '/nitq/brighton/clubs'],
+      ['/nitq/clubs/:club', '/nitq/brighton/clubs/:club'],
+      ['/nitq/teams/:team', '/nitq/brighton/teams/:team'],
+      ['/nitq/u16', '/nitq/brighton/u16'],
+      ['/nitq/u19', '/nitq/brighton/u19'],
+    ]);
+    expect(redirects.every((r) => r.permanent)).toBe(true);
+    expect(nitqLegacyRedirects(false)).toEqual([]);
+    // No site may take a slug an old URL holds.
+    for (const s of NITQ_SEASON.sites) expect(['schedule', 'clubs', 'teams', 'u16', 'u19']).not.toContain(s.slug);
   });
 });
 
 describe('metadata', () => {
   const all: Array<[string, Promise<Metadata> | Metadata]> = [
-    ['/nitq', hubMetadata()],
-    ['/nitq/schedule', scheduleMetadata()],
-    ['/nitq/clubs', clubsMetadata()],
-    ['/nitq/u16', divisionMetadata(params({ division: 'u16' }))],
-    ['/nitq/clubs/san-francisco-hawks', clubMetadata(params({ club: 'san-francisco-hawks' }))],
-    ['/nitq/teams/u16-sf-hawks', teamMetadata(params({ team: 'u16-sf-hawks' }))],
+    ['/nitq', seasonMetadata()],
+    ['/nitq/brighton', hubMetadata(params(SITE))],
+    ['/nitq/brighton/schedule', scheduleMetadata(params(SITE))],
+    ['/nitq/brighton/clubs', clubsMetadata(params(SITE))],
+    ['/nitq/brighton/u16', divisionMetadata(params({ ...SITE, division: 'u16' }))],
+    ['/nitq/brighton/clubs/san-francisco-hawks', clubMetadata(params({ ...SITE, club: 'san-francisco-hawks' }))],
+    ['/nitq/brighton/teams/u16-sf-hawks', teamMetadata(params({ ...SITE, team: 'u16-sf-hawks' }))],
   ];
 
   it('every page: its title, an "Unofficial." description, its own canonical, and the root OG card', async () => {
@@ -66,145 +117,223 @@ describe('metadata', () => {
       expect(meta.openGraph?.url, path).toBe(path);
       expect(meta.openGraph?.images, path).toBeTruthy();
     }
-    expect((await all[0][1]).title).toBe('National Indoor Tournament Qualifier');
+    expect((await all[0]![1]).title).toBe('National Indoor Tournament Qualifiers');
+    expect(String((await all[1]![1]).title)).toContain('Brighton');
   });
 
   it('an unknown param gets a not-found title, not a throw', async () => {
-    expect((await divisionMetadata(params({ division: 'nope' }))).title).toBe('Division not found');
-    expect((await clubMetadata(params({ club: 'nope' }))).title).toBe('Club not found');
-    expect((await teamMetadata(params({ team: 'nope' }))).title).toBe('Team not found');
+    expect((await divisionMetadata(params({ ...SITE, division: 'nope' }))).title).toBe('Division not found');
+    expect((await clubMetadata(params({ ...SITE, club: 'nope' }))).title).toBe('Club not found');
+    expect((await teamMetadata(params({ ...SITE, team: 'nope' }))).title).toBe('Team not found');
   });
 });
 
-describe('every page', () => {
-  it('links only within /nitq among the event pages', () => {
+describe('the season hub, /nitq', () => {
+  const t = text(season);
+  const view = buildNitqSeasonView();
+
+  it('says where the season stands: the weekend, the sites played, the NIT places decided', () => {
+    expect(t).toContain('National Indoor Tournament Qualifiers');
+    expect(t).toContain(`${NITQ_SEASON.season} · 14 sites · Dec 12–Jan 18`);
+    expect(t).toMatch(/Weekend \d+ of \d+ · \d+ of 14 sites played · \d+ of 324 NIT places decided/);
+    expect(view.places).toBe(nitqPlaces('U16') + nitqPlaces('U19'));
+    expect(nitqPlaces('U16')).toBe(14 * 12);
+    expect(nitqPlaces('U19')).toBe(13 * 12);
+  });
+
+  it('leads with the weekend under way or the last played, then the next, each site linked to its pages', () => {
+    expect(season).toContain('id="weekend"');
+    expect(season.indexOf('id="weekend"')).toBeLessThan(season.indexOf('id="qualified"'));
+    expect(['This weekend', 'Last weekend']).toContain(view.current?.heading);
+    for (const s of view.current!.sites) if (s.href) expect(season).toContain(`href="${s.href}"`);
+    if (view.next) expect(season).toContain('id="next"');
+  });
+
+  it('lists every team qualified so far by age group and site, each linked to its team page at its site', () => {
+    expect(season).toContain('id="qualified"');
+    for (const age of view.ages) {
+      expect(t).toContain(age.name);
+      expect(t).toContain(`NIT ${age.nit}`);
+      for (const g of age.sites) for (const ref of g.teams) expect(season).toContain(`href="/nitq/${g.slug}/teams/${ref.slug}"`);
+    }
+    expect(t).toContain('SF Hawks U19');
+    expect(season).toContain(`href="${NITQ_SEASON.qualifiedUrl}"`);
+  });
+
+  it('marks a site Official once USA Field Hockey lists it, and names its teams as the list does', () => {
+    const lists = getNitqOfficial().lists;
+    const listed = view.ages.flatMap((a) => a.sites).filter((g) => g.official);
+    expect(listed.length).toBe(lists.length);
+    for (const g of listed) expect(g.teams).toHaveLength(12);
+    expect(t).toContain('Collegeville, Pa. Dec 12 · Official');
+    expect(t).toMatch(/Brighton, Mich\. Dec 19 · (From the results|Official)/);
+  });
+
+  it('stars a followed team wherever it is listed, keyed off the season’s one follow list', () => {
+    expect(season).toContain('[data-nitq-follow~=u19-sf-hawks] [data-fest-team=u19-sf-hawks]');
+    expect(season).not.toMatch(/\[data-(fest|star)-follow/);
+    expect(season).toMatch(/data-fest-team="u19-sf-hawks"/);
+  });
+
+  it('shows the California teams under the site they played', () => {
+    expect(season).toContain('id="california"');
+    const cal = view.california.find((c) => c.slug === 'brighton')!;
+    expect(cal.cards.map((c) => c.team.name)).toEqual(['SF Hawks U16', 'SF Hawks U19']);
+    expect(t).toContain('Did not qualify for the NIT · 4th in Pool E');
+  });
+
+  it('lists all 14 sites in date order, linking only those with a schedule, and says what the qualifiers are', () => {
+    expect(view.sites.map((s) => s.slug)).toEqual(NITQ_SEASON.sites.map((s) => s.slug));
+    for (const s of view.sites) expect(s.href === null, s.slug).toBe(s.state === 'unposted');
+    expect(t).toContain('Schedule not posted yet');
+    expect(t).toContain('Spring City, Pa. U16 only');
+    expect(season).toContain(`href="${NITQ_SEASON.infoUrl}"`);
+    expect(t).toContain('the top 12 of each age group at each site go to the National Indoor Tournament in February');
+    expect(t).not.toMatch(/\bundefined\b|\bNaN\b|champion/i);
+  });
+});
+
+describe('the season view, on parts of the season', () => {
+  const all = nitqSites();
+  const only = (...slugs: string[]) => buildNitqSeasonView(all.filter((s) => slugs.includes(s.site.slug)));
+
+  it('before any site is posted: no weekend yet, the first next, nothing qualified', () => {
+    const view = buildNitqSeasonView([]);
+    expect(view.current).toBeNull();
+    expect(view.next?.heading).toBe('First weekend');
+    expect(view.next?.dates).toBe('Dec 12–13');
+    expect(view.filled).toBe(0);
+    expect(view.status).toBe('6 weekends, starting Dec 12 · 0 of 14 sites played · 0 of 324 NIT places decided');
+  });
+
+  it('with the first weekend played: it is the last weekend, and the next lists its sites unposted', () => {
+    const view = only('collegeville');
+    expect(view.current?.heading).toBe('Last weekend');
+    expect(view.current?.sites.map((s) => [s.slug, s.state, s.official])).toEqual([['collegeville', 'final', true]]);
+    expect(view.next?.heading).toBe('Next');
+    expect(view.next?.sites.map((s) => s.slug)).toEqual(nitqWeekends()[1]!.sites.map((s) => s.slug));
+    expect(view.filled).toBe(24);
+    expect(view.status).toBe('Weekend 1 of 6 · 1 of 14 sites played · 24 of 324 NIT places decided');
+  });
+
+  it('groups each age group’s qualified teams by site, in the host table’s order', () => {
+    const view = only('collegeville', 'brighton');
+    expect(view.ages.map((a) => a.sites.map((g) => g.slug))).toEqual([
+      ['collegeville', 'brighton'],
+      ['collegeville', 'brighton'],
+    ]);
+    expect(view.ages[0]!.meta).toBe('24 of 168 places decided');
+  });
+});
+
+describe('a site’s pages', () => {
+  it('link only within the site and to the season hub among the event pages', () => {
     for (const [name, html] of Object.entries(PAGES)) {
       expect(html, name).not.toMatch(/href="\/(festival|shootingstar)/);
-      expect(html, name).toMatch(/href="\/nitq\/schedule"/);
+      expect(html, name).toMatch(/href="\/nitq\/brighton\/schedule"/);
+      expect(html, name).toContain('href="/nitq"');
+      expect(html, name).not.toMatch(/href="\/nitq\/(schedule|clubs|teams|u16|u19)\b/);
     }
   });
 
-  it('calls the placement games crossovers, never finals, and names no champion', () => {
+  it('call the placement games crossovers, never finals, and name no champion', () => {
     for (const [name, html] of Object.entries(PAGES)) {
-      const text = stripTags(html);
+      const t = stripTags(html);
       // "final" is a game's status ("0 of 41 games final") and a pool's "final order"; a placement game is never one.
-      expect(text, name).not.toMatch(/\bfinals\b|\bFinal:|\b(?:1st|2nd|3rd|4th) v \S+ final\b/i);
-      expect(text, name).not.toMatch(/champion|eliminat/i);
-      expect(text, name).not.toMatch(/\bundefined\b|\bNaN\b/);
+      expect(t, name).not.toMatch(/\bfinals\b|\bFinal:|\b(?:1st|2nd|3rd|4th) v \S+ final\b/i);
+      expect(t, name).not.toMatch(/champion|eliminat/i);
+      expect(t, name).not.toMatch(/\bundefined\b|\bNaN\b/);
     }
     expect(stripTags(schedule)).toContain('1st v 1st crossover');
   });
 
-  it('prints the venue’s single site nowhere on a game row: "Field 1" alone', () => {
+  it('print the venue’s single site nowhere on a game row: "Field 1" alone', () => {
     const statuses = [...schedule.matchAll(/<div class="sx-game-status"><span>([^<]*)<\/span>/g)].map((x) => x[1]);
     expect(statuses.length).toBe(FILE.games.length);
     for (const s of statuses) expect(s).toMatch(/^Field \d+$/);
   });
 });
 
-describe('the hub', () => {
-  it('ships a hidden "Your teams" card for every team, keyed off the event’s own <html> stamp', () => {
+describe('a site’s hub', () => {
+  it('ships a hidden "Your teams" card for every team, each shown by its own slug in the season’s follow list', () => {
     expect(hub.match(/data-fest-card="/g)?.length).toBe(FILE.teams.length);
-    expect(hub).toContain('html[data-nitq-follow] [data-fest-empty]{display:none!important}');
+    expect(hub).toContain('[data-nitq-follow~=u16-sf-hawks] [data-fest-empty]');
+    expect(hub).not.toContain('html[data-nitq-follow] [data-fest-empty]');
     expect(hub).not.toMatch(/\[data-(fest|star)-follow/);
   });
 
   it('has a California section with SF Hawks’ two teams', () => {
     expect(hub).toContain('id="california"');
-    const text = stripTags(hub);
-    expect(text).toContain('Northern California');
-    expect(text).toContain('SF Hawks U16');
-    expect(text).toContain('SF Hawks U19');
+    const t = text(hub);
+    expect(t).toContain('Northern California');
+    expect(t).toContain('SF Hawks U16');
+    expect(t).toContain('SF Hawks U19');
   });
 
   it('says what the qualifier is, where its rules come from, and that it has no live state', () => {
-    const text = stripTags(hub).replace(/\s+/g, ' ');
-    expect(text).toContain('12 teams of each age group at each site go to the NIT');
-    expect(text).not.toContain('across all qualifiers');
-    expect(text).toContain('U-16 plays Saturday, U-19 Sunday');
-    expect(text).toContain('two 12.5-minute halves');
-    expect(text).toContain('Tied — shoot-out');
-    expect(text).toContain('only as to come or final');
+    const t = text(hub);
+    expect(t).toContain('one of USA Field Hockey’s fourteen regional National Indoor Tournament Qualifiers');
+    expect(t).toContain('12 teams of each age group at each site go to the NIT');
+    expect(t).toContain('two 12.5-minute halves');
+    expect(t).toContain('Tied — shoot-out');
+    expect(t).toContain('only as to come or final');
     expect(hub).toContain(`href="${EVENT.rulesUrl}"`);
     expect(hub).toContain(`href="${EVENT.infoUrl}"`);
+    expect(hub).toContain('href="/nitq#qualified"');
   });
 });
 
 describe('who has qualified for the NIT (DESIGN §49.7)', () => {
   it('the hub opens with each age group’s 12, pool winners first, and links USA Field Hockey’s list', () => {
-    const text = stripTags(hub).replace(/\s+/g, ' ');
+    const t = text(hub);
     expect(hub.indexOf('id="qualified"')).toBeGreaterThan(-1);
     expect(hub.indexOf('id="qualified"')).toBeLessThan(hub.indexOf('id="your-teams"'));
-    expect(text).toContain('Qualified for the NIT 24 of 24 places decided');
-    expect(text).toContain('each pool’s winner and the winner of each 2nd v 3rd crossover');
-    expect(text).toContain('U16 12 of 12 places decided Texas Pride Red 1st in Pool A');
-    expect(text).toContain('SF Hawks U19 Won 2nd v 3rd crossover, 4–1 v FDL U19 White');
-    expect(hub).toContain(`href="${EVENT.qualifying!.listUrl}"`);
+    expect(t).toContain('Qualified for the NIT 24 of 24 places decided');
+    expect(t).toContain('each pool’s winner and the winner of each 2nd v 3rd crossover');
+    expect(t).toMatch(/U16 12 of 12 places decided( · Official)? Texas Pride Red 1st in Pool A/);
+    expect(t).toContain('SF Hawks U19 Won 2nd v 3rd crossover, 4–1 v FDL U19 White');
+    expect(hub).toContain(`href="${NITQ_SEASON.qualifiedUrl}"`);
+  });
+
+  it('a site USA Field Hockey has listed says so, and names its list’s teams', () => {
+    const t = text(collegeville);
+    expect(t).toContain('U16 12 of 12 places decided · Official');
+    expect(t).toContain('As USA Field Hockey lists them');
+    for (const name of ['Electric Surge', 'X-Calibur FHC U16 Steel']) expect(t).toContain(name);
   });
 
   it('every card and team page says whether its team qualified, and how', () => {
     expect(hub.match(/data-nit-qualify="qualified"/g)?.length).toBeGreaterThanOrEqual(24);
-    const california = stripTags(hub.slice(hub.indexOf('id="california"'), hub.indexOf('id="latest"'))).replace(/\s+/g, ' ');
+    const california = text(hub.slice(hub.indexOf('id="california"'), hub.indexOf('id="latest"')));
     expect(california).toContain('Qualified for the NIT · Won 2nd v 3rd crossover');
     expect(california).toContain('Did not qualify for the NIT · 4th in Pool E');
-    expect(stripTags(team).replace(/\s+/g, ' ')).toContain('NIT Did not qualify · 4th in Pool E');
+    expect(text(team)).toContain('NIT Did not qualify · 4th in Pool E');
   });
 
   it('the division page lists its own age group’s 12', () => {
-    const text = stripTags(division).replace(/\s+/g, ' ');
+    const t = text(division);
     expect(division).toContain('href="#qualified"');
-    expect(text).toContain('Qualified for the NIT 12 of 12 places decided');
-    expect(text).not.toContain('SF Hawks U19');
-  });
-});
-
-describe('last weekend: Collegeville', () => {
-  it('the hub shows each age group’s qualified teams, its crossovers and its pool tables, after Up next', () => {
-    const text = stripTags(hub).replace(/\s+/g, ' ');
-    expect(hub).toContain('id="last-weekend"');
-    expect(hub.indexOf('id="last-weekend"')).toBeLessThan(hub.indexOf('id="divisions"'));
-    expect(text).toContain('Last weekend: Collegeville Collegeville, Pa. · Dec 12–13');
-    expect(text).toContain('U-16 Girls Sat Dec 12');
-    expect(text).toContain('U-19 Girls Sun Dec 13');
-    expect(text.match(/Qualified for the NIT \(12\)/g)?.length).toBe(2);
-    expect(text).toContain('Electric Surge Q 7–0 PA United U16 Silver Q 1st v 1st crossover · Pool A v Pool F · B1');
-    expect(text).toContain('Pool tables');
-    expect(hub).toContain('href="#last-weekend"');
+    expect(t).toContain('Qualified for the NIT 12 of 12 places decided');
+    expect(t).not.toContain('SF Hawks U19');
   });
 });
 
 describe('crossovers', () => {
   it('the division page lists each pair of pools’ pairings, the mirrored 2nd v 3rd once', () => {
-    const text = stripTags(division).replace(/\s+/g, ' ');
-    expect(text).toContain('Pool A v Pool F: 1st v 1st, 2nd v 3rd both ways and 4th v 4th');
-    expect(text).toContain('A crossover level at the end goes straight to a shoot-out.');
+    const t = text(division);
+    expect(t).toContain('Pool A v Pool F: 1st v 1st, 2nd v 3rd both ways and 4th v 4th');
+    expect(t).toContain('A crossover level at the end goes straight to a shoot-out.');
     expect(division).toContain('id="bracket"');
-    // Level teams are not listed A–Z on the NITQ's pages (Pool A at 0-0 starts with Texas Pride Red).
-    expect(text).toContain('TourneyMachine’s order among them settles nothing.');
-    expect(text).not.toContain('alphabetically');
+    expect(t).toContain('TourneyMachine’s order among them settles nothing.');
+    expect(t).not.toContain('alphabetically');
   });
 
-  it('a team page says which crossover each place in its pool feeds, or, once named in one, that crossover', () => {
-    const text = stripTags(team).replace(/\s+/g, ' ');
-    // The committed data is a refresh of the live event: before TourneyMachine names SF Hawks U16 in a crossover the
-    // page lists every place's crossover; after, the one it plays.
-    const sf = FILE.teams.find((t) => t.slug === 'u16-sf-hawks')!;
-    const named = FILE.games.find((g) => g.number.startsWith('B') && g.sides.some((x) => x.teamId === sf.id));
-    if (!named) {
-      expect(text).toContain('If 1st in Pool E: 1st v 1st crossover v Pool B 1st');
-      expect(text).toContain('If 4th in Pool E: 4th v 4th crossover v Pool B 4th');
-    } else {
-      const own = named.sides.find((x) => x.teamId === sf.id)!;
-      const other = named.sides.find((x) => x !== own)!;
-      const place = own.source!.place;
-      const ordinal = ['1st', '2nd', '3rd', '4th'][place - 1]!;
-      const pairing = ['1st v 1st', '2nd v 3rd', '3rd v 2nd', '4th v 4th'][place - 1]!;
-      expect(text).toMatch(
-        new RegExp(`(Finished )?${ordinal} in Pool E: ${pairing} crossover v ${other.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
-      );
-      expect(text).not.toContain('If 1st in Pool E');
-      expect(text).toContain(`${named.number} in the crossovers`);
-    }
+  it('a team page names the crossover it played', () => {
+    const t = text(team);
+    const sf = FILE.teams.find((x) => x.slug === 'u16-sf-hawks')!;
+    const named = FILE.games.find((g) => g.kind === 'placement' && g.sides.some((x) => x.teamId === sf.id))!;
+    expect(t).toContain(`${named.number} in the crossovers`);
+    expect(t).not.toContain('If 1st in Pool E');
   });
 
   it('crossoversSummary of no columns says only what holds for any', () => {
@@ -212,44 +341,47 @@ describe('crossovers', () => {
   });
 });
 
-describe('the layout', () => {
-  it('ships the follow stylesheet keyed off data-nitq-follow', () => {
-    const html = render(createElement(NitqLayout, { children: createElement('main') } as never));
-    expect(html).toContain('[data-nitq-follow~=');
-    expect(html).not.toMatch(/\[data-(fest|star)-follow/);
+describe('the layouts', () => {
+  it('a site’s ships its teams’ follow marks, keyed off data-nitq-follow; the season’s none', async () => {
+    const site = render(await SiteLayout({ children: createElement('main'), params: Promise.resolve(SITE) } as never));
+    expect(site).toContain('[data-nitq-follow~=u16-sf-hawks]');
+    expect(site).not.toMatch(/\[data-(fest|star)-follow/);
+    const all = render(createElement(NitqLayout, { children: createElement('main') } as never));
+    expect(all).not.toContain('[data-nitq-follow~=');
   });
 });
 
 /**
- * What the copy says of the event, held against the data here (ci) and not in tests/nitq-file.test.ts (which every
- * refresh runs): a game moved to the other day or a crossover pairing redrawn must not stop the scores updating, but
- * should fail ci so the copy is fixed.
+ * What the copy says of every site, held against the data here (ci, and the refresh's non-blocking check) and not in
+ * tests/nitq-file.test.ts (which every refresh runs before it commits): a site played to another format must not stop
+ * the scores updating, but should be seen so the copy is fixed.
  */
 describe('the event as the copy describes it', () => {
-  it('plays U-16 on Saturday and U-19 on Sunday', () => {
-    const day = new Map([
-      [1, '2026-12-19'],
-      [2, '2026-12-20'],
-    ]);
-    for (const g of FILE.games) expect(g.start.slice(0, 10), `${g.divisionKey} ${g.number}`).toBe(day.get(g.divisionKey));
-  });
-
-  it('pairs pools for the crossovers by place: 1st v 1st, 2nd v 3rd both ways, 4th v 4th', () => {
-    for (const g of FILE.games.filter((x) => x.kind === 'placement')) {
-      const [a, b] = g.sides.map((s) => s.source!);
-      expect(a.poolId, g.number).not.toBe(b.poolId);
-      expect([a.place, b.place].sort().join(' v '), g.number).toMatch(/^(1 v 1|2 v 3|4 v 4)$/);
+  it('pairs pools for the crossovers by place at every site: 1st v 1st, 2nd v 3rd both ways, 4th v 4th', () => {
+    for (const { site, file } of nitqSites()) {
+      for (const g of file.games.filter((x) => x.kind === 'placement')) {
+        const [a, b] = g.sides.map((s) => s.source!);
+        expect(a!.poolId, `${site.slug} ${g.number}`).not.toBe(b!.poolId);
+        expect([a!.place, b!.place].sort().join(' v '), `${site.slug} ${g.number}`).toMatch(/^(1 v 1|2 v 3|4 v 4)$/);
+      }
     }
   });
 
-  it('has no crossover game between named teams of two pools (all of them are fed from places)', () => {
-    expect(FILE.games.every((g) => g.kind !== 'crossover')).toBe(true);
+  it('has no crossover game between named teams of two pools at any site (all are fed from places)', () => {
+    for (const { site, file } of nitqSites()) expect(file.games.every((g) => g.kind !== 'crossover'), site.slug).toBe(true);
+  });
+
+  it('gives each site’s age groups U-16 and U-19 girls’ divisions, indoors', () => {
+    for (const { site, file } of nitqSites()) {
+      for (const d of file.divisions) expect([d.slug, d.name, d.short, d.format], site.slug).toEqual([d.slug, `U-${d.short.slice(1)} Girls`, d.short, 'Indoor']);
+      expect(file.divisions.map((d) => d.slug).every((s) => s === 'u16' || s === 'u19'), site.slug).toBe(true);
+    }
   });
 });
 
 /** The names the pages print (ci only), as TourneyMachine and USA Field Hockey published them on 2026-12-18. */
 describe('the event’s names as published on 2026-12-18', () => {
-  it('is the 2026 Legacy Center Sports Complex NITQ, Dec 19–20, at the Legacy Center in Brighton, Mich.', () => {
+  it('Brighton is the 2026 Legacy Center Sports Complex NITQ, Dec 19–20, at the Legacy Center in Brighton, Mich.', () => {
     const t = FILE.tournament;
     expect([t.id, t.name, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([
       EVENT.tournamentId,
@@ -263,14 +395,7 @@ describe('the event’s names as published on 2026-12-18', () => {
     expect(stripTags(hub)).toContain('Brighton, MI');
   });
 
-  it('has the U-16 and U-19 girls’ divisions, indoors', () => {
-    expect(FILE.divisions.map((d) => [d.slug, d.name, d.short, d.format])).toEqual([
-      ['u16', 'U-16 Girls', 'U16', 'Indoor'],
-      ['u19', 'U-19 Girls', 'U19', 'Indoor'],
-    ]);
-  });
-
-  it('lists SF Hawks in both, under San Francisco Hawks', () => {
+  it('lists SF Hawks in both of Brighton’s divisions, under San Francisco Hawks', () => {
     for (const slug of ['u16-sf-hawks', 'u19-sf-hawks'])
       expect(
         FILE.teams.some((t) => t.slug === slug),

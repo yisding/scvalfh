@@ -2,9 +2,11 @@ import {
   FESTIVAL_EVENTS,
   festivalClubOfTeam,
   festivalClubs,
+  festivalInfo,
   festivalSlots,
   getFestival,
   placementNouns,
+  type FestivalKey,
   type FestivalClub,
   type FestivalEventId,
   type FestivalEventInfo,
@@ -123,14 +125,14 @@ export function buildFestivalModel(
   return m;
 }
 
-const committed = new Map<FestivalEventId, FestivalModel>();
+const committed = new Map<FestivalKey, FestivalModel>();
 
-/** The model of an event's committed files, built once per event. */
-export function festivalModel(event: FestivalEventId): FestivalModel {
-  let m = committed.get(event);
+/** The model of a tournament's committed files (an event's, or one NITQ site's), built once per tournament. */
+export function festivalModel(key: FestivalKey): FestivalModel {
+  let m = committed.get(key);
   if (!m) {
-    m = buildFestivalModel(getFestival(event), { clubs: festivalClubs(event), clubOfTeam: festivalClubOfTeam(event) }, FESTIVAL_EVENTS[event]);
-    committed.set(event, m);
+    m = buildFestivalModel(getFestival(key), { clubs: festivalClubs(key), clubOfTeam: festivalClubOfTeam(key) }, festivalInfo(key));
+    committed.set(key, m);
   }
   return m;
 }

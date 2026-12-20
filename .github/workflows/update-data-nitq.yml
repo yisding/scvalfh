@@ -1,129 +1,141 @@
-# USA Field Hockey's National Indoor Tournament Qualifier at the Legacy Center, Brighton, Mich. (Dec 19-20, 2026; U-16
-# girls Saturday, U-19 girls Sunday; /nitq, DESIGN §49): `pnpm fetch-festival --event nitq` reads the tournament's
-# TourneyMachine pages into data/field-hockey/nitq.json (scripts/fetch-festival.ts, lib/sources/tourneymachine-pages.ts,
-# DATA-SOURCES §1.16d), the event's data tests run on it, and the file is committed only when its content changed
-# (festivalContentKey: everything but `fetchedAt`). The commit is the deploy: Cloudflare Workers Builds rebuilds the
-# field hockey Worker on a push touching data/field-hockey/. Field hockey's build only; the job writes nothing else.
+# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/nitq, DESIGN §49.8): fourteen regional sites, Dec 12
+# to Jan 18, each its own TourneyMachine tournament. `pnpm fetch-nitq` reads every site in its refresh window (14 days
+# before its first day through the day after its last; lib/festival/nitq-season.ts nitqSiteActive) into
+# data/field-hockey/nitq.json, finding a newly posted site in TourneyMachine's search, and with `--official` reads USA
+# Field Hockey's "NIT Qualified Teams" page into data/field-hockey/nitq-qualified.json (scripts/fetch-nitq.ts,
+# DATA-SOURCES §1.16d, §1.16j). The season's data tests run on what it wrote, and the files are committed only when
+# their content changed. The commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on a push
+# touching data/field-hockey/. Field hockey's build only; the job writes nothing else.
 #
-# This is update-data-shootingstar.yml's job for a third tournament (owner ask, 2026-12-18: "add a tournament page for
-# the national indoor qualifier"); update-data-festival.yml's header explains every choice, and only what differs is
-# said here.
+# The single-site job before it (Brighton, Dec 19-20) followed update-data-shootingstar.yml, whose header and
+# update-data-festival.yml's explain the shared choices (the branch's tip, the rebase-then-push, the concurrency group).
+# What differs is the schedule and the change check, because the sites are posted through the season.
 #
-# The source. TourneyMachine's JSON feed answers a 302 to an error page for this tournament (and every NITQ site's),
-# so the job reads its HTML pages: the tournament page and one page per division, three requests of about 60-260 KB.
-# The version stamp (TournamentResultsLastUpdated) still answers, so the change check below is the others'.
+# Schedule. Not derived from slots (lib/festival/festival-crons.ts): a site's slots are unknown until USA Field Hockey
+# posts it, often a few days before. Instead:
+# - every game day of the season (the host table's: Dec 19-20 and 27, Jan 2-3, 9-10 and 16-18), every 10 minutes from
+#   :09 past 14 UTC (9:09 AM ET, after the first 8 AM games end at 8:27) to :59 past 1 UTC (8:59 PM ET, after the last
+#   evening games). UTC hour 13 is the NCVA refresh's (update-data-ncva.yml keeps it clear of every other workflow), as
+#   it was the single-site job's (lib/festival/events.ts cronClearHoursUtc).
+# - one run every day of December and January at 11:17 UTC (6:17 AM ET), the "daily" run: it reads every site in its
+#   window whatever its version (a newly posted schedule, a site's late corrections) and USA Field Hockey's lists.
+# Cron fields are UTC and every site is on Eastern Standard Time (UTC-5), so a game day's evening runs fall on the next
+# UTC day. Scheduled workflows run only from the default branch.
 #
-# Schedule (lib/festival/festival-crons.ts, the festival's rule). Games start every 30 minutes (Sat 8 AM-7:30 PM ET,
-# Sun 8 AM-4 PM: TourneyMachine's slots) and last 27 minutes (the indoor regulations' two 12.5-minute halves and a
-# 2-minute halftime: lib/festival/events.ts scheduleGameMinutes), so the six runs after each slot overlap into one run
-# every 10 minutes, :09 to :59, from 9:09 AM ET until about an hour after the day's last game; one catch-up a day
-# follows its last slot by 2 h 15 min. The derivation would start at 8:39, but UTC hour 13 is the NCVA refresh's
-# (update-data-ncva.yml keeps it clear of every other workflow), so the event leaves it out (lib/festival/events.ts
-# cronClearHoursUtc) and the 9:09 run reads the first games. Cron fields are UTC and Michigan is on EST (UTC-5), so Saturday's evening runs
-# and catch-up fall on the next UTC day. The lines below are exactly what `pnpm festival-crons --event nitq` derived
-# from nitq.json as first published (2026-12-18); the frozen copy of those slots is tests/fixtures/nitq/slots-2026.json,
-# and tests/workflows.test.ts holds the lines to it. The "Schedule drift check" step warns when TourneyMachine moves a
-# slot; paste its lines here.
+# The window: SEASON_FIRST … SEASON_LAST, the first site's refresh window opening to the last's closing (Eastern), so a
+# later December or January fires nothing but the window job. tests/workflows.test.ts holds them, and the game days, to
+# lib/festival/nitq-season.ts. A manual run with `force` skips the window and the change check.
 #
-# Scheduled workflows run only from the default branch: none of this fires until this file is on main.
+# The change check (game-day runs only): the committed file's sites playing today or yesterday, each one's ~30-byte
+# TourneyMachine version stamp against its committed `sourceVersion`. Unchanged everywhere, or no site playing, and
+# the run stops before checkout. The daily run and a forced one always refresh.
 #
-# The window: FEST_START … FEST_END (Dec 19-20), by the Eastern date. A manual run with `force` skips both the window
-# and the change check.
+# A site that cannot be read keeps its committed entry; the others are still committed, and the job then fails, so
+# the run is red and says which.
 #
-# Its own concurrency group, update-data-nitq, for the festival's reason. Only this job writes nitq.json, so a rebase
-# never conflicts. Its push is retried (three tries).
-#
-# The commit message starts "data: refresh nitq". The push is what makes Cloudflare Workers Builds rebuild and deploy
-# the field hockey Worker (README "Cloudflare Workers").
+# The commit message starts "data: refresh nitq". Its own concurrency group, update-data-nitq; its push is retried.
 
 name: update-data-nitq
 
 on:
   schedule:
-    - cron: '9,19,29,39,49,59 14-23 19 12 *'
-    - cron: '9,19,29,39,49,59 0,1,14-21 20 12 *'
-    - cron: '9,19,29 22 20 12 *'
-    - cron: '12 3 20 12 *'
-    - cron: '42 23 20 12 *'
+    - cron: '9,19,29,39,49,59 14-23 19,20,27 12 *'
+    - cron: '9,19,29,39,49,59 0,1 20,21,28 12 *'
+    - cron: '9,19,29,39,49,59 14-23 2,3,9,10,16,17,18 1 *'
+    - cron: '9,19,29,39,49,59 0,1 3,4,10,11,17,18,19 1 *'
+    - cron: '17 11 * 12,1 *'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Run even outside Dec 19-20 (Eastern), and read the whole feed even when its version is the committed one'
+        description: 'Run even outside the season, read every site in its window whatever its version, and read USA Field Hockey’s lists'
         type: boolean
         default: false
 
 permissions:
   contents: write
 
-# Its own group (see the header): one NITQ refresh at a time, never cancelled, never queued behind the others.
 concurrency:
   group: update-data-nitq
   cancel-in-progress: false
 
 jobs:
-  # In the tournament's dates, and did TourneyMachine's version stamp move? Nothing is checked out or installed.
+  # In the season, and did a site playing today move? Nothing is checked out or installed.
   window:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     outputs:
       in_window: ${{ steps.check.outputs.in_window }}
+      daily: ${{ steps.check.outputs.daily }}
       changed: ${{ steps.upstream.outputs.changed }}
     steps:
-      - name: Tournament window
+      - name: Season window
         id: check
         env:
-          FEST_START: '2026-12-19'
-          FEST_END: '2026-12-20'
+          SEASON_FIRST: '2026-11-28'
+          SEASON_LAST: '2027-01-19'
+          DAILY_CRON: '17 11 * 12,1 *'
+          SCHEDULE: ${{ github.event.schedule }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
         run: |
           set -euo pipefail
           today="$(TZ=America/New_York date +%F)"
+          daily=false
+          if [ -n "$FORCE" ] || [ "$SCHEDULE" = "$DAILY_CRON" ] || [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then daily=true; fi
           if [ -n "$FORCE" ]; then
             echo "forced: running on ${today}, whatever the window"
             in_window=true
-          elif [[ ! "$today" < "$FEST_START" && ! "$today" > "$FEST_END" ]]; then
-            echo "tournament day: ${today} is inside ${FEST_START} … ${FEST_END} Eastern"
+          elif [[ ! "$today" < "$SEASON_FIRST" && ! "$today" > "$SEASON_LAST" ]]; then
+            echo "in the season: ${today} is inside ${SEASON_FIRST} … ${SEASON_LAST} Eastern"
             in_window=true
           else
-            echo "not a tournament day: ${today} is outside ${FEST_START} … ${FEST_END} Eastern. Nothing installed, fetched or written."
+            echo "not in the season: ${today} is outside ${SEASON_FIRST} … ${SEASON_LAST} Eastern. Nothing installed, fetched or written."
             in_window=false
           fi
           echo "in_window=${in_window}" >> "$GITHUB_OUTPUT"
-          echo "### update-data-nitq: ${today} Eastern, tournament day: \`${in_window}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "daily=${daily}" >> "$GITHUB_OUTPUT"
+          echo "### update-data-nitq: ${today} Eastern, in the season: \`${in_window}\`, daily: \`${daily}\`" >> "$GITHUB_STEP_SUMMARY"
 
-      # changed=false only when both stamps were read and are equal; anything else refreshes. The step cannot fail
-      # the job (continue-on-error), and an empty output also refreshes (`refresh` tests != 'false').
+      # changed=false only when every site playing today or yesterday was read and is unchanged, or none is playing;
+      # any failure refreshes. Never on the daily run, which always refreshes.
       - name: Upstream change check
         id: upstream
-        if: steps.check.outputs.in_window == 'true'
+        if: steps.check.outputs.in_window == 'true' && steps.check.outputs.daily != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          LAST_UPDATED_URL: https://tourneymachine.com/Public/Service/JSON/TournamentResultsLastUpdated.aspx?IDTournament=h20261210104552317114ec94fb4a946
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
         run: |
           # Not -e (GitHub's default): a failed read must reach the `changed=true` below, not end the step.
           set +e -uo pipefail
           changed=true
-          if [ -n "$FORCE" ]; then
-            echo "forced: reading the whole feed whatever its version"
+          today="$(TZ=America/New_York date +%F)"
+          yesterday="$(TZ=America/New_York date -d yesterday +%F)"
+          ua="scvalfh/1.0 (NorCal girls field hockey scoreboard; unofficial fan site; +${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}; NITQ change check)"
+          # The branch's tip, as the refresh job checks it out: one "<tournament id> <version>" line per site playing (none:
+          # an empty answer, which is why jq runs without -e).
+          playing=$(gh api "repos/${GITHUB_REPOSITORY}/contents/data/field-hockey/nitq.json?ref=${GITHUB_REF_NAME}" \
+            -H 'Accept: application/vnd.github.raw' |
+            jq -r --arg today "$today" --arg yesterday "$yesterday" \
+              '.sites | to_entries[] | .value | select(.tournament.startDate <= $today and .tournament.endDate >= $yesterday) | "\(.tournament.id) \(.sourceVersion)"') || playing='?'
+          if [ "$playing" = '?' ]; then
+            echo "::warning::could not read the committed nitq.json; refreshing anyway"
+          elif [ -z "$playing" ]; then
+            echo "no site of the committed file plays today or played yesterday: nothing to check. Nothing installed, fetched or written."
+            changed=false
           else
-            ua="scvalfh/1.0 (NorCal girls field hockey scoreboard; unofficial fan site; +${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}; NITQ change check)"
-            # A JSON string ("v6_11\/26\/2026 3:26:47 PM"); jq decodes it.
-            upstream=$(curl -fsS --max-time 20 --retry 2 -A "$ua" "$LAST_UPDATED_URL" | jq -er 'strings') || upstream=''
-            # The branch's tip, as the refresh job checks it out, not the commit this run was queued at.
-            committed=$(gh api "repos/${GITHUB_REPOSITORY}/contents/data/field-hockey/nitq.json?ref=${GITHUB_REF_NAME}" \
-              -H 'Accept: application/vnd.github.raw' | jq -er '.sourceVersion | strings') || committed=''
-            if [ -z "$upstream" ]; then
-              echo "::warning::could not read TourneyMachine's version stamp; refreshing anyway"
-            elif [ -z "$committed" ]; then
-              echo "::warning::could not read the committed nitq.json's sourceVersion; refreshing anyway"
-            elif [ "$upstream" = "$committed" ]; then
-              echo "unchanged upstream: ${upstream} is the committed version. Nothing installed, fetched or written."
-              changed=false
-            else
-              echo "changed upstream: ${committed} → ${upstream}"
-            fi
+            changed=false
+            while read -r id committed; do
+              upstream=$(curl -fsS --max-time 20 --retry 2 -A "$ua" \
+                "https://tourneymachine.com/Public/Service/JSON/TournamentResultsLastUpdated.aspx?IDTournament=${id}" | jq -er 'strings') || upstream=''
+              if [ -z "$upstream" ]; then
+                echo "::warning::could not read ${id}'s version stamp; refreshing anyway"
+                changed=true
+              elif [ "$upstream" != "$committed" ]; then
+                echo "changed upstream: ${id} ${committed} → ${upstream}"
+                changed=true
+              else
+                echo "unchanged upstream: ${id} ${upstream}"
+              fi
+            done <<< "$playing"
           fi
           echo "changed=${changed}" >> "$GITHUB_OUTPUT"
           echo "- changed upstream: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
@@ -133,17 +145,15 @@ jobs:
     needs: window
     if: needs.window.outputs.in_window == 'true' && needs.window.outputs.changed != 'false'
     runs-on: ubuntu-latest
-    # Three page reads, the install and four test files: a few minutes on a slow day.
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Check out
         uses: actions/checkout@v7
         with:
-          # The branch's tip, not the commit the run was queued at: a run queued behind another NITQ run must
-          # start from that run's commit, or its own would conflict with it on the rebase.
+          # The branch's tip, not the commit the run was queued at (see update-data-festival.yml).
           ref: ${{ github.ref_name }}
-          fetch-depth: 1
+          fetch-depth: 2
 
       # pnpm BEFORE setup-node (see update-data.yml).
       - name: Set up pnpm
@@ -158,82 +168,75 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Exit 1 only when the pages cannot be read or normalized faithfully; the committed file stays as it was.
-      - name: Fetch the tournament
-        timeout-minutes: 3
+      # Exit 1 when a site (or USA Field Hockey's page) could not be read; what was read is still written, and the
+      # last step fails the job after the commit.
+      - name: Fetch the season
+        id: fetch
+        continue-on-error: true
+        timeout-minutes: 8
         env:
+          DAILY: ${{ needs.window.outputs.daily }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
         run: |
           set -euo pipefail
-          args=(--event nitq)
+          args=()
+          [ "$DAILY" = true ] && args+=(--official)
           [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-festival "${args[@]}"
+          pnpm fetch-nitq "${args[@]}"
 
-      # Every event's file through the validating loader (it loads them all) and the clubs maps against them; not the whole suite.
+      # The season's files through the validating loader and their joins; not the whole suite.
       - name: Test
         run: pnpm exec vitest run tests/festival-file.test.ts tests/tourneymachine.test.ts tests/festival-clubs.test.ts tests/nitq-file.test.ts
 
-      # Non-blocking: what the pages' copy says of the event (crossovers, 3/1/0 points, the names they print) still
-      # holds for the file just fetched (tests/ui/nitq-pages.test.ts, the two describes ci alone would
-      # otherwise check: a data commit runs no ci). A warning on the run, never a failure: the scores still commit,
-      # and the fix is to the copy.
+      # Non-blocking: what the pages' copy says of the NITQ (crossovers, points, the qualifying rule against USA Field
+      # Hockey's own lists) still holds for what was just read (tests/ui/nitq-pages.test.ts and tests/nitq-qualify.test.ts:
+      # a data commit runs no ci). A warning on the run, never a failure: the scores still commit.
       - name: Copy check
         continue-on-error: true
         run: |
           set +e -uo pipefail
-          if pnpm exec vitest run tests/ui/nitq-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+          if pnpm exec vitest run tests/ui/nitq-pages.test.ts tests/nitq-qualify.test.ts > copy-check.log 2>&1; then
             echo "the pages' copy still holds for this read"
           else
-            echo "::warning::the NITQ pages' copy no longer matches the data (crossovers, points or names changed): see tests/ui/nitq-pages.test.ts"
+            echo "::warning::the NITQ pages' copy or the qualifying rule no longer matches the data: see tests/ui/nitq-pages.test.ts and tests/nitq-qualify.test.ts"
             tail -40 copy-check.log
           fi
           rm -f copy-check.log
-          exit 0
-
-      # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from
-      # this file's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines
-      # it prints under `schedule:`. The suite checks the derivation on frozen slots only (see the header).
-      - name: Schedule drift check
-        continue-on-error: true
-        run: |
-          # Not -e: a failed derivation is a warning like the rest, not a failed step.
-          set +e -uo pipefail
-          derived=$(pnpm -s festival-crons --event nitq | grep -E "^ *- cron: " | sed 's/^ *//')
-          scheduled=$(grep -E "^ *- cron: " .github/workflows/update-data-nitq.yml | sed 's/^ *//')
-          if [ -z "$derived" ]; then
-            echo "::warning::could not derive the NITQ's cron lines (pnpm festival-crons --event nitq); schedule not checked"
-          elif [ "$derived" != "$scheduled" ]; then
-            echo "::warning::the NITQ's slots moved: paste these under schedule: in update-data-nitq.yml%0A${derived//$'\n'/%0A}"
-          else
-            echo "the cron lines match the NITQ's slots"
-          fi
           exit 0
 
       - name: Commit the data that changed
         id: commit
         run: |
           set -euo pipefail
-          # fetch-festival writes the file only when its content key changed, so a quiet diff is no change.
-          if git diff --quiet -- data/field-hockey/nitq.json; then
-            echo "nothing to commit: the tournament's content is the committed one"
+          # fetch-nitq writes a file only when its content changed, so a quiet diff is no change.
+          if git diff --quiet -- data/field-hockey/nitq.json data/field-hockey/nitq-qualified.json; then
+            echo "nothing to commit: the season's content is the committed one"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           DAY=$(TZ=America/New_York date +%F)
+          # The sites whose entry changed, each with its finals; and USA Field Hockey's lists when they did.
           SUMMARY=$(node -e '
-            const f = require("./data/field-hockey/nitq.json");
-            const finals = f.games.filter((g) => g.status === "final").length;
-            process.stdout.write(`${finals} of ${f.games.length} games final`);
+            const { execSync } = require("node:child_process");
+            const now = require("./data/field-hockey/nitq.json").sites;
+            let before = {};
+            try { before = JSON.parse(execSync("git show HEAD:data/field-hockey/nitq.json", { encoding: "utf8" })).sites; } catch {}
+            const parts = Object.entries(now)
+              .filter(([slug, f]) => JSON.stringify(f) !== JSON.stringify(before[slug]))
+              .map(([slug, f]) => `${slug} ${f.games.filter((g) => g.status === "final").length} of ${f.games.length} games final`);
+            const lists = execSync("git diff --name-only -- data/field-hockey/nitq-qualified.json", { encoding: "utf8" }).trim();
+            if (lists) parts.push("USA Field Hockey’s qualified lists");
+            process.stdout.write(parts.join(", ") || "no change");
           ')
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/field-hockey/nitq.json
+          git add data/field-hockey/nitq.json data/field-hockey/nitq-qualified.json
           git commit -m "data: refresh nitq ${DAY} · ${SUMMARY}"
           echo "summary=${SUMMARY}" >> "$GITHUB_OUTPUT"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # Rebase-then-push, three tries: another refresh (the festival's among them) can push between the pull and the
-      # push (its own group does not wait for this one). A failed rebase is undone before the next try.
+      # Rebase-then-push, three tries: another refresh can push between the pull and the push. A failed rebase is
+      # undone before the next try.
       - name: Push
         if: steps.commit.outputs.changed == 'true'
         run: |
@@ -255,5 +258,11 @@ jobs:
             echo "### update-data-nitq"
             echo ""
             echo "- committed: \`${{ steps.commit.outputs.changed || 'false' }}\`"
-            echo "- games: ${{ steps.commit.outputs.summary || 'unchanged' }}"
+            echo "- changed: ${{ steps.commit.outputs.summary || 'nothing' }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail on a site that could not be read
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::pnpm fetch-nitq could not read every site (or USA Field Hockey's lists): see the Fetch the season step. What it read is committed."
+          exit 1

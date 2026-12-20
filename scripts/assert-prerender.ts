@@ -163,9 +163,7 @@ console.log(
     `shootingstar ${membersOf('shootingstar', expected.starDivisions).length}/${expected.starDivisions.length} divisions, ` +
     `${pagesIn('shootingstar/clubs').length}/${expected.starClubs.length} clubs, ` +
     `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams; ` +
-    `nitq ${membersOf('nitq', expected.nitqDivisions).length}/${expected.nitqDivisions.length} divisions, ` +
-    `${pagesIn('nitq/clubs').length}/${expected.nitqClubs.length} clubs, ` +
-    `${pagesIn('nitq/teams').length}/${expected.nitqTeams.length} teams; ` +
+    `nitq ${expected.nitqSites.length} sites, ${expected.nitqSitePages.length} site pages, ${expected.nitqClubs.length} clubs, ${expected.nitqTeams.length} teams; ` +
     `winterescape ${membersOf('winterescape', expected.wesDivisions).length}/${expected.wesDivisions.length} divisions, ` +
     `${pagesIn('winterescape/clubs').length}/${expected.wesClubs.length} clubs, ` +
     `${pagesIn('winterescape/teams').length}/${expected.wesTeams.length} teams; ` +

@@ -1,5 +1,5 @@
 import { plural } from '../../lib/format';
-import { festivalResultsStamp, type FestivalClub } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalResultsStamp, type FestivalClub } from '../../lib/festival/festival';
 import {
   byDayAndSlot,
   clubHref,
@@ -244,6 +244,8 @@ export function buildChrome(m: FestivalModel): FestivalChromeModel {
     resultsUrl: tournament.resultsUrl,
     complete: statusLine(m).complete,
     tabs: [
+      // An NITQ site's pages lead back to the season (DESIGN §49.8).
+      ...(m.event.site ? [{ id: 'season', href: FESTIVAL_EVENTS.nitq.base, label: 'All sites' }] : []),
       { id: 'overview', href: m.base, label: 'Overview' },
       { id: 'schedule', href: `${m.base}/schedule`, label: 'Schedule' },
       ...m.file.divisions.map((d) => ({ id: d.slug, href: divisionHref(d.slug, m.base), label: d.short })),

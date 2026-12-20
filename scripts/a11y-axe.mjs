@@ -233,10 +233,11 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/shootingstar',
   '/shootingstar/schedule',
   '/shootingstar/clubs',
-  // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): the same three, under /nitq.
+  // The National Indoor Tournament Qualifier season (DESIGN §49.8): the season hub, and the Brighton site's three.
   '/nitq',
-  '/nitq/schedule',
-  '/nitq/clubs',
+  '/nitq/brighton',
+  '/nitq/brighton/schedule',
+  '/nitq/brighton/clubs',
   // The NFHCA Winter Escape Showcase (DESIGN §54): the same three, under /winterescape.
   '/winterescape',
   '/winterescape/schedule',
