@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-19",
+  "checkedOn": "2026-12-20",
   "sources": [
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
@@ -2507,7 +2507,7 @@
     {
       "name": "Surge Orange",
       "club": null,
-      "note": "Monroeville NITQ 2026 U-16: Electric Surge and Elevate/SURGE both play; no page says whose."
+      "note": "Monroeville NITQ 2026 U-16: Electric Surge and Elevate/SURGE both play; no page says whose; Ithaca NITQ 2027 U-19, as \"Surge Black\"."
     },
     {
       "name": "Thunder",
@@ -2538,6 +2538,21 @@
       "name": "UN1TEDFH",
       "club": null,
       "note": "NIT 2025 U-16: no page says whose."
+    },
+    {
+      "name": "SI Huskies",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-16: no page says whose."
+    },
+    {
+      "name": "Stampede U19 Black",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-19: as \"Stampede U14\" (two New York Stampedes; Capital District Stampede plays the same event under its full name)."
+    },
+    {
+      "name": "Surge Black",
+      "club": null,
+      "note": "Ithaca NITQ 2027 U-19: Electric Surge and Elevate/SURGE are both SURGEs, and Electric Surge's U-16 teams at the same event play under its full name; no page says whose."
     }
   ]
 }

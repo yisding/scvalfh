@@ -84,11 +84,9 @@ const row2425 = (name: string, u16: string, u19: string) =>
   `U-16 Girls NIT Qualified Teams: … ${name} | ${u16} | … U-19 Girls NIT Qualified Teams: … ${name} | ${u19} |`;
 
 /**
- * The finished qualifiers on TourneyMachine, oldest first. Known and not yet finished on 2026-12-20, to add once they
- * are (TourneyMachine ids): Brighton, Mich., Legacy Center Sports Complex, Dec. 19-20, 2026,
- * h20261210104552317114ec94fb4a946 (also the site's live /nitq page, data/field-hockey/nitq.json); Ithaca, N.Y., Ithaca
- * College, Dec. 19-20, 2026, h20261211142502628f95a89b0a09743. USA Field Hockey's 2026-27 page lists eleven more sites
- * through Jan. 18, 2027. Not found on TourneyMachine or posted as a sheet: The Training Center's 2026 qualifier (Spring
+ * The finished qualifiers on TourneyMachine, oldest first. Brighton's 2026-27 tournament is also the site's live /nitq
+ * page (data/field-hockey/nitq.json). USA Field Hockey's 2026-27 page lists eleven more sites through Jan. 18, 2027, to
+ * add as each finishes. Not found on TourneyMachine or posted as a sheet: The Training Center's 2026 qualifier (Spring
  * City, Pa., Jan. 17-18, 2026).
  */
 const SITES: readonly NitqSite[] = [
@@ -335,6 +333,26 @@ const SITES: readonly NitqSite[] = [
     venue: 'Ursinus College',
     place: 'Collegeville, Pa.',
     row: 'Dec. 12-13, 2026 Collegeville, PA U-16 & U-19',
+  },
+  {
+    site: 'brighton',
+    season: S2026_27,
+    tournamentId: 'h20261210104552317114ec94fb4a946',
+    start: '2026-12-19',
+    end: '2026-12-20',
+    venue: 'Legacy Center Sports Complex',
+    place: 'Brighton, Mich.',
+    row: 'Dec. 19-20, 2026 Brighton, MI U-16 & U-19',
+  },
+  {
+    site: 'ithaca',
+    season: S2026_27,
+    tournamentId: 'h20261211142502628f95a89b0a09743',
+    start: '2026-12-19',
+    end: '2026-12-20',
+    venue: 'Ithaca College',
+    place: 'Ithaca, N.Y.',
+    row: 'Dec. 19-20, 2026 Ithaca, NY U-16 & U-19',
   },
 ];
 

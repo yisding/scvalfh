@@ -1,0 +1,2494 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Pinnacle Indigo",
+              "seed": null,
+              "team": "pinnacle-indigo"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            },
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool F",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Blizzard",
+              "seed": null,
+              "team": "windy-city-blizzard"
+            },
+            {
+              "label": "Gateway Stripes U16",
+              "seed": null,
+              "team": "gateway-stripes-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool F",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Sky",
+              "seed": null,
+              "team": "pinnacle-sky"
+            },
+            {
+              "label": "FDL U16 Sequoia",
+              "seed": null,
+              "team": "fdl-u16-sequoia"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Indigo",
+              "seed": null,
+              "team": "pinnacle-indigo"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool F",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "FDL U16 Sequoia",
+              "seed": null,
+              "team": "fdl-u16-sequoia"
+            },
+            {
+              "label": "Windy City Blizzard",
+              "seed": null,
+              "team": "windy-city-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Gateway Stripes U16",
+              "seed": null,
+              "team": "gateway-stripes-u16"
+            },
+            {
+              "label": "Pinnacle Sky",
+              "seed": null,
+              "team": "pinnacle-sky"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "FHL White",
+              "seed": null,
+              "team": "fhl-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Phoenix",
+              "seed": null,
+              "team": "ifhck-phoenix"
+            },
+            {
+              "label": "Pinnacle Indigo",
+              "seed": null,
+              "team": "pinnacle-indigo"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool F",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Windy City Blizzard",
+              "seed": null,
+              "team": "windy-city-blizzard"
+            },
+            {
+              "label": "Pinnacle Sky",
+              "seed": null,
+              "team": "pinnacle-sky"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool F",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FDL U16 Sequoia",
+              "seed": null,
+              "team": "fdl-u16-sequoia"
+            },
+            {
+              "label": "Gateway Stripes U16",
+              "seed": null,
+              "team": "gateway-stripes-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": 1,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "Pinnacle Sky",
+              "seed": 1,
+              "team": "pinnacle-sky"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "FHL White",
+              "seed": 4,
+              "team": "fhl-white"
+            },
+            {
+              "label": "FDL U16 Sequoia",
+              "seed": 4,
+              "team": "fdl-u16-sequoia"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Phoenix",
+              "seed": 2,
+              "team": "ifhck-phoenix"
+            },
+            {
+              "label": "Gateway Stripes U16",
+              "seed": 3,
+              "team": "gateway-stripes-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Windy City Blizzard",
+              "seed": 2,
+              "team": "windy-city-blizzard"
+            },
+            {
+              "label": "Pinnacle Indigo",
+              "seed": 3,
+              "team": "pinnacle-indigo"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Aim Orange U16",
+              "seed": null,
+              "team": "aim-orange-u16"
+            },
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL U16 Cypress",
+              "seed": null,
+              "team": "fdl-u16-cypress"
+            },
+            {
+              "label": "SF Hawks U16",
+              "seed": null,
+              "team": "sf-hawks-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Gateway Stars U16",
+              "seed": null,
+              "team": "gateway-stars-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            },
+            {
+              "label": "Aim Orange U16",
+              "seed": null,
+              "team": "aim-orange-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Gateway Stars U16",
+              "seed": null,
+              "team": "gateway-stars-u16"
+            },
+            {
+              "label": "FDL U16 Cypress",
+              "seed": null,
+              "team": "fdl-u16-cypress"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool E",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks U16",
+              "seed": null,
+              "team": "sf-hawks-u16"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": null,
+              "team": "fhl-red"
+            },
+            {
+              "label": "Aim Orange U16",
+              "seed": null,
+              "team": "aim-orange-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool B",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": null,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "IFHCK Pegasus",
+              "seed": null,
+              "team": "ifhck-pegasus"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "FDL U16 Cypress",
+              "seed": null,
+              "team": "fdl-u16-cypress"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SF Hawks U16",
+              "seed": null,
+              "team": "sf-hawks-u16"
+            },
+            {
+              "label": "Gateway Stars U16",
+              "seed": null,
+              "team": "gateway-stars-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "FHL Red",
+              "seed": 1,
+              "team": "fhl-red"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": 1,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Blue",
+              "seed": 4,
+              "team": "pinnacle-blue"
+            },
+            {
+              "label": "SF Hawks U16",
+              "seed": 4,
+              "team": "sf-hawks-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Pegasus",
+              "seed": 2,
+              "team": "ifhck-pegasus"
+            },
+            {
+              "label": "FDL U16 Cypress",
+              "seed": 3,
+              "team": "fdl-u16-cypress"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Gateway Stars U16",
+              "seed": 2,
+              "team": "gateway-stars-u16"
+            },
+            {
+              "label": "Aim Orange U16",
+              "seed": 3,
+              "team": "aim-orange-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Windy City Frost",
+              "seed": null,
+              "team": "windy-city-frost"
+            },
+            {
+              "label": "FDL U16 Aspen",
+              "seed": null,
+              "team": "fdl-u16-aspen"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Pinnacle Cobalt",
+              "seed": null,
+              "team": "pinnacle-cobalt"
+            },
+            {
+              "label": "IFHCK Spirit",
+              "seed": null,
+              "team": "ifhck-spirit"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool C",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "Windy City Frost",
+              "seed": null,
+              "team": "windy-city-frost"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool D",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "Pinnacle Cobalt",
+              "seed": null,
+              "team": "pinnacle-cobalt"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "FDL U16 Aspen",
+              "seed": null,
+              "team": "fdl-u16-aspen"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool D",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "IFHCK Spirit",
+              "seed": null,
+              "team": "ifhck-spirit"
+            },
+            {
+              "label": "FHL Blue",
+              "seed": null,
+              "team": "fhl-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Windy City Frost",
+              "seed": 1,
+              "team": "windy-city-frost"
+            },
+            {
+              "label": "IFHCK Spirit",
+              "seed": 1,
+              "team": "ifhck-spirit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "FDL U16 Aspen",
+              "seed": 2,
+              "team": "fdl-u16-aspen"
+            },
+            {
+              "label": "Pinnacle Cobalt",
+              "seed": 3,
+              "team": "pinnacle-cobalt"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "FHL Blue",
+              "seed": 2,
+              "team": "fhl-blue"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": 3,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 1
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 28,
+              "gf": 28,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "texas-pride-red",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-phoenix",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pinnacle-indigo",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 13,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "fhl-red",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-pegasus",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "aim-orange-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 5,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "pinnacle-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 4,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "windy-city-frost",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 3,
+              "l": 0,
+              "pts": 4,
+              "t": 1,
+              "team": "fdl-u16-aspen",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 1,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 13,
+              "l": 0,
+              "pts": 6,
+              "t": 0,
+              "team": "ifhck-spirit",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 4,
+              "l": 1,
+              "pts": 3,
+              "t": 0,
+              "team": "fhl-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 2,
+              "pts": 0,
+              "t": 0,
+              "team": "pinnacle-cobalt",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 7,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "texas-pride-white",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "gateway-stars-u16",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "fdl-u16-cypress",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 7,
+              "l": 2,
+              "pts": 1,
+              "t": 1,
+              "team": "sf-hawks-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 13,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pinnacle-sky",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "windy-city-blizzard",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "gateway-stripes-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl-u16-sequoia",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-orange-u16",
+          "name": "Aim Orange U16"
+        },
+        {
+          "club": null,
+          "key": "fdl-u16-aspen",
+          "name": "FDL U16 Aspen"
+        },
+        {
+          "club": null,
+          "key": "fdl-u16-cypress",
+          "name": "FDL U16 Cypress"
+        },
+        {
+          "club": null,
+          "key": "fdl-u16-sequoia",
+          "name": "FDL U16 Sequoia"
+        },
+        {
+          "club": null,
+          "key": "fhl-blue",
+          "name": "FHL Blue"
+        },
+        {
+          "club": null,
+          "key": "fhl-red",
+          "name": "FHL Red"
+        },
+        {
+          "club": null,
+          "key": "fhl-white",
+          "name": "FHL White"
+        },
+        {
+          "club": null,
+          "key": "gateway-stars-u16",
+          "name": "Gateway Stars U16"
+        },
+        {
+          "club": null,
+          "key": "gateway-stripes-u16",
+          "name": "Gateway Stripes U16"
+        },
+        {
+          "club": null,
+          "key": "ifhck-pegasus",
+          "name": "IFHCK Pegasus"
+        },
+        {
+          "club": null,
+          "key": "ifhck-phoenix",
+          "name": "IFHCK Phoenix"
+        },
+        {
+          "club": null,
+          "key": "ifhck-spirit",
+          "name": "IFHCK Spirit"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-blue",
+          "name": "Pinnacle Blue"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-cobalt",
+          "name": "Pinnacle Cobalt"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-indigo",
+          "name": "Pinnacle Indigo"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-sky",
+          "name": "Pinnacle Sky"
+        },
+        {
+          "club": null,
+          "key": "sf-hawks-u16",
+          "name": "SF Hawks U16"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "windy-city-blizzard",
+          "name": "Windy City Blizzard"
+        },
+        {
+          "club": null,
+          "key": "windy-city-frost",
+          "name": "Windy City Frost"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Pinnacle Graphite",
+              "seed": null,
+              "team": "pinnacle-graphite"
+            },
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "FHL U19 White",
+              "seed": null,
+              "team": "fhl-u19-white"
+            },
+            {
+              "label": "FDL U19 Orange",
+              "seed": null,
+              "team": "fdl-u19-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Windy City Flame",
+              "seed": null,
+              "team": "windy-city-flame"
+            },
+            {
+              "label": "Pinnacle Black",
+              "seed": null,
+              "team": "pinnacle-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Aim Orange",
+              "seed": null,
+              "team": "aim-orange"
+            },
+            {
+              "label": "FHL U19 Red",
+              "seed": null,
+              "team": "fhl-u19-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "IFHCK THUNDER",
+              "seed": null,
+              "team": "ifhck-thunder"
+            },
+            {
+              "label": "Pinnacle Graphite",
+              "seed": null,
+              "team": "pinnacle-graphite"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "Windy City Ice",
+              "seed": null,
+              "team": "windy-city-ice"
+            },
+            {
+              "label": "FHL U19 White",
+              "seed": null,
+              "team": "fhl-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            },
+            {
+              "label": "Windy City Flame",
+              "seed": null,
+              "team": "windy-city-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "FDL U19 Blue",
+              "seed": null,
+              "team": "fdl-u19-blue"
+            },
+            {
+              "label": "Aim Orange",
+              "seed": null,
+              "team": "aim-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Texas Pride Red",
+              "seed": null,
+              "team": "texas-pride-red"
+            },
+            {
+              "label": "IFHCK THUNDER",
+              "seed": null,
+              "team": "ifhck-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "FDL U19 Orange",
+              "seed": null,
+              "team": "fdl-u19-orange"
+            },
+            {
+              "label": "Windy City Ice",
+              "seed": null,
+              "team": "windy-city-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "FHL U19 Red",
+              "seed": null,
+              "team": "fhl-u19-red"
+            },
+            {
+              "label": "FDL U19 Blue",
+              "seed": null,
+              "team": "fdl-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Pinnacle Black",
+              "seed": null,
+              "team": "pinnacle-black"
+            },
+            {
+              "label": "Texas Pride White",
+              "seed": null,
+              "team": "texas-pride-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool E 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool F 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool A 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool E 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool E 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool B 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "SF Hawks U19",
+              "seed": null,
+              "team": "sf-hawks-u19"
+            },
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": null,
+              "team": "ifhck-warriors"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Windy City Freeze",
+              "seed": null,
+              "team": "windy-city-freeze"
+            },
+            {
+              "label": "Pinnacle Charcoal",
+              "seed": null,
+              "team": "pinnacle-charcoal"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "FHL U19 Blue",
+              "seed": null,
+              "team": "fhl-u19-blue"
+            },
+            {
+              "label": "FDL U19 White",
+              "seed": null,
+              "team": "fdl-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            },
+            {
+              "label": "SF Hawks U19",
+              "seed": null,
+              "team": "sf-hawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "FDL U19 White",
+              "seed": null,
+              "team": "fdl-u19-white"
+            },
+            {
+              "label": "Windy City Freeze",
+              "seed": null,
+              "team": "windy-city-freeze"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Pinnacle Charcoal",
+              "seed": null,
+              "team": "pinnacle-charcoal"
+            },
+            {
+              "label": "FHL U19 Blue",
+              "seed": null,
+              "team": "fhl-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "IFHCK WARRIORS",
+              "seed": null,
+              "team": "ifhck-warriors"
+            },
+            {
+              "label": "Texas Pride Blue",
+              "seed": null,
+              "team": "texas-pride-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Windy City Freeze",
+              "seed": null,
+              "team": "windy-city-freeze"
+            },
+            {
+              "label": "FHL U19 Blue",
+              "seed": null,
+              "team": "fhl-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "FDL U19 White",
+              "seed": null,
+              "team": "fdl-u19-white"
+            },
+            {
+              "label": "Pinnacle Charcoal",
+              "seed": null,
+              "team": "pinnacle-charcoal"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool C 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool D 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool C 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool D 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Legacy Center - Field 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool D 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool C 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:00",
+          "winner": null
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-red",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "pinnacle-graphite",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ifhck-thunder",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-u19-red",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl-u19-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "aim-orange",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "sf-hawks-u19",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ifhck-warriors",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-u19-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "windy-city-freeze",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl-u19-white",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "pinnacle-charcoal",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "pinnacle-black",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "windy-city-flame",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "texas-pride-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fdl-u19-orange",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "windy-city-ice",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "fhl-u19-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "aim-orange",
+          "name": "Aim Orange"
+        },
+        {
+          "club": null,
+          "key": "fdl-u19-blue",
+          "name": "FDL U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "fdl-u19-orange",
+          "name": "FDL U19 Orange"
+        },
+        {
+          "club": null,
+          "key": "fdl-u19-white",
+          "name": "FDL U19 White"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-blue",
+          "name": "FHL U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-red",
+          "name": "FHL U19 Red"
+        },
+        {
+          "club": null,
+          "key": "fhl-u19-white",
+          "name": "FHL U19 White"
+        },
+        {
+          "club": null,
+          "key": "ifhck-thunder",
+          "name": "IFHCK THUNDER"
+        },
+        {
+          "club": null,
+          "key": "ifhck-warriors",
+          "name": "IFHCK WARRIORS"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-black",
+          "name": "Pinnacle Black"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-charcoal",
+          "name": "Pinnacle Charcoal"
+        },
+        {
+          "club": null,
+          "key": "pinnacle-graphite",
+          "name": "Pinnacle Graphite"
+        },
+        {
+          "club": null,
+          "key": "sf-hawks-u19",
+          "name": "SF Hawks U19"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-blue",
+          "name": "Texas Pride Blue"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-red",
+          "name": "Texas Pride Red"
+        },
+        {
+          "club": null,
+          "key": "texas-pride-white",
+          "name": "Texas Pride White"
+        },
+        {
+          "club": null,
+          "key": "windy-city-flame",
+          "name": "Windy City Flame"
+        },
+        {
+          "club": null,
+          "key": "windy-city-freeze",
+          "name": "Windy City Freeze"
+        },
+        {
+          "club": null,
+          "key": "windy-city-ice",
+          "name": "Windy City Ice"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-20",
+  "id": "nitq-brighton-2027",
+  "kind": "national-event",
+  "name": "2027 National Indoor Tournament Qualifier, Brighton, Mich.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Brighton, Mich.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
+  "series": "nitq-brighton",
+  "sources": [
+    {
+      "quote": "2026 Legacy Center Sports Complex NITQ Dec 19 - 20, 2026 Brighton, MI",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
+      "what": "TourneyMachine’s results for the 2026 Legacy Center Sports Complex NITQ"
+    },
+    {
+      "quote": "The NITQs are regionally held tournaments, for teams in the U-16 Girls and U-19 Girls divisions to qualify for the NIT. … Pool placement varies depending on submitted team ratings. Only the top 12 teams advance to the NIT. … Dec. 19-20, 2026 Brighton, MI U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq",
+      "what": "USA Field Hockey’s page for the season’s National Indoor Tournament Qualifiers (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": "Legacy Center Sports Complex"
+}

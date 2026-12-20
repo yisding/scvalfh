@@ -5399,8 +5399,8 @@ dozen-odd sites a season; the top 12 per age group across all sites go to the NI
   (`api.tourneymachine.com/v2/Tournaments/Search?query=NITQ`, current and coming tournaments only) and listed in
   `scripts/lib/nitq-editions.ts` with the dates USA Field Hockey's season page states
   (`usafieldhockey.com/events/2026/december/12/2026-27-nitq`, its host table). Captured by `pnpm fetch-past-results
-  --set ranking` once the site has finished: Collegeville (December 12-13). Brighton's is also the live /nitq page
-  (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
+  --set ranking` once the site has finished: Collegeville (December 12-13), Brighton and Ithaca (December 19-20).
+  Brighton's is also the live /nitq page (`data/field-hockey/nitq.json`, §1.16d), which is not read for the rating.
 - **2025-26: TourneyMachine and one site's sheets.** USA Field Hockey's 2025-26 pages (`…/2025/december/13/2025-26-nitq`,
   `…/hosts` for each site's dates, quoted per site) link no TourneyMachine event, but 13 of its 15 sites ran on
   TourneyMachine all the same ("2025 Ursinus College NITQ", "2026 Kentucky Expo Center NITQ"; ids from the links on

@@ -7720,7 +7720,7 @@ two teams of one club is one of the club's games.
 ### 53.7 Adding a qualifier, and what is still to collect
 
 - **2026-27's qualifiers** are on TourneyMachine: once one has finished, add a line to `scripts/lib/nitq-editions.ts`
-  (its id, dates and venue; Brighton and Ithaca, December 19-20, are named there to add), then `pnpm fetch-past-results
+  (its TourneyMachine id, dates, venue and its row of USA Field Hockey's host table), then `pnpm fetch-past-results
   --set ranking --edition nitq-<site>-<NIT year>` (a qualifier is named for the NIT it leads to: December 2026's are
   2027's), tie its new team names (the test lists them) and `pnpm
   build-club-rating`. The rating reads every qualifier listed.

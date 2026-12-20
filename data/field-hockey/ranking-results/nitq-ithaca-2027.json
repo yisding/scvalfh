@@ -1,0 +1,3195 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            },
+            {
+              "label": "NJ GRIT U16 Ruby",
+              "seed": null,
+              "team": "nj-grit-u16-ruby"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool A",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            },
+            {
+              "label": "Centercourt FHC III",
+              "seed": null,
+              "team": "centercourt-fhc-iii"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            },
+            {
+              "label": "Capital District Stampede U16",
+              "seed": null,
+              "team": "capital-district-stampede-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC III",
+              "seed": null,
+              "team": "centercourt-fhc-iii"
+            },
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT U16 Ruby",
+              "seed": null,
+              "team": "nj-grit-u16-ruby"
+            },
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Capital District Stampede U16",
+              "seed": null,
+              "team": "capital-district-stampede-u16"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            },
+            {
+              "label": "PPA FLAME",
+              "seed": null,
+              "team": "ppa-flame"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool A",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT U16 Ruby",
+              "seed": null,
+              "team": "nj-grit-u16-ruby"
+            },
+            {
+              "label": "Centercourt FHC III",
+              "seed": null,
+              "team": "centercourt-fhc-iii"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Capital District Stampede U16",
+              "seed": null,
+              "team": "capital-district-stampede-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": null,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT U16 Ruby",
+              "seed": 1,
+              "team": "nj-grit-u16-ruby"
+            },
+            {
+              "label": "Spirit of USA 1",
+              "seed": 1,
+              "team": "spirit-of-usa-1"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC III",
+              "seed": 4,
+              "team": "centercourt-fhc-iii"
+            },
+            {
+              "label": "Electric Surge Ice",
+              "seed": 4,
+              "team": "electric-surge-ice"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PPA FLAME",
+              "seed": 2,
+              "team": "ppa-flame"
+            },
+            {
+              "label": "Strikers",
+              "seed": 3,
+              "team": "strikers"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Capital District Stampede U16",
+              "seed": 2,
+              "team": "capital-district-stampede-u16"
+            },
+            {
+              "label": "CNY",
+              "seed": 3,
+              "team": "cny"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool B",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            },
+            {
+              "label": "PPA FLARE",
+              "seed": null,
+              "team": "ppa-flare"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "DIME U16",
+              "seed": null,
+              "team": "dime-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool E",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Thunder",
+              "seed": null,
+              "team": "mayhem-thunder"
+            },
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool B",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            },
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PPA FLARE",
+              "seed": null,
+              "team": "ppa-flare"
+            },
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "DIME U16",
+              "seed": null,
+              "team": "dime-u16"
+            },
+            {
+              "label": "MAYHEM Thunder",
+              "seed": null,
+              "team": "mayhem-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PPA FLARE",
+              "seed": null,
+              "team": "ppa-flare"
+            },
+            {
+              "label": "New Heights U16 Silver",
+              "seed": null,
+              "team": "new-heights-u16-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": null,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool E",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": null,
+              "team": "electric-surge-blizzard"
+            },
+            {
+              "label": "MAYHEM Thunder",
+              "seed": null,
+              "team": "mayhem-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool E",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            },
+            {
+              "label": "DIME U16",
+              "seed": null,
+              "team": "dime-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA 3",
+              "seed": 1,
+              "team": "spirit-of-usa-3"
+            },
+            {
+              "label": "Electric Surge Blizzard",
+              "seed": 1,
+              "team": "electric-surge-blizzard"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Silver",
+              "seed": 4,
+              "team": "new-heights-u16-silver"
+            },
+            {
+              "label": "DIME U16",
+              "seed": 4,
+              "team": "dime-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hudson Valley I",
+              "seed": 2,
+              "team": "hudson-valley-i"
+            },
+            {
+              "label": "Centercourt FHC II",
+              "seed": 3,
+              "team": "centercourt-fhc-ii"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "MAYHEM Thunder",
+              "seed": 2,
+              "team": "mayhem-thunder"
+            },
+            {
+              "label": "PPA FLARE",
+              "seed": 3,
+              "team": "ppa-flare"
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool C",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            },
+            {
+              "label": "NJ GRIT U16 Emerald",
+              "seed": null,
+              "team": "nj-grit-u16-emerald"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool C",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "New Heights U16 Pink",
+              "seed": null,
+              "team": "new-heights-u16-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            },
+            {
+              "label": "Williamsville Stampede U16 Black",
+              "seed": null,
+              "team": "williamsville-stampede-u16-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC I",
+              "seed": null,
+              "team": "centercourt-fhc-i"
+            },
+            {
+              "label": "SI Huskies",
+              "seed": null,
+              "team": "si-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Pink",
+              "seed": null,
+              "team": "new-heights-u16-pink"
+            },
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT U16 Emerald",
+              "seed": null,
+              "team": "nj-grit-u16-emerald"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SI Huskies",
+              "seed": null,
+              "team": "si-huskies"
+            },
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede U16 Black",
+              "seed": null,
+              "team": "williamsville-stampede-u16-black"
+            },
+            {
+              "label": "Centercourt FHC I",
+              "seed": null,
+              "team": "centercourt-fhc-i"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool C",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": null,
+              "team": "ct-elite-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool C",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "NJ GRIT U16 Emerald",
+              "seed": null,
+              "team": "nj-grit-u16-emerald"
+            },
+            {
+              "label": "New Heights U16 Pink",
+              "seed": null,
+              "team": "new-heights-u16-pink"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Centercourt FHC I",
+              "seed": null,
+              "team": "centercourt-fhc-i"
+            },
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Williamsville Stampede U16 Black",
+              "seed": null,
+              "team": "williamsville-stampede-u16-black"
+            },
+            {
+              "label": "SI Huskies",
+              "seed": null,
+              "team": "si-huskies"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "CT Elite U16 Blue",
+              "seed": 1,
+              "team": "ct-elite-u16-blue"
+            },
+            {
+              "label": "Centercourt FHC I",
+              "seed": 1,
+              "team": "centercourt-fhc-i"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "New Heights U16 Pink",
+              "seed": 4,
+              "team": "new-heights-u16-pink"
+            },
+            {
+              "label": "Spirit of USA 2",
+              "seed": 4,
+              "team": "spirit-of-usa-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": 2,
+              "team": "electric-surge"
+            },
+            {
+              "label": "Williamsville Stampede U16 Black",
+              "seed": 3,
+              "team": "williamsville-stampede-u16-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SI Huskies",
+              "seed": 2,
+              "team": "si-huskies"
+            },
+            {
+              "label": "NJ GRIT U16 Emerald",
+              "seed": 3,
+              "team": "nj-grit-u16-emerald"
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 18,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "nj-grit-u16-ruby",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 12,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "ppa-flame",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "cny",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -21,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-iii",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 17,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-3",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "hudson-valley-i",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 7,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "ppa-flare",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights-u16-silver",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 20,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "ct-elite-u16-blue",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 7,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 3,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "nj-grit-u16-emerald",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights-u16-pink",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 17,
+              "gf": 19,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "centercourt-fhc-i",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "si-huskies",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "williamsville-stampede-u16-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 10,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "electric-surge-blizzard",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 4,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-thunder",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "centercourt-fhc-ii",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "dime-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 31,
+              "gf": 31,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "spirit-of-usa-1",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 4,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "capital-district-stampede-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 2,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "strikers",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 1,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "electric-surge-ice",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "capital-district-stampede-u16",
+          "name": "Capital District Stampede U16"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-i",
+          "name": "Centercourt FHC I"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-ii",
+          "name": "Centercourt FHC II"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-iii",
+          "name": "Centercourt FHC III"
+        },
+        {
+          "club": null,
+          "key": "cny",
+          "name": "CNY"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u16-blue",
+          "name": "CT Elite U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "dime-u16",
+          "name": "DIME U16"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-blizzard",
+          "name": "Electric Surge Blizzard"
+        },
+        {
+          "club": null,
+          "key": "electric-surge-ice",
+          "name": "Electric Surge Ice"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-i",
+          "name": "Hudson Valley I"
+        },
+        {
+          "club": null,
+          "key": "mayhem-thunder",
+          "name": "MAYHEM Thunder"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u16-pink",
+          "name": "New Heights U16 Pink"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u16-silver",
+          "name": "New Heights U16 Silver"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u16-emerald",
+          "name": "NJ GRIT U16 Emerald"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u16-ruby",
+          "name": "NJ GRIT U16 Ruby"
+        },
+        {
+          "club": null,
+          "key": "ppa-flame",
+          "name": "PPA FLAME"
+        },
+        {
+          "club": null,
+          "key": "ppa-flare",
+          "name": "PPA FLARE"
+        },
+        {
+          "club": null,
+          "key": "si-huskies",
+          "name": "SI Huskies"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-1",
+          "name": "Spirit of USA 1"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-2",
+          "name": "Spirit of USA 2"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-3",
+          "name": "Spirit of USA 3"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "williamsville-stampede-u16-black",
+          "name": "Williamsville Stampede U16 Black"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            },
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            },
+            {
+              "label": "U19 Strong Island 1",
+              "seed": null,
+              "team": "u19-strong-island-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "Surge Orange",
+              "seed": null,
+              "team": "surge-orange"
+            },
+            {
+              "label": "MAYHEM Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            },
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "U19 Strong Island 1",
+              "seed": null,
+              "team": "u19-strong-island-1"
+            },
+            {
+              "label": "Surge Orange",
+              "seed": null,
+              "team": "surge-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "MAYHEM Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            },
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Strikers",
+              "seed": null,
+              "team": "strikers"
+            },
+            {
+              "label": "Spirit of USA 3",
+              "seed": null,
+              "team": "spirit-of-usa-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool A",
+          "score": null,
+          "sides": [
+            {
+              "label": "Hudson Valley White",
+              "seed": null,
+              "team": "hudson-valley-white"
+            },
+            {
+              "label": "CNY Blue",
+              "seed": null,
+              "team": "cny-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "MAYHEM Fever",
+              "seed": null,
+              "team": "mayhem-fever"
+            },
+            {
+              "label": "U19 Strong Island 1",
+              "seed": null,
+              "team": "u19-strong-island-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool F",
+          "score": null,
+          "sides": [
+            {
+              "label": "CNY",
+              "seed": null,
+              "team": "cny"
+            },
+            {
+              "label": "Surge Orange",
+              "seed": null,
+              "team": "surge-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 4th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool A 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool F 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool F 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool A 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            },
+            {
+              "label": "New Heights U19 Blue",
+              "seed": null,
+              "team": "new-heights-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            },
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Surge Black",
+              "seed": null,
+              "team": "surge-black"
+            },
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "NJ GRIT U19 Tanzanite",
+              "seed": null,
+              "team": "nj-grit-u19-tanzanite"
+            },
+            {
+              "label": "Centercourt FHC IV",
+              "seed": null,
+              "team": "centercourt-fhc-iv"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "New Heights U19 Blue",
+              "seed": null,
+              "team": "new-heights-u19-blue"
+            },
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            },
+            {
+              "label": "NJ GRIT U19 Tanzanite",
+              "seed": null,
+              "team": "nj-grit-u19-tanzanite"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Centercourt FHC IV",
+              "seed": null,
+              "team": "centercourt-fhc-iv"
+            },
+            {
+              "label": "Surge Black",
+              "seed": null,
+              "team": "surge-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "Hudson Valley Green",
+              "seed": null,
+              "team": "hudson-valley-green"
+            },
+            {
+              "label": "Spirit of USA 2",
+              "seed": null,
+              "team": "spirit-of-usa-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": null,
+          "sides": [
+            {
+              "label": "MAYHEM Rage",
+              "seed": null,
+              "team": "mayhem-rage"
+            },
+            {
+              "label": "New Heights U19 Blue",
+              "seed": null,
+              "team": "new-heights-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Centercourt FHC IV",
+              "seed": null,
+              "team": "centercourt-fhc-iv"
+            },
+            {
+              "label": "Capital District Stampede U19",
+              "seed": null,
+              "team": "capital-district-stampede-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool E",
+          "score": null,
+          "sides": [
+            {
+              "label": "Surge Black",
+              "seed": null,
+              "team": "surge-black"
+            },
+            {
+              "label": "NJ GRIT U19 Tanzanite",
+              "seed": null,
+              "team": "nj-grit-u19-tanzanite"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool E 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B11",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 4th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool E 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool B 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool E 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool E 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool B 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "15:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            },
+            {
+              "label": "New Heights U19 Black",
+              "seed": null,
+              "team": "new-heights-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "NJ GRIT U19 Sapphire",
+              "seed": null,
+              "team": "nj-grit-u19-sapphire"
+            },
+            {
+              "label": "DIME FHC",
+              "seed": null,
+              "team": "dime-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            },
+            {
+              "label": "Stampede U19 Black",
+              "seed": null,
+              "team": "stampede-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            },
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "New Heights U19 Black",
+              "seed": null,
+              "team": "new-heights-u19-black"
+            },
+            {
+              "label": "NJ GRIT U19 Sapphire",
+              "seed": null,
+              "team": "nj-grit-u19-sapphire"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "DIME FHC",
+              "seed": null,
+              "team": "dime-fhc"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            },
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Stampede U19 Black",
+              "seed": null,
+              "team": "stampede-u19-black"
+            },
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "New Heights U19 Black",
+              "seed": null,
+              "team": "new-heights-u19-black"
+            },
+            {
+              "label": "DIME FHC",
+              "seed": null,
+              "team": "dime-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": null,
+          "sides": [
+            {
+              "label": "NJ GRIT U19 Sapphire",
+              "seed": null,
+              "team": "nj-grit-u19-sapphire"
+            },
+            {
+              "label": "PPA Fury",
+              "seed": null,
+              "team": "ppa-fury"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Spirit of USA 1",
+              "seed": null,
+              "team": "spirit-of-usa-1"
+            },
+            {
+              "label": "CT Elite U19 Blue",
+              "seed": null,
+              "team": "ct-elite-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": null,
+          "sides": [
+            {
+              "label": "Centercourt FHC II",
+              "seed": null,
+              "team": "centercourt-fhc-ii"
+            },
+            {
+              "label": "Stampede U19 Black",
+              "seed": null,
+              "team": "stampede-u19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool C 1st Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool D 1st Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B12",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool C 4th Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool D 4th Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:00",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 1",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool C 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool D 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Ithaca College - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": null,
+          "sides": [
+            {
+              "label": "Pool D 2nd Place",
+              "seed": null,
+              "team": null
+            },
+            {
+              "label": "Pool C 3rd Place",
+              "seed": null,
+              "team": null
+            }
+          ],
+          "stage": "bracket",
+          "time": "19:30",
+          "winner": null
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "cny-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "hudson-valley-white",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "strikers",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-3",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "hudson-valley-green",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "mayhem-rage",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-2",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights-u19-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ppa-fury",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "dime-fhc",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-grit-u19-sapphire",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "new-heights-u19-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "spirit-of-usa-1",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "ct-elite-u19-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-ii",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "stampede-u19-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "surge-black",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "capital-district-stampede-u19",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "centercourt-fhc-iv",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "nj-grit-u19-tanzanite",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "u19-strong-island-1",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "cny",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "surge-orange",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 0,
+              "l": 0,
+              "pts": 0,
+              "t": 0,
+              "team": "mayhem-fever",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "capital-district-stampede-u19",
+          "name": "Capital District Stampede U19"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-ii",
+          "name": "Centercourt FHC II"
+        },
+        {
+          "club": null,
+          "key": "centercourt-fhc-iv",
+          "name": "Centercourt FHC IV"
+        },
+        {
+          "club": null,
+          "key": "cny",
+          "name": "CNY"
+        },
+        {
+          "club": null,
+          "key": "cny-blue",
+          "name": "CNY Blue"
+        },
+        {
+          "club": null,
+          "key": "ct-elite-u19-blue",
+          "name": "CT Elite U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "dime-fhc",
+          "name": "DIME FHC"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-green",
+          "name": "Hudson Valley Green"
+        },
+        {
+          "club": null,
+          "key": "hudson-valley-white",
+          "name": "Hudson Valley White"
+        },
+        {
+          "club": null,
+          "key": "mayhem-fever",
+          "name": "MAYHEM Fever"
+        },
+        {
+          "club": null,
+          "key": "mayhem-rage",
+          "name": "MAYHEM Rage"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u19-black",
+          "name": "New Heights U19 Black"
+        },
+        {
+          "club": null,
+          "key": "new-heights-u19-blue",
+          "name": "New Heights U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u19-sapphire",
+          "name": "NJ GRIT U19 Sapphire"
+        },
+        {
+          "club": null,
+          "key": "nj-grit-u19-tanzanite",
+          "name": "NJ GRIT U19 Tanzanite"
+        },
+        {
+          "club": null,
+          "key": "ppa-fury",
+          "name": "PPA Fury"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-1",
+          "name": "Spirit of USA 1"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-2",
+          "name": "Spirit of USA 2"
+        },
+        {
+          "club": null,
+          "key": "spirit-of-usa-3",
+          "name": "Spirit of USA 3"
+        },
+        {
+          "club": null,
+          "key": "stampede-u19-black",
+          "name": "Stampede U19 Black"
+        },
+        {
+          "club": null,
+          "key": "strikers",
+          "name": "Strikers"
+        },
+        {
+          "club": null,
+          "key": "surge-black",
+          "name": "Surge Black"
+        },
+        {
+          "club": null,
+          "key": "surge-orange",
+          "name": "Surge Orange"
+        },
+        {
+          "club": null,
+          "key": "u19-strong-island-1",
+          "name": "U19 Strong Island 1"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-20",
+  "id": "nitq-ithaca-2027",
+  "kind": "national-event",
+  "name": "2027 National Indoor Tournament Qualifier, Ithaca, N.Y.",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "An indoor qualifier for USA Field Hockey’s National Indoor Tournament: the top 12 teams of each age group across all the season’s qualifier sites advance."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ithaca, N.Y.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261211142502628f95a89b0a09743",
+  "series": "nitq-ithaca",
+  "sources": [
+    {
+      "quote": "2026 Ithaca College NITQ Dec 19 - 20, 2026 Ithaca, NY",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261211142502628f95a89b0a09743",
+      "what": "TourneyMachine’s results for the 2026 Ithaca College NITQ"
+    },
+    {
+      "quote": "The NITQs are regionally held tournaments, for teams in the U-16 Girls and U-19 Girls divisions to qualify for the NIT. … Pool placement varies depending on submitted team ratings. Only the top 12 teams advance to the NIT. … Dec. 19-20, 2026 Ithaca, NY U-16 & U-19",
+      "url": "https://www.usafieldhockey.com/events/2026/december/12/2026-27-nitq",
+      "what": "USA Field Hockey’s page for the season’s National Indoor Tournament Qualifiers (each site’s dates and age groups)"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": "Ithaca College"
+}
