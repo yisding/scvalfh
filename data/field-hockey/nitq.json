@@ -87,8 +87,8 @@
           "id": "h202612101045523229c7f5a32d33c4b-b",
           "name": "Pool B",
           "teamIds": [
-            "h2026121200163769206f308295b8d47",
             "h202612120016376922995badcf6a340",
+            "h2026121200163769206f308295b8d47",
             "h202612120016376925918bf3d63da4b"
           ]
         },
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T15:35:18.166Z",
+  "fetchedAt": "2026-12-20T16:04:51.347Z",
   "fields": [
     {
       "id": "field-1",
@@ -1735,7 +1735,10 @@
       "layout": null,
       "number": "P2",
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
           "label": "FHL U19 Red",
@@ -1750,7 +1753,7 @@
       ],
       "start": "2026-12-20T10:30:00",
       "startUtc": "2026-12-20T15:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1761,7 +1764,10 @@
       "layout": null,
       "number": "P17",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Pinnacle Black",
@@ -1776,7 +1782,7 @@
       ],
       "start": "2026-12-20T10:30:00",
       "startUtc": "2026-12-20T15:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1793,20 +1799,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 1st Place",
+          "label": "Texas Pride Red",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-a"
           },
-          "teamId": null
+          "teamId": "h202612120016376913a26b465dcfb4a"
         },
         {
-          "label": "Pool F 1st Place",
+          "label": "FDL U19 Orange",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-f"
           },
-          "teamId": null
+          "teamId": "h202612120016376930ff7b89f2bfd47"
         }
       ],
       "start": "2026-12-20T11:00:00",
@@ -1828,20 +1834,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool B 1st Place",
+          "label": "FDL U19 Blue",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-b"
           },
-          "teamId": null
+          "teamId": "h202612120016376922995badcf6a340"
         },
         {
-          "label": "Pool E 1st Place",
+          "label": "Windy City Flame",
           "source": {
             "place": 1,
             "poolId": "h202612101045523229c7f5a32d33c4b-e"
           },
-          "teamId": null
+          "teamId": "h20261212001637693e791a5ca4ead42"
         }
       ],
       "start": "2026-12-20T11:00:00",
@@ -1863,20 +1869,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 2nd Place",
+          "label": "IFHCK THUNDER",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-a"
           },
-          "teamId": null
+          "teamId": "h20261212001637692d093432fd2bf4a"
         },
         {
-          "label": "Pool F 3rd Place",
+          "label": "FHL U19 White",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-f"
           },
-          "teamId": null
+          "teamId": "h20261212001637693a562642b5f324b"
         }
       ],
       "start": "2026-12-20T11:30:00",
@@ -1898,20 +1904,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool F 2nd Place",
+          "label": "Windy City Ice",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-f"
           },
-          "teamId": null
+          "teamId": "h202612120016376935eaf63fd5fc048"
         },
         {
-          "label": "Pool A 3rd Place",
+          "label": "Pinnacle Graphite",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-a"
           },
-          "teamId": null
+          "teamId": "h20261212001637692a6c96600121544"
         }
       ],
       "start": "2026-12-20T11:30:00",
@@ -1933,20 +1939,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool B 2nd Place",
+          "label": "FHL U19 Red",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-b"
           },
-          "teamId": null
+          "teamId": "h2026121200163769206f308295b8d47"
         },
         {
-          "label": "Pool E 3rd Place",
+          "label": "Texas Pride White",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-e"
           },
-          "teamId": null
+          "teamId": "h20261212001637693fcadaa9e67784b"
         }
       ],
       "start": "2026-12-20T12:00:00",
@@ -1968,20 +1974,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool E 2nd Place",
+          "label": "Pinnacle Black",
           "source": {
             "place": 2,
             "poolId": "h202612101045523229c7f5a32d33c4b-e"
           },
-          "teamId": null
+          "teamId": "h202612120016376920881aedf1e3848"
         },
         {
-          "label": "Pool B 3rd Place",
+          "label": "Aim Orange",
           "source": {
             "place": 3,
             "poolId": "h202612101045523229c7f5a32d33c4b-b"
           },
-          "teamId": null
+          "teamId": "h202612120016376925918bf3d63da4b"
         }
       ],
       "start": "2026-12-20T12:00:00",
@@ -2328,7 +2334,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 3:34:35 PM",
+  "sourceVersion": "v6_12/20/2026 3:59:46 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2705,12 +2711,12 @@
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
       "record": {
         "ga": 1,
-        "gd": 1,
-        "gf": 2,
+        "gd": 2,
+        "gf": 3,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-fdl-blue"
     },
@@ -2768,10 +2774,10 @@
       "name": "FHL U19 Red",
       "poolId": "h202612101045523229c7f5a32d33c4b-b",
       "record": {
-        "ga": 0,
-        "gd": 3,
+        "ga": 1,
+        "gd": 2,
         "gf": 3,
-        "l": 0,
+        "l": 1,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -2832,12 +2838,12 @@
       "name": "Pinnacle Black",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
       "record": {
-        "ga": 3,
+        "ga": 4,
         "gd": -1,
-        "gf": 2,
+        "gf": 3,
         "l": 1,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u19-pinnacle-black"
@@ -2928,12 +2934,12 @@
       "name": "Texas Pride White",
       "poolId": "h202612101045523229c7f5a32d33c4b-e",
       "record": {
-        "ga": 5,
+        "ga": 6,
         "gd": -5,
-        "gf": 0,
+        "gf": 1,
         "l": 1,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u19-texas-pride-white"
