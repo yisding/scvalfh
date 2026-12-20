@@ -208,6 +208,30 @@ describe('a placement side once the staff fill it with a team', () => {
   });
 });
 
+describe('the stand-in game when TourneyMachine puts a team in an entry’s place', () => {
+  const plain = normalizeFestivalPages(input(), options);
+  const u10First = plain.teams.find((t) => t.id === plain.divisions[0].pools[0].teamIds[0])!;
+  const ENTRY = 'h2026121617490843445600c316e7847';
+
+  it('keeps P11 a placement game with the committed sources, the team in its pool, and no entry among the teams', () => {
+    // The game row's side takes the pool team's id and name; the entry stays in the pool table, with no game left.
+    const swapped = DIVISIONS[U10].replace(
+      new RegExp(`(data-teamid=)'${ENTRY}'(\\s+data-seuuid=''>\\s+)U10 1st Place\\*`),
+      `$1'${u10First.id}'$2${u10First.name}`,
+    );
+    expect(swapped).not.toBe(DIVISIONS[U10]);
+    const next = normalizeFestivalPages(input({ ...DIVISIONS, [U10]: swapped }), { ...options, previous: plain });
+    const p11 = gameOf(next, 4, 'P11');
+    expect(p11.kind).toBe('placement');
+    expect(p11.sides[0]).toMatchObject({ teamId: u10First.id, source: { poolId: `${U10}-a`, place: 1 } });
+    expect(p11.sides[1]).toEqual({ teamId: null, label: 'U12 5th Place', source: null, labelOnly: true });
+    expect(next.divisions[0].pools[0].teamIds).toEqual(plain.divisions[0].pools[0].teamIds);
+    expect(next.teams.filter((t) => t.divisionKey === 4).map((t) => t.id)).toEqual(plain.teams.filter((t) => t.divisionKey === 4).map((t) => t.id));
+    expect(next.games.filter((g) => g.divisionKey === 4 && g.kind === 'pool').length).toBe(10);
+    expect(FestivalFileSchema.safeParse(next).success).toBe(true);
+  });
+});
+
 describe('normalizeFestivalPages refuses what it cannot read', () => {
   it('a division page it was not given', () => {
     const rest = Object.fromEntries(Object.entries(DIVISIONS).filter(([hex]) => hex !== OPEN));

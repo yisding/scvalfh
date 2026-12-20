@@ -5481,6 +5481,10 @@ time (Dec 14) is what §1.16b expected. The NFHCA page links neither.
     P11 (Sun 8 AM, C3), against the other. They are left out of the pool and the teams, and P11 is kept as a
     placement game: its first side is U10's Pool A 1st (the division has one pool); its second is the words "U12 5th
     Place" alone, since U12 has two pools and the page says no more.
+    When TourneyMachine renames an entry (same id) or puts a pool's team in an entry's place (its id replaced), the
+    committed file says P11 is that game: it stays a placement game with its committed sources, the team stays in
+    its pool, and an entry left in the pool table with no game is no team (review of PR #392; neither edit has been
+    seen upstream yet).
 - **Structure on 2026-12-20.** 136 teams, 340 games, none played. Open: 106 teams in 12 pools (A to M, no I) of 8
   or 10, 265 games; every team plays five games, all against teams of its own pool, so a pool is not a round robin;
   no placement games. U10: one pool of 5 (10 games), then B1 (2nd v 3rd), B2 (4th v 5th) and P11. U12: Pool A of 4,

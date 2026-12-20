@@ -144,13 +144,22 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
     const found = { games: new Set<string>(), ids: new Set<string>() };
     for (const g of page.games) {
       const [a, b] = g.sides;
-      // Each plays this game and no other: no team of a pool does (the guard against taking a real team out).
-      if (!a.teamId || !b.teamId || a.teamId === b.teamId || plays.get(a.teamId) !== 1 || plays.get(b.teamId) !== 1) continue;
+      if (!a.teamId || !b.teamId || a.teamId === b.teamId) continue;
+      // A stand-in entry plays this game and no other: no team of a pool does (the guard against taking a real team out).
+      const single = [a, b].map((side) => plays.get(side.teamId!) === 1);
       const was = previousGame.get(`${d.slug}/${g.number}`);
-      const known = was?.kind === 'placement' && was.sides.some((side) => side.labelOnly);
-      if (!(STAND_IN.test(a.name) && STAND_IN.test(b.name)) && !(known && /^P\d+$/.test(g.number))) continue;
+      // The game the committed file knows as a stand-in game stays one when TourneyMachine renames an entry, or puts a
+      // team of a pool in an entry's place (its id replaced): that team stays in its pool, and only an entry goes.
+      const known = was?.kind === 'placement' && was.sides.some((side) => side.labelOnly) && /^P\d+$/.test(g.number);
+      if (!known && !(single[0] && single[1] && STAND_IN.test(a.name) && STAND_IN.test(b.name))) continue;
       found.games.add(g.number);
-      found.ids.add(a.teamId).add(b.teamId);
+      [a, b].forEach((side, k) => {
+        if (single[k]) found.ids.add(side.teamId!);
+      });
+    }
+    // An entry a team replaced in its game is left in the pool table with no game: no team, as it was none before.
+    if (found.games.size > 0) {
+      for (const pool of page.pools) for (const r of pool.rows) if (!plays.has(r.teamId) && STAND_IN.test(r.name)) found.ids.add(r.teamId);
     }
     standIns.set(d.key, found);
   }
@@ -266,7 +275,9 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
           // committed file's word.
           const named = [...rawNames].filter(([, name]) => name === g.sides[k].name);
           const was = before?.kind === 'placement' ? before.sides[k].source : null;
-          const teamId = named.length === 1 ? named[0][0] : null;
+          // A team of the division put in the entry's place is that team, by its id.
+          const direct = g.sides[k].teamId && rawNames.has(g.sides[k].teamId) ? g.sides[k].teamId : null;
+          const teamId = direct ?? (named.length === 1 ? named[0][0] : null);
           return was && pools.has(was.poolId)
             ? { teamId, label: displayTeamName(printed), source: was }
             : { teamId, label: displayTeamName(printed), source: null, labelOnly: true };

@@ -19,7 +19,9 @@ import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clu
 import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/winterescape/schedule/page';
 import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/winterescape/teams/[team]/page';
 import { placementSummary } from '../../components/festival/division-view';
-import { buildFestivalModel, fedLabel, festivalModel, finalLabel, gameRow, placementGame, sidesOf, teamGame } from '../../components/festival/festival-model';
+import {
+  buildFestivalModel, fedLabel, festivalModel, finalLabel, gameRow, placementGame, placementPath, sidesOf, teamCard, teamGame,
+} from '../../components/festival/festival-model';
 import { FestivalNotice } from '../../components/home/FestivalNotice';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
 import { FESTIVAL_EVENTS, festivalClubOfTeam, festivalClubs, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival, placementNouns } from '../../lib/festival/festival';
@@ -243,6 +245,45 @@ describe('the 7v7 divisions', () => {
     const b21 = file.games.find((g) => g.divisionKey === u12.key && g.number === 'B21')!;
     expect(sidesOf(tied, b21)[0]).toMatchObject({ state: 'placeholder', team: null, name: 'Winner of B1' });
     for (const text of [gameRow(tied, b1).note, mine.note]) expect(text).not.toMatch(/shoot/i);
+  });
+
+  it('a U12 Pool A team’s path goes on to B21 or B22, and its schedule is not over between the two rounds', async () => {
+    const u12 = division('u12');
+    const [first, fourth] = [u12.pools[0].teamIds[0], u12.pools[0].teamIds[3]];
+    const then = (model: typeof m, id: string) => placementPath(model, id).entries.flatMap((e) => e.games).find((g) => g.number === 'B1')!.then;
+    expect(then(m, first).map((fed) => [fed.number, fed.outcomeWords, fed.when, fed.field, fed.settled])).toEqual([
+      ['B21', 'with a win', 'Sun 10:00 AM ET', 'Field C1', false],
+      ['B22', 'with a loss', 'Sun 10:00 AM ET', 'Field C2', false],
+    ]);
+    expect(words(render(await TeamPage(params({ team: 'u12-premier' }))))).toContain(
+      'Then B21 with a win (Sun 10:00 AM ET · Field C1) or B22 with a loss (Sun 10:00 AM ET · Field C2)',
+    );
+    expect(teamCard(m, first).fedAhead).toBeNull();
+
+    // B1 is played, 3–1, and TourneyMachine has not named B21's or B22's teams yet.
+    const file = structuredClone(FILE) as FestivalFile;
+    const games = (number: string) => file.games.find((g) => g.divisionKey === u12.key && g.number === number)!;
+    Object.assign(games('B1'), { status: 'final', score: [3, 1] });
+    games('B1').sides[0].teamId = first;
+    games('B1').sides[1].teamId = fourth;
+    for (const g of file.games) if (g.kind === 'pool' && g.poolId === u12.pools[0].id) Object.assign(g, { status: 'final', score: [1, 0] });
+    const built = () => buildFestivalModel(file, { clubs: festivalClubs('winterescape'), clubOfTeam: festivalClubOfTeam('winterescape') }, EVENT);
+    const between = built();
+    for (const id of [first, fourth]) {
+      expect(teamCard(between, id)).toMatchObject({ next: null, placementAhead: false, fedAhead: 'B1' });
+      expect(then(between, id).map((fed) => fed.settled)).toEqual([false, false]);
+    }
+    // No side of B21 is read ahead from B1's score.
+    expect(sidesOf(between, games('B21'))[0]).toMatchObject({ state: 'placeholder', team: null, name: 'Winner of B1' });
+
+    // TourneyMachine names the winner in B21: that is its next game, and the path says so.
+    games('B21').sides[0].teamId = first;
+    const named = built();
+    expect(teamCard(named, first)).toMatchObject({ fedAhead: null });
+    expect(teamCard(named, first).next?.number).toBe('B21');
+    expect(then(named, first).map((fed) => [fed.number, fed.settled])).toEqual([['B21', true], ['B22', false]]);
+    // The loser's game is still unnamed: B22 is ahead of it.
+    expect(teamCard(named, fourth)).toMatchObject({ next: null, fedAhead: 'B1' });
   });
 
   it('a team page says which placement game each place in its pool plays', () => {

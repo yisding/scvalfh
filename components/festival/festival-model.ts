@@ -869,6 +869,26 @@ export interface PathGameModel {
   opponent: SideModel;
   /** The team is in this game: TourneyMachine filled it, or the pool finished with the team at this place. */
   settled: boolean;
+  /**
+   * The placement games this one feeds (the Winter Escape's U12 B21 and B22, fed by B1's winner and loser), in game
+   * order. Which of them the team plays is TourneyMachine's to say: none is read ahead from this game's score.
+   */
+  then: PathFedModel[];
+}
+
+/** A placement game fed by a path game's winner or loser. */
+export interface PathFedModel {
+  number: string;
+  outcome: 'winner' | 'loser';
+  /** 'with a win' / 'with a loss'. */
+  outcomeWords: string;
+  href: string;
+  when: string;
+  field: string;
+  /** The other side of that game, as the bracket shows it. */
+  opponent: SideModel;
+  /** TourneyMachine named the team on the fed side. */
+  settled: boolean;
 }
 
 export interface PathEntryModel {
@@ -899,6 +919,17 @@ export interface PlacementPathModel {
    * where the organizer states no order (the Winter Escape), 'the order the event staff post'.
    */
   tieDecider: string;
+}
+
+/** The placement sides of the division that `game`'s winner or loser feeds, in game order. */
+function fedBy(m: FestivalModel, game: FestivalGame): { game: FestivalGame; side: 0 | 1 }[] {
+  const out: { game: FestivalGame; side: 0 | 1 }[] = [];
+  for (const g of m.placementOfDivision.get(game.divisionKey) ?? []) {
+    g.sides.forEach((side, j) => {
+      if (side.from?.game === game.number) out.push({ game: g, side: j as 0 | 1 });
+    });
+  }
+  return out;
 }
 
 /**
@@ -936,6 +967,16 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
             ? { ...opponent, state: 'placeholder', team: null, name: opponent.slot ?? opponent.name }
             : opponent,
         settled,
+        then: fedBy(m, g).map(({ game, side: j }) => ({
+          number: game.number,
+          outcome: game.sides[j].from!.outcome,
+          outcomeWords: game.sides[j].from!.outcome === 'winner' ? 'with a win' : 'with a loss',
+          href: `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}`,
+          when: whenET(game.startUtc),
+          field: fieldName(m, game.fieldId),
+          opponent: sideAt(m, game, (1 - j) as 0 | 1),
+          settled: game.sides[j].teamId === teamId,
+        })),
       });
     });
   }
@@ -972,11 +1013,26 @@ export interface TeamCardModel {
   note: string | null;
   /** Its pool feeds a placement game TourneyMachine has not put the team in yet. */
   placementAhead: boolean;
+  /**
+   * The number of a placement game of the team's ('B1') whose winner or loser plays on in a game TourneyMachine has
+   * not put the team in yet: its schedule is not over, whatever `next` says. Null otherwise.
+   */
+  fedAhead: string | null;
 }
 
 export function teamCard(m: FestivalModel, teamId: string): TeamCardModel {
   const team = m.teamById.get(teamId)!;
   const games = teamGames(m, teamId);
+  // A placement game the team is in that feeds another, where no fed side names the team yet. Once it is decided
+  // only the team's own outcome counts (a loser whose game feeds its winner alone is done); a level one keeps both.
+  const feeding = (m.gamesOfTeam.get(teamId) ?? []).find((g) => {
+    if (g.kind !== 'placement') return false;
+    const fed = fedBy(m, g);
+    if (fed.length === 0 || fed.some((f) => f.game.sides[f.side].teamId === teamId)) return false;
+    const own = sidesOf(m, g).find((side) => side.team?.id === teamId);
+    const outcome = own?.result === 'won' ? 'winner' : own?.result === 'lost' ? 'loser' : null;
+    return fed.some((f) => f.game.sides[f.side].teamId === null && (outcome === null || f.game.sides[f.side].from!.outcome === outcome));
+  });
   const r = team.record;
   const played = r.w + r.l + r.t > 0;
   const club = m.clubBySlug.get(m.clubOfTeam.get(teamId)!)!;
@@ -991,6 +1047,7 @@ export function teamCard(m: FestivalModel, teamId: string): TeamCardModel {
     placementAhead:
       !games.some((g) => g.kind === 'placement') &&
       (m.placementOfDivision.get(team.divisionKey) ?? []).some((g) => g.sides.some((s) => s.source?.poolId === team.poolId)),
+    fedAhead: feeding?.number ?? null,
   };
 }
 

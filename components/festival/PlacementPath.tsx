@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { PlacementPathModel, SideModel } from './festival-model';
+import type { PathGameModel, PlacementPathModel, SideModel } from './festival-model';
 
 /**
  * Where a team's final pool place sends it on Saturday (DESIGN §35 §6): "If 2nd in Pool K: 2nd-place final v Pool L
@@ -37,6 +37,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
                 {game.number} in the {path.placementMany}
               </Link>
             </p>
+            <Then game={game} placementMany={path.placementMany} />
           </li>
         ))}
       </ul>
@@ -66,12 +67,51 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
                     {game.number} in the {path.placementMany}
                   </Link>
                 </p>
+                <Then game={game} placementMany={path.placementMany} />
               </div>
             ))}
           </li>
         ))}
       </ul>
     </>
+  );
+}
+
+/**
+ * The games a path game feeds (the Winter Escape's U12: B1's winner plays B21, its loser B22). Once TourneyMachine
+ * names the team in one, that is the game it plays ("Then plays …"); until then both stay, each with its condition:
+ * the score of the feeding game is not read ahead of TourneyMachine.
+ */
+function Then({ game, placementMany }: { game: PathGameModel; placementMany: string }) {
+  if (game.then.length === 0) return null;
+  const named = game.then.filter((fed) => fed.settled);
+  if (named.length > 0) {
+    return (
+      <>
+        {named.map((fed) => (
+          <p key={fed.number} className="m-0 text-cell text-ink-2">
+            Then plays <Opponent side={fed.opponent} /> · {fed.when} · {fed.field} ·{' '}
+            <Link href={fed.href} prefetch={false} className="sx-link">
+              {fed.number} in the {placementMany}
+            </Link>
+          </p>
+        ))}
+      </>
+    );
+  }
+  return (
+    <p className="m-0 text-cell text-ink-2">
+      Then{' '}
+      {game.then.map((fed, i) => (
+        <span key={fed.number}>
+          {i > 0 ? ' or ' : null}
+          <Link href={fed.href} prefetch={false} className="sx-link">
+            {fed.number}
+          </Link>{' '}
+          {fed.outcomeWords} ({fed.when} · {fed.field})
+        </span>
+      ))}
+    </p>
   );
 }
 

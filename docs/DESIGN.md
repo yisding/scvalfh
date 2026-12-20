@@ -7851,6 +7851,14 @@ events' rules send one to a shoot-out, `'shoot-out'`): a level final score shows
 the other events' "Tied — shoot-out" note, and a side that game feeds stays its slot ("Winner of B1") until
 TourneyMachine names the team (review of PR #392).
 
+**Between two rounds of placement games** (review of PR #392). U12's B21 and B22 are fed by B1 and B2 (`from`). A
+team's placement path lists them under the game that feeds them, each with its condition and no score read ahead:
+"Then B21 with a win (Sun 10:00 AM ET · Field C1) or B22 with a loss (Sun 10:00 AM ET · Field C2)"; once
+TourneyMachine names the team in one, "Then plays …". After B1 is final and before B21 names its teams, the team has
+no next game on the schedule, yet its schedule is not over: `TeamCardModel.fedAhead` ('B1') makes the card's and the
+team page's Next line "A placement game, set by its result in B1", not "No more games on the schedule". Once the
+feeding game is decided only the team's own outcome counts; a level one keeps both.
+
 Games are "55 minute games (2 x 25 min halves)" (`statedGameMinutes` and `scheduleGameMinutes` 55). One venue, so a
 game row shows its field alone ("Field B3"). Saturday's 2 to 4 PM showcase break is said in "About these results";
 only 7v7 games are listed in it.
