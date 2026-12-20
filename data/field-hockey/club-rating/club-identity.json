@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-19",
+  "checkedOn": "2026-12-20",
   "sources": [
     {
       "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351947/NGB%20Field%20Hockey/Documents/Club%20Rankings/U14_Rankings_-_December_2026.pdf",
@@ -342,6 +342,16 @@
       ]
     },
     {
+      "slug": "cfhc",
+      "name": "CFHC",
+      "state": null,
+      "match": [
+        "cfhc"
+      ],
+      "usafh": [],
+      "note": "Seen only at the 2025 National Indoor Festival, where its U-14, U-16 and U-19 teams are \"CFHC U14\", \"CFHC U16\" and \"CFHC U19\"; no page says which club the letters stand for."
+    },
+    {
       "slug": "charlotte-ambush",
       "name": "Charlotte Ambush",
       "state": "NC",
@@ -458,6 +468,16 @@
       "usafh": [
         "Delaware Sharks"
       ]
+    },
+    {
+      "slug": "delaware-surge",
+      "name": "Delaware Surge",
+      "state": null,
+      "match": [
+        "delaware surge"
+      ],
+      "usafh": [],
+      "note": "Seen only at the National Indoor Festivals (\"Delaware Surge Kona\", \"Delaware Surge U16 Pipeline\"); not Electric Surge (Pa.) or Elevate/SURGE, which never write \"Delaware\"."
     },
     {
       "slug": "delta",
@@ -1399,9 +1419,11 @@
       "name": "PA Accelerated",
       "state": "PA",
       "match": [
-        "pa accelerated"
+        "pa accelerated",
+        "paac"
       ],
-      "usafh": []
+      "usafh": [],
+      "note": "Its teams play as \"PAAC\" too: USA Field Hockey’s 2021-22 qualifier assignments list the team \"PAAC TOUGH\" under the club PA Accelerated (archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html)."
     },
     {
       "slug": "pa-power",
@@ -1635,6 +1657,16 @@
         "raiders"
       ],
       "usafh": []
+    },
+    {
+      "slug": "ram",
+      "name": "RAM",
+      "state": null,
+      "match": [
+        "ram"
+      ],
+      "usafh": [],
+      "note": "Seen only at the National Indoor Festivals (\"RAM\" at U-16 and U-19 in 2025; \"RAM Black\", \"RAM White\" and \"RAM U19\" in 2026)."
     },
     {
       "slug": "recon",
@@ -2538,6 +2570,66 @@
       "name": "UN1TEDFH",
       "club": null,
       "note": "NIT 2025 U-16: no page says whose."
+    },
+    {
+      "name": "Little FireStyx",
+      "club": "firestyx",
+      "note": "NIF 2025 U-14: names Firestyx, whose teams play every other age group at the same festival (\"Firestyx\"); \"Little\" is its younger side."
+    },
+    {
+      "name": "Little FireStyx II",
+      "club": "firestyx",
+      "note": "NIF 2025 U-14: as \"Little FireStyx\"."
+    },
+    {
+      "name": "U16 Monroe",
+      "club": "summit",
+      "note": "NIF 2026 U-16: Summit Field Hockey (N.H.)’s teams at the 2025 NIF were \"Summit Monroe\", \"Summit Madison\" and \"Summit Kinsman\", each named for a White Mountains peak; no other club plays as Monroe."
+    },
+    {
+      "name": "U16 Madison",
+      "club": "summit",
+      "note": "NIF 2026 U-16: as \"U16 Monroe\"."
+    },
+    {
+      "name": "U19 Kinsman",
+      "club": "summit",
+      "note": "NIF 2026 U-19: as \"U16 Monroe\"."
+    },
+    {
+      "name": "Nova Extreme",
+      "club": "xtreme",
+      "note": "NIF 2026 U-16: NoVa Field Hockey Xtreme is the one Northern Virginia Xtreme (\"NoVa Field Hockey Xtreme\" at the 2025 Ocean City festival, \"Xtreme FHC\" at U-19 of the same NIF)."
+    },
+    {
+      "name": "Hammer U16 Blue",
+      "club": "hammers",
+      "note": "NIF Ocean City 2025 U-16: Hammers' teams at the same festival are \"Hammers U10 Blue\", \"Hammers U14 Blue\" and \"Hammers Blue\"; no other Hammer club plays."
+    },
+    {
+      "name": "Hockey Rocks Gold",
+      "club": null,
+      "note": "NIF 2025 U-16: Saints FHC's teams play as \"Saints Hockey Rocks\", but no page says whether a bare \"Hockey Rocks\" is Saints'."
+    },
+    {
+      "name": "Hockey Rocks",
+      "club": null,
+      "note": "NIF 2026 U-19: as \"Hockey Rocks Gold\"; \"Saints Hockey Rocks\" plays the same division as a team of its own."
+    },
+    {
+      "name": "STORM U16",
+      "club": null,
+      "note": "NIF 2026 U-16: as \"Storm\"; no page says whose."
+    },
+    {
+      "name": "STORM U19",
+      "club": null,
+      "note": "NIF 2026 U-19: as \"STORM U16\"."
+    },
+    {
+      "name": "Rebels U16",
+      "club": null,
+      "note": "NIF Ocean City 2025 U-16: no page says whose."
     }
   ]
 }

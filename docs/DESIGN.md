@@ -7958,3 +7958,76 @@ smoke answered `x-nextjs-cache: MISS` for 619 pages (`/schedule`, the JV game pa
 setting had not been measured since 2026-10-06 (367,917,653 bytes) and was at 0.95 × before this change. By its own
 rule in `next.config.ts` (at least 2 × the folder, rounded up to a multiple of 128 MB) it is now **1,664 MB**
 (1,744,830,464 bytes, 2.13 ×).
+
+## 55. The National Indoor Festivals in the club rating (2026-12-20)
+
+Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm?", then, after the answer (neutral on
+the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
+the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
+a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16j,
+`scripts/lib/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
+USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
+(`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no
+Northern California club lists them; that stays.)
+
+### 55.1 What is rated
+
+The 2025 and 2026 NIF and the 2025 NIF OC: 463 games in the girls' divisions, every division captured. Rated: U-16
+and U-19 at all three, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14"). Each event
+offered a U-14 Co-Ed beside U-14 Girls; the 2026 NIF and the 2025 NIF OC print one "U14", and the 2026 NIF's holds
+teams from the 2025 NIF's co-ed U-14, so neither is rated (co-ed play is left out, §51.1). U-10 and U-12 are co-ed and
+never rated. The 2026 NIF OC, played 2026-12-19/20, is added once its results are final (55.5).
+
+### 55.2 The teams' clubs
+
+Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20), most by the clubs' existing prefixes. New:
+
+- **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
+  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM and CFHC. None is in USA Field Hockey's
+  December 2026 rankings, so none has a state.
+- **A prefix** "paac" for PA Accelerated: USA Field Hockey's 2021-22 qualifier assignments list "PAAC TOUGH" under the
+  club PA Accelerated.
+- **`teams` entries**: "Little FireStyx" and "… II" (Firestyx's U-14; Firestyx plays every other age group at the same
+  festival), Summit's "U16 Monroe", "U16 Madison" and "U19 Kinsman" (its 2025 NIF teams were "Summit Monroe",
+  "Summit Madison" and "Summit Kinsman"), "Nova Extreme" (NoVa Field Hockey Xtreme) and "Hammer U16 Blue" (Hammers).
+- **Left out**, with why: "Hockey Rocks" and "Hockey Rocks Gold" (Saints FHC plays as "Saints Hockey Rocks", in the
+  same division as "Hockey Rocks", and no page says whether the bare name is Saints'), "STORM U16" and "STORM U19"
+  (as §53.6's "Storm"), "Rebels U16".
+
+No team name that the rating already read changed club (all 2,024 checked against the file before).
+
+### 55.3 A festival's weight
+
+At an indoor game's weight (1, §53.2) the festivals cost the forward-chain test (§53.1) about a point of 2025-26
+championship winners: almost all of it from the 2026 NIF, played two months before the regionals. The 2025 NIF and the
+2025 NIF OC alone moved nothing. A festival is where clubs bring their second and third teams ("HTC 3", "Hammers Blue
+2"); its own games are the hardest the rating predicts (about half their winners), and at full weight they move a
+club's program, which its championship side shares (§53.3). So festivals are a role of their own, `festival`, with
+`festivalWeight` (`scripts/lib/club-rating/model.ts`), and the check reports them apart.
+
+| Festival games' weight | 2024-25 championships | 2025-26 championships | 2025-26 showcases | 2026-27 showcases | Every outdoor game |
+|---|---|---|---|---|---|
+| Not rated (before) | 71.4% (2.456) | 74.5% (2.302) | 62.5% (2.734) | 68.7% (2.558) | 68.5% (2.548) |
+| 0 | 71.3% (2.454) | 74.5% (2.301) | 62.5% (2.741) | 68.7% (2.560) | 68.5% (2.551) |
+| **0.25, as built** | **71.5% (2.453)** | **74.3% (2.305)** | **62.6% (2.737)** | **68.7% (2.560)** | **68.5% (2.550)** |
+| 0.5 | 71.1% (2.459) | 73.9% (2.312) | 62.8% (2.738) | 68.7% (2.561) | 68.4% (2.553) |
+| 1 (an indoor game's) | 71.1% (2.463) | 73.4% (2.319) | 62.5% (2.739) | 68.4% (2.563) | 68.2% (2.556) |
+
+Winners picked (margin error in goals). "Not rated" and 0 differ only in which games the check can predict: at 0 a
+club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
+point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-file.test.ts` holds the
+championships within half a point and a hundredth of a goal of leaving them out.
+
+### 55.4 What the festivals add
+
+Clubs USA Field Hockey ranks but the rating saw seldom (Delaware Surge, RAM and the Virginia and Maryland clubs whose
+indoor season is the festivals), and, from the December festival in Ocean City, games early in a season that has few
+(2026-27 has the Thanksgiving showcases and the first qualifiers alone). Their own games are predicted at 56% (2024-25)
+and 51% (2025-26) of winners; the check prints them as `festival`.
+
+### 55.5 Adding a festival
+
+Once one has finished: a line in `scripts/lib/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
+page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
+--edition <id>`, its new team names tied (`tests/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
+each season it changes, and the rated-game count in that test.

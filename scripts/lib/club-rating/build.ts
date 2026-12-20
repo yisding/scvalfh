@@ -206,7 +206,7 @@ export function checkRating(games: readonly RatedGame[], identity: RatingIdentit
       if (ra !== rb && ra > rb === margin > 0) t.hits += 1;
     }
   }
-  const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor'];
+  const roles: RatedEventRole[] = ['championship', 'showcase', 'indoor', 'festival'];
   return [...tally.values()]
     .sort((x, y) => roles.indexOf(x.role) - roles.indexOf(y.role) || RATING_AGES.indexOf(x.age) - RATING_AGES.indexOf(y.age))
     .map((t) => ({

@@ -27,7 +27,7 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(9651);
+    expect(games.length).toBe(10114);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(RATING_AGES).toContain(g.age);
@@ -146,6 +146,17 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     expect(poolChecks(of('2025-26'), 'showcase').hit).toBeGreaterThan(0.57);
     expect(poolChecks(of('2026-27'), 'showcase').hit).toBeGreaterThan(0.64);
     expect(poolChecks(results, 'indoor').hit).toBeGreaterThan(0.59);
+  });
+
+  it('weighs the National Indoor Festivals so they cost the championships next to nothing (§55.3)', () => {
+    const without = games.filter((g) => g.role !== 'festival');
+    expect(without.length).toBeLessThan(games.length);
+    const champs = (gs: typeof games, season: string) => poolChecks(checkRating(gs, identity, season), 'championship');
+    for (const season of ['2024-25', '2025-26']) {
+      const [w, wo] = [champs(games, season), champs(without, season)];
+      expect(w.hit, season).toBeGreaterThan(wo.hit - 0.005);
+      expect(w.rmse, season).toBeLessThan(wo.rmse + 0.01);
+    }
   });
 
   it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {
