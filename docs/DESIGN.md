@@ -7279,8 +7279,9 @@ placement path and "If 1st in Pool E" lines are §35's; only the words differ. `
 (`placementNouns` in `lib/festival/events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
 "1st v 1st crossover", and the division's summary `crossoversSummary` (components/festival/division-view.ts). Nothing
 says champion or finals: USA Field Hockey takes "the top 12 teams" to the NIT across all the qualifiers, and no source
-says how a qualifier's results count, so the pages do not guess. The home notice's "finals" line is the festival's
-only (`placementWord === 'finals'`).
+says how a qualifier's results count, so the pages do not guess. (Superseded for who qualifies by §49.7: USA
+Field Hockey's lists show 12 per age group per site.) The home notice's "finals" line is the festival's only
+(`placementWord === 'finals'`).
 
 ### 49.3 Rules
 
@@ -7326,6 +7327,48 @@ committed file and the same file with every game final and every crossover side 
 
 First-load JS is held to `standings` + 24 KB like the other events' (475–479 KB). The data files are 69 KB and 9 KB
 raw, small beside Shooting Star's.
+
+Re-measured 2026-12-20 with every game final, after §49.7 added "Qualified for the NIT" and "Last weekend" to the hub:
+`/nitq` 36.5 KB, so its line is 0.4 × (36.5 × 1.12 = 40.9 KB, rounded up); the largest division 31.2 KB, club 28.9 KB
+and team 18.9 KB stay under theirs.
+
+### 49.7 Who qualified, and last weekend's qualifier (2026-12-20)
+
+Owner ask, 2026-12-20: "For NITQ let's add the previous week's results to the page. Let's also make it more obvious
+which teams have qualified."
+
+**The rule.** USA Field Hockey's season page says only "Only the top 12 teams advance to the NIT", which §49.2 read as
+12 across all qualifiers. Its lists say otherwise: "2027 NIT Qualified Teams"
+(`usafieldhockey.com/events/2027/february/12/nit/qualified`, read 2026-12-20; it lists Collegeville alone so far) and
+the 2026 NIT's page before it name 12 teams per age group per site. At every site run in this event's format (six pools,
+then 1st v 1st, 2nd v 3rd both ways and 4th v 4th crossovers) the 12 were exactly each pool's winner and the winner of
+each 2nd v 3rd crossover: Collegeville's U-16 and U-19 (December 12-13, 2026) and Ithaca's (December 2025), checked
+name by name against the captures in `data/field-hockey/ranking-results/`. So `components/festival/qualify-view.ts`
+reads the crossovers that way, for an event with `qualifying` (lib/festival/events.ts; the NITQ alone):
+
+- a side of a 1st v 1st crossover is in as soon as it plays (named, or alone at 1st of a finished pool);
+- a 2nd v 3rd crossover's winner is in and its loser out; a level one went to a shoot-out TourneyMachine does not post,
+  so both stay open;
+- a side of a 4th v 4th crossover is out; and once a division's 12 places are taken, so is every team left (U-19's one
+  pool of four has no 4th v 4th crossover).
+
+**Where it shows.** A "Qualified for the NIT" section right under the hub's status line (each age group's teams, pool
+winners first, each with how: "1st in Pool A", "Won 2nd v 3rd crossover, 4–1 v FDL U19 White"; how many of its 12
+places are decided; USA Field Hockey's list linked, and the rule said in words), the same for one age group on its
+division page (`#qualified`, in its "On this page" row), a line on every team card ("Qualified for the NIT · …" in the
+win colour, or "Did not qualify for the NIT · …"), and an "NIT" row on the team page. The words carry the meaning; the
+colour repeats it. Until USA Field Hockey posts the site's list the section says the marks are unofficial. Nothing says
+"eliminated" or "champion" (§49.2).
+
+**Last weekend.** `data/field-hockey/nitq-previous.json` (schema `lib/festival/nitq-previous-schema.ts`) is the
+qualifier played the weekend before, Collegeville's, written by `pnpm build-nitq-previous` from its capture in
+`ranking-results/` (which no page reads, §50) and USA Field Hockey's list, copied into the script by hand (the list is
+plain HTML text). Each listed name is tied to the one team of its age group with the same words, leaving out "U16",
+"U19" and letter case. The hub prints it after "Up next" as "Last weekend: Collegeville": per age group its 12
+qualified teams, its crossovers (each side that qualified marked "Q", the winner bold) and its pool tables, folded.
+Its teams are not this event's, so nothing links to a team page; the age group's TourneyMachine page has every game.
+`tests/nitq-qualify.test.ts` checks the file against the script and the rule against its list. To show another weekend,
+capture it (§53.7) and change `PREVIOUS` in the script.
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 

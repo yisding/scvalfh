@@ -119,13 +119,57 @@ describe('the hub', () => {
 
   it('says what the qualifier is, where its rules come from, and that it has no live state', () => {
     const text = stripTags(hub).replace(/\s+/g, ' ');
-    expect(text).toContain('the top 12 across all qualifiers go to the NIT');
+    expect(text).toContain('12 teams of each age group at each site go to the NIT');
+    expect(text).not.toContain('across all qualifiers');
     expect(text).toContain('U-16 plays Saturday, U-19 Sunday');
     expect(text).toContain('two 12.5-minute halves');
     expect(text).toContain('Tied — shoot-out');
     expect(text).toContain('only as to come or final');
     expect(hub).toContain(`href="${EVENT.rulesUrl}"`);
     expect(hub).toContain(`href="${EVENT.infoUrl}"`);
+  });
+});
+
+describe('who has qualified for the NIT (DESIGN §49.7)', () => {
+  it('the hub opens with each age group’s 12, pool winners first, and links USA Field Hockey’s list', () => {
+    const text = stripTags(hub).replace(/\s+/g, ' ');
+    expect(hub.indexOf('id="qualified"')).toBeGreaterThan(-1);
+    expect(hub.indexOf('id="qualified"')).toBeLessThan(hub.indexOf('id="your-teams"'));
+    expect(text).toContain('Qualified for the NIT 24 of 24 places decided');
+    expect(text).toContain('each pool’s winner and the winner of each 2nd v 3rd crossover');
+    expect(text).toContain('U16 12 of 12 places decided Texas Pride Red 1st in Pool A');
+    expect(text).toContain('SF Hawks U19 Won 2nd v 3rd crossover, 4–1 v FDL U19 White');
+    expect(hub).toContain(`href="${EVENT.qualifying!.listUrl}"`);
+  });
+
+  it('every card and team page says whether its team qualified, and how', () => {
+    expect(hub.match(/data-nit-qualify="qualified"/g)?.length).toBeGreaterThanOrEqual(24);
+    const california = stripTags(hub.slice(hub.indexOf('id="california"'), hub.indexOf('id="latest"'))).replace(/\s+/g, ' ');
+    expect(california).toContain('Qualified for the NIT · Won 2nd v 3rd crossover');
+    expect(california).toContain('Did not qualify for the NIT · 4th in Pool E');
+    expect(stripTags(team).replace(/\s+/g, ' ')).toContain('NIT Did not qualify · 4th in Pool E');
+  });
+
+  it('the division page lists its own age group’s 12', () => {
+    const text = stripTags(division).replace(/\s+/g, ' ');
+    expect(division).toContain('href="#qualified"');
+    expect(text).toContain('Qualified for the NIT 12 of 12 places decided');
+    expect(text).not.toContain('SF Hawks U19');
+  });
+});
+
+describe('last weekend: Collegeville', () => {
+  it('the hub shows each age group’s qualified teams, its crossovers and its pool tables, after Up next', () => {
+    const text = stripTags(hub).replace(/\s+/g, ' ');
+    expect(hub).toContain('id="last-weekend"');
+    expect(hub.indexOf('id="last-weekend"')).toBeLessThan(hub.indexOf('id="divisions"'));
+    expect(text).toContain('Last weekend: Collegeville Collegeville, Pa. · Dec 12–13');
+    expect(text).toContain('U-16 Girls Sat Dec 12');
+    expect(text).toContain('U-19 Girls Sun Dec 13');
+    expect(text.match(/Qualified for the NIT \(12\)/g)?.length).toBe(2);
+    expect(text).toContain('Electric Surge Q 7–0 PA United U16 Silver Q 1st v 1st crossover · Pool A v Pool F · B1');
+    expect(text).toContain('Pool tables');
+    expect(hub).toContain('href="#last-weekend"');
   });
 });
 
