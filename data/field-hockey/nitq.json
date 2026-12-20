@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T17:04:50.760Z",
+  "fetchedAt": "2026-12-20T17:39:51.965Z",
   "fields": [
     {
       "id": "field-1",
@@ -1948,7 +1948,10 @@
       },
       "number": "B5",
       "poolId": null,
-      "score": null,
+      "score": [
+        6,
+        1
+      ],
       "sides": [
         {
           "label": "FHL U19 Red",
@@ -1969,7 +1972,7 @@
       ],
       "start": "2026-12-20T12:00:00",
       "startUtc": "2026-12-20T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1983,7 +1986,10 @@
       },
       "number": "B6",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
           "label": "Pinnacle Black",
@@ -2004,7 +2010,7 @@
       ],
       "start": "2026-12-20T12:00:00",
       "startUtc": "2026-12-20T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2346,7 +2352,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 4:59:41 PM",
+  "sourceVersion": "v6_12/20/2026 5:33:09 PM",
   "teams": [
     {
       "divisionKey": 1,
