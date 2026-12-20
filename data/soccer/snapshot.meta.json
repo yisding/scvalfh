@@ -1,25 +1,25 @@
 {
   "cifssCrossCheck": {
-    "agreements": 60,
+    "agreements": 61,
     "cifssOnlyScored": 0,
-    "compared": 60,
+    "compared": 61,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "bb4647f08b1e55f4152b9d2f74dc49c26e7e38db35ecaad8f2018d06c0e72f0f",
+  "contentHash": "41268f587debab9ce3dc38a2283ab102a2dfb320eb7c1c986f77a370b5c7ead9",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 17,
+        "finals": 18,
         "games": 48,
         "leagueGames": 26,
         "teams": 13
       },
       "bval": {
-        "backfilled": 5,
-        "finals": 101,
+        "backfilled": 4,
+        "finals": 102,
         "games": 275,
         "leagueGames": 192,
         "teams": 26
@@ -33,14 +33,14 @@
       },
       "pal": {
         "backfilled": 1,
-        "finals": 64,
+        "finals": 66,
         "games": 170,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
-        "backfilled": 3,
-        "finals": 102,
+        "backfilled": 2,
+        "finals": 104,
         "games": 240,
         "leagueGames": 126,
         "teams": 27
@@ -54,48 +54,48 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 37,
+        "finals": 39,
         "games": 75,
         "leagueGames": 30,
         "teams": 6
       },
       "scval": {
         "backfilled": 1,
-        "finals": 73,
+        "finals": 74,
         "games": 178,
         "leagueGames": 96,
         "teams": 15
       },
       "wbal": {
         "backfilled": 2,
-        "finals": 69,
+        "finals": 70,
         "games": 145,
         "leagueGames": 62,
         "teams": 13
       },
       "wcal": {
         "backfilled": 1,
-        "finals": 30,
+        "finals": 31,
         "games": 66,
         "leagueGames": 23,
         "teams": 6
       }
     },
-    "finals": 343,
+    "finals": 352,
     "games": 1108,
     "leagueGames": 744,
-    "mismatches": 23,
+    "mismatches": 21,
     "pending": 15,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 32,
-    "backfilled": 9,
-    "compared": 91,
+    "agreements": 35,
+    "backfilled": 8,
+    "compared": 86,
     "conflicts": 2,
-    "sbliveOnlyScored": 3
+    "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-19T18:42:43.172Z",
+  "fetchedAt": "2026-12-20T11:03:39.224Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 51
+    "sblive": 50
   },
   "sources": [
     {
@@ -1312,11 +1312,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-05",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-07",
       "rowCount": 24,
       "status": "ok"
@@ -1443,7 +1438,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 585,
+      "rowCount": 587,
       "status": "ok"
     },
     {
@@ -1457,8 +1452,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-19",
-  "warnings": 70,
+  "today": "2026-12-20",
+  "warnings": 69,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
