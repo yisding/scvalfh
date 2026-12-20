@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "41268f587debab9ce3dc38a2283ab102a2dfb320eb7c1c986f77a370b5c7ead9",
+  "contentHash": "2eae4e2df25b3d7bc12d52294f7101fdc8a7ded0126a598ca4b9a83b102d078d",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -91,11 +91,11 @@
   "crossCheck": {
     "agreements": 35,
     "backfilled": 8,
-    "compared": 86,
-    "conflicts": 2,
+    "compared": 87,
+    "conflicts": 3,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-20T11:03:39.224Z",
+  "fetchedAt": "2026-12-20T18:45:15.759Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1438,7 +1438,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 587,
+      "rowCount": 588,
       "status": "ok"
     },
     {
@@ -1453,7 +1453,7 @@
     }
   ],
   "today": "2026-12-20",
-  "warnings": 69,
+  "warnings": 70,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",

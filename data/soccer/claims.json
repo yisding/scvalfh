@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T11:03:39.224Z",
+  "fetchedAt": "2026-12-20T18:45:15.759Z",
   "fixtures": [
     {
       "claims": {
@@ -20212,6 +20212,14 @@
     },
     {
       "claims": {
+        "box": {
+          "ref": "be6461ff-fda6-48e3-ad23-b105cba38017",
+          "sides": {
+            "valley-christian": {
+              "goals": 3
+            }
+          }
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -20267,7 +20275,26 @@
             }
           },
           "ref": "be6461ff-fda6-48e3-ad23-b105cba38017"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "be6461ff-fda6-48e3-ad23-b105cba38017",
+              "published": {
+                "away": 0,
+                "home": 3
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 0-3 (Wilcox–Valley Christian); si.com reports 0-2. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 0,
+                  "home": 2
+                }
+              }
+            },
+            "ref": "contest:be6461ff-fda6-48e3-ad23-b105cba38017"
+          }
+        ]
       },
       "id": "2026-12-12-wilcox-at-valley-christian",
       "published": [
