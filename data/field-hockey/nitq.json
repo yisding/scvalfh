@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-19T23:34:44.485Z",
+  "fetchedAt": "2026-12-20T00:01:22.805Z",
   "fields": [
     {
       "id": "field-1",
@@ -1302,7 +1302,10 @@
       "layout": null,
       "number": "P14",
       "poolId": "h20261210104552322bd80185d1d3046-d",
-      "score": null,
+      "score": [
+        5,
+        2
+      ],
       "sides": [
         {
           "label": "IFHCK Spirit",
@@ -1317,7 +1320,7 @@
       ],
       "start": "2026-12-19T18:30:00",
       "startUtc": "2026-12-19T23:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 1,
@@ -1342,12 +1345,12 @@
           "teamId": "h20261210104747869c577bd9b32af4c"
         },
         {
-          "label": "Pool D 1st Place",
+          "label": "IFHCK Spirit",
           "source": {
             "place": 1,
             "poolId": "h20261210104552322bd80185d1d3046-d"
           },
-          "teamId": null
+          "teamId": "h202612101047478698c1c2937d8b94a"
         }
       ],
       "start": "2026-12-19T19:00:00",
@@ -1377,12 +1380,12 @@
           "teamId": "h20261210104747869ad58323742614c"
         },
         {
-          "label": "Pool D 3rd Place",
+          "label": "Pinnacle Cobalt",
           "source": {
             "place": 3,
             "poolId": "h20261210104552322bd80185d1d3046-d"
           },
-          "teamId": null
+          "teamId": "h20261210104747869b0c149c2e5cd43"
         }
       ],
       "start": "2026-12-19T19:30:00",
@@ -1404,12 +1407,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool D 2nd Place",
+          "label": "FHL Blue",
           "source": {
             "place": 2,
             "poolId": "h20261210104552322bd80185d1d3046-d"
           },
-          "teamId": null
+          "teamId": "h2026121010474786911396ef1bdc740"
         },
         {
           "label": "Texas Pride Blue",
@@ -2286,7 +2289,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/19/2026 11:32:18 PM",
+  "sourceVersion": "v6_12/19/2026 11:59:15 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2358,10 +2361,10 @@
       "name": "FHL Blue",
       "poolId": "h20261210104552322bd80185d1d3046-d",
       "record": {
-        "ga": 0,
-        "gd": 2,
-        "gf": 2,
-        "l": 0,
+        "ga": 5,
+        "gd": -1,
+        "gf": 4,
+        "l": 1,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -2470,13 +2473,13 @@
       "name": "IFHCK Spirit",
       "poolId": "h20261210104552322bd80185d1d3046-d",
       "record": {
-        "ga": 0,
-        "gd": 8,
-        "gf": 8,
+        "ga": 2,
+        "gd": 11,
+        "gf": 13,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-ifhck-spirit"
     },
