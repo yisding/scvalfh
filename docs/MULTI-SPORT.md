@@ -757,7 +757,9 @@ December"). What the review changed:
          rebuilds, never what it bundles;
        - only a refresh that writes just `data/<sport>/` (scores, schedules) builds one Worker. The weekly roster
          refresh writes `data/players.json`, the person-filed files and every sport's rosters
-         (`scripts/refresh-player-registry.sh`), so it builds all five, as it should;
+         (`scripts/refresh-player-registry.sh`), so it builds all five, as it should; since 2026-12-20 so does a
+         stats refresh whose stats name a player the registry did not have (the registry is rebuilt over the stats
+         too, and changes only then);
        - the paths live only in Cloudflare (Workers & Pages → the Worker → Settings → Build → Build watch paths, or
          the Builds API's `path_includes`/`path_excludes`, which needs a user-owned token), never in the repository.
          Excludes apply first. `*` matches zero or more characters, and whether it crosses `/` is not documented. A

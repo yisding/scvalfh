@@ -4577,8 +4577,8 @@ test file should be of one kind only:
   loads through its validating loader, its joins hold, its pages render. This directory is all a data refresh runs
   on the files it just fetched (`vitest run tests/refresh` with the job's `SCVAL_SPORT`; a full run checks every
   sport), so a test here names no player, team, count or date of one season, and passes on an early-season file with
-  no finals and no stats. The roster refreshes also run `tests/players-registry.test.ts` on the registry they
-  rebuild. `tests/refresh/sport.ts` has the contract.
+  no finals and no stats. A refresh whose rosters or player stats changed also runs `tests/players-registry.test.ts`
+  on the registry it rebuilds from them. `tests/refresh/sport.ts` has the contract.
 - **Checks of hand-kept files.** The curated files (`clubs.json`, `commitments.json`, `player-accounts.json`,
   the Instagram and Hudl files, the league config) are held to rules their schemas cannot state. They run in `ci`
   only, where the pull request that edits a file is the one that fails. What a roster refresh makes stale in those
@@ -4683,6 +4683,19 @@ keeps serving (git history holds every older one), and the run stays green so th
 person is an issue: `scripts/held-back-issues.sh` opens "Data refresh held back: <sport> <group>" with the failing
 tests and the run, edits it while the group stays held back, and closes it with a comment once a run commits the group
 again (since 2026-12-01; before, a green run with a warning annotation held the soccer rosters back for a week).
+
+**The committed registry is the one the committed rosters and player stats build.** The soccer, basketball and
+volleyball refreshes (`update-data-sport.yml`) rebuild `data/players.json` and the files written with it
+(`scripts/refresh-player-registry.sh`) whenever a fetch changed a roster file or `data/<sport>/player-stats.json`: a
+stat line can name a player no roster lists, and the build makes that player a record. Until 2026-12-20 only a roster
+change rebuilt it (the Monday roster read), so a stats refresh that added a player left `main`'s registry behind its
+stats, and every check that builds the registry and compares was red until the next roster change (basketball,
+2026-12-20: three players, `tests/club-people.test.ts`). When the registry is refused, the one group it is refused
+over waits (the rosters, or the stats; both only when neither alone is the reason), and the registry committed is the
+one built over what is left. The same holds when the refresh gate puts a group back (`scripts/refresh-test.sh` makes
+the registry the one the files left build, `--sync`) and when `main`'s curation changed under the run (the Push
+step). Field hockey's refresh (`update-data.yml`) has its own steps and does not rebuild the registry; its stats are
+out of season until August 2027, and its rosters are read by hand (`pnpm fetch-rosters`, then `pnpm build-players`).
 
 **Every high school player is a person.** Since 2026-11-26 a school's own varsity list (otherRosters `listed`:
 Marina, Newport Harbor) is read into the registry too, so a listed player has an id like any other. Players on
