@@ -97,8 +97,8 @@
           "name": "Pool C",
           "teamIds": [
             "h20261212001637692e7bec1d48dd546",
-            "h20261212001637692901e0d6648324f",
-            "h2026121200163769286b1b1e29f0a44"
+            "h2026121200163769286b1b1e29f0a44",
+            "h20261212001637692901e0d6648324f"
           ]
         },
         {
@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T19:35:25.186Z",
+  "fetchedAt": "2026-12-20T20:04:52.633Z",
   "fields": [
     {
       "id": "field-1",
@@ -2195,7 +2195,10 @@
       "layout": null,
       "number": "P4",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
-      "score": null,
+      "score": [
+        3,
+        7
+      ],
       "sides": [
         {
           "label": "IFHCK WARRIORS",
@@ -2210,7 +2213,7 @@
       ],
       "start": "2026-12-20T14:30:00",
       "startUtc": "2026-12-20T19:30:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2370,7 +2373,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 7:30:00 PM",
+  "sourceVersion": "v6_12/20/2026 7:59:20 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2858,10 +2861,10 @@
       "name": "IFHCK WARRIORS",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 2,
-        "gd": 0,
-        "gf": 2,
-        "l": 0,
+        "ga": 9,
+        "gd": -4,
+        "gf": 5,
+        "l": 1,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -2938,13 +2941,13 @@
       "name": "Texas Pride Blue",
       "poolId": "h202612101045523229c7f5a32d33c4b-c",
       "record": {
-        "ga": 2,
-        "gd": 1,
-        "gf": 3,
+        "ga": 5,
+        "gd": 5,
+        "gf": 10,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-texas-pride-blue"
     },
