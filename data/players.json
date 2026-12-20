@@ -40,12 +40,12 @@
     "multiSeason": 1850,
     "multiSport": 199,
     "nameOnly": 1174,
-    "observations": 35915,
-    "players": 17520,
+    "observations": 35936,
+    "players": 17523,
     "review": 126,
     "stintConflicts": 239,
-    "stints": 20643,
-    "withCareer": 11018
+    "stints": 20646,
+    "withCareer": 11021
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -8983,6 +8983,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "15",
+              "name": "L. Mariscal",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -12687,6 +12692,52 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "mission-hills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p0343f1c19f",
+      "identifiers": [
+        {
+          "careerId": "0huh58b2rpgp9",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "C. Carlock",
+      "nameParts": {
+        "first": "C.",
+        "last": "Carlock",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "C. Carlock"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "23",
+          "level": "varsity",
+          "name": "C. Carlock",
+          "observations": [
+            {
+              "jersey": "23",
+              "name": "C. Carlock",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "harbor"
         }
       ]
     },
@@ -298668,6 +298719,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "H. Spencer",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -340439,6 +340495,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "D. Loosbrock",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -430529,6 +430590,11 @@
               "lastName": "Copado",
               "name": "Yareli Copado",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "Y. Copado",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -437575,6 +437641,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "M. Tally",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -515342,6 +515413,11 @@
               "lastName": "Ramos",
               "name": "Pearl Ramos",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "P. Ramos",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -530345,6 +530421,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "B. Teichmann",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -579867,6 +579948,51 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p89d3d6bbda",
+      "identifiers": [
+        {
+          "careerId": "7knlbhgg5kqtd",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Alfaro",
+      "nameParts": {
+        "first": "M.",
+        "last": "Alfaro",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "M. Alfaro"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "M. Alfaro",
+          "observations": [
+            {
+              "name": "M. Alfaro",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p89d5053225",
       "identifiers": [
         {
@@ -582717,6 +582843,11 @@
               "lastName": "Marquez",
               "name": "Isela Marquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "I. Marquez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -588537,6 +588668,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "M. Wooden",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -625155,6 +625291,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "19",
+              "name": "M. Grodzinsky",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -633170,6 +633311,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "Z. Freas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -657677,6 +657823,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "H. Bare",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -730055,6 +730206,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "J. Hutchinson",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -816042,6 +816198,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "L. Debois",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -876731,6 +876892,11 @@
               "lastName": "Uribe",
               "name": "Ella Uribe",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "E. Uribe",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -961469,6 +961635,51 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe96db71691",
+      "identifiers": [
+        {
+          "careerId": "mmeunirgafbqa",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "E. Luksich",
+      "nameParts": {
+        "first": "E.",
+        "last": "Luksich",
+        "middle": null,
+        "nickname": null
+      },
+      "names": [
+        "E. Luksich"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "E. Luksich",
+          "observations": [
+            {
+              "name": "E. Luksich",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -1009245,6 +1009456,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "12",
+              "name": "E. Chung",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -1025983,6 +1026199,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.salinascowboys.com/varsity/soccer-girls/roster"
+            },
+            {
+              "jersey": "10",
+              "name": "S. Torres",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -1042676,6 +1042897,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "J. Locknane",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
