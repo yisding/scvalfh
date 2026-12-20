@@ -148,7 +148,8 @@ function division(edition: PastEdition, spec: PreviousDivision): NitqPreviousFil
 export function buildNitqPrevious(editions: readonly PastEdition[] = readRankingEditions(), spec: Previous = PREVIOUS): NitqPreviousFile {
   const edition = editions.find((e) => e.id === spec.edition);
   if (!edition) throw new Error(`no capture ${spec.edition} in data/field-hockey/ranking-results`);
-  const tm = edition.sources.find((s) => s.url.includes('tourneymachine.com'));
+  // TourneyMachine's own source line, by its host (the URL's hostname, not a substring of the URL).
+  const tm = edition.sources.find((s) => new URL(s.url).hostname === 'tourneymachine.com');
   return NitqPreviousFileSchema.parse({
     id: edition.id,
     name: tm ? tm.what.replace(/^TourneyMachine’s results for the /, '') : edition.name,
