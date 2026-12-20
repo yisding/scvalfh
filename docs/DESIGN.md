@@ -7125,8 +7125,9 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   school player as a former id (her pages follow her). One no roster lists any more keeps her record, its stints
   `gone`; a namesake who appears later on a team whose age group has no place for the class her pages give is
   somebody else, with an id of her own (her pages stay with the first).
-- **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball roster refresh runs it): the weekly
-  club roster check commits the copy alone, so the club people follow a refreshed copy at the next rebuild.
+- **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball refresh whose rosters or player
+  stats changed runs it): the weekly club roster check commits the copy alone, so the club people follow a refreshed
+  copy at the next rebuild.
 
 ### 47.2 Files filed under a club person
 
@@ -7369,15 +7370,74 @@ win colour, or "Did not qualify for the NIT · …"), and an "NIT" row on the te
 colour repeats it. Until USA Field Hockey posts the site's list the section says the marks are unofficial. Nothing says
 "eliminated" or "champion" (§49.2).
 
-**Last weekend.** `data/field-hockey/nitq-previous.json` (schema `lib/festival/nitq-previous-schema.ts`) is the
-qualifier played the weekend before, Collegeville's, written by `pnpm build-nitq-previous` from its capture in
-`ranking-results/` (which no page reads, §50) and USA Field Hockey's list, copied into the script by hand (the list is
-plain HTML text). Each listed name is tied to the one team of its age group with the same words, leaving out "U16",
-"U19" and letter case. The hub prints it after "Up next" as "Last weekend: Collegeville": per age group its 12
-qualified teams, its crossovers (each side that qualified marked "Q", the winner bold) and its pool tables, folded.
-Its teams are not this event's, so nothing links to a team page; the age group's TourneyMachine page has every game.
-`tests/nitq-qualify.test.ts` checks the file against the script and the rule against its list. To show another weekend,
-capture it (§53.7) and change `PREVIOUS` in the script.
+**Last weekend.** (Superseded by §49.8, which replaced it.) The hub printed the qualifier played the weekend before,
+Collegeville's, from a file built by hand out of its capture in `ranking-results/` and USA Field Hockey's list. Once
+every site is its own set of pages, that weekend is a site like any other.
+
+### 49.8 The season, weekend by weekend (2026-12-20)
+
+Owner ask, 2026-12-20: "So I want the NITQ page to continue to track the qualifiers through each weekend. Think through
+what the best way to display that would be. Don't be afraid to change anything existing."
+
+**Shape.** The 2026-27 season is fourteen qualifiers on six weekends, Dec 12 to Jan 18 (USA Field Hockey's "2026-27
+NITQ Host Locations" table, `NITQ_SEASON` in `lib/festival/nitq-season.ts`), each its own TourneyMachine tournament, up
+to four on one weekend. A family fan follows a team through one site, but the question the season asks is "who has
+gone on to the NIT so far", across sites. So:
+
+- **`/nitq` is the season hub** (`components/festival/pages/NitqSeasonPage.tsx`, view
+  `components/festival/nitq-season-view.ts`): a status line ("Weekend 2 of 6 · 2 of 14 sites played · 68 of 324 NIT
+  places decided"); the weekend under way, else the last one played ("This weekend" / "Last weekend"), then "Next",
+  each site a card with its venue, dates, status line, how many of each age group it has sent on, and links to its
+  results and schedule; "Qualified for the NIT", per age group (with the NIT's own dates) per site, every team that has
+  gone on, linked to its team page at its site, the site marked "Official" once USA Field Hockey lists it; the
+  California teams under the site they played; all fourteen sites in date order, those with no posted schedule
+  unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
+- **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/…`: hub, schedule, divisions,
+  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `lib/festival/festival.ts`). Its facts are the NITQ's with
+  its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `lib/festival/events.ts`),
+  so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to `/nitq`. Only sites with a file get pages
+  (`dynamicParams = false`), so a site appears when its schedule is posted, with no code change.
+- **Old URLs** (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`, `/nitq/u19`), which were Brighton's,
+  redirect permanently to Brighton's (`nitqLegacyRedirects`, next.config.ts).
+
+**Data.** `data/field-hockey/nitq.json` is now `{ sites: { <slug>: FestivalFile } }` (`NitqSeasonFileSchema`,
+`lib/festival/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
+`scripts/fetch-nitq.ts` (`pnpm fetch-nitq`) reads each site playing within a fortnight of today: a site new to the file
+is found in TourneyMachine's search (customer USA Field Hockey, the site's first day and town), then read from its
+HTML pages as §49.1, the venue named by the registry or else by the tournament's title ("2026 Ithaca College NITQ").
+A site that cannot be read keeps its committed entry and fails the run after the rest are written. `fetch-festival`
+refuses `--event nitq`. Team slugs are made unique across the season at load (a later site's colliding slug takes
+`-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file.
+
+**USA Field Hockey's lists.** `data/field-hockey/nitq-qualified.json` (`NitqOfficialFileSchema`) is its "NIT Qualified
+Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
+and age group, the heading, the tournament its Results link opens, and the names as printed. A list is tied to a site
+by that tournament and to teams by their words (`nitqNameWords`: lower case, no "U16"/"U19", no punctuation, sorted);
+when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
+`components/festival/qualify-view.ts`) and the marks say "Official". `tests/nitq-qualify.test.ts` holds the rule to
+every list committed, so a site played to another format shows in the refresh's copy check.
+
+**Following.** One list for the season (`scvalfh.nitqTeams`, `<html data-nitq-follow>`). Each site's layout ships its
+own teams' marks; the season hub ships marks for the teams it names. A site hub's "Your teams" empty state is hidden
+per followed slug (`emptyBySlug`, `components/festival/follow-css.ts`), not by the attribute alone, since a team
+followed at another site is not one of this site's. No page-load sync runs for the NITQ (shipping every slug would
+cost more than the stamp it would correct).
+
+**Refresh.** `.github/workflows/update-data-nitq.yml` runs every 10 minutes through each site's game days (14:00 to
+01:59 UTC on the season's Saturdays, Sundays and Monday Jan 18), reading only when a playing site's version stamp
+moved, and daily at 11:17 UTC through December and January to find newly posted sites and read USA Field Hockey's
+lists. It runs the file tests before committing, and the page and qualify tests as a non-blocking copy check.
+
+**Budgets.** By §49.6's rule, each site line now holds the largest page of its kind across the posted sites,
+re-measured 2026-12-20 with four sites (Ithaca's, 88 of 96 games final, the largest but for the club page): site hub
+32.8 KB (0.4 ×), schedule 27.7 (0.3 ×), clubs 22.5 (0.3 ×, up from 0.2), division 31.9 (0.4 ×, up from 0.3), club
+28.8 (0.3 ×), team 18.8 (0.2 ×). The season hub grows with every team qualified: 25.9 KB with 68 of 324 places
+decided, and about 31.7 KB projected for a full season (Brighton's results copied to all fourteen sites add 5.8 KB of
+gzip to the page's markup), so 0.4 × (`NITQ_SEASON_HUB`). First-load JS of the six routes stays at `standings` + 24 KB
+(475.6–478.8 KB).
+
+**Surfacing.** The home notice spans the season ("National Indoor Tournament Qualifiers", "14 sites · Dec 12–Jan 18")
+and links `/nitq`; the More sheet row reads "Indoor qualifiers". A club page links each site its teams played.
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 
@@ -7964,7 +8024,7 @@ rule in `next.config.ts` (at least 2 × the folder, rounded up to a multiple of 
 Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm?", then, after the answer (neutral on
 the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
 the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
-a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16j,
+a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16k,
 `scripts/lib/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
 USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
 (`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no

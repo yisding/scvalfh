@@ -17,7 +17,8 @@
  *   refresh that writes only `data/<sport>/` (a sport's scores or schedule) changes no other site. A refresh that
  *   also writes the shared files builds the other Workers too, as it should: the weekly roster refresh rebuilds the
  *   registry (scripts/refresh-player-registry.sh: data/players.json, the person-filed files, every sport's
- *   team-rosters.json and player-index.json). Before 2026-12-06 the sport-only case held for soccer's and
+ *   team-rosters.json and player-index.json), and so does a stats refresh whose stats name a new player, or give
+ *   one a new name or jersey number. Before 2026-12-06 the sport-only case held for soccer's and
  *   basketball's folders only; a VAL refresh built all five Workers.
  * The data files at `data/` itself are never excluded: every build reads commitments.json, and the others
  * (players.json, player-accounts.json, player-identity.json) are kept in for safety.

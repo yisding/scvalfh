@@ -14,12 +14,17 @@
 #   freshman data/<sport>/freshman.json (soccer and basketball; a sport without the file never changes it)
 #   stats    data/<sport>/player-stats.json
 #   rosters  data/<sport>/rosters.json, data/<sport>/jv-rosters.json, data/<sport>/freshman-rosters.json (where it is
-#            committed) and the player registry rebuilt from them
-#            (scripts/refresh-player-registry.sh --files: data/players.json and the files it writes with it)
+#            committed)
 # When the tests fail, each group this run changed is put back on its own and the tests run again; the first that
 # passes is the group they refused, and the other groups' new files stay for the commit. Only when no group alone is
 # enough do all of them go back for a last run, whose verdict decides. A group this run did not change is never
 # tried, and with none changed the first verdict decides: a bad snapshot is never committed.
+#
+# The player registry (scripts/refresh-player-registry.sh --files: data/players.json and the files it writes with it)
+# is built from the stats and the rosters both, so it belongs to neither group: whenever one of the two is put back,
+# the registry is made the one the files then in the working tree build (scripts/refresh-player-registry.sh --sync:
+# rebuilt and held to its own tests, or the committed one when both are back). The committed registry is always the one the committed rosters
+# and stats build; a registry left built over stats this step put back would list players the committed stats do not.
 #
 # This used to put every group back at once, so a roster a curated file no longer agreed with also cost the day's
 # stats and JV games (2026-11-23); the loaders now report that roster drift instead of failing
@@ -45,9 +50,13 @@ files_of() {
     jv) echo "data/$sport/jv.json" ;;
     freshman) echo "data/$sport/freshman.json" ;;
     stats) echo "data/$sport/player-stats.json" ;;
-    rosters) echo "$(roster_files) $("$(dirname "$0")/refresh-player-registry.sh" --files)" ;;
+    rosters) roster_files ;;
   esac
 }
+
+# The groups the player registry is built from, and the script that names its files and rebuilds it.
+registry_script="$(dirname "$0")/refresh-player-registry.sh"
+feeds_registry() { [ "$1" = stats ] || [ "$1" = rosters ]; }
 
 log="$(mktemp)"
 run() { pnpm exec vitest run "${tests[@]}" 2>&1 | tee "$log"; return "${PIPESTATUS[0]}"; }
@@ -67,26 +76,38 @@ held() {
 }
 
 changed=()
+registry_at_stake=false
 for g in jv freshman stats rosters; do
-  # The registry changes only with the rosters: whether the group changed is whether a roster file did.
-  probe=$(files_of "$g")
-  [ "$g" = rosters ] && probe="$(roster_files)"
-  # shellcheck disable=SC2086
-  git diff --quiet -- $probe || changed+=("$g")
+  # shellcheck disable=SC2046
+  if ! git diff --quiet -- $(files_of "$g"); then
+    changed+=("$g")
+    if feeds_registry "$g"; then registry_at_stake=true; fi
+  fi
 done
 if [ "${#changed[@]}" -eq 0 ]; then
   echo "::error::the $sport tests failed and none of the $sport stats, JV or freshman games or rosters changed in this run"
   exit 1
 fi
 
-# This run's files, to put back when restoring their group alone was not the answer.
+# This run's files, to put back when restoring their group alone was not the answer: each changed group's, and the
+# registry as this run built it over them.
 keep="$(mktemp -d)"
-for g in "${changed[@]}"; do
-  for f in $(files_of "$g"); do
+save() {
+  for f in "$@"; do
     mkdir -p "$keep/$(dirname "$f")"
     cp "$f" "$keep/$f"
   done
+}
+registry=""
+for g in "${changed[@]}"; do
+  # shellcheck disable=SC2046
+  save $(files_of "$g")
 done
+if [ "$registry_at_stake" = true ]; then
+  registry="$("$registry_script" --files)"
+  # shellcheck disable=SC2086
+  save $registry
+fi
 
 restore() {
   # shellcheck disable=SC2046
@@ -100,7 +121,15 @@ for g in "${changed[@]}"; do
   echo "::warning::the $sport tests failed; testing again without this run's $g ($(files_of "$g"))"
   # shellcheck disable=SC2046
   git checkout -- $(files_of "$g")
-  if run; then
+  # Without this group the registry is another one: the one the files left build. A registry that does not build
+  # over them, or fails its own tests (tests/players-registry.test.ts, which the gate does not run), is no answer
+  # either.
+  synced=true
+  if feeds_registry "$g" && ! "$registry_script" --sync "$sport"; then
+    synced=false
+    echo "::warning::the player registry does not rebuild, or fails its tests, without this run's $g"
+  fi
+  if [ "$synced" = true ] && run; then
     echo "restored=true" >> "$out"
     echo "restored_$g=true" >> "$out"
     held "$g"
@@ -108,8 +137,13 @@ for g in "${changed[@]}"; do
     exit 0
   fi
   for f in $(files_of "$g"); do cp "$keep/$f" "$f"; done
+  if feeds_registry "$g"; then
+    for f in $registry; do cp "$keep/$f" "$f"; done
+  fi
 done
 
 echo "::warning::no one group explains the failure; testing again without this run's ${changed[*]}"
 for g in "${changed[@]}"; do restore "$g"; done
+# Every group is back, so the registry is the committed one.
+if [ "$registry_at_stake" = true ]; then "$registry_script" --sync "$sport"; fi
 run

@@ -1,5 +1,5 @@
 /**
- * USA Field Hockey's National Indoor Festivals on TourneyMachine (DESIGN §55, DATA-SOURCES §1.16j): the February
+ * USA Field Hockey's National Indoor Festivals on TourneyMachine (DESIGN §55, DATA-SOURCES §1.16k): the February
  * festival in Virginia Beach (NIF) and, since December 2025, a second one in Ocean City, Md. (NIF OC). Each is captured
  * by `pnpm fetch-past-results --set ranking` into data/field-hockey/ranking-results/<id>.json as an input to the
  * national club rating only, rated as `festival` events: indoor games, each team its own side, weighing a quarter of an

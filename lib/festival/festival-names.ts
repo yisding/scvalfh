@@ -93,3 +93,18 @@ export function uniqueSlug(base: string, taken: Set<string>): string {
   taken.add(slug);
   return slug;
 }
+
+/**
+ * A team name as words to tie a listed name to TourneyMachine's: lower case, punctuation dropped, the age token
+ * ('U16', 'U19') dropped, the words sorted. "Next Level (PA) Maize" and "Next Level PA Maize U16" are one team.
+ */
+export function nitqNameWords(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\bu-?1[69]\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(' ')
+    .filter((w) => w.length > 0)
+    .sort()
+    .join(' ');
+}

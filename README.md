@@ -212,7 +212,8 @@ Per-league pages show their own region's league chips.
 | `/festival/teams/[team]` | One festival team (one page per team, `/festival/teams/u16-san-francisco-hawks`): record, points, pool place, next game, its games with results, its pool table and its placement path; Follow |
 | `/festival/[division]` | One festival division (`u10`, `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`, `adult`): its pool tables, its placement bracket as the feed lays it out, and its schedule |
 | `/shootingstar` (and `/shootingstar/schedule`, `/shootingstar/clubs`, `/shootingstar/clubs/[club]`, `/shootingstar/teams/[team]`, `/shootingstar/[division]`) | Shooting Star Thanksgiving 2026 (Performance Sport Events, Nov 27–29, Glen Allen and Midlothian, Va.), the same pages as `/festival` from TourneyMachine (`data/field-hockey/shootingstar.json`, DESIGN §37): pool play only, each game's site beside its field, crossover games between pools marked; its own followed teams. Field hockey only |
-| `/nitq` (and `/nitq/schedule`, `/nitq/clubs`, `/nitq/clubs/[club]`, `/nitq/teams/[team]`, `/nitq/[division]`) | USA Field Hockey's National Indoor Tournament Qualifier (Dec 19–20, Legacy Center, Brighton, Mich.; U-16 and U-19 girls), the same pages as `/festival` from TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, DESIGN §49): pools, then crossovers fed from pool places (never called finals); SF Hawks' two teams in its California section; its own followed teams. "Qualified for the NIT" under the hub's status line and on each division page (each pool's winner and each 2nd v 3rd crossover's winner, the rule USA Field Hockey's lists bear out), a qualify line on every team card and page, and "Last weekend", the qualifier the weekend before (`data/field-hockey/nitq-previous.json`, `pnpm build-nitq-previous`; DESIGN §49.7). Field hockey only |
+| `/nitq` | USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers, the season hub (fourteen sites, six weekends, Dec 12–Jan 18; U-16 and U-19 girls; DESIGN §49.8): the weekend under way or last played and the next, each site's status; "Qualified for the NIT", every team gone on so far by age group and site, marked Official once USA Field Hockey lists the site (`data/field-hockey/nitq-qualified.json`); California teams; every site. Field hockey only |
+| `/nitq/[site]` (and `/schedule`, `/clubs`, `/clubs/[club]`, `/teams/[team]`, `/[division]` under it) | One qualifier site, the same pages as `/festival` from TourneyMachine's HTML pages (`data/field-hockey/nitq.json`, one entry per site, DESIGN §49): pools, then crossovers fed from pool places (never called finals); "Qualified for the NIT" under the hub's status line and on each division page (each pool's winner and each 2nd v 3rd crossover's winner, or USA Field Hockey's list once posted; DESIGN §49.7), a qualify line on every team card and page; its California teams; followed teams from the season's one list. A site gets pages once its schedule is posted. The old `/nitq/schedule`, `/nitq/u16` and the like redirect to Brighton's. Field hockey only |
 | `/winterescape` (and `/winterescape/schedule`, `/winterescape/clubs`, `/winterescape/clubs/[club]`, `/winterescape/teams/[team]`, `/winterescape/[division]`) | The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance Sport Events), the same pages as `/festival` from TourneyMachine's HTML pages (`data/field-hockey/winterescape.json`, DESIGN §54): an Open 11v11 division of pool play alone (five games a team, no pool winners) and 7v7 divisions for U10, U12 and U14 with placement games (never called finals); no points or tiebreak rule is claimed, since the club packet states none; HTC CA, Myto, RUSH Devils and NorCal Wolves in its California section; its own followed teams. Field hockey only |
 | `/sunshine` | USA Field Hockey's Sunshine Showcase (Jan 22–24, 2027, Kissimmee, Fla.) before its schedule is posted: dates, place, divisions, format, game hours and the list of college coaches from the organizer's page, and the site's clubs entered, each fact quoted (`lib/festival/upcoming-events.ts`, DESIGN §38; re-checked 2026-12-12, §38.4). It becomes the `/festival` family of pages once TourneyMachine has the schedule, as `/winterescape` did on 2026-12-20 (§38.5). Field hockey only |
 | `/commits` | "Who here has committed to play in college, and where?" The players on the tracked varsity rosters (all 102 teams' have been swept) a public page says have committed to (or signed with) a college team, in field hockey or any other sport, split NorCal/SoCal by the region toggle, each region by class year (`#norcal-class-2027`), each with the college, the sport, its level and the pages it rests on, then that region's colleges (`#norcal-colleges`); then how a commitment is matched (`#how-matched`). A team page's roster links each committed player's row |
@@ -385,14 +386,13 @@ commits `data: refresh shootingstar <day> · <finals> of <games> games final` on
 concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
 (`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
 
-`.github/workflows/update-data-nitq.yml` does the same for `/nitq` (the National Indoor Tournament Qualifier, Dec
-19-20, Brighton, Mich.): `pnpm fetch-festival --event nitq` reads TourneyMachine's HTML pages, since the JSON feed is
-closed for this tournament (DATA-SOURCES §1.16d), into `data/field-hockey/nitq.json`; `tests/nitq-file.test.ts` runs on
-it, and it commits `data: refresh nitq …` only on a content change. Its crons are `pnpm festival-crons --event nitq`
-over the slots as first published (`tests/fixtures/nitq/slots-2026.json`), less UTC hour 13, the NCVA refresh's
-(DESIGN §49.5). The hub's "Last weekend" section is not refreshed: `pnpm build-nitq-previous` writes it from a captured
-qualifier (`data/field-hockey/ranking-results/`) and USA Field Hockey's list of its qualified teams, kept in the script
-(DESIGN §49.7); `--check` fails when the committed file differs.
+`.github/workflows/update-data-nitq.yml` keeps `/nitq` current through the qualifier season (DESIGN §49.8):
+`pnpm fetch-nitq` reads each site playing within a fortnight from TourneyMachine's HTML pages, since the JSON feed is
+closed for these tournaments (DATA-SOURCES §1.16d), into its entry in `data/field-hockey/nitq.json`, finding a site new
+to the file in TourneyMachine's search; `--official` also reads USA Field Hockey's qualified-teams page into
+`data/field-hockey/nitq-qualified.json` (DATA-SOURCES §1.16j). It runs every 10 minutes through each game day, reading only when a
+playing site's version stamp moved, and daily through December and January to find newly posted sites and lists.
+`tests/nitq-file.test.ts` runs on what it read, and it commits `data: refresh nitq …` only on a content change.
 
 `.github/workflows/update-data-winterescape.yml` does the same for `/winterescape` (the NFHCA Winter Escape Showcase,
 Jan 15-17, 2027, Sanford, Fla.): `pnpm fetch-festival --event winterescape` reads TourneyMachine's HTML pages (the
@@ -432,7 +432,7 @@ pnpm fetch-past-results --set ranking --capture /tmp/tm-rcc   # all 21; --editio
 the 2025 Sunshine Showcase, NIT, regionals and NCC: `scripts/lib/rating-history-editions.ts`, DATA-SOURCES §1.16h) and
 the indoor qualifiers of 2024-25 to 2026-27 (`scripts/lib/nitq-editions.ts`, §1.16g), captured the same way, the
 qualifiers posted as PDF sheets by `pnpm fetch-nitq-sheets`, and the National Indoor Festivals of Virginia Beach and
-Ocean City (`scripts/lib/nif-editions.ts`, §1.16j; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
+Ocean City (`scripts/lib/nif-editions.ts`, §1.16k; DESIGN §55), checked by `tests/nif-results-file.test.ts`.
 
 **A national club rating** (DESIGN §52, §53, §55; where it stands, §53.8), built from those games, the archive's, the indoor qualifiers' and the National Indoor Festivals' (weighed a quarter of an outdoor game, §55.3): `data/field-hockey/club-rating/club-identity.json`
 ties each TourneyMachine team to a club by hand, and
@@ -4587,8 +4587,8 @@ test file should be of one kind only:
   loads through its validating loader, its joins hold, its pages render. This directory is all a data refresh runs
   on the files it just fetched (`vitest run tests/refresh` with the job's `SCVAL_SPORT`; a full run checks every
   sport), so a test here names no player, team, count or date of one season, and passes on an early-season file with
-  no finals and no stats. The roster refreshes also run `tests/players-registry.test.ts` on the registry they
-  rebuild. `tests/refresh/sport.ts` has the contract.
+  no finals and no stats. A refresh whose rosters or player stats changed also runs `tests/players-registry.test.ts`
+  on the registry it rebuilds from them. `tests/refresh/sport.ts` has the contract.
 - **Checks of hand-kept files.** The curated files (`clubs.json`, `commitments.json`, `player-accounts.json`,
   the Instagram and Hudl files, the league config) are held to rules their schemas cannot state. They run in `ci`
   only, where the pull request that edits a file is the one that fails. What a roster refresh makes stale in those
@@ -4693,6 +4693,19 @@ keeps serving (git history holds every older one), and the run stays green so th
 person is an issue: `scripts/held-back-issues.sh` opens "Data refresh held back: <sport> <group>" with the failing
 tests and the run, edits it while the group stays held back, and closes it with a comment once a run commits the group
 again (since 2026-12-01; before, a green run with a warning annotation held the soccer rosters back for a week).
+
+**The committed registry is the one the committed rosters and player stats build.** The soccer, basketball and
+volleyball refreshes (`update-data-sport.yml`) rebuild `data/players.json` and the files written with it
+(`scripts/refresh-player-registry.sh`) whenever a fetch changed a roster file or `data/<sport>/player-stats.json`: a
+stat line can name a player no roster lists, and the build makes that player a record. Until 2026-12-20 only a roster
+change rebuilt it (the Monday roster read), so a stats refresh that added a player left `main`'s registry behind its
+stats, and every check that builds the registry and compares was red until the next roster change (basketball,
+2026-12-20: three players, `tests/club-people.test.ts`). When the registry is refused, the one group it is refused
+over waits (the rosters, or the stats; both only when neither alone is the reason), and the registry committed is the
+one built over what is left. The same holds when the refresh gate puts a group back (`scripts/refresh-test.sh` makes
+the registry the one the files left build, `--sync`) and when `main`'s curation changed under the run (the Push
+step). Field hockey's refresh (`update-data.yml`) has its own steps and does not rebuild the registry; its stats are
+out of season until August 2027, and its rosters are read by hand (`pnpm fetch-rosters`, then `pnpm build-players`).
 
 **Every high school player is a person.** Since 2026-11-26 a school's own varsity list (otherRosters `listed`:
 Marina, Newport Harbor) is read into the registry too, so a listed player has an id like any other. Players on

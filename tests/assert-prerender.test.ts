@@ -64,9 +64,6 @@ beforeAll(async () => {
     ['shootingstar', expected.starDivisions, false],
     ['shootingstar/clubs', expected.starClubs, false],
     ['shootingstar/teams', expected.starTeams, false],
-    ['nitq', expected.nitqDivisions, false],
-    ['nitq/clubs', expected.nitqClubs, false],
-    ['nitq/teams', expected.nitqTeams, false],
     ['winterescape', expected.wesDivisions, false],
     ['winterescape/clubs', expected.wesClubs, false],
     ['winterescape/teams', expected.wesTeams, false],
@@ -82,6 +79,8 @@ beforeAll(async () => {
       }
     }
   }
+  // The NITQ sites' pages (DESIGN §49.8), nested under nitq/<site>/: each expected path as is.
+  for (const p of [...expected.nitqSites, ...expected.nitqSitePages, ...expected.nitqClubs, ...expected.nitqTeams]) put(`${p}.html`);
 }, 120_000);
 
 afterAll(() => {

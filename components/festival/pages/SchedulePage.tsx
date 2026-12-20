@@ -8,7 +8,7 @@ import { buildScheduleView } from '../schedule-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalEventOf, festivalInfo, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
@@ -24,9 +24,9 @@ import { festivalModel } from '../festival-model';
  * Each day is a `[data-fest-day]` section (h2), each slot a `[data-fest-slot]` group under a strip (h3) with both
  * clocks, each game a `[data-fest-game="<slug> <slug>"]` row. Field hockey's alone; takes the root OG card.
  */
-export function scheduleMetadata(event: FestivalEventId): Metadata {
+export function scheduleMetadata(event: FestivalKey): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const PAGE_TITLE = `${info.title} schedule`;
   const m = festivalModel(event);
   const view = buildScheduleView(m);
@@ -45,7 +45,7 @@ export function scheduleMetadata(event: FestivalEventId): Metadata {
   };
 }
 
-export function SchedulePage({ event }: { event: FestivalEventId }) {
+export function SchedulePage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const view = buildScheduleView(festivalModel(event));
   return (
@@ -73,7 +73,7 @@ export function SchedulePage({ event }: { event: FestivalEventId }) {
           ))}
         </ul>
       </nav>
-      <MyTeamsFilter event={event} />
+      <MyTeamsFilter event={festivalEventOf(event)} />
 
       {view.days.map((day) => (
         <section key={day.key} aria-labelledby={day.id} className="sx-section" data-fest-day="">

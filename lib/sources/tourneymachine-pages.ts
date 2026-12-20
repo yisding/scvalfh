@@ -59,7 +59,7 @@ export interface PagesOptions {
   fetchedAt: string;
   sourceVersion: string;
   infoUrl: string;
-  venue: { name: string; address: string; city: string; state: string; zip: string };
+  venue: { name: string; address?: string; city: string; state: string; zip?: string };
   defaultFormat: FestivalDivision['format'] | null;
   /** Division names left out whole (lib/festival/events.ts skipDivisions): their pages are not needed. */
   skipDivisions?: readonly RegExp[];

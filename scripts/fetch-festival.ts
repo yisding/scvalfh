@@ -8,11 +8,10 @@
  *
  *   pnpm fetch-festival                       check, and read the feed when it changed
  *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
- *   pnpm fetch-festival --event nitq          the National Indoor Tournament Qualifier, Brighton (DESIGN §49), read
- *                                             from TourneyMachine's HTML pages: its JSON feed is closed
- *                                             (lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d)
- *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), from the HTML
- *                                             pages too (DATA-SOURCES §1.16i)
+ *   pnpm fetch-festival --event winterescape  the NFHCA Winter Escape Showcase, Sanford (DESIGN §54), read from
+ *                                             TourneyMachine's HTML pages: its JSON feed is closed
+ *                                             (lib/sources/tourneymachine-pages.ts, DATA-SOURCES §1.16d, §1.16i).
+ *                                             The NITQ's sites are read by scripts/fetch-nitq.ts (DESIGN §49.8).
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -60,7 +59,7 @@ import { parseTmTournamentPage, tmDivisionPageUrl, tmTournamentPageUrl } from '.
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from './lib/team-file';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--event festival|shootingstar|nitq|winterescape] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar|winterescape] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
   event: FestivalEventInfo;
@@ -90,7 +89,12 @@ function parseArgs(argv: readonly string[]): Args {
       if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
       return v;
     };
-    if (flag === '--event') args.event = festivalEvent(value());
+    if (flag === '--event') {
+      const id = value();
+      // The NITQ is a season of tournaments, read from their HTML pages by scripts/fetch-nitq.ts (DESIGN §49.8).
+      if (id === 'nitq') throw new Error(`the NITQ's sites are read by pnpm fetch-nitq, not fetch-festival\n${USAGE}`);
+      args.event = festivalEvent(id);
+    }
     else if (flag === '--out') args.out = path.resolve(value());
     else if (flag === '--force') args.force = true;
     else if (flag === '--dry-run') args.dryRun = true;

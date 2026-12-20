@@ -10,6 +10,7 @@ import { aheadMidnights, aheadTargets, dayAheadScript } from '../components/layo
 import { clubFollowHeadScript } from '../components/club-season/follow/follow-script';
 import { festivalHeadScript } from '../components/festival/follow-script';
 import { festivalNoticeCloses } from '../components/home/FestivalNotice';
+import { nitqSeasonSpan } from '../lib/festival/nitq-season';
 import { buildLeagueScopeCss } from '../components/prefs/league-scope-css';
 import { buildPrefsScript } from '../components/prefs/prefs-script';
 import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SITE_WORDMARK } from '../components/layout/site';
@@ -124,8 +125,8 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
   ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [
       // Shooting Star Thanksgiving's follows (data-star-follow) and its notice's over-stamp (DESIGN §37).
       { event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },
-      // The National Indoor Tournament Qualifier's (data-nitq-follow, data-nitq-over; DESIGN §49).
-      { event: 'nitq', closesMs: festivalNoticeCloses(getFestival('nitq').tournament) },
+      // The National Indoor Tournament Qualifier season's (data-nitq-follow, data-nitq-over; DESIGN §49.8).
+      { event: 'nitq', closesMs: festivalNoticeCloses(nitqSeasonSpan()) },
       // The NFHCA Winter Escape Showcase's (data-wes-follow, data-wes-over; DESIGN §54).
       { event: 'winterescape', closesMs: festivalNoticeCloses(getFestival('winterescape').tournament) },
     ])

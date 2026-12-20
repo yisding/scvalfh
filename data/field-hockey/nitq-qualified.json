@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-20T22:37:19.817Z",
+  "lists": [
+    {
+      "age": "U16",
+      "heading": "Ursinus College | December 12",
+      "teams": [
+        "Electric Surge",
+        "Hammers Blue",
+        "Hymax Lions",
+        "Mayhem Blaze",
+        "Mayhem Blizzard",
+        "Next Level (PA) Maize",
+        "New Heights Black",
+        "New Heights Blue",
+        "New York Elite",
+        "PA Revs Ignite",
+        "PA United Silver",
+        "X-Calibur FHC Steel"
+      ],
+      "tournamentId": "h2026120222322767611717e9ef87146"
+    },
+    {
+      "age": "U19",
+      "heading": "Ursinus College | December 13",
+      "teams": [
+        "Empower Red",
+        "Horizon Storm",
+        "Hymax Tigers",
+        "Mayhem Firecrackers",
+        "Mayhem Force",
+        "Mayhem Fusion",
+        "New Heights Red",
+        "Next Level PA",
+        "PA Revs Coral",
+        "PA Revs Graphite",
+        "Powerhouse Bronze",
+        "X-Calibur FHC Scorpions"
+      ],
+      "tournamentId": "h2026120222322767611717e9ef87146"
+    }
+  ],
+  "url": "https://www.usafieldhockey.com/events/2027/february/12/nit/qualified"
+}
