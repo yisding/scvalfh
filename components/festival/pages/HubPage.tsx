@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 
 import FestivalChrome from '../FestivalChrome';
 import FestivalGameList from '../FestivalGameList';
+import NitqPrevious, { PREVIOUS_ANCHOR } from '../NitqPrevious';
+import NitqQualified from '../NitqQualified';
 import TeamCard from '../TeamCard';
 import { buildFestivalFollowCss } from '../follow-css';
 import { buildHubView } from '../hub-view';
@@ -16,6 +18,8 @@ import { pastEditionForPage } from '../../../lib/past-results/past-results';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
 import { editionHref } from '../../past-results/past-results-view';
 import { festivalModel } from '../festival-model';
+import { qualifiedByDivision } from '../qualify-view';
+import { getNitqPrevious } from '../../../lib/festival/nitq-previous';
 
 /**
  * Shared by every event (DESIGN §37): app/festival/page.tsx and its /shootingstar twin render this with their
@@ -33,9 +37,10 @@ import { festivalModel } from '../festival-model';
  * `cards`), with an empty state for no follows or no JS; the California teams, Northern then Southern; the latest
  * slot with a result and the next slot; the divisions; the clubs; and how the results are made.
  *
- * Heading outline: h1 → h2 Your teams (→ h3 per card) → h2 California teams (→ h3 Northern / Southern California
- * → h4 per team) → h2 Latest results → h2 Up next → h2 Divisions → h2 Clubs → h2 About these results. Field
- * hockey's alone: another sport's build renders a 404. Takes the root OG card.
+ * Heading outline: h1 → (the NITQ's: h2 Qualified for the NIT → h3 per division) → h2 Your teams (→ h3 per card) →
+ * h2 California teams (→ h3 Northern / Southern California → h4 per team) → h2 Latest results → h2 Up next → (the
+ * NITQ's: h2 Last weekend → h3 per division → h4 Qualified, Crossovers) → h2 Divisions → h2 Clubs → h2 About these
+ * results. Field hockey's alone: another sport's build renders a 404. Takes the root OG card.
  */
 export function hubMetadata(event: FestivalEventId): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
@@ -61,6 +66,9 @@ export function HubPage({ event }: { event: FestivalEventId }) {
   const view = buildHubView(m);
   const cardsCss = buildFestivalFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event });
   const hasFinals = view.divisions.some((d) => d.hasBracket);
+  // The NITQ's: who has gone on to the NIT, and the qualifier the weekend before (DESIGN §49.7).
+  const qualified = m.event.qualifying ? qualifiedByDivision(m) : [];
+  const previous = event === 'nitq' ? getNitqPrevious() : null;
 
   return (
     <div className="pb-section-lg">
@@ -76,6 +84,14 @@ export function HubPage({ event }: { event: FestivalEventId }) {
         }
       />
       <p className="mt-3 mb-0 text-body font-semibold text-ink">{view.status}</p>
+
+      {m.event.qualifying ? (
+        <NitqQualified
+          divisions={qualified}
+          listUrl={m.event.qualifying.listUrl}
+          previous={previous ? { href: `#${PREVIOUS_ANCHOR}`, place: previous.place.replace(/,.*$/, '') } : null}
+        />
+      ) : null}
 
       <section aria-labelledby="your-teams" className="sx-section">
         <style dangerouslySetInnerHTML={{ __html: cardsCss }} />
@@ -138,6 +154,8 @@ export function HubPage({ event }: { event: FestivalEventId }) {
           <FestivalGameList games={view.next.rows} />
         </section>
       ) : null}
+
+      {previous ? <NitqPrevious file={previous} /> : null}
 
       <section aria-labelledby="divisions" className="sx-section">
         <SectionHeader id="divisions" kicker="Divisions" meta={plural(view.divisions.length, 'division')} />
@@ -233,8 +251,8 @@ export function HubPage({ event }: { event: FestivalEventId }) {
  * The National Indoor Tournament Qualifier's "About these results" (DESIGN §49): where the results come from (the
  * tournament's TourneyMachine pages: its JSON feed is closed), what the qualifier is (USA Field Hockey's NITQ page) and
  * USA Field Hockey's indoor regulations as they bear on the pages: game length (E.b), points and the tiebreak order
- * (D.a, D.b), a crossover level at the end (D.b.viii). Nothing on how a team goes on to the NIT beyond the page's "Only
- * the top 12 teams advance": no source says how the sites' results are compared.
+ * (D.a, D.b), a crossover level at the end (D.b.viii). How a team goes on to the NIT is the "Qualified for the NIT"
+ * section's (components/festival/qualify-view.ts): 12 per age group per site, as USA Field Hockey's lists show.
  */
 function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; infoUrl: string; rulesUrl: string | null }) {
   return (
@@ -243,7 +261,8 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where USA Field Hockey posts them. This is one of USA Field Hockey’s regional{' '}
         <ExternalLink href={infoUrl}>National Indoor Tournament Qualifiers</ExternalLink> for U-16 and U-19 girls’
-        teams; the top 12 across all qualifiers go to the NIT in February. U-16 plays Saturday, U-19 Sunday. Times are
+        teams; 12 teams of each age group at each site go to the NIT in February (see “Qualified for the NIT”). U-16
+        plays Saturday, U-19 Sunday. Times are
         Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
       </p>
       <p className="m-0">

@@ -6,7 +6,6 @@ import {
   placementPath,
   playingTeamIds,
   poolTable,
-  teamCard,
   teamGame,
   teamGames,
   type DayModel,
@@ -16,6 +15,7 @@ import {
   type TeamCardModel,
   type TeamGameModel,
 } from './festival-model';
+import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
@@ -132,7 +132,7 @@ export function buildClubView(slug: string, m: FestivalModel, site: SiteClubLook
     teams: club.teamIds.map((id) => {
       const team = m.teamById.get(id)!;
       return {
-        card: teamCard(m, id),
+        card: cardOf(m, id),
         anchor: `team-${team.slug}`,
         games: teamGames(m, id),
         pool: poolTable(m, team.poolId, club.teamIds),

@@ -7,7 +7,6 @@ import {
   finalsOf,
   gameRow,
   latestAndNext,
-  teamCard,
   type DayModel,
   type FestivalModel,
   type GameRowModel,
@@ -15,6 +14,7 @@ import {
   type TeamCardModel,
 } from './festival-model';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './festival-time';
+import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
@@ -178,7 +178,7 @@ function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<S
     href: clubHref(club.slug, m.base),
     region: info?.regionLabel ?? club.region,
     site: info ? { name: info.name, href: info.href } : null,
-    teams: club.teamIds.map((id) => teamCard(m, id)),
+    teams: club.teamIds.map((id) => cardOf(m, id)),
   };
 }
 
@@ -205,7 +205,7 @@ export function buildHubView(m: FestivalModel, site: SiteClubLookup = siteClubIn
     fetchedAt,
     resultsUrl: tournament.resultsUrl,
     infoUrl: tournament.infoUrl,
-    cards: teams.map((t) => teamCard(m, t.id)),
+    cards: teams.map((t) => cardOf(m, t.id)),
     california: californiaGroups(m, site),
     latest: slotOf(latest),
     next: slotOf(next),

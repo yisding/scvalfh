@@ -116,6 +116,13 @@ export interface FestivalEventInfo {
    * refresh's morning hour (update-data-ncva.yml: "clear … of every other workflow's cron hours"); its 9:09 run reads them.
    */
   cronClearHoursUtc: readonly number[];
+  /**
+   * How a team goes on from this event, for an event that is a qualifier (the NITQ's; null elsewhere): `perDivision`
+   * teams of each age group go to the NIT, each pool's winner and the winner of each 2nd v 3rd crossover, the rule
+   * USA Field Hockey's own lists bear out (components/festival/qualify-view.ts, DESIGN §49.7). `listUrl` is its page of
+   * the teams qualified so far.
+   */
+  qualifying: { perDivision: number; listUrl: string } | null;
 }
 
 export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo>> = {
@@ -147,6 +154,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     placementWord: 'finals',
     statedGameWords: null,
     cronClearHoursUtc: [],
+    qualifying: null,
   },
   shootingstar: {
     id: 'shootingstar',
@@ -177,6 +185,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     placementWord: 'finals',
     statedGameWords: null,
     cronClearHoursUtc: [],
+    qualifying: null,
   },
   nitq: {
     id: 'nitq',
@@ -209,6 +218,10 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     venue: { name: 'Legacy Center', address: '9299 Goble Dr', city: 'Brighton', state: 'MI', zip: '48116' },
     placementWord: 'crossovers',
     cronClearHoursUtc: [13],
+    qualifying: {
+      perDivision: 12,
+      listUrl: 'https://www.usafieldhockey.com/events/2027/february/12/nit/qualified',
+    },
   },
 };
 

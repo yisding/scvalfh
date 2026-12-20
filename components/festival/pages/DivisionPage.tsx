@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import FestivalChrome from '../FestivalChrome';
 import FestivalGameList from '../FestivalGameList';
 import FestivalPoolTable from '../FestivalPoolTable';
+import NitqQualified from '../NitqQualified';
 import PlacementBracket from '../PlacementBracket';
 import { buildDivisionView } from '../division-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
@@ -14,6 +15,7 @@ import { plural } from '../../words/plural';
 import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
+import { qualifiedByDivision } from '../qualify-view';
 
 /**
  * Shared by every event (DESIGN §37): app/festival/[division]/page.tsx and its /shootingstar twin render this with their
@@ -54,6 +56,8 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
   if (!view) notFound();
+  // The NITQ's: this age group's teams gone on to the NIT (DESIGN §49.7).
+  const qualified = m.event.qualifying ? (qualifiedByDivision(m).find((d) => d.slug === view.slug) ?? null) : null;
 
   return (
     <div className="pb-section-lg">
@@ -76,6 +80,13 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
             <li>
               <a href="#bracket" className="sx-action">
                 {placementNouns(m.event).title}
+              </a>
+            </li>
+          ) : null}
+          {qualified ? (
+            <li>
+              <a href="#qualified" className="sx-action">
+                Qualified
               </a>
             </li>
           ) : null}
@@ -135,6 +146,8 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
           ) : null}
         </section>
       ) : null}
+
+      {qualified ? <NitqQualified divisions={[qualified]} listUrl={m.event.qualifying!.listUrl} /> : null}
 
       <section aria-labelledby="schedule" className="sx-section">
         <SectionHeader id="schedule" kicker="Schedule" meta={`${plural(view.games, 'game')} · times ET`} />
