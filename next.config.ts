@@ -60,23 +60,28 @@ const nextConfig: NextConfig = {
    * /game page, …) while seeding, and their first request renders on demand instead of serving the
    * build, which scripts/smoke-server.sh catches as `x-nextjs-cache: MISS`.
    *
-   * Measured after `pnpm build:vinext` on 2026-10-06 (the Southern California amendment, DESIGN §24:
+   * Measured after `pnpm build:vinext` on 2026-12-20 (the Winter Escape's pages, DESIGN §54.6: 4,474 seeded routes):
+   * dist/server/prerendered-routes holds 820,824,780 bytes — 2,728 .html (467,135,050), 2,727 .rsc (256,155,204) and
+   * 1,746 .route bodies (97,534,526). That is over the 768 MB the setting had (805,306,368 bytes), so the pull
+   * request's vinext smoke answered MISS for 619 pages (/schedule, the JV game pages, the festival's club pages: the
+   * earliest seeded); without the Winter Escape's 466 files (57,204,546 bytes) the folder was 763,620,234 bytes,
+   * 0.95 × of the setting and long under the rule. The rule is at least 2 × the total (1,641,649,560 bytes), rounded UP
+   * to a multiple of 128 MB: 1,664 MB (1,744,830,464 bytes, 2.13 ×). Actual use is bounded by the content size, not by
+   * this ceiling. The next measurement to take is the same `du` when an event or a season adds a page family.
+   *
+   * Measured the same way on 2026-10-06 (the Southern California amendment, DESIGN §24:
    * 99 teams in nine leagues, 871 games, 64 game days; SPEC §12.3): dist/server/prerendered-routes
    * holds 367,917,653 bytes — 1,081 .html (212,432,952), 1,080 .rsc (112,804,113) and 1,062 .route
    * bodies (42,680,588; the OG images, icons, manifest, sitemap and robots, which vinext seeds into
    * the same cache). The rule is at least 2 × that total (735,835,306 bytes), rounded UP to a
-   * multiple of 128 MB: 768 MB (805,306,368 bytes, 2.19 ×). The old 384 MB is 1.09 ×: it still
-   * holds today's folder, but it is under the rule and leaves almost nothing for the season's game,
-   * date and recap pages still to come. Actual use is bounded by the content size, not by this ceiling; the next
-   * measurement to take is the same `du` once the San Diego Section playoffs (Nov 2–14) add their
-   * games.
+   * multiple of 128 MB: 768 MB (805,306,368 bytes, 2.19 ×), from 384 MB, which was 1.09 ×.
    *
    * Earlier measurements, same method: 163,011,433 bytes on 2026-10-04 (49 teams in five leagues,
    * 396 games, 57 game days: 537 .html, 536 .rsc, 522 .route; 384 MB was 2.47 ×) and 127,990,691
    * bytes on 2026-10-02 (43 teams, 364 games). scripts/smoke-server.sh (`x-nextjs-cache: MISS`) is
    * the check that the setting is enough.
    */
-  cacheMaxMemorySize: 768 * 1024 * 1024,
+  cacheMaxMemorySize: 1664 * 1024 * 1024,
 
   /**
    * HTML (and every other route below) is `public, max-age=0, must-revalidate`: any cache may store

@@ -7899,3 +7899,11 @@ committed file and the same file with all 340 games final and every placement si
 First-load JS is held to `standings` + 24 KB like the other events' (476–479 KB). The data files are 281 KB and 77 KB
 raw: the game file is the largest of the four events' after Shooting Star's, the Open division's 265 pool games being
 most of it.
+
+**The vinext server's memory cache.** The event's 233 pages (466 `.html` and `.rsc` files, 57,204,546 bytes) took
+`dist/server/prerendered-routes` from 763,620,234 to 820,824,780 bytes, past `cacheMaxMemorySize`'s 768 MB
+(805,306,368 bytes): `vinext start` evicted the earliest-seeded routes while seeding, and the pull request's vinext
+smoke answered `x-nextjs-cache: MISS` for 619 pages (`/schedule`, the JV game pages, the festival's club pages). The
+setting had not been measured since 2026-10-06 (367,917,653 bytes) and was at 0.95 × before this change. By its own
+rule in `next.config.ts` (at least 2 × the folder, rounded up to a multiple of 128 MB) it is now **1,664 MB**
+(1,744,830,464 bytes, 2.13 ×).
