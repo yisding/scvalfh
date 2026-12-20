@@ -192,7 +192,7 @@ function Weekend({ id, weekend }: { id: string; weekend: NitqWeekendModel }) {
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
               <h3 className="m-0 text-lead text-ink">
                 {site.href ? (
-                  <Link href={site.href} prefetch={false} className="sx-link">
+                  <Link href={site.href} prefetch={false} className="sx-link inline-flex min-h-6 items-center">
                     {site.place}
                   </Link>
                 ) : (
