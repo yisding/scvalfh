@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T21:04:53.372Z",
+  "fetchedAt": "2026-12-20T21:34:52.083Z",
   "fields": [
     {
       "id": "field-1",
@@ -2323,7 +2323,10 @@
       },
       "number": "B8",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        1
+      ],
       "sides": [
         {
           "label": "SF Hawks U19",
@@ -2344,7 +2347,7 @@
       ],
       "start": "2026-12-20T16:00:00",
       "startUtc": "2026-12-20T21:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2358,7 +2361,10 @@
       },
       "number": "B9",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Windy City Freeze",
@@ -2379,10 +2385,10 @@
       ],
       "start": "2026-12-20T16:00:00",
       "startUtc": "2026-12-20T21:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 8:58:32 PM",
+  "sourceVersion": "v6_12/20/2026 9:27:40 PM",
   "teams": [
     {
       "divisionKey": 1,
