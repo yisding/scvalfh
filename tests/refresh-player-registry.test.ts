@@ -100,6 +100,7 @@ function run(opts: {
   return {
     ...res,
     read,
+    exists: (rel: string) => existsSync(path.join(dir, rel)),
     calls: read('calls').trim().split('\n').filter(Boolean),
     changed: git(dir, 'status', '--porcelain').trimEnd(),
     outputs: read('out').trim().split('\n').filter(Boolean),
@@ -222,7 +223,7 @@ describe('scripts/refresh-player-registry.sh, when the registry is refused: the 
     expect(r.errors[0]).toMatch(/^::error title=Player registry \(soccer player stats held back\)::pnpm build-players failed on the new soccer player stats/);
     expect(r.outputs).toEqual(['stats_held=true', 'settled=true']);
     expect(r.read('held-back/stats.txt')).toContain('pnpm build-players failed on the new soccer player stats');
-    expect(existsSync(path.join(path.dirname(r.read('held-back/stats.txt')), 'rosters.txt'))).toBe(false);
+    expect(r.exists('held-back/rosters.txt')).toBe(false);
   });
 
   it('both changed and the rosters are refused: the rosters wait, the stats stay with a registry built over them', () => {
@@ -280,10 +281,10 @@ describe('scripts/refresh-player-registry.sh --sync, for the refresh gate after 
     expect(r.outputs).toEqual([]);
   });
 
-  it('rebuilds over what is in the working tree, without the registry tests, and reports nothing', () => {
+  it('rebuilds over what is in the working tree, holds it to the registry tests, and reports nothing', () => {
     const r = run({ editRosters: false, editStats: true, sync: true, dirtyRegistry: true });
     expect(r.status, r.stdout + r.stderr).toBe(0);
-    expect(r.calls).toEqual([BUILD]);
+    expect(r.calls).toEqual([BUILD, TEST]);
     expect(r.read('data/players.json')).toBe('{"rebuilt":true,"rosters":{"v":1},"stats":{"v":"new"}}\n');
     expect(r.outputs).toEqual([]);
     expect(r.errors).toEqual([]);
@@ -292,7 +293,16 @@ describe('scripts/refresh-player-registry.sh --sync, for the refresh gate after 
   it('exits with the build’s status when it fails, leaving the committed registry and no annotation', () => {
     const r = run({ editRosters: true, sync: true, dirtyRegistry: true, build: 'fail' });
     expect(r.status).toBe(1);
+    expect(r.calls).toEqual([BUILD]);
     expect(r.read('data/players.json')).toBe('{"committed":true}\n');
+    expect(r.errors).toEqual([]);
+    expect(r.outputs).toEqual([]);
+  });
+
+  it('exits 1 when the rebuilt registry fails its tests (the gate does not run them), with no annotation', () => {
+    const r = run({ editRosters: true, sync: true, dirtyRegistry: true, test: 'fail' });
+    expect(r.status).toBe(1);
+    expect(r.calls).toEqual([BUILD, TEST]);
     expect(r.errors).toEqual([]);
     expect(r.outputs).toEqual([]);
   });

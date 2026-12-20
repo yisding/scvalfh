@@ -21,9 +21,10 @@ afterAll(() => {
 });
 
 /**
- * A stand-in pnpm. `exec vitest` fails while any file named in $BAD (space-separated) still says "new".
+ * A stand-in pnpm. `exec vitest` of the gate fails while any file named in $BAD (space-separated) still says "new".
  * `build-players` (the registry rebuilt by scripts/refresh-player-registry.sh --sync) writes a data/players.json that
- * says which rosters and stats it was built over, and fails while a file named in $BAD_BUILD still says "new".
+ * says which rosters and stats it was built over, and fails while a file named in $BAD_BUILD still says "new"; the
+ * registry's own tests, which --sync runs on it, fail while a file named in $BAD_REGISTRY still does.
  */
 const FAKE_PNPM = `#!/usr/bin/env bash
 echo "pnpm $*" >> "$CALLS"
@@ -33,6 +34,11 @@ case "$*" in
       if grep -q new "$f"; then echo "FAILED: cannot build over $f"; exit 1; fi
     done
     printf 'rosters=%s stats=%s\\n' "$(cat data/soccer/rosters.json)" "$(cat data/soccer/player-stats.json)" > data/players.json
+    exit 0 ;;
+  *tests/players-registry.test.ts*)
+    for f in $BAD_REGISTRY; do
+      if grep -q new "$f"; then echo "FAIL the registry over $f"; exit 1; fi
+    done
     exit 0 ;;
 esac
 for f in $BAD; do
@@ -57,15 +63,17 @@ type Group = keyof typeof FILES;
 /** The player registry: built from the rosters and the stats both, so a file of neither group. */
 const REGISTRY = 'data/players.json';
 const BUILD = 'pnpm -s build-players --no-stamp';
+/** The registry's own tests, run by --sync on a registry it rebuilt. */
+const REGISTRY_TEST = 'pnpm exec vitest run tests/players-registry.test.ts';
 const TEST = 'pnpm exec vitest run tests/refresh';
 
 /**
  * A repository with every file committed as "old" (and the registry built over them); `changed` groups then hold
  * "new", with the registry as the registry step left it (built over this run's rosters and stats), and the tests
  * fail while any file of `bad` still does (`always`: they fail whatever is restored). The registry does not build
- * while a file of `badBuild` holds "new".
+ * while a file of `badBuild` holds "new", and fails its own tests while a file of `badRegistry` does.
  */
-function run(changed: Group[], bad: string[] | 'always', badBuild: string[] = []) {
+function run(changed: Group[], bad: string[] | 'always', badBuild: string[] = [], badRegistry: string[] = []) {
   const dir = mkdtempSync(path.join(tmpdir(), 'refresh-test-'));
   scratch.push(dir);
   const bin = path.join(dir, '.bin');
@@ -98,6 +106,7 @@ function run(changed: Group[], bad: string[] | 'always', badBuild: string[] = []
       GITHUB_OUTPUT: out,
       BAD: bad === 'always' ? 'always' : bad.join(' '),
       BAD_BUILD: badBuild.join(' '),
+      BAD_REGISTRY: badRegistry.join(' '),
       HELD_BACK_DIR: path.join(dir, 'held-back'),
       // The script's own mktemp files land in the scratch directory, and go with it.
       TMPDIR: path.join(dir, '.bin'),
@@ -113,7 +122,7 @@ function run(changed: Group[], bad: string[] | 'always', badBuild: string[] = []
     isNew,
     held,
     calls: calls_,
-    /** The runs of the tests, and the rebuilds of the registry between them. */
+    /** The runs of the gate, and the rebuilds of the registry between them. */
     runs: calls_.filter((c) => c === TEST),
     builds: calls_.filter((c) => c === BUILD),
     outputs: read('out').trim().split('\n').filter(Boolean),
@@ -151,7 +160,7 @@ describe('scripts/refresh-test.sh', () => {
     // The stats are tried first (the registry rebuilt without them; the tests still fail), then the rosters.
     const r = run(['stats', 'rosters'], ['data/soccer/rosters.json']);
     expect(r.status, r.stdout).toBe(0);
-    expect(r.calls).toEqual([TEST, BUILD, TEST, BUILD, TEST]);
+    expect(r.calls).toEqual([TEST, BUILD, REGISTRY_TEST, TEST, BUILD, REGISTRY_TEST, TEST]);
     expect(r.isNew('stats')).toBe(true);
     expect(r.outputs).toEqual(['restored=true', 'restored_rosters=true']);
     expect(r.read(REGISTRY)).toBe(registryOver('old', 'new'));
@@ -199,8 +208,18 @@ describe('scripts/refresh-test.sh', () => {
     // without its rosters they still fail; with both back the committed registry stands and they pass.
     const r = run(['stats', 'rosters'], ['data/soccer/player-stats.json'], ['data/soccer/rosters.json']);
     expect(r.status, r.stdout).toBe(0);
-    expect(r.stdout).toContain("::warning::the player registry does not rebuild without this run's stats");
-    expect(r.calls).toEqual([TEST, BUILD, BUILD, TEST, TEST]);
+    expect(r.stdout).toContain("::warning::the player registry does not rebuild, or fails its tests, without this run's stats");
+    expect(r.calls).toEqual([TEST, BUILD, BUILD, REGISTRY_TEST, TEST, TEST]);
+    expect(r.outputs).toEqual(['restored=true', 'restored_stats=true', 'restored=true', 'restored_rosters=true']);
+    expect(r.read(REGISTRY)).toBe(registryOver('old', 'old'));
+  });
+
+  it('nor when the registry rebuilt without it fails its own tests, which the gate does not run', () => {
+    // The gate refuses the stats, and would pass without them; but the registry built over the new rosters alone
+    // fails tests/players-registry.test.ts, so that registry is not committed: both go back.
+    const r = run(['stats', 'rosters'], ['data/soccer/player-stats.json'], [], ['data/soccer/rosters.json']);
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.calls).toEqual([TEST, BUILD, REGISTRY_TEST, BUILD, REGISTRY_TEST, TEST, TEST]);
     expect(r.outputs).toEqual(['restored=true', 'restored_stats=true', 'restored=true', 'restored_rosters=true']);
     expect(r.read(REGISTRY)).toBe(registryOver('old', 'old'));
   });

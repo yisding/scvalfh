@@ -23,7 +23,7 @@
 # The player registry (scripts/refresh-player-registry.sh --files: data/players.json and the files it writes with it)
 # is built from the stats and the rosters both, so it belongs to neither group: whenever one of the two is put back,
 # the registry is made the one the files then in the working tree build (scripts/refresh-player-registry.sh --sync:
-# rebuilt, or the committed one when both are back). The committed registry is always the one the committed rosters
+# rebuilt and held to its own tests, or the committed one when both are back). The committed registry is always the one the committed rosters
 # and stats build; a registry left built over stats this step put back would list players the committed stats do not.
 #
 # This used to put every group back at once, so a roster a curated file no longer agreed with also cost the day's
@@ -122,11 +122,12 @@ for g in "${changed[@]}"; do
   # shellcheck disable=SC2046
   git checkout -- $(files_of "$g")
   # Without this group the registry is another one: the one the files left build. A registry that does not build
-  # over them is no answer either.
+  # over them, or fails its own tests (tests/players-registry.test.ts, which the gate does not run), is no answer
+  # either.
   synced=true
   if feeds_registry "$g" && ! "$registry_script" --sync "$sport"; then
     synced=false
-    echo "::warning::the player registry does not rebuild without this run's $g"
+    echo "::warning::the player registry does not rebuild, or fails its tests, without this run's $g"
   fi
   if [ "$synced" = true ] && run; then
     echo "restored=true" >> "$out"

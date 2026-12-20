@@ -39,8 +39,9 @@
 #
 # `--sync` is for scripts/refresh-test.sh, after the refresh gate put a group of this run's files back: it makes the
 # registry the one the rosters and stats now in the working tree build. With both as committed that is the committed
-# registry (restored, nothing built); otherwise it is rebuilt, without the registry tests (the gate runs next). It
-# exits with the build's status and reports nothing: the caller decides what a failed build means.
+# registry (restored, nothing built); otherwise it is rebuilt and held to tests/players-registry.test.ts, which the
+# gate (tests/refresh) does not run: the registry step tested the one built over all of this run's files, not this
+# one. It exits 1 when the build or the test fails and reports nothing: the caller decides what that means.
 #
 #   scripts/refresh-player-registry.sh --sync <sport>
 #
@@ -105,7 +106,7 @@ if [ "$sync" = true ]; then
   fi
   # From the committed registry's files, so nothing an earlier build re-keyed is built on.
   git checkout -- "${registry[@]}" "${filed_by_person[@]}"
-  pnpm -s build-players --no-stamp
+  pnpm -s build-players --no-stamp && pnpm exec vitest run tests/players-registry.test.ts
   exit $?
 fi
 
