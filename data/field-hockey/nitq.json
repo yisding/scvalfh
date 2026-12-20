@@ -134,7 +134,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-12-20T15:04:50.289Z",
+  "fetchedAt": "2026-12-20T15:35:18.166Z",
   "fields": [
     {
       "id": "field-1",
@@ -1677,7 +1677,10 @@
       "layout": null,
       "number": "P1",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
-      "score": null,
+      "score": [
+        4,
+        2
+      ],
       "sides": [
         {
           "label": "Texas Pride Red",
@@ -1692,7 +1695,7 @@
       ],
       "start": "2026-12-20T10:00:00",
       "startUtc": "2026-12-20T15:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -1703,7 +1706,10 @@
       "layout": null,
       "number": "P7",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
-      "score": null,
+      "score": [
+        3,
+        2
+      ],
       "sides": [
         {
           "label": "FDL U19 Orange",
@@ -1718,7 +1724,7 @@
       ],
       "start": "2026-12-20T10:00:00",
       "startUtc": "2026-12-20T15:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 2,
@@ -2322,7 +2328,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_12/20/2026 3:01:53 PM",
+  "sourceVersion": "v6_12/20/2026 3:34:35 PM",
   "teams": [
     {
       "divisionKey": 1,
@@ -2714,13 +2720,13 @@
       "name": "FDL U19 Orange",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
-        "ga": 0,
-        "gd": 2,
-        "gf": 2,
+        "ga": 2,
+        "gd": 3,
+        "gf": 5,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-fdl-orange"
     },
@@ -2794,10 +2800,10 @@
       "name": "IFHCK THUNDER",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
       "record": {
-        "ga": 0,
-        "gd": 2,
-        "gf": 2,
-        "l": 0,
+        "ga": 4,
+        "gd": 0,
+        "gf": 4,
+        "l": 1,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -2906,13 +2912,13 @@
       "name": "Texas Pride Red",
       "poolId": "h202612101045523229c7f5a32d33c4b-a",
       "record": {
-        "ga": 1,
-        "gd": 6,
-        "gf": 7,
+        "ga": 3,
+        "gd": 8,
+        "gf": 11,
         "l": 0,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-texas-pride-red"
     },
@@ -2970,10 +2976,10 @@
       "name": "Windy City Ice",
       "poolId": "h202612101045523229c7f5a32d33c4b-f",
       "record": {
-        "ga": 0,
-        "gd": 2,
-        "gf": 2,
-        "l": 0,
+        "ga": 3,
+        "gd": 1,
+        "gf": 4,
+        "l": 1,
         "pts": 3,
         "t": 0,
         "w": 1
