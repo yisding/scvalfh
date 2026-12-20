@@ -238,8 +238,11 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/nitq/brighton',
   '/nitq/brighton/schedule',
   '/nitq/brighton/clubs',
-  // The January 2027 events' pre-event pages (DESIGN §38).
+  // The NFHCA Winter Escape Showcase (DESIGN §54): the same three, under /winterescape.
   '/winterescape',
+  '/winterescape/schedule',
+  '/winterescape/clubs',
+  // The Sunshine Showcase's pre-event page (DESIGN §38).
   '/sunshine',
   // Last season's club results (DESIGN §44): the hub; an edition and a division page come from the sitemap.
   '/club-results',
@@ -333,6 +336,9 @@ async function sampleDynamicRoutes() {
     locs.find((p) => /^\/nitq\/[^/]+$/.test(p) && p !== '/nitq/schedule' && p !== '/nitq/clubs'),
     first('/nitq/clubs/'),
     first('/nitq/teams/'),
+    locs.find((p) => /^\/winterescape\/[^/]+$/.test(p) && p !== '/winterescape/schedule' && p !== '/winterescape/clubs'),
+    first('/winterescape/clubs/'),
+    first('/winterescape/teams/'),
     locs.find((p) => /^\/club-results\/[^/]+$/.test(p)),
     locs.find((p) => /^\/club-results\/[^/]+\/[^/]+$/.test(p)),
   ];

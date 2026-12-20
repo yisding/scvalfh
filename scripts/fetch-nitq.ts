@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Read the National Indoor Tournament Qualifier season (DESIGN §49.8; DATA-SOURCES §1.16d, §1.16i) into
+ * Read the National Indoor Tournament Qualifier season (DESIGN §49.8; DATA-SOURCES §1.16d, §1.16j) into
  * data/field-hockey/nitq.json, every site read so far by its slug in lib/festival/nitq-season.ts, and, with
  * `--official`, USA Field Hockey's own lists of the qualified teams into data/field-hockey/nitq-qualified.json.
  *

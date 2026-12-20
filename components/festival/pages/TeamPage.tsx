@@ -111,12 +111,12 @@ export function TeamPage({ event, team }: { event: FestivalKey; team: string }) 
           {card.next
             ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
             : card.placementAhead
-              ? festivalEventOf(event) === 'nitq'
-                ? 'A crossover, set by its place in the pool (below)'
-                : `A ${event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool (below)`
-              : card.last
-                ? 'No more games on the schedule'
-                : 'No games on the schedule'}
+              ? `A ${event === 'festival' ? 'Saturday ' : ''}${placementNouns(m.event).one}, set by its place in the pool (below)`
+              : card.fedAhead
+                ? `A ${placementNouns(m.event).one}, set by its result in ${card.fedAhead} (below)`
+                : card.last
+                  ? 'No more games on the schedule'
+                  : 'No games on the schedule'}
         </dd>
         {card.qualify ? (
           <>

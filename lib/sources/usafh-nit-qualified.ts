@@ -1,5 +1,5 @@
 /**
- * USA Field Hockey's "NIT Qualified Teams" page (DESIGN §49.8, DATA-SOURCES §1.16i): the teams each National Indoor
+ * USA Field Hockey's "NIT Qualified Teams" page (DESIGN §49.8, DATA-SOURCES §1.16j): the teams each National Indoor
  * Tournament Qualifier site has sent on so far, as USA Field Hockey posts them, a day or two after the site plays.
  *
  * The page is one rich-text block: an `<h4 id="U_16_Girls_NIT_Qualified_Teams_">` heading, then one `<table>` per

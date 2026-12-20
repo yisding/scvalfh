@@ -2,9 +2,10 @@
 /**
  * Print the cron lines .github/workflows/update-data-festival.yml must carry for the committed
  * data/field-hockey/festival.json (lib/festival/festival-crons.ts), as YAML ready to paste under `schedule:`; with
- * `--event shootingstar`, the lines update-data-shootingstar.yml must carry for shootingstar.json (DESIGN §37). The
- * NITQ season's refresh (update-data-nitq.yml, DESIGN §49.8) runs on every game day of the season instead: its sites'
- * slots are not known until each is posted.
+ * `--event shootingstar`, the lines update-data-shootingstar.yml must carry for shootingstar.json (DESIGN §37);
+ * with `--event winterescape`, update-data-winterescape.yml's for winterescape.json (DESIGN §54). The NITQ season's
+ * refresh (update-data-nitq.yml, DESIGN §49.8) runs on every game day of the season instead: its sites' slots are not
+ * known until each is posted.
  *
  *   pnpm festival-crons
  *   pnpm festival-crons --event shootingstar
@@ -18,7 +19,7 @@ import { festivalCrons } from '../lib/festival/festival-crons';
 import { festivalSlots, getFestival } from '../lib/festival/festival';
 import { FESTIVAL_EVENTS } from '../lib/festival/events';
 
-const EVENTS = ['festival', 'shootingstar'] as const;
+const EVENTS = ['festival', 'shootingstar', 'winterescape'] as const;
 import { runCliIfMain } from './cli';
 
 export function main(argv: readonly string[]): number {

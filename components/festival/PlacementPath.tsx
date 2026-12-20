@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { PlacementPathModel, SideModel } from './festival-model';
+import type { PathGameModel, PlacementPathModel, SideModel } from './festival-model';
 
 /**
  * Where a team's final pool place sends it on Saturday (DESIGN §35 §6): "If 2nd in Pool K: 2nd-place final v Pool L
@@ -15,7 +15,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
   if (path.entries.length === 0) {
     return (
       <p className="sx-empty">
-        No {path.placementTitle.toLowerCase()} for {path.poolName}: its pool games are the whole schedule.
+        No {path.placementMany} for {path.poolName}: its pool games are the whole schedule.
       </p>
     );
   }
@@ -29,14 +29,15 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
               <span className="font-semibold">
                 {path.poolComplete ? `Finished ${entry.placeWord} in ${path.poolName}` : `${entry.placeWord} in ${path.poolName}`}:
               </span>{' '}
-              {game.label} v <Opponent side={game.opponent} />
+              {game.lead} <Opponent side={game.opponent} />
             </p>
             <p className="m-0 text-cell text-ink-2">
               {game.when} · {game.field} ·{' '}
               <Link href={game.href} prefetch={false} className="sx-link">
-                {game.number} in the {path.placementTitle.toLowerCase()}
+                {game.number} in the {path.placementMany}
               </Link>
             </p>
+            <Then game={game} placementMany={path.placementMany} />
           </li>
         ))}
       </ul>
@@ -46,7 +47,7 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
     <>
       <p className="sx-note">
         {path.place && path.poolComplete && path.place.tied
-          ? `${teamName} finished ${path.place.words} in ${path.poolName}; the head-to-head result or a shoot-out decides which of these it plays.`
+          ? `${teamName} finished ${path.place.words} in ${path.poolName}; ${path.tieDecider} decides which of these it plays.`
           : path.place
             ? `${teamName} is ${path.place.words} in ${path.poolName} now; the pool’s final order decides which of these it plays.`
             : `${path.poolName}’s final order decides which of these ${teamName} plays.`}
@@ -58,20 +59,59 @@ export function PlacementPath({ path, teamName }: { path: PlacementPathModel; te
               <div key={game.number}>
                 <p className={['m-0 text-body text-ink', entry.current ? 'font-semibold' : null].filter(Boolean).join(' ')}>
                   {entry.nowWords ? <span className="text-accent-ink">{entry.nowWords} </span> : null}
-                  If {entry.placeWord} in {path.poolName}: {game.label} v <Opponent side={game.opponent} />
+                  If {entry.placeWord} in {path.poolName}: {game.lead} <Opponent side={game.opponent} />
                 </p>
                 <p className="m-0 text-cell text-ink-2">
                   {game.when} · {game.field} ·{' '}
                   <Link href={game.href} prefetch={false} className="sx-link">
-                    {game.number} in the {path.placementTitle.toLowerCase()}
+                    {game.number} in the {path.placementMany}
                   </Link>
                 </p>
+                <Then game={game} placementMany={path.placementMany} />
               </div>
             ))}
           </li>
         ))}
       </ul>
     </>
+  );
+}
+
+/**
+ * The games a path game feeds (the Winter Escape's U12: B1's winner plays B21, its loser B22). Once TourneyMachine
+ * names the team in one, that is the game it plays ("Then plays …"); until then both stay, each with its condition:
+ * the score of the feeding game is not read ahead of TourneyMachine.
+ */
+function Then({ game, placementMany }: { game: PathGameModel; placementMany: string }) {
+  if (game.then.length === 0) return null;
+  const named = game.then.filter((fed) => fed.settled);
+  if (named.length > 0) {
+    return (
+      <>
+        {named.map((fed) => (
+          <p key={fed.number} className="m-0 text-cell text-ink-2">
+            Then plays <Opponent side={fed.opponent} /> · {fed.when} · {fed.field} ·{' '}
+            <Link href={fed.href} prefetch={false} className="sx-link">
+              {fed.number} in the {placementMany}
+            </Link>
+          </p>
+        ))}
+      </>
+    );
+  }
+  return (
+    <p className="m-0 text-cell text-ink-2">
+      Then{' '}
+      {game.then.map((fed, i) => (
+        <span key={fed.number}>
+          {i > 0 ? ' or ' : null}
+          <Link href={fed.href} prefetch={false} className="sx-link">
+            {fed.number}
+          </Link>{' '}
+          {fed.outcomeWords} ({fed.when} · {fed.field})
+        </span>
+      ))}
+    </p>
   );
 }
 

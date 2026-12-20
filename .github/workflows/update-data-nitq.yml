@@ -3,7 +3,7 @@
 # before its first day through the day after its last; lib/festival/nitq-season.ts nitqSiteActive) into
 # data/field-hockey/nitq.json, finding a newly posted site in TourneyMachine's search, and with `--official` reads USA
 # Field Hockey's "NIT Qualified Teams" page into data/field-hockey/nitq-qualified.json (scripts/fetch-nitq.ts,
-# DATA-SOURCES §1.16d, §1.16i). The season's data tests run on what it wrote, and the files are committed only when
+# DATA-SOURCES §1.16d, §1.16j). The season's data tests run on what it wrote, and the files are committed only when
 # their content changed. The commit is the deploy: Cloudflare Workers Builds rebuilds the field hockey Worker on a push
 # touching data/field-hockey/. Field hockey's build only; the job writes nothing else.
 #

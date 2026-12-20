@@ -9185,8 +9185,8 @@
               "id": "h20261211142502629823b5f301e9441-d",
               "name": "Pool D",
               "teamIds": [
-                "h202612111553563518c8a0abde2f74f",
                 "h20261211155356351ab40b55680fb44",
+                "h202612111553563518c8a0abde2f74f",
                 "h20261211155356351edf8c838cfc44e",
                 "h20261211155356351fd9750a243f841"
               ]
@@ -9216,7 +9216,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-20T22:37:19.817Z",
+      "fetchedAt": "2026-12-20T23:09:02.244Z",
       "fields": [
         {
           "id": "field-1",
@@ -11913,7 +11913,10 @@
           "layout": null,
           "number": "P32",
           "poolId": "h20261211142502629823b5f301e9441-d",
-          "score": null,
+          "score": [
+            0,
+            10
+          ],
           "sides": [
             {
               "label": "Stampede U19 Black",
@@ -11928,7 +11931,7 @@
           ],
           "start": "2026-12-20T17:30:00",
           "startUtc": "2026-12-20T22:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -11939,7 +11942,10 @@
           "layout": null,
           "number": "P31",
           "poolId": "h20261211142502629823b5f301e9441-d",
-          "score": null,
+          "score": [
+            0,
+            6
+          ],
           "sides": [
             {
               "label": "Centercourt FHC II",
@@ -11954,7 +11960,7 @@
           ],
           "start": "2026-12-20T17:30:00",
           "startUtc": "2026-12-20T22:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12201,7 +12207,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/20/2026 10:32:20 PM",
+      "sourceVersion": "v6_12/20/2026 11:02:17 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -12609,10 +12615,10 @@
           "name": "Centercourt FHC II",
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
-            "ga": 8,
-            "gd": -8,
+            "ga": 14,
+            "gd": -14,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -12674,12 +12680,12 @@
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
             "ga": 0,
-            "gd": 8,
-            "gf": 8,
+            "gd": 18,
+            "gf": 18,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u19-ct-elite-blue"
         },
@@ -12850,12 +12856,12 @@
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
             "ga": 0,
-            "gd": 11,
-            "gf": 11,
+            "gd": 17,
+            "gf": 17,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u19-spirit-of-usa-1"
         },
@@ -12897,10 +12903,10 @@
           "name": "Stampede U19 Black",
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
-            "ga": 11,
-            "gd": -11,
+            "ga": 21,
+            "gd": -21,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0

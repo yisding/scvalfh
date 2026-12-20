@@ -1,6 +1,6 @@
 /**
  * The National Indoor Tournament Qualifiers through the HTML pages normalizer and the season's fetch script (DESIGN
- * §49, §49.8, DATA-SOURCES §1.16d, §1.16i), on Brighton's pages as read on 2026-12-18 (tests/fixtures/nitq: the
+ * §49, §49.8, DATA-SOURCES §1.16d, §1.16j), on Brighton's pages as read on 2026-12-18 (tests/fixtures/nitq: the
  * tournament page and both division pages, as received but for their <script> elements, and
  * TournamentResultsLastUpdated.aspx with them) and USA Field Hockey's qualified-teams page as read on 2026-12-20
  * (tests/fixtures/nitq/README.md): the divisions, pools, fields and crossovers the pages hold, the bracket drawing's

@@ -25,15 +25,17 @@ const FOOTER_CSS =
   '@media not all and (min-width:48rem){.sx-tabbar,.sx-foot{display:none}' +
   'html{scroll-padding-bottom:0}body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}}';
 
-type OwnEvent = 'festival' | 'shootingstar';
+type OwnEvent = 'festival' | 'shootingstar' | 'winterescape';
 
 const SLUGS: Record<OwnEvent, string[]> = {
   festival: festivalTeamSlugs('festival'),
   shootingstar: festivalTeamSlugs('shootingstar'),
+  winterescape: festivalTeamSlugs('winterescape'),
 };
 const CSS: Record<OwnEvent, string> = {
   festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
   shootingstar: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
+  winterescape: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.winterescape, { event: 'winterescape' })}${FOOTER_CSS}` : '',
 };
 
 /**

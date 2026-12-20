@@ -1,7 +1,9 @@
 /**
- * The January 2027 events' pre-event pages (app/winterescape, app/sunshine; DESIGN §38): the registry's facts hold
- * together and are each quoted from a source, each page says first that the schedule is not posted, renders the
- * organizer's facts, and is surfaced where the other events are (More sheet, sitemap, prerender expectations).
+ * The Sunshine Showcase's pre-event page (app/sunshine; DESIGN §38): the registry's facts hold together and are each
+ * quoted from a source, the page says first that the schedule is not posted, renders the organizer's facts, and is
+ * surfaced where the other events are (More sheet, sitemap, prerender expectations). The NFHCA Winter Escape Showcase
+ * had such a page until its schedule was posted; it is an event of lib/festival/events.ts now (DESIGN §54,
+ * tests/ui/winterescape-pages.test.ts).
  */
 
 import { createElement } from 'react';
@@ -9,7 +11,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import sitemap from '../../app/sitemap';
-import WinterEscapePage, { generateMetadata as winterMetadata } from '../../app/winterescape/page';
 import SunshinePage, { generateMetadata as sunshineMetadata } from '../../app/sunshine/page';
 import { clubsHeading } from '../../components/festival/pages/UpcomingEventPage';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
@@ -20,20 +21,21 @@ import { getClub } from '../../lib/players/clubs';
 import { FIXED_PAGES } from '../../scripts/lib/prerender-expectations';
 import { stripTags } from './html-text';
 
-const winter = renderToStaticMarkup(createElement(WinterEscapePage));
 const sunshine = renderToStaticMarkup(createElement(SunshinePage));
 
 /** Quotes are compared with runs of whitespace as one space. */
 const squash = (s: string) => s.replace(/\s+/g, ' ');
 
 describe('the registry', () => {
-  it('lists two events with their own bases, none taken by a running event', () => {
-    expect(UPCOMING_EVENT_IDS).toEqual(['winterescape', 'sunshine']);
+  it('lists one event with its own base, not taken by a running event', () => {
+    expect(UPCOMING_EVENT_IDS).toEqual(['sunshine']);
     const bases = UPCOMING_EVENT_IDS.map((id) => UPCOMING_EVENTS[id].base);
-    expect(bases).toEqual(['/winterescape', '/sunshine']);
+    expect(bases).toEqual(['/sunshine']);
     for (const id of UPCOMING_EVENT_IDS) expect(UPCOMING_EVENTS[id].id).toBe(id);
     const running = Object.values(FESTIVAL_EVENTS).map((e) => e.base);
     for (const b of bases) expect(running).not.toContain(b);
+    // The Winter Escape Showcase moved to the running events when its schedule was posted (DESIGN §38.3, §54).
+    expect(running).toContain('/winterescape');
   });
 
   it.each(UPCOMING_EVENT_IDS)('%s: dates in order, sources quoted, https links', (id) => {
@@ -70,7 +72,6 @@ describe('the registry', () => {
   });
 
   it('names its own clubs only from the site’s clubs, each with its page among the sources', () => {
-    expect(UPCOMING_EVENTS.winterescape.clubs).toEqual(['htc']);
     expect(UPCOMING_EVENTS.sunshine.clubs).toEqual([]);
     for (const id of UPCOMING_EVENT_IDS) {
       const e = UPCOMING_EVENTS[id];
@@ -92,16 +93,14 @@ describe('the registry', () => {
       const page = e.coachList!.url.split('#')[0];
       expect(e.sources.some((s) => s.url === page), page).toBe(true);
     }
-    const winterQuotes = squash(UPCOMING_EVENTS.winterescape.sources.map((s) => s.quote).join(' '));
-    for (const q of ['10:00 a.m. – 10:00 p.m.', '8am – 2pm', '4pm – 10pm', '8:00 a.m. – 3:00 p.m.']) expect(winterQuotes).toContain(q);
     const sunshineQuotes = squash(UPCOMING_EVENTS.sunshine.sources.map((s) => s.quote).join(' '));
     for (const q of ['U-10 - 12:00 p.m. ET', 'U-16 - 3:00 p.m. ET', 'U-19 - 5:00 p.m. ET']) expect(sunshineQuotes).toContain(q);
   });
 });
 
 describe('the pages', () => {
-  it('say first that the schedule is not posted, then the organizer’s facts', () => {
-    for (const html of [winter, sunshine]) {
+  it('says first that the schedule is not posted, then the organizer’s facts', () => {
+    for (const html of [sunshine]) {
       expect(html).toMatch(/<h1[^>]*>/);
       expect(stripTags(html)).toContain('Schedule not posted yet.');
       expect(html.indexOf('data-upcoming-status')).toBeLessThan(html.indexOf('id="divisions"'));
@@ -110,13 +109,13 @@ describe('the pages', () => {
   });
 
   it('shows no game, pool or score it does not have', () => {
-    for (const html of [winter, sunshine]) {
+    for (const html of [sunshine]) {
       expect(html).not.toMatch(/data-fest-card|sx-tabs|Pool [A-Z]\b/);
     }
   });
 
-  it('print the game hours the organizer posts, by day, and what it says about them', () => {
-    for (const [html, id] of [[winter, 'winterescape'], [sunshine, 'sunshine']] as const) {
+  it('prints the game hours the organizer posts, by day, and what it says about them', () => {
+    for (const [html, id] of [[sunshine, 'sunshine']] as const) {
       const e = UPCOMING_EVENTS[id];
       expect(html).toContain('id="hours"');
       const text = stripTags(html);
@@ -126,38 +125,27 @@ describe('the pages', () => {
       }
       for (const n of e.hoursNotes) expect(text).toContain(n);
     }
-    expect(stripTags(winter)).toContain('8 AM – 2 PM and 4 – 10 PM ET');
     expect(stripTags(sunshine)).toContain('U-10 noon');
   });
 
-  it('link the organizer, the sources and last year’s results', () => {
-    expect(winter).toContain(`href="${UPCOMING_EVENTS.winterescape.infoUrl}"`);
+  it('links the organizer, the sources and last year’s results', () => {
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.infoUrl}"`);
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.lastEdition!.url}"`);
     for (const s of UPCOMING_EVENTS.sunshine.sources) expect(sunshine).toContain(`href="${s.url}"`);
-    for (const s of UPCOMING_EVENTS.winterescape.sources) expect(winter).toContain(`href="${s.url}"`);
   });
 
-  it('link the organizer’s list of college coaches', () => {
-    expect(winter).toContain(`href="${UPCOMING_EVENTS.winterescape.coachList!.url}"`);
+  it('links the organizer’s list of college coaches', () => {
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.coachList!.url}"`);
-    for (const html of [winter, sunshine]) expect(stripTags(html)).toContain('College coaches signed up to attend:');
+    expect(stripTags(sunshine)).toContain('College coaches signed up to attend:');
   });
 
-  it('list the clubs entered, linked to their pages: the club calendar’s, and the registry’s own', () => {
+  it('lists the clubs entered, linked to their pages, from the club calendar', () => {
     // Sunshine: SF Hawks, from the club calendar, under its Northern California heading with the calendar's link.
     expect(sunshine).toContain('id="clubs"');
     expect(sunshine).toContain('href="/clubs/sf-hawks"');
     expect(sunshine).toMatch(/id="clubs"><div><h2[^>]*>Northern California clubs</);
     expect(sunshine).toContain('href="/club-calendar"');
     expect(stripTags(sunshine)).toContain('the clubs are from the club calendar, which cites each club’s page');
-    // Winter Escape: HTC, a San Diego club the calendar does not carry, so the heading claims the state only.
-    expect(winter).toContain('id="clubs"');
-    expect(winter).toContain('href="/clubs/htc"');
-    expect(winter).toMatch(/id="clubs"><div><h2[^>]*>California clubs</);
-    expect(winter).not.toContain('Northern California clubs');
-    expect(winter).not.toContain('href="/club-calendar"');
-    expect(stripTags(winter)).toContain('the clubs are from their own pages, listed here too');
   });
 
   it('head the clubs by where every one of them is, and claim no state for a club based elsewhere', () => {
@@ -171,30 +159,23 @@ describe('the pages', () => {
     expect(clubsHeading(['socal', null])).toBe('Clubs entered');
   });
 
-  it('have their own canonical URL and an unofficial description', () => {
-    const w = winterMetadata();
+  it('has its own canonical URL and an unofficial description', () => {
     const s = sunshineMetadata();
-    expect(w.alternates?.canonical).toBe('/winterescape');
     expect(s.alternates?.canonical).toBe('/sunshine');
-    expect(w.title).toBe('NFHCA Winter Escape Showcase');
     expect(s.title).toBe('Sunshine Showcase');
-    for (const m of [w, s]) {
-      expect(m.description).toContain('The schedule is not posted yet');
-      expect(m.description).toMatch(/Unofficial\.$/);
-    }
+    expect(s.description).toContain('The schedule is not posted yet');
+    expect(s.description).toMatch(/Unofficial\.$/);
   });
 });
 
 describe('surfacing', () => {
-  it('the More sheet lists both', () => {
-    expect(MORE_LINKS.map((l) => l.href)).toEqual(expect.arrayContaining(['/winterescape', '/sunshine']));
+  it('the More sheet lists it', () => {
+    expect(MORE_LINKS.map((l) => l.href)).toContain('/sunshine');
   });
 
-  it('the sitemap and the prerender gate expect both pages', () => {
+  it('the sitemap and the prerender gate expect the page', () => {
     const urls = sitemap().map((r) => new URL(r.url).pathname);
-    expect(urls).toContain('/winterescape');
     expect(urls).toContain('/sunshine');
-    expect(FIXED_PAGES).toContain('winterescape');
     expect(FIXED_PAGES).toContain('sunshine');
   });
 });

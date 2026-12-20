@@ -11,6 +11,10 @@
  *   Owner asks, 2026-12-18: "add a tournament page for the national indoor qualifier" (Brighton, DESIGN §49), and
  *   2026-12-20: "continue to track the qualifiers through each weekend" (DESIGN §49.8). Read from TourneyMachine's
  *   HTML pages: its JSON feed is closed (`source`).
+ * - `winterescape`: the NFHCA Winter Escape Showcase at the Boombah Sports Complex, Sanford, Fla. (Jan 15-17, 2027),
+ *   run by the NFHCA with Performance Sport Events, at /winterescape. It had a pre-event page (DESIGN §38) until its
+ *   schedule went up on TourneyMachine (found 2026-12-20; owner ask that day: "Create a PR for the Winter Escape
+ *   update"; DESIGN §54). Read from the HTML pages, as the NITQ is.
  *
  * Pure and import-free, so lib/sources (the normalizer), lib/festival (the loader), the scripts and the pages all
  * read the same facts. Everything here is a fact about the event, not about one fetch: the data lives in
@@ -19,7 +23,7 @@
 
 import type { NitqSite } from './nitq-season';
 
-export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq'] as const;
+export const FESTIVAL_EVENT_IDS = ['festival', 'shootingstar', 'nitq', 'winterescape'] as const;
 export type FestivalEventId = (typeof FESTIVAL_EVENT_IDS)[number];
 
 export interface FestivalEventInfo {
@@ -51,7 +55,8 @@ export interface FestivalEventInfo {
   /**
    * A game's length as the organizer states it, printed on the division pages; null when no source states one.
    * The National Hockey Festival: "The format is 55-minute games". Shooting Star's club packet: "55 minute games
-   * (2 x 25 min halves)" (11v11) and "55 minute games (4 x 12 min quarters)" (7v7).
+   * (2 x 25 min halves)" (11v11) and "55 minute games (4 x 12 min quarters)" (7v7). The Winter Escape's club packet:
+   * "55 minute games (2 x 25 min halves)".
    */
   statedGameMinutes: number | null;
   /**
@@ -62,7 +67,9 @@ export interface FestivalEventInfo {
   /**
    * TourneyMachine divisions that are not a team competition and are left out of the file whole (their teams, pools
    * and games): Shooting Star's "GK/Shooter Showcase", a goalie and shooter session between four entries named
-   * "Friday Goalie Showcase" and the like, with no scores.
+   * "Friday Goalie Showcase" and the like, with no scores. The Winter Escape's "UCS" (the uncommitted showcase),
+   * "READY2PLAY" (a clinic) and "GK/Shooter Showcase": Saturday's 2-4 PM sessions between "TEAM A*", "GROUP 1" and
+   * the like.
    */
   skipDivisions: readonly RegExp[];
   /**
@@ -93,9 +100,11 @@ export interface FestivalEventInfo {
    * festival-model.ts tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
    * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
    * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
-   * against the next team, repeated down the pool, then co-champions).
+   * against the next team, repeated down the pool, then co-champions); 'points', points alone, for an event whose
+   * organizer states no tiebreak order (the Winter Escape's club packet has none): teams level on points share a rank,
+   * so a placement side their place feeds is open until TourneyMachine names the team.
    */
-  tiebreak: 'usafh' | 'shootingstar';
+  tiebreak: 'usafh' | 'shootingstar' | 'points';
   /** The organizer's rules document, when it has one the pages cite. */
   rulesUrl: string | null;
   /** The home page notice's kicker meta: 'Naples, Fla. · Nov 26–28'. */
@@ -112,9 +121,18 @@ export interface FestivalEventInfo {
   /**
    * What the placement games are called: 'finals' (the festival's and Shooting Star's words) or 'crossovers' (the
    * NITQ's: TourneyMachine heads them "Pools A and F Crossovers" and USA Field Hockey's indoor regulations speak of
-   * "crossover competition"; they pair 1st v 1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th, so no place is a final).
+   * "crossover competition"; they pair 1st v 1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th, so no place is a final) or
+   * 'placement' (the Winter Escape's 7v7 games after pool play: TourneyMachine gives them no name but "B1", and the
+   * club packet says only "7v7 will be awarded medals", so nothing is called a final).
    */
-  placementWord: 'finals' | 'crossovers';
+  placementWord: 'finals' | 'crossovers' | 'placement';
+  /**
+   * What the organizer's rules say of a placement game level at the end: 'shoot-out' (USA Field Hockey's regulations
+   * D.4 for the festival, its indoor regulations D.b.viii for the NITQ, and Shooting Star's packet), so a level final
+   * score reads "Tied — shoot-out" with no winner, the shoot-out not being posted; 'unstated' where the rules say
+   * nothing of it (the Winter Escape's club packet), so the row shows the level score and names no way it is settled.
+   */
+  placementTie: 'shoot-out' | 'unstated';
   /** A game's length in words where the organizer states it otherwise than as whole minutes; overrides statedGameMinutes. */
   statedGameWords: string | null;
   /**
@@ -159,6 +177,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'feed',
     venue: null,
     placementWord: 'finals',
+    placementTie: 'shoot-out',
     statedGameWords: null,
     cronClearHoursUtc: [],
     qualifying: null,
@@ -190,6 +209,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'feed',
     venue: null,
     placementWord: 'finals',
+    placementTie: 'shoot-out',
     statedGameWords: null,
     cronClearHoursUtc: [],
     qualifying: null,
@@ -226,11 +246,48 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     source: 'pages',
     venue: null,
     placementWord: 'crossovers',
+    placementTie: 'shoot-out',
     cronClearHoursUtc: [13],
     qualifying: {
       perDivision: 12,
       listUrl: 'https://www.usafieldhockey.com/events/2027/february/12/nit/qualified',
     },
+  },
+  winterescape: {
+    id: 'winterescape',
+    base: '/winterescape',
+    title: 'NFHCA Winter Escape Showcase',
+    short: 'NFHCA Winter Escape Showcase',
+    navLabel: 'Winter Escape',
+    organizer: 'the NFHCA, with Performance Sport Events',
+    tournamentId: 'h202612141629277157413823fd9174a',
+    infoUrl: 'https://nfhca.org/events/winter-escape-showcase/',
+    infoLabel: 'the NFHCA’s site',
+    dataName: 'winterescape',
+    workflow: 'update-data-winterescape.yml',
+    commitPrefix: 'data: refresh winterescape',
+    // The club packet: "55 minute games (2 x 25 min halves) · 5 minute half time · 5 minutes between games".
+    statedGameMinutes: 55,
+    statedGameWords: null,
+    scheduleGameMinutes: 55,
+    // The packet states no points or tiebreak order.
+    tiebreak: 'points',
+    rulesUrl: 'https://performancesportevents.com/wp-content/uploads/2026/12/WES-Club-Packet-2027.pdf',
+    // Matched, not compared, as Shooting Star's is: a renamed session must not fail a live weekend's refresh.
+    skipDivisions: [/showcase/i, /^UCS\b/i, /ready\s*2\s*play/i],
+    crossoverGames: false,
+    dropTeamsWithoutGames: false,
+    // "OPEN Division" names no format; Performance Sport Events' page: "11 vs 11 Games: OPEN Division".
+    defaultFormat: '11v11',
+    siteNames: {},
+    noticeMeta: 'Sanford, Fla. · Jan 15–17',
+    source: 'pages',
+    // The club packet's "The Fields".
+    venue: { name: 'Boombah Sports Complex', address: '3450 E Lake Mary Blvd', city: 'Sanford', state: 'FL', zip: '32773' },
+    placementWord: 'placement',
+    placementTie: 'unstated',
+    cronClearHoursUtc: [],
+    qualifying: null,
   },
 };
 
@@ -274,7 +331,12 @@ export function nitqSiteEvent(
   };
 }
 
-/** An event's placement games as the pages name them: 'finals' / 'Finals', or the NITQ's 'crossovers' / 'Crossovers'. */
-export function placementNouns(info: Pick<FestivalEventInfo, 'placementWord'>): { many: string; title: string } {
-  return info.placementWord === 'crossovers' ? { many: 'crossovers', title: 'Crossovers' } : { many: 'finals', title: 'Finals' };
+/**
+ * An event's placement games as the pages name them: 'finals' / 'Finals' / 'final', the NITQ's 'crossovers' /
+ * 'Crossovers' / 'crossover', or the Winter Escape's 'placement games' / 'Placement games' / 'placement game'.
+ */
+export function placementNouns(info: Pick<FestivalEventInfo, 'placementWord'>): { many: string; title: string; one: string } {
+  if (info.placementWord === 'crossovers') return { many: 'crossovers', title: 'Crossovers', one: 'crossover' };
+  if (info.placementWord === 'placement') return { many: 'placement games', title: 'Placement games', one: 'placement game' };
+  return { many: 'finals', title: 'Finals', one: 'final' };
 }

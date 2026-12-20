@@ -60,6 +60,8 @@ export interface FestivalModel {
   gamesOfPool: ReadonlyMap<string, readonly FestivalGame[]>;
   /** A division's placement games, in file order. */
   placementOfDivision: ReadonlyMap<number, readonly FestivalGame[]>;
+  /** A placement game by `${divisionKey}/${number}`: what a side's `from` names (FestivalSide.from). */
+  placementByNumber: ReadonlyMap<string, FestivalGame>;
   clubs: readonly FestivalClub[];
   clubBySlug: ReadonlyMap<string, FestivalClub>;
   clubOfTeam: ReadonlyMap<string, string>;
@@ -110,6 +112,7 @@ export function buildFestivalModel(
     gamesOfTeam,
     gamesOfPool,
     placementOfDivision,
+    placementByNumber: new Map(file.games.filter((g) => g.kind === 'placement').map((g) => [`${g.divisionKey}/${g.number}`, g])),
     clubs: clubs.clubs,
     clubBySlug: new Map(clubs.clubs.map((c) => [c.slug, c])),
     clubOfTeam: clubs.clubOfTeam,
@@ -246,6 +249,8 @@ export interface PoolTableModel {
   toPlay: number;
   /** 'Pool complete' or '4 games to play'. */
   status: string;
+  /** What makes two neighbours share a rank, for the table's caption: 'every figure', or 'points' where the event states no tiebreak. */
+  levelOn: 'every figure' | 'points';
 }
 
 export function poolAnchor(name: string): string {
@@ -288,6 +293,7 @@ export function poolTable(m: FestivalModel, poolId: string, selfIds: readonly st
     hasResults,
     toPlay,
     status: complete ? 'Pool complete' : `${plural(toPlay, 'game')} to play`,
+    levelOn: m.event.tiebreak === 'points' ? 'points' : 'every figure',
   };
 }
 
@@ -319,11 +325,13 @@ export function tieAt(m: FestivalModel, pool: FestivalPool, place: number): { ti
  * (FestivalEventInfo.tiebreak). The festival's (regs D.2): points, wins, goal difference and goals for. Shooting Star's
  * (its club packet): points, then the head-to-head result, then goal difference (TourneyMachine's `gd`, which already
  * counts at most 8 goals a game, as the packet says), then goals allowed; its fifth step, the goal difference against
- * the next team, is not decided here, so teams it would separate stay shared ("=1"), never a wrong order.
+ * the next team, is not decided here, so teams it would separate stay shared ("=1"), never a wrong order. The Winter
+ * Escape's ('points'): its organizer states no order past the table's points, so teams level on points are level.
  */
 function level(m: FestivalModel, a: string, b: string): boolean {
   if (m.event.tiebreak === 'usafh') return recordKey(m, a) === recordKey(m, b);
   const [ra, rb] = [m.teamById.get(a)!.record, m.teamById.get(b)!.record];
+  if (m.event.tiebreak === 'points') return ra.pts === rb.pts;
   if (ra.pts !== rb.pts || ra.gd !== rb.gd || ra.ga !== rb.ga) return false;
   return headToHead(m, a, b) === 0;
 }
@@ -409,9 +417,16 @@ export function slotLabel(m: FestivalModel, source: { poolId: string; place: num
   return `${m.poolById.get(source.poolId)!.name} ${ordinal(source.place)}`;
 }
 
+/** A side fed by another placement game (FestivalSide.from): 'Winner of B1', 'Loser of B2'. */
+export function fedLabel(from: { game: string; outcome: 'winner' | 'loser' }): string {
+  return `${from.outcome === 'winner' ? 'Winner' : 'Loser'} of ${from.game}`;
+}
+
 function sideAt(m: FestivalModel, game: FestivalGame, i: 0 | 1): SideModel {
   const side = game.sides[i];
-  const slot = side.source ? slotLabel(m, side.source) : null;
+  // A side with no pool place behind it still has a slot to print until a team is named: the game that feeds it, or
+  // (label-only: "U12 5th Place") TourneyMachine's own words.
+  const slot = side.source ? slotLabel(m, side.source) : side.from ? fedLabel(side.from) : side.labelOnly && !side.teamId ? side.label : null;
   const scored = game.score !== null && game.status !== 'scheduled';
   const score = scored ? String(game.score![i]) : undefined;
   let result: SideModel['result'] = null;
@@ -425,8 +440,10 @@ function sideAt(m: FestivalModel, game: FestivalGame, i: 0 | 1): SideModel {
     return { state: 'team', team, slot, name: team.name, score, result };
   }
   if (!side.source) {
-    // A pool game always names its teams (the schema); a placement side always has a source. Neither reaches here.
-    return { state: 'placeholder', team: null, slot: null, name: side.label, score, result };
+    // A pool game always names its teams (the schema). A placement side with no pool place is fed by another game or
+    // is its label alone: only the slot, until TourneyMachine names the team (a feeding game's result is not read
+    // ahead of it: a level one is settled in a way the pages do not post).
+    return { state: 'placeholder', team: null, slot, name: slot ?? side.label, score, result };
   }
   const pool = m.poolById.get(side.source.poolId)!;
   const holder = pool.teamIds[side.source.place - 1];
@@ -446,9 +463,19 @@ export function sidesOf(m: FestivalModel, game: FestivalGame): [SideModel, SideM
   return [sideAt(m, game, 0), sideAt(m, game, 1)];
 }
 
-/** A placement game level at the end goes to a shoot-out (regs D.4), which the feed does not report. */
-export function isShootoutTie(game: FestivalGame): boolean {
-  return game.kind === 'placement' && game.status === 'final' && game.score !== null && game.score[0] === game.score[1];
+/**
+ * A placement game level at the end goes to a shoot-out (regs D.4), which the feed does not report: only at an event
+ * whose rules say so (`placementTie`). The Winter Escape's packet says nothing of a level placement game, so its row
+ * shows the level score, no winner, and no word of how it is settled.
+ */
+export function isShootoutTie(m: FestivalModel, game: FestivalGame): boolean {
+  return (
+    m.event.placementTie === 'shoot-out' &&
+    game.kind === 'placement' &&
+    game.status === 'final' &&
+    game.score !== null &&
+    game.score[0] === game.score[1]
+  );
 }
 
 export const SHOOTOUT_WORDS = `Tied ${'—'} shoot-out`;
@@ -529,7 +556,7 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
     // The site rides on the note line: the status slot is 4.25rem (3.25rem on a 320px phone) and does not wrap, so
     // "River City Field 12" there ran into the team names on a phone. "Field 12" alone fits, as the festival's do.
     field?.site ?? null,
-    isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)
@@ -674,7 +701,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
   const note = [
     game.kind === 'placement' ? `${finalLabel(game, m.event.placementWord)} · ${game.number}` : null,
     game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
-    isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
     .filter(Boolean)
@@ -713,6 +740,17 @@ export function teamGames(m: FestivalModel, teamId: string): TeamGameModel[] {
  */
 export function finalLabel(game: Pick<FestivalGame, 'sides'>, word: FestivalEventInfo['placementWord'] = 'finals'): string {
   const [a, b] = game.sides.map((s) => s.source?.place ?? 0);
+  // The Winter Escape's 7v7 placement games (DESIGN §54): no source calls one a final, so each says only who meets:
+  // '1st v 4th', 'Winners of B1 and B2', '1st v U12 5th Place' (a side TourneyMachine describes in words alone).
+  if (word === 'placement') {
+    const [fa, fb] = game.sides.map((s) => s.from);
+    if (fa && fb) {
+      if (fa.outcome === fb.outcome) return `${fa.outcome === 'winner' ? 'Winners' : 'Losers'} of ${fa.game} and ${fb.game}`;
+      return `${fedLabel(fa)} v ${fedLabel(fb)}`;
+    }
+    const words = game.sides.map((s) => (s.source ? ordinal(s.source.place) : s.from ? fedLabel(s.from) : s.labelOnly ? s.label : null));
+    return words[0] && words[1] ? `${words[0]} v ${words[1]}` : 'Placement game';
+  }
   // The NITQ's crossovers (DESIGN §49) pair 1st v 1st, 2nd v 3rd, 3rd v 2nd and 4th v 4th: no place is a final, so
   // each says only which places meet, in the sides' order ('2nd v 3rd crossover').
   if (word === 'crossovers') return a && b ? `${ordinal(a)} v ${ordinal(b)} crossover` : 'Crossover';
@@ -751,7 +789,7 @@ export function placementGame(m: FestivalModel, game: FestivalGame): PlacementGa
     field: fieldName(m, game.fieldId),
     sides: sidesOf(m, game),
     label: finalLabel(game, m.event.placementWord),
-    note: isShootoutTie(game) ? SHOOTOUT_WORDS : null,
+    note: isShootoutTie(m, game) ? SHOOTOUT_WORDS : null,
   };
 }
 
@@ -764,12 +802,31 @@ export interface BracketColumnModel {
   games: PlacementGameModel[];
 }
 
-/** A column's title from its games' source pools: two pools → 'Pool R v Pool S'; one → 'Pool A'; more → 'Pool R, S and T'. */
-export function columnTitle(poolNames: readonly string[]): string {
-  if (poolNames.length === 2) return `${poolNames[0]} v ${poolNames[1]}`;
+/**
+ * A column's title from its games' source pools: two pools → 'Pool R v Pool S'; one → 'Pool A'; more → 'Pool R, S and T'.
+ * `paired` false: no game of the column pairs two pools (the Winter Escape U12's, each pool playing among itself), so
+ * two pools read 'Pools A and B', never 'v'.
+ */
+export function columnTitle(poolNames: readonly string[], paired = true): string {
+  if (poolNames.length === 2 && paired) return `${poolNames[0]} v ${poolNames[1]}`;
   if (poolNames.length === 1) return poolNames[0]!;
+  if (poolNames.length === 2 && poolNames.every((n) => n.startsWith('Pool '))) return `Pools ${poolNames.map((n) => n.slice('Pool '.length)).join(' and ')}`;
   if (poolNames.every((n) => n.startsWith('Pool '))) return `Pool ${listWords(poolNames.map((n) => n.slice('Pool '.length)))}`;
   return listWords(poolNames);
+}
+
+/**
+ * The pools a placement game draws on: its sides' own, or, for a side fed by another placement game, that game's
+ * (followed back to pool places; a game is never asked for twice).
+ */
+export function sourcePools(m: FestivalModel, game: FestivalGame, seen: ReadonlySet<number> = new Set()): string[] {
+  if (seen.has(game.key)) return [];
+  const next = new Set([...seen, game.key]);
+  return game.sides.flatMap((s) => {
+    if (s.source) return [s.source.poolId];
+    const feeder = s.from ? m.placementByNumber.get(`${game.divisionKey}/${s.from.game}`) : undefined;
+    return feeder ? sourcePools(m, feeder, next) : [];
+  });
 }
 
 /** A division's placement games as TourneyMachine draws them: columns left to right, rows top to bottom. */
@@ -783,12 +840,14 @@ export function bracketColumns(m: FestivalModel, divisionKey: number): BracketCo
     .sort((a, b) => a[0] - b[0])
     .map(([column, list]) => {
       list.sort((a, b) => (a.layout?.row ?? 0) - (b.layout?.row ?? 0) || a.startUtc.localeCompare(b.startUtc) || a.key - b.key);
-      const pools = [...new Set(list.flatMap((g) => g.sides.map((s) => s.source?.poolId).filter((id): id is string => !!id)))].sort(
-        (a, b) => poolOrder.indexOf(a) - poolOrder.indexOf(b),
-      );
+      const pools = [...new Set(list.flatMap((g) => sourcePools(m, g)))].sort((a, b) => poolOrder.indexOf(a) - poolOrder.indexOf(b));
+      const paired = list.some((g) => {
+        const [a, b] = g.sides.map((s) => s.source?.poolId);
+        return a !== undefined && b !== undefined && a !== b;
+      });
       return {
         key: column,
-        title: columnTitle(pools.map((id) => m.poolById.get(id)!.name)),
+        title: columnTitle(pools.map((id) => m.poolById.get(id)!.name), paired) || placementNouns(m.event).title,
         pools: pools.map((id) => m.poolById.get(id)!.name),
         games: list.map((g) => placementGame(m, g)),
       };
@@ -801,12 +860,37 @@ export interface PathGameModel {
   number: string;
   /** '1st-place final' (finalLabel). */
   label: string;
+  /**
+   * What stands before the opponent in "If 2nd in Pool K: … Pool L 2nd": the label and 'v' ('2nd-place final v'), or,
+   * where the label only repeats the two places ('1st v 4th', the Winter Escape's), 'plays'.
+   */
+  lead: string;
   href: string;
   when: string;
   field: string;
   /** The other side of the game, as the bracket shows it. */
   opponent: SideModel;
   /** The team is in this game: TourneyMachine filled it, or the pool finished with the team at this place. */
+  settled: boolean;
+  /**
+   * The placement games this one feeds (the Winter Escape's U12 B21 and B22, fed by B1's winner and loser), in game
+   * order. Which of them the team plays is TourneyMachine's to say: none is read ahead from this game's score.
+   */
+  then: PathFedModel[];
+}
+
+/** A placement game fed by a path game's winner or loser. */
+export interface PathFedModel {
+  number: string;
+  outcome: 'winner' | 'loser';
+  /** 'with a win' / 'with a loss'. */
+  outcomeWords: string;
+  href: string;
+  when: string;
+  field: string;
+  /** The other side of that game, as the bracket shows it. */
+  opponent: SideModel;
+  /** TourneyMachine named the team on the fed side. */
   settled: boolean;
 }
 
@@ -831,6 +915,24 @@ export interface PlacementPathModel {
   bracketHref: string;
   /** The link's word: 'Finals', or the NITQ's 'Crossovers' (lib/festival/events.ts placementNouns). */
   placementTitle: string;
+  /** The same games in a sentence: 'finals', 'crossovers', 'placement games'. */
+  placementMany: string;
+  /**
+   * What settles a place the table leaves tied, as the event's rules say: 'the head-to-head result or a shoot-out';
+   * where the organizer states no order (the Winter Escape), 'the order the event staff post'.
+   */
+  tieDecider: string;
+}
+
+/** The placement sides of the division that `game`'s winner or loser feeds, in game order. */
+function fedBy(m: FestivalModel, game: FestivalGame): { game: FestivalGame; side: 0 | 1 }[] {
+  const out: { game: FestivalGame; side: 0 | 1 }[] = [];
+  for (const g of m.placementOfDivision.get(game.divisionKey) ?? []) {
+    g.sides.forEach((side, j) => {
+      if (side.from?.game === game.number) out.push({ game: g, side: j as 0 | 1 });
+    });
+  }
+  return out;
 }
 
 /**
@@ -855,6 +957,7 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
       push(byPlace, side.source.place, {
         number: g.number,
         label: finalLabel(g, m.event.placementWord),
+        lead: m.event.placementWord === 'placement' ? 'plays' : `${finalLabel(g, m.event.placementWord)} v`,
         href: `${divisionHref(division.slug, m.base)}#${gameAnchor(g.number)}`,
         when: whenET(g.startUtc),
         field: fieldName(m, g.fieldId),
@@ -867,6 +970,16 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
             ? { ...opponent, state: 'placeholder', team: null, name: opponent.slot ?? opponent.name }
             : opponent,
         settled,
+        then: fedBy(m, g).map(({ game, side: j }) => ({
+          number: game.number,
+          outcome: game.sides[j].from!.outcome,
+          outcomeWords: game.sides[j].from!.outcome === 'winner' ? 'with a win' : 'with a loss',
+          href: `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}`,
+          when: whenET(game.startUtc),
+          field: fieldName(m, game.fieldId),
+          opponent: sideAt(m, game, (1 - j) as 0 | 1),
+          settled: game.sides[j].teamId === teamId,
+        })),
       });
     });
   }
@@ -883,6 +996,8 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
       }),
     bracketHref: `${divisionHref(division.slug, m.base)}#bracket`,
     placementTitle: placementNouns(m.event).title,
+    placementMany: placementNouns(m.event).many,
+    tieDecider: m.event.tiebreak === 'points' ? 'the order the event staff post' : 'the head-to-head result or a shoot-out',
   };
 }
 
@@ -902,6 +1017,11 @@ export interface TeamCardModel {
   /** Its pool feeds a placement game TourneyMachine has not put the team in yet. */
   placementAhead: boolean;
   /**
+   * The number of a placement game of the team's ('B1') whose winner or loser plays on in a game TourneyMachine has
+   * not put the team in yet: its schedule is not over, whatever `next` says. Null otherwise.
+   */
+  fedAhead: string | null;
+  /**
    * At a qualifier (the NITQ's), whether the team has gone on to the NIT (components/festival/qualify-view.ts
    * `cardOf` fills it); null at any other event.
    */
@@ -911,6 +1031,16 @@ export interface TeamCardModel {
 export function teamCard(m: FestivalModel, teamId: string): TeamCardModel {
   const team = m.teamById.get(teamId)!;
   const games = teamGames(m, teamId);
+  // A placement game the team is in that feeds another, where no fed side names the team yet. Once it is decided
+  // only the team's own outcome counts (a loser whose game feeds its winner alone is done); a level one keeps both.
+  const feeding = (m.gamesOfTeam.get(teamId) ?? []).find((g) => {
+    if (g.kind !== 'placement') return false;
+    const fed = fedBy(m, g);
+    if (fed.length === 0 || fed.some((f) => f.game.sides[f.side].teamId === teamId)) return false;
+    const own = sidesOf(m, g).find((side) => side.team?.id === teamId);
+    const outcome = own?.result === 'won' ? 'winner' : own?.result === 'lost' ? 'loser' : null;
+    return fed.some((f) => f.game.sides[f.side].teamId === null && (outcome === null || f.game.sides[f.side].from!.outcome === outcome));
+  });
   const r = team.record;
   const played = r.w + r.l + r.t > 0;
   const club = m.clubBySlug.get(m.clubOfTeam.get(teamId)!)!;
@@ -925,6 +1055,7 @@ export function teamCard(m: FestivalModel, teamId: string): TeamCardModel {
     placementAhead:
       !games.some((g) => g.kind === 'placement') &&
       (m.placementOfDivision.get(team.divisionKey) ?? []).some((g) => g.sides.some((s) => s.source?.poolId === team.poolId)),
+    fedAhead: feeding?.number ?? null,
   };
 }
 

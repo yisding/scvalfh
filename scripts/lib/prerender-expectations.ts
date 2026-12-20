@@ -59,14 +59,15 @@ const ALL_FIXED_PAGES = [
   'shootingstar/clubs',
   'nitq',
   'winterescape',
+  'winterescape/schedule',
+  'winterescape/clubs',
   'sunshine',
   'club-results',
 ] as const;
 
 /**
- * The National Hockey Festival's, Shooting Star Thanksgiving's and the National Indoor Tournament Qualifier's fixed
- * pages (DESIGN §35, §37, §49): field hockey's build
- * only (HAS_FESTIVAL).
+ * The National Hockey Festival's, Shooting Star Thanksgiving's, the National Indoor Tournament Qualifier's and the
+ * NFHCA Winter Escape Showcase's fixed pages (DESIGN §35, §37, §49, §54): field hockey's build only (HAS_FESTIVAL).
  */
 const FESTIVAL_PAGES: readonly string[] = [
   'festival',
@@ -77,8 +78,11 @@ const FESTIVAL_PAGES: readonly string[] = [
   'shootingstar/clubs',
   // The NITQ season hub (DESIGN §49.8); each site's pages are the nested families below.
   'nitq',
-  // The January 2027 events before their schedules are out (DESIGN §38): one page each.
+  // The NFHCA Winter Escape Showcase (DESIGN §54): its three fixed pages.
   'winterescape',
+  'winterescape/schedule',
+  'winterescape/clubs',
+  // The Sunshine Showcase before its schedule is out (DESIGN §38): one page.
   'sunshine',
 ];
 
@@ -141,8 +145,19 @@ export const SKIPPED_ROUTES: readonly string[] = [
         '/nitq/:site/teams/:team',
         '/nitq/:site/:division',
       ]),
-  // The January 2027 events' pre-event pages (DESIGN §38).
-  ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
+  // The NFHCA Winter Escape Showcase (DESIGN §54), the same family under /winterescape.
+  ...(HAS_FESTIVAL
+    ? []
+    : [
+        '/winterescape',
+        '/winterescape/schedule',
+        '/winterescape/clubs',
+        '/winterescape/clubs/:club',
+        '/winterescape/teams/:team',
+        '/winterescape/:division',
+      ]),
+  // The Sunshine Showcase's pre-event page (DESIGN §38).
+  ...(HAS_FESTIVAL ? [] : ['/sunshine']),
   // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
   ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
@@ -194,6 +209,10 @@ export interface ExpectedFamilies {
   nitqSitePages: readonly string[];
   nitqClubs: readonly string[];
   nitqTeams: readonly string[];
+  /** The /winterescape families (DESIGN §54): the Winter Escape Showcase's divisions, clubs and teams; none elsewhere. */
+  wesDivisions: readonly string[];
+  wesClubs: readonly string[];
+  wesTeams: readonly string[];
   /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
   pastEditions: readonly string[];
   pastDivisions: readonly string[];
@@ -282,6 +301,9 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
     starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
     ...nitqFamilies(HAS_FESTIVAL ? nitqSites() : []),
+    wesDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('winterescape') : [],
+    wesClubs: HAS_FESTIVAL ? festivalClubSlugs('winterescape') : [],
+    wesTeams: HAS_FESTIVAL ? festivalTeamSlugs('winterescape') : [],
     pastEditions: pastEditions.map((e) => e.id),
     pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
@@ -541,6 +563,10 @@ export function makeFamilyChecker(
     nested('nitq site pages', /^nitq\/[^/]+\/[^/]+$/, expected.nitqSitePages);
     nested('nitq clubs', /^nitq\/[^/]+\/clubs\/[^/]+$/, expected.nitqClubs);
     nested('nitq teams', /^nitq\/[^/]+\/teams\/[^/]+$/, expected.nitqTeams);
+    // The NFHCA Winter Escape Showcase (DESIGN §54): the same three families under winterescape/.
+    family('winterescape', expected.wesDivisions, { og: false });
+    family('winterescape/clubs', expected.wesClubs, { og: false });
+    family('winterescape/teams', expected.wesTeams, { og: false });
     // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
     family('club-results', expected.pastEditions, { og: false });
     nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));

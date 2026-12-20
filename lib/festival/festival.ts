@@ -3,9 +3,10 @@
  * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
  * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
  * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
- * (/shootingstar) is `shootingstar`. Each National Indoor Tournament Qualifier site read so far (/nitq/<site>) is
- * `nitq/<site>`: its file is its entry in the season's data/field-hockey/nitq.json (scripts/fetch-nitq.ts), all
- * sites share nitq-clubs.json, and nitq-qualified.json holds USA Field Hockey's own lists of who went on.
+ * (/shootingstar) is `shootingstar`; the NFHCA Winter Escape Showcase (/winterescape) is `winterescape`. Each National
+ * Indoor Tournament Qualifier site read so far (/nitq/<site>) is `nitq/<site>`: its file is its entry in the season's
+ * data/field-hockey/nitq.json (scripts/fetch-nitq.ts), all sites share nitq-clubs.json, and nitq-qualified.json holds
+ * USA Field Hockey's own lists of who went on.
  *
  * Every file is imported so the build bundles them (a Worker has no project filesystem) and validated once at
  * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
@@ -26,6 +27,8 @@ import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs
 import bundledNitq from '../../data/field-hockey/nitq.json';
 import bundledNitqClubs from '../../data/field-hockey/nitq-clubs.json';
 import bundledNitqQualified from '../../data/field-hockey/nitq-qualified.json';
+import bundledWinterEscape from '../../data/field-hockey/winterescape.json';
+import bundledWinterEscapeClubs from '../../data/field-hockey/winterescape-clubs.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
 import { FESTIVAL_EVENTS, nitqSiteEvent, type FestivalEventId, type FestivalEventInfo } from './events';
@@ -118,12 +121,10 @@ const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], c
 /**
  * Each event's file, validated, in field hockey's build; the empty festival in any other. The test is the literal
  * `process.env.SCVAL_SPORT`, which both builds replace with the sport's name (next.config.ts `env`, vite.config.ts
- * `define`), and not lib/sports/current.ts IS_FIELD_HOCKEY: the bundler folds the literal and leaves the four files
- * (about 1 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
+ * `define`), and not lib/sports/current.ts IS_FIELD_HOCKEY: the bundler folds the literal and leaves the events'
+ * files (about 1.5 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
  * (tests/sport-choices.test.ts). A flag imported from another module is not folded, so the files shipped.
  */
-const IS_FH = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey';
-
 /**
  * The NITQ season file (data/field-hockey/nitq.json) validated, then each site's team slugs made unique across the
  * season: the season's one follow list (`scvalfh.nitqTeams`) and its stylesheet key off a slug alone, and a club's
@@ -155,9 +156,9 @@ export function loadNitqOfficial(raw: unknown): NitqOfficialFile {
 const EMPTY_SEASON: NitqSeasonFile = { sites: {} };
 const EMPTY_OFFICIAL: NitqOfficialFile = { fetchedAt: '1970-01-01T00:00:00Z', url: NITQ_SEASON.qualifiedUrl, lists: [] };
 
-const NITQ_FILE: NitqSeasonFile = IS_FH ? loadNitqSeason(bundledNitq) : EMPTY_SEASON;
-const NITQ_OFFICIAL: NitqOfficialFile = IS_FH ? loadNitqOfficial(bundledNitqQualified) : EMPTY_OFFICIAL;
-const NITQ_CLUBS: FestivalClubsFile = IS_FH ? loadFestivalClubs(bundledNitqClubs) : EMPTY_CLUBS;
+const NITQ_FILE: NitqSeasonFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadNitqSeason(bundledNitq) : EMPTY_SEASON;
+const NITQ_OFFICIAL: NitqOfficialFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadNitqOfficial(bundledNitqQualified) : EMPTY_OFFICIAL;
+const NITQ_CLUBS: FestivalClubsFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledNitqClubs) : EMPTY_CLUBS;
 
 /** Every NITQ site read so far, in the host table's order, with its file. */
 export interface NitqSiteData {
@@ -182,15 +183,17 @@ export function getNitqOfficial(): NitqOfficialFile {
 }
 
 const FILES: ReadonlyMap<FestivalKey, FestivalFile> = new Map<FestivalKey, FestivalFile>([
-  ['festival', IS_FH ? loadFestival(bundled) : EMPTY],
-  ['shootingstar', IS_FH ? loadFestival(bundledShootingStar) : EMPTY],
+  ['festival', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestival(bundled) : EMPTY],
+  ['shootingstar', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestival(bundledShootingStar) : EMPTY],
+  ['winterescape', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestival(bundledWinterEscape) : EMPTY],
   ...NITQ_SITES.map((s) => [s.key, s.file] as [FestivalKey, FestivalFile]),
 ]);
 
 /** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
 const CLUBS_FILES: ReadonlyMap<FestivalKey, FestivalClubsFile> = new Map<FestivalKey, FestivalClubsFile>([
-  ['festival', IS_FH ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS],
-  ['shootingstar', IS_FH ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS],
+  ['festival', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS],
+  ['shootingstar', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS],
+  ['winterescape', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledWinterEscapeClubs) : EMPTY_CLUBS],
   // One curated file for the season: a club is the same club at every site.
   ...NITQ_SITES.map((s) => [s.key, NITQ_CLUBS] as [FestivalKey, FestivalClubsFile]),
 ]);

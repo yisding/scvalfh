@@ -5793,6 +5793,15 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
 - **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
   business, not a follower's.
 
+### 38.5 Winter Escape's schedule is posted, 2026-12-20
+
+Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." TourneyMachine has the Winter Escape's schedule
+(posted 2026-12-17, linked from Performance Sport Events' page), so §38.3 happens: `/winterescape` is an event of
+`lib/festival/events.ts` (§54), its registry entry here is gone, and `UPCOMING_EVENT_IDS` is `['sunshine']`. What the
+pre-event page said that the hub still says is in its "About these results": the organizers, the venue, the Open
+division's classes and five games, no pool winners, the Saturday showcase break, the college coaches' list. The
+Sunshine Showcase's schedule was not posted on 2026-12-20; its page is unchanged.
+
 ## 39. No live indicators on the season sites; gated ones on the tournament pages (2026-12-03)
 
 Owner decision, 2026-12-03, after the basketball site showed nine 7:00 and 7:30 PM games under "Live" with no score
@@ -7400,7 +7409,7 @@ refuses `--event nitq`. Team slugs are made unique across the season at load (a 
 `-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file.
 
 **USA Field Hockey's lists.** `data/field-hockey/nitq-qualified.json` (`NitqOfficialFileSchema`) is its "NIT Qualified
-Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16i): per site
+Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
 and age group, the heading, the tournament its Results link opens, and the names as printed. A list is tied to a site
 by that tournament and to teams by their words (`nitqNameWords`: lower case, no "U16"/"U19", no punctuation, sorted);
 when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
@@ -7417,6 +7426,14 @@ cost more than the stamp it would correct).
 01:59 UTC on the season's Saturdays, Sundays and Monday Jan 18), reading only when a playing site's version stamp
 moved, and daily at 11:17 UTC through December and January to find newly posted sites and read USA Field Hockey's
 lists. It runs the file tests before committing, and the page and qualify tests as a non-blocking copy check.
+
+**Budgets.** By §49.6's rule, each site line now holds the largest page of its kind across the posted sites,
+re-measured 2026-12-20 with four sites (Ithaca's, 88 of 96 games final, the largest but for the club page): site hub
+32.8 KB (0.4 ×), schedule 27.7 (0.3 ×), clubs 22.5 (0.3 ×, up from 0.2), division 31.9 (0.4 ×, up from 0.3), club
+28.8 (0.3 ×), team 18.8 (0.2 ×). The season hub grows with every team qualified: 25.9 KB with 68 of 324 places
+decided, and about 31.7 KB projected for a full season (Brighton's results copied to all fourteen sites add 5.8 KB of
+gzip to the page's markup), so 0.4 × (`NITQ_SEASON_HUB`). First-load JS of the six routes stays at `standings` + 24 KB
+(475.6–478.8 KB).
 
 **Surfacing.** The home notice spans the season ("National Indoor Tournament Qualifiers", "14 sites · Dec 12–Jan 18")
 and links `/nitq`; the More sheet row reads "Indoor qualifiers". A club page links each site its teams played.
@@ -7864,3 +7881,139 @@ much on showcases and indoor), so they stay.
 
 So the rating picks about three championship winners in four. A quarter of decisive championship games go against
 the better-rated team, many by a goal; more data has moved that by half a point, not five.
+
+## 54. NFHCA Winter Escape Showcase (2026-12-20)
+
+Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." The NFHCA Winter Escape Showcase (Jan 15–17, 2027,
+Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance Sport Events) posted its schedule on TourneyMachine
+on 2026-12-17: 136 teams and 340 games in an Open 11v11 division and 7v7 divisions for U10, U12 and U14. It leaves
+§38's pre-event page (§38.5) and joins the `/festival` family as a fourth event under `/winterescape`, read from
+TourneyMachine's HTML pages as §49's `/nitq` is. §35, §37 and §49.1 hold for it except where this section says
+otherwise. Five California teams play, all in the Open division: HTC CA and HTC CA 2, Myto, RUSH Devils and NorCal
+Wolves (a NorCal Impact team).
+
+### 54.1 What the pages source learned
+
+`lib/sources/tourneymachine-pages.ts` and `lib/sources/tourneymachine.ts` (DATA-SOURCES §1.16i):
+
+- **Divisions left out.** The tournament page lists three showcases beside the four divisions (GK/Shooter Showcase,
+  READY2PLAY, UCS): sessions for individual players. `skipDivisions` now applies to the pages source too, and
+  `scripts/fetch-festival.ts` does not fetch their pages. A division's key is still its place in the page's full list
+  (Open 2, U10 4, U12 5, U14 6). A division added or removed before another would move that key; nothing outside one
+  read depends on it (URLs use slugs, and the committed file's games are matched by division slug and game number).
+- **"OPEN Division".** No age in the name: `divisionLabels` gives it slug `open` and short "Open", after the aged
+  divisions and before adults.
+- **Fields by letter.** "Boombah Sports Complex - A1": `tmPageField` gives id `field-a1`, name "Field A1" and a
+  number that orders A1…C4 (letter × 100 + number); "Legacy Center - Field 1" reads as before.
+- **Pool places without "Pool".** "A 1st Place" is Pool A's 1st.
+- **A side fed by another game.** "Bracket Winner B1" and "Bracket Loser B1" (U12's B21 and B22). The schema's side
+  gains `from: { game, outcome: 'winner' | 'loser' }`: a placement side has exactly one origin, a pool place
+  (`source`), another placement game of its division (`from`) or, below, words alone (`labelOnly`). Once the staff
+  name the team, the committed file's `from` is kept, as its `source` is (§49.1).
+- **Stand-in entries.** U10's pool table lists "U10 1st Place*" and "U12 5th Place*" as if they were teams, with one
+  game, P11, between them. An entry pair that each play only that game and are both named as a place (or, on a later
+  read, whose game the committed file already holds as such) is taken out of the pool and the teams, and the game is
+  a placement game on the next free row of the first bracket column. "U10 1st Place" in a one-pool division is that
+  pool's 1st (`source`); "U12 5th Place" names no pool of this division and U12 has two, so the side is
+  `labelOnly: true`: the pages print TourneyMachine's words and claim nothing more. If the entry is later renamed to
+  a team of the division, the side takes that team.
+
+### 54.2 Placement games, not finals or crossovers
+
+`placementWord: 'placement'` (`placementNouns`: "Placement games", "placement game"). The club packet says only that
+"7v7 will be awarded medals", not which games decide them, so nothing is called a final, a title or a champion.
+
+- A game's label is what feeds it: "1st v 4th", "Winners of B1 and B2", "Losers of B1 and B2", "1st v U12 5th Place"
+  (`finalLabel`). A fed side reads "Winner of B1" until TourneyMachine names the team; the pages do not read the
+  feeder's score ahead of it.
+- The division's summary (`placementSummary`, components/festival/division-view.ts) says the pairings in words, pool
+  by pool as TourneyMachine has them (U12: "Pool A: 1st v 4th and 2nd v 3rd. Pool B: 1st v 2nd and 3rd v 4th. Then
+  B21 (winners of B1 and B2) and B22 (losers of B1 and B2)."; U14: Pools B and C by place, "Pool A has no placement
+  games"; U10's P11 with TourneyMachine's words for its other side), then the packet's sentence.
+- The bracket's columns are titled by the pools that feed them, following `from` back to the pools (`sourcePools`);
+  two pools that no game pairs read "Pools A and B", not "Pool A v Pool B".
+- A team's placement path (§35) reads "If 2nd in Pool A: plays Pool A 3rd", and a pool no placement game is fed from
+  says its pool games are the whole schedule.
+
+### 54.3 The Open division, and no tiebreak claimed
+
+The Open division is pool play alone: 12 pools of 8 or 10, each team playing five games inside its pool, so a pool is
+not a round robin. The division page says so, with the packet's "does NOT recognize pool winners for the 11 vs 11 age
+divisions": "No placement games in this division, and the showcase recognizes no pool winners in 11v11. Each team
+plays 5 games, all against teams of its own pool, so not every team of a pool meets."
+
+The packet states no points system and no tiebreak order. `tiebreak: 'points'` is new: tables stay in TourneyMachine's
+order with its points column, two neighbours level on points share a rank ("=1"), and the pages name no rule that
+would separate them (no "3 points for a win", no goal difference order, no head-to-head or shoot-out). A placement
+side fed by a shared rank stays open until TourneyMachine names the team; the path says the order is the one the
+event staff post.
+
+The packet says nothing of a placement game level at the end either, so `placementTie: 'unstated'` (the other three
+events' rules send one to a shoot-out, `'shoot-out'`): a level final score shows as it is, with no winner and without
+the other events' "Tied — shoot-out" note, and a side that game feeds stays its slot ("Winner of B1") until
+TourneyMachine names the team (review of PR #392).
+
+**Between two rounds of placement games** (review of PR #392). U12's B21 and B22 are fed by B1 and B2 (`from`). A
+team's placement path lists them under the game that feeds them, each with its condition and no score read ahead:
+"Then B21 with a win (Sun 10:00 AM ET · Field C1) or B22 with a loss (Sun 10:00 AM ET · Field C2)"; once
+TourneyMachine names the team in one, "Then plays …". After B1 is final and before B21 names its teams, the team has
+no next game on the schedule, yet its schedule is not over: `TeamCardModel.fedAhead` ('B1') makes the card's and the
+team page's Next line "A placement game, set by its result in B1", not "No more games on the schedule". Once the
+feeding game is decided only the team's own outcome counts; a level one keeps both.
+
+Games are "55 minute games (2 x 25 min halves)" (`statedGameMinutes` and `scheduleGameMinutes` 55). One venue, so a
+game row shows its field alone ("Field B3"). Saturday's 2 to 4 PM showcase break is said in "About these results";
+only 7v7 games are listed in it.
+
+### 54.4 Routes, surfacing, following
+
+The six routes under `/winterescape` (divisions `u10`, `u12`, `u14`, `open`), prerendered and in every registry as
+§37.2; `app/winterescape/page.tsx` renders `HubPage` where it rendered `UpcomingEventPage`, so the URL holds. The More
+sheet's "Winter Escape" row stays. A home notice ("NFHCA Winter Escape Showcase", "Sanford, Fla. · Jan 15–17", "Results
+and pool tables") comes after the other three, with its own over-stamp (`<html data-wes-over>`). The hub's California
+section lists NorCal Wolves under Northern California and HTC CA, Myto and RUSH Devils under Southern California; the
+site's club pages for NorCal Impact, HTC and Myto link "At the NFHCA Winter Escape Showcase" (HTC's two, California
+first). RUSH Devils is a joint squad (§51.3), so it links no site club. Follows: key `scvalfh.winterEscapeTeams`,
+`<html data-wes-follow>`, restamp `__sxWes`. The head script with the fourth row is 950 B, over its 896 B line; the
+line is re-set by its own rule (measure × 1.12, rounded up to 128 B) to 1,088 B.
+
+Clubs (`data/field-hockey/winterescape-clubs.json`): 75 curated, 68 of them carried from the other events' files with
+their evidence where the match prefix fits these team names (the organizer and the name strings are Shooting Star's);
+Myto, RUSH Devils, Next Level (PA) and Pine Tree Premier are new, with quotes (DATA-SOURCES §1.16i). Shooting Star's
+Next Level is the Maryland club and is not carried: USA Field Hockey lists "Next Level (PA)" at Lancaster, Pa.
+
+### 54.5 Refresh
+
+`.github/workflows/update-data-winterescape.yml`, §49.5's job with `--event winterescape`, the event's tests
+(`tests/winterescape-file.test.ts`) and copy check (`tests/ui/winterescape-pages.test.ts`), window Jan 15–17 Eastern.
+Games start on the hour and are scheduled as 55 minutes, so the derived runs are every 10 minutes (:07 to :57) from
+the first slot's end until about an hour after the day's last, with one catch-up a day. The earliest run is 14:07
+UTC, so UTC hour 13 (the NCVA refresh's) is untouched and `cronClearHoursUtc` is empty. Five page reads a refresh,
+the Open division's about 1.1 MB. The frozen slots are `tests/fixtures/winterescape/slots-2027.json`. The job fires
+only once the file is on `main`.
+
+### 54.6 Budgets
+
+By §37.7's rule (measured × 1.12 over the `schedule` baseline, 117.6 KB, rounded up to 0.1), from the larger of the
+committed file and the same file with all 340 games final and every placement side named, built 2026-12-20:
+
+| Page (HTML gzip) | Committed | All final | Limit (multiplier) |
+|---|---|---|---|
+| `/winterescape` | 49.1 KB | 51.5 KB | 0.5 × |
+| `/winterescape/schedule` | 60.2 KB | 66.1 KB | 0.7 × |
+| `/winterescape/clubs` | 34.9 KB | 35.5 KB | 0.4 × |
+| Largest division (Open) | 62.1 KB | 66.1 KB | 0.7 × |
+| Largest club (Key Biscayne) | 33.3 KB | 35.7 KB | 0.4 × |
+| Largest team | 22.9 KB | 23.3 KB | 0.3 × |
+
+First-load JS is held to `standings` + 24 KB like the other events' (476–479 KB). The data files are 281 KB and 77 KB
+raw: the game file is the largest of the four events' after Shooting Star's, the Open division's 265 pool games being
+most of it.
+
+**The vinext server's memory cache.** The event's 233 pages (466 `.html` and `.rsc` files, 57,204,546 bytes) took
+`dist/server/prerendered-routes` from 763,620,234 to 820,824,780 bytes, past `cacheMaxMemorySize`'s 768 MB
+(805,306,368 bytes): `vinext start` evicted the earliest-seeded routes while seeding, and the pull request's vinext
+smoke answered `x-nextjs-cache: MISS` for 619 pages (`/schedule`, the JV game pages, the festival's club pages). The
+setting had not been measured since 2026-10-06 (367,917,653 bytes) and was at 0.95 × before this change. By its own
+rule in `next.config.ts` (at least 2 × the folder, rounded up to a multiple of 128 MB) it is now **1,664 MB**
+(1,744,830,464 bytes, 2.13 ×).
