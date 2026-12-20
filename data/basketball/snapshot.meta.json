@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 90,
+    "agreements": 92,
     "cifssOnlyScored": 0,
-    "compared": 92,
+    "compared": 94,
     "conflicts": 2,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "1bc0777000c4b6c7943c16f15619e19bbb943bee53b5e5c1df24c3e9d369b9fa",
+  "contentHash": "0b55111bfb8eb64a7d2618600337e7d1939f843e17ff88f27d2576e0467cd618",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,8 +19,8 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 163,
-        "games": 367,
+        "finals": 165,
+        "games": 368,
         "leagueGames": 140,
         "teams": 26
       },
@@ -33,7 +33,7 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 101,
+        "finals": 102,
         "games": 247,
         "leagueGames": 110,
         "teams": 16
@@ -47,7 +47,7 @@
       },
       "psal": {
         "backfilled": 0,
-        "finals": 114,
+        "finals": 115,
         "games": 290,
         "leagueGames": 104,
         "teams": 23
@@ -61,8 +61,8 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 97,
-        "games": 235,
+        "finals": 98,
+        "games": 236,
         "leagueGames": 98,
         "teams": 15
       },
@@ -81,11 +81,11 @@
         "teams": 8
       }
     },
-    "finals": 634,
-    "games": 1723,
+    "finals": 637,
+    "games": 1724,
     "leagueGames": 840,
     "mismatches": 14,
-    "pending": 24,
+    "pending": 21,
     "teams": 158
   },
   "crossCheck": {
@@ -95,7 +95,7 @@
     "conflicts": 4,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-20T11:56:54.812Z",
+  "fetchedAt": "2026-12-20T19:14:58.636Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -268,7 +268,7 @@
     },
     {
       "label": "los-altos schedule",
-      "rowCount": 32,
+      "rowCount": 33,
       "status": "ok"
     },
     {

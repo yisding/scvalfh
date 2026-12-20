@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T11:56:54.812Z",
+  "fetchedAt": "2026-12-20T19:14:58.636Z",
   "fixtures": [
     {
       "claims": {
@@ -19739,7 +19739,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -37093,7 +37093,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2026-12-20T11:56:54.812Z",
+          "builtAt": "2026-12-20T19:14:58.636Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -40233,7 +40233,7 @@
               "city": "Oakland",
               "name": "Cristo Rey De La Salle",
               "result": "W",
-              "score": 72,
+              "score": 73,
               "slug": null,
               "teamId": "89f5c83d-241d-4b68-b20b-89b18c5b1854"
             },
@@ -40265,7 +40265,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T19:20:06",
+              "maxprepsModifiedOn": "2026-12-20T18:16:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -40958,8 +40958,8 @@
             "away": {
               "city": "Morgan Hill",
               "name": "Ann Sobrato",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 75,
               "slug": "sobrato",
               "teamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc"
             },
@@ -40972,13 +40972,13 @@
             "dateKey": "2026-12-18",
             "dateLocal": "2026-12-18T16:30:00",
             "dateUtc": "2026-12-19T00:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "BASIS Independent Silicon Valley",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 64,
               "slug": "basis-silicon-valley",
               "teamId": "6934218c-981b-42db-97e7-887e6ea8457d"
             },
@@ -40991,13 +40991,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T17:54:02",
+              "maxprepsModifiedOn": "2026-12-20T17:00:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/ann-sobrato-morgan-hill-vs-basis-independent-silicon-valley-san-jose/12-18-2026/?c=ff01e22b-b681-4699-8d1c-59bc3224a5e8",
@@ -41321,7 +41321,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T11:02:46",
+              "maxprepsModifiedOn": "2026-12-20T18:04:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41717,7 +41717,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T04:21:34",
+              "maxprepsModifiedOn": "2026-12-20T13:02:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41750,8 +41750,8 @@
             "away": {
               "city": "San Jose",
               "name": "Independence",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 73,
               "slug": "independence",
               "teamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6"
             },
@@ -41764,32 +41764,32 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T17:30:00",
             "dateUtc": "2026-12-20T01:30:00Z",
-            "decider": null,
+            "decider": "OT",
             "forfeitBy": null,
             "home": {
               "city": "San Mateo",
               "name": "Aragon",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 68,
               "slug": "aragon",
               "teamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9"
             },
             "isDateTba": false,
             "isForfeit": false,
             "isLeague": false,
-            "isOt": false,
+            "isOt": true,
             "isTimeTba": false,
             "leagueDivision": null,
-            "otPeriods": 0,
+            "otPeriods": 1,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-13T10:34:56",
+              "maxprepsModifiedOn": "2026-12-20T18:05:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/aragon-san-mateo-vs-independence-san-jose/12-19-2026/?c=44245ca6-20c5-4d71-9384-02f61c83c3ab",
@@ -41981,7 +41981,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T06:16:38",
+              "maxprepsModifiedOn": "2026-12-20T18:47:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42212,8 +42212,8 @@
             "away": {
               "city": "Milpitas",
               "name": "Milpitas",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 53,
               "slug": "milpitas",
               "teamId": "8ff5a211-5896-4289-9596-760a8179c34d"
             },
@@ -42226,13 +42226,13 @@
             "dateKey": "2026-12-19",
             "dateLocal": "2026-12-19T18:00:00",
             "dateUtc": "2026-12-20T02:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Oakland",
               "name": "Oakland Tech",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 69,
               "slug": null,
               "teamId": "c35eb9a1-800f-405d-956f-852dbefe5ec8"
             },
@@ -42245,13 +42245,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-15T00:30:40",
+              "maxprepsModifiedOn": "2026-12-20T18:35:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/milpitas-vs-oakland-tech/12-19-2026/?c=3c277e0a-996e-4e35-ad01-b711e821e43c",
@@ -42773,7 +42773,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T03:49:29",
+              "maxprepsModifiedOn": "2026-12-20T18:06:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42971,7 +42971,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T23:45:22",
+              "maxprepsModifiedOn": "2026-12-20T15:45:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43235,7 +43235,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-20T04:26:10",
+              "maxprepsModifiedOn": "2026-12-20T13:02:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47482,6 +47482,72 @@
       "published": [
         {
           "contestId": "2897e0e0-38c2-498c-ad75-caaaae656867"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Los Altos",
+              "name": "Los Altos",
+              "result": null,
+              "score": null,
+              "slug": "los-altos",
+              "teamId": "0279f2de-d5ce-484d-b210-2286ded42058"
+            },
+            "contestId": "1af5dedd-bdde-4bf4-bbe9-804e251c7497",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-28",
+            "dateLocal": "2026-12-28T16:30:00",
+            "dateUtc": "2026-12-29T00:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Yerba Buena",
+              "result": null,
+              "score": null,
+              "slug": "yerba-buena",
+              "teamId": "9c5e65a2-4b73-4672-a5da-a9c61745d19d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-20T15:31:50",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7168457?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/los-altos-vs-yerba-buena-san-jose/12-28-2026/?c=1af5dedd-bdde-4bf4-bbe9-804e251c7497",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Lamond Murray Classic - Kennedy HS"
+            }
+          },
+          "ref": "1af5dedd-bdde-4bf4-bbe9-804e251c7497"
+        }
+      },
+      "id": "2026-12-28-los-altos-at-yerba-buena",
+      "published": [
+        {
+          "contestId": "1af5dedd-bdde-4bf4-bbe9-804e251c7497"
         }
       ]
     },
