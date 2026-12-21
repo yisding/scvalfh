@@ -5678,7 +5678,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-20T22:37:19.817Z",
+      "fetchedAt": "2026-12-21T20:19:47.998Z",
       "fields": [
         {
           "id": "field-1",
@@ -7487,7 +7487,7 @@
           "score": null,
           "sides": [
             {
-              "label": "U19 Purple",
+              "label": "Uprise U19 Purple",
               "source": null,
               "teamId": "h202612192106493143870cfe6d5a440"
             },
@@ -7674,7 +7674,7 @@
               "teamId": "h202612192106493142afe5ff754364b"
             },
             {
-              "label": "U19 Purple",
+              "label": "Uprise U19 Purple",
               "source": null,
               "teamId": "h202612192106493143870cfe6d5a440"
             }
@@ -7882,7 +7882,7 @@
               "teamId": "h20261219210649314f9e25c1ce7b74f"
             },
             {
-              "label": "U19 Purple",
+              "label": "Uprise U19 Purple",
               "source": null,
               "teamId": "h202612192106493143870cfe6d5a440"
             }
@@ -8302,7 +8302,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_12/20/2026 10:28:22 PM",
+      "sourceVersion": "v6_12/21/2026 2:45:02 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -8882,22 +8882,6 @@
         },
         {
           "divisionKey": 2,
-          "id": "h202612192106493143870cfe6d5a440",
-          "name": "U19 Purple",
-          "poolId": "h202612191954499434ad2c4a4479f4c-c",
-          "record": {
-            "ga": 0,
-            "gd": 0,
-            "gf": 0,
-            "l": 0,
-            "pts": 0,
-            "t": 0,
-            "w": 0
-          },
-          "slug": "u19-purple"
-        },
-        {
-          "divisionKey": 2,
           "id": "h20261219210649314b8b2410878ea4f",
           "name": "South Jersey Edge 1",
           "poolId": "h202612191954499434ad2c4a4479f4c-d",
@@ -8959,6 +8943,22 @@
             "w": 0
           },
           "slug": "u19-uprise-gold"
+        },
+        {
+          "divisionKey": 2,
+          "id": "h202612192106493143870cfe6d5a440",
+          "name": "Uprise U19 Purple",
+          "poolId": "h202612191954499434ad2c4a4479f4c-c",
+          "record": {
+            "ga": 0,
+            "gd": 0,
+            "gf": 0,
+            "l": 0,
+            "pts": 0,
+            "t": 0,
+            "w": 0
+          },
+          "slug": "u19-uprise-purple"
         },
         {
           "divisionKey": 2,

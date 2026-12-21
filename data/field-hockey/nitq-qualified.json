@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T22:37:19.817Z",
+  "fetchedAt": "2026-12-21T20:19:47.998Z",
   "lists": [
     {
       "age": "U16",
@@ -21,6 +21,44 @@
       "tournamentId": "h2026120222322767611717e9ef87146"
     },
     {
+      "age": "U16",
+      "heading": "Ithaca College | December 19",
+      "teams": [
+        "Centercourt FHC I",
+        "Centercourt FHC II",
+        "CT Elite Blue",
+        "CNY",
+        "Electric Surge",
+        "Electric Surge Blizzard",
+        "Mayhem Thunder",
+        "NJ GRIT Ruby",
+        "PPA FLAME",
+        "SI Huskies",
+        "Spirit of USA 1",
+        "Spirit of USA 3"
+      ],
+      "tournamentId": "h20261211142502628f95a89b0a09743"
+    },
+    {
+      "age": "U16",
+      "heading": "Legacy Center Sports | December 19",
+      "teams": [
+        "FDL Aspen",
+        "FDL Cypress",
+        "FHL Red",
+        "Gateway Stars",
+        "IFHCK Phoenix",
+        "IFHCK Spirit",
+        "Pinnacle Sky",
+        "Texas Pride Blue",
+        "Texas Pride Red",
+        "Texas Pride White",
+        "Windy City Blizzard",
+        "Windy City Frost"
+      ],
+      "tournamentId": "h20261210104552317114ec94fb4a946"
+    },
+    {
       "age": "U19",
       "heading": "Ursinus College | December 13",
       "teams": [
@@ -38,6 +76,44 @@
         "X-Calibur FHC Scorpions"
       ],
       "tournamentId": "h2026120222322767611717e9ef87146"
+    },
+    {
+      "age": "U19",
+      "heading": "Ithaca College | December 20",
+      "teams": [
+        "CNY",
+        "CT Elite Blue",
+        "Hudson Valley Green",
+        "New Heights Black",
+        "NJ GRIT Sapphire",
+        "NJ GRIT Tanzanite",
+        "Spirit of USA 1",
+        "Spirit of USA 2",
+        "Spirit of USA 3",
+        "Strikers",
+        "Surge Black",
+        "Sure Orange"
+      ],
+      "tournamentId": "h20261211142502628f95a89b0a09743"
+    },
+    {
+      "age": "U19",
+      "heading": "Legacy Center Sports | December 20",
+      "teams": [
+        "Aim Orange",
+        "FDL Blue",
+        "FDL Orange",
+        "FHL Blue",
+        "FHL Red",
+        "IFHCK Thunder",
+        "SF Hawks",
+        "Texas Pride Blue",
+        "Texas Pride Red",
+        "Windy City Flame",
+        "Windy City Freeze",
+        "Windy City Ice"
+      ],
+      "tournamentId": "h20261210104552317114ec94fb4a946"
     }
   ],
   "url": "https://www.usafieldhockey.com/events/2027/february/12/nit/qualified"
