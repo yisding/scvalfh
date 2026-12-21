@@ -1,5 +1,5 @@
 /**
- * The Winter Escape pages (/tournaments/winter-escape/2027, app/tournaments/**, DESIGN §54, §56), rendered on the
+ * The Winter Escape pages (/tournaments/winter-escape/2027, app/tournaments/**, DESIGN §54, §57), rendered on the
  * committed data: the same pages as the festival's (components/festival/pages/*), with the event's own params,
  * metadata, links, follow hooks and copy. Its
  * Open division is pool play alone, with no pool winner named; its 7v7 divisions have placement games, never
@@ -314,7 +314,7 @@ describe('the layout, the notice and the menu', () => {
     const html = render((await WinterEscapeLayout({ children: createElement('main') })) as React.ReactElement);
     expect(html).toContain('[data-wes-follow~=');
     expect(html).not.toMatch(/\[data-(fest|star|nitq)-follow/);
-    // It leads up to the series and /tournaments (DESIGN §56).
+    // It leads up to the series and /tournaments (DESIGN §57).
     expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
     expect(html).toContain('href="/tournaments/winter-escape"');
   });

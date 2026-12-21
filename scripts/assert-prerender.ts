@@ -23,7 +23,7 @@
  *  - `scores/*.html` = the distinct game dates, `teams/*.html` = the registry slugs (102 since the
  *    LA independents joined, 99 with the Southern California amendment; the snapshot's team
  *    slugs must equal TEAMS, in order);
- *  - the tournaments (field hockey only, DESIGN §56): `tournaments/<series>.html` and
+ *  - the tournaments (field hockey only, DESIGN §57): `tournaments/<series>.html` and
  *    `tournaments/<series>/<edition>.html` for every series and edition with pages (lib/tournaments/registry.ts),
  *    and for each live-family edition its schedule, club index and division pages (`…/<edition>/<page>.html`, the
  *    division slugs of its file), `…/clubs/<club>.html` = its clubs and `…/teams/<team>.html` = its teams, all on

@@ -97,7 +97,7 @@ export function NitqSiteLayout({ site, children }: { site: string; children: Rea
 }
 
 /**
- * Every page of a tournament edition, /tournaments/<series>/<edition>/… (DESIGN §56.2), by the edition's kind: an
+ * Every page of a tournament edition, /tournaments/<series>/<edition>/… (DESIGN §57.2), by the edition's kind: an
  * event of the festival family its EventLayout; an NITQ site the season's chrome rule and its own marks (NitqLayout
  * around NitqSiteLayout, as the /nitq and /nitq/<site> layouts nested them); the NITQ season hub NitqLayout; an
  * announced event's page nothing. Then the way up (TournamentCrumbs), above the page's own header.

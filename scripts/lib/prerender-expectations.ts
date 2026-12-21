@@ -59,7 +59,7 @@ const ALL_FIXED_PAGES = [
 ] as const;
 
 /**
- * The tournaments index (DESIGN §56): field hockey's build only (HAS_FESTIVAL). Every other tournament page is a
+ * The tournaments index (DESIGN §57): field hockey's build only (HAS_FESTIVAL). Every other tournament page is a
  * nested family below, from lib/tournaments/registry.ts.
  */
 const FESTIVAL_PAGES: readonly string[] = ['tournaments'];
@@ -88,7 +88,7 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
  */
 export const NOINDEX_PAGES: readonly string[] = FIXED_PAGES.filter((p) => p === 'club-season/your-teams').map((p) => `${p}.html`);
 
-/** The tournaments' route patterns (app/tournaments, DESIGN §56), as vinext names them. */
+/** The tournaments' route patterns (app/tournaments, DESIGN §57), as vinext names them. */
 const TOURNAMENT_ROUTES: readonly string[] = [
   '/tournaments',
   '/tournaments/:series',
@@ -108,7 +108,7 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_CLUB_HUB ? [] : ['/club-season']),
   // The followed teams' page (DESIGN §41.8): the league's, a 404 in any other build.
   ...(HAS_CLUB_LEAGUE ? [] : ['/club-season/your-teams']),
-  // The tournaments (DESIGN §56): any other build renders the index as a 404 and has no edition, so no params.
+  // The tournaments (DESIGN §57): any other build renders the index as a 404 and has no edition, so no params.
   ...(HAS_FESTIVAL ? [] : TOURNAMENT_ROUTES),
   // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
   ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
@@ -144,7 +144,7 @@ export interface ExpectedFamilies {
   /** Every listed freshman game's slug (lib/freshman/freshman.ts): the /freshman/game/[id] family. */
   freshmanGameParams: readonly string[];
   /**
-   * The tournaments (DESIGN §56), as paths without `.html`, from lib/tournaments/registry.ts and the events' files
+   * The tournaments (DESIGN §57), as paths without `.html`, from lib/tournaments/registry.ts and the events' files
    * (through lib/tournaments/tournaments.ts): each series with pages (`tournaments/<series>`), each edition
    * (`tournaments/<series>/<edition>`), each live-family edition's schedule, club index and divisions
    * (`…/<edition>/<page>`), clubs and teams; none outside field hockey.
@@ -242,7 +242,7 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
   };
 }
 
-/** Every tournament page this build has (DESIGN §56), as paths without `.html`; none outside field hockey. */
+/** Every tournament page this build has (DESIGN §57), as paths without `.html`; none outside field hockey. */
 export function tournamentFamilies(): Pick<
   ExpectedFamilies,
   'tournamentSeries' | 'tournamentEditions' | 'tournamentPages' | 'tournamentClubs' | 'tournamentTeams'
@@ -483,7 +483,7 @@ export function makeFamilyChecker(
     // One page per club of data/field-hockey/clubs.json, a club with no tied player included; no OG card (the
     // clubs pages take the root one), so no parity check either.
     family('clubs', expected.clubSlugs, { og: false });
-    // The tournaments (DESIGN §56), all on the root OG card: nested families, checked by full path. An edition's
+    // The tournaments (DESIGN §57), all on the root OG card: nested families, checked by full path. An edition's
     // `schedule` and `clubs` are no division's slug (FESTIVAL_RESERVED_SLUGS), so `…/<edition>/<page>` holds them and
     // the divisions alone, and `clubs/<club>` and `teams/<team>` are one level deeper.
     nested('tournament series', /^tournaments\/[^/]+$/, expected.tournamentSeries);

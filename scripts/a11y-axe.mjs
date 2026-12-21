@@ -224,7 +224,7 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/club-calendar',
   '/commits',
   '/recruiting',
-  // The tournaments (field hockey, DESIGN §56): the index and a series page; the festival's, Shooting Star's and the
+  // The tournaments (field hockey, DESIGN §57): the index and a series page; the festival's, Shooting Star's and the
   // Winter Escape's hub, schedule and club index; the NITQ season hub and Brighton's three; the Sunshine Showcase's
   // pre-event page. A division, a club and a team page of each come from the sitemap.
   '/tournaments',
@@ -358,7 +358,7 @@ if (!FIELD_HOCKEY) {
 }
 /** Whether the build has a BVAL league: the keyboard probe and a fold run use it. */
 const HAS_BVAL = LEAGUES.includes('bval');
-/** The festival's pages (DESIGN §35, §56) and Shooting Star Thanksgiving's (DESIGN §37). */
+/** The festival's pages (DESIGN §35, §57) and Shooting Star Thanksgiving's (DESIGN §37). */
 const FEST_PATH = '/tournaments/festival/2026';
 const STAR_PATH = '/tournaments/shootingstar/2026';
 /** The team of the festival follow run: the first festival team page in the sitemap (none outside field hockey). */

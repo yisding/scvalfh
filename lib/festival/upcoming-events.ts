@@ -12,7 +12,7 @@
  * its TourneyMachine id, data files, refresh workflow and the five other routes, and this entry goes.
  *
  * Its `base` is its edition's address in lib/tournaments/registry.ts (/tournaments/sunshine-showcase/2027; DESIGN
- * §56); /sunshine redirects there. Pure and import-free apart from that registry, like lib/festival/events.ts.
+ * §57); /sunshine redirects there. Pure and import-free apart from that registry, like lib/festival/events.ts.
  */
 
 import { editionOfUpcoming } from '../tournaments/registry';

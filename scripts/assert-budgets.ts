@@ -30,7 +30,7 @@
  * | `/playoffs` HTML gzip                                          | ≤ 5.1 × baseline `playoffs`        |
  * | each `/teams/<slug>` HTML gzip (Roster + Player stats sections)  | ≤ 6.0 × baseline `teams`           |
  * | `/leaders` HTML gzip                                           | ≤ 2.7 × baseline `standings`       |
- * The tournament pages are at /tournaments/<series>/<edition> since DESIGN §56 (the festival's
+ * The tournament pages are at /tournaments/<series>/<edition> since DESIGN §57 (the festival's
  * /tournaments/festival/2026, Shooting Star's /tournaments/shootingstar/2026, the Winter Escape's
  * /tournaments/winter-escape/2027, the NITQ season hub /tournaments/nitq/2026-27, each NITQ site's
  * /tournaments/nitq-<site>/2027); each row below names an edition's page by what it was before (`/festival` is the
@@ -45,7 +45,7 @@
  * | largest `/nitq/<site>/<division>`, `/nitq/<site>/clubs/<club>`, `/nitq/<site>/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
  * | `/winterescape`, `/winterescape/schedule`, `/winterescape/clubs` HTML gzip (field hockey, DESIGN §54) | ≤ WES_HUB ×, WES_SCHEDULE ×, WES_CLUBS × baseline `schedule` |
  * | largest `/winterescape/<division>`, `/winterescape/clubs/<club>`, `/winterescape/teams/<team>` HTML gzip | ≤ WES_DIVISION ×, WES_CLUB ×, WES_TEAM × baseline `schedule` |
- * | first-load JS of the seven `/tournaments` routes (DESIGN §56) | ≤ baseline `standings` + 24 KB |
+ * | first-load JS of the seven `/tournaments` routes (DESIGN §57) | ≤ baseline `standings` + 24 KB |
  * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
@@ -368,7 +368,7 @@ if (!workerOnly) {
   // most with results (50.8 → 55.8 KB, a score on every row); the hub shrinks (its "Up next" empties).
   if (HAS_FESTIVAL) {
     const sched = baseline.schedule.htmlGzip;
-    // Each edition's pages under /tournaments (DESIGN §56): `fest`, `star` and `wes` are the folders of the festival's,
+    // Each edition's pages under /tournaments (DESIGN §57): `fest`, `star` and `wes` are the folders of the festival's,
     // Shooting Star's and the Winter Escape's, from lib/festival/events.ts' bases.
     const dirOf = (base: string) => base.slice(1);
     const fest = dirOf(FESTIVAL_EVENTS.festival.base);
@@ -563,7 +563,7 @@ if (!workerOnly) {
       ['/standings/[league]', 'standings'],
       ['/leaders', 'standings'],
       // The festival family's follow controls, the "Only my teams" filter and the freshness notice are its only client
-      // modules (DESIGN §35), mounted under app/tournaments alone (DESIGN §56): no data or zod may reach them
+      // modules (DESIGN §35), mounted under app/tournaments alone (DESIGN §57): no data or zod may reach them
       // (tests/ui/client-boundary.test.ts), so these routes sit with the other `standings`-sized pages. One route
       // serves every edition's page of a kind; each line holds the largest.
       ...(HAS_FESTIVAL

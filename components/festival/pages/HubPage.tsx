@@ -22,7 +22,7 @@ import { qualifiedByDivision } from '../qualify-view';
 
 /**
  * Shared by every event (DESIGN §37): app/tournaments/[series]/[edition]/page.tsx renders this for each live-family
- * edition (DESIGN §56); what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
+ * edition (DESIGN §57); what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
  * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
  * /tournaments/festival/2026 — "How are our teams doing at the National Hockey Festival?" (DESIGN §35).
@@ -63,7 +63,7 @@ export function HubPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const m = festivalModel(event);
   const base = m.base;
-  // The archive joins on the series' short address ('/festival'), which next year's edition takes over (DESIGN §56.4).
+  // The archive joins on the series' short address ('/festival'), which next year's edition takes over (DESIGN §57.4).
   const short = editionOfFestivalKey(event).shortPath;
   const lastYear = HAS_CLUB_RESULTS && short ? pastEditionForPage(short) : null;
   const view = buildHubView(m);

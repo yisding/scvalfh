@@ -152,7 +152,7 @@ export function pastEditionForCalendarEvent(calendarId: string): { edition: Past
 
 /**
  * The last archived edition of the event whose short address on this site is `href` ('/sunshine', '/festival':
- * lib/tournaments/registry.ts `shortPath`, DESIGN §56.4).
+ * lib/tournaments/registry.ts `shortPath`, DESIGN §57.4).
  */
 export function pastEditionForPage(href: string): PastEdition | null {
   return (

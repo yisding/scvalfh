@@ -2,7 +2,7 @@ import { EditionLayout } from '../../../../components/festival/pages/EventLayout
 import { builtEdition } from '../../../../lib/tournaments/tournaments';
 
 /**
- * Every page of one tournament edition, /tournaments/<series>/<edition>/… (DESIGN §56.2): what its kind needs
+ * Every page of one tournament edition, /tournaments/<series>/<edition>/… (DESIGN §57.2): what its kind needs
  * (components/festival/pages/EventLayout.tsx EditionLayout: an event's followed-team marks and live clock, the NITQ's
  * chrome rule) and the way up to its series and /tournaments. An edition without pages in this build renders its
  * pages' 404 alone.

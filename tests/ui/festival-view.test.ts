@@ -47,7 +47,7 @@ import {
   type FestivalGame,
 } from '../../lib/festival/festival';
 
-/** The festival's pages live at /tournaments/festival/2026 (DESIGN §56). */
+/** The festival's pages live at /tournaments/festival/2026 (DESIGN §57). */
 const FESTIVAL_BASE = FESTIVAL_EVENTS.festival.base;
 
 const FILE = getFestival();

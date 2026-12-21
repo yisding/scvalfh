@@ -1,5 +1,5 @@
 /**
- * The NITQ pages (app/tournaments/**, DESIGN §49, §49.8, §56), rendered on the committed data: the season hub
+ * The NITQ pages (app/tournaments/**, DESIGN §49, §49.8, §57), rendered on the committed data: the season hub
  * (/tournaments/nitq/2026-27), which tracks the qualifiers weekend by weekend, and each site's pages
  * (/tournaments/nitq-<site>/2027/…), the festival family's
  * (components/festival/pages/*) with the site's own params, metadata, links, follow hooks and copy. Placement games
@@ -371,7 +371,7 @@ describe('the layouts', () => {
     expect(site).not.toMatch(/\[data-(fest|star)-follow/);
     const all = render((await SEASON.Layout({ children: createElement('main') })) as React.ReactElement);
     expect(all).not.toContain('[data-nitq-follow~=');
-    // Both lead up to their series and /tournaments (DESIGN §56).
+    // Both lead up to their series and /tournaments (DESIGN §57).
     for (const html of [site, all]) expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
     expect(site).toContain('href="/tournaments/nitq-brighton"');
     expect(all).toContain('href="/tournaments/nitq"');

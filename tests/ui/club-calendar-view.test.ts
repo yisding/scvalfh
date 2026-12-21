@@ -75,7 +75,7 @@ describe('the calendar view', () => {
     }
   });
 
-  it('links an entry that is a tournament edition with pages here to its page (DESIGN §56), and no other entry', () => {
+  it('links an entry that is a tournament edition with pages here to its page (DESIGN §57), and no other entry', () => {
     const withPage = getClubEvents().filter((e) => eventRow(e).page !== null);
     for (const e of getClubEvents()) {
       const edition = editionOfCalendarId(e.id);

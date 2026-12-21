@@ -1,5 +1,5 @@
 /**
- * The Sunshine Showcase's pre-event page (/tournaments/sunshine-showcase/2027, app/tournaments; DESIGN §38, §56): the
+ * The Sunshine Showcase's pre-event page (/tournaments/sunshine-showcase/2027, app/tournaments; DESIGN §38, §57): the
  * registry's facts hold together and are each quoted from a source, the page says first that the schedule is not
  * posted, renders the organizer's facts, and is surfaced where the other events are (the tournaments index the More
  * sheet's row opens, sitemap, prerender expectations). The NFHCA Winter Escape Showcase

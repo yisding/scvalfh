@@ -1,5 +1,5 @@
 /**
- * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §56), rendered on the
+ * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §57), rendered on the
  * committed data: the same pages as the festival's (components/festival/pages/*), with the event's own params,
  * metadata, links, follow hooks and copy.
  * What the festival has and Shooting Star does not (finals, California teams, a stated game length) is absent, and
@@ -181,7 +181,7 @@ describe('the layout', () => {
     const html = render((await StarLayout({ children: createElement('main') })) as React.ReactElement);
     expect(html).toContain('[data-star-follow~=');
     expect(html).not.toContain('[data-fest-follow');
-    // It leads up to the series and /tournaments (DESIGN §56).
+    // It leads up to the series and /tournaments (DESIGN §57).
     expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
     expect(html).toContain('href="/tournaments/shootingstar"');
   });

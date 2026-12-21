@@ -1,5 +1,5 @@
 /**
- * The tournaments this site has pages for, and their one family of addresses (DESIGN §56): a tournament is a SERIES
+ * The tournaments this site has pages for, and their one family of addresses (DESIGN §57): a tournament is a SERIES
  * (the National Hockey Festival, the Winter Escape Showcase, one NITQ site) held in EDITIONS (2026, 2027), and an
  * edition's pages are at /tournaments/<series>/<edition>. Owner ask, 2026-12-20: "I want all of the tournament pages
  * to be better organized and unified".
@@ -136,7 +136,7 @@ function edition(
 
 /**
  * Every edition with pages of its own, in the order the site lists them: the events in date order, the NITQ season,
- * then its sites in the host table's order. Adding an event is one entry here (DESIGN §56.5).
+ * then its sites in the host table's order. Adding an event is one entry here (DESIGN §57.5).
  */
 export const TOURNAMENT_EDITIONS: readonly TournamentEdition[] = [
   edition('festival', '2026', {

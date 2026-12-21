@@ -1,5 +1,5 @@
 /**
- * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §56) rendered on the committed data: their params and metadata, the
+ * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57) rendered on the committed data: their params and metadata, the
  * hooks the follow script, stylesheet and filter key off, the hub's order, and the copy rules every page keeps
  * (no "eliminat…", no missing score printed as a zero, nothing undefined).
  */
@@ -28,7 +28,7 @@ import { REPO } from '../helpers';
 import { stripTags } from './html-text';
 import { festivalRoutes, params } from './tournament-routes';
 
-// The festival's pages at /tournaments/festival/2026 (DESIGN §56), through the real route files.
+// The festival's pages at /tournaments/festival/2026 (DESIGN §57), through the real route files.
 const R = festivalRoutes('festival');
 const BASE = R.base;
 const {
@@ -333,7 +333,7 @@ describe('the layout', () => {
     const html = render((await FestivalLayout({ children: createElement('p', null, 'child') })) as React.ReactElement);
     expect(html).toContain('@layer base{[data-fest-team]{--sx-fest-pin:none}');
     expect(html).toContain('<p>child</p>');
-    // The way up (DESIGN §56.2): the tournaments index, then the series, before the page.
+    // The way up (DESIGN §57.2): the tournaments index, then the series, before the page.
     expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>[\s\S]*href="\/tournaments"[\s\S]*href="\/tournaments\/festival"[\s\S]*<\/nav>[\s\S]*<p>child<\/p>/);
   });
 

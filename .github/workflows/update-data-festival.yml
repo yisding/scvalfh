@@ -1,5 +1,5 @@
 # The 2026 National Hockey Festival's results (USA Field Hockey, Nov 26-28, Paradise Coast Sports Complex, Naples,
-# Fla.; /tournaments/festival/2026, DESIGN §35, §56): `pnpm fetch-festival` reads TourneyMachine's feed into data/field-hockey/festival.json
+# Fla.; /tournaments/festival/2026, DESIGN §35, §57): `pnpm fetch-festival` reads TourneyMachine's feed into data/field-hockey/festival.json
 # (scripts/fetch-festival.ts, DATA-SOURCES §1.16), the festival data tests run on it, and the file is committed only
 # when its content changed (festivalContentKey: everything but `fetchedAt`). The commit is the deploy: Cloudflare
 # Workers Builds rebuilds the field hockey Worker on a push touching data/field-hockey/ (about 2½ minutes), and the

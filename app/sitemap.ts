@@ -77,7 +77,7 @@ import { ARCHIVE_PATH } from '../lib/season';
  * /commits takes the last day data/commitments.json was checked (`getCommitsLastChecked`: its
  * `capturedAt`, or a later college `checkedOn`) for the same reason (DESIGN §21.4). /recruiting gathers
  * the clubs, the commitments, the roster overlay's recruiting profiles and the JV players' (DESIGN §25),
- * so it takes the latest of the four files' dates. A tournament edition's pages (field hockey only, DESIGN §35, §56)
+ * so it takes the latest of the four files' dates. A tournament edition's pages (field hockey only, DESIGN §35, §57)
  * take its file's `fetchedAt` (data/field-hockey/festival.json for the festival), which the refresh moves only when the results change
  * (festivalContentKey); the club pages and the club index take the later of it and the curated clubs file's
  * `checkedOn`, since they are built from both. The club season's hub (/club-season, volleyball's, DESIGN §40) and
@@ -249,7 +249,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
-  // The tournaments (DESIGN §56): the index, then each series with pages, its page and each of its editions': a
+  // The tournaments (DESIGN §57): the index, then each series with pages, its page and each of its editions': a
   // live-family edition's hub, schedule and club index, then one page per division, club and team (DESIGN §35, §37,
   // §49.8, §54); the NITQ season hub; an announced event's one page (DESIGN §38), stamped with the day its facts were
   // last read. A series page and the index take the latest of their editions' stamps. Every other build has none.

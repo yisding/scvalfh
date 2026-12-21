@@ -24,7 +24,7 @@ import { FIXED_PAGES } from '../../scripts/lib/prerender-expectations';
 import { stripTags } from './html-text';
 import { festivalRoutes, params, upcomingRoutes } from './tournament-routes';
 
-// This year's event pages, at /tournaments/<series>/<edition> (DESIGN §56), through the real route files.
+// This year's event pages, at /tournaments/<series>/<edition> (DESIGN §57), through the real route files.
 const SUNSHINE = upcomingRoutes('sunshine');
 const { Hub: FestivalPage } = festivalRoutes('festival');
 const { Hub: ShootingStarPage } = festivalRoutes('shootingstar');

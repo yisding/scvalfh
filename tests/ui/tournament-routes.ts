@@ -1,5 +1,5 @@
 /**
- * The /tournaments route files (app/tournaments/**, DESIGN §56) for one edition, in the shapes the old per-event route
+ * The /tournaments route files (app/tournaments/**, DESIGN §57) for one edition, in the shapes the old per-event route
  * files had: each page and its `generateMetadata` take `{ params }` with the edition's own params only (the series and
  * edition are filled in), and each `generateStaticParams` returns this edition's params alone, without the two. So a
  * test of one event's pages reads as it did when the event had its own route folder, and still runs the real routes.

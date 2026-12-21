@@ -5,7 +5,7 @@ import { festivalKeyOfParams, liveEditionParams } from '../../../../../../lib/to
 
 /**
  * /tournaments/[series]/[edition]/teams/[team] — one team at a live-family edition: record, games, pool table,
- * placement path, Follow (DESIGN §35, §56.2). The page is components/festival/pages/TeamPage.tsx. Takes the root OG
+ * placement path, Follow (DESIGN §35, §57.2). The page is components/festival/pages/TeamPage.tsx. Takes the root OG
  * card.
  */
 export const dynamicParams = false;

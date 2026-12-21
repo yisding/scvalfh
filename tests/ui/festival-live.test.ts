@@ -256,7 +256,7 @@ describe('the stylesheet and the layout', () => {
       expect(file.games.filter((g) => g.status !== 'final'), event).toEqual([]);
       expect(liveWindowsOf(event), event).toBeNull();
     }
-    // Their editions' layouts (app/tournaments/[series]/[edition]/layout.tsx, DESIGN §56).
+    // Their editions' layouts (app/tournaments/[series]/[edition]/layout.tsx, DESIGN §57).
     for (const { Layout } of [festivalRoutes('festival'), festivalRoutes('shootingstar')]) {
       const html = render((await Layout({ children: createElement('main') })) as React.ReactElement);
       expect(html).not.toContain('data-fest-live');

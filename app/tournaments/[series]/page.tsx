@@ -5,7 +5,7 @@ import { builtSeries } from '../../../lib/tournaments/tournaments';
 
 /**
  * /tournaments/[series] — one tournament's editions, newest first, each with its dates, place and a link (DESIGN
- * §56.2). The page is components/tournaments/TournamentsPages.tsx. Field hockey's alone. Takes the root OG card.
+ * §57.2). The page is components/tournaments/TournamentsPages.tsx. Field hockey's alone. Takes the root OG card.
  */
 export const dynamicParams = false;
 

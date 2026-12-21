@@ -8,7 +8,7 @@ import { festivalModel } from '../festival/festival-model';
 import { eventDates, eventPlace, statusLine } from '../festival/hub-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §56.2: each edition with
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2: each edition with
  * pages, its dates, place and where it stands.
  *
  * Where an edition stands is read from its file's game statuses, as the hub's status line is (components/festival/

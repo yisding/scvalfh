@@ -12,7 +12,7 @@ import TournamentCrumbs from './TournamentCrumbs';
 import { buildSeriesView, buildTournamentsIndex, type EditionSummary } from './tournaments-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §56.2. Plain lists: each
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2. Plain lists: each
  * edition's name, dates, place and where it stands, a link to its pages. Field hockey's alone: another sport's build
  * renders both as 404s. Take the root OG card. No client component.
  *

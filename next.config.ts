@@ -19,7 +19,7 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * `/teams/[slug]`, `/playoffs`, `/playoffs/[league]`, `/leaders`, `/history/2025-26`, `/about`, `/clubs`,
  * `/clubs/[slug]`, `/commits` and `/recruiting` (the last four from data/field-hockey/clubs.json, data/commitments.json,
  * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), the
- * tournaments (field hockey only, DESIGN §56): `/tournaments`, `/tournaments/[series]`,
+ * tournaments (field hockey only, DESIGN §57): `/tournaments`, `/tournaments/[series]`,
  * `/tournaments/[series]/[edition]` and, for an edition with the festival family's pages, its `/schedule`, `/clubs`,
  * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from lib/tournaments/registry.ts and the events' files under
  * data/field-hockey, DESIGN §35, §37, §49.8, §54), plus the OG
@@ -159,7 +159,7 @@ const nextConfig: NextConfig = {
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
    * Stick Together (lib/awards.ts); and the tournament pages' short and old addresses (lib/tournaments/redirects.ts,
-   * DESIGN §56.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
+   * DESIGN §57.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
    * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
    * 308 to the same page under /tournaments, and each renamed club slug in TOURNAMENT_CLUB_RENAMES a 308 to its new
    * club page. tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.

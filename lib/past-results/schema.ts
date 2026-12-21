@@ -187,7 +187,7 @@ export const PastEditionSchema = z
     /**
      * Where the next edition is on this site: the club calendar's entry, or the event's own page by its series' short
      * address ('/festival', lib/tournaments/registry.ts `shortPath`), which always stands for the series' current
-     * edition (DESIGN §56.4).
+     * edition (DESIGN §57.4).
      */
     next: z.object({
       calendarId: slugId.nullable(),

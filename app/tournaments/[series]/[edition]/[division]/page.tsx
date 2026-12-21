@@ -5,7 +5,7 @@ import { festivalKeyOfParams, liveEditionParams } from '../../../../../lib/tourn
 
 /**
  * /tournaments/[series]/[edition]/[division] — one division of a live-family edition: its pools, its placement games
- * (where it has any) and its schedule (DESIGN §35, §56.2). The static segments `schedule`, `clubs` and `teams` outrank
+ * (where it has any) and its schedule (DESIGN §35, §57.2). The static segments `schedule`, `clubs` and `teams` outrank
  * this one, and no division takes their slug (lib/festival/festival-schema.ts FESTIVAL_RESERVED_SLUGS). The page is
  * components/festival/pages/DivisionPage.tsx. Takes the root OG card.
  */

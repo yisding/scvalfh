@@ -21,7 +21,7 @@ import {
 import { FESTIVAL_EVENTS, festivalResultsStamp, getFestival } from '../../lib/festival/festival';
 import { festivalRoutes } from './tournament-routes';
 
-// The festival's hub and club index, at /tournaments/festival/2026 (DESIGN §56), through the real route files.
+// The festival's hub and club index, at /tournaments/festival/2026 (DESIGN §57), through the real route files.
 const { Hub: FestivalPage, Clubs: ClubsPage } = festivalRoutes('festival');
 
 const FILE = getFestival();

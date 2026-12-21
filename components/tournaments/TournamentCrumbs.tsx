@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * The way up from a tournament's pages (DESIGN §56.2): a small breadcrumb above the page's header, "Tournaments ›
+ * The way up from a tournament's pages (DESIGN §57.2): a small breadcrumb above the page's header, "Tournaments ›
  * <series>", each a link. On a phone an event's pages hide the bottom tab bar (components/festival/pages/
  * EventLayout.tsx), so this is the one way to the other tournaments besides the header's wordmark.
  */

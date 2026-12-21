@@ -185,7 +185,7 @@ export interface NextLink {
 
 /**
  * Where the next edition is on this site: its own page, else its club-calendar entry. A file's `next.href` is the
- * series' short address ('/festival'), the join key the files keep (DESIGN §56.4); the link goes to the edition it
+ * series' short address ('/festival'), the join key the files keep (DESIGN §57.4); the link goes to the edition it
  * stands for now (lib/tournaments/registry.ts), not through the redirect.
  */
 export function nextLink(e: Pick<PastEdition, 'next'>): NextLink | null {

@@ -92,7 +92,7 @@ export interface CalendarEventRow {
    */
   results: CalendarLink | null;
   /**
-   * The entry's own pages on this site (DESIGN §56): the tournament edition it is (lib/tournaments/registry.ts
+   * The entry's own pages on this site (DESIGN §57): the tournament edition it is (lib/tournaments/registry.ts
    * `calendarId`), when this build has its pages; null otherwise.
    */
   page: CalendarLink | null;

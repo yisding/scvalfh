@@ -1,5 +1,5 @@
 /**
- * The tournament registry (lib/tournaments/registry.ts, DESIGN §56.1): every event key, announced id, calendar id and
+ * The tournament registry (lib/tournaments/registry.ts, DESIGN §57.1): every event key, announced id, calendar id and
  * archive id names exactly one edition, and back; no two editions share an address; an edition's own static
  * segments, its division slugs and the NITQ sites' slugs never collide; and the event registries' bases are the
  * registry's addresses.
@@ -171,7 +171,7 @@ describe('no route collisions', () => {
   });
 });
 
-describe('the archive’s link to this year’s page (DESIGN §56.4)', () => {
+describe('the archive’s link to this year’s page (DESIGN §57.4)', () => {
   it('every past edition’s next.href is a series’ short address the registry knows, or none', () => {
     for (const p of getPastEditions()) {
       const href = p.next?.href ?? null;

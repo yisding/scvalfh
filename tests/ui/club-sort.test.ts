@@ -10,7 +10,7 @@ import { buildClubIndexView, byTeams, byWinRate, winRateOf, type ClubRowModel } 
 import { festivalModel } from '../../components/festival/festival-model';
 import { festivalRoutes } from './tournament-routes';
 
-// Both events' club indexes, at /tournaments/<series>/<edition>/clubs (DESIGN §56), through the real route files.
+// Both events' club indexes, at /tournaments/<series>/<edition>/clubs (DESIGN §57), through the real route files.
 const FESTIVAL_CLUBS = renderToStaticMarkup(await festivalRoutes('festival').Clubs());
 const STAR_CLUBS = renderToStaticMarkup(await festivalRoutes('shootingstar').Clubs());
 

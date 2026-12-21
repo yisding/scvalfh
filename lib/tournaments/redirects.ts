@@ -1,5 +1,5 @@
 /**
- * The tournament pages' old and short addresses (DESIGN §56.3), as next.config.ts `redirects()` rules, field hockey's
+ * The tournament pages' old and short addresses (DESIGN §57.3), as next.config.ts `redirects()` rules, field hockey's
  * build alone (`enabled`, as the other sport-specific rules are):
  *
  * - a series' short address ('/festival', '/shootingstar', '/winterescape', '/sunshine', '/nitq') is a TEMPORARY
@@ -49,7 +49,7 @@ const NITQ_SINGLE_SITE_DIVISIONS = ['u16', 'u19'] as const;
 const liveEvents = (): TournamentEdition[] => TOURNAMENT_EDITIONS.filter((e) => e.kind === 'event' && e.state === 'live');
 
 /**
- * THE HOOK for renamed club slugs (DESIGN §56.3): each rename's old club page, at the edition's address and at the
+ * THE HOOK for renamed club slugs (DESIGN §57.3): each rename's old club page, at the edition's address and at the
  * address the edition had before /tournaments, is a permanent redirect to the new club page, in one hop. Fill the list
  * next.config.ts passes (TOURNAMENT_CLUB_RENAMES) from the club registry's `aliases`.
  */

@@ -1,4 +1,4 @@
-# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27, DESIGN §49.8, §56): fourteen regional sites, Dec 12
+# USA Field Hockey's 2026-27 National Indoor Tournament Qualifiers (/tournaments/nitq/2026-27, DESIGN §49.8, §57): fourteen regional sites, Dec 12
 # to Jan 18, each its own TourneyMachine tournament. `pnpm fetch-nitq` reads every site in its refresh window (14 days
 # before its first day through the day after its last; lib/festival/nitq-season.ts nitqSiteActive) into
 # data/field-hockey/nitq.json, finding a newly posted site in TourneyMachine's search, and with `--official` reads USA

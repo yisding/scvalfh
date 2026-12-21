@@ -1,6 +1,6 @@
 /**
  * Which tournament editions (lib/tournaments/registry.ts) have pages in this build, and the route params of their
- * pages (DESIGN §56.2). Field hockey's alone (HAS_FESTIVAL): another sport's build has no edition, and every
+ * pages (DESIGN §57.2). Field hockey's alone (HAS_FESTIVAL): another sport's build has no edition, and every
  * /tournaments route is a 404 there.
  *
  * An edition has pages when its build has what they read: a live-family edition its file (an NITQ site has none until

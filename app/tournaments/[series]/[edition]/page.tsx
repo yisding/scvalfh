@@ -8,7 +8,7 @@ import type { FestivalKey } from '../../../../lib/festival/festival';
 import { builtEdition, builtEditions, upcomingIdOf } from '../../../../lib/tournaments/tournaments';
 
 /**
- * /tournaments/[series]/[edition] — one edition of a tournament (DESIGN §56.2), by its kind: a live-family event's hub
+ * /tournaments/[series]/[edition] — one edition of a tournament (DESIGN §57.2), by its kind: a live-family event's hub
  * (components/festival/pages/HubPage.tsx: where it stands, Your teams, California teams, latest results, up next,
  * divisions, clubs; DESIGN §35, §37, §49.8, §54), an announced event's pre-event page (UpcomingEventPage.tsx, DESIGN
  * §38) or the NITQ season hub (NitqSeasonPage.tsx, DESIGN §49.8). Field hockey's alone (another sport's build has no

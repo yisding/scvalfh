@@ -18,7 +18,7 @@
 # the snapshot's count of every generateStaticParams family (game, scores, teams, standings,
 # schedule, playoffs; a game is at its slug, and every alias of it, its old id URL included, is no
 # page but a 308 to that slug, with its OG image, and is kept out of the sitemap), and data/field-hockey/clubs.json's count of /clubs/<slug> (DESIGN §17; no
-# OG card of its own, so none is fetched), and in the field hockey build the tournaments' pages (DESIGN §56: exactly the
+# OG card of its own, so none is fetched), and in the field hockey build the tournaments' pages (DESIGN §57: exactly the
 # count lib/tournaments/registry.ts and the events' files give of /tournaments, its series, editions and each live
 # edition's schedule, clubs, divisions, club and team pages; the root OG card, so none is fetched) and their short and
 # old addresses' redirects (/festival a 307 to its edition, /festival/schedule and Brighton's single-site /nitq/u16 308s), and /club-season in the build that has it (DESIGN §40), and in the
@@ -262,7 +262,7 @@ fi
 for path in $named; do
   grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
 done
-# The tournaments' pages (DESIGN §56), in the build that has them: the index, the first live edition's hub, schedule and
+# The tournaments' pages (DESIGN §57), in the build that has them: the index, the first live edition's hub, schedule and
 # club index, and an NITQ site's hub once one is posted; none in any other build.
 if [ "$n_tournament_pages" != 0 ]; then
   for path in /tournaments "$live_edition" "$live_edition/schedule" "$live_edition/clubs" /tournaments/nitq/2026-27 \
@@ -292,7 +292,7 @@ for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_l
   [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from the snapshot or data/field-hockey/clubs.json)"
   families+=" $n /${family%:*}/"
 done
-# The tournaments' pages (DESIGN §56), all under /tournaments: exactly the registry's and the files' count.
+# The tournaments' pages (DESIGN §57), all under /tournaments: exactly the registry's and the files' count.
 n=$(grep -cE '^/tournaments(/|$)' <<< "$paths" || true)
 [ "$n" = "$n_tournament_pages" ] || fail /sitemap.xml "lists $n /tournaments pages, expected $n_tournament_pages (from lib/tournaments and the events' files)"
 families+=" $n /tournaments/"
@@ -350,7 +350,7 @@ else
   expect /draft/awards 404 '' ''
 fi
 
-# The tournaments' short and old addresses (lib/tournaments/redirects.ts, DESIGN §56.3), in field hockey's build alone:
+# The tournaments' short and old addresses (lib/tournaments/redirects.ts, DESIGN §57.3), in field hockey's build alone:
 # a series' short address is a 307 to its current edition, an old deep link a 308 to the same page under /tournaments,
 # and Brighton's single-site address of Dec 18-20 a 308 straight to Brighton's page now. In the others, the 404 any
 # unknown path is.

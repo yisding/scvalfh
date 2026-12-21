@@ -21,7 +21,7 @@ import type { RegionId } from '../../../lib/types';
 /**
  * The page of a tournament whose schedule is not out yet (DESIGN §38): the Sunshine Showcase's
  * /tournaments/sunshine-showcase/2027 (and the Winter Escape's until its schedule was posted, §38.5), an announced
- * edition's page as app/tournaments/[series]/[edition]/page.tsx renders it (DESIGN §56). One page, not the family of six: there are no teams, pools or games to
+ * edition's page as app/tournaments/[series]/[edition]/page.tsx renders it (DESIGN §57). One page, not the family of six: there are no teams, pools or games to
  * show until TourneyMachine has them. It says so first, then what the organizer has posted (dates, place,
  * divisions, the format, game hours), the site's clubs entered (data/field-hockey/club-events.json's Northern
  * California entrants, and any club the registry names from its own page), where the schedule will appear, and the
@@ -107,7 +107,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
   const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
   // Last year's edition on this site (DESIGN §44), when /club-results has it.
-  // The archive joins on the series' short address ('/sunshine'), not on the edition's (DESIGN §56.4).
+  // The archive joins on the series' short address ('/sunshine'), not on the edition's (DESIGN §57.4).
   const short = editionOfUpcoming(event).shortPath;
   const archived = HAS_CLUB_RESULTS && short ? pastEditionForPage(short) : null;
 

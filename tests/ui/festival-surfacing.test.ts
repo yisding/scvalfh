@@ -2,7 +2,7 @@
  * How the rest of the site leads to the National Hockey Festival's pages (DESIGN §35.8): the home page's notice
  * (components/home/FestivalNotice.tsx: a section head with where and when and one link to the festival's pages at
  * /tournaments/festival/2026, shown only while the build instant is within a week before the first day and three days
- * after the last), the More sheet's Tournaments row (DESIGN §56), and the link from each /clubs/<slug> page whose club
+ * after the last), the More sheet's Tournaments row (DESIGN §57), and the link from each /clubs/<slug> page whose club
  * is at the festival (festival-clubs.json `siteClub`).
  */
 import { createElement } from 'react';
@@ -50,7 +50,7 @@ describe('the festival notice on /', () => {
 });
 
 describe('the More sheet', () => {
-  // One row to every tournament's pages (DESIGN §56), in place of the festival's own row.
+  // One row to every tournament's pages (DESIGN §57), in place of the festival's own row.
   it('lists the tournaments once, after History, as a plain sheet row', () => {
     const rows = MORE_LINKS.map((l) => l.href);
     expect(rows.filter((h) => h === '/tournaments')).toHaveLength(1);

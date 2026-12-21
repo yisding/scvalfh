@@ -70,7 +70,7 @@ beforeAll(async () => {
       }
     }
   }
-  // The tournaments' pages (DESIGN §56), nested under tournaments/<series>/<edition>/: each expected path as is.
+  // The tournaments' pages (DESIGN §57), nested under tournaments/<series>/<edition>/: each expected path as is.
   for (const p of [
     ...expected.tournamentSeries,
     ...expected.tournamentEditions,

@@ -1,5 +1,5 @@
 /**
- * The tournaments the festival family of pages is built for (DESIGN §35, §37, §56): one entry per event, each with its
+ * The tournaments the festival family of pages is built for (DESIGN §35, §37, §57): one entry per event, each with its
  * own URL base, data files, refresh and follow list, and the same pages, views and data contract.
  *
  * - `festival`: USA Field Hockey's 2026 National Hockey Festival (Naples, Fla., Nov 26-28), short address /festival.
@@ -16,7 +16,7 @@
  *   schedule went up on TourneyMachine (found 2026-12-20; owner ask that day: "Create a PR for the Winter Escape
  *   update"; DESIGN §54). Read from the HTML pages, as the NITQ is.
  *
- * Each event's `base`, the address of its pages, is its edition's in lib/tournaments/registry.ts (DESIGN §56):
+ * Each event's `base`, the address of its pages, is its edition's in lib/tournaments/registry.ts (DESIGN §57):
  * /tournaments/festival/2026, /tournaments/shootingstar/2026, /tournaments/winter-escape/2027, the NITQ season hub's
  * /tournaments/nitq/2026-27 and each site's /tournaments/nitq-<site>/2027. The short addresses above (/festival and
  * the rest) redirect there.

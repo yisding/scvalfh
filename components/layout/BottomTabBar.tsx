@@ -79,14 +79,14 @@ export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
 
 /**
  * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The tournaments
- * (field hockey, HAS_FESTIVAL; DESIGN §35, §56) sit after History: one sheet row to /tournaments, not a tab or a
+ * (field hockey, HAS_FESTIVAL; DESIGN §35, §57) sit after History: one sheet row to /tournaments, not a tab or a
  * footer entry, which tests/ui/tab-labels.test.ts and tests/ui/attribution.test.ts pin.
  */
 export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: ARCHIVE_PATH, label: NAV_LABELS.history },
-  // Every tournament this site has pages for (DESIGN §56): one row to the index, in place of a row per event.
+  // Every tournament this site has pages for (DESIGN §57): one row to the index, in place of a row per event.
   ...(HAS_FESTIVAL ? [{ href: '/tournaments', label: 'Tournaments' }] : []),
   // Last season's club results (DESIGN §44).
   ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),

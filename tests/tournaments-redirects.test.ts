@@ -1,5 +1,5 @@
 /**
- * The tournament pages' redirects (lib/tournaments/redirects.ts, DESIGN §56.3), run as Next runs them: next.config.ts'
+ * The tournament pages' redirects (lib/tournaments/redirects.ts, DESIGN §57.3), run as Next runs them: next.config.ts'
  * whole `redirects()` list, each source compiled by Next's own matcher, the first match wins. Each old address reaches
  * the right new one in a single hop, short names are temporary and old deep links permanent, rule order holds, the
  * club-rename hook works in one hop, nothing shadows a page that exists, and the total stays well under the 1,024

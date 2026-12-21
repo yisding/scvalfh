@@ -1,6 +1,6 @@
 /**
  * The pages a build other than field hockey's has and has not (lib/sports/current.ts SPORT_FEATURES; DESIGN §34, §35,
- * §37, §38, §56): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none has a field
+ * §37, §38, §57): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none has a field
  * hockey event's pages. Soccer and basketball have neither the club calendar nor the club season's hub; volleyball has
  * both since 2026-12-06 (the NCVA's girls' events, data/volleyball/club-events.json; /club-season, DESIGN §40). One set of checks for the three, each build loaded with its own
  * SCVAL_SPORT; what the committed files hold is tests/refresh/live-data.test.ts's.
@@ -25,7 +25,7 @@ const CLUB_CALENDAR: Record<string, boolean> = { soccer: false, basketball: fals
 /** Which of the three has the club season's hub, /club-season (SPORT_FEATURES.clubHub): volleyball's since 2026-12-06. */
 const CLUB_HUB: Record<string, boolean> = { soccer: false, basketball: false, volleyball: true };
 
-/** The tournaments' routes (DESIGN §56), field hockey's alone: every one skipped, none expected. */
+/** The tournaments' routes (DESIGN §57), field hockey's alone: every one skipped, none expected. */
 const TOURNAMENT_ROUTES = [
   '/tournaments',
   '/tournaments/:series',
