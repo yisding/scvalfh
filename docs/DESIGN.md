@@ -8309,8 +8309,8 @@ The gates derive from the registry where they can import it (`scripts/lib/preren
 `scripts/assert-budgets.ts`, the smoke script's facts). To add a live event now:
 
 - its edition in `lib/tournaments/registry.ts` (series, edition, `festivalKey`, `calendarId`, short and old addresses);
-- its entry in `lib/festival/events.ts`, its data and clubs files, and its lines in `lib/festival/festival.ts`' file
-  and clubs maps;
+- its entry in `lib/festival/events.ts`, its data file, its `events` block in `data/field-hockey/national-clubs.json`
+  (§56), and its lines in `lib/festival/festival.ts`' file and clubs maps;
 - `EventLayout`'s own-event maps (`OwnEvent`, slugs and stylesheet) and the follow script's config (`FOLLOW_CONFIG`);
 - its refresh workflow (`.github/workflows/update-data-<event>.yml`) and `tests/workflows.test.ts`;
 - its HTML budget lines in `scripts/assert-budgets.ts` (the size multiples are per event);
@@ -8506,6 +8506,9 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
   the archive read from the repository), `scripts/assert-prerender.ts` prints the count, `scripts/smoke-server.sh`
   checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
   `scripts/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
+- **The page cache.** With §58's 253 pages and these 222, `dist/server/prerendered-routes` went from 820,824,780 to
+  979,885,283 bytes (measured 2026-12-21 after `pnpm build:vinext`), so by the rule in `next.config.ts` (at least 2 ×
+  the folder, rounded up to a multiple of 128 MB) `cacheMaxMemorySize` is now **1,920 MB**, from 1,664 MB (1.78 ×).
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
   below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` take them from the
   registry's `archiveAddress`, the same function the archive's pages and redirects use.

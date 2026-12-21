@@ -66,14 +66,18 @@ const nextConfig: NextConfig = {
    * /game page, …) while seeding, and their first request renders on demand instead of serving the
    * build, which scripts/smoke-server.sh catches as `x-nextjs-cache: MISS`.
    *
-   * Measured after `pnpm build:vinext` on 2026-12-20 (the Winter Escape's pages, DESIGN §54.6: 4,474 seeded routes):
-   * dist/server/prerendered-routes holds 820,824,780 bytes — 2,728 .html (467,135,050), 2,727 .rsc (256,155,204) and
-   * 1,746 .route bodies (97,534,526). That is over the 768 MB the setting had (805,306,368 bytes), so the pull
-   * request's vinext smoke answered MISS for 619 pages (/schedule, the JV game pages, the festival's club pages: the
-   * earliest seeded); without the Winter Escape's 466 files (57,204,546 bytes) the folder was 763,620,234 bytes,
-   * 0.95 × of the setting and long under the rule. The rule is at least 2 × the total (1,641,649,560 bytes), rounded UP
-   * to a multiple of 128 MB: 1,664 MB (1,744,830,464 bytes, 2.13 ×). Actual use is bounded by the content size, not by
-   * this ceiling. The next measurement to take is the same `du` when an event or a season adds a page family.
+   * Measured after `pnpm build:vinext` on 2026-12-21 (the archive's editions under /tournaments and the national club
+   * pages, DESIGN §58 and §59: 5,224 seeded routes): dist/server/prerendered-routes holds 979,885,283 bytes — 3,478
+   * .html (569,577,848), 3,477 .rsc (312,618,204) and 1,746 .route bodies (97,689,231). The rule is at least 2 × the
+   * total (1,959,770,566 bytes), rounded UP to a multiple of 128 MB: 1,920 MB (2,013,265,920 bytes, 2.05 ×), from
+   * 1,664 MB, which was 1.78 ×. Actual use is bounded by the content size, not by this ceiling. The next measurement
+   * to take is the same `du` when an event or a season adds a page family.
+   *
+   * Measured the same way on 2026-12-20 (the Winter Escape's pages, DESIGN §54.6: 4,474 seeded routes): 820,824,780
+   * bytes — 2,728 .html (467,135,050), 2,727 .rsc (256,155,204) and 1,746 .route bodies (97,534,526). That was over
+   * the 768 MB the setting had (805,306,368 bytes), so the pull request's vinext smoke answered MISS for 619 pages
+   * (/schedule, the JV game pages, the festival's club pages: the earliest seeded); the setting went to 1,664 MB
+   * (1,744,830,464 bytes, 2.13 ×).
    *
    * Measured the same way on 2026-10-06 (the Southern California amendment, DESIGN §24:
    * 99 teams in nine leagues, 871 games, 64 game days; SPEC §12.3): dist/server/prerendered-routes
@@ -87,7 +91,7 @@ const nextConfig: NextConfig = {
    * bytes on 2026-10-02 (43 teams, 364 games). scripts/smoke-server.sh (`x-nextjs-cache: MISS`) is
    * the check that the setting is enough.
    */
-  cacheMaxMemorySize: 1664 * 1024 * 1024,
+  cacheMaxMemorySize: 1920 * 1024 * 1024,
 
   /**
    * HTML (and every other route below) is `public, max-age=0, must-revalidate`: any cache may store
