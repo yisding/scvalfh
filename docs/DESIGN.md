@@ -8075,14 +8075,14 @@ club's program, which its championship side shares (§53.3). So festivals are a 
 
 | Festival games' weight | 2024-25 championships | 2025-26 championships | 2025-26 showcases | 2026-27 showcases | Every outdoor game |
 |---|---|---|---|---|---|
-| Not rated (before) | 71.4% (2.456) | 74.5% (2.302) | 62.5% (2.734) | 68.7% (2.558) | 68.5% (2.548) |
-| 0 | 71.3% (2.454) | 74.5% (2.301) | 62.5% (2.741) | 68.7% (2.560) | 68.5% (2.551) |
-| **0.25, as built** | **71.5% (2.453)** | **74.3% (2.305)** | **62.6% (2.737)** | **68.7% (2.560)** | **68.5% (2.550)** |
-| 0.5 | 71.1% (2.459) | 73.9% (2.312) | 62.8% (2.738) | 68.7% (2.561) | 68.4% (2.553) |
-| 1 (an indoor game's) | 71.1% (2.463) | 73.4% (2.319) | 62.5% (2.739) | 68.4% (2.563) | 68.2% (2.556) |
+| Not rated (before) | 71.4% (2.456) | 74.5% (2.305) | 62.5% (2.736) | 68.5% (2.555) | 68.5% (2.549) |
+| 0 | 71.3% (2.454) | 74.5% (2.304) | 62.6% (2.743) | 68.5% (2.557) | 68.5% (2.552) |
+| **0.25, as built** | **71.5% (2.453)** | **74.5% (2.307)** | **62.7% (2.740)** | **68.5% (2.557)** | **68.5% (2.551)** |
+| 0.5 | 71.1% (2.459) | 74.0% (2.314) | 62.8% (2.741) | 68.5% (2.558) | 68.4% (2.554) |
+| 1 (an indoor game's) | 71.1% (2.463) | 73.6% (2.321) | 62.5% (2.741) | 68.2% (2.560) | 68.1% (2.556) |
 
-Winners picked (margin error in goals), measured on 2026-12-20 with the first three festivals, before the 2026 NIF OC
-and the SFH split (55.2); with both, 0.25 gives 71.5%, 74.5% and 68.5% on the first three columns. "Not rated" and 0 differ only in which games the check can predict: at 0 a
+Winners picked (margin error in goals), measured on 2026-12-21 with all four festivals and the SFH split (55.2). "Every
+outdoor game" pools the championship and showcase lines of all three seasons. "Not rated" and 0 differ only in which games the check can predict: at 0 a
 club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
 point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-file.test.ts` holds the
 championships within half a point and a hundredth of a goal of leaving them out.

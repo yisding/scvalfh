@@ -5595,6 +5595,12 @@ December 2025, a second time in Ocean City, Md. ("NIF OC"). Listed in `scripts/l
 - **Gotcha: a few games never scored.** Seven of the 2025 NIF's 291 games (two U-12 and one each of U-14 and U-16
   pool games, three U-19 crossovers), three of the 2026 NIF's 297 and one of the 2025 Ocean City festival's 176 have
   no score, months after the event: the rating skips them. The 2026 Ocean City festival's 201 are all scored.
+- **Gotcha: a starred game is a played game.** An asterisk on a name in one game only (the 2026 Ocean City
+  festival's U-19 P29, "High Styx Wolfpack*" 6–2 Hammers U19 Gray) marks a game TourneyMachine leaves out of that
+  team's standings. Pool N has seven teams at five games each, so Wolfpack plays a sixth: P29 counts in Hammers U19
+  Gray's row (0-5, 4 goals for, P29's 2 among them) and not in Wolfpack's (0-5 and 6 goals for, its other five
+  games). The 2025 Ocean City U-12 crossovers carry the same star. Nothing on the page marks P29 an exhibition, and
+  the JSON feed's per-team `Team1Exhibition` flag is gone once an event ends (§1.16d), so the rating keeps it.
 - **The team names** follow the qualifiers' ways (§1.16g): a club's teams by colour or number ("Freedom HKY 8",
   "Philly HC U16-3"), a trailing asterisk on some U-10 and U-12 names. New to these files: Summit Field Hockey's teams
   named for peaks ("Summit Monroe" in 2025, "U16 Monroe" in 2026), "PAAC" for PA Accelerated (USA Field Hockey's
