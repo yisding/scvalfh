@@ -306,7 +306,13 @@ const EVENT_NAMES: string[] = [
 ]
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);
-const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html);
+/**
+ * Next streams a page's RSC payload as one string cut into `self.__next_f.push` chunks wherever its buffer fills, so a
+ * name can straddle two of them ("U19 SOMD Eliminat" | "ors Blue", on the National Indoor Festival's U19 page since
+ * DESIGN §58). The seams are joined before the names are cut; nothing else of the page changes.
+ */
+const NEXT_FLIGHT_SEAM = /"\]\)<\/script><script>self\.__next_f\.push\(\[1,"/g;
+const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html.replace(NEXT_FLIGHT_SEAM, ''));
 
 /** True in a build where Gabilan is a division of the league's own (the winter builds' PCAL). */
 const GABILAN_IS_A_DIVISION = ALL_DIVISIONS.some((d) => d.label === 'Gabilan');
