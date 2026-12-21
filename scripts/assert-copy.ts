@@ -101,6 +101,7 @@ import { getCommitsFile } from '../lib/players/commits';
 import { getSnapshot } from '../lib/data';
 import { festivalClubs, getFestival, nitqSites, type FestivalKey } from '../lib/festival/festival';
 import { readPastEditions } from '../lib/past-results/past-results';
+import { readRankingEditions } from '../lib/past-results/ranking-results';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { gameSentence } from '../components/history/bracket-view';
 import { getHistoryBrackets, getHistoryLeagues, getHistoryTournaments, type HistoryBracketDivision } from '../lib/history/history';
@@ -298,9 +299,13 @@ const EVENT_NAMES: string[] = [
   ]),
   // The NCVA league's team, club and team slug names (DESIGN §41), on the same footing: none holds "eliminat" today.
   ...ncvaEvents().flatMap(({ file }) => file.teams.flatMap((t) => [t.slug, t.name, t.club ?? '', ...t.rows.flatMap((r) => [r.name, r.club ?? ''])])).filter((n) => n !== ''),
-  // Last season's club results (DESIGN §44): the same tournaments' earlier editions print "SOMD Eliminators" and the
-  // NIT's "SoMd Eliminators" teams; each team's name, its source label on a game and its key (an anchor's and a row's).
-  ...(HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
+  // The archive's editions (DESIGN §44, §58): last season's and the ranking-only ones print the same tournaments'
+  // "SOMD Eliminators" and the NIT's "SoMd Eliminators" teams; each team's name, its source label on a game and its key
+  // (an anchor's and a row's).
+  ...(HAS_CLUB_RESULTS
+    ? [...readPastEditions(path.resolve(import.meta.dirname, '..')), ...readRankingEditions(path.resolve(import.meta.dirname, '..'))]
+    : []
+  ).flatMap((e) =>
     e.divisions.flatMap((d) => [...d.teams.flatMap((t) => [t.name, t.key]), ...d.games.flatMap((g) => g.sides.map((x) => x.label))]),
   ),
   // ---- national clubs (DESIGN §59): a club page prints the registry's names, slugs and website hosts, and the

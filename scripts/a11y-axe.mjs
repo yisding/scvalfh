@@ -243,8 +243,13 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/tournaments/winter-escape/2027/schedule',
   '/tournaments/winter-escape/2027/clubs',
   '/tournaments/sunshine-showcase/2027',
-  // Last season's club results (DESIGN §44): the hub; an edition and a division page come from the sitemap.
-  '/club-results',
+  // The archive (DESIGN §44, §58): the index above holds last season's results; a past edition and division, a
+  // ranking-only edition and division and an archive-only series page.
+  '/tournaments/cal-cup',
+  '/tournaments/cal-cup/2026',
+  '/tournaments/cal-cup/2026/u14-girls',
+  '/tournaments/rcc-region-10/2026',
+  '/tournaments/rcc-region-10/2026/u14-girls',
   // ---- national clubs (DESIGN §59): the index, an ordinary club (AGH), a joint squad (RUSH Devils) and a club with a
   // page on /clubs (HTC CA).
   '/national-clubs',
@@ -339,8 +344,6 @@ async function sampleDynamicRoutes() {
       first(`${base}/clubs/`),
       first(`${base}/teams/`),
     ]),
-    locs.find((p) => /^\/club-results\/[^/]+$/.test(p)),
-    locs.find((p) => /^\/club-results\/[^/]+\/[^/]+$/.test(p)),
   ];
   // Another build: its fixed pages as its sitemap lists them, and the first per-league page of each family.
   const fixed = ROUTES ?? OTHER_BUILD_ROUTES.filter((p) => p === '/' || locs.includes(p));

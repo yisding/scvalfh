@@ -174,7 +174,7 @@ export const PastDivisionSchema = z.object({
 
 export const PastEditionSchema = z
   .object({
-    /** The edition: "sunshine-showcase-2026". The URL is /club-results/<id>. */
+    /** The edition: "sunshine-showcase-2026". Its pages are /tournaments/<series>/<id without "<series>-"> (DESIGN §58). */
     id: slugId,
     /** The event across years: "sunshine-showcase". */
     series: slugId,

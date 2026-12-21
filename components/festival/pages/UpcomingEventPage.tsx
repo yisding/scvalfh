@@ -12,10 +12,9 @@ import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '.
 import { getClubEvents } from '../../../lib/players/club-events';
 import { getClub } from '../../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../lib/players/clubs-schema';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
-import { pastEditionForPage } from '../../../lib/past-results/past-results';
+import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { editionOfUpcoming } from '../../../lib/tournaments/registry';
-import { editionHref } from '../../past-results/past-results-view';
+import { lastArchiveEdition } from '../../../lib/tournaments/tournaments';
 import type { RegionId } from '../../../lib/types';
 
 /**
@@ -106,10 +105,8 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   const e = UPCOMING_EVENTS[event];
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
   const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
-  // Last year's edition on this site (DESIGN §44), when /club-results has it.
-  // The archive joins on the series' short address ('/sunshine'), not on the edition's (DESIGN §57.4).
-  const short = editionOfUpcoming(event).shortPath;
-  const archived = HAS_CLUB_RESULTS && short ? pastEditionForPage(short) : null;
+  // Last year's edition on this site (DESIGN §44), found through the series (DESIGN §58.4).
+  const archived = lastArchiveEdition(editionOfUpcoming(event));
 
   return (
     <div className="pb-section-lg">
@@ -139,8 +136,8 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
           {archived ? (
             <p className="m-0">
               Last year’s results, every division’s pool tables and scores:{' '}
-              <Link href={editionHref(archived)} prefetch={false} className="sx-action">
-                {archived.name}
+              <Link href={archived.path} prefetch={false} className="sx-action">
+                {archived.file.name}
               </Link>
               {e.lastEdition ? (
                 <>

@@ -6909,6 +6909,8 @@ owner's word. Those 18s team pages show a school for each of them. With those ti
 
 ## 44. Last season's club results (2026-12-13)
 
+*2026-12-20*: since §58 these pages are under `/tournaments`, and `/club-results` redirects there.
+
 "For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the
 small Northern California events (UC Davis 11v11 and the like), not only the ones with pages of their own. Field
 hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
@@ -7471,6 +7473,7 @@ edition stays in the /club-results archive (§44), where it was.
   set of dates and one place, so Region 3's U-14 is `rcc-region-3-u14-2026`; Regions 7 and 8S played U-14 and U-19
   together (`rcc-region-7-u14-u19-2026`), Regions 9 and 10 all three (`rcc-region-9-2026`). `series` is the region
   (`rcc-region-3`), shared by its tournaments.
+- *2026-12-20*: since §58 the site prints each file as a tournament edition, its teams tied to no club.
 - **Captured by the archive's script**, from its own list: `scripts/lib/ranking-results-editions.ts` (each division's
   USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
   the ranking folder. `scripts/lib/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`,
@@ -8262,7 +8265,7 @@ by kind: the NITQ season to its hub (§49.8), an announced event to its page bef
 to the hub of §35. The static segments `schedule`, `clubs` and `teams` outrank `[division]`, and a test holds every
 division slug clear of them. The index lists the editions under way or just played (latest first), then those coming
 (soonest first), each with a status line from its own data, never the reader's clock, and links to last season's
-results (`/club-results`) and the club calendar. An NITQ site is listed on the season's hub, not the index. The old
+results (`/club-results`, on this index since §58) and the club calendar. An NITQ site is listed on the season's hub, not the index. The old
 route folders and `components/festival/pages/nitq-routes.ts` are gone.
 
 ### 57.3 The redirects
@@ -8292,12 +8295,12 @@ lists' localStorage keys (`scvalfh.festivalTeams` and the rest) did not change, 
 A past edition's `next.href` (`data/field-hockey/past-results/*.json`) keeps the series' short address (`/festival`).
 It is the join key: a hub finds last year's results with `pastEditionForPage(edition.shortPath)`, and the archive's
 "This year's event page" link resolves it through the registry (`editionOfShortPath`) to the edition's address, so
-it never costs a redirect. The data files were not rewritten; `tests/tournaments-registry.test.ts` holds every
+it never costs a redirect. §58.4 changed the hub's direction: it finds last year through its series. The data files were not rewritten; `tests/tournaments-registry.test.ts` holds every
 `next.href` to a short address the registry knows.
 
 ### 57.5 Surfacing, and adding an event
 
-The More sheet has one "Tournaments" row (beside "Club results") for the five. The home page's notices, the club
+The More sheet has one "Tournaments" row (beside "Club results", gone since §58) for the five. The home page's notices, the club
 pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
 `tests/ui/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
 calendar now links an entry that is an edition with pages here to it ("Tournament page on this site").
@@ -8314,6 +8317,95 @@ The gates derive from the registry where they can import it (`scripts/lib/preren
 - its literal addresses in `scripts/a11y-axe.mjs` and `scripts/smoke-server.sh`, which cannot import TypeScript.
 
 An announced event turning live (§38.5) changes its edition's `state` and gains the above; its address stays.
+
+## 58. Every archived edition under /tournaments (2026-12-20)
+
+Owner ask, 2026-12-20, the same as §57's: the tournament pages "better organized and unified", old addresses
+redirected. After §57 the live events lived under `/tournaments` and last season's results under `/club-results`
+(§44), and the 76 editions kept for the club rating (§50) had no page. Every archived edition is now an edition of its
+series under `/tournaments`, with the same header as a live one, and `/club-results` redirects there.
+
+### 58.1 The editions
+
+Each file of `data/field-hockey/past-results/` (16) and `data/field-hockey/ranking-results/` (79) is an edition at
+`/tournaments/<series>/<edition>`: its file's `series`, and its id without the series and a dash
+(`cal-cup-2026` is `/tournaments/cal-cup/2026`; `rcc-region-3-u14-2026` is `/tournaments/rcc-region-3/u14-2026`). The
+archive's series `national-hockey-festival` is the URL series `festival`
+(`lib/tournaments/registry.ts` `archiveAddress`). A live edition wins an address both have: the 2027 qualifiers at
+Brighton, Collegeville and Ithaca are live editions, so their ranking files have no page of their own. That leaves 92
+archived editions (16 past, 76 ranking-only) with 213 division pages.
+
+`lib/tournaments/registry.ts` stays pure. `lib/tournaments/archive.ts`, beside `tournaments.ts`, is the archive's side:
+it reads both folders with node:fs at build time (`getPastEditions`, and `getRankingEditions` in
+`lib/past-results/ranking-results.ts`, moved from `scripts/lib/`), never imports a file, and gives nothing on the Worker
+or outside field hockey (`HAS_CLUB_RESULTS`). An archived edition has state `archive`, kind `event`, its set (`past` or
+`ranking`), a label (`2026`, `2026 (U-14)`) and its file. Two files at one address fail the build.
+
+A series with no live edition takes its name from its newest edition's, less the year and the age groups ("2026
+Regional Club Championship, Region 8S (U-14 and U-19)" is "Regional Club Championship, Region 8S"), and its organizer
+from the same file. A qualifier site is "Indoor Qualifier: <city>", under the NITQ season. Four names are set by hand,
+where the editions' own names differ by age group or say nothing of the place: the NIT's Richmond, U-14 and U-16
+weekends and the Virginia Beach National Indoor Festival. Forty-two series have an archived edition: 17 of the
+registry's and 25 of the archive's alone. `tests/tournaments-archive.test.ts` holds every name.
+
+### 58.2 The pages
+
+`[edition]/page.tsx` and `[division]/page.tsx` dispatch an archived edition to `ArchiveEditionPage` and
+`ArchiveDivisionPage` (`components/past-results/pages/`, the old `/club-results` bodies). The schedule, clubs, club and
+team routes stay live-only, and no archived division is named `schedule`, `clubs` or `teams` (the test reads all 219).
+The header is a live edition's: the breadcrumb, then a tab row of the Overview and each division (`.sx-tabs`). Nothing
+new is computed: no follow cards, no schedule page, no status line. The edition page adds "Other years", the series'
+other editions with dates and place.
+
+A ranking-only edition uses the same pages. Its teams are tied to no club, so it has no local teams' section, and its
+About section says "Its teams are not tied to the clubs on this site." A division with no places says
+"The source names no champion." Rosters follow §45. The ranking files' notes no longer say no page prints them.
+
+A series page lists every edition, live and archived, newest first, each archived one with its dates, place and
+champions.
+
+### 58.3 The index
+
+`/tournaments` keeps its live and coming editions first, then takes over the old hub: "Last season" (`#last-season`,
+each past edition a card by region, `#norcal`, `#socal`, `#national`, each card anchored at its file id), "By club"
+(`#by-club`), "No results found" (`#not-found`) and how the results were gathered (`#how-made`). Then "More results"
+(`#more-results`): the ranking-only editions as a compact list by series, each year a link, with one sentence on what
+they are. An "On this page" row links each section and the club calendar. The More sheet's "Club results" row is gone;
+"Tournaments" covers it. A club page's "Club results" action links `/tournaments#last-season`.
+
+### 58.4 Last year's link
+
+§57.4 is simpler now. A live or announced edition finds last year's results through its own series
+(`lastArchiveEdition` in `lib/tournaments/tournaments.ts`: the newest archived edition of the series), so every NITQ
+site's hub links its 2026 qualifier too. The archive's "This year's event page" link still resolves `next.href`
+through `editionOfShortPath`, as §57.4 says.
+
+### 58.5 The redirects
+
+`lib/tournaments/redirects.ts` `clubResultsRedirects` adds, last, all 308s in field hockey's build alone:
+`/club-results` to `/tournaments`, and for each past edition `/club-results/<id>` and `/club-results/<id>/:division` to
+its edition and division pages here, one hop each. `next.config.ts` reads the past files' ids and series at config time
+(`readPastEditionKeys`). That is 33 rules, 176 in `next.config.ts` in all on 2026-12-20. The ranking-only editions had
+no old address, so they need none. An anchor on an old address (`/club-results#cal-cup-2026`) is kept by the browser
+and lands on the same card of the index.
+
+### 58.6 The gates
+
+- `scripts/lib/prerender-expectations.ts` reads both folders from the repository root (the gate runs from a scratch
+  directory) and counts the archived editions and their divisions among the tournament families; `club-results` is out
+  of the fixed pages.
+- `scripts/smoke-server.sh` counts the archive's divisions among the sitemap's `/tournaments` pages, fetches a past
+  edition and division, the festival's 2025 edition and a ranking-only edition and division, checks three of the 308s,
+  and 404s for an unknown year, an unknown division, an archived edition's `schedule` and `clubs`, and an unknown
+  `/club-results` id.
+- `scripts/a11y-axe.mjs` samples an archive-only series page, a past edition and division and a ranking-only edition
+  and division.
+- `scripts/assert-budgets.ts` moves the three `/club-results` lines to the index and the largest archived edition and
+  past division, and adds a line for the largest ranking-only division (TOURNAMENTS_INDEX, ARCHIVE_* and
+  RANKING_DIVISION there).
+- `scripts/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check.
+- `tests/ranking-results-file.test.ts` now holds that no module imports a ranking file and that only
+  `lib/past-results/ranking-results.ts` reads the folder.
 
 ## 59. Every tournament for a club: /national-clubs (2026-12-20)
 
@@ -8332,7 +8424,7 @@ build has no such route, and `/national-clubs` is its 404.
 
 Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
 `/national-clubs/nope` is the root 404. The code is `lib/national-clubs/directory.ts` (which team is whose, and which
-club has a page), `lib/national-clubs/archive.ts` (the archived editions, read at build time),
+club has a page), `lib/national-clubs/archive.ts` (the archived editions, the tournaments family's),
 `components/national-clubs/national-club-view.ts` (the view models) and `components/national-clubs/NationalClubsPages.tsx`.
 The route files are thin.
 
@@ -8377,9 +8469,10 @@ The rating's list of events and divisions moved from `scripts/` to `lib/club-rat
 `nitq-editions.ts`, `nif-editions.ts`, `history-editions.ts`, with the capture types in `capture-config.ts`), so the
 site and the rating read one list. `isRatedArchiveDivision(id, division)` is the site's question. The old modules under
 `scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/club-rating-file.test.ts`).
-The site still never imports `scripts/`. `lib/national-clubs/archive.ts` is the one site module beside the rating's
-that reads `ranking-results/`, at build time with `node:fs`, and reads nothing on the Worker or in another sport's
-build (`tests/ranking-results-file.test.ts` names both).
+The site still never imports `scripts/`. `lib/national-clubs/archive.ts` reads no file itself: its list is the
+tournaments family's archive (`lib/tournaments/archive.ts`, §58), so it holds nothing on the Worker or in another
+sport's build, and `lib/past-results/ranking-results.ts` stays the one module that reads `ranking-results/`
+(`tests/ranking-results-file.test.ts`).
 
 ### 59.4 Joint squads, and the links with /clubs
 
@@ -8411,5 +8504,5 @@ build (`tests/ranking-results-file.test.ts` names both).
   checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
   `scripts/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
-  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` build them from the
-  registry until the archive's own path helpers can be imported.
+  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` take them from the
+  registry's `archiveAddress`, the same function the archive's pages and redirects use.

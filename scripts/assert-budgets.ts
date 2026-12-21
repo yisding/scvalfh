@@ -46,7 +46,8 @@
  * | `/winterescape`, `/winterescape/schedule`, `/winterescape/clubs` HTML gzip (field hockey, DESIGN §54) | ≤ WES_HUB ×, WES_SCHEDULE ×, WES_CLUBS × baseline `schedule` |
  * | largest `/winterescape/<division>`, `/winterescape/clubs/<club>`, `/winterescape/teams/<team>` HTML gzip | ≤ WES_DIVISION ×, WES_CLUB ×, WES_TEAM × baseline `schedule` |
  * | first-load JS of the seven `/tournaments` routes (DESIGN §57) | ≤ baseline `standings` + 24 KB |
- * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
+ * | `/tournaments` (the index, with last season's results since DESIGN §58) HTML gzip (field hockey) | ≤ TOURNAMENTS_INDEX × baseline `schedule` |
+ * | largest archived `/tournaments/<series>/<edition>`, past `…/<division>`, ranking-only `…/<division>` HTML gzip (DESIGN §44, §58) | ≤ ARCHIVE_EDITION ×, ARCHIVE_DIVISION ×, RANKING_DIVISION × baseline `schedule` |
  * | `/national-clubs`, largest `/national-clubs/<club>` HTML gzip (field hockey, DESIGN §59) | ≤ NATIONAL_INDEX ×, NATIONAL_CLUB × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
@@ -158,6 +159,9 @@ import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
 import { FESTIVAL_EVENTS } from '../lib/festival/events';
+import { readPastEditions } from '../lib/past-results/past-results';
+import { readRankingEditions } from '../lib/past-results/ranking-results';
+import { archiveEditionsOf } from '../lib/tournaments/archive';
 import { TOURNAMENT_EDITIONS } from '../lib/tournaments/registry';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
@@ -208,6 +212,18 @@ const VINEXT_RUNTIME = 33 * KB;
  * 28.8 (0.3), team 18.8 (0.2).
  */
 const NITQ_HUB = 0.4;
+/**
+ * The tournaments index and the archive's pages (DESIGN §44, §58), each a multiple of the baseline `schedule` page's
+ * HTML gzip by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal). The /club-results lines were set
+ * on 2026-12-13: the hub 34,297 B → 0.4 ×; the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the
+ * largest division page (the NIT's U-14 Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×. Since DESIGN §58 the index
+ * holds what the hub did and the ranking-only editions' list, the edition pages carry a tab row and Other years, and
+ * the ranking-only editions have pages of their own; re-measured on 2026-12-21 (MEASURED below).
+ */
+const TOURNAMENTS_INDEX = 0.4;
+const ARCHIVE_EDITION = 0.3;
+const ARCHIVE_DIVISION = 0.7;
+const RANKING_DIVISION = 0.7;
 /**
  * The season hub, /nitq (DESIGN §49.8), which grows with every team qualified. Built 2026-12-20 with 68 of 324 NIT
  * places decided: 25.9 KB. The same page rendered over a full season (Brighton's results copied to all fourteen
@@ -448,26 +464,29 @@ if (!workerOnly) {
     }
   }
 
-  // Last season's club results (DESIGN §44), field hockey's build only. No baseline on `main`, so each line is a multiple
-  // of `schedule`, as the festival's are. The events are over, so the pages do not grow until an edition is added. Set
-  // on 2026-12-13 by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal): the hub 34,297 B → 0.4 ×;
-  // the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the largest division page (the NIT's U-14
-  // Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×.
-  if (HAS_CLUB_RESULTS) {
+  // The archive's pages (DESIGN §44, §58), field hockey's build only, under /tournaments since DESIGN §58. No baseline on
+  // `main`, so each line is a multiple of `schedule`, as the festival's are. The events are over, so the pages do not
+  // grow until an edition is added (ARCHIVE_* and RANKING_DIVISION above: the lines and how they were set).
+  if (HAS_CLUB_RESULTS && HAS_FESTIVAL) {
     const sched = baseline.schedule.htmlGzip;
-    check('/club-results HTML gzip', gz(file('club-results.html')), 0.4 * sched, '0.4 × schedule');
-    const dir = path.join(APP, 'club-results');
-    const all = existsSync(dir) ? (readdirSync(dir, { recursive: true }) as string[]).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html')) : [];
+    check('/tournaments HTML gzip', gz(file('tournaments.html')), TOURNAMENTS_INDEX * sched, `${TOURNAMENTS_INDEX} × schedule`);
+    const root = path.resolve(import.meta.dirname, '..');
+    const archive = archiveEditionsOf(readPastEditions(root), readRankingEditions(root));
+    const at = (p: string) => `${p.slice(1)}.html`;
+    const divisionsOf = (set: 'past' | 'ranking') =>
+      archive.filter((e) => e.set === set).flatMap((e) => e.file.divisions.map((d) => at(`${e.path}/${d.slug}`)));
     for (const [what, pages, times] of [
-      ['edition', all.filter((f) => !f.includes('/')), 0.3],
-      ['edition>/<division', all.filter((f) => f.includes('/')), 0.7],
+      ['archived edition', archive.map((e) => at(e.path)), ARCHIVE_EDITION],
+      ['past-results division', divisionsOf('past'), ARCHIVE_DIVISION],
+      ['ranking-only division', divisionsOf('ranking'), RANKING_DIVISION],
     ] as const) {
-      if (pages.length === 0) {
-        failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
-        continue;
+      const found = pages.filter((f) => existsSync(path.join(APP, f)));
+      if (found.length !== pages.length) {
+        failures.push(`${APP} has ${found.length} of ${pages.length} ${what} pages — run ${BUILD_COMMAND} first`);
+        if (found.length === 0) continue;
       }
-      const largest = pages.map((f) => ({ f, bytes: gz(file(`club-results/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
-      check(`/club-results/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+      const largest = found.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`${what} HTML gzip, largest of ${found.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
   }
 

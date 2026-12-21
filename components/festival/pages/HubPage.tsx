@@ -14,10 +14,9 @@ import TeamTieLinks from '../../past-results/TeamTieLinks';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FESTIVAL_EVENTS, festivalInfo, festivalTeamSlugs, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
-import { pastEditionForPage } from '../../../lib/past-results/past-results';
 import { editionOfFestivalKey } from '../../../lib/tournaments/registry';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
-import { editionHref } from '../../past-results/past-results-view';
+import { lastArchiveEdition } from '../../../lib/tournaments/tournaments';
+import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 import { qualifiedByDivision } from '../qualify-view';
 
@@ -64,9 +63,8 @@ export function HubPage({ event }: { event: FestivalKey }) {
   if (!HAS_FESTIVAL) notFound();
   const m = festivalModel(event);
   const base = m.base;
-  // The archive joins on the series' short address ('/festival'), which next year's edition takes over (DESIGN §57.4).
-  const short = editionOfFestivalKey(event).shortPath;
-  const lastYear = HAS_CLUB_RESULTS && short ? pastEditionForPage(short) : null;
+  // Last year's edition, through the series (DESIGN §58.4): the festival's 2025, an NITQ site's last qualifier there.
+  const lastYear = lastArchiveEdition(editionOfFestivalKey(event));
   const view = buildHubView(m);
   const cardsCss = buildFestivalFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event: m.event.id, emptyBySlug: m.event.site !== undefined });
   const hasFinals = view.divisions.some((d) => d.hasBracket);
@@ -205,8 +203,8 @@ export function HubPage({ event }: { event: FestivalKey }) {
           {lastYear ? (
             <p className="m-0">
               Last year’s results, every division’s pool tables and scores:{' '}
-              <Link href={editionHref(lastYear)} prefetch={false}>
-                {lastYear.name}
+              <Link href={lastYear.path} prefetch={false}>
+                {lastYear.file.name}
               </Link>
               .
             </p>

@@ -2,7 +2,7 @@
  * USA Field Hockey's 2024-25 events on TourneyMachine (DESIGN §53.8, DATA-SOURCES §1.16h): the season before the
  * rating's first published one, captured by `pnpm fetch-past-results --set ranking` into
  * data/field-hockey/ranking-results/<id>.json so that 2025-26 is rated with a prior, as 2026-27 is. Kept as inputs to the
- * national club rating only: no page of the site prints them.
+ * national club rating; since DESIGN §58 the site prints them as tournament editions, with no club ties.
  *
  * Each tournament id is the one USA Field Hockey's event page links: the 2024 National Hockey Festival
  * (…/events/2024/november/29/festival), the 2025 Sunshine Showcase (…/events/2025/january/24/sunshine-showcase), the
@@ -35,7 +35,7 @@ interface HistoryEvent {
   skipDivisions?: readonly string[];
 }
 
-const NOTE = 'Captured as an input to the national club rating only (its 2024-25 season, the prior of 2025-26): no page of the site prints it.';
+const NOTE = 'Captured as an input to the national club rating (its 2024-25 season, the prior of 2025-26).';
 
 function edition(e: HistoryEvent): TmEditionConfig {
   return {

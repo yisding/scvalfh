@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
 import { readRatedGames } from '../scripts/lib/club-rating/games';
 import { NIF_RATED_EVENTS, NIF_TM_EDITIONS } from '../scripts/lib/nif-editions';
-import { readRankingEditions } from '../scripts/lib/ranking-results';
+import { readRankingEditions } from '../lib/past-results/ranking-results';
 import { REPO } from './helpers';
 
 const festivals = readRankingEditions(REPO).filter((e) => e.series === 'nif' || e.series === 'nif-ocean-city');

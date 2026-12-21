@@ -2,14 +2,19 @@ import { nitqSites, type FestivalKey } from '../../lib/festival/festival';
 import { NITQ_SEASON, nitqSeasonSpan } from '../../lib/festival/nitq-season';
 import { UPCOMING_EVENTS, type UpcomingEventId } from '../../lib/festival/upcoming-events';
 import { plural } from '../../lib/format';
-import { TOURNAMENTS_PATH, seriesPath, tournamentSeries, type TournamentEdition, type TournamentSeries } from '../../lib/tournaments/registry';
-import { builtEditions, builtSeries } from '../../lib/tournaments/tournaments';
+import { getPastEditions, getPastMissing } from '../../lib/past-results/past-results';
+import { HAS_CLUB_RESULTS } from '../../lib/sports/current';
+import { archiveEditions, isArchiveEdition, type ArchiveEdition } from '../../lib/tournaments/archive';
+import { TOURNAMENTS_PATH, seriesPath, type TournamentEdition, type TournamentSeries } from '../../lib/tournaments/registry';
+import { builtEditions, builtSeriesOf, registryEditions, seriesName } from '../../lib/tournaments/tournaments';
 import { festivalModel } from '../festival/festival-model';
 import { eventDates, eventPlace, statusLine } from '../festival/hub-view';
+import { buildHubView, editionCard, type HubView } from '../past-results/past-results-view';
 
 /**
- * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2: each edition with
- * pages, its dates, place and where it stands.
+ * The tournaments index (/tournaments) and a series' page (/tournaments/<series>), DESIGN §57.2, §58: each edition with
+ * pages, its dates, place and where it stands; on the index, last season's results (DESIGN §44: what /club-results
+ * showed) and the other archived editions, by series.
  *
  * Where an edition stands is read from its file's game statuses, as the hub's status line is (components/festival/
  * hub-view.ts statusLine), never from a clock: every page is prerendered, and a refresh's commit rebuilds them. An
@@ -24,6 +29,8 @@ export interface EditionSummary {
   path: string;
   series: string;
   edition: string;
+  /** As a series page lists it: '2026', '2026-27', '2026 (U-14)'. */
+  label: string;
   /** 'National Hockey Festival'. */
   name: string;
   /** 'Nov 26–28, 2026'. */
@@ -35,6 +42,16 @@ export interface EditionSummary {
   phase: EditionPhase;
   /** The first day, for ordering. */
   startDate: string;
+  /** An archived edition's champions, one per division whose source names one; [] for any other. */
+  champions: Array<{ division: string; team: string }>;
+}
+
+/** A series of archived editions on the index's compact list: its name, its page and each edition's label. */
+export interface ArchiveSeriesGroup {
+  series: string;
+  name: string;
+  href: string;
+  editions: Array<{ path: string; label: string }>;
 }
 
 export interface TournamentsIndexView {
@@ -42,8 +59,10 @@ export interface TournamentsIndexView {
   current: EditionSummary[];
   /** Coming, the soonest first. */
   coming: EditionSummary[];
-  /** The club calendar and last season's results, where this build has them. */
-  archivePath: string;
+  /** Last season's results (data/field-hockey/past-results, DESIGN §44), when this build has them. */
+  lastSeason: HubView | null;
+  /** The ranking-results editions (DESIGN §50, §58), by series in name order, each series' newest first. */
+  more: ArchiveSeriesGroup[];
   calendarPath: string;
 }
 
@@ -73,12 +92,14 @@ function liveSummary(e: TournamentEdition, key: FestivalKey): EditionSummary {
     path: e.path,
     series: e.series,
     edition: e.edition,
-    name: tournamentSeries(e.series)!.name,
+    label: e.edition,
+    name: seriesName(e.series),
     dates: datesWithYear(tournament.startDate, tournament.endDate),
     place: eventPlace(tournament),
     status: statusLine(m).text,
     phase: phaseOf(games.map((g) => g.status)),
     startDate: tournament.startDate,
+    champions: [],
   };
 }
 
@@ -93,12 +114,14 @@ function seasonSummary(e: TournamentEdition): EditionSummary {
     path: e.path,
     series: e.series,
     edition: e.edition,
+    label: e.edition,
     name: `${NITQ_SEASON.title}, ${NITQ_SEASON.season}`,
     dates: datesWithYear(span.startDate, span.endDate),
     place: plural(NITQ_SEASON.sites.length, 'site'),
     status: `${played} of ${plural(NITQ_SEASON.sites.length, 'site')} played`,
     phase,
     startDate: span.startDate,
+    champions: [],
   };
 }
 
@@ -108,48 +131,82 @@ function announcedSummary(e: TournamentEdition): EditionSummary {
     path: e.path,
     series: e.series,
     edition: e.edition,
-    name: tournamentSeries(e.series)!.name,
+    label: e.edition,
+    name: seriesName(e.series),
     dates: datesWithYear(u.startDate, u.endDate),
     place: u.place,
     status: 'Schedule not posted yet',
     phase: 'coming',
     startDate: u.startDate,
+    champions: [],
+  };
+}
+
+function archiveSummary(e: ArchiveEdition): EditionSummary {
+  const card = editionCard(e.file);
+  return {
+    path: e.path,
+    series: e.series,
+    edition: e.edition,
+    label: e.label,
+    name: e.file.name,
+    dates: datesWithYear(e.file.start, e.file.end ?? e.file.start),
+    place: e.file.place ?? '',
+    status: card.counts,
+    phase: 'played',
+    startDate: e.file.start,
+    champions: card.champions,
   };
 }
 
 /** One edition's summary. */
 export function editionSummary(e: TournamentEdition): EditionSummary {
+  if (isArchiveEdition(e)) return archiveSummary(e);
   if (e.kind === 'season') return seasonSummary(e);
   if (e.state === 'announced') return announcedSummary(e);
   return liveSummary(e, e.festivalKey as FestivalKey);
 }
 
-/** /tournaments: every edition with pages but the NITQ's sites (its season page lists them). */
+/**
+ * /tournaments: every registry edition with pages but the NITQ's sites (its season page lists them), then last
+ * season's results and the other archived editions by series.
+ */
 export function buildTournamentsIndex(): TournamentsIndexView {
-  const all = builtEditions()
+  const all = registryEditions()
     .filter((e) => e.parentPath === null)
     .map(editionSummary);
+  const ranking = archiveEditions().filter((e) => e.set === 'ranking');
+  const groups = new Map<string, ArchiveEdition[]>();
+  for (const e of ranking) groups.set(e.series, [...(groups.get(e.series) ?? []), e]);
   return {
     current: all.filter((s) => s.phase !== 'coming').sort((a, b) => b.startDate.localeCompare(a.startDate)),
     coming: all.filter((s) => s.phase === 'coming').sort((a, b) => a.startDate.localeCompare(b.startDate)),
-    archivePath: '/club-results',
+    lastSeason: HAS_CLUB_RESULTS && getPastEditions().length > 0 ? buildHubView(getPastEditions(), getPastMissing().events) : null,
+    more: [...groups.entries()]
+      .map(([series, list]) => ({
+        series,
+        name: seriesName(series),
+        href: seriesPath(series),
+        editions: [...list].sort((a, b) => b.file.start.localeCompare(a.file.start)).map((e) => ({ path: e.path, label: e.label })),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
     calendarPath: '/club-calendar',
   };
 }
 
-/** /tournaments/<series>, or undefined for a series without pages. */
+/** /tournaments/<series>, or undefined for a series without pages: every edition, the archive's too, newest first. */
 export function buildSeriesView(slug: string): SeriesView | undefined {
-  const series = builtSeries().find((s) => s.slug === slug);
+  const series = builtSeriesOf(slug);
   if (!series) return undefined;
   const editions = builtEditions()
     .filter((e) => e.series === slug)
-    .sort((a, b) => b.edition.localeCompare(a.edition))
-    .map(editionSummary);
-  const parentEdition = series.parent ? builtEditions().find((e) => e.series === series.parent) : undefined;
+    .map(editionSummary)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate) || b.label.localeCompare(a.label));
+  const parentEdition = series.parent ? registryEditions().find((e) => e.series === series.parent) : undefined;
   return {
     series,
     editions,
-    parent: parentEdition ? { name: tournamentSeries(parentEdition.series)!.name, href: parentEdition.path } : null,
+    parent: parentEdition ? { name: seriesName(parentEdition.series), href: parentEdition.path } : null,
   };
 }
 
@@ -157,6 +214,6 @@ export function buildSeriesView(slug: string): SeriesView | undefined {
 export function editionCrumbs(e: Pick<TournamentEdition, 'series'>): Array<{ label: string; href: string }> {
   return [
     { label: 'Tournaments', href: TOURNAMENTS_PATH },
-    { label: tournamentSeries(e.series)!.name, href: seriesPath(e.series) },
+    { label: seriesName(e.series), href: seriesPath(e.series) },
   ];
 }

@@ -53,8 +53,8 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  *
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
  * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
- * programs (when the club lists any) → h2 Recent results (when /club-results has a team of the club or of a joint
- * squad of it, DESIGN §44, §51.3; each team links its row on the division page) → h2 Tournaments and leagues (when
+ * programs (when the club lists any) → h2 Recent results (when the archive has a team of the club or of a joint
+ * squad of it, DESIGN §44, §51.3, §58; each team links its row on the division page) → h2 Tournaments and leagues (when
  * data/field-hockey/club-events.json has an event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
  * root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe to spread here.
@@ -258,7 +258,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
 
       {results.length > 0 ? (
         <section aria-labelledby="last-season" className="sx-section">
-          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/club-results', label: 'Club results' }} />
+          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/tournaments#last-season', label: 'Club results' }} />
           <ul className="m-0 list-none p-0">
             {results.map((r) => (
               <li key={r.key} className="min-w-0 border-b border-hairline py-2">

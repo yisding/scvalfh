@@ -1,17 +1,20 @@
 /**
- * The tournament pages' redirects (lib/tournaments/redirects.ts, DESIGN §57.3), run as Next runs them: next.config.ts'
+ * The tournament pages' redirects (lib/tournaments/redirects.ts, DESIGN §57.3, §58.5), run as Next runs them: next.config.ts'
  * whole `redirects()` list, each source compiled by Next's own matcher, the first match wins. Each old address reaches
  * the right new one in a single hop, short names are temporary and old deep links permanent, rule order holds, the
- * club-rename hook works in one hop, nothing shadows a page that exists, and the total stays well under the 1,024
- * redirects Vercel allows in a config.
+ * club-rename hook works in one hop, the archive's old /club-results addresses reach their editions' pages, nothing
+ * shadows a page that exists, and the total stays well under the 1,024 redirects Vercel allows in a config.
  */
 
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
 import { describe, expect, it } from 'vitest';
 
 import nextConfig from '../next.config';
+import { divisionHref, editionHref } from '../components/past-results/past-results-view';
 import { NITQ_SEASON } from '../lib/festival/nitq-season';
-import { clubRenameRedirects, nitqLegacyRedirects, tournamentRedirects, type TournamentRedirect } from '../lib/tournaments/redirects';
+import { getPastEditions, readPastEditionKeys } from '../lib/past-results/past-results';
+import { CLUB_RESULTS_PATH, clubRenameRedirects, clubResultsRedirects, nitqLegacyRedirects, tournamentRedirects, type TournamentRedirect } from '../lib/tournaments/redirects';
+import { REPO } from './helpers';
 import { tournamentClubRenames } from '../lib/tournaments/tournaments';
 import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS } from '../lib/tournaments/registry';
 
@@ -102,6 +105,38 @@ describe('every old address reaches its new one in one hop', () => {
   });
 });
 
+describe('the archive’s old addresses (DESIGN §58.5): permanent, one hop, field hockey’s build alone', () => {
+  const past = getPastEditions();
+
+  it('/club-results goes to the tournaments index', () => {
+    expectOneHop(CLUB_RESULTS_PATH, TOURNAMENTS_PATH, 308);
+  });
+
+  it('each past edition’s page and each of its divisions go to the same page under /tournaments', () => {
+    expect(past.length).toBeGreaterThan(0);
+    for (const e of past) {
+      expectOneHop(`${CLUB_RESULTS_PATH}/${e.id}`, editionHref(e), 308);
+      for (const d of e.divisions) expectOneHop(`${CLUB_RESULTS_PATH}/${e.id}/${d.slug}`, divisionHref(e, d), 308);
+    }
+    expectOneHop('/club-results/national-hockey-festival-2025', '/tournaments/festival/2025', 308);
+    expectOneHop('/club-results/national-hockey-festival-2025/u19-girls-11v11', '/tournaments/festival/2025/u19-girls-11v11', 308);
+    expectOneHop('/club-results/cal-cup-2026/u14-girls', '/tournaments/cal-cup/2026/u14-girls', 308);
+  });
+
+  it('an address no edition had is left to the 404', () => {
+    expect(hop('/club-results/no-such-edition')).toBeNull();
+    expect(hop('/club-results/cal-cup-2026/u14-girls/more')).toBeNull();
+  });
+
+  it('come from the files’ ids and series, one pair per edition, and none outside field hockey', () => {
+    const keys = readPastEditionKeys(REPO);
+    expect(keys.map((k) => k.id).sort()).toEqual(past.map((e) => e.id).sort());
+    expect(clubResultsRedirects(true, keys)).toHaveLength(1 + 2 * past.length);
+    expect(clubResultsRedirects(false, keys)).toEqual([]);
+    expect(tournamentRedirects(false, [], keys)).toEqual([]);
+  });
+});
+
 describe('rule order', () => {
   const rules = tournamentRedirects(true);
   const at = (pred: (r: TournamentRedirect) => boolean) => rules.findIndex(pred);
@@ -179,17 +214,26 @@ describe('no redirect shadows a page', () => {
     }
   });
 
-  it('every destination is under /tournaments', () => {
-    for (const r of tournamentRedirects(true)) expect(r.destination.startsWith(`${TOURNAMENTS_PATH}/`), r.source).toBe(true);
+  it('every destination is /tournaments or under it', () => {
+    for (const r of tournamentRedirects(true, [], getPastEditions())) {
+      expect(r.destination === TOURNAMENTS_PATH || r.destination.startsWith(`${TOURNAMENTS_PATH}/`), r.source).toBe(true);
+    }
+  });
+
+  it('no archive rule’s source is under /tournaments', () => {
+    for (const r of clubResultsRedirects(true, getPastEditions())) expect(r.source.startsWith(TOURNAMENTS_PATH), r.source).toBe(false);
   });
 });
 
 describe('the count', () => {
   it('stays well under Vercel’s 1,024 redirects a config', () => {
     const tournament = tournamentRedirects(true).length;
-    // 5 short, 3 deep, 6 Brighton single-site, 2 a NITQ site: 42 with 14 sites.
-    expect(tournament).toBe(5 + 3 + 6 + 2 * NITQ_SEASON.sites.length);
-    expect(tournament).toBeLessThan(200);
+    // 5 short, 3 deep, 6 Brighton single-site, 2 a NITQ site, and /club-results: 43 with 14 sites.
+    expect(tournament).toBe(5 + 3 + 6 + 2 * NITQ_SEASON.sites.length + 1);
+    // And a pair per past edition (16 on 2026-12-20: 32 more).
+    const archive = tournamentRedirects(true, [], getPastEditions()).length - tournament;
+    expect(archive).toBe(2 * getPastEditions().length);
+    expect(tournament + archive).toBeLessThan(200);
     expect(ALL.length).toBeLessThan(900);
   });
 

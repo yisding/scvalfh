@@ -11,17 +11,20 @@
  *   '/nitq/schedule', '/nitq/clubs/…', '/nitq/teams/…', '/nitq/u16', '/nitq/u19') are permanent redirects straight to
  *   Brighton's new addresses, in one hop;
  * - a club whose slug was renamed (clubRenameRedirects below) has its old club page, at the old address, a permanent
- *   redirect to its new one, in one hop.
+ *   redirect to its new one, in one hop;
+ * - the archive's old addresses (DESIGN §58.5: '/club-results', each past edition's page and its divisions') are
+ *   permanent redirects to the tournaments index and the edition's pages under /tournaments, in one hop.
  *
  * Rules are tried in order and the first match wins, so the most specific come first: the club renames, then the
- * single-site NITQ addresses, then the short addresses (exact), then the deep links. No moved route has an OG image of
+ * single-site NITQ addresses, then the short addresses (exact), then the deep links, then the archive's (no source
+ * of theirs is another rule's). No moved route has an OG image of
  * its own (each takes the root card), so there is no image to redirect.
  *
- * Pure: it reads lib/tournaments/registry.ts alone. Vercel allows 1,024 redirects in a config;
+ * Pure: it reads lib/tournaments/registry.ts alone (the archive's editions are passed in). Vercel allows 1,024 redirects in a config;
  * tests/tournaments-redirects.test.ts counts next.config.ts' total and fails well before that.
  */
 
-import { TOURNAMENT_EDITIONS, editionOfFestivalKey, type TournamentEdition } from './registry';
+import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS, archiveAddress, editionOfFestivalKey, type TournamentEdition } from './registry';
 
 export interface TournamentRedirect {
   source: string;
@@ -83,8 +86,37 @@ export function nitqLegacyRedirects(enabled: boolean): TournamentRedirect[] {
 /** The segments under /nitq the single-site rules take, which no NITQ site slug may be (tests check). */
 export const NITQ_SINGLE_SITE_SEGMENTS: readonly string[] = ['schedule', 'clubs', 'teams', ...NITQ_SINGLE_SITE_DIVISIONS];
 
+/** The archive's old hub (DESIGN §44), which the tournaments index took over (DESIGN §58.3). */
+export const CLUB_RESULTS_PATH = '/club-results';
+
+/**
+ * The archive's old addresses (DESIGN §58.5), permanent, in one hop: '/club-results' to the tournaments index, and for
+ * each past-results edition its old page and its divisions' ('/club-results/cal-cup-2026', '/club-results/cal-cup-2026/
+ * u14-girls') to the edition's address under /tournaments. One pair per edition: an edition's series is not its id's
+ * text ('national-hockey-festival-2025' is /tournaments/festival/2025), so no one pattern serves them all.
+ * next.config.ts passes the files' ids and series, read in Node at config time
+ * (lib/past-results/past-results.ts readPastEditionKeys).
+ */
+export function clubResultsRedirects(enabled: boolean, editions: ReadonlyArray<{ id: string; series: string }>): TournamentRedirect[] {
+  if (!enabled) return [];
+  return [
+    { source: CLUB_RESULTS_PATH, destination: TOURNAMENTS_PATH, permanent: true },
+    ...editions.flatMap((e) => {
+      const to = archiveAddress(e).path;
+      return [
+        { source: `${CLUB_RESULTS_PATH}/${e.id}`, destination: to, permanent: true },
+        { source: `${CLUB_RESULTS_PATH}/${e.id}/:division`, destination: `${to}/:division`, permanent: true },
+      ];
+    }),
+  ];
+}
+
 /** Every tournament redirect, in the order next.config.ts must list them. */
-export function tournamentRedirects(enabled: boolean, clubRenames: readonly ClubSlugRename[] = []): TournamentRedirect[] {
+export function tournamentRedirects(
+  enabled: boolean,
+  clubRenames: readonly ClubSlugRename[] = [],
+  pastEditions: ReadonlyArray<{ id: string; series: string }> = [],
+): TournamentRedirect[] {
   if (!enabled) return [];
   const short = TOURNAMENT_EDITIONS.filter((e) => e.shortPath !== null).map((e) => ({
     source: e.shortPath!,
@@ -98,5 +130,5 @@ export function tournamentRedirects(enabled: boolean, clubRenames: readonly Club
       ...(e.legacyPath !== e.shortPath ? [{ source: e.legacyPath!, destination: e.path, permanent: true }] : []),
       { source: `${e.legacyPath}/:path+`, destination: `${e.path}/:path+`, permanent: true },
     ]);
-  return [...clubRenameRedirects(clubRenames), ...nitqLegacyRedirects(true), ...short, ...deep];
+  return [...clubRenameRedirects(clubRenames), ...nitqLegacyRedirects(true), ...short, ...deep, ...clubResultsRedirects(true, pastEditions)];
 }
