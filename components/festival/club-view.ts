@@ -46,16 +46,16 @@ export interface ClubViewModel {
   name: string;
   /** Its hometown ('Fremont, Calif.'), else this site's region for it ('San Francisco'). */
   region: string | null;
-  /** One sentence on the club: festival-clubs.json's, else its page's on this site. */
+  /** One sentence on the club: the event's (national-clubs.json), else its page's on this site. */
   description: string | null;
-  /** Its own website: festival-clubs.json's, else its page's on this site. */
+  /** Its own website: the event's (national-clubs.json), else its page's on this site. */
   website: string | null;
   california: boolean;
   curated: boolean;
   site: { name: string; href: string } | null;
   /**
    * The other festival clubs that are the same club on this site (spec §3: USA Field Hockey lists HTC's East Coast
-   * U16 team and its California U19 team as two clubs, "HTC" and "HTC CA", and so does festival-clubs.json). Each
+   * U16 team and its California U19 team as two clubs, "HTC" and "HTC CA", and so does national-clubs.json). Each
    * page links the other, California first, with the divisions so a reader can tell them apart.
    */
   siblings: ClubSiblingModel[];
@@ -80,7 +80,7 @@ export interface ClubProfileModel {
 
 /**
  * A club's profile, shared by its club page and each of its team pages (owner ask, 2026-11-26): the curated
- * festival entry's own fields first (festival-clubs.json, each with evidence), then the club's page on this site
+ * festival entry's own fields first (national-clubs.json, each with evidence), then the club's page on this site
  * (data/field-hockey/clubs.json) for a site club.
  */
 export function clubProfile(club: FestivalClub, info: SiteClubInfo | null): ClubProfileModel {

@@ -12,7 +12,8 @@ import SectionHeader from '../../components/ui/SectionHeader';
 import { getRosters } from '../../lib/players/rosters';
 import { notFound } from 'next/navigation';
 import { CLUB_FIND_TEAM_PATH as FIND_TEAM_PATH } from '../../components/club-season/follow/follow-script';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_RECRUITING, SPORT } from '../../lib/sports/current';
+import { NATIONAL_CLUBS_PATH } from '../../lib/national-clubs/directory';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_LEAGUE, HAS_NATIONAL_CLUBS, HAS_RECRUITING, SPORT } from '../../lib/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club teams';
@@ -113,13 +114,23 @@ export default function ClubsPage() {
             </ul>
           </nav>
         </>
-      ) : HAS_CLUB_CALENDAR ? (
+      ) : HAS_CLUB_CALENDAR || HAS_NATIONAL_CLUBS ? (
         <ul className="sx-linkrow">
-          <li>
-            <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
-              Club calendar: when and where NorCal club teams play
-            </Link>
-          </li>
+          {HAS_CLUB_CALENDAR ? (
+            <li>
+              <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
+                Club calendar: when and where NorCal club teams play
+              </Link>
+            </li>
+          ) : null}
+          {/* Field hockey's (DESIGN §59): every club at the national tournaments, from any state. */}
+          {HAS_NATIONAL_CLUBS ? (
+            <li>
+              <Link href={NATIONAL_CLUBS_PATH} prefetch={false} className="sx-action whitespace-normal">
+                National clubs: every club at the tournaments
+              </Link>
+            </li>
+          ) : null}
         </ul>
       ) : null}
 

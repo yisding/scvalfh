@@ -6,10 +6,12 @@ import FestivalChrome from '../FestivalChrome';
 import ClubSort from '../ClubSort';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import TeamTieLinks from '../../past-results/TeamTieLinks';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { festivalInfo, getFestival, type FestivalKey } from '../../../lib/festival/festival';
-import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { NATIONAL_CLUBS_PATH } from '../../../lib/national-clubs/directory';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
 
 /**
@@ -22,7 +24,7 @@ import { festivalModel } from '../festival-model';
  * festival page), its region where known, its teams by division, their pool records added up, and the other
  * festival clubs that are the same club on this site (HTC's East Coast team and HTC CA link each other). A club is
  * USA Field Hockey's participating-clubs name, matched to TourneyMachine's team names by hand
- * (data/field-hockey/festival-clubs.json); a team no curated club matches gets a club named from the team.
+ * (the festival's clubs in data/field-hockey/national-clubs.json); a team no curated club matches gets a club named from the team.
  *
  * Heading outline: h1 → h2 per group. Field hockey's alone; takes the root OG card.
  */
@@ -58,6 +60,15 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
         }
       />
       <ClubSort />
+      {HAS_NATIONAL_CLUBS ? (
+        <p className="sx-note">
+          Each club’s tournaments across this site are on{' '}
+          <Link href={NATIONAL_CLUBS_PATH} prefetch={false} className="sx-link">
+            National clubs
+          </Link>
+          .
+        </p>
+      ) : null}
       {view.groups.map((group) => (
         <section key={group.id} aria-labelledby={`clubs-${group.id}`} className="sx-section">
           <SectionHeader id={`clubs-${group.id}`} kicker={group.heading} meta={plural(group.clubs.length, 'club')} />
@@ -96,6 +107,11 @@ export function ClubsPage({ event }: { event: FestivalKey }) {
                     </li>
                   ))}
                 </ul>
+                {club.squad ? (
+                  <p className="m-0 text-cell text-ink-2">
+                    <TeamTieLinks tie={club.squad} className="sx-action text-cell" />
+                  </p>
+                ) : null}
                 {club.site && club.siblings.length > 0 ? (
                   <p className="m-0 text-cell text-ink-2">
                     Also from {club.site.name}:{' '}

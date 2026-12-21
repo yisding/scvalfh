@@ -17,7 +17,8 @@ import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../../components/ui/SectionHeader';
 import { FESTIVAL_EVENTS, festivalClubs, festivalInfo, nitqSites } from '../../../lib/festival/festival';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../lib/sports/current';
+import { nationalClubPath, nationalPagesOfSiteClub, nationalSquadsOfSiteClub, siteClubsOfSquad } from '../../../lib/national-clubs/directory';
 import { buildClubResults } from '../../../components/past-results/past-results-view';
 import TeamTieLinks from '../../../components/past-results/TeamTieLinks';
 import { pastTeamsForClub } from '../../../lib/past-results/past-results';
@@ -33,7 +34,7 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  * Source order is reading order: identity (the display name as the h1; the full name, the city and
  * the founding year in the one line under it), the recruiting family's tab row with "Clubs" lit
  * (the way back to /clubs: the page is not in the nav), what the club is and its website (and, for a club at the
- * National Hockey Festival, a link to its festival page, DESIGN §35.8), then the
+ * National Hockey Festival, a link to its festival page, DESIGN §35.8, and to its national club pages, §59), then the
  * players from the tracked rosters, then the club's teams and programs, then where all of it comes
  * from.
  *
@@ -52,8 +53,8 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  *
  * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
  * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
- * programs (when the club lists any) → h2 Recent results (when /club-results has a team of the club or of a joint
- * squad of it, DESIGN §44, §51.3; each team links its row on the division page) → h2 Tournaments and leagues (when
+ * programs (when the club lists any) → h2 Recent results (when the archive has a team of the club or of a joint
+ * squad of it, DESIGN §44, §51.3, §58; each team links its row on the division page) → h2 Tournaments and leagues (when
  * data/field-hockey/club-events.json has an event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
  * root OG card: there is no per-club card (DESIGN §17.6), so ROOT_OG_IMAGE is safe to spread here.
@@ -116,7 +117,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
   );
   const events = clubEventLines(slug);
   const instagram = getClubInstagram(slug);
-  // The festival clubs this club is (data/field-hockey/festival-clubs.json `siteClub`, field hockey only): one, or
+  // The festival clubs this club is (data/field-hockey/national-clubs.json `siteClub`, field hockey only): one, or
   // two for HTC, whose East Coast team and California team are listed as separate clubs there. Each names itself
   // when there are two, so the links say which is which, and the California one comes first (spec §3 (b), as the
   // festival club pages order their siblings): a San Diego parent's first tap is HTC CA, not the East Coast U16 team.
@@ -126,13 +127,13 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
         .filter((c) => c.siteClub === slug)
         .sort((a, b) => Number(b.california) - Number(a.california))
     : [];
-  // The same for Shooting Star Thanksgiving (data/field-hockey/shootingstar-clubs.json, DESIGN §37), after them.
+  // The same for Shooting Star Thanksgiving (DESIGN §37), after them.
   const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
-  // And every National Indoor Tournament Qualifier site it played (data/field-hockey/nitq-clubs.json, DESIGN §49.8).
+  // And every National Indoor Tournament Qualifier site it played (DESIGN §49.8).
   const nitq = HAS_FESTIVAL
     ? nitqSites().flatMap((s) => festivalClubs(s.key).filter((c) => c.siteClub === slug).map((club) => ({ club, site: s.site, base: festivalInfo(s.key).base })))
     : [];
-  // And the NFHCA Winter Escape Showcase (data/field-hockey/winterescape-clubs.json, DESIGN §54), California first as
+  // And the NFHCA Winter Escape Showcase (DESIGN §54), California first as
   // the festival's are: HTC enters West Coast and East Coast teams.
   const winterEscape = HAS_FESTIVAL
     ? festivalClubs('winterescape')
@@ -162,6 +163,27 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     })),
   ];
 
+  // The club's national pages (DESIGN §59): each registry club that is this club (`siteClub`; HTC is two, California
+  // first), then each joint squad it is in, named with its other clubs ("RUSH Devils, joint squad with VCRD").
+  const nationalLinks = HAS_NATIONAL_CLUBS
+    ? [
+        ...nationalPagesOfSiteClub(slug).map((c, _i, all) => ({
+          key: `national-${c.slug}`,
+          href: nationalClubPath(c.slug),
+          label: `Every tournament for ${all.length > 1 ? c.name : view.name}`,
+        })),
+        ...nationalSquadsOfSiteClub(slug).map((c) => {
+          const others = siteClubsOfSquad(c.slug)
+            .filter((s) => s !== slug)
+            .map((s) => {
+              const club = getClub(s);
+              return club ? clubDisplayName(club) : s;
+            });
+          return { key: `national-${c.slug}`, href: nationalClubPath(c.slug), label: `${c.name}, joint squad with ${others.join(' and ')}` };
+        }),
+      ]
+    : [];
+
   // Last season's results (DESIGN §44): the club's teams at the archived editions, newest first, its joint squads'
   // (§51.3) among them, each labelled with the other club.
   const results = HAS_CLUB_RESULTS ? buildClubResults(pastTeamsForClub(slug), slug) : [];
@@ -186,7 +208,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{view.description}</p>
-      {view.website || instagram || eventLinks.length > 0 ? (
+      {view.website || instagram || eventLinks.length > 0 || nationalLinks.length > 0 ? (
         <ul className="sx-linkrow">
           {view.website ? (
             <li>
@@ -203,7 +225,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
               </ExternalLink>
             </li>
           ) : null}
-          {eventLinks.map((link) => (
+          {[...eventLinks, ...nationalLinks].map((link) => (
             <li key={link.key}>
               <Link href={link.href} prefetch={false} className="sx-action whitespace-normal">
                 {link.label}
@@ -236,7 +258,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
 
       {results.length > 0 ? (
         <section aria-labelledby="last-season" className="sx-section">
-          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/club-results', label: 'Club results' }} />
+          <SectionHeader id="last-season" kicker="Recent results" action={{ href: '/tournaments#last-season', label: 'Club results' }} />
           <ul className="m-0 list-none p-0">
             {results.map((r) => (
               <li key={r.key} className="min-w-0 border-b border-hairline py-2">

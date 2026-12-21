@@ -1,6 +1,7 @@
 /**
- * The /shootingstar pages (app/shootingstar/**, DESIGN §37), rendered on the committed data: the same pages as
- * /festival's (components/festival/pages/*), with the event's own params, metadata, links, follow hooks and copy.
+ * The Shooting Star pages (/tournaments/shootingstar/2026, app/tournaments/**, DESIGN §37, §57), rendered on the
+ * committed data: the same pages as the festival's (components/festival/pages/*), with the event's own params,
+ * metadata, links, follow hooks and copy.
  * What the festival has and Shooting Star does not (finals, California teams, a stated game length) is absent, and
  * what it has and the festival does not (two sites, crossover games) is said.
  */
@@ -10,13 +11,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import StarLayout from '../../app/shootingstar/layout';
-import HubPage, { generateMetadata as hubMetadata } from '../../app/shootingstar/page';
-import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/shootingstar/[division]/page';
-import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/shootingstar/clubs/page';
-import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/shootingstar/clubs/[club]/page';
-import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/shootingstar/schedule/page';
-import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/shootingstar/teams/[team]/page';
 import { buildFestivalModel, festivalModel, poolTable } from '../../components/festival/festival-model';
 import {
   FESTIVAL_EVENTS,
@@ -28,21 +22,36 @@ import {
   getFestival,
 } from '../../lib/festival/festival';
 import { stripTags } from './html-text';
+import { festivalRoutes, params } from './tournament-routes';
 
 const FILE = getFestival('shootingstar');
-const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
+const R = festivalRoutes('shootingstar');
+const BASE = R.base;
+const FEST_BASE = FESTIVAL_EVENTS.festival.base;
+const {
+  Layout: StarLayout,
+  hubMetadata,
+  scheduleMetadata,
+  clubsMetadata,
+  divisionMetadata,
+  divisionParams,
+  clubMetadata,
+  clubParams,
+  teamMetadata,
+  teamParams,
+} = R;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
 const crossover = FILE.games.find((g) => g.kind === 'crossover')!;
 const crossTeam = FILE.teams.find((t) => t.id === crossover.sides[0].teamId)!;
 const crossDivision = FILE.divisions.find((d) => d.key === crossover.divisionKey)!;
 
-const hub = render(createElement(HubPage));
-const schedule = render(createElement(SchedulePage));
-const clubs = render(createElement(ClubsPage));
-const division = render(await DivisionPage(params({ division: crossDivision.slug })));
-const club = render(await ClubPage(params({ club: 'relentless' })));
-const team = render(await TeamPage(params({ team: crossTeam.slug })));
+const hub = render(await R.Hub());
+const schedule = render(await R.Schedule());
+const clubs = render(await R.Clubs());
+const division = render(await R.Division(params({ division: crossDivision.slug })));
+const club = render(await R.Club(params({ club: 'relentless' })));
+const team = render(await R.Team(params({ team: crossTeam.slug })));
 const PAGES = { hub, schedule, clubs, division, club, team };
 
 describe('params', () => {
@@ -57,12 +66,12 @@ describe('params', () => {
 
 describe('metadata', () => {
   const all: Array<[string, Promise<Metadata> | Metadata]> = [
-    ['/shootingstar', hubMetadata()],
-    ['/shootingstar/schedule', scheduleMetadata()],
-    ['/shootingstar/clubs', clubsMetadata()],
-    [`/shootingstar/${crossDivision.slug}`, divisionMetadata(params({ division: crossDivision.slug }))],
-    ['/shootingstar/clubs/relentless', clubMetadata(params({ club: 'relentless' }))],
-    [`/shootingstar/teams/${crossTeam.slug}`, teamMetadata(params({ team: crossTeam.slug }))],
+    [BASE, hubMetadata()],
+    [`${BASE}/schedule`, scheduleMetadata()],
+    [`${BASE}/clubs`, clubsMetadata()],
+    [`${BASE}/${crossDivision.slug}`, divisionMetadata(params({ division: crossDivision.slug }))],
+    [`${BASE}/clubs/relentless`, clubMetadata(params({ club: 'relentless' }))],
+    [`${BASE}/teams/${crossTeam.slug}`, teamMetadata(params({ team: crossTeam.slug }))],
   ];
 
   it('every page: its title, an "Unofficial." description, its own canonical, and the root OG card', async () => {
@@ -87,10 +96,12 @@ describe('metadata', () => {
 });
 
 describe('every page', () => {
-  it('links only within /shootingstar among the event pages, never to /festival', () => {
+  it('links only within /tournaments/shootingstar/2026 among the event pages, never to the festival', () => {
+    expect(BASE).toBe('/tournaments/shootingstar/2026');
     for (const [name, html] of Object.entries(PAGES)) {
+      expect(html, name).not.toContain(`href="${FEST_BASE}`);
       expect(html, name).not.toMatch(/href="\/festival/);
-      expect(html, name).toMatch(/href="\/shootingstar\/schedule"/);
+      expect(html, name).toContain(`href="${BASE}/schedule"`);
     }
   });
 
@@ -166,10 +177,13 @@ describe('crossover games', () => {
 });
 
 describe('the layout', () => {
-  it('ships the follow stylesheet keyed off data-star-follow', () => {
-    const html = render(createElement(StarLayout, { children: createElement('main') } as never));
+  it('ships the follow stylesheet keyed off data-star-follow', async () => {
+    const html = render((await StarLayout({ children: createElement('main') })) as React.ReactElement);
     expect(html).toContain('[data-star-follow~=');
     expect(html).not.toContain('[data-fest-follow');
+    // It leads up to the series and /tournaments (DESIGN §57).
+    expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
+    expect(html).toContain('href="/tournaments/shootingstar"');
   });
 });
 

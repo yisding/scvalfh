@@ -1,5 +1,5 @@
 /**
- * A season's national club rating, from its games and the club identity file (DESIGN §52): the published top of each
+ * A season's national club rating, from its games and the national club registry (DESIGN §52, §56): the published top of each
  * age group with rank ranges, the clubs whose range reaches into it, and the checks a rating must pass before anyone
  * reads it (§51.7, the forward-chain test of §53.1). Pure apart from what it is given.
  */

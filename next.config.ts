@@ -8,9 +8,11 @@ import { getJvGameBySlug } from './lib/jv/jv';
 import { renamedTeamRedirects } from './lib/team-aliases';
 import { formerSlugRedirects } from './lib/ncva/club-season';
 import { ncvaEvents } from './lib/ncva/ncva';
+import { readPastEditionKeys } from './lib/past-results/past-results';
 import { getClub } from './lib/players/clubs';
 import { getTeamBySlug } from './lib/teams';
-import { nitqLegacyRedirects } from './lib/festival/nitq-season';
+import { tournamentRedirects } from './lib/tournaments/redirects';
+import { tournamentClubRenames } from './lib/tournaments/tournaments';
 import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
 
 /**
@@ -18,9 +20,12 @@ import { IS_FIELD_HOCKEY, SPORT_HOME } from './lib/sports/current';
  * `/standings/[league]`, `/schedule`, `/schedule/[league]`, `/scores/[date]`, `/game/[id]`, `/teams`,
  * `/teams/[slug]`, `/playoffs`, `/playoffs/[league]`, `/leaders`, `/history/2025-26`, `/about`, `/clubs`,
  * `/clubs/[slug]`, `/commits` and `/recruiting` (the last four from data/field-hockey/clubs.json, data/commitments.json,
- * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), `/festival`, `/festival/schedule`, `/festival/clubs`,
- * `/festival/clubs/[club]`, `/festival/teams/[team]` and `/festival/[division]` (field hockey only, from
- * data/field-hockey/festival.json and festival-clubs.json, DESIGN §35), plus the OG
+ * data/player-accounts.json through data/field-hockey/player-index.json, and the roster files, not the snapshot), the
+ * tournaments (field hockey only, DESIGN §57, §58): `/tournaments`, `/tournaments/[series]`,
+ * `/tournaments/[series]/[edition]` and, for an edition with the festival family's pages, its `/schedule`, `/clubs`,
+ * `/clubs/[club]`, `/teams/[team]` and `/[division]` (from lib/tournaments/registry.ts and the events' files and national-clubs.json under
+ * data/field-hockey, DESIGN §35, §37, §49.8, §54, §56), and for an archived edition its `/[division]` (the files of
+ * data/field-hockey/past-results and ranking-results, read at build time, DESIGN §44, §58), plus the OG
  * images beside them and the metadata routes (icons, manifest, sitemap, robots) — every one
  * prerendered (`dynamicParams = false` on each dynamic segment, SPEC §8.1), so there is nothing to
  * configure for data. Notably absent, on purpose:
@@ -61,14 +66,18 @@ const nextConfig: NextConfig = {
    * /game page, …) while seeding, and their first request renders on demand instead of serving the
    * build, which scripts/smoke-server.sh catches as `x-nextjs-cache: MISS`.
    *
-   * Measured after `pnpm build:vinext` on 2026-12-20 (the Winter Escape's pages, DESIGN §54.6: 4,474 seeded routes):
-   * dist/server/prerendered-routes holds 820,824,780 bytes — 2,728 .html (467,135,050), 2,727 .rsc (256,155,204) and
-   * 1,746 .route bodies (97,534,526). That is over the 768 MB the setting had (805,306,368 bytes), so the pull
-   * request's vinext smoke answered MISS for 619 pages (/schedule, the JV game pages, the festival's club pages: the
-   * earliest seeded); without the Winter Escape's 466 files (57,204,546 bytes) the folder was 763,620,234 bytes,
-   * 0.95 × of the setting and long under the rule. The rule is at least 2 × the total (1,641,649,560 bytes), rounded UP
-   * to a multiple of 128 MB: 1,664 MB (1,744,830,464 bytes, 2.13 ×). Actual use is bounded by the content size, not by
-   * this ceiling. The next measurement to take is the same `du` when an event or a season adds a page family.
+   * Measured after `pnpm build:vinext` on 2026-12-21 (the archive's editions under /tournaments and the national club
+   * pages, DESIGN §58 and §59: 5,224 seeded routes): dist/server/prerendered-routes holds 979,885,283 bytes — 3,478
+   * .html (569,577,848), 3,477 .rsc (312,618,204) and 1,746 .route bodies (97,689,231). The rule is at least 2 × the
+   * total (1,959,770,566 bytes), rounded UP to a multiple of 128 MB: 1,920 MB (2,013,265,920 bytes, 2.05 ×), from
+   * 1,664 MB, which was 1.78 ×. Actual use is bounded by the content size, not by this ceiling. The next measurement
+   * to take is the same `du` when an event or a season adds a page family.
+   *
+   * Measured the same way on 2026-12-20 (the Winter Escape's pages, DESIGN §54.6: 4,474 seeded routes): 820,824,780
+   * bytes — 2,728 .html (467,135,050), 2,727 .rsc (256,155,204) and 1,746 .route bodies (97,534,526). That was over
+   * the 768 MB the setting had (805,306,368 bytes), so the pull request's vinext smoke answered MISS for 619 pages
+   * (/schedule, the JV game pages, the festival's club pages: the earliest seeded); the setting went to 1,664 MB
+   * (1,744,830,464 bytes, 2.13 ×).
    *
    * Measured the same way on 2026-10-06 (the Southern California amendment, DESIGN §24:
    * 99 teams in nine leagues, 871 games, 64 game days; SPEC §12.3): dist/server/prerendered-routes
@@ -82,7 +91,7 @@ const nextConfig: NextConfig = {
    * bytes on 2026-10-02 (43 teams, 364 games). scripts/smoke-server.sh (`x-nextjs-cache: MISS`) is
    * the check that the setting is enough.
    */
-  cacheMaxMemorySize: 1664 * 1024 * 1024,
+  cacheMaxMemorySize: 1920 * 1024 * 1024,
 
   /**
    * HTML (and every other route below) is `public, max-age=0, must-revalidate`: any cache may store
@@ -148,8 +157,14 @@ const nextConfig: NextConfig = {
    * build reads none (`ncvaEvents()` is []).
    *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
-   * Stick Together (lib/awards.ts); and the single-site /nitq pages' old addresses (Brighton's, Dec 18-20, 2026) are
-   * 308s to the same pages under /nitq/brighton (lib/festival/nitq-season.ts nitqLegacyRedirects, DESIGN §49.8).
+   * Stick Together (lib/awards.ts); and the tournament pages' short and old addresses (lib/tournaments/redirects.ts,
+   * DESIGN §57.3): each series' short address ('/festival', '/nitq', …) a 307 to its current edition, each old deep
+   * link ('/festival/schedule', '/nitq/brighton/u16', and Brighton's single-site '/nitq/u16' of Dec 18-20, 2026) a
+   * 308 to the same page under /tournaments, and each club slug renamed by the club registry (lib/tournaments/tournaments.ts
+   * tournamentClubRenames, DESIGN §56) a 308 to its new club page; and the archive's old addresses (DESIGN §58.5):
+   * '/club-results' a 308 to /tournaments, and each past edition's '/club-results/<id>' and its divisions a 308 to the
+   * edition's pages under /tournaments, from the files' ids and series, read here in Node as the NCVA files are.
+   * tests/tournaments-redirects.test.ts holds the total well under Vercel's 1,024.
    */
   async redirects() {
     return [
@@ -158,7 +173,7 @@ const nextConfig: NextConfig = {
       ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
       ...awardsRedirects(),
       ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
-      ...nitqLegacyRedirects(IS_FIELD_HOCKEY),
+      ...tournamentRedirects(IS_FIELD_HOCKEY, tournamentClubRenames(), IS_FIELD_HOCKEY ? readPastEditionKeys(process.cwd()) : []),
     ];
   },
 

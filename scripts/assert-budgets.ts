@@ -30,20 +30,25 @@
  * | `/playoffs` HTML gzip                                          | ≤ 5.1 × baseline `playoffs`        |
  * | each `/teams/<slug>` HTML gzip (Roster + Player stats sections)  | ≤ 6.0 × baseline `teams`           |
  * | `/leaders` HTML gzip                                           | ≤ 2.7 × baseline `standings`       |
+ * The tournament pages are at /tournaments/<series>/<edition> since DESIGN §57 (the festival's
+ * /tournaments/festival/2026, Shooting Star's /tournaments/shootingstar/2026, the Winter Escape's
+ * /tournaments/winter-escape/2027, the NITQ season hub /tournaments/nitq/2026-27, each NITQ site's
+ * /tournaments/nitq-<site>/2027); each row below names an edition's page by what it was before (`/festival` is the
+ * festival's hub), with the same line.
+ *
  * | `/festival`, `/festival/schedule`, `/festival/clubs` HTML gzip (field hockey) | ≤ 0.5 ×, 0.6 ×, 0.3 × baseline `schedule` |
  * | largest `/festival/<division>`, `/festival/clubs/<club>`, `/festival/teams/<team>` HTML gzip | ≤ 0.4 ×, 0.4 ×, 0.3 × baseline `schedule` |
- * | first-load JS of `/festival`, `/festival/schedule`, `/festival/[division]`, `/festival/clubs/[club]`, `/festival/teams/[team]` | ≤ baseline `standings` + 24 KB |
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
- * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
  * | `/nitq` HTML gzip (field hockey, the NITQ season hub, DESIGN §49.8) | ≤ NITQ_SEASON_HUB × baseline `schedule` |
  * | largest `/nitq/<site>`, `/nitq/<site>/schedule`, `/nitq/<site>/clubs` HTML gzip (DESIGN §49) | ≤ NITQ_HUB ×, NITQ_SCHEDULE ×, NITQ_CLUBS × baseline `schedule` |
  * | largest `/nitq/<site>/<division>`, `/nitq/<site>/clubs/<club>`, `/nitq/<site>/teams/<team>` HTML gzip | ≤ NITQ_DIVISION ×, NITQ_CLUB ×, NITQ_TEAM × baseline `schedule` |
- * | first-load JS of the six `/nitq` routes | ≤ baseline `standings` + 24 KB |
  * | `/winterescape`, `/winterescape/schedule`, `/winterescape/clubs` HTML gzip (field hockey, DESIGN §54) | ≤ WES_HUB ×, WES_SCHEDULE ×, WES_CLUBS × baseline `schedule` |
  * | largest `/winterescape/<division>`, `/winterescape/clubs/<club>`, `/winterescape/teams/<team>` HTML gzip | ≤ WES_DIVISION ×, WES_CLUB ×, WES_TEAM × baseline `schedule` |
- * | first-load JS of the same five `/winterescape` routes | ≤ baseline `standings` + 24 KB |
- * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §44) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
+ * | first-load JS of the seven `/tournaments` routes (DESIGN §57) | ≤ baseline `standings` + 24 KB |
+ * | `/tournaments` (the index, with last season's results since DESIGN §58) HTML gzip (field hockey) | ≤ TOURNAMENTS_INDEX × baseline `schedule` |
+ * | largest archived `/tournaments/<series>/<edition>`, past `…/<division>`, ranking-only `…/<division>` HTML gzip (DESIGN §44, §58) | ≤ ARCHIVE_EDITION ×, ARCHIVE_DIVISION ×, RANKING_DIVISION × baseline `schedule` |
+ * | `/national-clubs`, largest `/national-clubs/<club>` HTML gzip (field hockey, DESIGN §59) | ≤ NATIONAL_INDEX ×, NATIONAL_CLUB × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
  * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.3 ×, 0.4 × baseline `schedule` |
@@ -153,9 +158,26 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
+import { FESTIVAL_EVENTS } from '../lib/festival/events';
+import { readPastEditions } from '../lib/past-results/past-results';
+import { readRankingEditions } from '../lib/past-results/ranking-results';
+import { archiveEditionsOf } from '../lib/tournaments/archive';
+import { TOURNAMENT_EDITIONS } from '../lib/tournaments/registry';
 import { BUILD_COMMAND, PAGES_DIR as APP, VINEXT } from './lib/built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from './lib/vinext-first-load';
 import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, SPORT_ID, bySport } from '../lib/sports/current';
+// ---- national clubs (DESIGN §59)
+import { HAS_NATIONAL_CLUBS } from '../lib/sports/current';
+
+/**
+ * The national club pages' lines (DESIGN §59), multiples of baseline `schedule` (120,444 B), set by §24.6's rule
+ * (measured × 1.12 / baseline, rounded up to one decimal) on the build of 2026-12-21, 221 club pages.
+ */
+// The index: 29,933 B (× 1.12 = 0.28) → 0.3 ×.
+const NATIONAL_INDEX = 0.3;
+// The largest club page, WC Eagles (28 editions, 185 teams): 27,141 B (× 1.12 = 0.25) → 0.3 ×.
+const NATIONAL_CLUB = 0.3;
+// ---- end national clubs
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';
 const VINEXT_PRERENDER = 'dist/server/vinext-prerender.json';
@@ -190,6 +212,21 @@ const VINEXT_RUNTIME = 33 * KB;
  * 28.8 (0.3), team 18.8 (0.2).
  */
 const NITQ_HUB = 0.4;
+/**
+ * The tournaments index and the archive's pages (DESIGN §44, §58), each a multiple of the baseline `schedule` page's
+ * HTML gzip by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal). The /club-results lines were set
+ * on 2026-12-13: the hub 34,297 B → 0.4 ×; the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the
+ * largest division page (the NIT's U-14 Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×. Since DESIGN §58 the index
+ * holds what the hub did and the ranking-only editions' list, the edition pages carry a tab row and Other years, and
+ * the ranking-only editions have pages of their own. Re-measured on 2026-12-21 (next 16.4.6, baseline `schedule`
+ * 117.6 KB): the index 40.7 KB (0.39, so 0.4); the largest archived edition, still the Cal Cup, 27.3 KB (0.26, so
+ * 0.3); the largest past division, still the NIT's U-14 Wave 2, 64.0 KB (0.61, so 0.7); the largest ranking-only
+ * division, the 2025 NIT's U-14 Wave 2, 57.7 KB (0.55, so 0.6).
+ */
+const TOURNAMENTS_INDEX = 0.4;
+const ARCHIVE_EDITION = 0.3;
+const ARCHIVE_DIVISION = 0.7;
+const RANKING_DIVISION = 0.6;
 /**
  * The season hub, /nitq (DESIGN §49.8), which grows with every team qualified. Built 2026-12-20 with 68 of 324 NIT
  * places decided: 25.9 KB. The same page rendered over a full season (Brighton's results copied to all fourteen
@@ -363,90 +400,113 @@ if (!workerOnly) {
   // most with results (50.8 → 55.8 KB, a score on every row); the hub shrinks (its "Up next" empties).
   if (HAS_FESTIVAL) {
     const sched = baseline.schedule.htmlGzip;
-    check('/festival HTML gzip', gz(file('festival.html')), 0.5 * sched, '0.5 × schedule');
-    check('/festival/schedule HTML gzip', gz(file('festival/schedule.html')), 0.6 * sched, '0.6 × schedule');
-    check('/festival/clubs HTML gzip', gz(file('festival/clubs.html')), 0.3 * sched, '0.3 × schedule');
+    // Each edition's pages under /tournaments (DESIGN §57): `fest`, `star` and `wes` are the folders of the festival's,
+    // Shooting Star's and the Winter Escape's, from lib/festival/events.ts' bases.
+    const dirOf = (base: string) => base.slice(1);
+    const fest = dirOf(FESTIVAL_EVENTS.festival.base);
+    const star = dirOf(FESTIVAL_EVENTS.shootingstar.base);
+    const wes = dirOf(FESTIVAL_EVENTS.winterescape.base);
+    check('/festival HTML gzip', gz(file(`${fest}.html`)), 0.5 * sched, '0.5 × schedule');
+    check('/festival/schedule HTML gzip', gz(file(`${fest}/schedule.html`)), 0.6 * sched, '0.6 × schedule');
+    check('/festival/clubs HTML gzip', gz(file(`${fest}/clubs.html`)), 0.3 * sched, '0.3 × schedule');
     // Shooting Star Thanksgiving (DESIGN §37): 730 games and 296 hidden follow cards, so about twice the festival's.
     // Set on 2026-11-28 by the same rule from the committed file (338 of 730 games final), with 5% more for the end
     // state the festival's schedule page showed (a score on every row): hub 91,545 B, schedule 122,563, clubs
     // 43,660, largest division (U19) 66,621, club (NorthEast Elite) 45,397, team 27,644.
-    check('/shootingstar HTML gzip', gz(file('shootingstar.html')), 0.9 * sched, '0.9 × schedule');
-    check('/shootingstar/schedule HTML gzip', gz(file('shootingstar/schedule.html')), 1.2 * sched, '1.2 × schedule');
-    check('/shootingstar/clubs HTML gzip', gz(file('shootingstar/clubs.html')), 0.5 * sched, '0.5 × schedule');
+    check('/shootingstar HTML gzip', gz(file(`${star}.html`)), 0.9 * sched, '0.9 × schedule');
+    check('/shootingstar/schedule HTML gzip', gz(file(`${star}/schedule.html`)), 1.2 * sched, '1.2 × schedule');
+    check('/shootingstar/clubs HTML gzip', gz(file(`${star}/clubs.html`)), 0.5 * sched, '0.5 × schedule');
     // The National Indoor Tournament Qualifier season (DESIGN §49.8; NITQ_* above): the season hub, then the largest
-    // of each kind of site page across every posted site.
-    check('/nitq HTML gzip', gz(file('nitq.html')), NITQ_SEASON_HUB * sched, `${NITQ_SEASON_HUB} × schedule`);
-    const nitqDir = path.join(APP, 'nitq');
-    const nitqSites = existsSync(nitqDir) ? readdirSync(nitqDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+    // of each kind of site page across every posted site (each site's edition, lib/tournaments/registry.ts).
+    check('/nitq HTML gzip', gz(file(`${dirOf(FESTIVAL_EVENTS.nitq.base)}.html`)), NITQ_SEASON_HUB * sched, `${NITQ_SEASON_HUB} × schedule`);
+    const nitqSites = TOURNAMENT_EDITIONS.filter((e) => e.festivalKey?.startsWith('nitq/')).map((e) => dirOf(e.path)).filter((d) => existsSync(path.join(APP, `${d}.html`)));
     const htmlIn = (dir: string) => (existsSync(path.join(APP, dir)) ? readdirSync(path.join(APP, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`) : []);
     for (const [label, pages, times] of [
-      ['/nitq/<site>', nitqSites.map((s) => `nitq/${s}.html`), NITQ_HUB],
-      ['/nitq/<site>/schedule', nitqSites.map((s) => `nitq/${s}/schedule.html`), NITQ_SCHEDULE],
-      ['/nitq/<site>/clubs', nitqSites.map((s) => `nitq/${s}/clubs.html`), NITQ_CLUBS],
-      ['/nitq/<site>/<division>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}`).filter((f) => !/\/(schedule|clubs)\.html$/.test(f))), NITQ_DIVISION],
-      ['/nitq/<site>/clubs/<club>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}/clubs`)), NITQ_CLUB],
-      ['/nitq/<site>/teams/<team>', nitqSites.flatMap((s) => htmlIn(`nitq/${s}/teams`)), NITQ_TEAM],
+      ['/nitq/<site>', nitqSites.map((s) => `${s}.html`), NITQ_HUB],
+      ['/nitq/<site>/schedule', nitqSites.map((s) => `${s}/schedule.html`), NITQ_SCHEDULE],
+      ['/nitq/<site>/clubs', nitqSites.map((s) => `${s}/clubs.html`), NITQ_CLUBS],
+      ['/nitq/<site>/<division>', nitqSites.flatMap((s) => htmlIn(s).filter((f) => !/\/(schedule|clubs)\.html$/.test(f))), NITQ_DIVISION],
+      ['/nitq/<site>/clubs/<club>', nitqSites.flatMap((s) => htmlIn(`${s}/clubs`)), NITQ_CLUB],
+      ['/nitq/<site>/teams/<team>', nitqSites.flatMap((s) => htmlIn(`${s}/teams`)), NITQ_TEAM],
     ] as const) {
       const found = pages.filter((f) => existsSync(path.join(APP, f)));
       if (found.length === 0) {
-        failures.push(`${nitqDir} has no prerendered ${label} pages — run ${BUILD_COMMAND} first`);
+        failures.push(`${APP} has no prerendered ${label} pages — run ${BUILD_COMMAND} first`);
         continue;
       }
       const largest = found.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
       check(`${label} HTML gzip, largest of ${found.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
     // The NFHCA Winter Escape Showcase (DESIGN §54): 340 games, 136 teams (WES_* above).
-    check('/winterescape HTML gzip', gz(file('winterescape.html')), WES_HUB * sched, `${WES_HUB} × schedule`);
-    check('/winterescape/schedule HTML gzip', gz(file('winterescape/schedule.html')), WES_SCHEDULE * sched, `${WES_SCHEDULE} × schedule`);
-    check('/winterescape/clubs HTML gzip', gz(file('winterescape/clubs.html')), WES_CLUBS * sched, `${WES_CLUBS} × schedule`);
-    // The largest page of each family, by name. festival/schedule.html and festival/clubs.html share the
-    // division pages' folder and are not division pages.
-    for (const [family, what, times] of [
-      ['festival', 'division', 0.4],
-      ['festival/clubs', 'club', 0.4],
-      ['festival/teams', 'team', 0.3],
-      ['shootingstar', 'division', 0.7],
-      ['shootingstar/clubs', 'club', 0.5],
-      ['shootingstar/teams', 'team', 0.3],
-      ['winterescape', 'division', WES_DIVISION],
-      ['winterescape/clubs', 'club', WES_CLUB],
-      ['winterescape/teams', 'team', WES_TEAM],
+    check('/winterescape HTML gzip', gz(file(`${wes}.html`)), WES_HUB * sched, `${WES_HUB} × schedule`);
+    check('/winterescape/schedule HTML gzip', gz(file(`${wes}/schedule.html`)), WES_SCHEDULE * sched, `${WES_SCHEDULE} × schedule`);
+    check('/winterescape/clubs HTML gzip', gz(file(`${wes}/clubs.html`)), WES_CLUBS * sched, `${WES_CLUBS} × schedule`);
+    // The largest page of each family, by name. An edition's schedule.html and clubs.html share the division pages'
+    // folder and are not division pages.
+    for (const [label, family, what, times] of [
+      ['festival', fest, 'division', 0.4],
+      ['festival/clubs', `${fest}/clubs`, 'club', 0.4],
+      ['festival/teams', `${fest}/teams`, 'team', 0.3],
+      ['shootingstar', star, 'division', 0.7],
+      ['shootingstar/clubs', `${star}/clubs`, 'club', 0.5],
+      ['shootingstar/teams', `${star}/teams`, 'team', 0.3],
+      ['winterescape', wes, 'division', WES_DIVISION],
+      ['winterescape/clubs', `${wes}/clubs`, 'club', WES_CLUB],
+      ['winterescape/teams', `${wes}/teams`, 'team', WES_TEAM],
     ] as const) {
       const dir = path.join(APP, family);
       const pages = existsSync(dir)
-        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar' || family === 'winterescape') && (f === 'schedule.html' || f === 'clubs.html')))
+        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !(what === 'division' && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
         failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
         continue;
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(`${family}/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
-      check(`/${family}/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+      check(`/${label}/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
   }
 
-  // Last season's club results (DESIGN §44), field hockey's build only. No baseline on `main`, so each line is a multiple
-  // of `schedule`, as the festival's are. The events are over, so the pages do not grow until an edition is added. Set
-  // on 2026-12-13 by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal): the hub 34,297 B → 0.4 ×;
-  // the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the largest division page (the NIT's U-14
-  // Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×.
-  if (HAS_CLUB_RESULTS) {
+  // The archive's pages (DESIGN §44, §58), field hockey's build only, under /tournaments since DESIGN §58. No baseline on
+  // `main`, so each line is a multiple of `schedule`, as the festival's are. The events are over, so the pages do not
+  // grow until an edition is added (ARCHIVE_* and RANKING_DIVISION above: the lines and how they were set).
+  if (HAS_CLUB_RESULTS && HAS_FESTIVAL) {
     const sched = baseline.schedule.htmlGzip;
-    check('/club-results HTML gzip', gz(file('club-results.html')), 0.4 * sched, '0.4 × schedule');
-    const dir = path.join(APP, 'club-results');
-    const all = existsSync(dir) ? (readdirSync(dir, { recursive: true }) as string[]).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html')) : [];
+    check('/tournaments HTML gzip', gz(file('tournaments.html')), TOURNAMENTS_INDEX * sched, `${TOURNAMENTS_INDEX} × schedule`);
+    const root = path.resolve(import.meta.dirname, '..');
+    const archive = archiveEditionsOf(readPastEditions(root), readRankingEditions(root));
+    const at = (p: string) => `${p.slice(1)}.html`;
+    const divisionsOf = (set: 'past' | 'ranking') =>
+      archive.filter((e) => e.set === set).flatMap((e) => e.file.divisions.map((d) => at(`${e.path}/${d.slug}`)));
     for (const [what, pages, times] of [
-      ['edition', all.filter((f) => !f.includes('/')), 0.3],
-      ['edition>/<division', all.filter((f) => f.includes('/')), 0.7],
+      ['archived edition', archive.map((e) => at(e.path)), ARCHIVE_EDITION],
+      ['past-results division', divisionsOf('past'), ARCHIVE_DIVISION],
+      ['ranking-only division', divisionsOf('ranking'), RANKING_DIVISION],
     ] as const) {
-      if (pages.length === 0) {
-        failures.push(`${dir} has no prerendered ${what} pages — run ${BUILD_COMMAND} first`);
-        continue;
+      const found = pages.filter((f) => existsSync(path.join(APP, f)));
+      if (found.length !== pages.length) {
+        failures.push(`${APP} has ${found.length} of ${pages.length} ${what} pages — run ${BUILD_COMMAND} first`);
+        if (found.length === 0) continue;
       }
-      const largest = pages.map((f) => ({ f, bytes: gz(file(`club-results/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
-      check(`/club-results/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+      const largest = found.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`${what} HTML gzip, largest of ${found.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
   }
+
+  // ---- national clubs (DESIGN §59), field hockey's build only: the index and the largest club page, each a multiple of
+  // `schedule` as the archive's are (NATIONAL_INDEX, NATIONAL_CLUB, with their measurement).
+  if (HAS_NATIONAL_CLUBS) {
+    const sched = baseline.schedule.htmlGzip;
+    check('/national-clubs HTML gzip', gz(file('national-clubs.html')), NATIONAL_INDEX * sched, `${NATIONAL_INDEX.toFixed(1)} × schedule`);
+    const dir = path.join(APP, 'national-clubs');
+    const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
+    if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run ${BUILD_COMMAND} first`);
+    else {
+      const largest = pages.map((f) => ({ f, bytes: gz(file(`national-clubs/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`/national-clubs/<club> HTML gzip, largest of ${pages.length}`, largest.bytes, NATIONAL_CLUB * sched, `${NATIONAL_CLUB.toFixed(1)} × schedule: ${largest.f}`);
+    }
+  }
+  // ---- end national clubs
 
   // The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple
   // of `schedule`, the long match list, as the festival's are. Set on 2026-12-12 by §24.6's rule (measured × 1.12 /
@@ -552,32 +612,19 @@ if (!workerOnly) {
       ['/teams/[slug]', 'teams'],
       ['/standings/[league]', 'standings'],
       ['/leaders', 'standings'],
-      // The festival's follow controls, the "Only my teams" filter and the freshness notice are its only client
-      // modules (DESIGN §35), mounted under app/festival alone: no data or zod may reach them
-      // (tests/ui/client-boundary.test.ts), so these routes sit with the other `standings`-sized pages.
+      // The festival family's follow controls, the "Only my teams" filter and the freshness notice are its only client
+      // modules (DESIGN §35), mounted under app/tournaments alone (DESIGN §57): no data or zod may reach them
+      // (tests/ui/client-boundary.test.ts), so these routes sit with the other `standings`-sized pages. One route
+      // serves every edition's page of a kind; each line holds the largest.
       ...(HAS_FESTIVAL
         ? [
-            '/festival',
-            '/festival/schedule',
-            '/festival/[division]',
-            '/festival/clubs/[club]',
-            '/festival/teams/[team]',
-            '/shootingstar',
-            '/shootingstar/schedule',
-            '/shootingstar/[division]',
-            '/shootingstar/clubs/[club]',
-            '/shootingstar/teams/[team]',
-            '/nitq',
-            '/nitq/[site]',
-            '/nitq/[site]/schedule',
-            '/nitq/[site]/[division]',
-            '/nitq/[site]/clubs/[club]',
-            '/nitq/[site]/teams/[team]',
-            '/winterescape',
-            '/winterescape/schedule',
-            '/winterescape/[division]',
-            '/winterescape/clubs/[club]',
-            '/winterescape/teams/[team]',
+            '/tournaments',
+            '/tournaments/[series]',
+            '/tournaments/[series]/[edition]',
+            '/tournaments/[series]/[edition]/schedule',
+            '/tournaments/[series]/[edition]/[division]',
+            '/tournaments/[series]/[edition]/clubs/[club]',
+            '/tournaments/[series]/[edition]/teams/[team]',
           ].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )

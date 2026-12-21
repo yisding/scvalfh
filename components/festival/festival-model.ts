@@ -39,7 +39,7 @@ import { clockET, dayKeyET, dayLabelET, slotHeading, bothClocks, weekdayET, when
 export interface FestivalModel {
   /** The event (lib/festival/events.ts): its URL base, names and refresh facts. */
   event: FestivalEventInfo;
-  /** The event's URL base, '/festival' or '/shootingstar': every href the views build starts with it. */
+  /** The event's URL base, its edition's address ('/tournaments/festival/2026'): every href the views build starts with it. */
   base: string;
   file: FestivalFile;
   divisionByKey: ReadonlyMap<number, FestivalDivision>;
@@ -139,8 +139,9 @@ export function festivalModel(key: FestivalKey): FestivalModel {
 
 // ---------------------------------------------------------------- hrefs and refs
 
-export const FESTIVAL_HREF = '/festival';
-/** An event's pages, under its base (FestivalModel.base: FESTIVAL_HREF, or Shooting Star's). */
+/** The festival's pages' base (lib/tournaments/registry.ts): '/tournaments/festival/2026'. */
+export const FESTIVAL_HREF = FESTIVAL_EVENTS.festival.base;
+/** An event's pages, under its base (FestivalModel.base: FESTIVAL_HREF, or another edition's). */
 export const divisionHref = (slug: string, base: string) => `${base}/${slug}`;
 export const teamHref = (slug: string, base: string) => `${base}/teams/${slug}`;
 export const clubHref = (slug: string, base: string) => `${base}/clubs/${slug}`;
@@ -1012,7 +1013,7 @@ export interface TeamCardModel {
   last: TeamGameModel | null;
   /** The first game without a final score (live or to come). */
   next: TeamGameModel | null;
-  /** A curated note on the team (festival-clubs.json teamNotes). */
+  /** A curated note on the team (national-clubs.json, the event's teamNotes). */
   note: string | null;
   /** Its pool feeds a placement game TourneyMachine has not put the team in yet. */
   placementAhead: boolean;

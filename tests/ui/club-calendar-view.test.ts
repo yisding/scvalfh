@@ -18,6 +18,8 @@ import { buildClubCalendarView, clubEventLines, eventRow, shortSpan, spanWords }
 import { getClubEvents, getClubEventsFile } from '../../lib/players/club-events';
 import { lastDay } from '../../lib/players/club-events-schema';
 import { getClubSlugs } from '../../lib/players/clubs';
+import { editionOfCalendarId } from '../../lib/tournaments/registry';
+import { builtEditions } from '../../lib/tournaments/tournaments';
 
 const file = getClubEventsFile();
 const html = renderToStaticMarkup(createElement(ClubCalendarPage));
@@ -71,6 +73,19 @@ describe('the calendar view', () => {
       for (const l of row.links) expect(['Event page', 'Fixtures and results', 'Register']).toContain(l.label);
       expect(new Set([...row.links, ...row.sources].map((l) => l.href)).size).toBe(row.links.length + row.sources.length);
     }
+  });
+
+  it('links an entry that is a tournament edition with pages here to its page (DESIGN §57), and no other entry', () => {
+    const withPage = getClubEvents().filter((e) => eventRow(e).page !== null);
+    for (const e of getClubEvents()) {
+      const edition = editionOfCalendarId(e.id);
+      const expected = edition && builtEditions().includes(edition) ? { label: 'Tournament page on this site', href: edition.path } : null;
+      expect(eventRow(e).page, e.id).toEqual(expected);
+    }
+    expect(withPage.map((e) => eventRow(e).page!.href)).toEqual(
+      expect.arrayContaining(['/tournaments/festival/2026', '/tournaments/nitq/2026-27', '/tournaments/sunshine-showcase/2027']),
+    );
+    expect(html).toContain('href="/tournaments/festival/2026"');
   });
 });
 

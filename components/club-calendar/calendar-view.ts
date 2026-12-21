@@ -20,6 +20,8 @@ import { getClubEvents, getClubEventsFile, getClubEventsFor, type ClubEvent, typ
 import { lastDay } from '../../lib/players/club-events-schema';
 import { pastEditionForCalendarEvent } from '../../lib/past-results/past-results';
 import { editionHref } from '../past-results/past-results-view';
+import { editionOfCalendarId } from '../../lib/tournaments/registry';
+import { editionHasPages } from '../../lib/tournaments/tournaments';
 
 const MONTHS_LONG = [
   'January',
@@ -86,9 +88,14 @@ export interface CalendarEventRow {
   links: CalendarLink[];
   /**
    * Results on this site (DESIGN §44): the archived edition this entry is ("Results"), or the last edition of the
-   * event this entry is the next one of ("Last year’s results"); null when /club-results has neither.
+   * event this entry is the next one of ("Last year’s results"); null when the archive has neither.
    */
   results: CalendarLink | null;
+  /**
+   * The entry's own pages on this site (DESIGN §57): the tournament edition it is (lib/tournaments/registry.ts
+   * `calendarId`), when this build has its pages; null otherwise.
+   */
+  page: CalendarLink | null;
   /** The other pages the row was read from, each URL once, labelled by what it is. */
   sources: CalendarLink[];
   inNorCal: boolean;
@@ -162,6 +169,11 @@ function resultsLink(id: string): CalendarLink | null {
   return { label: found.relation === 'this' ? 'Results' : 'Last year’s results', href: editionHref(found.edition) };
 }
 
+function pageLink(id: string): CalendarLink | null {
+  const edition = editionOfCalendarId(id);
+  return edition && editionHasPages(edition) ? { label: 'Tournament page on this site', href: edition.path } : null;
+}
+
 export function eventRow(e: ClubEvent): CalendarEventRow {
   const links: CalendarLink[] = [{ label: 'Event page', href: e.url }];
   if (e.fixturesUrl && e.fixturesUrl !== e.url) links.push({ label: 'Fixtures and results', href: e.fixturesUrl });
@@ -203,6 +215,7 @@ export function eventRow(e: ClubEvent): CalendarEventRow {
     summary: e.summary,
     links,
     results: resultsLink(e.id),
+    page: pageLink(e.id),
     sources,
     inNorCal: e.inNorCal,
   };

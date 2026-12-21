@@ -174,7 +174,7 @@ export const PastDivisionSchema = z.object({
 
 export const PastEditionSchema = z
   .object({
-    /** The edition: "sunshine-showcase-2026". The URL is /club-results/<id>. */
+    /** The edition: "sunshine-showcase-2026". Its pages are /tournaments/<series>/<id without "<series>-"> (DESIGN §58). */
     id: slugId,
     /** The event across years: "sunshine-showcase". */
     series: slugId,
@@ -189,7 +189,11 @@ export const PastEditionSchema = z
     place: z.string().min(1).nullable(),
     /** The club calendar's entry for this edition itself, when the calendar lists it among its earlier events. */
     calendarId: slugId.nullable(),
-    /** Where the next edition is on this site: the club calendar's entry, or the event's own page. */
+    /**
+     * Where the next edition is on this site: the club calendar's entry, or the event's own page by its series' short
+     * address ('/festival', lib/tournaments/registry.ts `shortPath`), which always stands for the series' current
+     * edition (DESIGN §57.4).
+     */
     next: z.object({
       calendarId: slugId.nullable(),
       href: z

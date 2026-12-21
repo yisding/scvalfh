@@ -3118,6 +3118,9 @@ empty state says what was and was not found (§8).
   pages. `/clubs` is linked from `/teams` (one quiet line), from the Roster section of every team
   page (the "Club teams" header action, §17.4), and from `/about`'s sources (`#clubs-coverage`).
   A club page's eyebrow links back to `/clubs`.
+- **The clubs from other states** are not here: each club at the national tournaments has its page at
+  `/national-clubs/<club>` (§59), since a club with no tied player has no club ties to show. `/clubs` links that
+  index, and a club here with a national page links it ("Every tournament for SF Hawks").
 - **Metadata** follows the team pages: a club page's title is the club's full name (its og:title
   the display name), and its description names the club, its city and how many tracked players
   are tied to it, and ends "Unofficial and incomplete." as `/clubs`' does. No title or description
@@ -5376,6 +5379,8 @@ links. Per-row internal links carry `prefetch={false}`. Nothing on the page is a
 
 ## 35. National Hockey Festival amendment (2026-11-26)
 
+*Since §57 (2026-12-20) these pages are at `/tournaments/festival/2026`; `/festival` and its old addresses redirect there.*
+
 USA Field Hockey's 2026 National Hockey Festival is played Nov 26–28 at the Paradise Coast Sports Complex in
 Naples, Fla.: 118 teams in eight divisions, 295 games on 12 fields, results posted on TourneyMachine. Families of
 the site's Northern California players travel to it, and the event was live on the day this was built. The site
@@ -5432,7 +5437,8 @@ except where this section says otherwise (§35.4 times, §35.7 the freshness pol
 
 ### 35.2 Clubs
 
-TourneyMachine has teams, not clubs. `data/field-hockey/festival-clubs.json` is a curated map, checked by hand on
+TourneyMachine has teams, not clubs. `data/field-hockey/festival-clubs.json` (since 2026-12-20 the `festival` event of
+`data/field-hockey/national-clubs.json`, §56) is a curated map, checked by hand on
 2026-11-26 against USA Field Hockey's participating-clubs page: each club's display name (as that page lists it),
 the lower-case name prefixes its teams start with, and, only with a quoted source, its region, whether it is a
 California club (Northern or Southern) and its slug in `data/field-hockey/clubs.json`. A team joins the club with
@@ -5451,7 +5457,7 @@ club except the adult teams "Stars" and "Stripes".
   Orange and OC Field Hockey Club, Mid-Jersey Knights and San Marcos Knights, Red Lions Hockey Club and Lions Hockey
   Club of Fremont) are not linked.
 - **Results, not explanations** (owner decision, 2026-11-26). A team card, club page or team page prints no note on
-  how a team was matched to its club: the sourcing stays in festival-clubs.json's `evidence` (docs/DATA-SOURCES.md).
+  how a team was matched to its club: the sourcing stays in the clubs' `evidence` (national-clubs.json since §56; docs/DATA-SOURCES.md).
 - **Profile on every club and team page** (owner ask, 2026-11-26). A club page and each of its team pages print
   the same hometown (in the header line), one-sentence description (at most 25 words, curated or inherited from the
   site club) and "Club website" link (`clubProfile` in components/festival/club-view.ts); a test holds every team
@@ -5613,6 +5619,8 @@ everything else in §1-§35 still stands.
 
 ## 37. Shooting Star Thanksgiving amendment (2026-11-28)
 
+*Since §57 (2026-12-20) these pages are at `/tournaments/shootingstar/2026`; `/shootingstar` and its old addresses redirect there.*
+
 Owner ask, 2026-11-28: "Create a site for the Shooting Star field hockey tournament under ncfh.net/shootingstar. Do
 the same things we did for the Festival tournament." Performance Sport Events' Shooting Star Thanksgiving 2026 is
 played Nov 27–29 at two sites about 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
@@ -5633,7 +5641,8 @@ this section says otherwise.
   where its data or its sources do (§37.3).
 - **The data.** `data/field-hockey/shootingstar.json` (the same schema, `lib/festival/festival-schema.ts`, with three
   optional additions: a field's `site`, the tournament's `venues` and the `crossover` game kind) and
-  `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged). docs/DATA-SOURCES.md §1.16a.
+  `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged; since 2026-12-20 the `shootingstar` event of
+  `data/field-hockey/national-clubs.json`, §56). docs/DATA-SOURCES.md §1.16a.
 
 ### 37.2 Routes and surfacing
 
@@ -5727,6 +5736,8 @@ A–Z with each row's win-rate and team-count places (`data-win-rank`, `data-tea
 rows; nothing goes in the URL or in storage.
 
 ## 38. Winter Escape and Sunshine Showcase, before their schedules (2026-11-29)
+
+*Since §57 (2026-12-20) the Winter Escape's pages are at `/tournaments/winter-escape/2027` and the Sunshine Showcase's at `/tournaments/sunshine-showcase/2027`; the short names redirect there.*
 
 Owner ask, 2026-11-29: "Add pages for the Winter Escape and the Sunshine Showcase tournaments like the other two."
 The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance
@@ -6898,6 +6909,8 @@ owner's word. Those 18s team pages show a school for each of them. With those ti
 
 ## 44. Last season's club results (2026-12-13)
 
+*2026-12-20*: since §58 these pages are under `/tournaments`, and `/club-results` redirects there.
+
 "For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the
 small Northern California events (UC Davis 11v11 and the like), not only the ones with pages of their own. Field
 hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
@@ -6921,7 +6934,7 @@ hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SO
   held a player, even where an organizer published rosters (the Cal Cup's Super divisions, the NCFHA sheet,
   Roseville's pages).
 - **A team is a club's only when a source ties it**: the club's own name on the team, the club's own page, or the
-  site's earlier ties (festival-clubs.json). Each edition's `clubNote` says how. Ambiguous names stay untied: HTC
+  site's earlier ties (festival-clubs.json, now national-clubs.json, §56). Each edition's `clubNote` says how. Ambiguous names stay untied: HTC
   teams that do not say which coast, "Lightning" outside California. *2026-12-20*: a joint squad of clubs on this site
   has `club` null and its clubs in `joint` (§51.3). Rush Devils' five teams (Region 11 and NCC at U-16 and U-19, the
   Winter Escape's Open) are listed among the local teams as "Joint squad of RUSH and VCRD" and on both clubs' pages.
@@ -7259,6 +7272,8 @@ stay as typed.
 
 ## 49. National Indoor Tournament Qualifier (2026-12-18)
 
+*Since §57 (2026-12-20) the season hub is at `/tournaments/nitq/2026-27` and each site's pages at `/tournaments/nitq-<site>/2027`; `/nitq` and every old NITQ address redirect there.*
+
 Owner ask, 2026-12-18: "Can we add a tournament page for the national indoor qualifier?" USA Field Hockey's 2026-27
 National Indoor Tournament Qualifiers are regional indoor events for U-16 and U-19 girls' teams; SF Hawks enter the one
 at the Legacy Center, Brighton, Mich. (U-16 Saturday Dec 19, U-19 Sunday Dec 20; data/field-hockey/club-events.json
@@ -7378,6 +7393,8 @@ every site is its own set of pages, that weekend is a site like any other.
 
 ### 49.8 The season, weekend by weekend (2026-12-20)
 
+*The addresses below are as built; since §57 the hub is `/tournaments/nitq/2026-27` and a site's pages `/tournaments/nitq-<site>/2027`.*
+
 Owner ask, 2026-12-20: "So I want the NITQ page to continue to track the qualifiers through each weekend. Think through
 what the best way to display that would be. Don't be afraid to change anything existing."
 
@@ -7409,7 +7426,8 @@ is found in TourneyMachine's search (customer USA Field Hockey, the site's first
 HTML pages as §49.1, the venue named by the registry or else by the tournament's title ("2026 Ithaca College NITQ").
 A site that cannot be read keeps its committed entry and fails the run after the rest are written. `fetch-festival`
 refuses `--event nitq`. Team slugs are made unique across the season at load (a later site's colliding slug takes
-`-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file.
+`-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file (since 2026-12-20 the
+`nitq` event of `data/field-hockey/national-clubs.json`, §56).
 
 **USA Field Hockey's lists.** `data/field-hockey/nitq-qualified.json` (`NitqOfficialFileSchema`) is its "NIT Qualified
 Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
@@ -7455,6 +7473,7 @@ edition stays in the /club-results archive (§44), where it was.
   set of dates and one place, so Region 3's U-14 is `rcc-region-3-u14-2026`; Regions 7 and 8S played U-14 and U-19
   together (`rcc-region-7-u14-u19-2026`), Regions 9 and 10 all three (`rcc-region-9-2026`). `series` is the region
   (`rcc-region-3`), shared by its tournaments.
+- *2026-12-20*: since §58 the site prints each file as a tournament edition, its teams tied to no club.
 - **Captured by the archive's script**, from its own list: `scripts/lib/ranking-results-editions.ts` (each division's
   USA Field Hockey quotes, final standings and qualifiers) and `pnpm fetch-past-results --set ranking`, which writes to
   the ranking folder. `scripts/lib/ranking-results.ts` reads the folder for scripts and tests; no module under `app/`,
@@ -7509,7 +7528,7 @@ working on names, merged clubs that USA Field Hockey's own table (club and state
   Pa.; a "Strikers U16" at Shooting Star), "Wolves" (Washington Wolves, Md.; NorCal Wolves, a NorCal Impact team),
   "Knights" (Mid-Jersey Knights; Knights FHC, Calif.), "Saints", "Elite", Next Level PA and MD.
 
-So the rating needs **an identity file**, built as the site builds `festival-clubs.json`: each (event, team name) tied
+So the rating needs **an identity file** (since 2026-12-20 part of `data/field-hockey/national-clubs.json`, §56), built as the site builds `festival-clubs.json`: each (event, team name) tied
 by hand to a club with its state and the page that shows it, a team no page ties left as its own entity, never merged
 on a guessed name (§44.1's rule). USA Field Hockey's ranking PDFs (club and state per age group) and its RCC results
 pages (§50) are the spine; a club's own site and the event's club list settle the rest.
@@ -7620,6 +7639,8 @@ scripts and data; **no page shows it** (§51.8 item 1 is still open), and the se
 the Sunshine Showcase (52.6).
 
 - `data/field-hockey/club-rating/club-identity.json`: the club identity file (52.1), contract `lib/club-rating/schema.ts`.
+  Since 2026-12-20 it is part of the national club registry, `data/field-hockey/national-clubs.json`, contract
+  `lib/national-clubs/schema.ts` (§56).
 - `scripts/lib/club-rating/`: `events.ts` (the events rated, by hand), `games.ts` (their games), `identity.ts` (team →
   club), `model.ts` (the fit, the prior, the resampling), `build.ts` (a season's rating and the §51.7 checks).
 - `pnpm build-club-rating [--season 2025-26] [--check]` writes `data/field-hockey/club-rating/<season>.json`: each age
@@ -7715,7 +7736,7 @@ The weak pull of §51's exploratory model let a club seen at one showcase float:
   its U-19 half the mean of its old U-19 and U-16 (one of the two where it had only one). Half because Thanksgiving
   2026's games fit 2025-26's aged-up effects best at 0.58 (U-14), 0.31 (U-16) and 0.49 (U-19) of their size. A club last
   season did not see starts at 0, an average club.
-- **A club's rating** is its best side's strength; it is ranked when it is in club-identity.json, of a US state (or of unknown
+- **A club's rating** is its best side's strength; it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
   state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
   their games count, and not ranked.
 - **Ranges**: 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
@@ -7825,7 +7846,8 @@ showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a 
 
 ### 53.6 The indoor teams' clubs
 
-Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (renamed from
+Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (since
+2026-12-20 `data/field-hockey/national-clubs.json`, §56; renamed from
 `clubs.json`: `scripts/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
 folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
 and others it does not (CNY, Capital District Stampede, Recon, Norlanco Stix, Stateline, TGT, Long Island); prefixes for
@@ -7893,6 +7915,8 @@ So the rating picks about three championship winners in four. A quarter of decis
 the better-rated team, many by a goal; more data has moved that by half a point, not five.
 
 ## 54. NFHCA Winter Escape Showcase (2026-12-20)
+
+*Since §57 (2026-12-20) these pages are at `/tournaments/winter-escape/2027`; `/winterescape` and its old addresses redirect there.*
 
 Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." The NFHCA Winter Escape Showcase (Jan 15–17, 2027,
 Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance Sport Events) posted its schedule on TourneyMachine
@@ -7987,7 +8011,8 @@ first). RUSH Devils is a joint squad (§51.3), so it links no site club. Follows
 `<html data-wes-follow>`, restamp `__sxWes`. The head script with the fourth row is 950 B, over its 896 B line; the
 line is re-set by its own rule (measure × 1.12, rounded up to 128 B) to 1,088 B.
 
-Clubs (`data/field-hockey/winterescape-clubs.json`): 75 curated, 68 of them carried from the other events' files with
+Clubs (`data/field-hockey/winterescape-clubs.json`, since 2026-12-20 the `winterescape` event of
+`data/field-hockey/national-clubs.json`, §56): 75 curated, 68 of them carried from the other events' files with
 their evidence where the match prefix fits these team names (the organizer and the name strings are Shooting Star's);
 Myto, RUSH Devils, Next Level (PA) and Pine Tree Premier are new, with quotes (DATA-SOURCES §1.16i). Shooting Star's
 Next Level is the Maryland club and is not carried: USA Field Hockey lists "Next Level (PA)" at Lancaster, Pa.
@@ -8050,7 +8075,7 @@ never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 2
 
 ### 55.2 The teams' clubs
 
-Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20), most by the clubs' existing prefixes. New:
+Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20; now `national-clubs.json`, §56), most by the clubs' existing prefixes. New:
 
 - **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
   "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
@@ -8110,3 +8135,380 @@ Once one has finished: a line in `scripts/lib/nif-editions.ts` (its TourneyMachi
 page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
 --edition <id>`, its new team names tied (`tests/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
 each season it changes, and the rated-game count in that test.
+
+## 56. One national club registry (2026-12-20)
+
+Owner ask, 2026-12-20: the tournament pages and the national clubs better organized and unified. Field hockey had three
+lists of clubs outside California that did not know about each other: one curated clubs file per tournament
+(`festival-clubs.json`, `shootingstar-clubs.json`, `nitq-clubs.json`, `winterescape-clubs.json`, §35.2, §37, §49.8,
+§54.4), which repeated 71 of their 145 club slugs with the same region, website, description and evidence, and the
+rating's club identity file (`club-rating/club-identity.json`, §52.1), which named 131 of those clubs again, 44 of the
+tournament slugs under another slug. They are now one file, `data/field-hockey/national-clubs.json`. `data/field-hockey/clubs.json` (the 28
+California clubs with players and club ties, `/clubs`) is not part of it; a registry club links to one of those by
+`siteClub`, as before. Each registry club with a team at a tournament here has a page listing all of them,
+`/national-clubs/<club>` (§59).
+
+### 56.1 The file
+
+- **`clubs`**: each club once. `slug`; `name`, the display name the tournament pages print; `state` and `usafh` as USA
+  Field Hockey's December 2026 rankings list it, with the identity file's `note` and `joint`; `ratingName` where the
+  rating printed another name (73 clubs, so the rating files print what they printed); `match`, its prefixes; the
+  profile the tournament files carried (`region`, `california`, `norCal`, `siteClub`, `website`, `description`, each
+  only with `evidence`); `aliases`, the slugs its tournament pages had before (44); and `programOf`, the club it is a
+  team or program of.
+- **`teams`**: the identity file's name-keyed ties, for the rating.
+- **`events`**, by the event's data name (`festival`, `shootingstar`, `nitq`, `winterescape`): that file's own
+  `checkedOn` and `sources`; `clubs`, the slugs of the clubs researched for it; `overrides`, what the event says of a
+  club otherwise (an extra prefix, or the name, region, website or description its pages printed); and `teams`, a team
+  name tied to one of its clubs or to none.
+
+The contract is `lib/national-clubs/schema.ts`, the read rules `lib/national-clubs/registry.ts` (an event's view of its
+clubs, `eventClubs`; `tieTeam`; `rootClub`; `findNationalClub`, which also takes an old slug), and the bundled file is
+`lib/national-clubs/national-clubs.ts`, which checks every `siteClub` against `clubs.json` at import. None of them reads
+the filesystem. The tests are `tests/national-clubs.test.ts`.
+
+### 56.2 One rule ties a team to a club
+
+`lib/national-clubs/match.ts` is the one rule both sides use: an exact `teams` entry, else the longest prefix the name
+starts with at a word boundary, after lower case and a leading age token are taken off, else no club. It is the
+rating's old rule, which also takes off TourneyMachine's '*' and reads "U 16" and "16U" as age tokens; every team of
+the four tournaments resolves as it did under the pages' old rule.
+
+- **At an event** (`lib/festival/festival.ts` `resolveFestivalClubs`) a team is tried against the event's own clubs
+  only: their prefixes, the event's extra prefixes (which win over another listed club's), and the event's `teams`. A
+  team none ties takes an automatic club of its own name, as in §35.2.
+- **For the rating** (`scripts/lib/club-rating/identity.ts`) a team is tried against every club and the registry's
+  `teams`; a program's team counts for its parent, and a joint squad ranked together takes its members' teams (§51.3).
+
+An event lists its clubs because a prefix that is right for the rating can be wrong at an event that was researched
+without it. Tried against every club, 156 of the 718 teams of the four tournaments would have changed club, most of them
+at NITQ sites read after their clubs were (Collegeville, Downingtown, Ithaca), where a team no club was researched for
+takes an automatic club by design.
+
+### 56.3 How the files were merged
+
+- **The rating's slug wins.** Where a tournament club was a rating club under another slug (`san-francisco-hawks` and
+  `sf-hawks`, `fhl` and `fh-life`, `htc` and `htc-fhc`), the two are one club under the rating's slug, and the
+  tournament slug is an alias. Its tournament pages moved with it (`/festival/clubs/sf-hawks`); the old URLs are not
+  sent on yet.
+- **Programs.** A tournament club that is a team or program of a rating club, not the club itself, stays a club of its
+  own with `programOf`: NorCal Wolves (NorCal Impact's) and Omega Blue (Omega's). Its pages are unchanged, and the
+  rating counts its games as the parent's, as before. HTC CA stays its own club, not a program: the rating ranks HTC-CA
+  apart from HTC FHC (§51.2).
+- **Profiles.** Where two tournament files said different things of one club, the most recently checked file gives the
+  club's value (Winter Escape, then the NITQ, then Shooting Star, then the festival); a null is no claim. The older
+  event keeps what its pages printed as an override, so no page changed: Blue Star, Mid-Jersey Knights and Summit at the
+  festival, Next Level (PA) at Shooting Star, and the descriptions Shooting Star and Winter Escape did not carry.
+  Evidence is the union of every file's, each quote once.
+- **Prefixes.** A tournament prefix is the club's own unless the rating ties that text, or a team name it lists,
+  elsewhere; then it is the event's. So "styx" and "rise" are Shooting Star's and Winter Escape's alone (the rating
+  leaves "STYX 16" and "Rise U19" untied), as are "alpha - empower", "elevate/surge", "sws" and Shooting Star's three
+  Next Level (PA) names.
+- **One team tie.** Winter Escape's "Ambush" is tied to no club: Charlotte Ambush is a Winter Escape club, and its
+  rating prefix "ambush" would otherwise have taken a team the event left unattributed.
+
+Every team of the four tournaments has the club, name and profile it had (only the slugs above changed), every name
+the rating reads resolves as before, and both rating files rebuild byte for byte.
+
+## 57. One home for the tournament pages: /tournaments (2026-12-20)
+
+Owner ask, 2026-12-20: "So I want all of the tournament pages to be better organized and unified … Feel free to move
+URLs around also although ideally there would be a redirect from the old URL." Five events had grown five top-level
+route folders (`/festival`, `/shootingstar`, `/winterescape`, `/sunshine`, `/nitq` with each site under it), five
+More-sheet rows and as many lists of paths in the gates. They now live under one address, one route tree and one
+registry. No page's content changed, beyond a breadcrumb at the top of each edition's pages.
+
+### 57.1 The registry
+
+`lib/tournaments/registry.ts` is pure (it reads `NITQ_SEASON` alone) and safe for any module. A tournament is a
+**series** (the National Hockey Festival, Shooting Star Thanksgiving, the NFHCA Winter Escape Showcase, the Sunshine
+Showcase, the NITQ season and each NITQ site) with **editions**, one a year. An edition's address is
+`/tournaments/<series>/<edition>`:
+
+| Edition | Address | Kind, state | Keyed by |
+|---|---|---|---|
+| National Hockey Festival 2026 | `/tournaments/festival/2026` | event, live | `festival` |
+| Shooting Star Thanksgiving 2026 | `/tournaments/shootingstar/2026` | event, live | `shootingstar` |
+| NFHCA Winter Escape Showcase 2027 | `/tournaments/winter-escape/2027` | event, live | `winterescape` |
+| Sunshine Showcase 2027 | `/tournaments/sunshine-showcase/2027` | event, announced | upcoming id `sunshine` |
+| The 2026-27 NITQ season | `/tournaments/nitq/2026-27` | season, live | `FESTIVAL_EVENTS.nitq` |
+| Each NITQ site | `/tournaments/nitq-<site>/2027` | event, live | `nitq/<site>` |
+
+Each edition carries its state, its club calendar id (`calendarId`), its archive id (`archiveId`: the series' archive
+name and the edition, `national-hockey-festival-2026`, since the archive files name the festival's series that way),
+the series' short address (`shortPath`, `/festival`), the address its pages had before (`legacyPath`) and, for an NITQ
+site, the season it belongs to (`parentPath`). The registry finds an edition from a festival key, an upcoming id, a
+calendar id, an archive id, a short address or the route's params. `lib/festival/events.ts` and
+`lib/festival/upcoming-events.ts` take each event's `base` from it, so every page, link, follow card and feed that
+built its paths from `base` moved with it.
+
+`lib/tournaments/tournaments.ts` is the server side: which editions have pages in this build (`editionHasPages`: a live
+event once its data file is committed, an announced one while its id is known, the season always, and none outside
+field hockey), and the params each route prerenders.
+
+### 57.2 The routes
+
+```
+app/tournaments/page.tsx                                 the index
+app/tournaments/[series]/page.tsx                        a series: its editions
+app/tournaments/[series]/[edition]/layout.tsx            the edition's layout, with the breadcrumb
+app/tournaments/[series]/[edition]/page.tsx              the hub: an event's, the season's or an announced event's
+app/tournaments/[series]/[edition]/schedule/page.tsx
+app/tournaments/[series]/[edition]/clubs/page.tsx
+app/tournaments/[series]/[edition]/clubs/[club]/page.tsx
+app/tournaments/[series]/[edition]/teams/[team]/page.tsx
+app/tournaments/[series]/[edition]/[division]/page.tsx
+```
+
+Every dynamic route sets `dynamicParams = false`, so an address no edition has is a 404. The edition page dispatches
+by kind: the NITQ season to its hub (§49.8), an announced event to its page before the schedule (§38), and a live event
+to the hub of §35. The static segments `schedule`, `clubs` and `teams` outrank `[division]`, and a test holds every
+division slug clear of them. The index lists the editions under way or just played (latest first), then those coming
+(soonest first), each with a status line from its own data, never the reader's clock, and links to last season's
+results (`/club-results`, on this index since §58) and the club calendar. An NITQ site is listed on the season's hub, not the index. The old
+route folders and `components/festival/pages/nitq-routes.ts` are gone.
+
+### 57.3 The redirects
+
+`lib/tournaments/redirects.ts`, in field hockey's build alone, in this order (the first match wins):
+
+1. **Renamed club slugs** (`clubRenameRedirects`): a `{ from, to }` pair sends the old club page, at its old address
+   and (for Brighton) the single-site address, to the new club page in one hop. `next.config.ts` passes
+   `tournamentClubRenames()` (`lib/tournaments/tournaments.ts`): each curated club's former slugs in the club registry
+   (§56), per edition whose pages have the club, 75 pairs today. A former slug that is another club's slug at an
+   edition keeps its page. No rule's source is under `/tournaments`: an old slug never had an address there.
+2. **The single-site NITQ addresses** of Dec 18-20, 2026 (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`,
+   `/nitq/u19`): 308 straight to Brighton's pages, before the site rules could read `schedule` as a site.
+3. **Short names** (`/festival`, `/shootingstar`, `/winterescape`, `/sunshine`, `/nitq`): 307, temporary, to the series'
+   current edition, so next year's edition can take the name.
+4. **Old deep links**: 308, permanent, `/festival/:path+` to `/tournaments/festival/2026/:path+`, the same for Shooting
+   Star and the Winter Escape, and for each NITQ site its old hub (`/nitq/brighton`) and its pages under it.
+
+That is 42 rules with fourteen sites, 63 in `next.config.ts` in all on 2026-12-20, against Vercel's 1,024 a config;
+`tests/tournaments-redirects.test.ts` runs `next.config.ts`' whole list through Next's own matcher, checks each old
+address reaches its page in one hop, checks the order, and fails past 200 tournament rules or 900 in all. No moved
+route had an Open Graph image of its own (each takes the root card), so there is no image to redirect. The follow
+lists' localStorage keys (`scvalfh.festivalTeams` and the rest) did not change, so a reader's followed teams carry over.
+
+### 57.4 The archive's link to this year's page
+
+A past edition's `next.href` (`data/field-hockey/past-results/*.json`) keeps the series' short address (`/festival`).
+It is the join key: a hub finds last year's results with `pastEditionForPage(edition.shortPath)`, and the archive's
+"This year's event page" link resolves it through the registry (`editionOfShortPath`) to the edition's address, so
+it never costs a redirect. §58.4 changed the hub's direction: it finds last year through its series. The data files were not rewritten; `tests/tournaments-registry.test.ts` holds every
+`next.href` to a short address the registry knows.
+
+### 57.5 Surfacing, and adding an event
+
+The More sheet has one "Tournaments" row (beside "Club results", gone since §58) for the five. The home page's notices, the club
+pages' event links, the freshness poll (`/tournaments/festival/2026/clubs`, a literal in the client leaf, which
+`tests/ui/festival-freshness.test.ts` holds to the registry), the sitemap and the gates follow the registry. The club
+calendar now links an entry that is an edition with pages here to it ("Tournament page on this site").
+
+The gates derive from the registry where they can import it (`scripts/lib/prerender-expectations.ts`,
+`scripts/assert-budgets.ts`, the smoke script's facts). To add a live event now:
+
+- its edition in `lib/tournaments/registry.ts` (series, edition, `festivalKey`, `calendarId`, short and old addresses);
+- its entry in `lib/festival/events.ts`, its data file, its `events` block in `data/field-hockey/national-clubs.json`
+  (§56), and its lines in `lib/festival/festival.ts`' file and clubs maps;
+- `EventLayout`'s own-event maps (`OwnEvent`, slugs and stylesheet) and the follow script's config (`FOLLOW_CONFIG`);
+- its refresh workflow (`.github/workflows/update-data-<event>.yml`) and `tests/workflows.test.ts`;
+- its HTML budget lines in `scripts/assert-budgets.ts` (the size multiples are per event);
+- its literal addresses in `scripts/a11y-axe.mjs` and `scripts/smoke-server.sh`, which cannot import TypeScript.
+
+An announced event turning live (§38.5) changes its edition's `state` and gains the above; its address stays.
+
+## 58. Every archived edition under /tournaments (2026-12-20)
+
+Owner ask, 2026-12-20, the same as §57's: the tournament pages "better organized and unified", old addresses
+redirected. After §57 the live events lived under `/tournaments` and last season's results under `/club-results`
+(§44), and the 76 editions kept for the club rating (§50) had no page. Every archived edition is now an edition of its
+series under `/tournaments`, with the same header as a live one, and `/club-results` redirects there.
+
+### 58.1 The editions
+
+Each file of `data/field-hockey/past-results/` (16) and `data/field-hockey/ranking-results/` (79) is an edition at
+`/tournaments/<series>/<edition>`: its file's `series`, and its id without the series and a dash
+(`cal-cup-2026` is `/tournaments/cal-cup/2026`; `rcc-region-3-u14-2026` is `/tournaments/rcc-region-3/u14-2026`). The
+archive's series `national-hockey-festival` is the URL series `festival`
+(`lib/tournaments/registry.ts` `archiveAddress`). A live edition wins an address both have: the 2027 qualifiers at
+Brighton, Collegeville and Ithaca are live editions, so their ranking files have no page of their own. That leaves 92
+archived editions (16 past, 76 ranking-only) with 213 division pages.
+
+`lib/tournaments/registry.ts` stays pure. `lib/tournaments/archive.ts`, beside `tournaments.ts`, is the archive's side:
+it reads both folders with node:fs at build time (`getPastEditions`, and `getRankingEditions` in
+`lib/past-results/ranking-results.ts`, moved from `scripts/lib/`), never imports a file, and gives nothing on the Worker
+or outside field hockey (`HAS_CLUB_RESULTS`). An archived edition has state `archive`, kind `event`, its set (`past` or
+`ranking`), a label (`2026`, `2026 (U-14)`) and its file. Two files at one address fail the build.
+
+A series with no live edition takes its name from its newest edition's, less the year and the age groups ("2026
+Regional Club Championship, Region 8S (U-14 and U-19)" is "Regional Club Championship, Region 8S"), and its organizer
+from the same file. A qualifier site is "Indoor Qualifier: <city>", under the NITQ season. Four names are set by hand,
+where the editions' own names differ by age group or say nothing of the place: the NIT's Richmond, U-14 and U-16
+weekends and the Virginia Beach National Indoor Festival. Forty-two series have an archived edition: 17 of the
+registry's and 25 of the archive's alone. `tests/tournaments-archive.test.ts` holds every name.
+
+### 58.2 The pages
+
+`[edition]/page.tsx` and `[division]/page.tsx` dispatch an archived edition to `ArchiveEditionPage` and
+`ArchiveDivisionPage` (`components/past-results/pages/`, the old `/club-results` bodies). The schedule, clubs, club and
+team routes stay live-only, and no archived division is named `schedule`, `clubs` or `teams` (the test reads all 219).
+The header is a live edition's: the breadcrumb, then a tab row of the Overview and each division (`.sx-tabs`). Nothing
+new is computed: no follow cards, no schedule page, no status line. The edition page adds "Other years", the series'
+other editions with dates and place.
+
+A ranking-only edition uses the same pages. Its teams are tied to no club, so it has no local teams' section, and its
+About section says "Its teams are not tied to the clubs on this site." A division with no places says
+"The source names no champion." Rosters follow §45. The ranking files' notes no longer say no page prints them.
+
+A series page lists every edition, live and archived, newest first, each archived one with its dates, place and
+champions.
+
+### 58.3 The index
+
+`/tournaments` keeps its live and coming editions first, then takes over the old hub: "Last season" (`#last-season`,
+each past edition a card by region, `#norcal`, `#socal`, `#national`, each card anchored at its file id), "By club"
+(`#by-club`), "No results found" (`#not-found`) and how the results were gathered (`#how-made`). Then "More results"
+(`#more-results`): the ranking-only editions as a compact list by series, each year a link, with one sentence on what
+they are. An "On this page" row links each section and the club calendar. The More sheet's "Club results" row is gone;
+"Tournaments" covers it. A club page's "Club results" action links `/tournaments#last-season`.
+
+### 58.4 Last year's link
+
+§57.4 is simpler now. A live or announced edition finds last year's results through its own series
+(`lastArchiveEdition` in `lib/tournaments/tournaments.ts`: the newest archived edition of the series), so every NITQ
+site's hub links its 2026 qualifier too. The archive's "This year's event page" link still resolves `next.href`
+through `editionOfShortPath`, as §57.4 says.
+
+### 58.5 The redirects
+
+`lib/tournaments/redirects.ts` `clubResultsRedirects` adds, last, all 308s in field hockey's build alone:
+`/club-results` to `/tournaments`, and for each past edition `/club-results/<id>` and `/club-results/<id>/:division` to
+its edition and division pages here, one hop each. `next.config.ts` reads the past files' ids and series at config time
+(`readPastEditionKeys`). That is 33 rules, 176 in `next.config.ts` in all on 2026-12-20. The ranking-only editions had
+no old address, so they need none. An anchor on an old address (`/club-results#cal-cup-2026`) is kept by the browser
+and lands on the same card of the index.
+
+### 58.6 The gates
+
+- `scripts/lib/prerender-expectations.ts` reads both folders from the repository root (the gate runs from a scratch
+  directory) and counts the archived editions and their divisions among the tournament families; `club-results` is out
+  of the fixed pages.
+- `scripts/smoke-server.sh` counts the archive's divisions among the sitemap's `/tournaments` pages, fetches a past
+  edition and division, the festival's 2025 edition and a ranking-only edition and division, checks three of the 308s,
+  and 404s for an unknown year, an unknown division, an archived edition's `schedule` and `clubs`, and an unknown
+  `/club-results` id.
+- `scripts/a11y-axe.mjs` samples an archive-only series page, a past edition and division and a ranking-only edition
+  and division.
+- `scripts/assert-budgets.ts` moves the three `/club-results` lines to the index and the largest archived edition and
+  past division, and adds a line for the largest ranking-only division. Measured on 2026-12-21 against `schedule`'s
+  117.6 KB, by §24.6's rule: the index 40.7 KB (0.4 ×), the Cal Cup's edition page 27.3 KB (0.3 ×), the NIT's 2026
+  U-14 Wave 2 64.0 KB (0.7 ×), the NIT's 2025 U-14 Wave 2, the largest ranking-only division, 57.7 KB (0.6 ×).
+- `scripts/assert-copy.ts` cuts the ranking files' team names, as the past files', before its "eliminat" check. It
+  first joins the seams of Next's streamed payload, which split "SOMD Eliminators" across two chunks on the National
+  Indoor Festival's U19 page.
+- `tests/ranking-results-file.test.ts` now holds that no module imports a ranking file and that only
+  `lib/past-results/ranking-results.ts` reads the folder.
+
+## 59. Every tournament for a club: /national-clubs (2026-12-20)
+
+Owner ask, 2026-12-20: the national clubs better organized and unified, but not under `/clubs`. `/clubs` is where the
+owner goes to see club ties (§17), and a club from another state has none. So each club of the registry (§56) that
+played at a tournament this site has pages for gets a page of its own at `/national-clubs/<club>`, listing every
+tournament it played here. Field hockey only (`SPORT_FEATURES.nationalClubs`, `HAS_NATIONAL_CLUBS`); every other
+build has no such route, and `/national-clubs` is its 404.
+
+### 59.1 The routes
+
+| URL | Answers | Pages |
+|---|---|---|
+| `/national-clubs` | "Which clubs played the tournaments here, and where are they from?" | 1 |
+| `/national-clubs/[club]` | "Where has this club played, and how did each team do?" | 221 |
+
+Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
+`/national-clubs/nope` is the root 404. The code is `lib/national-clubs/directory.ts` (which team is whose, and which
+club has a page), `lib/national-clubs/archive.ts` (the archived editions, the tournaments family's),
+`components/national-clubs/national-club-view.ts` (the view models) and `components/national-clubs/NationalClubsPages.tsx`.
+The route files are thin.
+
+- **The index.** California's clubs first, then one section per state A to Z (by its full name; a country such as
+  Canada or England is a heading of its own), then the clubs with no state, under "No state listed". A row of links
+  jumps to each section. A club is California's when the registry says so (`state` CA, `california`, or a `siteClub`).
+  Each row: the club's name linking its page, its hometown where the registry gives one, and its number of events. A
+  joint squad's row says whose it is ("Joint squad of RUSH and Ventura County Red Devils (VCRD)"). The intro links
+  `/clubs` for California's players and club ties.
+- **A club's page.** The club's name; its region (or its state's name) only as the registry has it; the registry's
+  description and website where present, printed as they are. A club with a page on `/clubs` links it ("SF Hawks on
+  this site: players and club ties"), and that page links back (§59.4). Then its tournaments, newest first, grouped by
+  school-year season (Aug 1 to Jul 31, "2026-27 season"), each edition with its name, dates and place, linked to its
+  page. Under each edition, each of the club's teams: its division, its record, its finish, and at an NITQ site its
+  qualify status ("Qualified", "Did not qualify for the NIT"). A team links its own page at a live edition, or its row
+  on the archived division's page (`#t-<key>`).
+- **Nothing is computed that the source pages do not print.** A live team's record, place and qualify status are the
+  event pages' own (`components/festival/qualify-view.ts` `cardOf`); an archived team's record and finish are the
+  archive pages' own (`components/past-results/past-results-view.ts` `teamRecord`, `finishWords`). There is no total,
+  no rating and no ranking. No page names a player: `tests/ui/national-clubs.test.ts` checks every page's text
+  against every roster name the site holds.
+
+### 59.2 Which team is whose
+
+- **At a live edition** a team is the club's when the event's own resolution (`lib/festival/festival.ts`, §56.2)
+  gives it a curated club. A team that took an automatic club of its own name belongs to no national club.
+- **In the archive** (`data/field-hockey/past-results/*.json`, `data/field-hockey/ranking-results/*.json`) a team is
+  tied by `tieTeam(file, name)` with no event, and only in an edition and division the club rating reads. Everywhere
+  else in the archive a team is no one's. The registry's prefixes were checked against the rating's events; tried on
+  every division of every archived file they would tie teams nobody checked.
+- **Programs fold into their parent.** A team of a program (`programOf`: NorCal Wolves, Omega Blue) is listed on the
+  parent's page with "Program: Omega Blue". A program has no page of its own. An alias needs no page or redirect.
+- **One page per root club** with at least one tied team in an edition with pages: 221 on 2026-12-20, from 562 teams at
+  the live editions and 4,724 in 86 archived editions.
+
+An archived edition with pages under `/tournaments` (an NITQ site this season) is read from its live file alone, so no
+team is listed twice.
+
+### 59.3 One definition of "rated"
+
+The rating's list of events and divisions moved from `scripts/` to `lib/club-rating/` (`rated-events.ts`,
+`nitq-editions.ts`, `nif-editions.ts`, `history-editions.ts`, with the capture types in `capture-config.ts`), so the
+site and the rating read one list. `isRatedArchiveDivision(id, division)` is the site's question. The old modules under
+`scripts/lib/` re-export the new ones, and both rating files rebuild byte for byte (`tests/club-rating-file.test.ts`).
+The site still never imports `scripts/`. `lib/national-clubs/archive.ts` reads no file itself: its list is the
+tournaments family's archive (`lib/tournaments/archive.ts`, §58), so it holds nothing on the Worker or in another
+sport's build, and `lib/past-results/ranking-results.ts` stays the one module that reads `ranking-results/`
+(`tests/ranking-results-file.test.ts`).
+
+### 59.4 Joint squads, and the links with /clubs
+
+- **A joint squad** (`joint` in the registry: RUSH Devils, Alpha/Empower) has a page of its own, which says whose joint
+  squad it is and links each member club's page. Each member's page lists the squad's teams too, each labelled "Joint
+  squad with" the other club, as the archive labels a joint team (§51.3, `TeamTieLinks`).
+- **A registry club's `siteClub`** links its page to `/clubs/<siteClub>` and back. `/clubs/htc` links both of its
+  national pages (HTC CA and HTC FHC). Two were set on 2026-12-20, each with a quote the repository already held, copied
+  into its evidence: NorCal Impact (`norcal-impact`, the club's own page on its U16 silver at the 2026 Cal Cup) and
+  Infinity Sports (`infinity`, the Gilroy Dispatch on Infinity's 2025 Cal Cup title). None was set from a name alone
+  (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
+- **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the
+  registry ties to the squad carry `joint` lists of `clubs.json` clubs, and those must agree (the build fails if they
+  do not). So `/clubs/rush` and `/clubs/vcrd` each link "RUSH Devils, joint squad with VCRD" (or RUSH), and the
+  squad's page links both. On a live event's hub and Clubs page, the squad's California row reads "Joint squad of RUSH
+  and VCRD", each linked to its `/clubs` page.
+- **Where an explicit archive tie and the registry disagree** (a team tied by hand to one `/clubs` club, while the
+  registry ties it to a club whose `siteClub` is another), the test fails and the disagreement is reported. None did on
+  2026-12-20. Many hand ties have no registry tie (Cal Cup boys', adult and mixed divisions, BAFHA, Gold Cup), since
+  those divisions are not rated.
+
+### 59.5 Surfacing and gates
+
+- **Links in.** The More sheet's "National clubs" row, after "Tournaments". A curated club's page at a live event
+  ("Every tournament for SF Hawks"), and one line on each event's Clubs page. The link rows of `/tournaments` and
+  `/clubs`, and each `/clubs/<slug>` with a national page. The sitemap lists the index and every club page.
+- **Gates.** `scripts/lib/prerender-expectations.ts` expects one page per club from the input (the events' files and
+  the archive read from the repository), `scripts/assert-prerender.ts` prints the count, `scripts/smoke-server.sh`
+  checks the sitemap's count and the 404s, `scripts/a11y-axe.mjs` runs the index, AGH, RUSH Devils and HTC CA, and
+  `scripts/assert-budgets.ts` holds the index and the largest club page (NATIONAL_INDEX, NATIONAL_CLUB).
+- **The page cache.** With §58's 253 pages and these 222, `dist/server/prerendered-routes` went from 820,824,780 to
+  979,885,283 bytes (measured 2026-12-21 after `pnpm build:vinext`), so by the rule in `next.config.ts` (at least 2 ×
+  the folder, rounded up to a multiple of 128 MB) `cacheMaxMemorySize` is now **1,920 MB**, from 1,664 MB (1.78 ×).
+- **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
+  below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` take them from the
+  registry's `archiveAddress`, the same function the archive's pages and redirects use.

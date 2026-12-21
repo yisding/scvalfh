@@ -1,6 +1,6 @@
 /**
  * Builds a season's national club rating (DESIGN §52): reads the rated events' games (scripts/lib/club-rating/events.ts)
- * and the club identity file (data/field-hockey/club-rating/club-identity.json), and writes
+ * and the national club registry (data/field-hockey/national-clubs.json, DESIGN §56), and writes
  * data/field-hockey/club-rating/<season>.json, each age group's top clubs with their rank ranges.
  *
  *   pnpm build-club-rating                   the latest season held
@@ -8,7 +8,7 @@
  *   pnpm build-club-rating --check           the forward-chain test instead (§53.1: prints, writes nothing)
  *   pnpm build-club-rating --resamples 50    fewer resamplings, for a quick look
  *
- * It names every team no club ties (add a prefix or a `teams` entry to club-identity.json; tests/club-rating-file.test.ts fails
+ * It names every team no club ties (add a prefix or a `teams` entry to national-clubs.json; tests/club-rating-file.test.ts fails
  * until each is tied or listed), and it fails, writing nothing, when such a team rates into the top (unattachedAbove).
  */
 
@@ -87,7 +87,7 @@ function main(argv: string[]): void {
   if (unattached.length > 0) {
     process.exitCode = 1;
     console.error(
-      `build-club-rating: teams with no club rate into the top; tie them in club-identity.json (${path.relative(REPO_ROOT, file)} left as it was)`,
+      `build-club-rating: teams with no club rate into the top; tie them in national-clubs.json (${path.relative(REPO_ROOT, file)} left as it was)`,
     );
     return;
   }

@@ -16,50 +16,13 @@
  *   - **The champion** is TourneyMachine's own "Champion" line, matched to the division's team by name.
  */
 
-import type { PastDivision, PastEdition, PastGame, PastSource, PastTeam } from '../../lib/past-results/schema';
+import type { PastDivision, PastEdition, PastGame, PastTeam } from '../../lib/past-results/schema';
 import { slugify, uniqueSlug } from '../../lib/festival/festival-names';
 import type { TmPageDivision, TmPageTournament } from '../../lib/sources/tourneymachine-html';
 
-export interface TmEditionConfig {
-  id: string;
-  series: string;
-  tournamentId: string;
-  organizer: string;
-  kind: PastEdition['kind'];
-  region: PastEdition['region'];
-  /** The first and last game days, as the organizer states them; checked against the page's printed dates. */
-  start: string;
-  end: string;
-  venue: string | null;
-  place: string | null;
-  calendarId?: string;
-  next: PastEdition['next'];
-  /** The name the pages use for the edition when TourneyMachine's needs restyling; TourneyMachine's otherwise. */
-  name?: string;
-  /** Pages beyond TourneyMachine's own, each with its quote; TourneyMachine's page is added first. */
-  sources: PastSource[];
-  notes: string[];
-  /** Each division's format when its name does not give one: by TourneyMachine's division name. */
-  formats?: Readonly<Record<string, string>>;
-  /** A sentence per division on how it was decided, from a source: by TourneyMachine's division name. */
-  divisionNotes?: Readonly<Record<string, string>>;
-  /** Team name as TourneyMachine prints it → club slug in data/field-hockey/clubs.json, each checked by hand. */
-  clubs: Readonly<Record<string, string>>;
-  /**
-   * Team name as TourneyMachine prints it → the clubs of data/field-hockey/clubs.json whose joint squad it is (two or
-   * more; DESIGN §51.3), each checked by hand. The team's `club` stays null.
-   */
-  joint?: Readonly<Record<string, readonly string[]>>;
-  clubNote: string | null;
-  /**
-   * Final places a source beyond TourneyMachine prints, by TourneyMachine's division name: team names as TourneyMachine
-   * prints them, first place first; null for a place the source leaves unclear. Each must agree with TourneyMachine's
-   * champion when it names one.
-   */
-  placements?: Readonly<Record<string, ReadonlyArray<string | null>>>;
-  /** TourneyMachine "divisions" that are not a competition (a skills station, a showcase), by name: not read or kept. */
-  skipDivisions?: readonly string[];
-}
+// The capture config's types moved to lib/club-rating/capture-config.ts with the rated editions (DESIGN §59.3).
+import type { TmEditionConfig } from '../../lib/club-rating/capture-config';
+export type { TmEditionConfig };
 
 /** The divisions of the tournament page the edition keeps (`skipDivisions` left out). Throws on a skip it does not print. */
 export function keptTmDivisions<T extends { name: string }>(config: Pick<TmEditionConfig, 'id' | 'skipDivisions'>, divisions: readonly T[]): T[] {

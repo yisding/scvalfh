@@ -1,39 +1,36 @@
 /**
- * Which club a team plays for, from data/field-hockey/club-rating/club-identity.json (DESIGN §52; the file's contract is
- * lib/club-rating/schema.ts). For scripts and tests (node:fs).
+ * Which club a team plays for in the national club rating, from the national club registry
+ * (data/field-hockey/national-clubs.json, DESIGN §52, §56; the file's contract is lib/national-clubs/schema.ts). For
+ * scripts and tests (node:fs).
  *
- * A team's name is tried in this order: an exact `teams` entry; else the club whose `match` prefix is the longest one
- * the name starts with at a word boundary (lower case, a leading age token and TourneyMachine's '*' removed: 'U 16
- * Saints Hockey Rocks' → 'saints hockey rocks'); else no club. A club in a joint squad ranked `together` gives way to
- * the squad.
+ * A team's name is tied by the registry's one rule with no event (lib/national-clubs/registry.ts globalMatcher): an
+ * exact `teams` entry; else the club whose `match` prefix is the longest one the name starts with at a word boundary
+ * (lower case, a leading age token and TourneyMachine's '*' removed: 'U 16 Saints Hockey Rocks' → 'saints hockey
+ * rocks'); else no club. A program (`programOf`) gives way to its parent club, and a club in a joint squad ranked
+ * `together` to the squad.
  */
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { RatingIdentitySchema, type RatingClub, type RatingIdentity } from '../../../lib/club-rating/schema';
+import { loadNationalClubs, globalMatcher } from '../../../lib/national-clubs/registry';
+import type { NationalClubsFile } from '../../../lib/national-clubs/schema';
 import { REPO_ROOT } from './games';
 
-export const IDENTITY_FILE = 'data/field-hockey/club-rating/club-identity.json';
+export { clubMatchText as matchText } from '../../../lib/national-clubs/match';
 
-export function readIdentity(root: string = REPO_ROOT): RatingIdentity {
-  return RatingIdentitySchema.parse(JSON.parse(readFileSync(path.join(root, IDENTITY_FILE), 'utf8')));
+export const IDENTITY_FILE = 'data/field-hockey/national-clubs.json';
+
+export function readIdentity(root: string = REPO_ROOT): NationalClubsFile {
+  return loadNationalClubs(JSON.parse(readFileSync(path.join(root, IDENTITY_FILE), 'utf8')));
 }
 
-/** 'U 16 Saints Hockey Rocks' → 'saints hockey rocks'; 'Blue Star U14*' → 'blue star u14'. */
-export function matchText(team: string): string {
-  return team
-    .replace(/\*/g, '')
-    .trim()
-    .toLowerCase()
-    .replace(/^(u\s?-?\s?\d+|\d+u)\s+/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function startsAtWord(text: string, prefix: string): boolean {
-  // Any letter, mark or digit continues the word ("Aimé" is not "Aim"); a space, hyphen or other sign ends it.
-  return text.startsWith(prefix) && (text.length === prefix.length || !/^[\p{L}\p{M}\p{N}]/u.test(text.slice(prefix.length)));
+/** A club as the rating prints it. */
+export interface RatingClub {
+  slug: string;
+  /** `ratingName` where the registry has one, else `name`. */
+  name: string;
+  state: string | null;
 }
 
 export interface Resolution {
@@ -41,8 +38,10 @@ export interface Resolution {
   club: string | null;
   /** How: a `teams` entry, a prefix, or nothing. */
   via: 'team' | 'prefix' | 'none';
-  /** The club the entry or prefix named, before a joint squad took it. */
+  /** The club the entry or prefix named (a program's parent), before a joint squad took it. */
   matched: string | null;
+  /** The program the entry or prefix named, when it named one. */
+  program?: string;
 }
 
 export interface Resolver {
@@ -50,35 +49,24 @@ export interface Resolver {
   club(slug: string): RatingClub;
 }
 
-export function makeResolver(identity: RatingIdentity): Resolver {
+export function makeResolver(identity: NationalClubsFile): Resolver {
   const clubs = new Map(identity.clubs.map((c) => [c.slug, c]));
-  const prefixes = identity.clubs
-    .flatMap((c) => c.match.map((prefix) => ({ prefix, slug: c.slug })))
-    .sort((a, b) => b.prefix.length - a.prefix.length);
-  const teams = new Map(identity.teams.map((t) => [t.name, t.club]));
+  const tie = globalMatcher(identity);
   const squadOf = new Map<string, string>();
   for (const c of identity.clubs) if (c.joint?.together) for (const m of c.joint.members) squadOf.set(m, c.slug);
 
   return {
     resolve(team) {
-      const name = team.trim();
-      let matched: string | null;
-      let via: Resolution['via'];
-      if (teams.has(name)) {
-        matched = teams.get(name)!;
-        via = 'team';
-      } else {
-        const text = matchText(name);
-        matched = prefixes.find((p) => startsAtWord(text, p.prefix))?.slug ?? null;
-        via = matched ? 'prefix' : 'none';
-      }
+      const { club: named, via } = tie(team);
+      const parent = named === null ? undefined : clubs.get(named)?.programOf;
+      const matched = parent ?? named;
       const club = matched === null ? null : (squadOf.get(matched) ?? matched);
-      return { club, via, matched };
+      return parent === undefined ? { club, via, matched } : { club, via, matched, program: named! };
     },
     club(slug) {
       const c = clubs.get(slug);
       if (!c) throw new Error(`club rating: no club ${slug}`);
-      return c;
+      return { slug: c.slug, name: c.ratingName ?? c.name, state: c.state ?? null };
     },
   };
 }

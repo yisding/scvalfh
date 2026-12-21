@@ -1,5 +1,5 @@
 /**
- * The /festival pages (app/festival/**, DESIGN §35) rendered on the committed data: their params and metadata, the
+ * The festival pages (/tournaments/festival/2026, app/tournaments/**, DESIGN §35, §57) rendered on the committed data: their params and metadata, the
  * hooks the follow script, stylesheet and filter key off, the hub's order, and the copy rules every page keeps
  * (no "eliminat…", no missing score printed as a zero, nothing undefined).
  */
@@ -12,13 +12,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import FestivalLayout from '../../app/festival/layout';
-import FestivalPage, { generateMetadata as hubMetadata } from '../../app/festival/page';
-import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/festival/[division]/page';
-import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/festival/clubs/page';
-import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/festival/clubs/[club]/page';
-import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/festival/schedule/page';
-import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/festival/teams/[team]/page';
 import FestivalPoolTable from '../../components/festival/FestivalPoolTable';
 import PlacementBracket from '../../components/festival/PlacementBracket';
 import { buildDivisionView } from '../../components/festival/division-view';
@@ -33,17 +26,39 @@ import {
 } from '../../lib/festival/festival';
 import { REPO } from '../helpers';
 import { stripTags } from './html-text';
+import { festivalRoutes, params } from './tournament-routes';
+
+// The festival's pages at /tournaments/festival/2026 (DESIGN §57), through the real route files.
+const R = festivalRoutes('festival');
+const BASE = R.base;
+const {
+  Layout: FestivalLayout,
+  Hub: FestivalPage,
+  hubMetadata,
+  Division: DivisionPage,
+  divisionMetadata,
+  divisionParams,
+  Clubs: ClubsPage,
+  clubsMetadata,
+  Club: ClubPage,
+  clubMetadata,
+  clubParams,
+  Schedule: SchedulePage,
+  scheduleMetadata,
+  Team: TeamPage,
+  teamMetadata,
+  teamParams,
+} = R;
 
 const FILE = getFestival();
-const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 
-const hub = render(createElement(FestivalPage));
-const schedule = render(createElement(SchedulePage));
-const clubs = render(createElement(ClubsPage));
+const hub = render(await FestivalPage());
+const schedule = render(await SchedulePage());
+const clubs = render(await ClubsPage());
 const u19 = render(await DivisionPage(params({ division: 'u19' })));
 const u16 = render(await DivisionPage(params({ division: 'u16' })));
-const htc = render(await ClubPage(params({ club: 'htc' })));
+const htc = render(await ClubPage(params({ club: 'htc-fhc' })));
 const sfTeam = FILE.teams.find((t) => t.name === 'San Francisco Hawks U16')!;
 const team = render(await TeamPage(params({ team: sfTeam.slug })));
 const PAGES = { hub, schedule, clubs, u19, u16, htc, team };
@@ -60,12 +75,12 @@ describe('params', () => {
 
 describe('metadata', () => {
   const all: Array<[string, Promise<Metadata> | Metadata]> = [
-    ['/festival', hubMetadata()],
-    ['/festival/schedule', scheduleMetadata()],
-    ['/festival/clubs', clubsMetadata()],
-    ['/festival/u19', divisionMetadata(params({ division: 'u19' }))],
-    ['/festival/clubs/htc', clubMetadata(params({ club: 'htc' }))],
-    [`/festival/teams/${sfTeam.slug}`, teamMetadata(params({ team: sfTeam.slug }))],
+    [BASE, hubMetadata()],
+    [`${BASE}/schedule`, scheduleMetadata()],
+    [`${BASE}/clubs`, clubsMetadata()],
+    [`${BASE}/u19`, divisionMetadata(params({ division: 'u19' }))],
+    [`${BASE}/clubs/htc-fhc`, clubMetadata(params({ club: 'htc-fhc' }))],
+    [`${BASE}/teams/${sfTeam.slug}`, teamMetadata(params({ team: sfTeam.slug }))],
   ];
 
   it('every page: its title, an "Unofficial." description, its canonical, and the root OG card', async () => {
@@ -164,7 +179,7 @@ describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the
       const lists = html.match(/<div class="sx-gamelist[^"]*"/g) ?? [];
       expect(lists.length, name).toBeGreaterThan(0);
       for (const l of lists) expect(l, name).toContain('sx-fest-games');
-      expect(html, name).toMatch(/<a class="sx-game-name" href="\/festival\/teams\/[a-z0-9-]+"/);
+      expect(html, name).toMatch(/<a class="sx-game-name" href="\/tournaments\/festival\/2026\/teams\/[a-z0-9-]+"/);
     }
   });
 
@@ -203,10 +218,10 @@ describe('team names in matches (owner ask, 2026-11-26: tapping a name opens the
 
 describe('a club page’s profile (owner ask, 2026-11-26: hometown, a brief description and the club’s website)', () => {
   it('prints the hometown in its header, its one-line description and a "Club website" link', async () => {
-    const page = render(await ClubPage(params({ club: 'san-francisco-hawks' })));
+    const page = render(await ClubPage(params({ club: 'sf-hawks' })));
     const text = stripTags(page);
     expect(text).toContain('San Francisco, Calif.');
-    // SF Hawks' description is its festival entry's own (festival-clubs.json); its website comes from its page on
+    // SF Hawks' description is its festival entry's own (national-clubs.json); its website comes from its page on
     // this site (data/field-hockey/clubs.json).
     expect(text).toContain('A San Francisco youth club with fall, winter and spring seasons');
     expect(page).toMatch(/href="https:\/\/sfyouthfieldhockey\.com\/"[^>]*>Club website/);
@@ -239,10 +254,10 @@ describe('a division without placement games', () => {
     const list = hub.split('aria-labelledby="divisions"')[1]!.split('</section>')[0]!;
     const row = (short: string) => list.split('<li').find((li) => li.includes(`>${short}</a>`)) ?? '';
     for (const [short, slug] of [['U16', 'u16'], ['U14 Co-Ed', 'u14-coed'], ['Adult', 'adult']]) {
-      expect(row(short), short).toMatch(new RegExp(`href="/festival/${slug}#pools"[^>]*>Pools<`));
+      expect(row(short), short).toMatch(new RegExp(`href="/tournaments/festival/2026/${slug}#pools"[^>]*>Pools<`));
       expect(row(short), short).not.toContain('#bracket');
     }
-    expect(row('U19')).toMatch(/href="\/festival\/u19#bracket"[^>]*>Finals</);
+    expect(row('U19')).toMatch(/href="\/tournaments\/festival\/2026\/u19#bracket"[^>]*>Finals</);
     expect(row('U19')).not.toContain('#pools');
   });
 });
@@ -282,46 +297,48 @@ describe('club and team pages', () => {
     expect(stripTags(htc)).toMatch(/Follow its team/);
   });
 
-  it('/festival/clubs puts the California clubs first', () => {
+  it('the festival’s club index puts the California clubs first', () => {
     const text = stripTags(clubs);
     expect(text.indexOf('Northern California')).toBeLessThan(text.indexOf('Southern California'));
     expect(text.indexOf('Southern California')).toBeLessThan(text.indexOf('Every other club'));
   });
 
-  it('/festival/clubs gives HTC its own hometown and links the two HTC clubs from each other’s rows', () => {
+  it('the festival’s club index gives HTC its own hometown and links the two HTC clubs from each other’s rows', () => {
     // A row runs from its club link to the next row's: the club links are the only bold ones.
     const row = (slug: string, name: string) => {
-      const start = clubs.indexOf(`font-semibold whitespace-normal" href="/festival/clubs/${slug}">${name}</a>`);
+      const start = clubs.indexOf(`font-semibold whitespace-normal" href="/tournaments/festival/2026/clubs/${slug}">${name}</a>`);
       expect(start, slug).toBeGreaterThan(-1);
       const next = clubs.indexOf('font-semibold', start + 1);
       return clubs.slice(start, next === -1 ? undefined : next);
     };
-    const htcRow = row('htc', 'HTC');
+    const htcRow = row('htc-fhc', 'HTC');
     expect(stripTags(htcRow)).toContain('Madison, Conn.');
     expect(stripTags(htcRow)).not.toContain('San Diego');
-    expect(htcRow).toContain('href="/festival/clubs/htc-ca"');
+    expect(htcRow).toContain('href="/tournaments/festival/2026/clubs/htc-ca"');
     expect(stripTags(htcRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC CA (U19)');
     const caRow = row('htc-ca', 'HTC CA');
-    expect(caRow).toContain('href="/festival/clubs/htc"');
+    expect(caRow).toContain('href="/tournaments/festival/2026/clubs/htc-fhc"');
     expect(stripTags(caRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC (U16)');
   });
 
   it('a team page marks its own row in the pool table, lights its division tab and has a Follow control', () => {
     expect(team).toContain('class="relative sx-self"');
-    expect(team).toMatch(/<a class="sx-tab" aria-current="true" href="\/festival\/u16">/);
+    expect(team).toMatch(/<a class="sx-tab" aria-current="true" href="\/tournaments\/festival\/2026\/u16">/);
     expect(stripTags(team)).toContain('saved in this browser only');
   });
 });
 
 describe('the layout', () => {
-  it('renders the marks stylesheet and its children', () => {
-    const html = render(createElement(FestivalLayout as never, { children: createElement('p', null, 'child') } as never));
+  it('renders the marks stylesheet and its children', async () => {
+    const html = render((await FestivalLayout({ children: createElement('p', null, 'child') })) as React.ReactElement);
     expect(html).toContain('@layer base{[data-fest-team]{--sx-fest-pin:none}');
     expect(html).toContain('<p>child</p>');
+    // The way up (DESIGN §57.2): the tournaments index, then the series, before the page.
+    expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>[\s\S]*href="\/tournaments"[\s\S]*href="\/tournaments\/festival"[\s\S]*<\/nav>[\s\S]*<p>child<\/p>/);
   });
 
-  it('hides the tab bar and footer below the 48rem breakpoint (owner ask: on a phone they read as the festival’s)', () => {
-    const html = render(createElement(FestivalLayout as never, { children: null } as never));
+  it('hides the tab bar and footer below the 48rem breakpoint (owner ask: on a phone they read as the festival’s)', async () => {
+    const html = render((await FestivalLayout({ children: null })) as React.ReactElement);
     expect(html).toContain('@media not all and (min-width:48rem){.sx-tabbar,.sx-foot{display:none}');
     expect(html).toContain('body{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}');
   });

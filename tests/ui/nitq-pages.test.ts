@@ -1,6 +1,7 @@
 /**
- * The /nitq pages (app/nitq/**, DESIGN §49, §49.8), rendered on the committed data: the season hub (/nitq), which
- * tracks the qualifiers weekend by weekend, and each site's pages (/nitq/<site>/…), the festival family's
+ * The NITQ pages (app/tournaments/**, DESIGN §49, §49.8, §57), rendered on the committed data: the season hub
+ * (/tournaments/nitq/2026-27), which tracks the qualifiers weekend by weekend, and each site's pages
+ * (/tournaments/nitq-<site>/2027/…), the festival family's
  * (components/festival/pages/*) with the site's own params, metadata, links, follow hooks and copy. Placement games
  * are crossovers, never "finals"; the rules are USA Field Hockey's indoor regulations; SF Hawks, the one California
  * club so far, gets both hubs' California section.
@@ -14,15 +15,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import NitqLayout from '../../app/nitq/layout';
-import SeasonPage, { generateMetadata as seasonMetadata } from '../../app/nitq/page';
-import SiteLayout from '../../app/nitq/[site]/layout';
-import HubPage, { generateMetadata as hubMetadata, generateStaticParams as hubParams } from '../../app/nitq/[site]/page';
-import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/nitq/[site]/[division]/page';
-import ClubsPage, { generateMetadata as clubsMetadata, generateStaticParams as clubsParams } from '../../app/nitq/[site]/clubs/page';
-import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/nitq/[site]/clubs/[club]/page';
-import SchedulePage, { generateMetadata as scheduleMetadata, generateStaticParams as scheduleParams } from '../../app/nitq/[site]/schedule/page';
-import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/nitq/[site]/teams/[team]/page';
+import { generateStaticParams as editionParams } from '../../app/tournaments/[series]/[edition]/page';
+import { generateStaticParams as divisionParamsRoute } from '../../app/tournaments/[series]/[edition]/[division]/page';
+import { generateStaticParams as clubsParamsRoute } from '../../app/tournaments/[series]/[edition]/clubs/page';
+import { generateStaticParams as clubParamsRoute } from '../../app/tournaments/[series]/[edition]/clubs/[club]/page';
+import { generateStaticParams as scheduleParamsRoute } from '../../app/tournaments/[series]/[edition]/schedule/page';
+import { generateStaticParams as teamParamsRoute } from '../../app/tournaments/[series]/[edition]/teams/[team]/page';
 import { crossoversSummary } from '../../components/festival/division-view';
 import { buildNitqSeasonView } from '../../components/festival/nitq-season-view';
 import {
@@ -35,26 +33,54 @@ import {
   nitqSites,
   nitqTeamSlugs,
 } from '../../lib/festival/festival';
-import { NITQ_SEASON, nitqLegacyRedirects, nitqPlaces, nitqWeekends } from '../../lib/festival/nitq-season';
+import { NITQ_SEASON, nitqPlaces, nitqWeekends } from '../../lib/festival/nitq-season';
+import { FESTIVAL_EVENTS } from '../../lib/festival/events';
+import { nitqLegacyRedirects } from '../../lib/tournaments/redirects';
 import { stripTags } from './html-text';
+import { festivalRoutes, nitqSeasonRoutes, params, routesAt } from './tournament-routes';
 
 const KEY = 'nitq/brighton' as const;
 const FILE = getFestival(KEY);
 const EVENT = festivalInfo(KEY);
-const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 const text = (html: string) => stripTags(html).replace(/\s+/g, ' ');
-const SITE = { site: 'brighton' };
+const SITE = {};
+/** Brighton's routes (/tournaments/nitq-brighton/2027/…) and the season hub's (/tournaments/nitq/2026-27). */
+const R = festivalRoutes(KEY);
+const SEASON = nitqSeasonRoutes();
+const BASE = R.base;
+const SEASON_BASE = FESTIVAL_EVENTS.nitq.base;
+/** A site's pages' base, from its slug. */
+const siteBase = (slug: string) => festivalInfo(`nitq/${slug}`).base;
 
-const season = render(createElement(SeasonPage));
-const hub = render(await HubPage(params(SITE)));
-const schedule = render(await SchedulePage(params(SITE)));
-const clubs = render(await ClubsPage(params(SITE)));
-const division = render(await DivisionPage(params({ ...SITE, division: 'u16' })));
-const club = render(await ClubPage(params({ ...SITE, club: 'san-francisco-hawks' })));
-const team = render(await TeamPage(params({ ...SITE, team: 'u16-sf-hawks' })));
+const season = render(await SEASON.Hub());
+const hub = render(await R.Hub(params(SITE)));
+const schedule = render(await R.Schedule(params(SITE)));
+const clubs = render(await R.Clubs(params(SITE)));
+const division = render(await R.Division(params({ ...SITE, division: 'u16' })));
+const club = render(await R.Club(params({ ...SITE, club: 'sf-hawks' })));
+const team = render(await R.Team(params({ ...SITE, team: 'u16-sf-hawks' })));
 const PAGES = { hub, schedule, clubs, division, club, team };
-const collegeville = render(await HubPage(params({ site: 'collegeville' })));
+const collegeville = render(await routesAt('nitq-collegeville', '2027').Hub());
+
+/**
+ * The route params of the NITQ sites' live editions, each as its site's slug and the page's own params. A site's
+ * earlier qualifiers are archived editions of the same series (2025, 2026: DESIGN §58), with pages of their own.
+ */
+const sitesOf = <T extends { series: string; edition: string }>(all: T[]) =>
+  all
+    .filter((p) => p.series.startsWith('nitq-') && p.edition === '2027')
+    .map((p) => {
+      const { series, ...rest } = p;
+      delete (rest as Partial<T>).edition;
+      return { site: series.slice('nitq-'.length), ...(rest as Omit<T, 'series' | 'edition'>) };
+    });
+const hubParams = () => sitesOf(editionParams());
+const scheduleParams = () => sitesOf(scheduleParamsRoute());
+const clubsParams = () => sitesOf(clubsParamsRoute());
+const divisionParams = () => sitesOf(divisionParamsRoute());
+const clubParams = () => sitesOf(clubParamsRoute());
+const teamParams = () => sitesOf(teamParamsRoute());
 
 describe('params', () => {
   const slugs = nitqSites().map((s) => s.site.slug);
@@ -75,19 +101,20 @@ describe('params', () => {
       expect(of(teamParams()).map((p) => p.team), site.slug).toEqual(festivalTeamSlugs(key));
     }
     expect(teamParams().length).toBe(nitqTeamSlugs().length);
-    expect(clubParams()).toContainEqual({ site: 'brighton', club: 'san-francisco-hawks' });
+    expect(clubParams()).toContainEqual({ site: 'brighton', club: 'sf-hawks' });
   });
 
   it('sends each of the old single-site URLs to Brighton’s, permanently, in field hockey’s build alone', () => {
     const redirects = nitqLegacyRedirects(true);
     expect(redirects.map((r) => [r.source, r.destination])).toEqual([
-      ['/nitq/schedule', '/nitq/brighton/schedule'],
-      ['/nitq/clubs', '/nitq/brighton/clubs'],
-      ['/nitq/clubs/:club', '/nitq/brighton/clubs/:club'],
-      ['/nitq/teams/:team', '/nitq/brighton/teams/:team'],
-      ['/nitq/u16', '/nitq/brighton/u16'],
-      ['/nitq/u19', '/nitq/brighton/u19'],
+      ['/nitq/schedule', `${BASE}/schedule`],
+      ['/nitq/clubs', `${BASE}/clubs`],
+      ['/nitq/clubs/:club', `${BASE}/clubs/:club`],
+      ['/nitq/teams/:team', `${BASE}/teams/:team`],
+      ['/nitq/u16', `${BASE}/u16`],
+      ['/nitq/u19', `${BASE}/u19`],
     ]);
+    expect(BASE).toBe('/tournaments/nitq-brighton/2027');
     expect(redirects.every((r) => r.permanent)).toBe(true);
     expect(nitqLegacyRedirects(false)).toEqual([]);
     // No site may take a slug an old URL holds.
@@ -97,13 +124,13 @@ describe('params', () => {
 
 describe('metadata', () => {
   const all: Array<[string, Promise<Metadata> | Metadata]> = [
-    ['/nitq', seasonMetadata()],
-    ['/nitq/brighton', hubMetadata(params(SITE))],
-    ['/nitq/brighton/schedule', scheduleMetadata(params(SITE))],
-    ['/nitq/brighton/clubs', clubsMetadata(params(SITE))],
-    ['/nitq/brighton/u16', divisionMetadata(params({ ...SITE, division: 'u16' }))],
-    ['/nitq/brighton/clubs/san-francisco-hawks', clubMetadata(params({ ...SITE, club: 'san-francisco-hawks' }))],
-    ['/nitq/brighton/teams/u16-sf-hawks', teamMetadata(params({ ...SITE, team: 'u16-sf-hawks' }))],
+    [SEASON_BASE, SEASON.hubMetadata()],
+    [BASE, R.hubMetadata(params(SITE))],
+    [`${BASE}/schedule`, R.scheduleMetadata(params(SITE))],
+    [`${BASE}/clubs`, R.clubsMetadata(params(SITE))],
+    [`${BASE}/u16`, R.divisionMetadata(params({ ...SITE, division: 'u16' }))],
+    [`${BASE}/clubs/sf-hawks`, R.clubMetadata(params({ ...SITE, club: 'sf-hawks' }))],
+    [`${BASE}/teams/u16-sf-hawks`, R.teamMetadata(params({ ...SITE, team: 'u16-sf-hawks' }))],
   ];
 
   it('every page: its title, an "Unofficial." description, its own canonical, and the root OG card', async () => {
@@ -122,13 +149,13 @@ describe('metadata', () => {
   });
 
   it('an unknown param gets a not-found title, not a throw', async () => {
-    expect((await divisionMetadata(params({ ...SITE, division: 'nope' }))).title).toBe('Division not found');
-    expect((await clubMetadata(params({ ...SITE, club: 'nope' }))).title).toBe('Club not found');
-    expect((await teamMetadata(params({ ...SITE, team: 'nope' }))).title).toBe('Team not found');
+    expect((await R.divisionMetadata(params({ ...SITE, division: 'nope' }))).title).toBe('Division not found');
+    expect((await R.clubMetadata(params({ ...SITE, club: 'nope' }))).title).toBe('Club not found');
+    expect((await R.teamMetadata(params({ ...SITE, team: 'nope' }))).title).toBe('Team not found');
   });
 });
 
-describe('the season hub, /nitq', () => {
+describe('the season hub, /tournaments/nitq/2026-27', () => {
   const t = text(season);
   const view = buildNitqSeasonView();
 
@@ -154,7 +181,7 @@ describe('the season hub, /nitq', () => {
     for (const age of view.ages) {
       expect(t).toContain(age.name);
       expect(t).toContain(`NIT ${age.nit}`);
-      for (const g of age.sites) for (const ref of g.teams) expect(season).toContain(`href="/nitq/${g.slug}/teams/${ref.slug}"`);
+      for (const g of age.sites) for (const ref of g.teams) expect(season).toContain(`href="${siteBase(g.slug)}/teams/${ref.slug}"`);
     }
     expect(t).toContain('SF Hawks U19');
     expect(season).toContain(`href="${NITQ_SEASON.qualifiedUrl}"`);
@@ -229,9 +256,9 @@ describe('the season view, on parts of the season', () => {
 describe('a site’s pages', () => {
   it('link only within the site and to the season hub among the event pages', () => {
     for (const [name, html] of Object.entries(PAGES)) {
-      expect(html, name).not.toMatch(/href="\/(festival|shootingstar)/);
-      expect(html, name).toMatch(/href="\/nitq\/brighton\/schedule"/);
-      expect(html, name).toContain('href="/nitq"');
+      expect(html, name).not.toMatch(/href="\/(?:tournaments\/)?(festival|shootingstar)/);
+      expect(html, name).toContain(`href="${BASE}/schedule"`);
+      expect(html, name).toContain(`href="${SEASON_BASE}"`);
       expect(html, name).not.toMatch(/href="\/nitq\/(schedule|clubs|teams|u16|u19)\b/);
     }
   });
@@ -279,7 +306,7 @@ describe('a site’s hub', () => {
     expect(t).toContain('only as to come or final');
     expect(hub).toContain(`href="${EVENT.rulesUrl}"`);
     expect(hub).toContain(`href="${EVENT.infoUrl}"`);
-    expect(hub).toContain('href="/nitq#qualified"');
+    expect(hub).toContain(`href="${SEASON_BASE}#qualified"`);
   });
 });
 
@@ -343,11 +370,15 @@ describe('crossovers', () => {
 
 describe('the layouts', () => {
   it('a site’s ships its teams’ follow marks, keyed off data-nitq-follow; the season’s none', async () => {
-    const site = render(await SiteLayout({ children: createElement('main'), params: Promise.resolve(SITE) } as never));
+    const site = render((await R.Layout({ children: createElement('main') })) as React.ReactElement);
     expect(site).toContain('[data-nitq-follow~=u16-sf-hawks]');
     expect(site).not.toMatch(/\[data-(fest|star)-follow/);
-    const all = render(createElement(NitqLayout, { children: createElement('main') } as never));
+    const all = render((await SEASON.Layout({ children: createElement('main') })) as React.ReactElement);
     expect(all).not.toContain('[data-nitq-follow~=');
+    // Both lead up to their series and /tournaments (DESIGN §57).
+    for (const html of [site, all]) expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
+    expect(site).toContain('href="/tournaments/nitq-brighton"');
+    expect(all).toContain('href="/tournaments/nitq"');
   });
 });
 

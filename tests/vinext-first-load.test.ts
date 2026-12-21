@@ -74,8 +74,8 @@ describe('routePages', () => {
     { route: '/teams/:slug', path: '/teams/b', status: 'rendered' },
     { route: '/teams/:slug', path: '/teams/a', status: 'rendered' },
     { route: '/teams/:slug', path: '/teams/gone', status: 'skipped' },
-    { route: '/festival/schedule', status: 'rendered' },
-    { route: '/festival/:division', path: '/festival/u14', status: 'rendered' },
+    { route: '/tournaments/:series/:edition/schedule', path: '/tournaments/festival/2026/schedule', status: 'rendered' },
+    { route: '/tournaments/:series/:edition/:division', path: '/tournaments/festival/2026/u14', status: 'rendered' },
     { route: '/club-season/:season/day/:date', path: '/club-season/2025-26/day/2026-05-09', status: 'rendered' },
   ];
 
@@ -88,6 +88,7 @@ describe('routePages', () => {
   });
 
   it('never counts a static page beside a dynamic route as the dynamic route\'s', () => {
-    expect(routePages('/festival/[division]', routes)).toEqual(['festival/u14.html']);
+    expect(routePages('/tournaments/[series]/[edition]/[division]', routes)).toEqual(['tournaments/festival/2026/u14.html']);
+    expect(routePages('/tournaments/[series]/[edition]/schedule', routes)).toEqual(['tournaments/festival/2026/schedule.html']);
   });
 });

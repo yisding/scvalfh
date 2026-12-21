@@ -1,6 +1,6 @@
 /**
  * The /festival view builders (components/festival/*-view.ts, festival-model.ts; DESIGN §35) over the committed
- * data/field-hockey/festival.json and festival-clubs.json, and over copies of the file edited in memory: what a
+ * data/field-hockey/festival.json and the festival's clubs in national-clubs.json, and over copies of the file edited in memory: what a
  * pool table ranks, who fills a placement game's side at each stage of its source pool, how a level placement
  * game reads, which slot is "latest" and which "up next" (from statuses, never the clock), how clubs group, and
  * the clock words.
@@ -39,12 +39,16 @@ import { buildScheduleView } from '../../components/festival/schedule-view';
 import { buildTeamView } from '../../components/festival/team-view';
 import type { SiteClubLookup } from '../../components/festival/site-clubs';
 import {
+  FESTIVAL_EVENTS,
   getFestival,
   getFestivalClubsFile,
   resolveFestivalClubs,
   type FestivalFile,
   type FestivalGame,
 } from '../../lib/festival/festival';
+
+/** The festival's pages live at /tournaments/festival/2026 (DESIGN §57). */
+const FESTIVAL_BASE = FESTIVAL_EVENTS.festival.base;
 
 const FILE = getFestival();
 const M = festivalModel('festival');
@@ -514,23 +518,23 @@ describe('clubs and California', () => {
     expect(hub.california.find((g) => g.id === 'norcal')!.clubs.every((c) => c.site !== null)).toBe(true);
   });
 
-  it('/festival/clubs lists California first, then every other club, each once, with all its teams', () => {
+  it('the festival’s club index lists California first, then every other club, each once, with all its teams', () => {
     const view = buildClubIndexView(M, site);
     expect(view.groups.map((g) => g.id)).toEqual(['norcal', 'socal', 'all']);
     const slugs = view.groups.flatMap((g) => g.clubs.map((c) => c.slug));
     expect(slugs.sort()).toEqual(M.clubs.map((c) => c.slug).sort());
     expect(view.groups.flatMap((g) => g.clubs.flatMap((c) => c.teams)).length).toBe(FILE.teams.length);
-    expect(view.groups[2].clubs.map((c) => c.slug)).toContain('htc');
+    expect(view.groups[2].clubs.map((c) => c.slug)).toContain('htc-fhc');
   });
 
-  it('/festival/clubs gives HTC’s East Coast team its own hometown, not this site’s San Diego, and links the two HTC clubs', () => {
+  it('the festival’s club index gives HTC’s East Coast team its own hometown, not this site’s San Diego, and links the two HTC clubs', () => {
     const rows = buildClubIndexView(M, site).groups.flatMap((g) => g.clubs);
-    const htc = rows.find((c) => c.slug === 'htc')!;
+    const htc = rows.find((c) => c.slug === 'htc-fhc')!;
     const ca = rows.find((c) => c.slug === 'htc-ca')!;
     expect(htc.region).toBe('Madison, Conn.');
     expect(ca.region).toBe('San Diego');
-    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: '/festival/clubs/htc-ca', divisions: 'U19' }]);
-    expect(ca.siblings).toEqual([{ slug: 'htc', name: 'HTC', href: '/festival/clubs/htc', divisions: 'U16' }]);
+    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: `${FESTIVAL_BASE}/clubs/htc-ca`, divisions: 'U19' }]);
+    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: `${FESTIVAL_BASE}/clubs/htc-fhc`, divisions: 'U16' }]);
     expect(rows.find((c) => c.slug === 'gateway')!.siblings).toEqual([]);
   });
 
@@ -549,7 +553,7 @@ describe('clubs and California', () => {
   });
 
   it('HTC’s page holds its team and links the other HTC club, with no note on either', () => {
-    const htc = buildClubView('htc', M, site)!;
+    const htc = buildClubView('htc-fhc', M, site)!;
     expect(htc.teams.map((t) => t.card.team.name)).toEqual(['HTC']);
     expect(htc.teams[0].card.note).toBeNull();
     const ca = buildClubView('htc-ca', M, site)!;
@@ -558,15 +562,15 @@ describe('clubs and California', () => {
     expect(ca.california).toBe(true);
     expect(htc.site?.href).toBe('/clubs/htc');
     // Spec §3 (a): the two festival clubs that are one club on this site link each other.
-    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: '/festival/clubs/htc-ca', divisions: 'U19' }]);
-    expect(ca.siblings).toEqual([{ slug: 'htc', name: 'HTC', href: '/festival/clubs/htc', divisions: 'U16' }]);
+    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: `${FESTIVAL_BASE}/clubs/htc-ca`, divisions: 'U19' }]);
+    expect(ca.siblings).toEqual([{ slug: 'htc-fhc', name: 'HTC', href: `${FESTIVAL_BASE}/clubs/htc-fhc`, divisions: 'U16' }]);
     expect(buildClubView('gateway', M, site)!.siblings).toEqual([]);
   });
 });
 
 describe('a club page’s description (DESIGN §35: one sentence of at most 25 words)', () => {
   it('holds for the description each page prints, curated or inherited from this site’s club page', () => {
-    // The schema caps festival-clubs.json's own descriptions; a club without one falls back to its page on this
+    // The schema caps national-clubs.json's own descriptions; a club without one falls back to its page on this
     // site (data/field-hockey/clubs.json), which the schema never sees, so the cap is checked on what renders.
     for (const club of M.clubs) {
       const { description } = buildClubView(club.slug, M)!;

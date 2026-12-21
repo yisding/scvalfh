@@ -224,28 +224,39 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   '/club-calendar',
   '/commits',
   '/recruiting',
-  // The National Hockey Festival (field hockey, DESIGN §35): its three fixed pages; a division, a club and a team
-  // page come from the sitemap.
-  '/festival',
-  '/festival/schedule',
-  '/festival/clubs',
-  // Shooting Star Thanksgiving (DESIGN §37): the same three, under /shootingstar.
-  '/shootingstar',
-  '/shootingstar/schedule',
-  '/shootingstar/clubs',
-  // The National Indoor Tournament Qualifier season (DESIGN §49.8): the season hub, and the Brighton site's three.
-  '/nitq',
-  '/nitq/brighton',
-  '/nitq/brighton/schedule',
-  '/nitq/brighton/clubs',
-  // The NFHCA Winter Escape Showcase (DESIGN §54): the same three, under /winterescape.
-  '/winterescape',
-  '/winterescape/schedule',
-  '/winterescape/clubs',
-  // The Sunshine Showcase's pre-event page (DESIGN §38).
-  '/sunshine',
-  // Last season's club results (DESIGN §44): the hub; an edition and a division page come from the sitemap.
-  '/club-results',
+  // The tournaments (field hockey, DESIGN §57): the index and a series page; the festival's, Shooting Star's and the
+  // Winter Escape's hub, schedule and club index; the NITQ season hub and Brighton's three; the Sunshine Showcase's
+  // pre-event page. A division, a club and a team page of each come from the sitemap.
+  '/tournaments',
+  '/tournaments/festival',
+  '/tournaments/festival/2026',
+  '/tournaments/festival/2026/schedule',
+  '/tournaments/festival/2026/clubs',
+  '/tournaments/shootingstar/2026',
+  '/tournaments/shootingstar/2026/schedule',
+  '/tournaments/shootingstar/2026/clubs',
+  '/tournaments/nitq/2026-27',
+  '/tournaments/nitq-brighton/2027',
+  '/tournaments/nitq-brighton/2027/schedule',
+  '/tournaments/nitq-brighton/2027/clubs',
+  '/tournaments/winter-escape/2027',
+  '/tournaments/winter-escape/2027/schedule',
+  '/tournaments/winter-escape/2027/clubs',
+  '/tournaments/sunshine-showcase/2027',
+  // The archive (DESIGN §44, §58): the index above holds last season's results; a past edition and division, a
+  // ranking-only edition and division and an archive-only series page.
+  '/tournaments/cal-cup',
+  '/tournaments/cal-cup/2026',
+  '/tournaments/cal-cup/2026/u14-girls',
+  '/tournaments/rcc-region-10/2026',
+  '/tournaments/rcc-region-10/2026/u14-girls',
+  // ---- national clubs (DESIGN §59): the index, an ordinary club (AGH), a joint squad (RUSH Devils) and a club with a
+  // page on /clubs (HTC CA).
+  '/national-clubs',
+  '/national-clubs/agh',
+  '/national-clubs/rush-devils',
+  '/national-clubs/htc-ca',
+  // ---- end national clubs
 ]);
 
 function load() {
@@ -324,23 +335,15 @@ async function sampleDynamicRoutes() {
   // The freshman pages exist only in a build with the level (girls soccer, boys basketball): the hub, a league's
   // calendar and a game, each from the sitemap, none in any other build.
   const freshman = [locs.find((p) => p === '/freshman'), first('/freshman/game/'), locs.find((p) => /^\/freshman\/[^/]+$/.test(p))];
-  // The festival's division, club and team pages (field hockey only): /festival/schedule and /festival/clubs share
-  // the division pages' folder and are fixed routes above, not a division.
+  // Each live tournament edition's first division, club and team page (field hockey only): an edition's schedule and
+  // clubs pages share the division pages' folder and are fixed routes above, not a division.
+  const division = (base) => locs.find((p) => p.startsWith(`${base}/`) && /^[^/]+$/.test(p.slice(base.length + 1)) && !/\/(schedule|clubs)$/.test(p));
   const festival = [
-    locs.find((p) => /^\/festival\/[^/]+$/.test(p) && p !== '/festival/schedule' && p !== '/festival/clubs'),
-    first('/festival/clubs/'),
-    first('/festival/teams/'),
-    locs.find((p) => /^\/shootingstar\/[^/]+$/.test(p) && p !== '/shootingstar/schedule' && p !== '/shootingstar/clubs'),
-    first('/shootingstar/clubs/'),
-    first('/shootingstar/teams/'),
-    locs.find((p) => /^\/nitq\/[^/]+$/.test(p) && p !== '/nitq/schedule' && p !== '/nitq/clubs'),
-    first('/nitq/clubs/'),
-    first('/nitq/teams/'),
-    locs.find((p) => /^\/winterescape\/[^/]+$/.test(p) && p !== '/winterescape/schedule' && p !== '/winterescape/clubs'),
-    first('/winterescape/clubs/'),
-    first('/winterescape/teams/'),
-    locs.find((p) => /^\/club-results\/[^/]+$/.test(p)),
-    locs.find((p) => /^\/club-results\/[^/]+\/[^/]+$/.test(p)),
+    ...['/tournaments/festival/2026', '/tournaments/shootingstar/2026', '/tournaments/nitq-brighton/2027', '/tournaments/winter-escape/2027'].flatMap((base) => [
+      division(base),
+      first(`${base}/clubs/`),
+      first(`${base}/teams/`),
+    ]),
   ];
   // Another build: its fixed pages as its sitemap lists them, and the first per-league page of each family.
   const fixed = ROUTES ?? OTHER_BUILD_ROUTES.filter((p) => p === '/' || locs.includes(p));
@@ -365,10 +368,13 @@ if (!FIELD_HOCKEY) {
 }
 /** Whether the build has a BVAL league: the keyboard probe and a fold run use it. */
 const HAS_BVAL = LEAGUES.includes('bval');
-/** The team of the festival follow run: the first /festival/teams/ page in the sitemap (none outside field hockey). */
-const FEST_TEAM = dynamicRoutes.find((p) => p.startsWith('/festival/teams/'))?.slice('/festival/teams/'.length) ?? null;
-/** Shooting Star Thanksgiving's (DESIGN §37): the first /shootingstar/teams/ page, followed on its own list. */
-const STAR_TEAM = dynamicRoutes.find((p) => p.startsWith('/shootingstar/teams/'))?.slice('/shootingstar/teams/'.length) ?? null;
+/** The festival's pages (DESIGN §35, §57) and Shooting Star Thanksgiving's (DESIGN §37). */
+const FEST_PATH = '/tournaments/festival/2026';
+const STAR_PATH = '/tournaments/shootingstar/2026';
+/** The team of the festival follow run: the first festival team page in the sitemap (none outside field hockey). */
+const FEST_TEAM = dynamicRoutes.find((p) => p.startsWith(`${FEST_PATH}/teams/`))?.slice(`${FEST_PATH}/teams/`.length) ?? null;
+/** Shooting Star Thanksgiving's: its first team page, followed on its own list. */
+const STAR_TEAM = dynamicRoutes.find((p) => p.startsWith(`${STAR_PATH}/teams/`))?.slice(`${STAR_PATH}/teams/`.length) ?? null;
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 let serious = 0;
 let checked = 0;
@@ -596,10 +602,10 @@ for (const theme of ['light', 'dark']) {
     // /festival with one followed team (DESIGN §35): the head script stamps html[data-fest-follow] before paint and
     // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
     if (FEST_TEAM && want('pairs', routes.length + 2)) {
-      const label = `/festival (festivalTeams=${FEST_TEAM}) ${tag}`;
+      const label = `${FEST_PATH} (festivalTeams=${FEST_TEAM}) ${tag}`;
       jobs.push({ label, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: { 'scvalfh.festivalTeams': FEST_TEAM } });
-        const page = await open(ctx, '/festival', log);
+        const page = await open(ctx, FEST_PATH, log);
         if (page) {
           const got = await page.evaluate((slug) => {
             const card = document.querySelector(`[data-fest-card="${slug}"]`);
@@ -611,7 +617,7 @@ for (const theme of ['light', 'dark']) {
           if (!(got.stamp ?? '').split(' ').includes(FEST_TEAM)) {
             failRun(label, `stamped data-fest-follow=${got.stamp}, expected it to hold ${FEST_TEAM}`, log);
           }
-          if (got.card === null) failRun(label, `no [data-fest-card="${FEST_TEAM}"] card on /festival`, log);
+          if (got.card === null) failRun(label, `no [data-fest-card="${FEST_TEAM}"] card on ${FEST_PATH}`, log);
           else if (!got.card) failRun(label, `the [data-fest-card="${FEST_TEAM}"] card stays hidden`, log);
           await check(page, label, log);
           await page.close();
@@ -623,10 +629,10 @@ for (const theme of ['light', 'dark']) {
     // /shootingstar with one followed team (DESIGN §37), on its own list and attribute: the head script stamps html[data-fest-follow] before paint and
     // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
     if (STAR_TEAM && want('pairs', routes.length + 3)) {
-      const label = `/shootingstar (shootingStarTeams=${STAR_TEAM}) ${tag}`;
+      const label = `${STAR_PATH} (shootingStarTeams=${STAR_TEAM}) ${tag}`;
       jobs.push({ label, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: { 'scvalfh.shootingStarTeams': STAR_TEAM } });
-        const page = await open(ctx, '/shootingstar', log);
+        const page = await open(ctx, STAR_PATH, log);
         if (page) {
           const got = await page.evaluate((slug) => {
             const card = document.querySelector(`[data-fest-card="${slug}"]`);
@@ -638,7 +644,7 @@ for (const theme of ['light', 'dark']) {
           if (!(got.stamp ?? '').split(' ').includes(STAR_TEAM)) {
             failRun(label, `stamped data-star-follow=${got.stamp}, expected it to hold ${STAR_TEAM}`, log);
           }
-          if (got.card === null) failRun(label, `no [data-fest-card="${STAR_TEAM}"] card on /shootingstar`, log);
+          if (got.card === null) failRun(label, `no [data-fest-card="${STAR_TEAM}"] card on ${STAR_PATH}`, log);
           else if (!got.card) failRun(label, `the [data-fest-card="${STAR_TEAM}"] card stays hidden`, log);
           await check(page, label, log);
           await page.close();

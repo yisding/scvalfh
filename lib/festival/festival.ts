@@ -1,16 +1,17 @@
 /**
  * The read API for the tournaments of lib/festival/events.ts (DESIGN §35, §37, §49.8), each by its `FestivalKey`:
- * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
- * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
- * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
+ * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and the event's
+ * clubs in data/field-hockey/national-clubs.json (which club each team plays for, researched by hand, DESIGN §56). The
+ * 2026 National Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
  * (/shootingstar) is `shootingstar`; the NFHCA Winter Escape Showcase (/winterescape) is `winterescape`. Each National
  * Indoor Tournament Qualifier site read so far (/nitq/<site>) is `nitq/<site>`: its file is its entry in the season's
- * data/field-hockey/nitq.json (scripts/fetch-nitq.ts), all sites share nitq-clubs.json, and nitq-qualified.json holds
- * USA Field Hockey's own lists of who went on.
+ * data/field-hockey/nitq.json (scripts/fetch-nitq.ts), all sites share the registry's `nitq` event, and
+ * nitq-qualified.json holds USA Field Hockey's own lists of who went on.
  *
  * Every file is imported so the build bundles them (a Worker has no project filesystem) and validated once at
- * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
- * data/field-hockey/clubs.json. A bad file fails at import, and so `pnpm test` and the build fail.
+ * module scope (the registry by lib/national-clubs/national-clubs.ts, with the one join its schema cannot see, every
+ * club's `siteClub` against data/field-hockey/clubs.json). A bad file fails at import, and so `pnpm test` and the
+ * build fail.
  *
  * Field hockey's alone (lib/sports/current.ts HAS_FESTIVAL): another sport's build reads none of the files, every
  * getter returns an empty festival (and no NITQ site), and the routes are 404s there.
@@ -21,21 +22,17 @@
  */
 
 import bundled from '../../data/field-hockey/festival.json';
-import bundledClubs from '../../data/field-hockey/festival-clubs.json';
 import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
-import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
 import bundledNitq from '../../data/field-hockey/nitq.json';
-import bundledNitqClubs from '../../data/field-hockey/nitq-clubs.json';
 import bundledNitqQualified from '../../data/field-hockey/nitq-qualified.json';
 import bundledWinterEscape from '../../data/field-hockey/winterescape.json';
-import bundledWinterEscapeClubs from '../../data/field-hockey/winterescape-clubs.json';
 import { validateData } from '../data-file';
-import { getClub } from '../players/clubs';
+import { getNationalClubs } from '../national-clubs/national-clubs';
+import { eventClubs, eventMatcher, type EventClub, type EventClubs } from '../national-clubs/registry';
 import { FESTIVAL_EVENTS, nitqSiteEvent, type FestivalEventId, type FestivalEventInfo } from './events';
 import { NITQ_SEASON, type NitqSite } from './nitq-season';
 import { NitqOfficialFileSchema, NitqSeasonFileSchema, type NitqOfficialFile, type NitqSeasonFile } from './nitq-schema';
-import { FestivalClubsFileSchema, type FestivalClubsFile } from './festival-clubs-schema';
-import { automaticClubName, clubMatchText, displayTeamName, matchesPrefix, slugify, uniqueSlug } from './festival-names';
+import { automaticClubName, displayTeamName, slugify, uniqueSlug } from './festival-names';
 import { FestivalFileSchema, type FestivalFile, type FestivalGame } from './festival-schema';
 
 export type {
@@ -53,7 +50,10 @@ export type {
   FestivalTournament,
   FestivalVenue,
 } from './festival-schema';
-export type { FestivalClubEvidence, FestivalClubsFile, FestivalCuratedClub } from './festival-clubs-schema';
+export type { ClubEvidence as FestivalClubEvidence } from '../national-clubs/schema';
+/** An event's clubs (lib/national-clubs/registry.ts eventClubs): the shape each event's own clubs file had. */
+export type FestivalClubsFile = EventClubs;
+export type FestivalCuratedClub = EventClub;
 export { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, placementNouns, type FestivalEventId, type FestivalEventInfo } from './events';
 
 /**
@@ -79,23 +79,6 @@ export function loadFestival(raw: unknown): FestivalFile {
   return validateData('festival', FestivalFileSchema, raw);
 }
 
-/**
- * Parse `raw` against the clubs contract, then check that every `siteClub` is a club in data/field-hockey/clubs.json.
- * Throws on the first failure.
- */
-export function loadFestivalClubs(
-  raw: unknown,
-  hasClub: (slug: string) => boolean = (s) => getClub(s) !== undefined,
-): FestivalClubsFile {
-  const file = validateData('festival-clubs', FestivalClubsFileSchema, raw);
-  for (const c of file.clubs) {
-    if (c.siteClub !== null && !hasClub(c.siteClub)) {
-      throw new Error(`festival-clubs: ${c.slug} names siteClub ${c.siteClub}, which is not a club in data/field-hockey/clubs.json`);
-    }
-  }
-  return file;
-}
-
 const EMPTY: FestivalFile = {
   fetchedAt: '1970-01-01T00:00:00.000Z',
   sourceVersion: 'none',
@@ -116,7 +99,7 @@ const EMPTY: FestivalFile = {
   games: [],
 };
 
-const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], clubs: [] };
+const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], clubs: [], teams: [] };
 
 /**
  * Each event's file, validated, in field hockey's build; the empty festival in any other. The test is the literal
@@ -158,7 +141,7 @@ const EMPTY_OFFICIAL: NitqOfficialFile = { fetchedAt: '1970-01-01T00:00:00Z', ur
 
 const NITQ_FILE: NitqSeasonFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadNitqSeason(bundledNitq) : EMPTY_SEASON;
 const NITQ_OFFICIAL: NitqOfficialFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadNitqOfficial(bundledNitqQualified) : EMPTY_OFFICIAL;
-const NITQ_CLUBS: FestivalClubsFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledNitqClubs) : EMPTY_CLUBS;
+const NITQ_CLUBS: FestivalClubsFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? eventClubs(getNationalClubs(), 'nitq') : EMPTY_CLUBS;
 
 /** Every NITQ site read so far, in the host table's order, with its file. */
 export interface NitqSiteData {
@@ -189,12 +172,12 @@ const FILES: ReadonlyMap<FestivalKey, FestivalFile> = new Map<FestivalKey, Festi
   ...NITQ_SITES.map((s) => [s.key, s.file] as [FestivalKey, FestivalFile]),
 ]);
 
-/** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
+/** Each event's clubs in the national club registry (lib/national-clubs/registry.ts eventClubs), in field hockey's build only. */
 const CLUBS_FILES: ReadonlyMap<FestivalKey, FestivalClubsFile> = new Map<FestivalKey, FestivalClubsFile>([
-  ['festival', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS],
-  ['shootingstar', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS],
-  ['winterescape', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadFestivalClubs(bundledWinterEscapeClubs) : EMPTY_CLUBS],
-  // One curated file for the season: a club is the same club at every site.
+  ['festival', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? eventClubs(getNationalClubs(), 'festival') : EMPTY_CLUBS],
+  ['shootingstar', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? eventClubs(getNationalClubs(), 'shootingstar') : EMPTY_CLUBS],
+  ['winterescape', (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? eventClubs(getNationalClubs(), 'winterescape') : EMPTY_CLUBS],
+  // One list of clubs for the season: a club is the same club at every site.
   ...NITQ_SITES.map((s) => [s.key, NITQ_CLUBS] as [FestivalKey, FestivalClubsFile]),
 ]);
 
@@ -214,12 +197,12 @@ export function getFestival(key: FestivalKey = 'festival'): FestivalFile {
   return known(FILES, key);
 }
 
-/** A tournament's whole curated clubs file (its sources and checkedOn as well as the clubs). */
+/** A tournament's clubs as the registry gives them (its sources and checkedOn as well as the clubs and team ties). */
 export function getFestivalClubsFile(key: FestivalKey = 'festival'): FestivalClubsFile {
   return known(CLUBS_FILES, key);
 }
 
-/** The NITQ season's curated clubs file. */
+/** The NITQ season's clubs. */
 export function getNitqClubsFile(): FestivalClubsFile {
   return NITQ_CLUBS;
 }
@@ -239,7 +222,7 @@ export function festivalInfo(key: FestivalKey): FestivalEventInfo {
 
 // ---------------------------------------------------------------- clubs
 
-/** A club at the festival: a curated one (festival-clubs.json) or one made from a team name no curated club matches. */
+/** A club at the festival: a curated one (the event's clubs in national-clubs.json) or one made from a team name no curated club matches. */
 export interface FestivalClub {
   slug: string;
   name: string;
@@ -270,17 +253,14 @@ export interface ResolvedFestivalClubs {
 }
 
 /**
- * Which club each team plays for. A team joins the curated club with the longest `match` prefix its name starts
- * with (clubMatchText: lower case, leading age token removed), at a word boundary. Prefixes are unique across clubs
- * (festival-clubs-schema invariant 1), and two different prefixes of one name cannot be the same length, so the
- * longest is never a tie. A team no curated club matches gets an automatic club named by automaticClubName ('AGH U16
- * 2' → 'AGH'), shared by every such team of that name, whose slug takes '-2' if a curated club already has it.
- * Pure and deterministic.
+ * Which club each team plays for (lib/national-clubs/match.ts, DESIGN §56): the event's own tie of the team's name if
+ * it has one (a club, or none), else the curated club with the longest `match` prefix its name starts with
+ * (clubMatchText: lower case, leading age token removed), at a word boundary. A team neither ties gets an automatic
+ * club named by automaticClubName ('AGH U16 2' → 'AGH'), shared by every such team of that name, whose slug takes
+ * '-2' if a curated club already has it. Pure and deterministic.
  */
 export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClubsFile): ResolvedFestivalClubs {
-  const prefixes = clubs.clubs
-    .flatMap((c) => c.match.map((m) => ({ prefix: m, slug: c.slug })))
-    .sort((a, b) => b.prefix.length - a.prefix.length);
+  const tie = eventMatcher(clubs);
   const taken = new Set(clubs.clubs.map((c) => c.slug));
   const out = new Map<string, FestivalClub>(
     clubs.clubs.map((c) => [
@@ -304,8 +284,7 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
   const automatic = new Map<string, string>();
   const clubOfTeam = new Map<string, string>();
   for (const team of festival.teams) {
-    const text = clubMatchText(team.name);
-    let slug = prefixes.find((p) => matchesPrefix(text, p.prefix))?.slug;
+    let slug: string | undefined = tie(team.name).club ?? undefined;
     if (slug === undefined) {
       const name = automaticClubName(team.name);
       const base = slugify(name) || 'club';

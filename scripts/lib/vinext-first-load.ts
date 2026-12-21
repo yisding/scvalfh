@@ -86,7 +86,7 @@ export interface PrerenderedRoute {
 /**
  * A route as Next's stats name it (`/teams/[slug]`) to the pages vinext prerendered for it (`teams/<slug>.html`), read
  * from the prerender's own record of which route made each page, so a static page beside a dynamic one
- * (`/festival/schedule` beside `/festival/[division]`) is never counted as the dynamic route's.
+ * (`/tournaments/[series]/[edition]/schedule` beside `…/[edition]/[division]`) is never counted as the dynamic route's.
  */
 export function routePages(route: string, routes: readonly PrerenderedRoute[]): string[] {
   const pattern = route.replace(/\[([^\]/]+)\]/g, ':$1');

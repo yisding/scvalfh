@@ -850,7 +850,7 @@
   @media (hover: none), (pointer: coarse) { a.sx-game-name { pointer-events: none; } }
   /* The festival's game rows have no game page to open (DESIGN §35): a tap on a team's name opens the team. */
   @media (hover: none), (pointer: coarse) { .sx-fest-games a.sx-game-name { pointer-events: auto; } }
-  /* The rows with no logo (`.sx-fest-games`: the festival's, /club-results', the club season's): the note line starts
+  /* The rows with no logo (`.sx-fest-games`: the festival's, the archive's, the club season's): the note line starts
      under the names. The site's other rows indent it 2rem, the logo and its gap, which here only pushed it off the
      names' edge. */
   .sx-fest-games .sx-game-note { padding-left: 0; }
@@ -876,7 +876,7 @@
   /* A day's note ends in its round's link after a " · ": the margin a festival's "Bracket" link takes doubled the gap,
      and when the link wrapped it started its line 0.5rem in from the names. */
   .sx-club-games .sx-game-note > a { margin-left: 0; }
-  /* Their status slot's first line can be a start time (/club-results', the club season's): "10:00 AM" is 64px at the
+  /* Their status slot's first line can be a start time (the archive's, the club season's): "10:00 AM" is 64px at the
      slot's 13px, wider than the 3.5rem a 320px phone gives it, so these lists keep 4rem there. */
   @container games (max-width: 19.99rem) { .sx-fest-games .sx-game-grid { grid-template-columns: 4rem minmax(0, 1fr) auto; } }
   .sx-games-solo { grid-template-columns: minmax(0, 1fr) !important; }   /* a single game that takes the column's full width (a team's next game) */

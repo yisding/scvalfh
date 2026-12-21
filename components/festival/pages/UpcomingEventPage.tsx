@@ -12,14 +12,15 @@ import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '.
 import { getClubEvents } from '../../../lib/players/club-events';
 import { getClub } from '../../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../lib/players/clubs-schema';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
-import { pastEditionForPage } from '../../../lib/past-results/past-results';
-import { editionHref } from '../../past-results/past-results-view';
+import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { editionOfUpcoming } from '../../../lib/tournaments/registry';
+import { lastArchiveEdition } from '../../../lib/tournaments/tournaments';
 import type { RegionId } from '../../../lib/types';
 
 /**
- * The page of a tournament whose schedule is not out yet (DESIGN §38): /sunshine (and /winterescape until its
- * schedule was posted, §38.5), rendered by a thin route file with its event. One page, not the family of six: there are no teams, pools or games to
+ * The page of a tournament whose schedule is not out yet (DESIGN §38): the Sunshine Showcase's
+ * /tournaments/sunshine-showcase/2027 (and the Winter Escape's until its schedule was posted, §38.5), an announced
+ * edition's page as app/tournaments/[series]/[edition]/page.tsx renders it (DESIGN §57). One page, not the family of six: there are no teams, pools or games to
  * show until TourneyMachine has them. It says so first, then what the organizer has posted (dates, place,
  * divisions, the format, game hours), the site's clubs entered (data/field-hockey/club-events.json's Northern
  * California entrants, and any club the registry names from its own page), where the schedule will appear, and the
@@ -104,8 +105,8 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   const e = UPCOMING_EVENTS[event];
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
   const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
-  // Last year's edition on this site (DESIGN §44), when /club-results has it.
-  const archived = HAS_CLUB_RESULTS ? pastEditionForPage(e.base) : null;
+  // Last year's edition on this site (DESIGN §44), found through the series (DESIGN §58.4).
+  const archived = lastArchiveEdition(editionOfUpcoming(event));
 
   return (
     <div className="pb-section-lg">
@@ -135,8 +136,8 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
           {archived ? (
             <p className="m-0">
               Last year’s results, every division’s pool tables and scores:{' '}
-              <Link href={editionHref(archived)} prefetch={false} className="sx-action">
-                {archived.name}
+              <Link href={archived.path} prefetch={false} className="sx-action">
+                {archived.file.name}
               </Link>
               {e.lastEdition ? (
                 <>

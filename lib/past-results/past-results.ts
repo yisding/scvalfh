@@ -1,7 +1,8 @@
 /**
  * The read API for last season's club results (DESIGN §44): every file in data/field-hockey/past-results/, one per
  * finished edition (lib/past-results/schema.ts), and data/field-hockey/past-results-missing.json, the events whose
- * last edition published no results we could find.
+ * last edition published no results we could find. Each edition's pages are /tournaments/<series>/<edition>
+ * (lib/tournaments/archive.ts, DESIGN §58); /club-results redirects there.
  *
  * READ AT BUILD TIME, NEVER IMPORTED, as lib/ncva/ncva.ts reads the NCVA files (its header has the full rules). An
  * edition is hundreds of games (a national event's file is near a megabyte) and every page that shows one is
@@ -102,6 +103,23 @@ export function readPastEditions(root: string, joins: PastJoins = SITE_JOINS): P
   );
 }
 
+/**
+ * Each edition file's id and series under `root`, read without the schema: what next.config.ts' redirects need at
+ * config time (lib/tournaments/redirects.ts clubResultsRedirects, DESIGN §58.5). The build reads and checks the files
+ * whole (readPastEditions), so a bad file still fails it. [] when the folder is not there.
+ */
+export function readPastEditionKeys(root: string): Array<{ id: string; series: string }> {
+  const dir = path.join(root, PAST_RESULTS_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => {
+      const { id, series } = JSON.parse(readFileSync(path.join(dir, f), 'utf8')) as { id: string; series: string };
+      return { id, series };
+    });
+}
+
 let cached: readonly PastEdition[] | null = null;
 
 function editions(): readonly PastEdition[] {
@@ -151,15 +169,6 @@ export function pastEditionForCalendarEvent(calendarId: string): { edition: Past
     .filter((e) => e.next.calendarId === calendarId)
     .at(-1);
   return previous ? { edition: previous, relation: 'previous' } : null;
-}
-
-/** The last archived edition of the event whose page on this site is `href` ('/sunshine', '/festival'). */
-export function pastEditionForPage(href: string): PastEdition | null {
-  return (
-    editions()
-      .filter((e) => e.next.href === href)
-      .at(-1) ?? null
-  );
 }
 
 export interface PastClubTeam {

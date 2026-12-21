@@ -1,12 +1,15 @@
 import { festivalInfo, festivalSlots, festivalTeamSlugs, getFestival, hasFestival, type FestivalKey } from '../../../lib/festival/festival';
 import { shortRefreshWindows } from '../../../lib/festival/festival-crons';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import type { TournamentEdition } from '../../../lib/tournaments/registry';
+import TournamentCrumbs from '../../tournaments/TournamentCrumbs';
+import { editionCrumbs } from '../../tournaments/tournaments-view';
 import FestivalFollowSync from '../FestivalFollowSync';
 import FestivalLiveWindow from '../FestivalLiveWindow';
 import { buildFestivalFollowCss } from '../follow-css';
 
 /**
- * Every page of an event (DESIGN §35, §37), as app/festival/layout.tsx and app/shootingstar/layout.tsx render it: the
+ * Every page of an event (DESIGN §35, §37), as EditionLayout below renders it for the festival family's events: the
  * followed-team stylesheet, generated from the event's team slugs (components/festival/follow-css.ts), which turns
  * the head script's `<html data-fest-follow>` (Shooting Star: `data-star-follow`) stamp into stars and bold names
  * before first paint; the client cleanup of followed slugs the event no longer has; and, while the file has a game in
@@ -64,7 +67,7 @@ export function EventLayout({ event, children }: { event: OwnEvent; children: Re
 }
 
 /**
- * Every /nitq page (DESIGN §49.8): the phone chrome rule. The season's sites share one follow list, but no page
+ * Every NITQ page (DESIGN §49.8): the season hub and each site's. The phone chrome rule. The season's sites share one follow list, but no page
  * carries every site's slugs: a site's layout (NitqSiteLayout) marks its own teams, and the season hub marks the
  * teams it lists. So the stale-follow cleanup, which needs every slug the season has, is left out: a followed team
  * that withdraws simply marks nothing.
@@ -79,7 +82,7 @@ export function NitqLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** One NITQ site's pages (/nitq/<site>/…): its followed-team marks, and the live clock while a game is in progress. */
+/** One NITQ site's pages (/tournaments/nitq-<site>/2027/…): its followed-team marks, and the live clock while a game is in progress. */
 export function NitqSiteLayout({ site, children }: { site: string; children: React.ReactNode }) {
   const key: FestivalKey = `nitq/${site}`;
   if (!HAS_FESTIVAL || !hasFestival(key)) return children;
@@ -91,4 +94,31 @@ export function NitqSiteLayout({ site, children }: { site: string; children: Rea
       {children}
     </>
   );
+}
+
+/**
+ * Every page of a tournament edition, /tournaments/<series>/<edition>/… (DESIGN §57.2), by the edition's kind: an
+ * event of the festival family its EventLayout; an NITQ site the season's chrome rule and its own marks (NitqLayout
+ * around NitqSiteLayout, as the /nitq and /nitq/<site> layouts nested them); the NITQ season hub NitqLayout; an
+ * announced event's page nothing. Then the way up (TournamentCrumbs), above the page's own header.
+ */
+export function EditionLayout({ edition, children }: { edition: TournamentEdition; children: React.ReactNode }) {
+  if (!HAS_FESTIVAL) return children;
+  const page = (
+    <>
+      <TournamentCrumbs crumbs={editionCrumbs(edition)} />
+      {children}
+    </>
+  );
+  if (edition.kind === 'season') return <NitqLayout>{page}</NitqLayout>;
+  const key = edition.festivalKey;
+  if (edition.state !== 'live' || key === null) return page;
+  if (key.startsWith('nitq/')) {
+    return (
+      <NitqLayout>
+        <NitqSiteLayout site={key.slice('nitq/'.length)}>{page}</NitqSiteLayout>
+      </NitqLayout>
+    );
+  }
+  return <EventLayout event={key as OwnEvent}>{page}</EventLayout>;
 }

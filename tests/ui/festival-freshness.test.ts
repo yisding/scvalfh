@@ -5,22 +5,24 @@
  * poll, driven with a fake fetch, clock and tab, asks the right page, says so once on a change and otherwise keeps
  * quiet, and never polls when it cannot tell.
  */
-import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import ClubsPage from '../../app/festival/clubs/page';
-import FestivalPage from '../../app/festival/page';
 import {
   FEST_STAMP_ATTR,
   FRESHNESS_EVERY_MS,
   FRESHNESS_URL,
+  freshnessUrl,
   freshnessVerdict,
   pollFreshness,
   stampIn,
   type FreshnessEnv,
 } from '../../components/festival/freshness-poll';
-import { festivalResultsStamp, getFestival } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalResultsStamp, getFestival } from '../../lib/festival/festival';
+import { festivalRoutes } from './tournament-routes';
+
+// The festival's hub and club index, at /tournaments/festival/2026 (DESIGN §57), through the real route files.
+const { Hub: FestivalPage, Clubs: ClubsPage } = festivalRoutes('festival');
 
 const FILE = getFestival();
 const OWN = '2026-11-26T17:08:00.000Z';
@@ -75,10 +77,12 @@ function fakeBrowser(bodies: Array<string | Error>, visible = true) {
 }
 
 describe('the scores stamp on the pages', () => {
-  it('every festival page prints the stamp of the results, the polled page included', () => {
-    expect(FRESHNESS_URL).toBe('/festival/clubs');
-    const clubs = renderToStaticMarkup(createElement(ClubsPage));
-    const hub = renderToStaticMarkup(createElement(FestivalPage));
+  it('every festival page prints the stamp of the results, the polled page included', async () => {
+    expect(FRESHNESS_URL).toBe('/tournaments/festival/2026/clubs');
+    // A literal in the import-free leaf: the festival's club index under its edition's base (lib/tournaments/registry.ts).
+    expect(FRESHNESS_URL).toBe(freshnessUrl(FESTIVAL_EVENTS.festival.base));
+    const clubs = renderToStaticMarkup(await ClubsPage());
+    const hub = renderToStaticMarkup(await FestivalPage());
     const stamp = festivalResultsStamp(FILE);
     expect(stamp).toMatch(/^[0-9a-f]{8}$/);
     expect(stampIn(clubs)).toBe(stamp);

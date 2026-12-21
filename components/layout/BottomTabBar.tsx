@@ -2,7 +2,7 @@ import { getFetchedAt, getScoresLandingDate } from '../../lib/data';
 import { formatStamp } from '../../lib/format';
 import { HOME_IS_CLUB_SEASON, homeExact } from '../../lib/home';
 import { LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../lib/sports/current';
+import { HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../lib/sports/current';
 import type { LeagueId, TeamSlug } from '../../lib/types';
 
 import MoreMenu, { type MoreMenuLink } from './MoreMenu';
@@ -78,28 +78,18 @@ export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
   : undefined;
 
 /**
- * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The National
- * Hockey Festival's results (field hockey, HAS_FESTIVAL; DESIGN §35) sit after History: a sheet row, not a tab or a
+ * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The tournaments
+ * (field hockey, HAS_FESTIVAL; DESIGN §35, §57) sit after History: one sheet row to /tournaments, not a tab or a
  * footer entry, which tests/ui/tab-labels.test.ts and tests/ui/attribution.test.ts pin.
  */
 export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: ARCHIVE_PATH, label: NAV_LABELS.history },
-  ...(HAS_FESTIVAL
-    ? [
-        { href: '/festival', label: 'Festival' },
-        { href: '/shootingstar', label: 'Shooting Star' },
-        // USA Field Hockey's National Indoor Tournament Qualifier at Brighton, Dec 19-20 (DESIGN §49).
-        { href: '/nitq', label: 'Indoor qualifier' },
-        // The NFHCA Winter Escape Showcase at Sanford, Fla., Jan 15-17 (DESIGN §54).
-        { href: '/winterescape', label: 'Winter Escape' },
-        // The Sunshine Showcase, before its schedule is out (DESIGN §38).
-        { href: '/sunshine', label: 'Sunshine Showcase' },
-      ]
-    : []),
-  // Last season's club results (DESIGN §44).
-  ...(HAS_CLUB_RESULTS ? [{ href: '/club-results', label: 'Club results' }] : []),
+  // Every tournament this site has pages for, last season's results among them (DESIGN §57, §58): one row to the index.
+  ...(HAS_FESTIVAL ? [{ href: '/tournaments', label: 'Tournaments' }] : []),
+  // The clubs of those tournaments, from every state (DESIGN §59), right after them.
+  ...(HAS_NATIONAL_CLUBS ? [{ href: '/national-clubs', label: 'National clubs' }] : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
 ];

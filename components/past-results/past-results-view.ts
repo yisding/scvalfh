@@ -1,7 +1,8 @@
 /**
- * The views of /club-results (DESIGN §44): last season's results of the club tournaments and national events Northern
- * California club teams play in, from lib/past-results/past-results.ts. Pure: every builder takes the editions it
- * reads, so tests feed files built in memory; the pages call them with the bundled ones.
+ * The views of the archive's tournament pages (DESIGN §44, §58): the finished editions of data/field-hockey/past-results
+ * (last season's results of the club tournaments and national events Northern California club teams play in) and
+ * ranking-results, each at /tournaments/<series>/<edition> (lib/tournaments/registry.ts archiveAddress). Pure: every
+ * builder takes the editions it reads, so tests feed files built in memory; the pages call them with the files.
  *
  * What the pages say about a team is only what its edition's source states or what its games add up to:
  *   - its **record**: wins, losses and ties over every game with a score, a level game a source still names a
@@ -17,14 +18,14 @@ import { dateSpan, ordinal, shortDate } from '../../lib/format';
 import type { PastDivision, PastEdition, PastGame, PastMissingEvent, PastPoolRow, PastRegion, PastTeam } from '../../lib/past-results/past-results';
 import { teamClubSlugs } from '../../lib/past-results/schema';
 import type { RegionId } from '../../lib/types';
+import { archiveAddress, editionOfShortPath } from '../../lib/tournaments/registry';
 
-export const CLUB_RESULTS_BASE = '/club-results';
-
-export function editionHref(e: Pick<PastEdition, 'id'>): string {
-  return `${CLUB_RESULTS_BASE}/${e.id}`;
+/** An archived edition's page: /tournaments/<series>/<edition> (DESIGN §58). */
+export function editionHref(e: Pick<PastEdition, 'id' | 'series'>): string {
+  return archiveAddress(e).path;
 }
 
-export function divisionHref(e: Pick<PastEdition, 'id'>, d: Pick<PastDivision, 'slug'>): string {
+export function divisionHref(e: Pick<PastEdition, 'id' | 'series'>, d: Pick<PastDivision, 'slug'>): string {
   return `${editionHref(e)}/${d.slug}`;
 }
 
@@ -38,7 +39,7 @@ export function rosterAnchor(t: Pick<PastTeam, 'key'>): string {
   return `roster-${t.key}`;
 }
 
-export function teamHref(e: Pick<PastEdition, 'id'>, d: Pick<PastDivision, 'slug'>, t: Pick<PastTeam, 'key'>): string {
+export function teamHref(e: Pick<PastEdition, 'id' | 'series'>, d: Pick<PastDivision, 'slug'>, t: Pick<PastTeam, 'key'>): string {
   return `${divisionHref(e, d)}#${teamAnchor(t)}`;
 }
 
@@ -200,9 +201,13 @@ export interface NextLink {
   label: string;
 }
 
-/** Where the next edition is on this site: its own page, else its club-calendar entry. */
+/**
+ * Where the next edition is on this site: its own page, else its club-calendar entry. A file's `next.href` is the
+ * series' short address ('/festival'), the join key the files keep (DESIGN §57.4); the link goes to the edition it
+ * stands for now (lib/tournaments/registry.ts), not through the redirect.
+ */
 export function nextLink(e: Pick<PastEdition, 'next'>): NextLink | null {
-  if (e.next.href) return { href: e.next.href, label: 'This year’s event page' };
+  if (e.next.href) return { href: editionOfShortPath(e.next.href)?.path ?? e.next.href, label: 'This year’s event page' };
   if (e.next.calendarId) return { href: `/club-calendar#${e.next.calendarId}`, label: 'This year’s edition on the club calendar' };
   return null;
 }

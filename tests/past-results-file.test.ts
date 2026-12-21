@@ -17,7 +17,6 @@ import {
   loadPastEdition,
   pastEditionForCalendarEvent,
   readPastEditions,
-  pastEditionForPage,
   pastTeamsForClub,
   type PastEdition,
 } from '../lib/past-results/past-results';
@@ -167,7 +166,7 @@ describe('the joins', () => {
     expect(() => checkPastEditions([base, base])).toThrow(/two editions/);
   });
 
-  it('lead from a calendar entry to its own results or last year’s, and from an event page', () => {
+  it('lead from a calendar entry to its own results or last year’s', () => {
     const ids = new Set(getClubEvents().map((e) => e.id));
     for (const e of editions) {
       if (e.calendarId) {
@@ -182,7 +181,6 @@ describe('the joins', () => {
         const next = editions.find((x) => x.calendarId === e.next.calendarId);
         expect(pastEditionForCalendarEvent(e.next.calendarId)?.relation).toBe(next ? 'this' : 'previous');
       }
-      if (e.next.href) expect(pastEditionForPage(e.next.href)?.id).toBe(e.id);
     }
     expect(pastEditionForCalendarEvent('roseville-league-fall-2026')).toBeNull();
   });

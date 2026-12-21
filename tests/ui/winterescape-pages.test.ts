@@ -1,6 +1,7 @@
 /**
- * The /winterescape pages (app/winterescape/**, DESIGN §54), rendered on the committed data: the same pages as
- * /festival's (components/festival/pages/*), with the event's own params, metadata, links, follow hooks and copy. Its
+ * The Winter Escape pages (/tournaments/winter-escape/2027, app/tournaments/**, DESIGN §54, §57), rendered on the
+ * committed data: the same pages as the festival's (components/festival/pages/*), with the event's own params,
+ * metadata, links, follow hooks and copy. Its
  * Open division is pool play alone, with no pool winner named; its 7v7 divisions have placement games, never
  * "finals"; no points or tiebreak rule is claimed (the club packet states none); and its California teams get the
  * hub's California section.
@@ -11,32 +12,43 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import WinterEscapeLayout from '../../app/winterescape/layout';
-import HubPage, { generateMetadata as hubMetadata } from '../../app/winterescape/page';
-import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/winterescape/[division]/page';
-import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/winterescape/clubs/page';
-import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/winterescape/clubs/[club]/page';
-import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/winterescape/schedule/page';
-import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/winterescape/teams/[team]/page';
 import { placementSummary } from '../../components/festival/division-view';
 import {
   buildFestivalModel, fedLabel, festivalModel, finalLabel, gameRow, placementGame, placementPath, sidesOf, teamCard, teamGame,
 } from '../../components/festival/festival-model';
 import { FestivalNotice } from '../../components/home/FestivalNotice';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
+import { TournamentsIndexPage } from '../../components/tournaments/TournamentsPages';
 import { FESTIVAL_EVENTS, festivalClubOfTeam, festivalClubs, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival, placementNouns } from '../../lib/festival/festival';
 import type { FestivalFile } from '../../lib/festival/festival-schema';
 import { stripTags } from './html-text';
+import { festivalRoutes, params } from './tournament-routes';
 
 const FILE = getFestival('winterescape');
 const EVENT = FESTIVAL_EVENTS.winterescape;
-const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
+const R = festivalRoutes('winterescape');
+const BASE = R.base;
+const {
+  Layout: WinterEscapeLayout,
+  Division: DivisionPage,
+  Club: ClubPage,
+  Team: TeamPage,
+  hubMetadata,
+  scheduleMetadata,
+  clubsMetadata,
+  divisionMetadata,
+  divisionParams,
+  clubMetadata,
+  clubParams,
+  teamMetadata,
+  teamParams,
+} = R;
 const render = (node: React.ReactElement) => renderToStaticMarkup(node);
 const words = (html: string) => stripTags(html).replace(/\s+/g, ' ');
 
-const hub = render(createElement(HubPage));
-const schedule = render(createElement(SchedulePage));
-const clubs = render(createElement(ClubsPage));
+const hub = render(await R.Hub());
+const schedule = render(await R.Schedule());
+const clubs = render(await R.Clubs());
 const open = render(await DivisionPage(params({ division: 'open' })));
 const u10 = render(await DivisionPage(params({ division: 'u10' })));
 const u12 = render(await DivisionPage(params({ division: 'u12' })));
@@ -57,13 +69,13 @@ describe('params', () => {
 
 describe('metadata', () => {
   const all: Array<[string, Promise<Metadata> | Metadata]> = [
-    ['/winterescape', hubMetadata()],
-    ['/winterescape/schedule', scheduleMetadata()],
-    ['/winterescape/clubs', clubsMetadata()],
-    ['/winterescape/open', divisionMetadata(params({ division: 'open' }))],
-    ['/winterescape/u12', divisionMetadata(params({ division: 'u12' }))],
-    ['/winterescape/clubs/htc-ca', clubMetadata(params({ club: 'htc-ca' }))],
-    ['/winterescape/teams/open-norcal-wolves', teamMetadata(params({ team: 'open-norcal-wolves' }))],
+    [BASE, hubMetadata()],
+    [`${BASE}/schedule`, scheduleMetadata()],
+    [`${BASE}/clubs`, clubsMetadata()],
+    [`${BASE}/open`, divisionMetadata(params({ division: 'open' }))],
+    [`${BASE}/u12`, divisionMetadata(params({ division: 'u12' }))],
+    [`${BASE}/clubs/htc-ca`, clubMetadata(params({ club: 'htc-ca' }))],
+    [`${BASE}/teams/open-norcal-wolves`, teamMetadata(params({ team: 'open-norcal-wolves' }))],
   ];
 
   it('every page: its title, an "Unofficial." description, its own canonical, and the root OG card', async () => {
@@ -93,10 +105,11 @@ describe('metadata', () => {
 });
 
 describe('every page', () => {
-  it('links only within /winterescape among the event pages', () => {
+  it('links only within /tournaments/winter-escape/2027 among the event pages', () => {
+    expect(BASE).toBe('/tournaments/winter-escape/2027');
     for (const [name, html] of Object.entries(PAGES)) {
-      expect(html, name).not.toMatch(/href="\/(festival|shootingstar|nitq)/);
-      expect(html, name).toMatch(/href="\/winterescape\/schedule"/);
+      expect(html, name).not.toMatch(/href="\/(?:tournaments\/)?(festival|shootingstar|nitq)/);
+      expect(html, name).toContain(`href="${BASE}/schedule"`);
     }
   });
 
@@ -297,22 +310,27 @@ describe('the 7v7 divisions', () => {
 });
 
 describe('the layout, the notice and the menu', () => {
-  it('ships the follow stylesheet keyed off data-wes-follow', () => {
-    const html = render(createElement(WinterEscapeLayout, { children: createElement('main') } as never));
+  it('ships the follow stylesheet keyed off data-wes-follow', async () => {
+    const html = render((await WinterEscapeLayout({ children: createElement('main') })) as React.ReactElement);
     expect(html).toContain('[data-wes-follow~=');
     expect(html).not.toMatch(/\[data-(fest|star|nitq)-follow/);
+    // It leads up to the series and /tournaments (DESIGN §57).
+    expect(html).toMatch(/<nav aria-label="Breadcrumb"[^>]*>.*href="\/tournaments"/);
+    expect(html).toContain('href="/tournaments/winter-escape"');
   });
 
   it('the home notice links the hub under its own hook, and promises no brackets', () => {
     const html = render(createElement(FestivalNotice, { event: 'winterescape', now: '2027-01-15T15:00:00Z' }));
     expect(html).toContain('data-wes-notice');
-    expect(html).toContain('href="/winterescape"');
+    expect(html).toContain(`href="${BASE}"`);
     expect(words(html)).toContain('NFHCA Winter Escape Showcase Sanford, Fla. · Jan 15–17 Results and pool tables');
     expect(render(createElement(FestivalNotice, { event: 'winterescape', now: '2026-12-20T15:00:00Z' }))).toBe('');
   });
 
-  it('the More sheet keeps its row', () => {
-    expect(MORE_LINKS).toContainEqual({ href: '/winterescape', label: 'Winter Escape' });
+  it('the More sheet keeps its way in: the Tournaments row, whose index links the hub', () => {
+    expect(MORE_LINKS).toContainEqual({ href: '/tournaments', label: 'Tournaments' });
+    expect(MORE_LINKS.map((l) => l.href)).not.toContain('/winterescape');
+    expect(render(createElement(TournamentsIndexPage))).toContain(`href="${BASE}"`);
   });
 });
 
