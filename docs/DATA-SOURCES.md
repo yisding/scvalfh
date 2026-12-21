@@ -3212,9 +3212,38 @@ of `clubs.json` whose own pages say they enter (HTC: https://www.htcfieldhockey.
 "We will be taking 2 East Coast Teams and 2 West Coast Teams.", "Our Teams will play in the OPEN Division."). All four
 pages were read on 2026-12-21 and each quote matched against the fetched page. The tournament registry's
 `winter-escape/2027` edition names the entry (`calendarId`), so the calendar links the event's pages, and last year's
-results (`past-results/winter-escape-2026.json` `next`) link from it. NorCal Impact's page lists more of its 2027
-tournaments (the UC Davis 11v11, the Cal 6v6, the Stanford 6s, the Regional Club Championship) and marks Cal Cup
-2027 "Cancelled 2027"; those entries were not revisited in this change.
+results (`past-results/winter-escape-2026.json` `next`) link from it.
+
+**NorCal Impact's 2027 list, 2026-12-21 (owner: "add NorCal Impact's other tournaments"; "Cal Cup 2027 is on
+hold/probably cancelled as a tournament").** The club had no 2026-27 schedule of its own when the calendar was swept
+(notes[4]); its tournaments page (https://norcalimpactfh.weebly.com/tournaments.html) now lists Winter and Spring 2027.
+Read that day, each line quoted in its entry:
+
+- `uc-davis-11v11-2027`: "Feb 6-7: UC Davis 11v11 Tourney (U19), UC Davis Campus, Davis, CA [select travel team(s) only]".
+- `cal-6s-2027`: "March 5-7: Cal 6v6 tournament, Underhill Field, Berkeley, CA"; the summary names it among the pages
+  that give Mar 5–7.
+- `stanford-6s-2027`: "April 3-4: Stanford Spring 6s, …"; the dates were D-City's alone, and are now both clubs'.
+- `uc-davis-7s-2027`: "TBD: UC Davis 6s, UC Davis Field Hockey Aggie Stadium, Davis, CA". The club calls it "6s", as SF
+  Hawks' list does; it is UC Davis's spring small-sided tournament, the one entry.
+- `infinity-spring-fling-2027`: "May TBD: Infinity Spring Fling 7v7 , Morgan Hill, CA". The summary gives the club's
+  town beside the 2026 venue (Gilroy High School); Infinity's own pages were not re-read.
+- `rcc-region-11-2027`: "May TBD: * USAFH Regional Club Championships , Elite Athlete Training Center, Chula Vista, CA
+  [select travel teams only]". The venue is the club's word: USA Field Hockey's future-dates page
+  (https://www.usafieldhockey.com/events-beyond-calendar), read the same day, lists the Region 11 Nexus camp and no
+  Region 11 championship.
+- **New entry, `lions-championship-2027`**: "May TBD: Lions 7v7 Championship Tourney, Irvington High School, Fremont,
+  CA". The Lions Hockey Championship had been left out because the host's site (https://lionshockey.club/) shows only
+  "LIONS HOCKEY CHAMPIONSHIP 2024" (March 16 – 17, 2024), which it still does; it is an `expected` event hosted by
+  `lions`, with the month and venue as the club's page gives them and no last-held date claimed.
+- **Cal Cup 2027, not entered.** The page lists it under "Cancelled 2027: * Cal Cup International Tourney 2027 ,
+  Moorpark College, Moorpark, CA (Memorial Day weekend; select travel teams only)". calcup.com, re-read the same day,
+  still says "With regret FIELD HOCKEY FEDERATION CALIFORNIA CUP is on HOLD!". The entry keeps the organizer's word
+  (on hold), adds that NorCal Impact lists it as cancelled, and does not name the club as an entrant.
+- Not changed: `nexus-selection-camp-2027` ("May 8-9: USAFH Nexus Regional Selection Camp … [selected players only]"),
+  a pathway event players enter one by one, so it names no club.
+
+The 2026 entries quote this page as it read in November (its 2026 list, since replaced); they are past events and
+keep the quotes and dates of that read.
 
 **The second Nexus weekend, 2026-12-21 (owner: "the second weekend for Nexus has also been announced").** USA Field
 Hockey's Region 11 schedule (https://www.usafieldhockey.com/nexus/region-11-schedule), read that day, now gives the
