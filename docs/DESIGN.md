@@ -7436,7 +7436,8 @@ refuses `--event nitq`. Team slugs are made unique across the season at load (a 
 Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
 and age group, the heading, the tournament its Results link opens, and the names as printed. A list is tied to a site
 by that tournament and to teams by their words (`nitqNameWords`: lower case, no "U16"/"U19", no punctuation, sorted);
-when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
+a name no team has is read as a misspelling when exactly one team the list has not otherwise named is one letter
+from it (Ithaca's U-19 list of 2026-12-21 printed "Sure Orange" for Surge Orange; never a digit); when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
 `components/festival/qualify-view.ts`) and the marks say "Official". `tests/nitq-qualify.test.ts` holds the rule to
 every list committed, so a site played to another format shows in the refresh's copy check.
 

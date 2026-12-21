@@ -54,21 +54,45 @@ export function qualifyStates(m: FestivalModel, lists: readonly NitqOfficialList
   return states;
 }
 
+/** Whether two names' words differ by one letter added, dropped or changed (never a digit: 'USA 1' is not 'USA 2'). */
+function oneLetterApart(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  let i = 0;
+  while (i < short.length && short[i] === long[i]) i += 1;
+  const rest = short.length === long.length ? [short.slice(i + 1), long.slice(i + 1)] : [short.slice(i), long.slice(i + 1)];
+  if (rest[0] !== rest[1]) return false;
+  const letter = /^[a-z]$/;
+  return letter.test(long[i]!) && (short.length < long.length || letter.test(short[i]!));
+}
+
 /**
  * The division's teams USA Field Hockey's list names, by id, when it has a list for the division and every name on it
  * is one team of the division; null otherwise (no list yet, or one the names cannot be tied to).
+ *
+ * A name is tied by its words (nitqNameWords). The page is typed by hand, so a name no team has is then read as a
+ * misspelling when exactly one team the list has not otherwise named is one letter from it: Ithaca's U-19 list of
+ * 2026-12-21 printed "Sure Orange" for Surge Orange. Two such teams, or none, and the list is not used.
  */
 export function officialIds(m: FestivalModel, divisionKey: number, lists: readonly NitqOfficialList[] = getNitqOfficial().lists): Set<string> | null {
   const d = m.divisionByKey.get(divisionKey);
   if (!d) return null;
   const list = lists.find((l) => l.tournamentId === m.file.tournament.id && l.age === d.short.slice(0, 3));
   if (!list) return null;
-  const teams = m.file.teams.filter((t) => t.divisionKey === divisionKey);
+  const teams = m.file.teams.filter((t) => t.divisionKey === divisionKey).map((t) => ({ id: t.id, words: nitqNameWords(t.name) }));
   const ids = new Set<string>();
+  const misspelled: string[] = [];
   for (const name of list.teams) {
-    const hits = teams.filter((t) => nitqNameWords(t.name) === nitqNameWords(name));
-    if (hits.length !== 1) return null;
-    ids.add(hits[0]!.id);
+    const words = nitqNameWords(name);
+    const hits = teams.filter((t) => t.words === words);
+    if (hits.length > 1) return null;
+    if (hits.length === 1) ids.add(hits[0]!.id);
+    else misspelled.push(words);
+  }
+  for (const words of misspelled) {
+    const near = teams.filter((t) => !ids.has(t.id) && oneLetterApart(t.words, words));
+    if (near.length !== 1) return null;
+    ids.add(near[0]!.id);
   }
   return ids.size === list.teams.length ? ids : null;
 }

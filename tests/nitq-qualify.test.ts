@@ -25,6 +25,16 @@ function modelWith(edit: (file: FestivalFile) => void): FestivalModel {
   edit(file);
   return buildFestivalModel(file, { clubs: m.clubs, clubOfTeam: m.clubOfTeam }, festivalInfo(KEY));
 }
+/**
+ * The same with no list of USA Field Hockey's posted, so the pages read the rule alone: Brighton's own lists went up
+ * on 2026-12-21, and a list settles its division whatever the games say. (The states are memoized per model: asking
+ * first with no lists fixes them so.)
+ */
+function ruleModelWith(edit: (file: FestivalFile) => void): FestivalModel {
+  const model = modelWith(edit);
+  qualifyStates(model, []);
+  return model;
+}
 /** Brighton's states with these lists standing for USA Field Hockey's (a fresh model, so nothing is memoized). */
 const statesWith = (lists: NitqOfficialList[]) => qualifyStates(modelWith(() => {}), lists);
 
@@ -52,7 +62,7 @@ describe('the rule, on Brighton’s committed results', () => {
   });
 
   it('counts a pool winner in before its 1st v 1st crossover is played, and a 2nd v 3rd side only once it is won', () => {
-    const before = modelWith((f) => {
+    const before = ruleModelWith((f) => {
       for (const g of f.games) {
         if (g.kind === 'placement') {
           g.status = 'scheduled';
@@ -67,7 +77,7 @@ describe('the rule, on Brighton’s committed results', () => {
   });
 
   it('leaves both sides of a level 2nd v 3rd crossover undecided: TourneyMachine posts no shoot-out', () => {
-    const level = modelWith((f) => {
+    const level = ruleModelWith((f) => {
       const b8 = f.games.find((g) => g.divisionKey === 2 && g.number === 'B8')!;
       b8.score = [2, 2];
     });
@@ -130,6 +140,16 @@ describe('USA Field Hockey’s lists', () => {
     const list: NitqOfficialList = { age: 'U19', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams: [...u19.slice(0, 11), 'Nobody FHC'] };
     const states = statesWith([list]);
     expect([...states.values()].some((q) => q.official)).toBe(false);
+  });
+
+  it('read a name one letter off one unlisted team as that team, and no further', () => {
+    const u19 = m.file.teams.filter((t) => t.divisionKey === 2);
+    const derived = [...resultStates(m)].filter(([id, q]) => q.state === 'qualified' && u19.some((t) => t.id === id)).map(([id]) => m.teamById.get(id)!.name);
+    const sfHawks = teamOf(m, 'SF Hawks U19', 2);
+    const listOf = (spelled: string): NitqOfficialList => ({ age: 'U19', heading: 'Legacy Center | December 20', tournamentId: m.file.tournament.id, teams: derived.map((n) => (n === sfHawks.name ? spelled : n)) });
+    // As Ithaca's U-19 list printed "Sure Orange" for Surge Orange (2026-12-21).
+    for (const spelled of ['SF Hawk', 'SF Hawkes', 'SF Hanks']) expect(statesWith([listOf(spelled)]).get(sfHawks.id), spelled).toMatchObject({ state: 'qualified', official: true });
+    for (const spelled of ['SF Hak', 'SF Hawks 2', 'Hawks']) expect([...statesWith([listOf(spelled)]).values()].some((q) => q.official), spelled).toBe(false);
   });
 
   it('tie names by their words, whatever the age token and punctuation', () => {
