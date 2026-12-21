@@ -9176,8 +9176,8 @@
               "name": "Pool C",
               "teamIds": [
                 "h20261211155356351990c6a83c0c347",
-                "h202612111553563514b225a4f35704e",
                 "h20261211155356351c3df701f0e8b4b",
+                "h202612111553563514b225a4f35704e",
                 "h20261211155356351988a81c6079740"
               ]
             },
@@ -9216,7 +9216,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2026-12-20T23:09:02.244Z",
+      "fetchedAt": "2026-12-21T02:45:36.539Z",
       "fields": [
         {
           "id": "field-1",
@@ -11971,7 +11971,10 @@
           "layout": null,
           "number": "P22",
           "poolId": "h20261211142502629823b5f301e9441-c",
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "NJ GRIT U19 Sapphire",
@@ -11986,7 +11989,7 @@
           ],
           "start": "2026-12-20T18:00:00",
           "startUtc": "2026-12-20T23:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -11997,7 +12000,10 @@
           "layout": null,
           "number": "P21",
           "poolId": "h20261211142502629823b5f301e9441-c",
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "New Heights U19 Black",
@@ -12012,7 +12018,7 @@
           ],
           "start": "2026-12-20T18:00:00",
           "startUtc": "2026-12-20T23:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12023,7 +12029,10 @@
           "layout": null,
           "number": "P19",
           "poolId": "h20261211142502629823b5f301e9441-d",
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
               "label": "Spirit of USA 1",
@@ -12038,7 +12047,7 @@
           ],
           "start": "2026-12-20T18:30:00",
           "startUtc": "2026-12-20T23:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12049,7 +12058,10 @@
           "layout": null,
           "number": "P20",
           "poolId": "h20261211142502629823b5f301e9441-d",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "sides": [
             {
               "label": "Centercourt FHC II",
@@ -12064,7 +12076,7 @@
           ],
           "start": "2026-12-20T18:30:00",
           "startUtc": "2026-12-20T23:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12078,28 +12090,31 @@
           },
           "number": "B12",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool C 4th Place",
+              "label": "DIME FHC",
               "source": {
                 "place": 4,
                 "poolId": "h20261211142502629823b5f301e9441-c"
               },
-              "teamId": null
+              "teamId": "h20261211155356351988a81c6079740"
             },
             {
-              "label": "Pool D 4th Place",
+              "label": "Stampede U19 Black",
               "source": {
                 "place": 4,
                 "poolId": "h20261211142502629823b5f301e9441-d"
               },
-              "teamId": null
+              "teamId": "h20261211155356351fd9750a243f841"
             }
           ],
           "start": "2026-12-20T19:00:00",
           "startUtc": "2026-12-21T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12113,28 +12128,31 @@
           },
           "number": "B7",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
-              "label": "Pool C 1st Place",
+              "label": "NJ GRIT U19 Sapphire",
               "source": {
                 "place": 1,
                 "poolId": "h20261211142502629823b5f301e9441-c"
               },
-              "teamId": null
+              "teamId": "h20261211155356351990c6a83c0c347"
             },
             {
-              "label": "Pool D 1st Place",
+              "label": "CT Elite U19 Blue",
               "source": {
                 "place": 1,
                 "poolId": "h20261211142502629823b5f301e9441-d"
               },
-              "teamId": null
+              "teamId": "h20261211155356351ab40b55680fb44"
             }
           ],
           "start": "2026-12-20T19:00:00",
           "startUtc": "2026-12-21T00:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12148,28 +12166,31 @@
           },
           "number": "B8",
           "poolId": null,
-          "score": null,
+          "score": [
+            2,
+            0
+          ],
           "sides": [
             {
-              "label": "Pool C 2nd Place",
+              "label": "New Heights U19 Black",
               "source": {
                 "place": 2,
                 "poolId": "h20261211142502629823b5f301e9441-c"
               },
-              "teamId": null
+              "teamId": "h20261211155356351c3df701f0e8b4b"
             },
             {
-              "label": "Pool D 3rd Place",
+              "label": "Centercourt FHC II",
               "source": {
                 "place": 3,
                 "poolId": "h20261211142502629823b5f301e9441-d"
               },
-              "teamId": null
+              "teamId": "h20261211155356351edf8c838cfc44e"
             }
           ],
           "start": "2026-12-20T19:30:00",
           "startUtc": "2026-12-21T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 2,
@@ -12183,31 +12204,34 @@
           },
           "number": "B9",
           "poolId": null,
-          "score": null,
+          "score": [
+            7,
+            3
+          ],
           "sides": [
             {
-              "label": "Pool D 2nd Place",
+              "label": "Spirit of USA 1",
               "source": {
                 "place": 2,
                 "poolId": "h20261211142502629823b5f301e9441-d"
               },
-              "teamId": null
+              "teamId": "h202612111553563518c8a0abde2f74f"
             },
             {
-              "label": "Pool C 3rd Place",
+              "label": "PPA Fury",
               "source": {
                 "place": 3,
                 "poolId": "h20261211142502629823b5f301e9441-c"
               },
-              "teamId": null
+              "teamId": "h202612111553563514b225a4f35704e"
             }
           ],
           "start": "2026-12-20T19:30:00",
           "startUtc": "2026-12-21T00:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         }
       ],
-      "sourceVersion": "v6_12/20/2026 11:02:17 PM",
+      "sourceVersion": "v6_12/21/2026 1:01:18 AM",
       "teams": [
         {
           "divisionKey": 1,
@@ -12616,12 +12640,12 @@
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
             "ga": 14,
-            "gd": -14,
-            "gf": 0,
+            "gd": -10,
+            "gf": 4,
             "l": 2,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-centercourt-fhc-ii"
         },
@@ -12679,13 +12703,13 @@
           "name": "CT Elite U19 Blue",
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
-            "ga": 0,
-            "gd": 18,
-            "gf": 18,
+            "ga": 2,
+            "gd": 19,
+            "gf": 21,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u19-ct-elite-blue"
         },
@@ -12695,10 +12719,10 @@
           "name": "DIME FHC",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 5,
-            "gd": -5,
-            "gf": 0,
-            "l": 2,
+            "ga": 10,
+            "gd": -9,
+            "gf": 1,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -12775,13 +12799,13 @@
           "name": "New Heights U19 Black",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 5,
-            "gd": -4,
-            "gf": 1,
+            "ga": 6,
+            "gd": 0,
+            "gf": 6,
             "l": 1,
-            "pts": 1,
+            "pts": 4,
             "t": 1,
-            "w": 0
+            "w": 1
           },
           "slug": "u19-new-heights-black"
         },
@@ -12807,13 +12831,13 @@
           "name": "NJ GRIT U19 Sapphire",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 0,
-            "gd": 7,
-            "gf": 7,
+            "ga": 1,
+            "gd": 11,
+            "gf": 12,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u19-nj-grit-sapphire"
         },
@@ -12839,10 +12863,10 @@
           "name": "PPA Fury",
           "poolId": "h20261211142502629823b5f301e9441-c",
           "record": {
-            "ga": 1,
-            "gd": 2,
-            "gf": 3,
-            "l": 0,
+            "ga": 6,
+            "gd": -2,
+            "gf": 4,
+            "l": 1,
             "pts": 4,
             "t": 1,
             "w": 1
@@ -12855,10 +12879,10 @@
           "name": "Spirit of USA 1",
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
-            "ga": 0,
-            "gd": 17,
-            "gf": 17,
-            "l": 0,
+            "ga": 3,
+            "gd": 16,
+            "gf": 19,
+            "l": 1,
             "pts": 6,
             "t": 0,
             "w": 2
@@ -12903,10 +12927,10 @@
           "name": "Stampede U19 Black",
           "poolId": "h20261211142502629823b5f301e9441-d",
           "record": {
-            "ga": 21,
-            "gd": -21,
+            "ga": 25,
+            "gd": -25,
             "gf": 0,
-            "l": 2,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
