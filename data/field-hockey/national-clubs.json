@@ -384,6 +384,27 @@
       "name": "Black Bear Elite",
       "match": [
         "black bear"
+      ],
+      "region": "Belmont, Maine",
+      "website": "https://blackbearelite.com/",
+      "description": "Mid Coast Maine club training at Point Lookout from spring to fall and in its own indoor facility in winter, for beginners through elite.",
+      "evidence": [
+        {
+          "url": "https://blackbearelite.com/",
+          "quote": "47 Bicknell Road 04952 Belmont, Maine"
+        },
+        {
+          "url": "https://blackbearelite.com/locations/",
+          "quote": "Located at 318 Augusta Rd, Belmont, ME 04952"
+        },
+        {
+          "url": "https://blackbearelite.com/",
+          "quote": "BLACK BEAR ELITE FIELD HOCKEY"
+        },
+        {
+          "url": "https://blackbearelite.com/",
+          "quote": "The Black Bear Elite Field Hockey Club is located in beautiful Mid Coast Maine and practices at Point Lookouts’ top-notch facilities for our spring through fall sessions. We have our own facility for our winter/indoor sessions. We provide field hockey training opportunities to all level athletes, beginners through elite."
+        }
       ]
     },
     {
@@ -647,7 +668,8 @@
       "name": "Capital District Stampede",
       "match": [
         "capital district stampede"
-      ]
+      ],
+      "note": "No page of its own was found but a 2024 clinic form, so it has no profile. A bare \"Stampede\" team is tied to neither New York Stampede (teams)."
     },
     {
       "slug": "centercourt",
@@ -768,6 +790,22 @@
       "name": "CNY",
       "match": [
         "cny"
+      ],
+      "region": "Binghamton, N.Y.",
+      "description": "A Central New York club team from the Greater Binghamton area.",
+      "evidence": [
+        {
+          "url": "https://www.facebook.com/cnyfieldhockey",
+          "quote": "We are a Central New York field hockey club team located in the Greater Binghamton area."
+        },
+        {
+          "url": "https://www.facebook.com/cnyfieldhockey",
+          "quote": "Congratulations to CNY U19 on their qualification to the National Indoor Tournament!"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "CNY CNY NY"
+        }
       ]
     },
     {
@@ -860,6 +898,34 @@
       "name": "Coyotes",
       "match": [
         "coyotes"
+      ]
+    },
+    {
+      "slug": "cross-river-combo",
+      "name": "Cross River Combo",
+      "match": [
+        "cross river combo"
+      ],
+      "region": "New Paltz, N.Y.",
+      "website": "https://sites.google.com/view/crossrivercombo/home",
+      "description": "Hudson Valley club in New Paltz for players from first grade to adults, offering recreation, development and showcasing at college recruitment tournaments.",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/crossrivercombo/home",
+          "quote": "Located in New Paltz, New York, the Cross River Combo Field Hockey Club reaches participants from 1st grade to Adult."
+        },
+        {
+          "url": "https://sites.google.com/view/crossrivercombo/home",
+          "quote": "CROSS RIVER COMBO FIELD HOCKEY CLUB"
+        },
+        {
+          "url": "https://sites.google.com/view/crossrivercombo/home",
+          "quote": "The club offers opportunities for recreation, development, and showcasing at college recruitment tournaments. Our mission is to continue to develop and grow the game in the Hudson Valley"
+        },
+        {
+          "url": "https://sites.google.com/view/crossrivercombo/home",
+          "quote": "Located in New Paltz, New York, the Cross River Combo Field Hockey Club reaches participants from 1st grade to Adult. The club offers opportunities for recreation, development, and showcasing at college recruitment tournaments."
+        }
       ]
     },
     {
@@ -985,6 +1051,35 @@
       "name": "DELTA",
       "match": [
         "delta"
+      ],
+      "region": "Middlebury, Conn.",
+      "website": "https://www.deltafieldhockey.com/",
+      "description": "Connecticut club offering competitive club and developmental training indoors and outdoors for athletes of all ages and skill levels, plus town youth programs.",
+      "evidence": [
+        {
+          "url": "https://www.deltafieldhockey.com/training-programs/winter-training",
+          "quote": "Location: Westover School, 1237 Whittemore Rd, Middlebury, CT 06762"
+        },
+        {
+          "url": "https://www.fresha.com/a/delta-field-hockey-middlebury-p-o-box-487-m0p91hwn",
+          "quote": "Delta Field Hockey Fitness & recovery No reviews yet • P.O. Box 487, Middlebury"
+        },
+        {
+          "url": "https://www.deltafieldhockey.com/",
+          "quote": "DELTA Field Hockey Home About DELTA"
+        },
+        {
+          "url": "https://www.deltafieldhockey.com/",
+          "quote": "We provide competitive club training and developmental training programs in both indoor and outdoor settings for athletes of all ages and skill levels."
+        },
+        {
+          "url": "https://www.deltafieldhockey.com/",
+          "quote": "Youth Town Programs Pomperaug Youth Field Hockey Brookfield Youth Field Hockey Woodbury Youth Field Hockey New Milford Youth Field Hockey"
+        },
+        {
+          "url": "https://www.deltafieldhockey.com/training-programs/winter-training",
+          "quote": "We are excited to be attending the NFHCA Winter Escape Showcase this January 15 - 17th, 2027!"
+        }
       ]
     },
     {
@@ -997,6 +1092,43 @@
       ],
       "match": [
         "dime"
+      ],
+      "region": "Camden, N.Y.",
+      "website": "https://dimefieldhockey.com/",
+      "description": "Upstate New York club that develops and showcases area talent and supports players heading to college, with groups from U8 to U19.",
+      "evidence": [
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "Spring and Summer sessions/practices will be held a Camden High School"
+        },
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "Upstate / Central New York"
+        },
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "DIME Field Hockey Club develops and showcases area talent,"
+        },
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "and provides support to those who will play at the collegiate level"
+        },
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "U8, U10, U12, U14. U16, & U19"
+        },
+        {
+          "url": "https://dimefieldhockey.com/",
+          "quote": "DIME Field Hockey Club"
+        },
+        {
+          "url": "https://www.facebook.com/profile.php?id=61563710883978",
+          "quote": "DIME Field Hockey Club is at Ithaca College"
+        },
+        {
+          "url": "https://www.facebook.com/profile.php?id=61563710883978",
+          "quote": "DIME U19 at NITQ"
+        }
       ]
     },
     {
@@ -1105,7 +1237,7 @@
       "match": [
         "electric surge"
       ],
-      "region": "Pennsylvania",
+      "region": "Kingston, Pa.",
       "website": "https://www.surgefhc.com/",
       "evidence": [
         {
@@ -1189,16 +1321,16 @@
         "elite h",
         "eliteh"
       ],
-      "region": "Connecticut",
-      "website": "https://ctelitefieldhockey.com/",
+      "note": "USA Field Hockey’s club finder lists Elite H as a New York member club, apart from CT Elite Hockey Club (Connecticut).",
+      "region": "New York",
       "evidence": [
         {
-          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
-          "quote": "U16 Elite HC CT Elite Hockey Club CT"
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Elite%20H&l=&d=",
+          "quote": "\"name\":\"Elite H (239147)\""
         },
         {
-          "url": "https://ctelitefieldhockey.com/locations/",
-          "quote": "All of our locations are conveniently located in the heart of Fairfield County and offer premier training environments."
+          "url": "https://usafieldhockey.sport80.com/api/public/widget/data/new/1?p=0&i=20&s=Elite%20H&l=&d=",
+          "quote": "{\"title\":\"State\",\"value\":\"New York\"}"
         }
       ]
     },
@@ -1218,6 +1350,7 @@
       ],
       "region": "Delaware",
       "website": "https://empowerfieldhockey.com/",
+      "description": "Delaware academy whose coaches are college coaches and players, with development programs for ages 6 to 12 and competitive teams for ages 10 to 19.",
       "evidence": [
         {
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
@@ -1230,6 +1363,14 @@
         {
           "url": "https://jph.altiusrt.com/matches/8390",
           "quote": "ALPHA v EMPWR"
+        },
+        {
+          "url": "https://empowerfieldhockey.com/",
+          "quote": "We offer development programs for youth ages 6-12, and competitive programs for ages 10-19."
+        },
+        {
+          "url": "https://empowerfieldhockey.com/",
+          "quote": "Unique to Empower is the top-tier coaching by college coaches and players"
         }
       ]
     },
@@ -1975,6 +2116,14 @@
         {
           "url": "https://hymaxfieldhockey.com/",
           "quote": "From skill clinics and private lessons to team training sessions, Hymax Hockey gives players the opportunity to learn, improve, and thrive on the field."
+        },
+        {
+          "url": "https://hymaxfieldhockey.com/",
+          "quote": "Congratulations to our Hymax U16 Lions on qualifying for the 2027 USA Field Hockey National Indoor Tournament (NIT)!"
+        },
+        {
+          "url": "https://hymaxfieldhockey.com/",
+          "quote": "Congratulations to our Hymax U19 Tigers on qualifying for the 2027 USA Field Hockey National Indoor Tournament!"
         }
       ]
     },
@@ -2238,6 +2387,39 @@
       ]
     },
     {
+      "slug": "live-oak",
+      "name": "Live Oak Field Hockey",
+      "match": [
+        "live oak"
+      ],
+      "note": "Tied by name: no other field hockey club called Live Oak was found, and the same name entered the 2026 Winter Escape. \"High Voltage/Live Oak U16\" there stays High Voltage’s.",
+      "region": "Livingston and Oakland counties, Mich.",
+      "website": "https://www.facebook.com/liveoakfieldhockeyclub/",
+      "description": "Michigan club developing players in Livingston and Oakland counties, improving serious players' game and introducing total beginners to the sport.",
+      "evidence": [
+        {
+          "url": "https://annarbordetroit.kidsoutandabout.com/content/live-oak-field-hockey",
+          "quote": "strong young women in Livingston and Oakland Counties, Michigan"
+        },
+        {
+          "url": "https://www.facebook.com/liveoakfieldhockeyclub/",
+          "quote": "Live Oak Field Hockey Club | Facebook"
+        },
+        {
+          "url": "https://annarbordetroit.kidsoutandabout.com/content/live-oak-field-hockey",
+          "quote": "We will work to improve the game of the serious field hockey player as well as introduce the sport to total beginners."
+        },
+        {
+          "url": "https://annarbordetroit.kidsoutandabout.com/content/live-oak-field-hockey",
+          "quote": "Live Oak Field Hockey Club exists to develop strong field hockey players and strong young women in Livingston and Oakland Counties, Michigan."
+        },
+        {
+          "url": "https://usafieldhockey.com/news/2024/may/10/field-hockey-growing-in-michigan",
+          "quote": "(Live Oak Field Hockey)"
+        }
+      ]
+    },
+    {
       "slug": "lone-star",
       "name": "Lonestar",
       "ratingName": "Lone Star FHC",
@@ -2276,6 +2458,35 @@
       "name": "Long Island",
       "match": [
         "long island"
+      ],
+      "region": "Long Island, N.Y.",
+      "website": "https://www.longislandfieldhockey.com/",
+      "description": "Travel club for athletes across Nassau and Suffolk counties, aiming to bridge youth play and college hockey through training and national showcases.",
+      "evidence": [
+        {
+          "url": "https://www.longislandfieldhockey.com/our-mission",
+          "quote": "Long Island Field Hockey Inc. is the premier training ground for dedicated athletes across Nassau and Suffolk County."
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/",
+          "quote": "Long Island’s preferred travel Club from Suffolk to Nassau."
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/our-mission",
+          "quote": "Our mission is to bridge the gap between youth competition and the collegiate level through high-intensity training, position-specific development, and game IQ mastery."
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/our-mission",
+          "quote": "Through national showcases and international competition, we provide meaningful exposure and real pathways to the next level."
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/winter-escape2025",
+          "quote": "Winter Escape Tournament Details: Boombah Sports Complex 3450 E Lake Mary Blvd. Sanford, FL 32773 FRIDAY, January 15 Games 10am – 10pm"
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/winter-escape2025",
+          "quote": "1/3/27 1/10/27"
+        }
       ]
     },
     {
@@ -2708,6 +2919,14 @@
         {
           "url": "https://www.newyorkelitefieldhockey.com/",
           "quote": "New York Elite Field Hockey"
+        },
+        {
+          "url": "https://www.newyorkelitefieldhockey.com/winter-info",
+          "quote": "U16: Lancaster, PA 12/05, Lancaster, PA 12/06, Collegeville, PA 12/12"
+        },
+        {
+          "url": "https://www.newyorkelitefieldhockey.com/winter-info",
+          "quote": "U19: Lancaster, PA 12/05, Collegeville, PA 12/13"
         }
       ]
     },
@@ -2966,6 +3185,35 @@
       ],
       "match": [
         "omega"
+      ],
+      "region": "Flemington, N.J.",
+      "website": "https://omegafieldhockeyclub.com/",
+      "description": "Club for girls across New Jersey and Pennsylvania with a low coach-to-player ratio, running club teams, training and college showcase opportunities.",
+      "evidence": [
+        {
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/",
+          "quote": "All practices are held at Nex Level Sports, Flemington"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/",
+          "quote": "LOCATION: Nex Level Arena – 426 Case Blvd, Flemington, NJ 08822"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/",
+          "quote": "Welcome to Omega Field Hockey Club"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/about-us/",
+          "quote": "Supporting girls across New Jersey and Pennsylvania."
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/",
+          "quote": "we maintain a low coach-to-player ratio"
+        },
+        {
+          "url": "https://omegafieldhockeyclub.com/club-teams/",
+          "quote": "Scroll down for more details on our club teams and college showcase opportunities."
+        }
       ]
     },
     {
@@ -3417,8 +3665,9 @@
       "match": [
         "ppa"
       ],
-      "region": "Pennsylvania",
+      "region": "Nazareth, Pa.",
       "website": "https://www.ppa-field-hockey.com/",
+      "description": "Nazareth academy that develops young field hockey players, with an indoor season from November through February.",
       "evidence": [
         {
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
@@ -3431,6 +3680,14 @@
         {
           "url": "https://www.ppa-field-hockey.com/",
           "quote": "Phoenix Performance Academy's mission is to develop young athletes into skilled and confident field hockey players."
+        },
+        {
+          "url": "https://www.ppa-field-hockey.com/",
+          "quote": "Nazareth PA 18064"
+        },
+        {
+          "url": "https://www.ppa-field-hockey.com/indoor",
+          "quote": "Spanning four months, from November through February, this season is meticulously structured to foster teamwork and competitive spirit among athletes."
         }
       ]
     },
@@ -3445,7 +3702,40 @@
       "match": [
         "premier"
       ],
-      "note": "A bare \"Premier\" is the Massachusetts club: USA Field Hockey gives Premier FHC the Region 3 places \"Premier\" took."
+      "note": "A bare \"Premier\" is the Massachusetts club: USA Field Hockey gives Premier FHC the Region 3 places \"Premier\" took.",
+      "region": "Massachusetts",
+      "website": "https://premierfhclub.com/",
+      "description": "Massachusetts club offering year-round technical and tactical training, with indoor teams from U10 to U19 at local, regional and national levels.",
+      "evidence": [
+        {
+          "url": "https://premierfhclub.com/programs/winter/",
+          "quote": "Tryouts for the winter indoor season will take place at the Beaver Pond Facility in Franklin Massachusetts"
+        },
+        {
+          "url": "https://premierfhclub.com/about/our-facilities/",
+          "quote": "Downtown Sports 240 Cottage Street, Franklin, MA 02038 (u10 Training Facility)"
+        },
+        {
+          "url": "https://premierfhclub.com/",
+          "quote": "★ Premier Field Hockey Club ★ Elevate your game Empower your future"
+        },
+        {
+          "url": "https://premierfhclub.com/about/our-mission-history/",
+          "quote": "Premier Field Hockey is a competitive field hockey club offering year round technical and tactical field hockey training for athletes of all ages and abilities."
+        },
+        {
+          "url": "https://premierfhclub.com/programs/winter/",
+          "quote": "Premier Indoor teams range from U10 - U19, with local, regional, and national teams in each age group."
+        },
+        {
+          "url": "https://premierfhclub.com/programs/winter/",
+          "quote": "Jan 16-18 Winter Escape Sanford, FL U16/19"
+        },
+        {
+          "url": "https://premierfhclub.com/tournaments/",
+          "quote": "Winter Escape Jan 16-18 – Sandford, FL – U16, U19"
+        }
+      ]
     },
     {
       "slug": "prestige",
@@ -3679,6 +3969,42 @@
       ]
     },
     {
+      "slug": "rny",
+      "name": "RNY Field Hockey",
+      "match": [
+        "rny"
+      ],
+      "region": "Rochester, N.Y.",
+      "website": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+      "description": "Rochester-area club, part of RNYFC Youth, whose collegiate coaches lead travel teams in winter and spring tournaments and offer leagues and showcase events.",
+      "evidence": [
+        {
+          "url": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+          "quote": "RNY Field Hockey provides Rochester-area field hockey athletes with an organized, professionally-run field hockey club experience."
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251209192307715dbcf77a4c0d541",
+          "quote": "RNY - Rochester, NY"
+        },
+        {
+          "url": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+          "quote": "RNYFC Youth Field Hockey RNY Field Hockey - 2026-2027 Travel Teams"
+        },
+        {
+          "url": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+          "quote": "Our RNY staff is comprised of full-time collegiate coaches"
+        },
+        {
+          "url": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+          "quote": "Our travel teams play in a variety of tournaments in Rochester, Buffalo, Syracuse and Binghamton in the winter and spring. We offer showcase events for those hoping to play college field hockey as well. LEAGUES: athletes from 7th to 12th grade can register for our leagues."
+        },
+        {
+          "url": "https://www.rnyfc-youth.com/page/show/7334850-field-hockey",
+          "quote": "RNY Field Hockey - 2026-2027 Travel Teams RNY Field Hockey provides Rochester-area field hockey athletes with an organized, professionally-run field hockey club experience."
+        }
+      ]
+    },
+    {
       "slug": "rob-short-academy",
       "name": "Rob Short Academy",
       "state": "Canada",
@@ -3704,6 +4030,30 @@
         {
           "url": "https://www.robshortcoaching.com/",
           "quote": "s 2017 festival results also list a "
+        }
+      ]
+    },
+    {
+      "slug": "rocky-mountain",
+      "name": "Rocky Mountain FHC",
+      "match": [
+        "rocky mountain"
+      ],
+      "region": "Denver, Colo.",
+      "website": "https://rockymtnfhc.com/",
+      "description": "Denver club that practices throughout the school year and gives athletes the chance to play in travel tournaments across the country.",
+      "evidence": [
+        {
+          "url": "https://rockymtnfhc.com/",
+          "quote": "We are Rocky Mountain Field Hockey Club, located in Denver, CO."
+        },
+        {
+          "url": "https://rockymtnfhc.com/",
+          "quote": "Rocky Mountain Field Hockey Club"
+        },
+        {
+          "url": "https://rockymtnfhc.com/",
+          "quote": "RMFHC practices regularly throughout the school year and gives athletes the opportunity to play in travel tournaments across the country."
         }
       ]
     },
@@ -4237,7 +4587,7 @@
         "strikers",
         "striker stars"
       ],
-      "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took; the two Shooting Star \"Strikers\" teams no page ties to it are left out (teams).",
+      "note": "USA Field Hockey gives Strikers Field Hockey the Region 3 places and the Sunshine 2026 flights \"Strikers\" took; the two Shooting Star \"Strikers\" teams no page ties to it are left out (teams). At Ithaca’s 2026-27 qualifier both \"Strikers\" teams are its: its own page congratulates its U-19s on qualifying that day, and Souderton Strikers write \"Souderton\".",
       "region": "Stow, Mass.",
       "website": "https://strikersfieldhockey.com/",
       "evidence": [
@@ -4256,6 +4606,14 @@
         {
           "url": "https://strikersfieldhockey.com/",
           "quote": "Strikers Field Hockey is committed to being a premier club for both the development and high-performance training of field hockey players across New England."
+        },
+        {
+          "url": "https://www.facebook.com/strikersfieldhockeyclub/",
+          "quote": "Strikers Field Hockey | Stow MA"
+        },
+        {
+          "url": "https://www.facebook.com/strikersfieldhockeyclub/",
+          "quote": "Congrats to our u19s on qualifying for NITS! Richmond here we come"
         }
       ]
     },
@@ -4265,6 +4623,39 @@
       "state": "NY",
       "match": [
         "strong island"
+      ],
+      "region": "Medford, N.Y.",
+      "website": "https://www.strongislandfieldhockey.com/",
+      "description": "Club founded in 2001 that runs summer camps, clinics, tournaments, leagues and indoor club teams.",
+      "evidence": [
+        {
+          "url": "https://www.strongislandfieldhockey.com/",
+          "quote": "Strong Island Field Hockey was founded in 2001."
+        },
+        {
+          "url": "https://www.strongislandfieldhockey.com/",
+          "quote": "Strong Island offers a variety of programs such as summer camps, clinics, tournaments, leagues, indoor club teams, Festival and Disney Showcases."
+        },
+        {
+          "url": "https://www.strongislandfieldhockey.com/",
+          "quote": "Strong Island Field Hockey"
+        },
+        {
+          "url": "https://www.strongislandfieldhockey.com/spring",
+          "quote": "Medford Athletic Complex (multi-purpose fields) 2367 Horseblock Rd Medford, NY 11763"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Strong Island Huskies Strong Island Field Hockey NY"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "quote": "Strong Island Pumas Strong Island Field Hockey NY"
+        },
+        {
+          "url": "https://www.strongislandfieldhockey.com/indoortravel",
+          "quote": "For both U16 and U19, 1 team per age division will be selected to be participate at the National Indoor Tournament Qualifier @ Ithaca, NY on 12/16 (U16) or 12/17 (U19)."
+        }
       ]
     },
     {
@@ -4370,7 +4761,8 @@
       "match": [
         "syr",
         "syrindoorfh"
-      ]
+      ],
+      "note": "USA Field Hockey’s club finder gives its site as www.SYRindoorFH.com, which answers with a password page, so no website is listed."
     },
     {
       "slug": "tc-shore",
@@ -4493,6 +4885,7 @@
       ],
       "region": "Somerset, N.J.",
       "website": "https://www.totaldutchfh.com/",
+      "description": "Somerset training organization using Dutch methods, offering skill classes, private training, camps, leagues, tournaments and club teams for all ages.",
       "evidence": [
         {
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html",
@@ -4501,6 +4894,14 @@
         {
           "url": "https://www.totaldutchfh.com/",
           "quote": "NJ Field Hockey Camps | Total Dutch Field Hockey | Somerset, New Jersey"
+        },
+        {
+          "url": "https://www.totaldutchfh.com/",
+          "quote": "Total Dutch Field Hockey (TDFH) is a training organization that specializes in the Dutch training methods, which emphasizes the development of technical skills with the ball."
+        },
+        {
+          "url": "https://www.totaldutchfh.com/",
+          "quote": "Total Dutch offers year round programs for players of all ages & skill levels including: Skill Classes, Private Training, Camps, Leagues, Tournaments, and Club teams."
         }
       ]
     },
@@ -4634,7 +5035,7 @@
       "match": [
         "viper"
       ],
-      "region": "Pennsylvania",
+      "region": "Royersford, Pa.",
       "website": "https://viperfieldhockey.com/",
       "evidence": [
         {
@@ -4652,6 +5053,10 @@
         {
           "url": "https://viperfieldhockey.com/",
           "quote": "Viper Field Hockey Clubs Facility: Viper Sports Club, 832 N Lewis Rd, Royersford, Pennsylvania 19468, United States"
+        },
+        {
+          "url": "https://viperfieldhockey.com/",
+          "quote": "Viper Sports Club, 832 N Lewis Rd, Royersford, Pennsylvania 19468, United States"
         }
       ]
     },
@@ -5589,11 +5994,11 @@
       }
     },
     "nitq": {
-      "checkedOn": "2026-12-18",
+      "checkedOn": "2026-12-21",
       "sources": [
         {
           "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261210104552317114ec94fb4a946",
-          "what": "TourneyMachine’s team names, which the match prefixes are written against"
+          "what": "TourneyMachine’s team names at Brighton, which the match prefixes are written against"
         },
         {
           "url": "https://www.usafieldhockey.com/events/2026/november/26/festival/clubs",
@@ -5602,22 +6007,113 @@
         {
           "url": "https://sfyouthfieldhockey.com/winter-teams/",
           "what": "San Francisco Youth Field Hockey Club’s winter teams: the Brighton qualifier, U16 and U19"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2026120222322767611717e9ef87146",
+          "what": "TourneyMachine’s team names at Collegeville"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261211142502628f95a89b0a09743",
+          "what": "TourneyMachine’s team names at Ithaca"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612191954499434c2b27ecd9c841",
+          "what": "TourneyMachine’s team names at Downingtown"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2027/february/12/nit/qualified",
+          "what": "USA Field Hockey’s 2027 NIT qualified teams: the team names of Collegeville’s qualifiers, read 2026-12-21"
+        },
+        {
+          "url": "https://usafieldhockey.sport80.com/public/widget/1",
+          "what": "USA Field Hockey’s club finder, its member clubs each with a state: read 2026-12-21 to rule out a second club of the same name"
+        },
+        {
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
+          "what": "USA Field Hockey’s 2021 qualifier assignments, which print each team beside its club and state"
         }
       ],
       "clubs": [
         "aim-fh",
+        "alley-cats",
+        "blue-star",
+        "capital-district-stampede",
+        "centercourt",
+        "cny",
+        "ct-elite",
+        "delaware-sharks",
+        "dime",
+        "electric-surge",
+        "elite-fhc",
+        "elite-h",
+        "empower-fha",
+        "falcon",
         "fer-de-lance",
         "fh-life",
+        "freedom-hky",
         "gateway",
+        "h2o",
+        "hammers",
+        "horizon",
+        "hudson-valley",
+        "hymax",
         "ifhck",
+        "krossfire",
+        "mayhem",
+        "new-heights",
+        "new-york-elite",
+        "next-level-pa",
+        "nj-grit",
+        "pa-revolution",
+        "pa-united",
         "pinnacle",
+        "powerhouse",
+        "ppa",
         "sf-hawks",
+        "south-jersey-edge",
+        "spirit-of-usa",
+        "strikers-fh",
+        "strong-island",
+        "syr",
         "texas-pride",
-        "windy-city"
+        "total-dutch",
+        "uprise",
+        "viper",
+        "warhawks",
+        "wc-eagles",
+        "williamsville-stampede",
+        "windy-city",
+        "xcalibur"
+      ],
+      "teams": [
+        {
+          "name": "SI Huskies",
+          "club": "strong-island"
+        },
+        {
+          "name": "Surge Black",
+          "club": "electric-surge"
+        },
+        {
+          "name": "Surge Orange",
+          "club": "electric-surge"
+        },
+        {
+          "name": "Stampede U19 Black",
+          "club": null
+        },
+        {
+          "name": "Stampede U16 Lime",
+          "club": null
+        },
+        {
+          "name": "U19 Purple",
+          "club": null
+        }
       ]
     },
     "winterescape": {
-      "checkedOn": "2026-12-20",
+      "checkedOn": "2026-12-21",
       "sources": [
         {
           "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612141629277157413823fd9174a",
@@ -5634,6 +6130,22 @@
         {
           "url": "https://mytofieldhockey.com/",
           "what": "Myto Field Hockey’s own site"
+        },
+        {
+          "url": "https://www.deltafieldhockey.com/training-programs/winter-training",
+          "what": "DELTA Field Hockey’s winter training page, which names this showcase and its dates"
+        },
+        {
+          "url": "https://www.longislandfieldhockey.com/winter-escape2025",
+          "what": "Long Island Field Hockey’s Winter Escape page for the 2026-27 indoor season"
+        },
+        {
+          "url": "https://premierfhclub.com/programs/winter/",
+          "what": "Premier Field Hockey Club’s winter page, which lists the Winter Escape with last year’s dates"
+        },
+        {
+          "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20251209192307715dbcf77a4c0d541",
+          "what": "TourneyMachine’s team names at the 2026 edition, where the same clubs entered under the same names"
         }
       ],
       "clubs": [
@@ -5643,18 +6155,22 @@
         "allegiance",
         "alpha-hockey",
         "atlanta-fhc",
+        "black-bear",
         "blue-star",
         "bluegrass-premier",
         "centercourt",
         "charlotte-ambush",
         "colorado-bears",
         "cowtown",
+        "cross-river-combo",
         "ct-elite",
         "delaware-sharks",
+        "delta",
         "dime",
         "dmv-prime",
         "electric-surge",
         "elevate",
+        "empower-fha",
         "falcon",
         "fer-de-lance",
         "fhcc",
@@ -5664,26 +6180,31 @@
         "high-styx",
         "high-voltage",
         "horizon",
-        "htc-fhc",
         "htc-ca",
+        "htc-fhc",
         "hudson-valley",
         "hymax",
         "jersey-intensity",
         "key-biscayne",
         "krossfire",
+        "live-oak",
         "lone-star",
+        "long-island",
         "louisville-magic",
+        "maine-styx",
         "mid-jersey-knights",
         "myto",
         "new-england-stars",
         "new-heights",
+        "new-jersey-starz",
         "new-york-hc",
         "next-level-pa",
         "nj-grit",
-        "new-jersey-starz",
         "norcal-wolves",
         "north-east-elite",
         "oklahoma-fhc",
+        "omega",
+        "pa-revolution",
         "patriot",
         "peninsula",
         "phoenix-elite",
@@ -5691,15 +6212,17 @@
         "pinnacle",
         "playpro-global",
         "ppa",
+        "premier-fhc",
         "relentless",
         "rise",
+        "rny",
+        "rocky-mountain",
         "rush-devils",
         "saints-fhc",
         "seacoast-united",
         "sharks-select",
         "shore-byrds",
         "south-jersey-edge",
-        "maine-styx",
         "summit",
         "texas-pride",
         "total-dutch",
@@ -5746,6 +6269,22 @@
       "teams": [
         {
           "name": "Ambush",
+          "club": null
+        },
+        {
+          "name": "Storm U14",
+          "club": null
+        },
+        {
+          "name": "Storm/LIFT",
+          "club": null
+        },
+        {
+          "name": "YOLO TEAM 1",
+          "club": null
+        },
+        {
+          "name": "YOLO TEAM 2",
           "club": null
         }
       ]

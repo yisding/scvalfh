@@ -5441,6 +5441,52 @@ club of the festival's or Shooting Star's clubs files, copied with their quoted 
 IFHCK, Pinnacle Field Hockey, San Francisco Hawks (site club `sf-hawks`, Northern California; the winter teams quote
 above), Texas Pride and Windy City.
 
+**The other three sites' clubs, 2026-12-21 (owner: "go ahead and do the research").** Collegeville, Ithaca and
+Downingtown were read on 2026-12-20 with no club research, so each of their 131 teams took a club made from its own
+name: 109 such clubs. The `nitq` event now lists 50 clubs, every one a club the registry already had, and 128 of the
+131 teams are tied. How each was settled:
+
+- **By the team's name.** The name carries the club's own name or the short name the registry already matched
+  ("MAYHEM Blaze", "Pa Revs Garnet", "WC Eagles U16 H", "NJ GRIT U16 Ruby"). Each was checked against USA Field
+  Hockey's club finder (https://usafieldhockey.sport80.com/public/widget/1; its data request,
+  `…/api/public/widget/data/new/1?p=0&i=20&s=<name>`, answers JSON with each member club's name, state and website):
+  one Blue Star, one Falcon, one Viper, one Hammers, one Mayhem, one DIME. Next Level's Collegeville teams are "Next
+  Level (PA)", so the Pennsylvania club is the one listed.
+- **By a page that names the qualifier.** Hymax's home page: "Congratulations to our Hymax U16 Lions on qualifying
+  for the 2027 USA Field Hockey National Indoor Tournament (NIT)!" and the same for its U19 Tigers. New York Elite's
+  winter page (https://www.newyorkelitefieldhockey.com/winter-info): "U16: Lancaster, PA 12/05, Lancaster, PA 12/06,
+  Collegeville, PA 12/12". CNY's and DIME's public Facebook pages, read in headless Chromium with no login:
+  "Congratulations to CNY U19 on their qualification to the National Indoor Tournament!", and "DIME U19 at NITQ" on a
+  check-in at Ithaca College. Strikers Field Hockey's (https://www.facebook.com/strikersfieldhockeyclub/): "Congrats
+  to our u19s on qualifying for NITS!", posted Dec 20, when Ithaca and Brighton alone played U-19 and Brighton had no
+  Strikers team; the U-16 "Strikers" at Ithaca is tied by the same name at the same site, and Souderton Strikers
+  write "Souderton". Strong Island's indoor page sends its U16 and U19 teams to the Ithaca qualifier (its 2023-24
+  season), and USA Field Hockey's 2021 assignments
+  (https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html) print "Strong Island
+  Huskies Strong Island Field Hockey NY", which settles "SI Huskies" (a `teams` entry: "si" is too short a prefix).
+- **"Surge Black" and "Surge Orange"** are Electric Surge's, as the registry's own `teams` list already had them for
+  the rating (its U-16 Black and Orange of last season, a year older). They are `teams` entries of the event.
+- **Left with no club (three teams, `teams` entries tied to none):** "Stampede U16 Lime" (Collegeville) and "Stampede
+  U19 Black" (Ithaca), as the rating leaves a bare "Stampede": Williamsville Stampede's site lists a "u16 Lime" and a
+  "u19 Black" team and it plays Ithaca as "Williamsville Stampede U16 Black", but Capital District Stampede is at
+  Ithaca too and no page names either team. "U19 Purple" (Downingtown): TourneyMachine prints no club, and UPRISE,
+  Alpha, Shore Byrds, Marojoka and Maryland Monarchs have all named a team Purple.
+
+Profiles the research added or changed, each with its quotes in the club's `evidence`: PPA (Nazareth, Pa., and a
+description), Viper (Royersford, Pa.), Total Dutch and Empower (descriptions), Electric Surge (Kingston, Pa., which its
+entry already quoted), Strong Island (Medford, N.Y., its practice fields; site and description), CNY (Binghamton,
+N.Y., from its Facebook page, the one page of its own found) and DIME (Camden, N.Y., where it practises; site and
+description). **Elite H was wrong and is corrected:** the registry had given it CT Elite's Connecticut and website
+from a 2021 line for "Elite HC"; the club finder lists "Elite H (239147)" as a New York member club apart from "CT
+Elite Hockey Club (236088)", so its region is New York and it has no website. Not found, so not claimed: a town for
+Elite H, ELITE Field Hockey Club (N.J.) and SYRindoorFH, whose site (www.SYRindoorFH.com in the finder) answers with
+a password page; any page of Capital District Stampede's own but a 2024 clinic form. Every quote was matched against
+its page as fetched on 2026-12-21 (`curl`, or headless Chromium for the Facebook pages).
+
+A club page's address is its club's slug, so the 88 addresses of the name-made clubs that are gone
+(`/tournaments/nitq-collegeville/2027/clubs/mayhem-blaze` and the like, two days old) answer 404; they are not
+redirected.
+
 **Budget.** `.github/workflows/update-data-nitq.yml`, a run every 10 minutes through each site's days of play: the
 30-byte version check of each site playing that day (up to four), and a site's pages (about 540 KB for two divisions)
 only when its stamp moved; daily through December and January, one search (about 3 KB) when a site has no tournament
@@ -5617,6 +5663,39 @@ dropped. New:
 California: HTC CA (two teams; HTC's page in §1.16b says it takes two West Coast and two East Coast teams, and "HTC
 East Coast" and "HTC East Coast 2" fall to the Connecticut club), Myto, RUSH Devils and NorCal Wolves (a NorCal Impact
 team, site club `norcal-impact`, the one Northern California entry), all in the Open division.
+
+**The 23 teams with no club, 2026-12-21 (owner: "go ahead and do the research").** They made 15 clubs of their own
+names. Eleven are now clubs of the registry, 86 in the event's list, and 18 of the 23 teams are tied:
+
+- **By a page that names the showcase.** DELTA (https://www.deltafieldhockey.com/training-programs/winter-training):
+  "We are excited to be attending the NFHCA Winter Escape Showcase this January 15 - 17th, 2027!". Long Island Field
+  Hockey (https://www.longislandfieldhockey.com/winter-escape2025, its 2026-27 indoor season's page): "Winter Escape
+  Tournament Details: Boombah Sports Complex …", with practices to "1/10/27". Premier Field Hockey Club
+  (https://premierfhclub.com/programs/winter/): "Jan 16-18 Winter Escape Sanford, FL U16/19", which is last year's
+  dates on this season's page, and names none of the U10, U12 and U14 teams; the registry already gave a bare
+  "Premier" to this club.
+- **By the team's name.** Black Bear Elite, Omega ("Omega FH Club"; the club's site is the one its program Omega
+  Blue already cites), PA Revolution (its full name) and Empower, the one bare word: Empower Field Hockey Academy is
+  the only club of the name found, Shooting Star's research ties the same word to it, and Alpha Hockey, its partner
+  in the joint squad, enters on its own.
+- **Four clubs new to the registry**, each tied by its name and each under the same name at the 2026 edition
+  (TourneyMachine `h20251209192307715dbcf77a4c0d541`): **RNY Field Hockey** (Rochester, N.Y.;
+  https://www.rnyfc-youth.com/page/show/7334850-field-hockey), **Rocky Mountain FHC** (Denver, Colo.;
+  https://rockymtnfhc.com/, "We are Rocky Mountain Field Hockey Club, located in Denver, CO."), **Cross River Combo**
+  (New Paltz, N.Y.; https://sites.google.com/view/crossrivercombo/home, a club's name, not a combined side) and
+  **Live Oak Field Hockey** (Livingston and Oakland counties, Mich.; its own domain answers 404, so its website is
+  its Facebook page and its description is from a local listing). Live Oak is the least sure: no page names the
+  showcase, and it rests on there being one club of the name. "High Voltage/Live Oak U16" stays High Voltage's.
+- **Left with no club (five teams, `teams` entries tied to none):** "YOLO TEAM 1" and "YOLO TEAM 2", the organizer's
+  house teams for players with no club (Performance Sport Events: "YOLO Sportswear Sponsor of the 2027 Winter Escape
+  House Teams!"); "Storm U14" and "Storm/LIFT" (ST Storm, Horizon Storm, Storm Chasers and MetroWest Storm all use the
+  word; LIFT is probably LIFT Field Hockey of Wisconsin, and the Storm half is unknown); and "Ambush", as before
+  (Charlotte Ambush's 2026-27 schedule sends its U12s to the Sunshine Showcase).
+
+Profiles added with their quotes: DELTA (Middlebury, Conn.), Long Island (Long Island, N.Y.; no page gives a town),
+Black Bear Elite (Belmont, Maine), Omega (Flemington, N.J.) and Premier (Massachusetts: it trains in Franklin,
+Foxborough, Milford and Medway). No new club has a `state`: that field is USA Field Hockey's rankings' alone
+(§1.16f). The seven name-made club addresses that are gone (`…/clubs/premier`, `…/clubs/omega-fh-club`) answer 404.
 
 **Budget.** `.github/workflows/update-data-winterescape.yml`, a run every 10 minutes through each day of play: the
 30-byte version check each time, the five pages (about 1.7 MB, 1.1 MB of it the Open division's) only when it moved.
