@@ -8520,6 +8520,10 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
   (§35.2). RUSH, VCRD and Knights FHC were left without one: the repository holds no quote with its page for them.
   Knights FHC (`knights-fhc`) was set on 2026-12-21, from the page the owner gave: the club's About page is headed "ABOUT
   KNIGHTS FHC GIRLS FIELD HOCKEY" under the name "San Marcos Knights Field Hockey Club", the `clubs.json` club's.
+  The same day the rating's one doubtful Knights tie was moved: "Knights FHC", U-19 at the 2025 Sunshine Showcase, went
+  to the California club by its prefix, and is now Mid-Jersey Knights' by a `teams` entry (its site is knightsfhc.com,
+  its U-16 team played that event, and every other Knights team at a winter national event is "Mid-Jersey Knights" or
+  "MJK"; the California club's only games held are the Cal Cup's). The owner's call: "probably the mid Jersey Knights".
   D-City (`d-city`) was set on 2026-12-21, when the owner placed the club in Davis: its own site says "D City Field
   Hockey Club, Davis California", so it is a Northern California club with its hometown, and leaves "No state listed".
 - **A joint squad's /clubs links** come from the archive's hand-checked joint ties instead: the archived teams the
