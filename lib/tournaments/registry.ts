@@ -10,7 +10,7 @@
  *   each NITQ site's 'nitq/<site>';
  * - an upcoming event's id (lib/festival/upcoming-events.ts): 'sunshine';
  * - the NITQ season hub (lib/festival/nitq-season.ts);
- * - an archive edition's id (data/field-hockey/past-results and ranking-results: `<series>-<edition>`), whose series
+ * - an archive edition's id (data/field-hockey/past-results: `<series>-<edition>`), whose series
  *   is the URL series except where `archiveSeries` says otherwise (the festival's files are
  *   'national-hockey-festival-2025'; its URL series is 'festival');
  * - a club-calendar entry (data/field-hockey/club-events.json `id`) the edition is.
@@ -46,7 +46,7 @@ export interface TournamentSeries {
 /**
  * Where an edition stands: 'announced', before its schedule is posted (a pre-event page, DESIGN §38); 'live', the
  * festival family's pages from its file (DESIGN §35, §37), during the event and after it. A later step adds 'archive',
- * for the past editions of data/field-hockey/past-results and ranking-results.
+ * for the past editions of data/field-hockey/past-results.
  */
 export type EditionState = 'announced' | 'live';
 
