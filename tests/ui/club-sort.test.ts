@@ -3,14 +3,16 @@
  * club-index-view.ts byWinRate), on both events: (W + ½T) ÷ games played, highest first, then more games, then
  * A–Z, clubs that have not played last; every row carries its A–Z place and its win-rate place in its group.
  */
-import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import FestivalClubsPage from '../../app/festival/clubs/page';
-import StarClubsPage from '../../app/shootingstar/clubs/page';
 import { buildClubIndexView, byTeams, byWinRate, winRateOf, type ClubRowModel } from '../../components/festival/club-index-view';
 import { festivalModel } from '../../components/festival/festival-model';
+import { festivalRoutes } from './tournament-routes';
+
+// Both events' club indexes, at /tournaments/<series>/<edition>/clubs (DESIGN §56), through the real route files.
+const FESTIVAL_CLUBS = renderToStaticMarkup(await festivalRoutes('festival').Clubs());
+const STAR_CLUBS = renderToStaticMarkup(await festivalRoutes('shootingstar').Clubs());
 
 const row = (slug: string, w: number, l: number, t: number): ClubRowModel =>
   ({ slug, name: slug, ...winRateOf({ w, l, t }), winRank: -1 }) as ClubRowModel;
@@ -42,10 +44,9 @@ describe('byTeams', () => {
 });
 
 describe.each([
-  ['festival', FestivalClubsPage],
-  ['shootingstar', StarClubsPage],
-] as const)('the %s clubs list', (event, Page) => {
-  const html = renderToStaticMarkup(createElement(Page));
+  ['festival', FESTIVAL_CLUBS],
+  ['shootingstar', STAR_CLUBS],
+] as const)('the %s clubs list', (event, html) => {
   const view = buildClubIndexView(festivalModel(event));
 
   it('offers the A–Z, Win rate and Teams orders', () => {

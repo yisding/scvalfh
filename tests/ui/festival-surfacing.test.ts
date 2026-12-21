@@ -1,8 +1,9 @@
 /**
  * How the rest of the site leads to the National Hockey Festival's pages (DESIGN §35.8): the home page's notice
- * (components/home/FestivalNotice.tsx: a section head with where and when and one link to /festival, shown only
- * while the build instant is within a week before the first day and three days after the last), the More sheet's
- * row, and the link from each /clubs/<slug> page whose club is at the festival (festival-clubs.json `siteClub`).
+ * (components/home/FestivalNotice.tsx: a section head with where and when and one link to the festival's pages at
+ * /tournaments/festival/2026, shown only while the build instant is within a week before the first day and three days
+ * after the last), the More sheet's Tournaments row (DESIGN §56), and the link from each /clubs/<slug> page whose club
+ * is at the festival (festival-clubs.json `siteClub`).
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,11 +13,12 @@ import ClubPage from '../../app/clubs/[slug]/page';
 import PrivacySection from '../../components/about/sections/PrivacySection';
 import FestivalNotice, { festivalDates, festivalNoticeMeta, festivalNoticeShown } from '../../components/home/FestivalNotice';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
-import { festivalClubs, getFestival } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubs, getFestival } from '../../lib/festival/festival';
 import { getClubSlugs } from '../../lib/players/clubs';
 import { textOf } from './html-text';
 
 const { tournament } = getFestival();
+const BASE = FESTIVAL_EVENTS.festival.base;
 
 describe('the festival notice on /', () => {
   it('says where and when from the festival file', () => {
@@ -34,12 +36,13 @@ describe('the festival notice on /', () => {
     expect(festivalNoticeShown('2026-12-02T05:00:00Z', tournament)).toBe(false);
   });
 
-  it('renders a section head with one link to /festival during the event, and nothing outside its window', () => {
+  it('renders a section head with one link to the festival’s pages during the event, and nothing outside its window', () => {
     const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z', event: 'festival' }));
     // Field hockey's build: the awards notice (components/home/AwardsNotice.tsx) is above it and takes data-first.
     expect(html).toMatch(/^<section class="sx-section" data-festival-notice="">/);
     expect(html).toMatch(/<h2[^>]*>National Hockey Festival<\/h2>/);
-    expect(html).toContain('href="/festival"');
+    expect(BASE).toBe('/tournaments/festival/2026');
+    expect(html).toContain(`href="${BASE}"`);
     expect(textOf(html)).toContain('Results and brackets');
     expect(html).not.toMatch(/sx-band|bg-/);
     expect(renderToStaticMarkup(createElement(FestivalNotice, { now: '2027-01-01T00:00:00Z', event: 'festival' }))).toBe('');
@@ -47,16 +50,18 @@ describe('the festival notice on /', () => {
 });
 
 describe('the More sheet', () => {
-  it('lists the festival once, after History, as a plain sheet row', () => {
+  // One row to every tournament's pages (DESIGN §56), in place of the festival's own row.
+  it('lists the tournaments once, after History, as a plain sheet row', () => {
     const rows = MORE_LINKS.map((l) => l.href);
-    expect(rows.filter((h) => h === '/festival')).toHaveLength(1);
-    expect(rows.indexOf('/festival')).toBe(rows.indexOf('/history/2025-26') + 1);
-    expect(MORE_LINKS.find((l) => l.href === '/festival')).toEqual({ href: '/festival', label: 'Festival' });
+    expect(rows.filter((h) => h === '/tournaments')).toHaveLength(1);
+    expect(rows.indexOf('/tournaments')).toBe(rows.indexOf('/history/2025-26') + 1);
+    expect(MORE_LINKS.find((l) => l.href === '/tournaments')).toEqual({ href: '/tournaments', label: 'Tournaments' });
+    expect(rows.filter((h) => h.startsWith('/festival') || h.startsWith(`${BASE}`))).toEqual([]);
   });
 });
 
 describe('the /clubs/<slug> link to the club’s festival page', () => {
-  const linked = (html: string) => [...html.matchAll(/href="\/festival\/clubs\/([a-z0-9-]+)"[^>]*>([^<]*)</g)].map((m) => [m[1], m[2]]);
+  const linked = (html: string) => [...html.matchAll(new RegExp(`href="${BASE}/clubs/([a-z0-9-]+)"[^>]*>([^<]*)<`, 'g'))].map((m) => [m[1], m[2]]);
   const render = async (slug: string) => renderToStaticMarkup(await ClubPage({ params: Promise.resolve({ slug }) } as never));
 
   it('links each site club the festival file maps to it, and no other', async () => {
