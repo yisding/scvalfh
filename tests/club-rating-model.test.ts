@@ -1,6 +1,6 @@
 /**
  * The national club rating's model and identity rules (DESIGN §52, §53), on made-up games: what a side is, how a club's
- * rating is read, the margin cap, the program shared across age groups, indoor and festival games, the predictor, the age-up prior
+ * rating is read, a club's depth (§60), the margin cap, the program shared across age groups, indoor and festival games, the predictor, the age-up prior
  * and the resampling (scripts/lib/club-rating/model.ts, identity.ts).
  */
 
@@ -11,6 +11,7 @@ import type { RatedGame } from '../scripts/lib/club-rating/games';
 import { makeResolver, matchText } from '../scripts/lib/club-rating/identity';
 import {
   DEFAULT_PARAMS,
+  expectedBest,
   fitSeason,
   gameWeight,
   predictStrength,
@@ -152,12 +153,47 @@ describe('the fit', () => {
     expect(fit.clubs.get('alpha')!.rating).toBeCloseTo(fit.clubs.get('bravo')!.rating, 10);
   });
 
-  it('rates a club by its best side, and keeps the weaker side apart', () => {
+  it('keeps a weaker side apart, and rates the club by what its depth expects of its best (§60)', () => {
     const games = [game('ss', 'Alpha U16 1', 'Bravo', 0, 5), game('ss', 'Alpha U16 2', 'Bravo', 5, 0), game('ss', 'Charlie', 'Bravo', 0, 0)];
     const alpha = fitRatings(games).clubs.get('alpha')!;
     expect(alpha.sides.map((s) => s.teams[0])).toEqual(['Alpha U16 2', 'Alpha U16 1']);
-    expect(alpha.rating).toBe(alpha.sides[0]!.strength);
     expect(alpha.sides[0]!.strength - alpha.sides[1]!.strength).toBeGreaterThan(2);
+    // Two teams at one event: the best of two is expected 0.564 spreads above the club's average team.
+    expect(alpha.depth).toBe(2);
+    expect(alpha.rating).toBeCloseTo(alpha.effect + DEFAULT_PARAMS.depthSpread * expectedBest(2), 10);
+    // One lucky side does not make the rating: it sits below that side, above the club's level.
+    expect(alpha.rating).toBeLessThan(alpha.sides[0]!.strength);
+    expect(alpha.rating).toBeGreaterThan(alpha.effect);
+  });
+
+  it('counts depth as the most teams at one event, never events attended (§60)', () => {
+    const one = [game('ss', 'Alpha Red', 'Bravo', 1, 0), game('fest', 'Alpha Red', 'Bravo', 1, 0), game('nit', 'Alpha Red', 'Bravo', 1, 0, 'indoor')];
+    const alpha = fitRatings(one).clubs.get('alpha')!;
+    expect(alpha.sides).toHaveLength(3);
+    expect(alpha.depth).toBe(1);
+    expect(alpha.rating).toBe(alpha.effect);
+  });
+
+  it('rates a club by its championship side once it has played, lifted by the club’s depth (§60)', () => {
+    const showcase = [game('ss', 'Alpha U16 1', 'Bravo', 1, 0), game('ss', 'Alpha U16 2', 'Bravo', 0, 1), game('ss', 'Alpha U16 3', 'Charlie', 0, 0)];
+    const championship = game('rcc', 'Alpha', 'Charlie', 0, 0, 'championship');
+    const deep = fitRatings([...showcase, championship]).clubs.get('alpha')!;
+    const champ = deep.sides.find((s) => s.event === null)!;
+    expect(deep.depth).toBe(3);
+    expect(deep.rating).toBe(champ.strength);
+    // A drawn championship game against an average club still leaves the side above the club's level: the prior it
+    // is pulled toward is the best of three, not the average of them.
+    expect(champ.strength).toBeGreaterThan(deep.effect);
+    const flat = fitRatings([...showcase, championship], noPriors, { ...DEFAULT_PARAMS, depthSpread: 0 }).clubs.get('alpha')!;
+    expect(deep.rating).toBeGreaterThan(flat.rating);
+  });
+
+  it('expects more of the best of more teams, by less each time', () => {
+    expect(expectedBest(1)).toBe(0);
+    expect(expectedBest(2)).toBeCloseTo(1 / Math.sqrt(Math.PI), 3);
+    const steps = [2, 3, 4, 5, 6].map((k) => expectedBest(k) - expectedBest(k - 1));
+    for (let i = 1; i < steps.length; i++) expect(steps[i]!).toBeLessThan(steps[i - 1]!);
+    expect(expectedBest(40)).toBe(expectedBest(12));
   });
 
   it('fields one side for a team an event prints in two letter cases, under both names', () => {
@@ -242,7 +278,7 @@ describe('the predictor', () => {
   const priors: SeasonPriors = { ...noPriors, u16: new Map([['delta', 1.25]]) };
   const at = (g: RatedGame, team: string) => predictStrength(fit, priors, g, team, resolver);
 
-  it('reads a championship side where it has played, else the club’s best side, at a championship', () => {
+  it('reads a championship side where it has played, else what the club’s depth expects of it, at a championship', () => {
     const alpha = fit.u16.clubs.get('alpha')!;
     expect(at(game('ncc', 'Alpha', 'Charlie', 0, 0, 'championship'), 'Alpha')).toBe(alpha.rating);
     expect(at(game('ncc', 'Alpha', 'Charlie', 0, 0, 'championship'), 'Charlie')).toBe(fit.u16.clubs.get('charlie')!.sides[0]!.strength);
@@ -264,7 +300,7 @@ describe('the age-up prior', () => {
     clubs: new Map(
       Object.entries(effects).map(([c, effect]) => [
         c,
-        { club: c, attached: true, program: 0, effect, rating: effect, games: 5, events: ['e'], sides: [] },
+        { club: c, attached: true, program: 0, effect, rating: effect, depth: 1, games: 5, events: ['e'], sides: [] },
       ]),
     ),
   });

@@ -7739,7 +7739,7 @@ The weak pull of §51's exploratory model let a club seen at one showcase float:
   its U-19 half the mean of its old U-19 and U-16 (one of the two where it had only one). Half because Thanksgiving
   2026's games fit 2025-26's aged-up effects best at 0.58 (U-14), 0.31 (U-16) and 0.49 (U-19) of their size. A club last
   season did not see starts at 0, an average club.
-- **A club's rating** is its best side's strength; it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
+- **A club's rating** is its best side's strength (*since §60, its championship side's, or what its depth expects of that side*); it is ranked when it is in club-identity.json (now national-clubs.json, §56), of a US state (or of unknown
   state: not in USA Field Hockey's rankings), and has 4 games this season. Clubs from Canada and England are rated, so
   their games count, and not ranked.
 - **Ranges**: 200 resamplings of each event's games (seeded, so a rebuild is identical), the 10th and 90th percentile
@@ -7837,7 +7837,8 @@ dense solve two hundred times over, and a season with resampling builds in about
 `predictStrength`: at a championship, the club's championship side if it has played, else its best side (its rating);
 at a showcase or indoor event, its **effect** (program + age-group effect), since a club need not bring its best there
 (§51.4): showcase margin error 3.12 against 3.00 in the experiments. Best side stays the rating and the ranking order:
-at championships it picked 71.2% against the effect's 66.8%. The rating file now carries each club's `effect` beside
+at championships it picked 71.2% against the effect's 66.8%. *Revised by §60: the best side stood in for a club's depth,
+and the depth itself predicts better.* The rating file now carries each club's `effect` beside
 its `rating`.
 
 ### 53.5 Last season's weight
@@ -8543,3 +8544,134 @@ sport's build, and `lib/past-results/ranking-results.ts` stays the one module th
 - **The archive's addresses.** An archived edition links `/tournaments/<series>/<edition>` and its division page
   below it (§58). `archiveEditionPath` and `archiveDivisionPath` in `lib/national-clubs/archive.ts` take them from the
   registry's `archiveAddress`, the same function the archive's pages and redirects use.
+
+## 60. The national club rating: a club's depth (2026-12-21)
+
+Owner ask, 2026-12-21: "See if you can improve our club ranking methodology." One change is made, measured by the
+forward-chain test (§53.1); the others tried are listed in 60.5 so they are not tried again. **No page shows the
+rating** still (§51.8 item 1).
+
+### 60.1 What was wrong
+
+A club's rating was its best side's strength (§52.4, §53.4), and a side is each team of each showcase and indoor event
+(§51.4). A side plays about five games, and its deviation from the club is pulled toward 0 with one game's weight, so a
+side's strength carries about a goal of luck. The best of many such sides is partly the luckiest, so the more sides a
+club had (two teams at six events are twelve) the higher it was likely to stand, for attending, which is what §51.1 set
+out to stop. It showed three ways:
+
+- **Rank ranges were wide**: 2025-26's U-19 top 10 spanned 15.6 places each on average, and one club was in the top 10
+  in 90% of resamplings.
+- **Championship margins were overstated where clubs had few games** (clubs with 1 to 5 games that season: the
+  result moved 0.62 goals for every goal predicted).
+- **One bad or good weekend moved a club far**: WC Eagles, first at every age in 2025-26, was 20th at U-19 in 2026-27 on
+  two Shooting Star teams (§52.6).
+
+And the best side was standing in for something real. Regressing 2024-25's and 2025-26's 896 championship games in
+which neither club's championship side had yet played, on what the rating knew beforehand:
+
+| Predictors of the margin | Margin error | Winners |
+|---|---|---|
+| The clubs' effects alone | 2.62 | 71.1% |
+| + how far each club's best side stood above its effect (§53.4's predictor) | 2.50 | 73.9% |
+| + instead, the expected best of the most teams each club fielded at one event (60.2) | 2.32 | 75.8% |
+| + both | 2.31 | 76.7% |
+
+Once the number of teams is known, the best side's own margin adds almost nothing (its weight falls from 0.66 to
+0.24). A club's effect is its teams' average level (§53.3); its championship side is its best team; and how far the best
+stands above the average grows with how many teams the club has.
+
+### 60.2 The change
+
+- **Depth**: for a club and age group, the most teams it fielded at one event of the season, championships apart
+  (`depth` in `scripts/lib/club-rating/model.ts`; WC Eagles' U-16 is 11, from the 2026 U-16 NIT). Teams at one event,
+  never events attended: a club that goes to six events with one team has a depth of 1.
+- **The championship side's prior**: its deviation is pulled, with the same one game's weight, not toward 0 but toward
+  `depthSpread` × the expected largest of `depth` standard normal draws (`expectedBest`: 0 for one team, 0.56 for two,
+  0.85 for three, 1.03 for four, 1.16 for five, 1.54 for ten). `depthSpread` is 2 goals, the spread of a club's teams
+  around its effect. Showcase and indoor sides are pulled toward 0 as before: they are the teams the average is of.
+- **A club's rating** is its championship side's strength once that side has played, and till then its effect plus the
+  same lift, what its depth expects of that side. It is no longer the best of its sides. The file lists every side as
+  before, each club's `depth` beside its `effect`, and `method.depthSpread`.
+- **Predicting** (`predictStrength`): a championship game by the two ratings; a showcase or indoor game by the effects,
+  unchanged.
+
+### 60.3 What it does to the forward-chain test
+
+| | Before | With depth |
+|---|---|---|
+| 2024-25 championships | 71.5% of 575, 2.444 | 72.0%, 2.265 |
+| — U-14 / U-16 / U-19 | 70.8% / 72.1% / 71.5% | 74.0% / 74.1% / 67.7% |
+| 2025-26 championships | 74.5% of 685, 2.300 | 76.8%, 2.169 |
+| — U-14 / U-16 / U-19 | 72.8% / 77.4% / 72.9% | 75.7% / 76.6% / 77.9% |
+| 2024-25 showcases | 69.8% of 305, 2.530 | 69.8%, 2.530 |
+| 2025-26 showcases | 62.7% of 1,060, 2.740 | 63.1%, 2.724 |
+| 2026-27 showcases | 68.5% of 588, 2.557 | 67.5%, 2.550 |
+| Indoor, all seasons | 62.9% of 3,505, 3.185 | 62.8%, 3.185 |
+| All seasons, all events | 64.9% of 7,116, 2.937 | 65.1%, 2.913 |
+
+Winners picked, then margin error in goals. The margin error is the measure to read: one season's championships are
+some 600 decisive games, so a share of winners is good to about 1.7 points either way, and no change of a point is
+evidence by itself (2024-25's U-19 fell 3.8 points, 7 games, while its margin error fell from 2.29 to 2.27). The margin
+error falls in both seasons and in each of their six age groups.
+`tests/club-rating-file.test.ts` holds the championships to more winners and a tenth of a goal less error with depth
+than without, in both seasons.
+
+Since this section the check also caps a predicted margin at `cap`, as the result is capped: a nine-goal forecast of a
+game that can count five is five. That alone took the "before" column from §55.3's 2.453 and 2.307 to 2.444 and 2.300.
+
+`depthSpread`, on the same test (championships; the other lines move by hundredths):
+
+| `depthSpread` | 2024-25 | 2025-26 |
+|---|---|---|
+| 0, rating still the championship side or the effect | 68.5%, 2.576 | 72.7%, 2.383 |
+| 1 | 71.3%, 2.379 | 75.6%, 2.235 |
+| 1.5 | 71.8%, 2.312 | 76.8%, 2.192 |
+| **2** | **72.0%, 2.265** | **76.8%, 2.169** |
+| 2.5 | 71.8%, 2.245 | 76.9%, 2.169 |
+| 3 | 72.3%, 2.246 | 76.1%, 2.190 |
+
+2 to 3 are level; 2 is taken as the smallest of them, and it agrees with the model's own weights (a side's pull of one
+game says a club's teams spread about as far as one game's margin does, some 2.5 goals). The first row is why the best
+side was there at all: with neither it nor depth, the rating loses three points.
+
+### 60.4 What it does to the rating
+
+| Top 10 | Mean rank range, places | Clubs in the top 10 in 90% of resamplings | Clubs kept |
+|---|---|---|---|
+| 2025-26 U-14 | 10.5 → 6.3 | 5 → 7 | 5 |
+| 2025-26 U-16 | 10.2 → 6.0 | 4 → 6 | 6 |
+| 2025-26 U-19 | 15.6 → 7.7 | 1 → 4 | 5 |
+| 2026-27 U-14 | 5.8 → 5.1 | 6 → 6 | 6 |
+| 2026-27 U-16 | 12.6 → 6.0 | 4 → 6 | 5 |
+| 2026-27 U-19 | 13.4 → 5.4 | 4 → 7 | 7 |
+
+Ranges are about half as wide, and about half of each top 10 changed. WC Eagles stays first at every age in 2025-26
+(`tests/club-rating-file.test.ts`), and in 2026-27 is 7th at U-19, from 20th (§52.6). Elevate/SURGE's one Shooting Star
+team (§52.4 met it once already) leaves 2026-27's U-14 top 10. 2026-27 is still provisional until the Sunshine Showcase (§52.6): it has
+no championship side yet, so every club there rates effect plus lift.
+
+**What to watch**: a club's depth counts what the registry ties to it, so a club with teams left untied (§52.1) reads
+shallower than it is; and an indoor team is smaller than an outdoor one, so a club fields more of them. The lift grows
+slowly past four teams, which limits both. Depth is this season's only: a club's first championship game before any
+showcase or indoor event of its own has no lift, as before.
+
+### 60.5 Tried and left out
+
+Each on the same test, alone or beside depth. None moved the lines in one direction by more than their noise:
+
+- **An indoor goal worth less than an outdoor one** (indoor margins × 0.5 to 0.8): outdoor margin error within 0.015.
+- **A club's own indoor offset** (a term only its indoor games share): a point of 2025-26 championship winners for a
+  point or more of showcase and indoor winners.
+- **Recent games weighing more** (a game's weight halving every 60, 120 or 240 days): no one direction. At 60 days,
+  two points more of 2025-26's championship winners and a point and a half fewer of 2026-27's showcase winners; at 120
+  and 240, within half a point.
+- **A capped margin read as "at least five"** rather than five (censored least squares): under a point.
+- **A cap of 3, 4 or 6**: winners within a point or two, up on one line and down on the next (margin errors under
+  different caps do not compare).
+- **A different pull for the championship side**, and a prior below average for a club last season did not see: nothing.
+- **Depth for every side**, each side pulled toward the mean of the best "teams sent" of the club's depth: championships
+  as good, showcases up to three points worse. A club's one team at a showcase is not reliably its best.
+- **Events attended** predicts championship results too (the regression of 60.1 prefers a count of all sides to depth
+  alone, 2.21 against 2.32). Left out on purpose: it would pay a club for attending (§51.1).
+- **§53's weights again**, beside depth (`lambdaProgram` 1, `lambdaClub` 5, `lambdaSide` 0.5 and 2, `festivalWeight` 0
+  and 1): none worth a point, so they stay.

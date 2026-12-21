@@ -119,6 +119,7 @@ export function buildRating(games: readonly RatedGame[], identity: RatingIdentit
           state: club.state,
           rating: round(c.rating),
           effect: round(c.effect),
+          depth: c.depth,
           range: r.length > 0 ? [quantile(r, 0.1), quantile(r, 0.9)] : [rank, rank],
           pTop: round(r.filter((x) => x <= topSize).length / resamples),
           games: c.games,
@@ -199,7 +200,8 @@ export function checkRating(games: readonly RatedGame[], identity: RatingIdentit
     const t = tally.get(key)!;
     const margin = Math.max(-p.cap, Math.min(p.cap, g.score[0] - g.score[1]));
     t.n += 1;
-    t.sse += (margin - (ra - rb)) ** 2;
+    // The margin is capped, so the prediction is too: a nine-goal forecast of a game that can count five is five.
+    t.sse += (margin - Math.max(-p.cap, Math.min(p.cap, ra - rb))) ** 2;
     // A decisive game the rating calls level is a miss, not a game left out.
     if (margin !== 0) {
       t.decisive += 1;

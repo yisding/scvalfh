@@ -49,13 +49,18 @@ export const RatedClubSchema = z.object({
   club: slugId,
   name: text,
   state: text.nullable(),
-  /** Goals a game better than an average team of the age group, for the club's best side. */
+  /**
+   * Goals a game better than an average team of the age group, for the club's championship side: as it played, or,
+   * before it has, as the club's depth expects of it (`effect` + the lift of `depth` teams, §60).
+   */
   rating,
   /**
    * The club's own level at the age group, its sides' deviations left out (program + age-group effect, §53.3): what
    * predicts a showcase or indoor game, where the club need not bring its best (§53.4).
    */
   effect: rating,
+  /** The most teams the club fielded at one event of the age group this season (§60). */
+  depth: z.number().int().min(1),
   /** The middle 80% of the club's rank over resampled games: [10th percentile, 90th]. */
   range: z.tuple([rank, rank]),
   /** The share of resamplings that put the club in the published top. */
@@ -99,6 +104,7 @@ export const RatingFileSchema = z.object({
     festivalWeight: z.number(),
     priorShrink: z.record(z.enum(RATING_AGE_KEYS), z.number()),
     minGames: z.number().int(),
+    depthSpread: z.number(),
     resamples: z.number().int().min(1),
     seed: z.number().int(),
   }),

@@ -12,9 +12,13 @@
  *   program, shared by a club's three age groups, is pulled toward 0 with weight `lambdaProgram`; the age-group effect
  *   toward its prior (last season's, aged up: priorFrom) with `lambdaClub`, or toward 0, an average club, for a club last
  *   season did not see; the side's deviation toward 0 with `lambdaSide`. A team no club claims has no program.
- * - **A club's effect** at an age group is program + age-group effect: what predicts a showcase or indoor game, where the
- *   club need not bring its best (§53.4). **A club's rating** is its best side's strength (USA Field Hockey counts a
- *   club's best team), what predicts a championship game and what ranks clubs.
+ * - **Depth** (§60): a club's championship side is the best of its teams, so its deviation is pulled not toward 0 but
+ *   toward `depthSpread` × the expected largest of k standard normal draws (expectedBest), k the most teams the club
+ *   fielded at one event of the age group that season. A club seen with one team at a time has no lift.
+ * - **A club's effect** at an age group is program + age-group effect, its teams' average level: what predicts a
+ *   showcase or indoor game, where the club need not bring its best (§53.4). **A club's rating** is its championship
+ *   side's strength (USA Field Hockey counts a club's best team), or, until that side has played, the strength its depth
+ *   expects of it (effect + lift): what predicts a championship game and what ranks clubs.
  * - **Ranges** come from resampling each event's games with replacement and refitting (resampleRanks).
  *
  * The normal equations are solved by conjugate gradients (solveNormal): a season holds thousands of sides, too many for
@@ -39,9 +43,19 @@ export interface RatingParams {
   priorShrink: Record<RatingAge, number>;
   /** Games a club needs this season, in the age group, to be ranked. */
   minGames: number;
+  /** The spread of a club's teams around its effect, in goals: what a club's depth lifts its championship side by (§60). */
+  depthSpread: number;
 }
 
-/** Chosen on 2025-26 and 2026-27 by the forward-chain test (§53): each event predicted from the games before it. */
+/** EXPECTED_BEST[k]: the expected largest of k standard normal draws. */
+const EXPECTED_BEST = [0, 0, 0.564, 0.846, 1.029, 1.163, 1.267, 1.352, 1.424, 1.485, 1.539, 1.586, 1.629];
+
+/** How far above a club's average team its best of `depth` teams is expected to be, in spreads (§60): 0 for one team. */
+export function expectedBest(depth: number): number {
+  return EXPECTED_BEST[Math.min(EXPECTED_BEST.length - 1, Math.max(1, Math.floor(depth)))]!;
+}
+
+/** Chosen on 2024-25 to 2026-27 by the forward-chain test (§53, §60): each event predicted from the games before it. */
 export const DEFAULT_PARAMS: RatingParams = {
   cap: 5,
   lambdaProgram: 3,
@@ -51,6 +65,7 @@ export const DEFAULT_PARAMS: RatingParams = {
   festivalWeight: 0.25,
   priorShrink: { u14: 1, u16: 1, u19: 1 },
   minGames: 4,
+  depthSpread: 2,
 };
 
 export interface SideKey {
@@ -103,8 +118,10 @@ export interface ClubResult {
   program: number;
   /** Program + age-group effect: the prior's subject next season, and the showcase predictor. */
   effect: number;
-  /** Best side's strength. */
+  /** The championship side's strength, or the strength the club's depth expects of it (§60); a team no club claims, its own. */
   rating: number;
+  /** The most teams the club fielded at one event of the age group (1 when only its championship side played). */
+  depth: number;
   games: number;
   events: string[];
   sides: SideResult[];
@@ -132,6 +149,8 @@ interface Row {
 
 interface Design {
   programs: string[];
+  /** `${club}|${age}` → the most teams the club fielded at one event (championship sides apart). */
+  depth: Map<string, number>;
   /** `${club}|${age}`. */
   clubAges: Array<{ club: string; age: RatingAge }>;
   sides: SideKey[];
@@ -196,7 +215,16 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
     const kept = [...v].filter(([, c]) => c !== 0);
     return { idx: Int32Array.from(kept.map(([i]) => i)), coef: Float64Array.from(kept.map(([, c]) => c)), y, w };
   });
-  return { programs: [...programIndex.keys()], clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
+  const fielded = new Map<string, number>();
+  const depth = new Map<string, number>();
+  for (const s of sides) {
+    if (!s.attached || s.event === null) continue;
+    const ca = clubAgeKey(s.club, s.age);
+    const k = (fielded.get(`${ca}|${s.event}`) ?? 0) + 1;
+    fielded.set(`${ca}|${s.event}`, k);
+    depth.set(ca, Math.max(depth.get(ca) ?? 1, k));
+  }
+  return { programs: [...programIndex.keys()], depth, clubAges, sides, rows, teamsOf, gamesOf, clubGames, eventsOf };
 }
 
 /**
@@ -247,6 +275,9 @@ export function solveNormal(
   throw new Error('club rating: the normal equations did not converge');
 }
 
+/** What a club's depth lifts its championship side by, in goals. */
+const lift = (depth: number | undefined, p: RatingParams) => p.depthSpread * expectedBest(depth ?? 1);
+
 const EMPTY_PRIORS: SeasonPriors = { u14: new Map(), u16: new Map(), u19: new Map() };
 
 function solve(d: Design, priors: SeasonPriors, p: RatingParams, weights?: ArrayLike<number>, start?: Float64Array): Float64Array {
@@ -261,6 +292,9 @@ function solve(d: Design, priors: SeasonPriors, p: RatingParams, weights?: Array
     b[nP + i] = p.lambdaClub * (priors[age].get(club) ?? 0);
   });
   penalty.fill(p.lambdaSide, nP + nC);
+  d.sides.forEach((s, k) => {
+    if (s.attached && s.event === null) b[nP + nC + k] = p.lambdaSide * lift(d.depth.get(clubAgeKey(s.club, s.age)), p);
+  });
   const diagonal = new Float64Array(penalty);
   const rw = d.rows.map((row, r) => row.w * (weights ? weights[r]! : 1));
   d.rows.forEach((row, r) => {
@@ -285,7 +319,7 @@ function solve(d: Design, priors: SeasonPriors, p: RatingParams, weights?: Array
   return solveNormal(apply, diagonal, b, start);
 }
 
-function collect(d: Design, x: Float64Array, weights?: ArrayLike<number>): SeasonFit {
+function collect(d: Design, x: Float64Array, p: RatingParams, weights?: ArrayLike<number>): SeasonFit {
   const nP = d.programs.length;
   const nC = d.clubAges.length;
   const programIdx = new Map(d.programs.map((c, i) => [c, i]));
@@ -312,11 +346,14 @@ function collect(d: Design, x: Float64Array, weights?: ArrayLike<number>): Seaso
     const clubs = out[s.age].clubs;
     let club = clubs.get(s.club);
     if (!club) {
-      club = { club: s.club, attached: s.attached, program, effect, rating: -Infinity, games: 0, events: [...d.eventsOf.get(ca)!], sides: [] };
+      // Until its championship side is met below, an attached club rates what its depth expects of that side.
+      const depth = d.depth.get(ca) ?? 1;
+      club = { club: s.club, attached: s.attached, program, effect, rating: s.attached ? effect + lift(depth, p) : -Infinity, depth, games: 0, events: [...d.eventsOf.get(ca)!], sides: [] };
       clubs.set(s.club, club);
     }
     club.sides.push({ side: s.side, club: s.club, event: s.event, teams: [...d.teamsOf.get(s.side)!], strength, games });
-    club.rating = Math.max(club.rating, strength);
+    if (!s.attached) club.rating = Math.max(club.rating, strength);
+    else if (s.event === null) club.rating = strength;
   });
   for (const age of RATING_AGES) {
     for (const c of out[age].clubs.values()) {
@@ -336,12 +373,12 @@ export function fitSeason(
   p: RatingParams = DEFAULT_PARAMS,
 ): SeasonFit {
   const d = design(games, resolver, p);
-  return collect(d, solve(d, priors, p));
+  return collect(d, solve(d, priors, p), p);
 }
 
 /**
- * The strength the rating gives one team of a game before it is played (§53.4): its championship side's when the game
- * is a championship's and the side has played; else, at a championship, the club's rating (its best side), and at a
+ * The strength the rating gives one team of a game before it is played (§53.4, §60): at a championship the club's
+ * rating (its championship side's strength once it has played, till then what its depth expects of it), and at a
  * showcase or indoor event the club's effect; else the club's prior. Undefined for a team no club claims, or a club
  * neither the fit nor the prior knows.
  */
@@ -350,8 +387,7 @@ export function predictStrength(fit: SeasonFit, priors: SeasonPriors, game: Rate
   if (!side.attached) return undefined;
   const club = fit[game.age].clubs.get(side.club);
   if (club) {
-    if (game.role === 'championship') return club.sides.find((s) => s.side === side.side)?.strength ?? club.rating;
-    return club.effect;
+    return game.role === 'championship' ? club.rating : club.effect;
   }
   return priors[game.age].get(side.club);
 }
@@ -418,7 +454,7 @@ export function resampleRanks(
   for (let r = 0; r < resamples; r++) {
     const w = new Float64Array(games.length);
     for (const idx of groups.values()) for (let k = 0; k < idx.length; k++) w[idx[Math.floor(random() * idx.length)]!] += 1;
-    const fit = collect(d, solve(d, priors, p, w, full), w);
+    const fit = collect(d, solve(d, priors, p, w, full), p, w);
     for (const age of RATING_AGES) {
       const order = [...fit[age].clubs.values()].filter((c) => rankable[age].has(c.club)).sort((a, b) => b.rating - a.rating);
       order.forEach((c, i) => {
