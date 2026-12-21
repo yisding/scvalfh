@@ -15,6 +15,7 @@ import { clubDisplayName, getClub } from '../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../lib/players/clubs-schema';
 import { dateSpan, ordinal, shortDate } from '../../lib/format';
 import type { PastDivision, PastEdition, PastGame, PastMissingEvent, PastPoolRow, PastRegion, PastTeam } from '../../lib/past-results/past-results';
+import { teamClubSlugs } from '../../lib/past-results/schema';
 import type { RegionId } from '../../lib/types';
 
 export const CLUB_RESULTS_BASE = '/club-results';
@@ -139,6 +140,20 @@ export function clubLink(slug: string): ClubLink {
   };
 }
 
+/**
+ * The clubs on this site a team is tied to (DESIGN §44.1): one, its club's; or, for a joint squad (`joint`, §51.3),
+ * each of its clubs, and the team is listed as the joint squad of them. Null for a team tied to no club here.
+ */
+export interface TeamTie {
+  clubs: ClubLink[];
+  joint: boolean;
+}
+
+export function teamTie(t: Pick<PastTeam, 'club' | 'joint'>): TeamTie | null {
+  const slugs = teamClubSlugs(t);
+  return slugs.length > 0 ? { clubs: slugs.map(clubLink), joint: t.club === null } : null;
+}
+
 /** "Northern California clubs’ teams" only when every club is one; "California clubs’ teams" when each is in the state. */
 export function localTeamsHeading(clubs: ReadonlyArray<Pick<ClubLink, 'siteRegion'>>): string {
   if (clubs.every((c) => c.siteRegion === 'norcal')) return 'Northern California clubs’ teams';
@@ -150,7 +165,7 @@ export interface LocalTeamRow {
   key: string;
   name: string;
   href: string;
-  club: ClubLink;
+  tie: TeamTie;
   division: string;
   record: string | null;
   finish: string | null;
@@ -159,14 +174,17 @@ export interface LocalTeamRow {
 function localTeams(e: PastEdition): LocalTeamRow[] {
   return e.divisions.flatMap((d) =>
     d.teams
-      .filter((t) => t.club !== null)
-      .map((t) => {
+      .flatMap((t) => {
+        const tie = teamTie(t);
+        return tie ? [{ t, tie }] : [];
+      })
+      .map(({ t, tie }) => {
         const r = teamRecord(d, t.key);
         return {
           key: `${d.slug}/${t.key}`,
           name: t.name,
           href: teamHref(e, d, t),
-          club: clubLink(t.club!),
+          tie,
           division: d.name,
           record: r.games > 0 ? recordWords(r) : null,
           finish: finishWords(d, t.key),
@@ -259,11 +277,12 @@ export function buildHubView(editions: readonly PastEdition[], missing: readonly
   for (const e of editions) {
     for (const d of e.divisions) {
       for (const t of d.teams) {
-        if (!t.club) continue;
-        const c = byClub.get(t.club) ?? { teams: 0, events: new Set<string>() };
-        c.teams += 1;
-        c.events.add(e.id);
-        byClub.set(t.club, c);
+        for (const slug of teamClubSlugs(t)) {
+          const c = byClub.get(slug) ?? { teams: 0, events: new Set<string>() };
+          c.teams += 1;
+          c.events.add(e.id);
+          byClub.set(slug, c);
+        }
       }
     }
   }
@@ -336,7 +355,7 @@ export function buildEditionView(e: PastEdition): EditionView {
       };
     }),
     local,
-    localHeading: localTeamsHeading(local.map((t) => t.club)),
+    localHeading: localTeamsHeading(local.flatMap((t) => t.tie.clubs)),
     next: nextLink(e),
   };
 }
@@ -347,7 +366,7 @@ export interface PoolRowView {
   key: string;
   anchor: string;
   name: string;
-  club: ClubLink | null;
+  tie: TeamTie | null;
   rank: number;
   tied: boolean;
   row: PastPoolRow;
@@ -379,7 +398,7 @@ export interface DivisionView {
   placements: EditionDivisionRow['placements'];
   pools: Array<{ name: string; rows: PoolRowView[] }>;
   /** Teams in no pool table (a write-up's, or a bracket's alone), each with its anchor. */
-  otherTeams: Array<{ key: string; anchor: string; name: string; club: ClubLink | null; record: string | null; finish: string | null }>;
+  otherTeams: Array<{ key: string; anchor: string; name: string; tie: TeamTie | null; record: string | null; finish: string | null }>;
   days: Array<{ id: string; heading: string; games: GameView[] }>;
   /** Games no source dates. */
   undated: GameView[];
@@ -394,7 +413,7 @@ export interface RosterView {
   name: string;
   /** The team's row on the page. */
   teamHref: string;
-  club: ClubLink | null;
+  tie: TeamTie | null;
   url: string;
   /** Any player has a shirt number: the list keeps a number column, blank for a player without one. */
   numbered: boolean;
@@ -437,9 +456,9 @@ export function gameNote(g: PastGame): string {
 
 export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView {
   const team = new Map(d.teams.map((t) => [t.key, t]));
-  const clubOf = (key: string | null) => {
+  const tieOf = (key: string | null) => {
     const t = key ? team.get(key) : undefined;
-    return t?.club ? clubLink(t.club) : null;
+    return t ? teamTie(t) : null;
   };
   const pooled = new Set(d.pools.flatMap((p) => p.rows.map((r) => r.team)));
   const gameView = (g: PastGame, i: number): GameView => {
@@ -450,7 +469,7 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
       seed: s.seed,
       score: g.score ? g.score[si] : null,
       result: g.winner === null ? null : g.winner === si ? 'won' : 'lost',
-      local: clubOf(s.team) !== null,
+      local: tieOf(s.team) !== null,
     })) as [GameSideView, GameSideView];
     return {
       key: `${g.number ?? 'g'}-${i}`,
@@ -485,7 +504,7 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
           key: r.team,
           anchor: teamAnchor({ key: r.team }),
           name: team.get(r.team)!.name,
-          club: clubOf(r.team),
+          tie: tieOf(r.team),
           ...ranks[i],
           row: r,
         })),
@@ -499,7 +518,7 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
           key: t.key,
           anchor: teamAnchor(t),
           name: t.name,
-          club: t.club ? clubLink(t.club) : null,
+          tie: teamTie(t),
           record: r.games > 0 ? recordWords(r) : null,
           finish: finishWords(d, t.key),
         };
@@ -515,7 +534,7 @@ export function buildDivisionView(e: PastEdition, d: PastDivision): DivisionView
           anchor: rosterAnchor(t),
           name: t.name,
           teamHref: `#${teamAnchor(t)}`,
-          club: t.club ? clubLink(t.club) : null,
+          tie: teamTie(t),
           url: r.url,
           numbered: r.players.some((p) => p.number !== null),
           players: r.players.map((p, i) => ({ key: `${i}`, name: p.name, number: p.number })),
@@ -539,10 +558,15 @@ export interface ClubResultRow {
   rosterHref: string | null;
   record: string | null;
   finish: string | null;
+  /** A joint squad's other clubs (DESIGN §51.3), for "Joint squad with VCRD"; null for the club's own team. */
+  jointWith: ClubLink[] | null;
 }
 
-/** A club's teams in the archive, newest edition first, for its club page. */
-export function buildClubResults(teams: ReadonlyArray<{ edition: PastEdition; division: PastDivision; team: PastTeam }>): ClubResultRow[] {
+/** A club's teams in the archive (its joint squads' among them), newest edition first, for its club page. */
+export function buildClubResults(
+  teams: ReadonlyArray<{ edition: PastEdition; division: PastDivision; team: PastTeam }>,
+  club: string,
+): ClubResultRow[] {
   return [...teams]
     .sort((a, b) => b.edition.start.localeCompare(a.edition.start) || a.division.name.localeCompare(b.division.name) || a.team.name.localeCompare(b.team.name))
     .map(({ edition, division, team }) => {
@@ -558,6 +582,7 @@ export function buildClubResults(teams: ReadonlyArray<{ edition: PastEdition; di
         rosterHref: division.rosters?.some((x) => x.team === team.key) ? `${divisionHref(edition, division)}#${rosterAnchor(team)}` : null,
         record: r.games > 0 ? recordWords(r) : null,
         finish: finishWords(division, team.key),
+        jointWith: team.club === null && team.joint ? team.joint.filter((s) => s !== club).map(clubLink) : null,
       };
     });
 }

@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import type { PoolRowView } from './past-results-view';
+import TeamTieLinks from './TeamTieLinks';
 
 /**
  * A pool's table on a /club-results division page (DESIGN §44), in the markup of the festival's
@@ -9,7 +8,8 @@ import type { PoolRowView } from './past-results-view';
  * Team, W, L, T, GD and Pts always; GF and GA from 24rem. A column the source does not print shows a dash.
  *
  * Each row is its team's anchor (`id`), the target of a club page's link. A team of a club on this site is bold
- * (`.sx-self`) with the club's name under it, linked to the club page.
+ * (`.sx-self`) with the club's name under it, linked to the club page; a joint squad of clubs here (DESIGN §51.3) too,
+ * with "Joint squad of RUSH and VCRD" under it, each club linked.
  */
 export function PastPoolTable({ name, division, rows }: { name: string; division: string; rows: readonly PoolRowView[] }) {
   const n = (v: number | null) => (v === null ? '—' : v);
@@ -52,7 +52,7 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.key} id={r.anchor} className={['scroll-mt-24', r.club ? 'sx-self' : null].filter(Boolean).join(' ')}>
+            <tr key={r.key} id={r.anchor} className={['scroll-mt-24', r.tie ? 'sx-self' : null].filter(Boolean).join(' ')}>
               <td className="sx-num sx-col-rank">
                 {r.tied ? (
                   <>
@@ -65,12 +65,10 @@ export function PastPoolTable({ name, division, rows }: { name: string; division
               </td>
               <th scope="row" className="sx-col-team">
                 <span className="block min-w-0 overflow-hidden text-ellipsis">{r.name}</span>
-                {r.club ? ' ' : null}
-                {r.club ? (
+                {r.tie ? ' ' : null}
+                {r.tie ? (
                   <span className="block overflow-hidden text-micro font-normal text-ellipsis">
-                    <Link href={r.club.href} prefetch={false}>
-                      {r.club.name}
-                    </Link>
+                    <TeamTieLinks tie={r.tie} />
                   </span>
                 ) : null}
               </th>

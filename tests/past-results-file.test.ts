@@ -56,11 +56,24 @@ describe('the files', () => {
     }
   });
 
-  it('tie a team to a club only with a note saying how', () => {
+  it('tie a team to a club, or a joint squad to its clubs, only with a note saying how', () => {
     for (const e of editions) {
-      const tied = e.divisions.some((d) => d.teams.some((t) => t.club !== null));
+      const tied = e.divisions.some((d) => d.teams.some((t) => t.club !== null || t.joint));
       if (tied) expect(e.clubNote, e.id).not.toBeNull();
     }
+  });
+
+  it('refuse a joint squad that also has a club, names a club twice, or names one club (DESIGN §51.3)', () => {
+    const file = structuredClone(editions.find((x) => x.id === 'ncc-2026')!);
+    const squad = file.divisions.find((d) => d.slug === 'u16-girls')!.teams.find((t) => t.key === 'rush-devils')!;
+    expect(squad).toEqual({ key: 'rush-devils', name: 'Rush Devils', club: null, joint: ['rush', 'vcrd'] });
+    squad.club = 'rush';
+    expect(() => loadPastEdition(file)).toThrow(/a club and a joint squad's clubs/);
+    squad.club = null;
+    squad.joint = ['rush', 'rush'];
+    expect(() => loadPastEdition(file)).toThrow(/names a joint squad's club twice/);
+    squad.joint = ['rush'];
+    expect(() => loadPastEdition(file)).toThrow();
   });
 
   it('name players only in a roster of a division of high school age or older (DESIGN §45)', () => {
@@ -137,10 +150,14 @@ describe('read at build time, never imported', () => {
 describe('the joins', () => {
   const base: PastEdition = editions[0];
 
-  it('refuse a team tied to a club the site does not have', () => {
+  it('refuse a team tied to a club the site does not have, a joint squad’s clubs included', () => {
     const bad = structuredClone(base);
     bad.divisions[0].teams[0].club = 'no-such-club';
     expect(() => checkPastEditions([bad])).toThrow(/no-such-club/);
+    const joint = structuredClone(base);
+    joint.divisions[0].teams[0].club = null;
+    joint.divisions[0].teams[0].joint = ['rush', 'no-such-club'];
+    expect(() => checkPastEditions([joint])).toThrow(/names club no-such-club/);
   });
 
   it('refuse a calendar entry the club calendar does not have, and a repeated id', () => {
@@ -173,6 +190,24 @@ describe('the joins', () => {
   it('list a club’s teams across editions', () => {
     const hawks = pastTeamsForClub('sf-hawks').map((t) => `${t.edition.id} ${t.team.name}`);
     expect(hawks).toEqual(expect.arrayContaining(['sunshine-showcase-2026 SF Hawks U16', 'sunshine-showcase-2026 SF Hawks U19']));
+  });
+
+  it('list a joint squad’s teams with each of its clubs: Rush Devils with RUSH and VCRD (DESIGN §51.3)', () => {
+    const squad = [
+      'winter-escape-2026 open-division RUSH Devils',
+      'rcc-region-11-2026 u16-girls Rush Devils',
+      'rcc-region-11-2026 u19-girls Rush Devils',
+      'ncc-2026 u16-girls Rush Devils',
+      'ncc-2026 u19-girls Rush Devils',
+    ];
+    const joint = editions.flatMap((e) => e.divisions.flatMap((d) => d.teams.filter((t) => t.joint).map((t) => `${e.id} ${d.slug} ${t.name}`)));
+    expect(joint).toEqual(squad);
+    for (const club of ['rush', 'vcrd']) {
+      const teams = pastTeamsForClub(club)
+        .filter((t) => t.team.joint)
+        .map((t) => `${t.edition.id} ${t.division.slug} ${t.team.name}`);
+      expect(teams, club).toEqual(squad);
+    }
   });
 });
 

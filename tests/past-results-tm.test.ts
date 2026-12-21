@@ -154,6 +154,28 @@ describe('the assembly', () => {
     );
   });
 
+  it('ties a joint map’s team to its clubs as a joint squad, and refuses a name in both maps or one the pages do not print', () => {
+    const joint = { [u14.champion!]: ['rush', 'vcrd'] };
+    const d = PastEditionSchema.parse(assembleTmEdition({ ...config, clubs, joint }, oneDivision, pages, '2026-12-13', url)).divisions[0];
+    expect(d.teams.filter((t) => t.joint)).toEqual([{ key: 'u14-ava-magic', name: u14.champion, club: null, joint: ['rush', 'vcrd'] }]);
+    expect(d.teams.filter((t) => !t.joint).every((t) => !('joint' in t))).toBe(true);
+    expect(() => assembleTmEdition({ ...config, clubs, joint: { 'Nobody U99': ['rush', 'vcrd'] } }, oneDivision, pages, '2026-12-13', url)).toThrow(
+      /joint map names teams the pages do not print: Nobody U99/,
+    );
+    expect(() =>
+      assembleTmEdition({ ...config, clubs, joint: { 'SF Hawks U14 COED': ['rush', 'vcrd'] } }, oneDivision, pages, '2026-12-13', url),
+    ).toThrow(/both name SF Hawks U14 COED/);
+  });
+
+  it('carries the Rush Devils joint ties a re-capture writes (DESIGN §51.3)', () => {
+    const tied = TM_EDITIONS.flatMap((e) => Object.entries(e.joint ?? {}).map(([name, clubs]) => [e.id, name, clubs]));
+    expect(tied).toEqual([
+      ['winter-escape-2026', 'RUSH Devils', ['rush', 'vcrd']],
+      ['rcc-region-11-2026', 'Rush Devils', ['rush', 'vcrd']],
+      ['ncc-2026', 'Rush Devils', ['rush', 'vcrd']],
+    ]);
+  });
+
   it('fails when a champion is not one of the division’s teams', () => {
     const wrong = new Map<string, TmPageDivision>([[U14_COED, { ...u14, champion: 'Somebody Else' }]]);
     expect(() => assembleTmEdition({ ...config, clubs }, oneDivision, wrong, '2026-12-13', url)).toThrow(/Somebody Else/);
