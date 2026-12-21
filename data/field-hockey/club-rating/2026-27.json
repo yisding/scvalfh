@@ -265,7 +265,7 @@
             5,
             10
           ],
-          "pTop": 0.93,
+          "pTop": 0.94,
           "games": 15,
           "events": [
             "nif-ocean-city-2026",
@@ -278,7 +278,7 @@
               "teams": [
                 "Warhawks U14 Black"
               ],
-              "rating": 2.59,
+              "rating": 2.6,
               "games": 5
             },
             {
@@ -294,7 +294,7 @@
               "teams": [
                 "Warhawks U14 Grey"
               ],
-              "rating": 0.18,
+              "rating": 0.19,
               "games": 5
             }
           ]
@@ -350,7 +350,7 @@
             6,
             11
           ],
-          "pTop": 0.82,
+          "pTop": 0.83,
           "games": 20,
           "events": [
             "nif-ocean-city-2026",
@@ -371,7 +371,7 @@
               "teams": [
                 "High Styx Lightning"
               ],
-              "rating": 0.76,
+              "rating": 0.77,
               "games": 5
             },
             {
@@ -387,7 +387,7 @@
               "teams": [
                 "High Styx Storm"
               ],
-              "rating": -0.33,
+              "rating": -0.32,
               "games": 5
             }
           ]
@@ -435,7 +435,7 @@
             7,
             13
           ],
-          "pTop": 0.64,
+          "pTop": 0.63,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -476,7 +476,7 @@
             8,
             14
           ],
-          "pTop": 0.42,
+          "pTop": 0.41,
           "games": 5,
           "events": [
             "national-hockey-festival-2026"
@@ -507,7 +507,7 @@
             8,
             15
           ],
-          "pTop": 0.33,
+          "pTop": 0.32,
           "games": 10,
           "events": [
             "national-hockey-festival-2026"
@@ -575,7 +575,7 @@
               "teams": [
                 "Shore Byrds Herons"
               ],
-              "rating": -0.77,
+              "rating": -0.76,
               "games": 5
             }
           ]
@@ -948,7 +948,7 @@
               "teams": [
                 "MAYHEM Tempest"
               ],
-              "rating": -1.06,
+              "rating": -1.05,
               "games": 3
             }
           ]
@@ -1209,7 +1209,7 @@
             8,
             14
           ],
-          "pTop": 0.5,
+          "pTop": 0.49,
           "games": 10,
           "events": [
             "shootingstar-2026"
@@ -1241,14 +1241,14 @@
           "club": "north-east-elite",
           "name": "North East Elite",
           "state": "NH",
-          "rating": 2.8,
+          "rating": 2.81,
           "effect": 0.48,
           "depth": 5,
           "range": [
             9,
             15
           ],
-          "pTop": 0.21,
+          "pTop": 0.22,
           "games": 25,
           "events": [
             "shootingstar-2026"
@@ -1278,7 +1278,7 @@
               "teams": [
                 "NEE U16 SILVER"
               ],
-              "rating": 0.41,
+              "rating": 0.42,
               "games": 5
             },
             {
@@ -1766,7 +1766,7 @@
               "teams": [
                 "BULL CITY BRONZE U19"
               ],
-              "rating": 0.56,
+              "rating": 0.57,
               "games": 5
             }
           ]

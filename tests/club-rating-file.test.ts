@@ -83,7 +83,8 @@ describe('the national club registry, as the rating reads it', () => {
     expect(of('U19 Saints Hockey Rocks')).toBe('saints-fhc');
     expect(of('AIM')).toBeNull();
     // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
-    expect(of('SFH U14 Purple')).toBe('sfh');
+    expect(of('SFH U14 Purple')).toBe('sun-field-hockey');
+    expect(of('Sun Field Hockey Orange')).toBe('sun-field-hockey');
     expect(of('SF Hawks U14 COED')).toBe('sf-hawks');
   });
 

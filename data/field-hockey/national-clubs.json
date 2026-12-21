@@ -4213,7 +4213,7 @@
         "sf hawks",
         "san francisco hawks"
       ],
-      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (the club sfh).",
+      "note": "Its teams play as \"SF Hawks\" (at the 2026 U-14 NIT \"SF Hawks U14 COED\", beside another club's \"SFH U14 Purple\"); a bare \"SFH\" is not theirs (Sun Field Hockey's, the club sun-field-hockey).",
       "region": "San Francisco, Calif.",
       "california": true,
       "norCal": true,
@@ -4241,14 +4241,6 @@
           "quote": "U-16 Teams … San Francisco Hawks"
         }
       ]
-    },
-    {
-      "slug": "sfh",
-      "name": "SFH",
-      "match": [
-        "sfh"
-      ],
-      "note": "Not San Francisco Hawks: data/field-hockey/shootingstar-clubs.json keeps \"SFH\" apart as a club outside California, and its teams play eastern events (the 2026 U-14 NIT and Millersville qualifier in Pennsylvania, the Ocean City festivals in Maryland), at the 2026 U-14 NIT beside SF Hawks' own \"SF Hawks U14 COED\". No page says which club the letters stand for."
     },
     {
       "slug": "sharks-select",
@@ -4703,8 +4695,30 @@
     {
       "slug": "sun-field-hockey",
       "name": "Sun Field Hockey",
+      "aliases": [
+        "sfh"
+      ],
+      "state": "MD",
       "match": [
-        "sun field hockey"
+        "sun field hockey",
+        "sfh"
+      ],
+      "note": "Plays as \"SFH\" since December 2025 (\"SFH U14 Purple\", \"SFH U16 Orange\"); at the 2025 U-14 NIT its teams were \"Sun Field Hockey Orange\" and \"Sun Field Hockey Purple\". Not San Francisco Hawks (\"SF Hawks\"), nor Summit or Seacoast, who play the same divisions under their own names. Not in USA Field Hockey's December 2026 rankings: its state is from its own site.",
+      "region": "Cecil County, Md.",
+      "website": "https://sunfieldhockey.com/",
+      "evidence": [
+        {
+          "url": "https://sunfieldhockey.com/about-us/",
+          "quote": "in and around Cecil County, Maryland."
+        },
+        {
+          "url": "https://sunfieldhockey.com/about-us/",
+          "quote": "players can benefit from playing field hockey at SFH."
+        },
+        {
+          "url": "https://sunfieldhockey.com/indoor-travel/",
+          "quote": "U14 Purple"
+        }
       ]
     },
     {
@@ -5922,7 +5936,6 @@
         "rye-fha",
         "saints-fhc",
         "seacoast-united",
-        "sfh",
         "sharks-select",
         "shore-byrds",
         "shore-sticks",
@@ -5935,6 +5948,7 @@
         "strikers-fh",
         "maine-styx",
         "summit",
+        "sun-field-hockey",
         "surf-and-sand",
         "tcoyo",
         "tidewater",

@@ -8084,7 +8084,8 @@ Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20; now `na
 - **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
   "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
   Sistas with Stix. None is in USA Field Hockey's December 2026 rankings, so none has a state.
-- **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own. Shooting Star's
+- **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own (*Sun Field Hockey,
+  §62*). Shooting Star's
   club file (`shootingstar-clubs.json`) already kept "SFH" apart as a club outside California, and its teams play
   eastern events: "SFH U14 Purple" and "SFH U14 Orange" at the 2026 U-14 NIT in Manheim, Pa., where SF Hawks played as
   "SF Hawks U14 COED"; "SFH U16" at Shooting Star 2026 and the Millersville qualifier; three teams at the Ocean City
@@ -8767,4 +8768,30 @@ A side's `rating` in the file now includes its named team's level.
   margin error 2.12 to 2.08, winners 77.3% to 78.8%, fitted to the 693 games it is measured on). One season is all there
   is to test it on, so it is not built. Worth trying again once 2026-27's championships are played: the forward-chain
   test would then have two seasons of it.
+
+## 62. SFH is Sun Field Hockey (2026-12-21)
+
+Owner ask, 2026-12-21: "For SFH, check to see if it was Summit Field Hockey, Seacoast Field Hockey or Sun Field
+Hockey." §55.2 had split "SFH" from San Francisco Hawks as a club of its own with no name or state. It is **Sun Field
+Hockey**, of Cecil County, Md., and the registry's two clubs (`sfh`, and `sun-field-hockey` with only the 2025 U-14
+NIT's teams) are now one, `sun-field-hockey`, with the prefix "sfh", the old slug as an alias and state MD.
+
+- **The club's own site** (sunfieldhockey.com, read 2026-12-21): "players can benefit from playing field hockey at SFH",
+  "in and around Cecil County, Maryland" (formerly Rising Sun Area Field Hockey Club), and its indoor travel teams are
+  "U14 Purple", "U14 Orange", "U16 Purple", "U16 Orange", "U16 White".
+- **The same teams a year apart**: "Sun Field Hockey Orange" and "Sun Field Hockey Purple" at the 2025 U-14 NIT, "SFH
+  U14 Orange" and "SFH U14 Purple" at the 2026 U-14 NIT.
+- **The club's own schedule for the 2026 Ocean City festival** (a poster the owner supplied, headed "Sun Field Hockey,
+  December 19-20"): U14 Purple against Warhawks Black, Typhoon Elite, AVA Magic Violet, High Styx Storm and Shore Byrds
+  Herons; U16 Purple against HTC, Shore Byrds Owls, High Styx Heat and Xtreme; U16 Orange against Majestx, Hammers Gray,
+  High Styx Inferno and AVA Magic Violet. Those are the pool games of "SFH U14 Purple", "SFH U16 Purple" and "SFH U16
+  Orange" in `nif-ocean-city-2026.json`, opponent for opponent.
+- **Not Summit or Seacoast**: both New Hampshire clubs play the same divisions under their own names ("Summit Lincoln"
+  and "Seacoast U14" in the SFH teams' wave of the 2026 U-14 NIT, "Summit U16" in "SFH U16"'s division at Shooting Star
+  2026), and Summit names its teams for mountains (§55.2).
+
+Its events held: the 2025 and 2026 U-14 NIT, the 2025 and 2026 Ocean City festivals, the 2026 Millersville qualifier and
+Shooting Star 2026 (U-16). The club is not in USA Field Hockey's December 2026 rankings, so its state comes from its
+own site, as RUSH's does (§52.1); with a state it loses the `state-unknown` flag. The forward-chain test is unchanged
+(championships 73.0% and 76.8%), with ten more games predictable now that the 2025 teams give the club a prior.
 
