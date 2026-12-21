@@ -63,13 +63,17 @@ const team = render(await R.Team(params({ ...SITE, team: 'u16-sf-hawks' })));
 const PAGES = { hub, schedule, clubs, division, club, team };
 const collegeville = render(await routesAt('nitq-collegeville', '2027').Hub());
 
-/** The route params of the NITQ sites' editions, each as its site's slug and the page's own params. */
+/**
+ * The route params of the NITQ sites' live editions, each as its site's slug and the page's own params. A site's
+ * earlier qualifiers are archived editions of the same series (2025, 2026: DESIGN §58), with pages of their own.
+ */
 const sitesOf = <T extends { series: string; edition: string }>(all: T[]) =>
   all
-    .filter((p) => p.series.startsWith('nitq-'))
-    .map(({ series, edition, ...rest }) => {
-      expect(edition, series).toBe('2027');
-      return { site: series.slice('nitq-'.length), ...rest };
+    .filter((p) => p.series.startsWith('nitq-') && p.edition === '2027')
+    .map((p) => {
+      const { series, ...rest } = p;
+      delete (rest as Partial<T>).edition;
+      return { site: series.slice('nitq-'.length), ...(rest as Omit<T, 'series' | 'edition'>) };
     });
 const hubParams = () => sitesOf(editionParams());
 const scheduleParams = () => sitesOf(scheduleParamsRoute());
