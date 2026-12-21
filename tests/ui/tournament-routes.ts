@@ -59,7 +59,9 @@ export function editionRoutes(edition: TournamentEdition): EditionRoutes {
   const at = { series: edition.series, edition: edition.edition };
   const fill = (props?: Props) => ({ params: (props?.params ?? Promise.resolve({})).then((p) => ({ ...p, ...at })) }) as never;
   const own = <T extends object>(list: ReadonlyArray<{ series: string; edition: string } & T>): T[] =>
-    list.filter((p) => p.series === at.series && p.edition === at.edition).map(({ series: _s, edition: _e, ...rest }) => rest as unknown as T);
+    list
+      .filter((p) => p.series === at.series && p.edition === at.edition)
+      .map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'series' && k !== 'edition')) as unknown as T);
   const has = (list: ReadonlyArray<{ series: string; edition: string }>) => list.some((p) => p.series === at.series && p.edition === at.edition);
   return {
     edition,
