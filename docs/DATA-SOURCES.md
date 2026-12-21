@@ -3196,6 +3196,21 @@ California clubs of `data/field-hockey/clubs.json`; every quote kept in the file
 live page (60 by script in Chromium, the other 9 by hand where the text sits in a page's meta
 description, a calendar feed's markup or a tab the script does not open). What each source gave:
 
+**The Winter Escape, added 2026-12-21 (owner ask: "add the Winter Escape to the NorCal club events list").** The
+calendar had left the NFHCA Winter Escape Showcase out as an out-of-state trip no national body runs and no Northern
+California club's page lists (notes[4] and notes[5] of the file, now amended). It is `winter-escape-2027`, a
+`showcase`: Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla., from the NFHCA's page
+(https://nfhca.org/events/winter-escape-showcase/: "JANUARY 15 – 17, 2027", "Five guaranteed games. 11v11 games for
+2027-2030 grads. …") and Performance Sport Events' page
+(https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/: "Boombah Sports Complex, Sanford,
+FL", and its "Tourney Machine Schedule" link, the fixtures URL). Its `clubs` holds HTC alone, the one club of
+`clubs.json` whose own page says it enters (https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/: "We
+will be taking 2 East Coast Teams and 2 West Coast Teams.", "Our Teams will play in the OPEN Division."); the summary
+says no Northern California club's page lists it. All three pages were read on 2026-12-21 and each quote matched
+against the fetched page. The tournament registry's `winter-escape/2027` edition names the entry (`calendarId`), so
+the calendar links the event's pages, and last year's results (`past-results/winter-escape-2026.json` `next`) link
+from it.
+
 - **Stick Together community calendar** (`sticktogetherfh.com/calendar/`): an embedded Google
   Calendar whose public feed (`calendar.google.com/calendar/ical/c_c464…%40group.calendar.google.com/public/basic.ics`)
   held 74 events for 2026, none after mid-December 2026. The richest source for 2026, and the only
@@ -4569,6 +4584,13 @@ California flag and link to a club on this site cites a page and its words (`evi
   (`infinity`), from the Gilroy Dispatch on Infinity's 2025 Cal Cup U19 title (`past-results/cal-cup-2025.json`). RUSH,
   VCRD and Knights FHC are not linked: no quote with its page names them as the `clubs.json` club. RUSH Devils, their
   joint squad, links `/clubs/rush` and `/clubs/vcrd` through the archive's hand-checked `joint` ties instead.
+  Added 2026-12-21, from the owner ("D-City should be moved to California as it's the Davis club"): D-City
+  (`d-city`), which had a name and no place, so `/national-clubs` listed it under "No state listed". The club's own
+  site, read that day (https://sites.google.com/view/dcityhockeyclub/home and its about-us page): "D City Field
+  Hockey Club, Davis California", and "established as a nonprofit club and continue to nurture stellar Field Hockey
+  players in the Davis and surrounding areas of Northern California". It is now a Northern California club of Davis,
+  Calif., with its website, a description and its page on this site (`/clubs/d-city`, the same site's club). Its one
+  team here is "D-City FHC" at the 2026 Cal Cup, which the archive already tied to `d-city` by hand.
 
 ### 1.16a SHOOTING STAR THANKSGIVING — TourneyMachine's public feed (`data/field-hockey/shootingstar.json`, `data/field-hockey/national-clubs.json`)
 

@@ -8533,7 +8533,7 @@
   "kind": "national-event",
   "name": "2026 NFHCA Winter Escape Showcase",
   "next": {
-    "calendarId": null,
+    "calendarId": "winter-escape-2027",
     "href": "/winterescape"
   },
   "notes": [

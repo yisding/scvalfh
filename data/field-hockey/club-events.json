@@ -2,12 +2,12 @@
   "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found; the same day, the 2026 editions of four spring tournaments, read from the schedules of the clubs that had no 2026-27 schedule of their own. Re-checked by hand on 2026-12-12: every source of the events still to come and of those with no dates posted, each quote read again on its page (the four whose pages need a browser, in one), the six resources, and HTC California’s tournament pages; that check added HTC to the three winter tournaments its pages list and moved Cal Cup 2027 to the events with no dates posted.",
   "capturedAt": "2026-12-12",
   "notes": [
-    "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship).",
+    "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship). One event is listed at the owner’s ask instead (the NFHCA Winter Escape Showcase, added 2026-12-21; notes[4]).",
     "A club is in an event’s `clubs` only when that club’s own page says it enters or entered it; team names on another club’s schedule do not count.",
     "Dates are the organizer’s when it posts them. When only a club’s page gives them the event is `tentative`, and the summary says whose dates they are. An event that recurs but has no posted dates is `expected`, with no dates, and `lastHeld` gives the last edition.",
     "Social media is never a source. Events posted only there (Fog City pickup, NorCal Sharks) are left out; the USA Gold Cup and the Bay Area Hawks Cup are cited from the Stick Together community calendar, which lists them.",
-    "Left out: Hockey Gobble (no host or date on any page), the Lions Hockey Championship (its site shows only the 2024 edition), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs (the Pumpkin Classic, the Winter Escape showcase), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`. Lightning’s SportsEngine calendar (Jan-May 2026) gives the Cal 6v6, the Rippers play day (Mar 8), the Stanford 6s, the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 and Cal Cup; its one-day “Stanford Tournament: U19G” on Wed Jan 21, 2026 has no other source and is left out. Infinity has no dated 2026 calendar; its tournaments page lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7 (as it does Cal Cup), so it is in those three 2026 editions. Infinity is in USA Field Hockey’s Region 11 U-19 results too, but its own pages do not list the RCC, so it is not in `rcc-region-11-2026`.",
-    "Southern California clubs’ pages were not swept for this calendar, which is Northern California’s. HTC California’s tournament pages were read on 2026-12-12, so HTC is in the 4Goals Challenge, the UC Davis 11v11 and the Cal 6s; its two West Coast teams at the NFHCA Winter Escape Showcase are on /winterescape (data/field-hockey/winterescape-clubs.json since the schedule was posted, 2026-12-20), not here, since no Northern California club’s page lists that trip."
+    "Left out: Hockey Gobble (no host or date on any page), the Lions Hockey Championship (its site shows only the 2024 edition), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs (the Pumpkin Classic; the Winter Escape showcase too until 2026-12-21, when the owner asked for it: no Northern California club’s page lists that trip, so its `clubs` holds only HTC, whose own page does), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`. Lightning’s SportsEngine calendar (Jan-May 2026) gives the Cal 6v6, the Rippers play day (Mar 8), the Stanford 6s, the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 and Cal Cup; its one-day “Stanford Tournament: U19G” on Wed Jan 21, 2026 has no other source and is left out. Infinity has no dated 2026 calendar; its tournaments page lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7 (as it does Cal Cup), so it is in those three 2026 editions. Infinity is in USA Field Hockey’s Region 11 U-19 results too, but its own pages do not list the RCC, so it is not in `rcc-region-11-2026`.",
+    "Southern California clubs’ pages were not swept for this calendar, which is Northern California’s. HTC California’s tournament pages were read on 2026-12-12, so HTC is in the 4Goals Challenge, the UC Davis 11v11 and the Cal 6s; its two West Coast teams at the NFHCA Winter Escape Showcase are on that event’s tournament pages (/tournaments/winter-escape/2027, since the schedule was posted, 2026-12-20), and since 2026-12-21 the showcase is listed here too, with HTC, at the owner’s ask (notes[4])."
   ],
   "resources": [
     {
@@ -259,6 +259,64 @@
         }
       ],
       "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "winter-escape-2027",
+      "name": "NFHCA Winter Escape Showcase",
+      "organizer": "NFHCA with Performance Sport Events",
+      "hostClub": null,
+      "clubs": [
+        "htc"
+      ],
+      "kind": "showcase",
+      "level": "youth",
+      "divisions": "Open (11v11, 2027 to 2030 graduates); U10, U12 and U14 (7v7)",
+      "dateStatus": "confirmed",
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "Boombah Sports Complex",
+      "place": "Sanford, FL",
+      "inNorCal": false,
+      "summary": "A recruiting showcase with five games a team; HTC lists two West Coast teams in the Open division. No Northern California club’s page lists it.",
+      "url": "https://nfhca.org/events/winter-escape-showcase/",
+      "fixturesUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h202612141629277157413823fd9174a",
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://nfhca.org/events/winter-escape-showcase/",
+          "what": "NFHCA Winter Escape Showcase page: dates",
+          "quote": "JANUARY 15 – 17, 2027"
+        },
+        {
+          "url": "https://nfhca.org/events/winter-escape-showcase/",
+          "what": "NFHCA Winter Escape Showcase page: format and divisions",
+          "quote": "Five guaranteed games. 11v11 games for 2027-2030 grads. Each team has option to roster maximum of four 2031 grad athletes. 7v7 games for U10-U14 division (new!). Two teams per club may participate per division."
+        },
+        {
+          "url": "https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/",
+          "what": "Performance Sport Events’ page: venue, and its schedule link (TourneyMachine)",
+          "quote": "Boombah Sports Complex, Sanford, FL"
+        },
+        {
+          "url": "https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/",
+          "what": "Performance Sport Events’ page: who runs it",
+          "quote": "NFHCA Winter Escape Showcase runs in partnership with the member coaches of the NFHCA."
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/",
+          "what": "HTC Field Hockey’s Winter Escape Showcase page",
+          "quote": "We will be taking 2 East Coast Teams and 2 West Coast Teams."
+        },
+        {
+          "url": "https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/",
+          "what": "HTC Field Hockey’s Winter Escape Showcase page: its division",
+          "quote": "Our Teams will play in the OPEN Division."
+        }
+      ],
+      "checkedOn": "2026-12-21"
     },
     {
       "id": "sunshine-showcase-2027",
