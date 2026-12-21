@@ -8213,6 +8213,32 @@ takes an automatic club by design.
 Every team of the four tournaments has the club, name and profile it had (only the slugs above changed), every name
 the rating reads resolves as before, and both rating files rebuild byte for byte.
 
+### 56.4 The teams no club claimed (2026-12-21)
+
+Owner ask, 2026-12-21: "go ahead and do the research." A team ties only to the clubs researched for its event (§56.2),
+so the three NITQ sites read on 2026-12-20 with no research, and the 23 Winter Escape teams the first pass left, stood
+as 124 clubs made from team names: "MAYHEM Blaze" and "MAYHEM Blizzard" were two clubs, and neither was Mayhem. The
+research (DATA-SOURCES §1.16d and §1.16i) put each club on its event's list where a page or the name itself settles
+it:
+
+| Event | Clubs made from names, before | After | Teams still with no club |
+|---|---|---|---|
+| NITQ, Collegeville | 34 | 1 | Stampede U16 Lime |
+| NITQ, Ithaca | 38 | 1 | Stampede U19 Black |
+| NITQ, Downingtown | 37 | 1 | U19 Purple |
+| Winter Escape | 15 | 4 | YOLO TEAM 1 and 2, Storm U14, Storm/LIFT, Ambush |
+
+- **No rule changed.** The `nitq` list grew from 9 clubs to 50 and the `winterescape` list from 75 to 86; four clubs
+  are new (RNY Field Hockey, Rocky Mountain FHC, Cross River Combo, Live Oak Field Hockey). A team left with no club
+  is a `teams` entry of its event tied to none, so the next read does not look like new work.
+- **A name alone is enough when it is the club's own** and USA Field Hockey's club finder shows one club of it. A
+  bare word two clubs share is not: "Stampede", "Storm" and "Purple" stay untied, as the rating leaves them.
+- **One correction.** Elite H is a New York club, not CT Elite; its Connecticut region and website are gone.
+- **Addresses.** A club made from a name had a page at its name's slug. Those 95 pages are gone and are not
+  redirected: they were two days old at the NITQ sites and a week old at the Winter Escape, and a name-made club's
+  address was never stable (a new team could regroup it).
+- The festival's two name-made clubs (the adult teams Stars and Stripes) are by design (§35.2).
+
 ## 57. One home for the tournament pages: /tournaments (2026-12-20)
 
 Owner ask, 2026-12-20: "So I want all of the tournament pages to be better organized and unified … Feel free to move
@@ -8426,7 +8452,7 @@ build has no such route, and `/national-clubs` is its 404.
 | URL | Answers | Pages |
 |---|---|---|
 | `/national-clubs` | "Which clubs played the tournaments here, and where are they from?" | 1 |
-| `/national-clubs/[club]` | "Where has this club played, and how did each team do?" | 221 |
+| `/national-clubs/[club]` | "Where has this club played, and how did each team do?" | 225 |
 
 Both are static. `[club]` has `generateStaticParams` over the pages and `dynamicParams = false`, so
 `/national-clubs/nope` is the root 404. The code is `lib/national-clubs/directory.ts` (which team is whose, and which
@@ -8463,7 +8489,7 @@ The route files are thin.
   every division of every archived file they would tie teams nobody checked.
 - **Programs fold into their parent.** A team of a program (`programOf`: NorCal Wolves, Omega Blue) is listed on the
   parent's page with "Program: Omega Blue". A program has no page of its own. An alias needs no page or redirect.
-- **One page per root club** with at least one tied team in an edition with pages: 221 on 2026-12-20, from 562 teams at
+- **One page per root club** with at least one tied team in an edition with pages: 225 on 2026-12-21 (221 the day before, §56.4), from 708 teams at
   the live editions and 4,724 in 86 archived editions.
 
 An archived edition with pages under `/tournaments` (an NITQ site this season) is read from its live file alone, so no

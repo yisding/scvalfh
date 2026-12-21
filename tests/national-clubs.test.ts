@@ -94,9 +94,24 @@ describe('tieTeam: one rule for the events and the rating', () => {
     // Shooting Star's research gives "Alpha - Empower" to Empower; the rating to the joint squad.
     expect(tieTeam(raw, 'Alpha - Empower U12', 'shootingstar').club).toBe('empower-fha');
     expect(tieTeam(raw, 'Alpha - Empower U12').club).toBe('alpha-empower');
-    // A club no event lists is no club at an event.
-    expect(tieTeam(raw, 'Electric Surge U16', 'nitq')).toEqual({ club: null, via: 'none' });
-    expect(tieTeam(raw, 'Electric Surge U16').club).toBe('electric-surge');
+    // A club an event does not list is no club there: Rocky Mountain FHC is the Winter Escape's, not the qualifier's.
+    expect(tieTeam(raw, 'Rocky Mountain FHC U14', 'nitq')).toEqual({ club: null, via: 'none' });
+    expect(tieTeam(raw, 'Rocky Mountain FHC U14', 'winterescape').club).toBe('rocky-mountain');
+    expect(tieTeam(raw, 'Rocky Mountain FHC U14').club).toBe('rocky-mountain');
+  });
+
+  it('ties the 2026-12-21 research: a club’s own name, a team entry, and a shared word left untied', () => {
+    expect(tieTeam(raw, 'MAYHEM Blaze', 'nitq')).toEqual({ club: 'mayhem', via: 'prefix' });
+    expect(tieTeam(raw, 'SI Huskies', 'nitq')).toEqual({ club: 'strong-island', via: 'team' });
+    expect(tieTeam(raw, 'Surge Orange', 'nitq')).toEqual({ club: 'electric-surge', via: 'team' });
+    // Two New York clubs are Stampedes, and many clubs name a team Storm: a bare word is no one's.
+    expect(tieTeam(raw, 'Stampede U19 Black', 'nitq')).toEqual({ club: null, via: 'team' });
+    expect(tieTeam(raw, 'Storm U14', 'winterescape')).toEqual({ club: null, via: 'team' });
+    expect(tieTeam(raw, 'Williamsville Stampede U16 Black', 'nitq').club).toBe('williamsville-stampede');
+    // Elite H is USA Field Hockey's New York member club, not CT Elite.
+    const eliteH = raw.clubs.find((c) => c.slug === 'elite-h')!;
+    expect(eliteH.region).toBe('New York');
+    expect(eliteH.website).toBeUndefined();
   });
 
   it('ties a program’s team to the program, whose root is its parent', () => {
