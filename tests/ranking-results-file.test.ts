@@ -10,6 +10,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { getPastEditions } from '../lib/past-results/past-results';
+import { NIF_TM_EDITIONS } from '../scripts/lib/nif-editions';
 import { NITQ_SHEET_SITES, NITQ_TM_EDITIONS } from '../scripts/lib/nitq-editions';
 import { RANKING_TM_EDITIONS, rccEdition } from '../scripts/lib/ranking-results-editions';
 import { RATED_EVENTS } from '../scripts/lib/club-rating/events';
@@ -19,8 +20,8 @@ import { REPO } from './helpers';
 
 const all = readRankingEditions(REPO);
 /**
- * The 2026 regional championships; the qualifiers have tests of their own (tests/nitq-results-file.test.ts), and the
- * 2024-25 events theirs below.
+ * The 2026 regional championships; the qualifiers and the National Indoor Festivals have tests of their own
+ * (tests/nitq-results-file.test.ts, tests/nif-results-file.test.ts), and the 2024-25 events theirs below.
  */
 const rcc2026 = new Set(RANKING_TM_EDITIONS.map((c) => c.id));
 const editions = all.filter((e) => rcc2026.has(e.id));
@@ -36,7 +37,7 @@ describe('the files', () => {
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -'.json'.length))
       .sort();
-    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS];
+    const configs = [...RANKING_TM_EDITIONS, ...HISTORY_TM_EDITIONS, ...NITQ_TM_EDITIONS, ...NIF_TM_EDITIONS];
     expect(files).toEqual([...configs, ...NITQ_SHEET_SITES].map((c) => c.id).sort());
     expect(editions).toHaveLength(21);
     for (const c of configs) expect(all.find((e) => e.id === c.id)!.resultsUrl, c.id).toContain(c.tournamentId);

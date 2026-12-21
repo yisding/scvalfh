@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 
-import { UpcomingEventPage, upcomingEventMetadata } from '../../components/festival/pages/UpcomingEventPage';
+import { HubPage, hubMetadata } from '../../components/festival/pages/HubPage';
 
 /**
- * /winterescape — The NFHCA Winter Escape Showcase 2027 (Sanford, Fla., Jan 15–17) (DESIGN §38): the event before its schedule is out, from the organizer's own pages.
- * The page is components/festival/pages/UpcomingEventPage.tsx, shared by both upcoming events; field hockey's alone
- * (another sport's build renders a 404). Takes the root OG card. When the schedule is posted, this route joins the
- * /festival family (DESIGN §38.3).
+ * /winterescape — The NFHCA Winter Escape Showcase at Sanford, Fla., Jan 15–17, 2027 (DESIGN §54): the hub: where the event stands, Your teams, California teams (HTC CA, Myto, NorCal Wolves, RUSH Devils), latest results, up next, divisions, clubs, about these results.
+ * The page is components/festival/pages/HubPage.tsx, shared by every event; field hockey's alone (another sport's
+ * build renders a 404). Takes the root OG card.
  */
 export function generateMetadata(): Metadata {
-  return upcomingEventMetadata('winterescape');
+  return hubMetadata('winterescape');
 }
 
 export default function Page() {
-  return <UpcomingEventPage event="winterescape" />;
+  return <HubPage event="winterescape" />;
 }

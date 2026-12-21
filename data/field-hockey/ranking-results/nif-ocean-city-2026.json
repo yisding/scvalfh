@@ -1,0 +1,6598 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-21",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Grit",
+              "seed": null,
+              "team": "high-styx-grit"
+            },
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC White",
+              "seed": null,
+              "team": "steel-fhc-white"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool B",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Legends",
+              "seed": null,
+              "team": "high-styx-legends"
+            },
+            {
+              "label": "Beastie Nova",
+              "seed": null,
+              "team": "beastie-nova"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool B",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "High Styx Rebels",
+              "seed": null,
+              "team": "high-styx-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            },
+            {
+              "label": "High Styx Grit",
+              "seed": null,
+              "team": "high-styx-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool A",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool B",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Nova",
+              "seed": null,
+              "team": "beastie-nova"
+            },
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool B",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Legends",
+              "seed": null,
+              "team": "high-styx-legends"
+            },
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool B",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "High Styx Rebels",
+              "seed": null,
+              "team": "high-styx-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC White",
+              "seed": null,
+              "team": "steel-fhc-white"
+            },
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool A",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            },
+            {
+              "label": "High Styx Grit",
+              "seed": null,
+              "team": "high-styx-grit"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool A",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool B",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "Beastie Nova",
+              "seed": null,
+              "team": "beastie-nova"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool B",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rebels",
+              "seed": null,
+              "team": "high-styx-rebels"
+            },
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "High Styx Legends",
+              "seed": null,
+              "team": "high-styx-legends"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool A",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool A",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC White",
+              "seed": null,
+              "team": "steel-fhc-white"
+            },
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool B",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Beastie Nova",
+              "seed": null,
+              "team": "beastie-nova"
+            },
+            {
+              "label": "High Styx Rebels",
+              "seed": null,
+              "team": "high-styx-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool B",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool B",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "High Styx Legends",
+              "seed": null,
+              "team": "high-styx-legends"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool A",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Grit",
+              "seed": null,
+              "team": "high-styx-grit"
+            },
+            {
+              "label": "Steel FHC White",
+              "seed": null,
+              "team": "steel-fhc-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool B",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Legends",
+              "seed": null,
+              "team": "high-styx-legends"
+            },
+            {
+              "label": "High Styx Rebels",
+              "seed": null,
+              "team": "high-styx-rebels"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool B",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Red",
+              "seed": 1,
+              "team": "warhawks-u10-red"
+            },
+            {
+              "label": "High Styx Grit",
+              "seed": 2,
+              "team": "high-styx-grit"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": 4,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "Steel FHC White",
+              "seed": 5,
+              "team": "steel-fhc-white"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool B",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "Beastie Nova",
+              "seed": null,
+              "team": "beastie-nova"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Doves",
+              "seed": 3,
+              "team": "shore-byrds-doves"
+            },
+            {
+              "label": "Warhawks U10 Black",
+              "seed": 4,
+              "team": "warhawks-u10-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-10 Co-Ed",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool A",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 16,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "warhawks-u10-red",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 11,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "high-styx-grit",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 6,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "shore-byrds-doves",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 5,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "warhawks-u10-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 4,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "steel-fhc-white",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool B",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 9,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "high-styx-legends",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 6,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "high-styx-rebels",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 15,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "beastie-nova",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 6,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "majestx-u10",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 5,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "hammers-u10-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 4,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks-u10-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u10-co-ed",
+      "teams": [
+        {
+          "club": null,
+          "key": "beastie-nova",
+          "name": "Beastie Nova"
+        },
+        {
+          "club": null,
+          "key": "hammers-u10-blue",
+          "name": "Hammers U10 Blue"
+        },
+        {
+          "club": null,
+          "key": "high-styx-grit",
+          "name": "High Styx Grit"
+        },
+        {
+          "club": null,
+          "key": "high-styx-legends",
+          "name": "High Styx Legends"
+        },
+        {
+          "club": null,
+          "key": "high-styx-rebels",
+          "name": "High Styx Rebels"
+        },
+        {
+          "club": null,
+          "key": "majestx-u10",
+          "name": "Majestx U10"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-doves",
+          "name": "Shore Byrds Doves"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-white",
+          "name": "Steel FHC White"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-black",
+          "name": "Warhawks U10 Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-red",
+          "name": "Warhawks U10 Red"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-white",
+          "name": "Warhawks U10 White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool C",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Blue",
+              "seed": null,
+              "team": "hammers-u12-blue"
+            },
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool C",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom Black",
+              "seed": null,
+              "team": "freedom-black"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool D",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Silver",
+              "seed": null,
+              "team": "steel-fhc-silver"
+            },
+            {
+              "label": "Freedom Yellow",
+              "seed": null,
+              "team": "freedom-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool D",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Grey",
+              "seed": null,
+              "team": "warhawks-u12-grey"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "High Styx Avalanche",
+              "seed": null,
+              "team": "high-styx-avalanche"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool E",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Hammers U12 Gray",
+              "seed": null,
+              "team": "hammers-u12-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool E",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blizzard",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            },
+            {
+              "label": "Shore Sticks",
+              "seed": null,
+              "team": "shore-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool C",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            },
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool C",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Blue",
+              "seed": null,
+              "team": "hammers-u12-blue"
+            },
+            {
+              "label": "Freedom Black",
+              "seed": null,
+              "team": "freedom-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool C",
+          "score": [
+            3,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool D",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Avalanche",
+              "seed": null,
+              "team": "high-styx-avalanche"
+            },
+            {
+              "label": "Steel FHC Silver",
+              "seed": null,
+              "team": "steel-fhc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool D",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "Warhawks U12 Grey",
+              "seed": null,
+              "team": "warhawks-u12-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool D",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom Yellow",
+              "seed": null,
+              "team": "freedom-yellow"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool E",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool E",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "High Styx Blizzard",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool E",
+          "score": [
+            1,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Gray",
+              "seed": null,
+              "team": "hammers-u12-gray"
+            },
+            {
+              "label": "Shore Sticks",
+              "seed": null,
+              "team": "shore-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool C",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Freedom Black",
+              "seed": null,
+              "team": "freedom-black"
+            },
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool C",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            },
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool C",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Hammers U12 Blue",
+              "seed": null,
+              "team": "hammers-u12-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            },
+            {
+              "label": "Steel FHC Silver",
+              "seed": null,
+              "team": "steel-fhc-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool D",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom Yellow",
+              "seed": null,
+              "team": "freedom-yellow"
+            },
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool D",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Grey",
+              "seed": null,
+              "team": "warhawks-u12-grey"
+            },
+            {
+              "label": "High Styx Avalanche",
+              "seed": null,
+              "team": "high-styx-avalanche"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool E",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blizzard",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool E",
+          "score": [
+            11,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Sticks",
+              "seed": null,
+              "team": "shore-sticks"
+            },
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool E",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Gray",
+              "seed": null,
+              "team": "hammers-u12-gray"
+            },
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool C",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool C",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom Black",
+              "seed": null,
+              "team": "freedom-black"
+            },
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool C",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "Hammers U12 Blue",
+              "seed": null,
+              "team": "hammers-u12-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool D",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Avalanche",
+              "seed": null,
+              "team": "high-styx-avalanche"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool D",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Silver",
+              "seed": null,
+              "team": "steel-fhc-silver"
+            },
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool D",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Grey",
+              "seed": null,
+              "team": "warhawks-u12-grey"
+            },
+            {
+              "label": "Freedom Yellow",
+              "seed": null,
+              "team": "freedom-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool E",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            },
+            {
+              "label": "Shore Sticks",
+              "seed": null,
+              "team": "shore-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool E",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blizzard",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            },
+            {
+              "label": "Hammers U12 Gray",
+              "seed": null,
+              "team": "hammers-u12-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P40",
+          "pool": "Pool C",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P41",
+          "pool": "Pool C",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Blue",
+              "seed": null,
+              "team": "hammers-u12-blue"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P42",
+          "pool": "Pool C",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "Freedom Black",
+              "seed": null,
+              "team": "freedom-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P38",
+          "pool": "Pool D",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P39",
+          "pool": "Pool D",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Silver",
+              "seed": null,
+              "team": "steel-fhc-silver"
+            },
+            {
+              "label": "Warhawks U12 Grey",
+              "seed": null,
+              "team": "warhawks-u12-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P37",
+          "pool": "Pool D",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom Yellow",
+              "seed": null,
+              "team": "freedom-yellow"
+            },
+            {
+              "label": "High Styx Avalanche",
+              "seed": null,
+              "team": "high-styx-avalanche"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P43",
+          "pool": "Pool E",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12 Gray",
+              "seed": null,
+              "team": "hammers-u12-gray"
+            },
+            {
+              "label": "Hymax",
+              "seed": null,
+              "team": "hymax"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P44",
+          "pool": "Pool E",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Shore Sticks",
+              "seed": null,
+              "team": "shore-sticks"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P45",
+          "pool": "Pool E",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "High Styx Blizzard",
+              "seed": null,
+              "team": "high-styx-blizzard"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-12 Co-Ed",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool C",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 19,
+              "gf": 27,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "warhawks-u12-red",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 26,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "hammers-u12-blue",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 9,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "freedom-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 13,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "majestx-u12",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 7,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "beastie-black",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 6,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks-u12-black",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool D",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 13,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "high-styx-avalanche",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 12,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "beastie-purple",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 14,
+              "gf": 20,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "freedom-yellow",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 13,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "shore-byrds-seagulls",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -12,
+              "gf": 6,
+              "l": 3,
+              "pts": 2,
+              "t": 2,
+              "team": "steel-fhc-silver",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 5,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "warhawks-u12-grey",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool E",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 30,
+              "gf": 36,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "shore-sticks",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 8,
+              "gf": 11,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "hymax",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 6,
+              "gf": 16,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "warhawks-u12-white",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -9,
+              "gf": 11,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "shore-byrds-swans",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -17,
+              "gf": 6,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "high-styx-blizzard",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 5,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "hammers-u12-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u12-co-ed",
+      "teams": [
+        {
+          "club": null,
+          "key": "beastie-black",
+          "name": "Beastie Black"
+        },
+        {
+          "club": null,
+          "key": "beastie-purple",
+          "name": "Beastie Purple"
+        },
+        {
+          "club": null,
+          "key": "freedom-black",
+          "name": "Freedom Black"
+        },
+        {
+          "club": null,
+          "key": "freedom-yellow",
+          "name": "Freedom Yellow"
+        },
+        {
+          "club": null,
+          "key": "hammers-u12-blue",
+          "name": "Hammers U12 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u12-gray",
+          "name": "Hammers U12 Gray"
+        },
+        {
+          "club": null,
+          "key": "high-styx-avalanche",
+          "name": "High Styx Avalanche"
+        },
+        {
+          "club": null,
+          "key": "high-styx-blizzard",
+          "name": "High Styx Blizzard"
+        },
+        {
+          "club": null,
+          "key": "hymax",
+          "name": "Hymax"
+        },
+        {
+          "club": null,
+          "key": "majestx-u12",
+          "name": "Majestx U12"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-seagulls",
+          "name": "Shore Byrds Seagulls"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-swans",
+          "name": "Shore Byrds Swans"
+        },
+        {
+          "club": null,
+          "key": "shore-sticks",
+          "name": "Shore Sticks"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-silver",
+          "name": "Steel FHC Silver"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-black",
+          "name": "Warhawks U12 Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-grey",
+          "name": "Warhawks U12 Grey"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-red",
+          "name": "Warhawks U12 Red"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-white",
+          "name": "Warhawks U12 White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool F",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Freedom HKY Black",
+              "seed": null,
+              "team": "freedom-hky-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Warhawks U14 Grey",
+              "seed": null,
+              "team": "warhawks-u14-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool F",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Black",
+              "seed": null,
+              "team": "freedom-hky-black"
+            },
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool F",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool F",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Grey",
+              "seed": null,
+              "team": "warhawks-u14-grey"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool F",
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            },
+            {
+              "label": "Freedom HKY Black",
+              "seed": null,
+              "team": "freedom-hky-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Grey",
+              "seed": null,
+              "team": "warhawks-u14-grey"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool H",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            },
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool G",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            },
+            {
+              "label": "Freedom HKY Yellow",
+              "seed": null,
+              "team": "freedom-hky-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool G",
+          "score": [
+            5,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "Steel FHC Cool Blue",
+              "seed": null,
+              "team": "steel-fhc-cool-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool G",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool H",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U14 Violet",
+              "seed": null,
+              "team": "ava-magic-u14-violet"
+            },
+            {
+              "label": "Shore Byrds Herons",
+              "seed": null,
+              "team": "shore-byrds-herons"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool G",
+          "score": [
+            2,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Yellow",
+              "seed": null,
+              "team": "freedom-hky-yellow"
+            },
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool G",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            },
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool G",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue",
+              "seed": null,
+              "team": "steel-fhc-cool-blue"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool H",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Herons",
+              "seed": null,
+              "team": "shore-byrds-herons"
+            },
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool H",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U14 Violet",
+              "seed": null,
+              "team": "ava-magic-u14-violet"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool H",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool G",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "Freedom HKY Yellow",
+              "seed": null,
+              "team": "freedom-hky-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool G",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            },
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool H",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "Shore Byrds Herons",
+              "seed": null,
+              "team": "shore-byrds-herons"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool H",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            },
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool H",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            },
+            {
+              "label": "AVA Magic U14 Violet",
+              "seed": null,
+              "team": "ava-magic-u14-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool G",
+          "score": [
+            4,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue",
+              "seed": null,
+              "team": "steel-fhc-cool-blue"
+            },
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool G",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            },
+            {
+              "label": "Steel FHC Cool Blue",
+              "seed": null,
+              "team": "steel-fhc-cool-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool H",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Herons",
+              "seed": null,
+              "team": "shore-byrds-herons"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool H",
+          "score": [
+            12,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            },
+            {
+              "label": "AVA Magic U14 Violet",
+              "seed": null,
+              "team": "ava-magic-u14-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool G",
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Yellow",
+              "seed": null,
+              "team": "freedom-hky-yellow"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool G",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool F",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY Black",
+              "seed": null,
+              "team": "freedom-hky-black"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            },
+            {
+              "label": "Warhawks U14 Grey",
+              "seed": null,
+              "team": "warhawks-u14-grey"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool F",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool H",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            },
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P43",
+          "pool": "Pool G",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Cool Blue",
+              "seed": null,
+              "team": "steel-fhc-cool-blue"
+            },
+            {
+              "label": "Freedom HKY Yellow",
+              "seed": null,
+              "team": "freedom-hky-yellow"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P45",
+          "pool": "Pool G",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "Beastie Purple",
+              "seed": null,
+              "team": "beastie-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P40",
+          "pool": "Pool H",
+          "score": [
+            8,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            },
+            {
+              "label": "Shore Byrds Herons",
+              "seed": null,
+              "team": "shore-byrds-herons"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P41",
+          "pool": "Pool H",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U14 Violet",
+              "seed": null,
+              "team": "ava-magic-u14-violet"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P44",
+          "pool": "Pool G",
+          "score": [
+            7,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Rain",
+              "seed": null,
+              "team": "high-styx-rain"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P42",
+          "pool": "Pool H",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            },
+            {
+              "label": "High Styx Storm",
+              "seed": null,
+              "team": "high-styx-storm"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P37",
+          "pool": "Pool F",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Grey",
+              "seed": null,
+              "team": "warhawks-u14-grey"
+            },
+            {
+              "label": "Freedom HKY Black",
+              "seed": null,
+              "team": "freedom-hky-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P38",
+          "pool": "Pool F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P39",
+          "pool": "Pool F",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Black",
+              "seed": null,
+              "team": "beastie-black"
+            },
+            {
+              "label": "Hereford Hockey Club",
+              "seed": null,
+              "team": "hereford-hockey-club"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-14 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool F",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 16,
+              "gf": 22,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "freedom-hky-black",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 9,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "beastie-black",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -5,
+              "gf": 10,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "hereford-hockey-club",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 11,
+              "l": 2,
+              "pts": 5,
+              "t": 2,
+              "team": "high-styx-lightning",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 9,
+              "l": 2,
+              "pts": 5,
+              "t": 2,
+              "team": "warhawks-u14-grey",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -8,
+              "gf": 5,
+              "l": 3,
+              "pts": 2,
+              "t": 2,
+              "team": "hammers-u14-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool G",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 18,
+              "gf": 27,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "shore-byrds-orioles",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 2,
+              "gf": 18,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "freedom-hky-yellow",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 11,
+              "gf": 24,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "high-styx-rain",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 17,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "sistas-with-stix-field-hockey",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -1,
+              "gf": 16,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "steel-fhc-cool-blue",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -26,
+              "gf": 3,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "beastie-purple",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool H",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 31,
+              "gf": 32,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "sfh-u14-purple",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 24,
+              "gf": 27,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "warhawks-u14-black",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 14,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "typhoon-elite-u14",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 9,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-storm",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -15,
+              "gf": 7,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "shore-byrds-herons",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -35,
+              "gf": 1,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "ava-magic-u14-violet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "ava-magic-u14-violet",
+          "name": "AVA Magic U14 Violet"
+        },
+        {
+          "club": null,
+          "key": "beastie-black",
+          "name": "Beastie Black"
+        },
+        {
+          "club": null,
+          "key": "beastie-purple",
+          "name": "Beastie Purple"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-black",
+          "name": "Freedom HKY Black"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-yellow",
+          "name": "Freedom HKY Yellow"
+        },
+        {
+          "club": null,
+          "key": "hammers-u14-blue",
+          "name": "Hammers U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "hereford-hockey-club",
+          "name": "Hereford Hockey Club"
+        },
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "high-styx-rain",
+          "name": "High Styx Rain"
+        },
+        {
+          "club": null,
+          "key": "high-styx-storm",
+          "name": "High Styx Storm"
+        },
+        {
+          "club": null,
+          "key": "sfh-u14-purple",
+          "name": "SFH U14 Purple"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-herons",
+          "name": "Shore Byrds Herons"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-orioles",
+          "name": "Shore Byrds Orioles"
+        },
+        {
+          "club": null,
+          "key": "sistas-with-stix-field-hockey",
+          "name": "Sistas with stix field hockey"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-cool-blue",
+          "name": "Steel FHC Cool Blue"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u14",
+          "name": "Typhoon Elite U14"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14-black",
+          "name": "Warhawks U14 Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14-grey",
+          "name": "Warhawks U14 Grey"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool I",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple U16",
+              "seed": null,
+              "team": "alpha-purple-u16"
+            },
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool L",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SFH U16 Orange",
+              "seed": null,
+              "team": "sfh-u16-orange"
+            },
+            {
+              "label": "Majestx U16",
+              "seed": null,
+              "team": "majestx-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool J",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool K",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC U16",
+              "seed": null,
+              "team": "htc-u16"
+            },
+            {
+              "label": "SFH U16 Purple",
+              "seed": null,
+              "team": "sfh-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool J",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "Steel FHC",
+              "seed": null,
+              "team": "steel-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool J",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool I",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool L",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Violet",
+              "seed": null,
+              "team": "ava-magic-u16-violet"
+            },
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool K",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool I",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Blue",
+              "seed": null,
+              "team": "steel-fhc-blue"
+            },
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool L",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            },
+            {
+              "label": "SFH U16 Orange",
+              "seed": null,
+              "team": "sfh-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool K",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "HTC U16",
+              "seed": null,
+              "team": "htc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool I",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "Steel FHC Blue",
+              "seed": null,
+              "team": "steel-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool J",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC",
+              "seed": null,
+              "team": "steel-fhc"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool J",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool K",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SFH U16 Purple",
+              "seed": null,
+              "team": "sfh-u16-purple"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool K",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool L",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Majestx U16",
+              "seed": null,
+              "team": "majestx-u16"
+            },
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool I",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple U16",
+              "seed": null,
+              "team": "alpha-purple-u16"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool L",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Violet",
+              "seed": null,
+              "team": "ava-magic-u16-violet"
+            },
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool I",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool L",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            },
+            {
+              "label": "SFH U16 Orange",
+              "seed": null,
+              "team": "sfh-u16-orange"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool J",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool K",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "HTC U16",
+              "seed": null,
+              "team": "htc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool I",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "Hammers U16 Blue",
+              "seed": null,
+              "team": "hammers-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool I",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple U16",
+              "seed": null,
+              "team": "alpha-purple-u16"
+            },
+            {
+              "label": "Steel FHC Blue",
+              "seed": null,
+              "team": "steel-fhc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool J",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool J",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            },
+            {
+              "label": "Steel FHC",
+              "seed": null,
+              "team": "steel-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool K",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool K",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "SFH U16 Purple",
+              "seed": null,
+              "team": "sfh-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool L",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            },
+            {
+              "label": "High Styx Inferno",
+              "seed": null,
+              "team": "high-styx-inferno"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool L",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "AVA Magic U16 Violet",
+              "seed": null,
+              "team": "ava-magic-u16-violet"
+            },
+            {
+              "label": "Majestx U16",
+              "seed": null,
+              "team": "majestx-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool I",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Blue",
+              "seed": null,
+              "team": "steel-fhc-blue"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "Pool I",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "Alpha Purple U16",
+              "seed": null,
+              "team": "alpha-purple-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P37",
+          "pool": "Pool J",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC",
+              "seed": null,
+              "team": "steel-fhc"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P38",
+          "pool": "Pool J",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Fire",
+              "seed": null,
+              "team": "high-styx-fire"
+            },
+            {
+              "label": "HTC",
+              "seed": null,
+              "team": "htc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P40",
+          "pool": "Pool K",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC U16",
+              "seed": null,
+              "team": "htc-u16"
+            },
+            {
+              "label": "High Styx Heat",
+              "seed": null,
+              "team": "high-styx-heat"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P35",
+          "pool": "Pool L",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx U16",
+              "seed": null,
+              "team": "majestx-u16"
+            },
+            {
+              "label": "Hammers U16 Gray",
+              "seed": null,
+              "team": "hammers-u16-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P36",
+          "pool": "Pool L",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SFH U16 Orange",
+              "seed": null,
+              "team": "sfh-u16-orange"
+            },
+            {
+              "label": "AVA Magic U16 Violet",
+              "seed": null,
+              "team": "ava-magic-u16-violet"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P39",
+          "pool": "Pool K",
+          "score": [
+            2,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SFH U16 Purple",
+              "seed": null,
+              "team": "sfh-u16-purple"
+            },
+            {
+              "label": "Xtreme",
+              "seed": null,
+              "team": "xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha Purple U16",
+              "seed": 4,
+              "team": "alpha-purple-u16"
+            },
+            {
+              "label": "Steel FHC",
+              "seed": 4,
+              "team": "steel-fhc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U16 Blue",
+              "seed": 3,
+              "team": "hammers-u16-blue"
+            },
+            {
+              "label": "High Styx Fire",
+              "seed": 3,
+              "team": "high-styx-fire"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": 2,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": 2,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "B5",
+          "pool": null,
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": 1,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "HTC",
+              "seed": 1,
+              "team": "htc"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "B10",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Blue",
+              "seed": 5,
+              "team": "steel-fhc-blue"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": 5,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "B6",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC U16",
+              "seed": 4,
+              "team": "htc-u16"
+            },
+            {
+              "label": "Majestx U16",
+              "seed": 4,
+              "team": "majestx-u16"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "B7",
+          "pool": null,
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Heat",
+              "seed": 3,
+              "team": "high-styx-heat"
+            },
+            {
+              "label": "High Styx Inferno",
+              "seed": 3,
+              "team": "high-styx-inferno"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "B8",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SFH U16 Purple",
+              "seed": 2,
+              "team": "sfh-u16-purple"
+            },
+            {
+              "label": "Hammers U16 Gray",
+              "seed": 2,
+              "team": "hammers-u16-gray"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "B9",
+          "pool": null,
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": 5,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "AVA Magic U16 Violet",
+              "seed": 5,
+              "team": "ava-magic-u16-violet"
+            }
+          ],
+          "stage": "bracket",
+          "time": "17:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Xtreme",
+              "seed": 1,
+              "team": "xtreme"
+            },
+            {
+              "label": "SFH U16 Orange",
+              "seed": 1,
+              "team": "sfh-u16-orange"
+            }
+          ],
+          "stage": "bracket",
+          "time": "18:20",
+          "winner": 0
+        }
+      ],
+      "name": "U-16 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool I",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 19,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "high-styx-blaze",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 1,
+              "gf": 12,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "shore-byrds-blue-jays",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -3,
+              "gf": 6,
+              "l": 1,
+              "pts": 3,
+              "t": 3,
+              "team": "hammers-u16-blue",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 7,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "alpha-purple-u16",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 8,
+              "l": 2,
+              "pts": 2,
+              "t": 2,
+              "team": "steel-fhc-blue",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool J",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 9,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "htc",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 18,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "sistas-with-stix-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 13,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "high-styx-fire",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -10,
+              "gf": 7,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "steel-fhc",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -14,
+              "gf": 5,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "typhoon-elite-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool K",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 27,
+              "gf": 31,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "xtreme",
+              "w": 4
+            },
+            {
+              "ga": null,
+              "gd": 0,
+              "gf": 14,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "sfh-u16-purple",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 7,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-heat",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 11,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "htc-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -16,
+              "gf": 6,
+              "l": 3,
+              "pts": 1,
+              "t": 1,
+              "team": "shore-byrds-owls",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool L",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 7,
+              "gf": 13,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "sfh-u16-orange",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": 10,
+              "gf": 15,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "hammers-u16-gray",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 10,
+              "l": 2,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-inferno",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 3,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "majestx-u16",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -11,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "ava-magic-u16-violet",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-purple-u16",
+          "name": "Alpha Purple U16"
+        },
+        {
+          "club": null,
+          "key": "ava-magic-u16-violet",
+          "name": "AVA Magic U16 Violet"
+        },
+        {
+          "club": null,
+          "key": "hammers-u16-blue",
+          "name": "Hammers U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u16-gray",
+          "name": "Hammers U16 Gray"
+        },
+        {
+          "club": null,
+          "key": "high-styx-blaze",
+          "name": "High Styx Blaze"
+        },
+        {
+          "club": null,
+          "key": "high-styx-fire",
+          "name": "High Styx Fire"
+        },
+        {
+          "club": null,
+          "key": "high-styx-heat",
+          "name": "High Styx Heat"
+        },
+        {
+          "club": null,
+          "key": "high-styx-inferno",
+          "name": "High Styx Inferno"
+        },
+        {
+          "club": null,
+          "key": "htc",
+          "name": "HTC"
+        },
+        {
+          "club": null,
+          "key": "htc-u16",
+          "name": "HTC U16"
+        },
+        {
+          "club": null,
+          "key": "majestx-u16",
+          "name": "Majestx U16"
+        },
+        {
+          "club": null,
+          "key": "sfh-u16-orange",
+          "name": "SFH U16 Orange"
+        },
+        {
+          "club": null,
+          "key": "sfh-u16-purple",
+          "name": "SFH U16 Purple"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-blue-jays",
+          "name": "Shore Byrds Blue Jays"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-owls",
+          "name": "Shore Byrds Owls"
+        },
+        {
+          "club": null,
+          "key": "sistas-with-stix-field-hockey",
+          "name": "Sistas with stix field hockey"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc",
+          "name": "Steel FHC"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-blue",
+          "name": "Steel FHC Blue"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u16",
+          "name": "Typhoon Elite U16"
+        },
+        {
+          "club": null,
+          "key": "xtreme",
+          "name": "Xtreme"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "Pool N",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "Pool N",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Xtremee",
+              "seed": null,
+              "team": "xtremee"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "Pool M",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "Pool M",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha White U19",
+              "seed": null,
+              "team": "alpha-white-u19"
+            },
+            {
+              "label": "HTC Black",
+              "seed": null,
+              "team": "htc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "Pool M",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "Pool N",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "Pool N",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Xtremee",
+              "seed": null,
+              "team": "xtremee"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P17",
+          "pool": "Pool N",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            },
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P18",
+          "pool": "Pool N",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "Pool M",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            },
+            {
+              "label": "Alpha White U19",
+              "seed": null,
+              "team": "alpha-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "Pool M",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "Pool M",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC Black",
+              "seed": null,
+              "team": "htc-black"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P10",
+          "pool": "Pool N",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P12",
+          "pool": "Pool N",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P11",
+          "pool": "Pool N",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P13",
+          "pool": "Pool M",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "Pool M",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            },
+            {
+              "label": "Alpha White U19",
+              "seed": null,
+              "team": "alpha-white-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "Pool M",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "HTC Black",
+              "seed": null,
+              "team": "htc-black"
+            },
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-19",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P33",
+          "pool": "Pool N",
+          "score": [
+            8,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P31",
+          "pool": "Pool N",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P32",
+          "pool": "Pool N",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Xtremee",
+              "seed": null,
+              "team": "xtremee"
+            },
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:40",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P19",
+          "pool": "Pool M",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "Pool M",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "HTC Black",
+              "seed": null,
+              "team": "htc-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P21",
+          "pool": "Pool M",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha White U19",
+              "seed": null,
+              "team": "alpha-white-u19"
+            },
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P22",
+          "pool": "Pool N",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "Pool N",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC Blue",
+              "seed": null,
+              "team": "htc-blue"
+            },
+            {
+              "label": "High Styx Wolfpack",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P23",
+          "pool": "Pool N",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Xtremee",
+              "seed": null,
+              "team": "xtremee"
+            },
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P25",
+          "pool": "Pool M",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "HTC Black",
+              "seed": null,
+              "team": "htc-black"
+            },
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P26",
+          "pool": "Pool M",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrots",
+              "seed": null,
+              "team": "shore-byrds-parrots"
+            },
+            {
+              "label": "Hammers U19 Blue",
+              "seed": null,
+              "team": "hammers-u19-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P27",
+          "pool": "Pool M",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha White U19",
+              "seed": null,
+              "team": "alpha-white-u19"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P28",
+          "pool": "Pool N",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Sistas with stix field hockey",
+              "seed": null,
+              "team": "sistas-with-stix-field-hockey"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P29",
+          "pool": "Pool N",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "High Styx Wolfpack*",
+              "seed": null,
+              "team": "high-styx-wolfpack"
+            },
+            {
+              "label": "Hammers U19 Gray",
+              "seed": null,
+              "team": "hammers-u19-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "Pool N",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Xtremee",
+              "seed": null,
+              "team": "xtremee"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        }
+      ],
+      "name": "U-19 Girls",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "Pool M",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 15,
+              "gf": 23,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "alpha-white-u19",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 4,
+              "gf": 14,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "high-styx-stampede",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -2,
+              "gf": 10,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-black",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": 3,
+              "gf": 15,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "hammers-u19-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -7,
+              "gf": 13,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "typhoon-elite-u19",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -13,
+              "gf": 6,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "shore-byrds-parrots",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "Pool N",
+          "rows": [
+            {
+              "ga": null,
+              "gd": 29,
+              "gf": 34,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "shore-byrds-pelicans",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 12,
+              "gf": 17,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "majestx",
+              "w": 5
+            },
+            {
+              "ga": null,
+              "gd": 5,
+              "gf": 18,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "sistas-with-stix-field-hockey",
+              "w": 3
+            },
+            {
+              "ga": null,
+              "gd": -6,
+              "gf": 8,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-blue",
+              "w": 2
+            },
+            {
+              "ga": null,
+              "gd": -4,
+              "gf": 10,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "xtremee",
+              "w": 1
+            },
+            {
+              "ga": null,
+              "gd": -18,
+              "gf": 6,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "high-styx-wolfpack",
+              "w": 0
+            },
+            {
+              "ga": null,
+              "gd": -22,
+              "gf": 4,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-u19-gray",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-white-u19",
+          "name": "Alpha White U19"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-blue",
+          "name": "Hammers U19 Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-u19-gray",
+          "name": "Hammers U19 Gray"
+        },
+        {
+          "club": null,
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
+        },
+        {
+          "club": null,
+          "key": "high-styx-wolfpack",
+          "name": "High Styx Wolfpack*"
+        },
+        {
+          "club": null,
+          "key": "htc-black",
+          "name": "HTC Black"
+        },
+        {
+          "club": null,
+          "key": "htc-blue",
+          "name": "HTC Blue"
+        },
+        {
+          "club": null,
+          "key": "majestx",
+          "name": "Majestx"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-parrots",
+          "name": "Shore Byrds Parrots"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-pelicans",
+          "name": "Shore Byrds Pelicans"
+        },
+        {
+          "club": null,
+          "key": "sistas-with-stix-field-hockey",
+          "name": "Sistas with stix field hockey"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u19",
+          "name": "Typhoon Elite U19"
+        },
+        {
+          "club": null,
+          "key": "xtremee",
+          "name": "Xtremee"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-20",
+  "id": "nif-ocean-city-2026",
+  "kind": "national-event",
+  "name": "2026 National Indoor Festival, Ocean City",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating only: no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ocean City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261201144557342540bc34a365d4c",
+  "series": "nif-ocean-city",
+  "sources": [
+    {
+      "quote": "2026 National Indoor Festival | Ocean City Dec 19 - 20, 2026 Ocean City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261201144557342540bc34a365d4c",
+      "what": "TourneyMachine’s results for the 2026 National Indoor Festival | Ocean City"
+    },
+    {
+      "quote": "Dec 19, 2026 - Dec 20, 2026 | Youth | Ocean City, MD, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls",
+      "url": "https://www.usafieldhockey.com/events/2026/december/19/nifoc",
+      "what": "USA Field Hockey’s page for the 2026 National Indoor Festival, Ocean City (dates, venue and divisions)"
+    }
+  ],
+  "start": "2026-12-19",
+  "venue": "Roland E. Powell Convention Center"
+}

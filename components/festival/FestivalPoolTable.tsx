@@ -19,7 +19,7 @@ export function FestivalPoolTable({ pool, showClub = true }: { pool: PoolTableMo
     <div className="sx-tablewrap">
       <table className="sx-table">
         <caption className="sr-only">
-          {pool.divisionShort} {pool.name}, in TourneyMachine’s order, teams level on every figure ranked equal: {pool.status}
+          {pool.divisionShort} {pool.name}, in TourneyMachine’s order, teams level on {pool.levelOn} ranked equal: {pool.status}
         </caption>
         <thead>
           <tr>

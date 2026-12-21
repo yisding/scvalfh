@@ -10,7 +10,7 @@
 # meta file and claims file, data/<sport>/player-stats.json, data/<sport>/jv.json, data/<sport>/freshman.json,
 # data/<sport>/rosters.json, data/<sport>/jv-rosters.json and (where the sport has the level) data/<sport>/freshman-rosters.json
 # only where the CONTENT changed (the same contentHash
-# rule as update-data.yml), with the player registry rebuilt from the rosters. The commit message starts
+# rule as update-data.yml), with the player registry rebuilt from the rosters and the stats. The commit message starts
 # "data: refresh <sport>"; the push is what makes Cloudflare Workers Builds rebuild and deploy the sport's Worker.
 #
 # Every input reaches a script through env, never interpolated into it. `github.event_name` and
@@ -178,11 +178,16 @@ jobs:
           if [ "$rc" = 0 ]; then echo "fetched=true" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"
 
-      # Never fatal. When the roster fetch changed a roster file, rebuild data/players.json from the new rosters and
-      # hold it to tests/players-registry.test.ts (scripts/refresh-player-registry.sh). A hand-curated
-      # data/player-identity.json entry the new rosters no longer support is curation drift: a warning, not a failure.
-      # When the build or the tests fail for another reason, the rosters and the registry go back to the committed
-      # ones and an error annotation says why, so main never holds rosters its registry refuses.
+      # Never fatal. When this run's fetches changed a file the registry is built from (a roster file, or the player
+      # stats: a stat line names a player no roster lists, and the build makes that player a registry record), rebuild
+      # data/players.json over them and hold it to tests/players-registry.test.ts (scripts/refresh-player-registry.sh).
+      # It was rebuilt for a roster change alone until 2026-12-20, when basketball's stats added three players and left
+      # the committed registry behind them: every check of main that builds the registry and compares was red. A
+      # hand-curated data/player-identity.json entry the new rosters no longer support is curation drift: a warning, not
+      # a failure. When the build or the tests fail for another reason, the group they refuse (the rosters, or the
+      # stats) goes back to the committed files, the registry is the one the files left build, and an error annotation
+      # says why, so main never holds rosters or stats its registry refuses. The step's outputs say which group it put
+      # back (rosters_held, stats_held) and that it finished on its own (settled).
       - name: Rebuild the player registry
         id: registry
         continue-on-error: true
@@ -193,8 +198,8 @@ jobs:
       # sport loads through its validating loader, its joins hold and its pages render, whatever the sources posted.
       # Nothing else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them.
       # When the gate fails, scripts/refresh-test.sh puts back the one file group it refuses (this run's JV games,
-      # freshman games, stats or rosters with the registry) and keeps the others, so only a bad snapshot blocks the
-      # commit.
+      # freshman games, stats or rosters) and keeps the others, so only a bad snapshot blocks the commit. The registry
+      # follows the stats and the rosters: when either goes back it is rebuilt over what is left.
       - name: Test
         id: test
         run: scripts/refresh-test.sh "$SCVAL_SPORT" tests/refresh
@@ -210,19 +215,23 @@ jobs:
       - name: Commit the data that changed
         id: commit
         env:
-          REGISTRY: ${{ steps.registry.outcome }}
+          REGISTRY_SETTLED: ${{ steps.registry.outputs.settled }}
           FRESHMAN_LEVEL: ${{ inputs.freshman }}
         run: |
           set -euo pipefail
           # This sport's folder: every path below is under it, or is the registry's ($registry).
           dir="data/$SCVAL_SPORT"
-          # A registry step that did not succeed commits no rosters and no registry: one that failed has restored them
-          # already, and one its timeout killed could not (scripts/refresh-player-registry.sh).
           registry="$(scripts/refresh-player-registry.sh --files)"
           # The freshman roster pages, where the sport has the level and the file is committed: one of the rosters.
           freshman_rosters="$(git ls-files -- "$dir/freshman-rosters.json")"
-          if [ "$REGISTRY" != "success" ]; then
-            git checkout -- "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters $registry
+          # A registry step that finished on its own (settled) left the rosters, the stats and the registry agreeing,
+          # whatever it put back (scripts/refresh-player-registry.sh). One its timeout killed did not: the registry may
+          # be half built, so it and both groups it is built from go back to the committed files, and the Held-back
+          # issues step hears which of the two had changed.
+          if [ "$REGISTRY_SETTLED" != "true" ]; then
+            git diff --quiet -- "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters || echo "unsettled_rosters=true" >> "$GITHUB_OUTPUT"
+            git diff --quiet -- "$dir/player-stats.json" || echo "unsettled_stats=true" >> "$GITHUB_OUTPUT"
+            git checkout -- "$dir/rosters.json" "$dir/jv-rosters.json" "$dir/player-stats.json" $freshman_rosters $registry
           fi
           # The snapshot changed when its contentHash did (update-data.yml explains why a plain diff
           # never is quiet).
@@ -279,8 +288,8 @@ jobs:
           ' "$dir" "$FRESHMAN_LEVEL")
           # Nothing but the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the
           # snapshot), player-stats.json, jv.json, freshman.json (where the sport has the level), rosters.json,
-          # jv-rosters.json and freshman-rosters.json (the same), and the registry rebuilt from the rosters (data/players.json, each sport's
-          # player-index.json and the files filed by person it re-keys).
+          # jv-rosters.json and freshman-rosters.json (the same), and the registry rebuilt from the rosters and the stats
+          # (data/players.json, each sport's player-index.json and the files filed by person it re-keys).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SNAPSHOT" = "true" ]; then
@@ -300,6 +309,8 @@ jobs:
           fi
           if [ "$ROSTERS" = "true" ]; then
             git add "$dir/rosters.json" "$dir/jv-rosters.json" $freshman_rosters
+          fi
+          if [ "$ROSTERS" = "true" ] || [ "$STATS" = "true" ]; then
             # The registry rebuilt from them (the Rebuild the player registry step): data/players.json and each sport's
             # row -> person index, and the files filed by person when the rebuild re-keyed them (a file that did not
             # change adds nothing; the step warns which moved).
@@ -318,29 +329,54 @@ jobs:
           registry="$(scripts/refresh-player-registry.sh --files)"
           before="$(git rev-parse HEAD~1)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          # The registry this commit carries was built before the rebase. When a commit it was rebased onto changed the
-          # registry's curation (a person editing data/player-identity.json, or a file filed by person, meanwhile), rebuild
-          # it over the rebased files
-          # and hold it to its tests again; when it no longer rebuilds, push the rest without the rosters and registry.
-          if git show --name-only --format= HEAD | grep -qx 'data/players.json' \
+          # The registry this commit carries, or the committed one its rosters and stats left as it was, was built before
+          # the rebase. When a commit it was rebased onto changed the registry's curation (a person editing
+          # data/player-identity.json, or a file filed by person, meanwhile), rebuild it over the rebased files and hold
+          # it to its tests again; when it no longer rebuilds, push the rest without the rosters, the stats and the
+          # registry: main's registry was not built over this run's rosters or stats.
+          if git show --name-only --format= HEAD | grep -qxE "data/players\.json|$dir/(jv-|freshman-)?rosters\.json|$dir/player-stats\.json" \
             && ! git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry; then
             if pnpm -s build-players --no-stamp \
               && pnpm exec vitest run tests/players-registry.test.ts; then
               git add -- $registry
               git commit --amend --no-edit
             else
-              # Hold back only the rosters and the registry built from them (main's copies stay); push the rest.
-              echo "::error title=Player registry (${SCVAL_SPORT} rosters held back)::main changed the registry's curation under this refresh and the registry no longer rebuilds over it; the rosters wait for the next run, the rest is pushed"
-              echo "rosters_held=true" >> "$GITHUB_OUTPUT"
-              if [ -n "${HELD_BACK_DIR:-}" ]; then
-                mkdir -p "$HELD_BACK_DIR"
-                echo "main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)" > "$HELD_BACK_DIR/rosters.txt"
+              # It no longer rebuilds: hold back the group it is refused over and push the rest (main's copies of what
+              # waits stay). The rosters go first, as they always did here; the stats stay when the registry then
+              # rebuilds over main's rosters with them, so a day's stats do not wait behind the rosters (2026-12-01).
+              # Stats the registry still refuses wait too: main's registry was not built over them.
+              why="main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)"
+              in_commit() { git show --name-only --format= HEAD | grep -qxE "$1"; }
+              # $1: the group (rosters, stats); $2: its words.
+              hold() {
+                echo "::error title=Player registry (${SCVAL_SPORT} $2 held back)::main changed the registry's curation under this refresh and the registry no longer rebuilds over it; the $2 wait for the next run, the rest is pushed"
+                echo "$1_held=true" >> "$GITHUB_OUTPUT"
+                if [ -n "${HELD_BACK_DIR:-}" ]; then mkdir -p "$HELD_BACK_DIR" && echo "$why" > "$HELD_BACK_DIR/$1.txt"; fi
+              }
+              # Main's copies of the files named, where main has them.
+              back() {
+                local files
+                files="$(git ls-tree -r --name-only HEAD~1 -- "$@")"
+                [ -z "$files" ] || git checkout HEAD~1 -- $files
+              }
+              stats_kept=false
+              if in_commit "$dir/(jv-|freshman-)?rosters\.json"; then
+                hold rosters rosters
+                back "$dir/rosters.json" "$dir/jv-rosters.json" "$dir/freshman-rosters.json" $registry
+                if in_commit "$dir/player-stats\.json" \
+                  && pnpm -s build-players --no-stamp \
+                  && pnpm exec vitest run tests/players-registry.test.ts; then
+                  git add -- $registry
+                  stats_kept=true
+                fi
               fi
-              held="$(git ls-tree -r --name-only HEAD~1 -- "$dir/rosters.json" "$dir/jv-rosters.json" "$dir/freshman-rosters.json" $registry)"
-              [ -z "$held" ] || git checkout HEAD~1 -- $held
+              if [ "$stats_kept" != true ]; then
+                if in_commit "$dir/player-stats\.json"; then hold stats "player stats"; fi
+                back "$dir/player-stats.json" $registry
+              fi
               git commit -q --amend --no-edit --allow-empty
               if git diff --quiet HEAD~1 HEAD; then
-                echo "nothing left to push without the rosters"
+                echo "nothing left to push without the rosters and the player stats"
                 exit 0
               fi
             fi
@@ -359,11 +395,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FRESHMAN_LEVEL: ${{ inputs.freshman }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          HELD_STATS: ${{ steps.test.outputs.restored_stats == 'true' }}
+          HELD_STATS: ${{ steps.registry.outputs.stats_held == 'true' || steps.commit.outputs.unsettled_stats == 'true' || steps.test.outputs.restored_stats == 'true' || steps.push.outputs.stats_held == 'true' }}
           HELD_JV: ${{ steps.test.outputs.restored_jv == 'true' }}
           HELD_FRESHMAN: ${{ steps.test.outputs.restored_freshman == 'true' }}
-          HELD_ROSTERS: ${{ steps.registry.outcome == 'failure' || steps.test.outputs.restored_rosters == 'true' || steps.push.outputs.rosters_held == 'true' }}
-          COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
+          HELD_ROSTERS: ${{ steps.registry.outputs.rosters_held == 'true' || steps.commit.outputs.unsettled_rosters == 'true' || steps.test.outputs.restored_rosters == 'true' || steps.push.outputs.rosters_held == 'true' }}
+          COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' && steps.push.outputs.stats_held != 'true' }}
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
           COMMITTED_FRESHMAN: ${{ steps.commit.outputs.freshman == 'true' && steps.push.outcome == 'success' }}
           COMMITTED_ROSTERS: ${{ steps.commit.outputs.rosters == 'true' && steps.push.outcome == 'success' && steps.push.outputs.rosters_held != 'true' }}
@@ -391,6 +427,6 @@ jobs:
             echo "- JV games fetch: \`${{ steps.jv.outcome || 'skipped' }}\`"
             echo "- rosters changed: \`${{ steps.commit.outputs.rosters || 'false' }}\`"
             echo "- rosters fetch: \`${{ steps.rosters.outcome || 'skipped' }}\`"
-            echo "- player registry: \`${{ steps.registry.outcome || 'skipped' }}\`"
+            echo "- player registry: \`${{ steps.registry.outcome || 'skipped' }}\` (held back by it: rosters \`${{ steps.registry.outputs.rosters_held || 'false' }}\`, stats \`${{ steps.registry.outputs.stats_held || 'false' }}\`)"
             echo "- restored after failing the tests: JV \`${{ steps.test.outputs.restored_jv || 'false' }}\`, stats \`${{ steps.test.outputs.restored_stats || 'false' }}\`, rosters \`${{ steps.test.outputs.restored_rosters || 'false' }}\`"
           } >> "$GITHUB_STEP_SUMMARY"

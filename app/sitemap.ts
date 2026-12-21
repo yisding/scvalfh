@@ -31,9 +31,13 @@ import { getJvProfilesFile } from '../lib/jv/jv-profiles';
 import {
   festivalClubSlugs,
   festivalDivisionSlugs,
+  festivalInfo,
   festivalTeamSlugs,
   getFestival,
   getFestivalClubsFile,
+  getNitqClubsFile,
+  nitqSites,
+  type FestivalKey,
 } from '../lib/festival/festival';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
@@ -104,8 +108,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const festivalClubsStamp = new Date(Math.max(festivalStamp.getTime(), Date.parse(getFestivalClubsFile().checkedOn)));
   const starStamp = new Date(getFestival('shootingstar').fetchedAt);
   const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
-  const nitqStamp = new Date(getFestival('nitq').fetchedAt);
-  const nitqClubsStamp = new Date(Math.max(nitqStamp.getTime(), Date.parse(getFestivalClubsFile('nitq').checkedOn)));
+  // The NITQ season (DESIGN §49.8): each site's own read, and the season hub the latest of them.
+  const nitqSiteStamp = (key: FestivalKey) => new Date(getFestival(key).fetchedAt);
+  const nitqClubsStamp = (key: FestivalKey) => new Date(Math.max(nitqSiteStamp(key).getTime(), Date.parse(getNitqClubsFile().checkedOn)));
+  const nitqStamp = new Date(Math.max(0, ...nitqSites().map((s) => Date.parse(s.file.fetchedAt))));
+  const wesStamp = new Date(getFestival('winterescape').fetchedAt);
+  const wesClubsStamp = new Date(Math.max(wesStamp.getTime(), Date.parse(getFestivalClubsFile('winterescape').checkedOn)));
 
   // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
   const leagues = leagueEntries();
@@ -306,27 +314,63 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
-  // The National Indoor Tournament Qualifier at Brighton (DESIGN §49): the same family under /nitq.
+  // The National Indoor Tournament Qualifier season (DESIGN §49.8): its hub, then each site's pages, the family's
+  // under /nitq/<site>.
   const nitqRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
     ? [
         { url: url('/nitq'), lastModified: nitqStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
-        { url: url('/nitq/schedule'), lastModified: nitqStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        { url: url('/nitq/clubs'), lastModified: nitqClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
-        ...festivalDivisionSlugs('nitq').map((division) => ({
-          url: url(`/nitq/${division}`),
-          lastModified: nitqStamp,
+        ...nitqSites().flatMap(({ key }) => {
+          const base = festivalInfo(key).base;
+          const stamp = nitqSiteStamp(key);
+          const clubs = nitqClubsStamp(key);
+          return [
+            { url: url(base), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+            { url: url(`${base}/schedule`), lastModified: stamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+            { url: url(`${base}/clubs`), lastModified: clubs, changeFrequency: 'hourly' as const, priority: 0.5 },
+            ...festivalDivisionSlugs(key).map((division) => ({
+              url: url(`${base}/${division}`),
+              lastModified: stamp,
+              changeFrequency: 'hourly' as const,
+              priority: 0.5,
+            })),
+            ...festivalClubSlugs(key).map((club) => ({
+              url: url(`${base}/clubs/${club}`),
+              lastModified: clubs,
+              changeFrequency: 'hourly' as const,
+              priority: 0.4,
+            })),
+            ...festivalTeamSlugs(key).map((team) => ({
+              url: url(`${base}/teams/${team}`),
+              lastModified: stamp,
+              changeFrequency: 'hourly' as const,
+              priority: 0.4,
+            })),
+          ];
+        }),
+      ]
+    : [];
+
+  // The NFHCA Winter Escape Showcase (DESIGN §54): the same family under /winterescape.
+  const wesRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
+    ? [
+        { url: url('/winterescape'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
+        { url: url('/winterescape/schedule'), lastModified: wesStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        { url: url('/winterescape/clubs'), lastModified: wesClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        ...festivalDivisionSlugs('winterescape').map((division) => ({
+          url: url(`/winterescape/${division}`),
+          lastModified: wesStamp,
           changeFrequency: 'hourly' as const,
           priority: 0.5,
         })),
-        ...festivalClubSlugs('nitq').map((club) => ({
-          url: url(`/nitq/clubs/${club}`),
-          lastModified: nitqClubsStamp,
+        ...festivalClubSlugs('winterescape').map((club) => ({
+          url: url(`/winterescape/clubs/${club}`),
+          lastModified: wesClubsStamp,
           changeFrequency: 'hourly' as const,
           priority: 0.4,
         })),
-        ...festivalTeamSlugs('nitq').map((team) => ({
-          url: url(`/nitq/teams/${team}`),
-          lastModified: nitqStamp,
+        ...festivalTeamSlugs('winterescape').map((team) => ({
+          url: url(`/winterescape/teams/${team}`),
+          lastModified: wesStamp,
           changeFrequency: 'hourly' as const,
           priority: 0.4,
         })),
@@ -410,6 +454,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...festivalRoutes,
     ...shootingStarRoutes,
     ...nitqRoutes,
+    ...wesRoutes,
     ...upcomingRoutes,
     ...pastRoutes,
     ...leagueRoutes,

@@ -15,7 +15,7 @@ import ExternalLink from '../../../components/ui/ExternalLink';
 import { plural } from '../../../components/words/plural';
 import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../../components/ui/SectionHeader';
-import { FESTIVAL_EVENTS, festivalClubs } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubs, festivalInfo, nitqSites } from '../../../lib/festival/festival';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
 import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
 import { buildClubResults } from '../../../components/past-results/past-results-view';
@@ -127,8 +127,17 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
     : [];
   // The same for Shooting Star Thanksgiving (data/field-hockey/shootingstar-clubs.json, DESIGN §37), after them.
   const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
-  // And the National Indoor Tournament Qualifier at Brighton (data/field-hockey/nitq-clubs.json, DESIGN §49).
-  const nitq = HAS_FESTIVAL ? festivalClubs('nitq').filter((c) => c.siteClub === slug) : [];
+  // And every National Indoor Tournament Qualifier site it played (data/field-hockey/nitq-clubs.json, DESIGN §49.8).
+  const nitq = HAS_FESTIVAL
+    ? nitqSites().flatMap((s) => festivalClubs(s.key).filter((c) => c.siteClub === slug).map((club) => ({ club, site: s.site, base: festivalInfo(s.key).base })))
+    : [];
+  // And the NFHCA Winter Escape Showcase (data/field-hockey/winterescape-clubs.json, DESIGN §54), California first as
+  // the festival's are: HTC enters West Coast and East Coast teams.
+  const winterEscape = HAS_FESTIVAL
+    ? festivalClubs('winterescape')
+        .filter((c) => c.siteClub === slug)
+        .sort((a, b) => Number(b.california) - Number(a.california))
+    : [];
   const eventLinks = [
     ...festival.map((club) => ({
       key: `festival-${club.slug}`,
@@ -140,10 +149,15 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       href: `${FESTIVAL_EVENTS.shootingstar.base}/clubs/${club.slug}`,
       label: shootingStar.length > 1 ? `${club.name} at Shooting Star Thanksgiving` : 'At Shooting Star Thanksgiving',
     })),
-    ...nitq.map((club) => ({
-      key: `nitq-${club.slug}`,
-      href: `${FESTIVAL_EVENTS.nitq.base}/clubs/${club.slug}`,
-      label: nitq.length > 1 ? `${club.name} at the National Indoor Tournament Qualifier` : 'At the National Indoor Tournament Qualifier',
+    ...nitq.map(({ club, site, base }) => ({
+      key: `nitq-${site.slug}-${club.slug}`,
+      href: `${base}/clubs/${club.slug}`,
+      label: `At the Indoor Tournament Qualifier in ${site.city}`,
+    })),
+    ...winterEscape.map((club) => ({
+      key: `winterescape-${club.slug}`,
+      href: `${FESTIVAL_EVENTS.winterescape.base}/clubs/${club.slug}`,
+      label: winterEscape.length > 1 ? `${club.name} at the NFHCA Winter Escape Showcase` : 'At the NFHCA Winter Escape Showcase',
     })),
   ];
 

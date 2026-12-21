@@ -38,7 +38,7 @@ export const FEST_FOLLOW_RESTAMP = '__sxFest';
  * each event's stale-slug cleanup (FestivalFollowSync) never drops the other's follows. The festival's are the
  * constants above, unchanged.
  */
-export type FollowEventId = 'festival' | 'shootingstar' | 'nitq';
+export type FollowEventId = 'festival' | 'shootingstar' | 'nitq' | 'winterescape';
 
 export interface FollowConfig {
   key: string;
@@ -72,6 +72,14 @@ export const FOLLOW_CONFIG: Readonly<Record<FollowEventId, FollowConfig>> = {
     restamp: '__sxNitq',
     overAttr: 'data-nitq-over',
     noticeAttr: 'data-nitq-notice',
+  },
+  // The NFHCA Winter Escape Showcase (DESIGN §54).
+  winterescape: {
+    key: 'scvalfh.winterEscapeTeams',
+    attr: 'data-wes-follow',
+    restamp: '__sxWes',
+    overAttr: 'data-wes-over',
+    noticeAttr: 'data-wes-notice',
   },
 };
 

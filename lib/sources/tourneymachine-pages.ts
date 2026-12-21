@@ -19,12 +19,30 @@
  *     the place it came from. Its source is then the committed file's for that game, or, with none, the team's own
  *     pool and its place in TourneyMachine's table, which is the order the staff fill the sides from.
  *
+ * The NFHCA Winter Escape Showcase (/winterescape, DESIGN §54) is the second event read this way, and its pages differ
+ * in four things the reader allows for:
+ *   - Divisions that are no team competition ("UCS", "READY2PLAY", "GK/Shooter Showcase": Saturday's showcase sessions
+ *     between entries named "TEAM A*" and "GROUP 1") are left out whole (`skipDivisions`); their pages are not asked for.
+ *   - A division named "OPEN Division", with no age (lib/sources/tourneymachine.ts divisionLabels: 'open', 'Open').
+ *   - Fields named by a letter and a number, "Boombah Sports Complex - A1" (A1-A4, B1-B5, C1-C4): printed 'Field A1',
+ *     id 'field-a1', and ordered by letter then number (number 101 for A1, 304 for C4), since "1" names three fields.
+ *   - Pools named by a bare letter, so a slot reads "A 1st Place"; and a placement side fed by another placement game,
+ *     "Bracket Winner B1" / "Bracket Loser B2" (the U12 7v7's last two games), kept as the side's `from`.
+ *   - Stand-in entries. The U10 7v7's pool table lists "U10 1st Place*" and "U12 5th Place*" beside its five teams, and
+ *     its game P11 is between the two: a game for places, entered as a pool game between two made-up teams. Such a
+ *     pair (each plays that one game and nothing else, and each is named as a place; or the committed file already
+ *     holds the game as a placement game, should the staff rename them) is left out of the pool and the teams, and the
+ *     game is a placement game: a side named for a place of its own one-pool division takes that pool place as its
+ *     source ("U10 1st Place" → Pool A 1st), any other is its label alone ("U12 5th Place", another division's), and
+ *     a side later renamed to one of the division's teams, exactly, names that team. It is not in the bracket
+ *     drawing, so it takes the next row of the first column.
+ *
  * Pure, no network; throws a `tourneymachine pages: …` error on anything it cannot read faithfully, so a refresh fails
  * and the committed file stays. Build-only, like lib/sources/tourneymachine.ts.
  */
 
 import { displayTeamName, slugify, uniqueSlug, withoutAgeTokens } from '../festival/festival-names';
-import { localToUtc, type FestivalDivision, type FestivalFile, type FestivalGame, type FestivalSource } from '../festival/festival-schema';
+import { localToUtc, type FestivalDivision, type FestivalFile, type FestivalFrom, type FestivalGame, type FestivalSource } from '../festival/festival-schema';
 import { FESTIVAL_TIME_ZONE, bracketLayout, divisionLabels, poolName, publicResultsUrl, zoneOffset } from './tourneymachine';
 import { parseTmBracketBoxes, parseTmDivisionPage, parseTmTournamentPage, tmDivisionPageUrl } from './tourneymachine-html';
 
@@ -41,8 +59,10 @@ export interface PagesOptions {
   fetchedAt: string;
   sourceVersion: string;
   infoUrl: string;
-  venue: { name: string; address: string; city: string; state: string; zip: string };
+  venue: { name: string; address?: string; city: string; state: string; zip?: string };
   defaultFormat: FestivalDivision['format'] | null;
+  /** Division names left out whole (lib/festival/events.ts skipDivisions): their pages are not needed. */
+  skipDivisions?: readonly RegExp[];
   /** The committed file, whose placement sources outlive TourneyMachine's slot labels. */
   previous: FestivalFile | null;
 }
@@ -67,16 +87,30 @@ export function tmPageDates(text: string): [string, string] {
   throw new Error(`tourneymachine pages: dates ${text}`);
 }
 
-/** "Legacy Center - Field 1" → 'Field 1', 1. */
-function fieldOf(text: string): { name: string; number: number } {
+/**
+ * "Legacy Center - Field 1" → 'field-1', 'Field 1', 1. A field named by a letter and a number alone ("Boombah Sports
+ * Complex - A1") is given its word, as a bare pool letter is (poolName): 'field-a1', 'Field A1', and number 101 (the
+ * letter's place in the alphabet × 100 + its number), so A1-A4 come before B1-B5 and no two fields share a number.
+ */
+export function tmPageField(text: string): { id: string; name: string; number: number } {
   const name = text.includes(' - ') ? text.slice(text.lastIndexOf(' - ') + 3).trim() : text.trim();
+  const lettered = /^([A-Z])(\d{1,2})$/.exec(name);
+  if (lettered) {
+    return { id: `field-${name.toLowerCase()}`, name: `Field ${name}`, number: (lettered[1].charCodeAt(0) - 64) * 100 + Number(lettered[2]) };
+  }
   const m = /(\d+)\s*$/.exec(name);
   if (!m) throw new Error(`tourneymachine pages: field ${text} has no number`);
-  return { name, number: Number(m[1]) };
+  return { id: `field-${Number(m[1])}`, name, number: Number(m[1]) };
 }
 
-/** "Pool A 1st Place" → pool 'Pool A', place 1. */
-const SLOT = /^(Pool \S+) (\d+)(?:st|nd|rd|th) Place$/;
+/** "Pool A 1st Place" → pool 'Pool A', place 1; the Winter Escape's "A 1st Place" → pool 'A' (poolName: 'Pool A'). */
+const SLOT = /^((?:Pool )?\S+) (\d+)(?:st|nd|rd|th) Place$/;
+
+/** "Bracket Winner B1" / "Bracket Loser B2": a side fed by another placement game of the division. */
+const FED = /^Bracket (Winner|Loser) ([A-Z]+\d+)$/;
+
+/** "U10 1st Place*", "U12 5th Place*": a pool-table entry that stands for a place, not a team (see the header). */
+const STAND_IN = /^(\S+) (\d+)(?:st|nd|rd|th) Place\*?$/;
 
 export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): FestivalFile {
   const fail = (message: string): never => {
@@ -86,8 +120,12 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
   const [startDate, endDate] = tmPageDates(t.dates);
   const utcOffset = zoneOffset(`${startDate}T12:00:00`, FESTIVAL_TIME_ZONE);
 
+  // Keys follow the tournament page's whole list, so leaving a division out moves no other's key.
   const hexOfKey = new Map(t.divisions.map((d, i) => [i + 1, d.id]));
-  const labels = divisionLabels(t.divisions.map((d, i) => ({ key: i + 1, name: d.name })), opts.defaultFormat);
+  const skip = opts.skipDivisions ?? [];
+  const kept = t.divisions.map((d, i) => ({ key: i + 1, name: d.name })).filter((d) => !skip.some((re) => re.test(d.name)));
+  if (kept.length === 0) fail('every division is skipped');
+  const labels = divisionLabels(kept, opts.defaultFormat);
   const pages = new Map(
     labels.map((d) => {
       const hex = hexOfKey.get(d.key)!;
@@ -95,6 +133,36 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
       return [d.key, { hex, page: parseTmDivisionPage(html), boxes: parseTmBracketBoxes(html) }] as const;
     }),
   );
+
+  const previousGame = new Map((opts.previous?.games ?? []).map((g) => [`${opts.previous!.divisions.find((d) => d.key === g.divisionKey)?.slug}/${g.number}`, g]));
+  /** Per division key: the numbers of its games between two stand-in entries, and those entries' ids. */
+  const standIns = new Map<number, { games: Set<string>; ids: Set<string> }>();
+  for (const d of labels) {
+    const { page } = pages.get(d.key)!;
+    const plays = new Map<string, number>();
+    for (const g of page.games) for (const side of g.sides) if (side.teamId) plays.set(side.teamId, (plays.get(side.teamId) ?? 0) + 1);
+    const found = { games: new Set<string>(), ids: new Set<string>() };
+    for (const g of page.games) {
+      const [a, b] = g.sides;
+      if (!a.teamId || !b.teamId || a.teamId === b.teamId) continue;
+      // A stand-in entry plays this game and no other: no team of a pool does (the guard against taking a real team out).
+      const single = [a, b].map((side) => plays.get(side.teamId!) === 1);
+      const was = previousGame.get(`${d.slug}/${g.number}`);
+      // The game the committed file knows as a stand-in game stays one when TourneyMachine renames an entry, or puts a
+      // team of a pool in an entry's place (its id replaced): that team stays in its pool, and only an entry goes.
+      const known = was?.kind === 'placement' && was.sides.some((side) => side.labelOnly) && /^P\d+$/.test(g.number);
+      if (!known && !(single[0] && single[1] && STAND_IN.test(a.name) && STAND_IN.test(b.name))) continue;
+      found.games.add(g.number);
+      [a, b].forEach((side, k) => {
+        if (single[k]) found.ids.add(side.teamId!);
+      });
+    }
+    // An entry a team replaced in its game is left in the pool table with no game: no team, as it was none before.
+    if (found.games.size > 0) {
+      for (const pool of page.pools) for (const r of pool.rows) if (!plays.has(r.teamId) && STAND_IN.test(r.name)) found.ids.add(r.teamId);
+    }
+    standIns.set(d.key, found);
+  }
 
   const poolOfTeam = new Map<string, string>();
   /** pool id → its division key, name and teams in TourneyMachine's rank order. */
@@ -108,7 +176,7 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
       const name = poolName(p.name);
       const id = `${hex}-${slugify(name.replace(/^Pool /, '')) || fail(`pool ${p.name} has no letter`)}`;
       if (pools.has(id)) fail(`division ${d.name} has two pools named ${name}`);
-      const teamIds = p.rows.map((r) => {
+      const teamIds = p.rows.filter((r) => !standIns.get(d.key)!.ids.has(r.teamId)).map((r) => {
         if (poolOfTeam.has(r.teamId)) fail(`team ${r.name} (${r.teamId}) is in two pools`);
         poolOfTeam.set(r.teamId, id);
         const gf = r.gf ?? fail(`${r.name} has no goals for`);
@@ -124,6 +192,7 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
         });
         return r.teamId;
       });
+      if (teamIds.length === 0) fail(`${name} of ${d.name} has no team`);
       pools.set(id, { divisionKey: d.key, name, teamIds });
       poolByName.set(`${d.key}/${name}`, id);
       return { id, name, teamIds };
@@ -154,7 +223,6 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
     );
 
   const fields = new Map<string, { id: string; name: string; number: number }>();
-  const previousGame = new Map((opts.previous?.games ?? []).map((g) => [`${opts.previous!.divisions.find((d) => d.key === g.divisionKey)?.slug}/${g.number}`, g]));
 
   const games: FestivalGame[] = [];
   for (const d of divisions) {
@@ -167,16 +235,19 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
     const layout = bracketLayout(
       page.games.filter((g) => boxed.has(g.number)).map((g) => ({ key: keyOf(g.number), lp: boxed.get(g.number)!.left, tp: boxed.get(g.number)!.top })),
     );
+    // A placement game the drawing leaves out (a stand-in game) takes the next row of the first column.
+    let undrawnRow = [...layout.values()].filter((l) => l.column === 0).length;
+    const rawNames = new Map(d.pools.flatMap((p) => p.teamIds.map((id) => [id, rows.get(id)!.name] as const)));
     for (const g of page.games) {
       const where = `${d.short} ${g.number}`;
       const key = keyOf(g.number);
       if (!g.time) fail(`${where} has no time`);
       const start = `${g.date}T${g.time}:00`;
       if (zoneOffset(start, FESTIVAL_TIME_ZONE) !== utcOffset) fail(`${where} is not at the tournament's UTC offset ${utcOffset}`);
-      const f = fieldOf(g.field ?? fail(`${where} has no field`));
-      const fieldId = `field-${f.number}`;
+      const f = tmPageField(g.field ?? fail(`${where} has no field`));
+      const fieldId = f.id;
       if (fields.has(fieldId) && fields.get(fieldId)!.name !== f.name) fail(`field ${f.number} is named twice`);
-      fields.set(fieldId, { id: fieldId, ...f });
+      fields.set(fieldId, f);
       const common = {
         key,
         number: g.number,
@@ -188,13 +259,39 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
         status: (g.score ? 'final' : 'scheduled') as FestivalGame['status'],
         exhibition: false,
       };
+      const before = previousGame.get(`${d.slug}/${g.number}`);
+      if (standIns.get(d.key)!.games.has(g.number)) {
+        const standIn = (k: 0 | 1): FestivalGame['sides'][number] => {
+          const printed = g.sides[k].name.replace(/\*+$/, '').trim();
+          const entry = STAND_IN.exec(g.sides[k].name);
+          if (entry) {
+            // Its own division's place, where one pool makes "U10 1st Place" a place of that pool; else the label alone.
+            const own = entry[1].toLowerCase() === d.short.toLowerCase() && d.pools.length === 1 && Number(entry[2]) <= d.pools[0].teamIds.length;
+            return own
+              ? { teamId: null, label: printed, source: { poolId: d.pools[0].id, place: Number(entry[2]) } }
+              : { teamId: null, label: printed, source: null, labelOnly: true };
+          }
+          // Renamed since: a team of the division when the name is exactly one of theirs; what fed the side is the
+          // committed file's word.
+          const named = [...rawNames].filter(([, name]) => name === g.sides[k].name);
+          const was = before?.kind === 'placement' ? before.sides[k].source : null;
+          // A team of the division put in the entry's place is that team, by its id.
+          const direct = g.sides[k].teamId && rawNames.has(g.sides[k].teamId) ? g.sides[k].teamId : null;
+          const teamId = direct ?? (named.length === 1 ? named[0][0] : null);
+          return was && pools.has(was.poolId)
+            ? { teamId, label: displayTeamName(printed), source: was }
+            : { teamId, label: displayTeamName(printed), source: null, labelOnly: true };
+        };
+        games.push({ ...common, poolId: null, kind: 'placement', sides: [standIn(0), standIn(1)], layout: { column: 0, row: undrawnRow++ } });
+        continue;
+      }
       const ids = g.sides.map((s) => (s.teamId && rows.has(s.teamId) ? s.teamId : null));
       g.sides.forEach((s, k) => {
         if (s.teamId && !rows.has(s.teamId)) fail(`${where} names team ${s.name} (${s.teamId}), which is in no pool`);
         if (s.teamId && rows.get(s.teamId)!.divisionKey !== d.key) fail(`${where} names ${s.name} of another division`);
-        if (!ids[k] && !SLOT.test(s.name)) fail(`${where} side ${s.name} is neither a team nor a pool place`);
+        if (!ids[k] && !SLOT.test(s.name) && !FED.test(s.name)) fail(`${where} side ${s.name} is neither a team, a pool place nor a game's winner or loser`);
       });
-      const placement = boxed.has(g.number) || g.sides.some((s) => SLOT.test(s.name));
+      const placement = boxed.has(g.number) || g.sides.some((s) => SLOT.test(s.name) || FED.test(s.name));
       if (!placement) {
         const [a, b] = ids;
         if (!a || !b || poolOfTeam.get(a) !== poolOfTeam.get(b)) fail(`${where} is not between two teams of one pool`);
@@ -210,26 +307,40 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
         });
         continue;
       }
-      const before = previousGame.get(`${d.slug}/${g.number}`);
-      const sourceOf = (k: 0 | 1): FestivalSource => {
+      /** Where a side comes from: a pool place, or (`from`) another placement game of the division. */
+      const feedOf = (k: 0 | 1): { source: FestivalSource | null; from?: FestivalFrom } => {
         const s = g.sides[k];
         const slot = SLOT.exec(s.name);
         if (slot) {
-          const poolId = poolByName.get(`${d.key}/${slot[1]}`) ?? fail(`${where} is fed from ${slot[1]}, which is not a pool of ${d.name}`);
-          return { poolId, place: Number(slot[2]) };
+          const name = poolName(slot[1]);
+          const poolId = poolByName.get(`${d.key}/${name}`) ?? fail(`${where} is fed from ${name}, which is not a pool of ${d.name}`);
+          return { source: { poolId, place: Number(slot[2]) } };
         }
-        const kept = before?.kind === 'placement' ? before.sides[k].source : null;
-        if (kept && pools.has(kept.poolId)) return kept;
+        const fed = FED.exec(s.name);
+        if (fed) {
+          if (fed[2] === g.number || !page.games.some((o) => o.number === fed[2])) fail(`${where} is fed from game ${fed[2]}, which is not another game of ${d.name}`);
+          return { source: null, from: { game: fed[2], outcome: fed[1] === 'Winner' ? 'winner' : 'loser' } };
+        }
+        // A side the page now names: what fed it is the committed file's word, when it has one.
+        const was = before?.kind === 'placement' ? before.sides[k] : null;
+        if (was?.from && page.games.some((o) => o.number === was.from!.game)) return { source: null, from: was.from };
+        if (was?.source && pools.has(was.source.poolId)) return { source: was.source };
+        // No committed word. In the drawing's first column the sides come from pool places, so the team's own place in
+        // TourneyMachine's table stands for it. A box in a later column is fed by earlier games ("Bracket Winner B1"),
+        // which the page no longer says once it names the team: refused, not guessed as a pool place.
+        if ((layout.get(key)?.column ?? 0) > 0) {
+          fail(`${where} names ${s.name} in a later column of the bracket drawing, and no committed file says which game fed that side`);
+        }
         const poolId = poolOfTeam.get(ids[k]!)!;
-        return { poolId, place: pools.get(poolId)!.teamIds.indexOf(ids[k]!) + 1 };
+        return { source: { poolId, place: pools.get(poolId)!.teamIds.indexOf(ids[k]!) + 1 } };
       };
       games.push({
         ...common,
         poolId: null,
         kind: 'placement',
         sides: [
-          { teamId: ids[0], label: displayTeamName(g.sides[0].name), source: sourceOf(0) },
-          { teamId: ids[1], label: displayTeamName(g.sides[1].name), source: sourceOf(1) },
+          { teamId: ids[0], label: displayTeamName(g.sides[0].name), ...feedOf(0) },
+          { teamId: ids[1], label: displayTeamName(g.sides[1].name), ...feedOf(1) },
         ],
         layout: layout.get(key) ?? fail(`${where} is a placement game with no box in the bracket drawing`),
       });

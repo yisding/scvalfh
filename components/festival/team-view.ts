@@ -2,7 +2,6 @@ import {
   divisionHref,
   placementPath,
   poolTable,
-  teamCard,
   teamGames,
   type FestivalModel,
   type PlacementPathModel,
@@ -11,6 +10,7 @@ import {
   type TeamGameModel,
 } from './festival-model';
 import { clubProfile, type ClubProfileModel } from './club-view';
+import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
@@ -38,7 +38,7 @@ export function buildTeamView(slug: string, m: FestivalModel, site: SiteClubLook
   const division = m.divisionByKey.get(team.divisionKey)!;
   const club = m.clubBySlug.get(m.clubOfTeam.get(team.id)!)!;
   return {
-    card: teamCard(m, team.id),
+    card: cardOf(m, team.id),
     divisionName: division.name,
     divisionHref: divisionHref(division.slug, m.base),
     games: teamGames(m, team.id),

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import PageHeader from '../layout/PageHeader';
 import ExternalLink from '../ui/ExternalLink';
-import type { FestivalEventId } from '../../lib/festival/festival';
+import type { FestivalKey } from '../../lib/festival/festival';
 import FestivalFreshness from './FestivalFreshness';
 import { festivalModel } from './festival-model';
 import { freshnessUrl } from './freshness-poll';
@@ -25,7 +25,7 @@ export interface FestivalChromeProps {
   /** Under the header: a page's own controls (the Follow button). */
   children?: React.ReactNode;
   /** The event the page is of. */
-  event: FestivalEventId;
+  event: FestivalKey;
 }
 
 export function FestivalChrome({ title, meta, current, exact = true, children, event }: FestivalChromeProps) {

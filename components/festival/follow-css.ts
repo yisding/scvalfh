@@ -33,6 +33,11 @@ export interface FestivalFollowCssOptions {
   cards?: boolean;
   /** Which event's `<html>` attribute the rules key off. */
   event: FollowEventId;
+  /**
+   * Hide the empty state only when one of these slugs is followed, not when anything is: an NITQ site's hub, whose
+   * season-wide list may hold only other sites' teams (DESIGN §49.8).
+   */
+  emptyBySlug?: boolean;
 }
 
 export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalFollowCssOptions): string {
@@ -49,7 +54,11 @@ export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalF
     rules.push(`${slugs.map((s) => on(s, 'data-fest-team')).join(',')}{--sx-fest-pin:inline-block;font-weight:700}`);
   }
   if (opts.cards) {
-    rules.push(`html[${FEST_FOLLOW_ATTR}] [data-fest-empty]{display:none!important}`);
+    if (opts.emptyBySlug) {
+      if (slugs.length > 0) rules.push(`${slugs.map((s) => `[${FEST_FOLLOW_ATTR}~=${s}] [data-fest-empty]`).join(',')}{display:none!important}`);
+    } else {
+      rules.push(`html[${FEST_FOLLOW_ATTR}] [data-fest-empty]{display:none!important}`);
+    }
     if (slugs.length > 0) {
       rules.push(`${slugs.map((s) => on(s, 'data-fest-card')).join(',')}{display:block!important}`);
     }

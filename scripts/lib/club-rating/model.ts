@@ -3,9 +3,9 @@
  * per season across its three age groups. Pure: games and a resolver in, ratings out.
  *
  * - **A game** says side A beat side B by `min(cap, |margin|)` goals (a level game is 0: a shoot-out is a draw). An
- *   indoor game weighs `indoorWeight` (§53.2).
+ *   indoor game weighs `indoorWeight` (§53.2), a National Indoor Festival game `festivalWeight` (§55.3).
  * - **A side** is what took the field: at a championship (RCC, NCC) a club's one entry per age group, shared across
- *   the season's championships; at a showcase or an indoor event each team of each event on its own (§51.4: "WC Eagles
+ *   the season's championships; at a showcase, an indoor event or a festival each team of each event on its own (§51.4: "WC Eagles
  *   U19 1" at Shooting Star is not the side that won the NCC). A team no club claims is a club of its own, rated and
  *   never ranked.
  * - **Strength** of a side = the club's program + the club's age-group effect + the side's own deviation (§53.3). The
@@ -33,6 +33,8 @@ export interface RatingParams {
   lambdaSide: number;
   /** An indoor game's weight against an outdoor one's 1. */
   indoorWeight: number;
+  /** A National Indoor Festival game's weight against an outdoor one's 1 (§55.3). */
+  festivalWeight: number;
   /** How far last season's club effect carries into this season's prior, per age group (§51.5, §53.5). */
   priorShrink: Record<RatingAge, number>;
   /** Games a club needs this season, in the age group, to be ranked. */
@@ -46,6 +48,7 @@ export const DEFAULT_PARAMS: RatingParams = {
   lambdaClub: 3,
   lambdaSide: 1,
   indoorWeight: 1,
+  festivalWeight: 0.25,
   priorShrink: { u14: 1, u16: 1, u19: 1 },
   minGames: 4,
 };
@@ -59,6 +62,13 @@ export interface SideKey {
   /** The side's event, or null for a championship side. */
   event: string | null;
   attached: boolean;
+}
+
+/** A game's weight in the fit: an outdoor game's 1, or the indoor or festival weight (§53.2, §55.3). */
+export function gameWeight(game: RatedGame, p: RatingParams): number {
+  if (game.role === 'indoor') return p.indoorWeight;
+  if (game.role === 'festival') return p.festivalWeight;
+  return 1;
 }
 
 /**
@@ -170,7 +180,7 @@ function design(games: readonly RatedGame[], resolver: Resolver, p: RatingParams
       if (list.at(-1) !== gi) list.push(gi);
     });
     const margin = g.score[0] - g.score[1];
-    keyed.push({ ab, y: Math.max(-p.cap, Math.min(p.cap, margin)), w: g.role === 'indoor' ? p.indoorWeight : 1 });
+    keyed.push({ ab, y: Math.max(-p.cap, Math.min(p.cap, margin)), w: gameWeight(g, p) });
   });
   const nP = programIndex.size;
   const nC = clubAgeIndex.size;

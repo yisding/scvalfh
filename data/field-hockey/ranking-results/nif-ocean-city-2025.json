@@ -1,0 +1,5785 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-20",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "A",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            },
+            {
+              "label": "Beastie Elite U10 Black",
+              "seed": null,
+              "team": "beastie-elite-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P25",
+          "pool": "A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Robins",
+              "seed": null,
+              "team": "shore-byrds-robins"
+            },
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P12",
+          "pool": "A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "High Styx U10",
+              "seed": null,
+              "team": "high-styx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "A",
+          "score": [
+            13,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Beastie Elite U10 Black",
+              "seed": null,
+              "team": "beastie-elite-u10-black"
+            },
+            {
+              "label": "Shore Byrds Robins",
+              "seed": null,
+              "team": "shore-byrds-robins"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "A",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "High Styx U10",
+              "seed": null,
+              "team": "high-styx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "A",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "A",
+          "score": [
+            5,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Beastie Elite U10 Black",
+              "seed": null,
+              "team": "beastie-elite-u10-black"
+            },
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P7",
+          "pool": "A",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "A",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx U10",
+              "seed": null,
+              "team": "high-styx-u10"
+            },
+            {
+              "label": "Shore Byrds Robins",
+              "seed": null,
+              "team": "shore-byrds-robins"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P30",
+          "pool": "A",
+          "score": [
+            5,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            },
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P19",
+          "pool": "A",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P18",
+          "pool": "A",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P9",
+          "pool": "A",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx U10",
+              "seed": null,
+              "team": "high-styx-u10"
+            },
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P21",
+          "pool": "A",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            },
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "A",
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Robins",
+              "seed": null,
+              "team": "shore-byrds-robins"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "A",
+          "score": [
+            0,
+            13
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 White",
+              "seed": null,
+              "team": "warhawks-u10-white"
+            },
+            {
+              "label": "Beastie Elite U10 Black",
+              "seed": null,
+              "team": "beastie-elite-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P16",
+          "pool": "A",
+          "score": [
+            3,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P8",
+          "pool": "A",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Hammers U10 Blue",
+              "seed": null,
+              "team": "hammers-u10-blue"
+            },
+            {
+              "label": "Warhawks U10 Red",
+              "seed": null,
+              "team": "warhawks-u10-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P22",
+          "pool": "A",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U10 Black",
+              "seed": null,
+              "team": "warhawks-u10-black"
+            },
+            {
+              "label": "Shore Byrds Doves",
+              "seed": null,
+              "team": "shore-byrds-doves"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P5",
+          "pool": "A",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx U10",
+              "seed": null,
+              "team": "high-styx-u10"
+            },
+            {
+              "label": "Beastie Elite U10 Black",
+              "seed": null,
+              "team": "beastie-elite-u10-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P26",
+          "pool": "A",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx U10*",
+              "seed": null,
+              "team": "majestx-u10"
+            },
+            {
+              "label": "Shore Byrds Robins",
+              "seed": null,
+              "team": "shore-byrds-robins"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 0
+        }
+      ],
+      "name": "U10",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "A",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 38,
+              "gf": 39,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "beastie-elite-u10-black",
+              "w": 5
+            },
+            {
+              "ga": 3,
+              "gd": 25,
+              "gf": 28,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "high-styx-u10",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 23,
+              "gf": 30,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "warhawks-u10-red",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": 4,
+              "gf": 14,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "shore-byrds-doves",
+              "w": 4
+            },
+            {
+              "ga": 11,
+              "gd": 1,
+              "gf": 12,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "majestx-u10",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -2,
+              "gf": 8,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "warhawks-u10-black",
+              "w": 1
+            },
+            {
+              "ga": 23,
+              "gd": -22,
+              "gf": 1,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "hammers-u10-blue",
+              "w": 1
+            },
+            {
+              "ga": 28,
+              "gd": -27,
+              "gf": 1,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "warhawks-u10-white",
+              "w": 0
+            },
+            {
+              "ga": 47,
+              "gd": -46,
+              "gf": 1,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-robins",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u10",
+      "teams": [
+        {
+          "club": null,
+          "key": "beastie-elite-u10-black",
+          "name": "Beastie Elite U10 Black"
+        },
+        {
+          "club": null,
+          "key": "hammers-u10-blue",
+          "name": "Hammers U10 Blue"
+        },
+        {
+          "club": null,
+          "key": "high-styx-u10",
+          "name": "High Styx U10"
+        },
+        {
+          "club": null,
+          "key": "majestx-u10",
+          "name": "Majestx U10*"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-doves",
+          "name": "Shore Byrds Doves"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-robins",
+          "name": "Shore Byrds Robins"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-black",
+          "name": "Warhawks U10 Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-red",
+          "name": "Warhawks U10 Red"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u10-white",
+          "name": "Warhawks U10 White"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": "B v C",
+          "number": "P100",
+          "pool": null,
+          "score": [
+            11,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Seagulls*",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            },
+            {
+              "label": "U12 Hammers Gray*",
+              "seed": null,
+              "team": "u12-hammers-gray"
+            }
+          ],
+          "stage": "crossover",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": "C v B",
+          "number": "P102",
+          "pool": null,
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Gray*",
+              "seed": null,
+              "team": "warhawks-u12-gray"
+            },
+            {
+              "label": "Freedom HKY*",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "crossover",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": "D v E",
+          "number": "P120",
+          "pool": null,
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hymax FHC*",
+              "seed": null,
+              "team": "hymax-fhc"
+            },
+            {
+              "label": "Shore Byrds Sparrows*",
+              "seed": null,
+              "team": "shore-byrds-sparrows"
+            }
+          ],
+          "stage": "crossover",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": "B v C",
+          "number": "P107",
+          "pool": null,
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Red*",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            },
+            {
+              "label": "Freedom HKY II*",
+              "seed": null,
+              "team": "freedom-hky-ii"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": "E v D",
+          "number": "P108",
+          "pool": null,
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Spark*",
+              "seed": null,
+              "team": "high-styx-spark"
+            },
+            {
+              "label": "Majestx U12*",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": "E v D",
+          "number": "P115",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black*",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "Hammers U12*",
+              "seed": null,
+              "team": "hammers-u12"
+            }
+          ],
+          "stage": "crossover",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": "B v C",
+          "number": "P106",
+          "pool": null,
+          "score": [
+            15,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Beastie Elite U12 Black*",
+              "seed": null,
+              "team": "beastie-elite-u12-black"
+            },
+            {
+              "label": "U12 Hammers Gray*",
+              "seed": null,
+              "team": "u12-hammers-gray"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": "E v D",
+          "number": "P110",
+          "pool": null,
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "New York Elite U12*",
+              "seed": null,
+              "team": "new-york-elite-u12"
+            },
+            {
+              "label": "Majestx U12*",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": "E v D",
+          "number": "P114",
+          "pool": null,
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black*",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "Hymax FHC*",
+              "seed": null,
+              "team": "hymax-fhc"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": "C v B",
+          "number": "P101",
+          "pool": null,
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans*",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Freedom HKY*",
+              "seed": null,
+              "team": "freedom-hky"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": "B v C",
+          "number": "P103",
+          "pool": null,
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Seagulls*",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            },
+            {
+              "label": "Warhawks U12 Gray*",
+              "seed": null,
+              "team": "warhawks-u12-gray"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": "D v E",
+          "number": "P119",
+          "pool": null,
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White*",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Shore Byrds Sparrows*",
+              "seed": null,
+              "team": "shore-byrds-sparrows"
+            }
+          ],
+          "stage": "crossover",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": "D v E",
+          "number": "P111",
+          "pool": null,
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12*",
+              "seed": null,
+              "team": "hammers-u12"
+            },
+            {
+              "label": "New York Elite U12*",
+              "seed": null,
+              "team": "new-york-elite-u12"
+            }
+          ],
+          "stage": "crossover",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "D",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Hymax FHC",
+              "seed": null,
+              "team": "hymax-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": "B v C",
+          "number": "P105",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Beastie Elite U12 Black*",
+              "seed": null,
+              "team": "beastie-elite-u12-black"
+            },
+            {
+              "label": "Freedom HKY II*",
+              "seed": null,
+              "team": "freedom-hky-ii"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": "C v B",
+          "number": "P108",
+          "pool": null,
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans*",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Warhawks U12 Red*",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "crossover",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "E",
+          "score": [
+            0,
+            16
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Sparrows",
+              "seed": null,
+              "team": "shore-byrds-sparrows"
+            },
+            {
+              "label": "High Styx Spark",
+              "seed": null,
+              "team": "high-styx-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "E",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            },
+            {
+              "label": "New York Elite U12",
+              "seed": null,
+              "team": "new-york-elite-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "B",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            },
+            {
+              "label": "Beastie Elite U12 Black",
+              "seed": null,
+              "team": "beastie-elite-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "D",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            },
+            {
+              "label": "Hammers U12",
+              "seed": null,
+              "team": "hammers-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": "E v D",
+          "number": "P109",
+          "pool": null,
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Spark*",
+              "seed": null,
+              "team": "high-styx-spark"
+            },
+            {
+              "label": "Warhawks U12 White*",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            }
+          ],
+          "stage": "crossover",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P20",
+          "pool": "C",
+          "score": [
+            9,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Warhawks U12 Gray",
+              "seed": null,
+              "team": "warhawks-u12-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "B",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Beastie Elite U12 Black",
+              "seed": null,
+              "team": "beastie-elite-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "B",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P13",
+          "pool": "E",
+          "score": [
+            11,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Spark",
+              "seed": null,
+              "team": "high-styx-spark"
+            },
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "B",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Beastie Elite U12 Black",
+              "seed": null,
+              "team": "beastie-elite-u12-black"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "B",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Shore Byrds Seagulls",
+              "seed": null,
+              "team": "shore-byrds-seagulls"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "E",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Sparrows",
+              "seed": null,
+              "team": "shore-byrds-sparrows"
+            },
+            {
+              "label": "New York Elite U12",
+              "seed": null,
+              "team": "new-york-elite-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P21",
+          "pool": "E",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "New York Elite U12",
+              "seed": null,
+              "team": "new-york-elite-u12"
+            },
+            {
+              "label": "High Styx Spark",
+              "seed": null,
+              "team": "high-styx-spark"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P22",
+          "pool": "E",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Sparrows",
+              "seed": null,
+              "team": "shore-byrds-sparrows"
+            },
+            {
+              "label": "Warhawks U12 Black",
+              "seed": null,
+              "team": "warhawks-u12-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "C",
+          "score": [
+            14,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "U12 Hammers Gray",
+              "seed": null,
+              "team": "u12-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P18",
+          "pool": "B",
+          "score": [
+            4,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY",
+              "seed": null,
+              "team": "freedom-hky"
+            },
+            {
+              "label": "Warhawks U12 Red",
+              "seed": null,
+              "team": "warhawks-u12-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "C",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Freedom HKY II",
+              "seed": null,
+              "team": "freedom-hky-ii"
+            },
+            {
+              "label": "Warhawks U12 Gray",
+              "seed": null,
+              "team": "warhawks-u12-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "D",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hymax FHC",
+              "seed": null,
+              "team": "hymax-fhc"
+            },
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P16",
+          "pool": "D",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Hammers U12",
+              "seed": null,
+              "team": "hammers-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P3",
+          "pool": "C",
+          "score": [
+            10,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Swans",
+              "seed": null,
+              "team": "shore-byrds-swans"
+            },
+            {
+              "label": "Freedom HKY II",
+              "seed": null,
+              "team": "freedom-hky-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P4",
+          "pool": "C",
+          "score": [
+            9,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 Gray",
+              "seed": null,
+              "team": "warhawks-u12-gray"
+            },
+            {
+              "label": "U12 Hammers Gray",
+              "seed": null,
+              "team": "u12-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "D",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers U12",
+              "seed": null,
+              "team": "hammers-u12"
+            },
+            {
+              "label": "Hymax FHC",
+              "seed": null,
+              "team": "hymax-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P24",
+          "pool": "D",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U12 White",
+              "seed": null,
+              "team": "warhawks-u12-white"
+            },
+            {
+              "label": "Majestx U12",
+              "seed": null,
+              "team": "majestx-u12"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P19",
+          "pool": "C",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U12 Hammers Gray",
+              "seed": null,
+              "team": "u12-hammers-gray"
+            },
+            {
+              "label": "Freedom HKY II",
+              "seed": null,
+              "team": "freedom-hky-ii"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        }
+      ],
+      "name": "U12",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "B",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": 15,
+              "gf": 23,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "warhawks-u12-red",
+              "w": 3
+            },
+            {
+              "ga": 11,
+              "gd": 7,
+              "gf": 18,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "freedom-hky",
+              "w": 1
+            },
+            {
+              "ga": 11,
+              "gd": 6,
+              "gf": 17,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "beastie-elite-u12-black",
+              "w": 1
+            },
+            {
+              "ga": 30,
+              "gd": -28,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-seagulls",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 30,
+              "gf": 33,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "shore-byrds-swans",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 5,
+              "gf": 14,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-u12-gray",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -5,
+              "gf": 9,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "freedom-hky-ii",
+              "w": 1
+            },
+            {
+              "ga": 30,
+              "gd": -30,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "u12-hammers-gray",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "rows": [
+            {
+              "ga": 4,
+              "gd": 7,
+              "gf": 11,
+              "l": 0,
+              "pts": 7,
+              "t": 1,
+              "team": "majestx-u12",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 0,
+              "gf": 6,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "warhawks-u12-white",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": 4,
+              "gf": 10,
+              "l": 1,
+              "pts": 4,
+              "t": 1,
+              "team": "hammers-u12",
+              "w": 1
+            },
+            {
+              "ga": 12,
+              "gd": -11,
+              "gf": 1,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "hymax-fhc",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": 31,
+              "gf": 32,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "high-styx-spark",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 9,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "new-york-elite-u12",
+              "w": 2
+            },
+            {
+              "ga": 15,
+              "gd": -7,
+              "gf": 8,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "warhawks-u12-black",
+              "w": 1
+            },
+            {
+              "ga": 33,
+              "gd": -33,
+              "gf": 0,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-sparrows",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u12",
+      "teams": [
+        {
+          "club": null,
+          "key": "beastie-elite-u12-black",
+          "name": "Beastie Elite U12 Black*"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky-ii",
+          "name": "Freedom HKY II*"
+        },
+        {
+          "club": null,
+          "key": "freedom-hky",
+          "name": "Freedom HKY*"
+        },
+        {
+          "club": null,
+          "key": "hammers-u12",
+          "name": "Hammers U12*"
+        },
+        {
+          "club": null,
+          "key": "high-styx-spark",
+          "name": "High Styx Spark*"
+        },
+        {
+          "club": null,
+          "key": "hymax-fhc",
+          "name": "Hymax FHC*"
+        },
+        {
+          "club": null,
+          "key": "majestx-u12",
+          "name": "Majestx U12*"
+        },
+        {
+          "club": null,
+          "key": "new-york-elite-u12",
+          "name": "New York Elite U12*"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-seagulls",
+          "name": "Shore Byrds Seagulls*"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-sparrows",
+          "name": "Shore Byrds Sparrows*"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-swans",
+          "name": "Shore Byrds Swans*"
+        },
+        {
+          "club": null,
+          "key": "u12-hammers-gray",
+          "name": "U12 Hammers Gray*"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-black",
+          "name": "Warhawks U12 Black*"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-gray",
+          "name": "Warhawks U12 Gray*"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-red",
+          "name": "Warhawks U12 Red*"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u12-white",
+          "name": "Warhawks U12 White*"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P5",
+          "pool": "G",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SWS U14",
+              "seed": null,
+              "team": "sws-u14"
+            },
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "G",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U14",
+              "seed": null,
+              "team": "dynasty-u14"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "G",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "U14 Hammers Gray",
+              "seed": null,
+              "team": "u14-hammers-gray"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P1",
+          "pool": "F",
+          "score": [
+            2,
+            7
+          ],
+          "sides": [
+            {
+              "label": "U14 Viper Black",
+              "seed": null,
+              "team": "u14-viper-black"
+            },
+            {
+              "label": "Warhawks U14 Red",
+              "seed": null,
+              "team": "warhawks-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "F",
+          "score": [
+            11,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha U14 Lime",
+              "seed": null,
+              "team": "alpha-u14-lime"
+            },
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "G",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            },
+            {
+              "label": "Dynasty U14",
+              "seed": null,
+              "team": "dynasty-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P13",
+          "pool": "G",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SWS U14",
+              "seed": null,
+              "team": "sws-u14"
+            },
+            {
+              "label": "U14 Hammers Gray",
+              "seed": null,
+              "team": "u14-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P14",
+          "pool": "G",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "F",
+          "score": [
+            6,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            },
+            {
+              "label": "Shore Byrds Cardinals",
+              "seed": null,
+              "team": "shore-byrds-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P9",
+          "pool": "F",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha U14 Lime",
+              "seed": null,
+              "team": "alpha-u14-lime"
+            },
+            {
+              "label": "U14 Viper Black",
+              "seed": null,
+              "team": "u14-viper-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P19",
+          "pool": "G",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U14 Hammers Gray",
+              "seed": null,
+              "team": "u14-hammers-gray"
+            },
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P20",
+          "pool": "G",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            },
+            {
+              "label": "Dynasty U14",
+              "seed": null,
+              "team": "dynasty-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "F",
+          "score": [
+            8,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Cardinals",
+              "seed": null,
+              "team": "shore-byrds-cardinals"
+            },
+            {
+              "label": "Majestx U14",
+              "seed": null,
+              "team": "majestx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P11",
+          "pool": "F",
+          "score": [
+            1,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P15",
+          "pool": "F",
+          "score": [
+            1,
+            10
+          ],
+          "sides": [
+            {
+              "label": "Alpha U14 Lime",
+              "seed": null,
+              "team": "alpha-u14-lime"
+            },
+            {
+              "label": "Warhawks U14 Red",
+              "seed": null,
+              "team": "warhawks-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P21",
+          "pool": "G",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "SWS U14",
+              "seed": null,
+              "team": "sws-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P16",
+          "pool": "F",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Majestx U14",
+              "seed": null,
+              "team": "majestx-u14"
+            },
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P108",
+          "pool": "F",
+          "score": [
+            1,
+            12
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "Warhawks U14 Red",
+              "seed": null,
+              "team": "warhawks-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P25",
+          "pool": "F",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "U14 Viper Black",
+              "seed": null,
+              "team": "u14-viper-black"
+            },
+            {
+              "label": "Shore Byrds Cardinals",
+              "seed": null,
+              "team": "shore-byrds-cardinals"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "F",
+          "score": [
+            14,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            },
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P4",
+          "pool": "F",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Majestx U14",
+              "seed": null,
+              "team": "majestx-u14"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P26",
+          "pool": "G",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "G",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U14 Hammers Gray",
+              "seed": null,
+              "team": "u14-hammers-gray"
+            },
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "G",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U14",
+              "seed": null,
+              "team": "dynasty-u14"
+            },
+            {
+              "label": "SWS U14",
+              "seed": null,
+              "team": "sws-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "07:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P33",
+          "pool": "G",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Blaze",
+              "seed": null,
+              "team": "high-styx-blaze"
+            },
+            {
+              "label": "SFH U14 Purple",
+              "seed": null,
+              "team": "sfh-u14-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P35",
+          "pool": "G",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Dynasty U14",
+              "seed": null,
+              "team": "dynasty-u14"
+            },
+            {
+              "label": "U14 Hammers Gray",
+              "seed": null,
+              "team": "u14-hammers-gray"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P34",
+          "pool": "G",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS U14",
+              "seed": null,
+              "team": "sws-u14"
+            },
+            {
+              "label": "Typhoon Elite U14",
+              "seed": null,
+              "team": "typhoon-elite-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P32",
+          "pool": "F",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "U14 Viper Black",
+              "seed": null,
+              "team": "u14-viper-black"
+            },
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P22",
+          "pool": "F",
+          "score": [
+            10,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U14 Red",
+              "seed": null,
+              "team": "warhawks-u14-red"
+            },
+            {
+              "label": "Majestx U14",
+              "seed": null,
+              "team": "majestx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P23",
+          "pool": "F",
+          "score": null,
+          "sides": [
+            {
+              "label": "Alpha U14 Lime",
+              "seed": null,
+              "team": "alpha-u14-lime"
+            },
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": null
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P17",
+          "pool": "F",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "U14 Viper Black",
+              "seed": null,
+              "team": "u14-viper-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P30",
+          "pool": "F",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Orioles",
+              "seed": null,
+              "team": "shore-byrds-orioles"
+            },
+            {
+              "label": "Majestx U14",
+              "seed": null,
+              "team": "majestx-u14"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P105",
+          "pool": "F",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Cardinals",
+              "seed": null,
+              "team": "shore-byrds-cardinals"
+            },
+            {
+              "label": "Warhawks U14 Red",
+              "seed": null,
+              "team": "warhawks-u14-red"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P200",
+          "pool": "F",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers U14 Blue",
+              "seed": null,
+              "team": "hammers-u14-blue"
+            },
+            {
+              "label": "Warhawks U14 Black",
+              "seed": null,
+              "team": "warhawks-u14-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P31",
+          "pool": "F",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Cardinals",
+              "seed": null,
+              "team": "shore-byrds-cardinals"
+            },
+            {
+              "label": "Alpha U14 Lime",
+              "seed": null,
+              "team": "alpha-u14-lime"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        }
+      ],
+      "name": "U14",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "F",
+          "rows": [
+            {
+              "ga": 7,
+              "gd": 40,
+              "gf": 47,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "warhawks-u14-red",
+              "w": 5
+            },
+            {
+              "ga": 11,
+              "gd": 19,
+              "gf": 30,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "warhawks-u14-black",
+              "w": 5
+            },
+            {
+              "ga": 6,
+              "gd": 10,
+              "gf": 16,
+              "l": 1,
+              "pts": 9,
+              "t": 0,
+              "team": "hammers-u14-blue",
+              "w": 3
+            },
+            {
+              "ga": 20,
+              "gd": 3,
+              "gf": 23,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "shore-byrds-cardinals",
+              "w": 3
+            },
+            {
+              "ga": 21,
+              "gd": -5,
+              "gf": 16,
+              "l": 2,
+              "pts": 4,
+              "t": 1,
+              "team": "alpha-u14-lime",
+              "w": 1
+            },
+            {
+              "ga": 28,
+              "gd": -15,
+              "gf": 13,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "majestx-u14",
+              "w": 1
+            },
+            {
+              "ga": 22,
+              "gd": -13,
+              "gf": 9,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "u14-viper-black",
+              "w": 0
+            },
+            {
+              "ga": 49,
+              "gd": -39,
+              "gf": 10,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-orioles",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 19,
+              "gf": 24,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "sfh-u14-purple",
+              "w": 5
+            },
+            {
+              "ga": 9,
+              "gd": 6,
+              "gf": 15,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "high-styx-blaze",
+              "w": 3
+            },
+            {
+              "ga": 13,
+              "gd": -2,
+              "gf": 11,
+              "l": 2,
+              "pts": 5,
+              "t": 2,
+              "team": "u14-hammers-gray",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -5,
+              "gf": 10,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "dynasty-u14",
+              "w": 1
+            },
+            {
+              "ga": 14,
+              "gd": -7,
+              "gf": 7,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "sws-u14",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -11,
+              "gf": 13,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "typhoon-elite-u14",
+              "w": 1
+            }
+          ]
+        }
+      ],
+      "slug": "u14",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-u14-lime",
+          "name": "Alpha U14 Lime"
+        },
+        {
+          "club": null,
+          "key": "dynasty-u14",
+          "name": "Dynasty U14"
+        },
+        {
+          "club": null,
+          "key": "hammers-u14-blue",
+          "name": "Hammers U14 Blue"
+        },
+        {
+          "club": null,
+          "key": "high-styx-blaze",
+          "name": "High Styx Blaze"
+        },
+        {
+          "club": null,
+          "key": "majestx-u14",
+          "name": "Majestx U14"
+        },
+        {
+          "club": null,
+          "key": "sfh-u14-purple",
+          "name": "SFH U14 Purple"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-cardinals",
+          "name": "Shore Byrds Cardinals"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-orioles",
+          "name": "Shore Byrds Orioles"
+        },
+        {
+          "club": null,
+          "key": "sws-u14",
+          "name": "SWS U14"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u14",
+          "name": "Typhoon Elite U14"
+        },
+        {
+          "club": null,
+          "key": "u14-hammers-gray",
+          "name": "U14 Hammers Gray"
+        },
+        {
+          "club": null,
+          "key": "u14-viper-black",
+          "name": "U14 Viper Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14-black",
+          "name": "Warhawks U14 Black"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u14-red",
+          "name": "Warhawks U14 Red"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P19",
+          "pool": "I",
+          "score": [
+            8,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P20",
+          "pool": "I",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC 3",
+              "seed": null,
+              "team": "htc-3"
+            },
+            {
+              "label": "Dynasty FHC U16",
+              "seed": null,
+              "team": "dynasty-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P21",
+          "pool": "I",
+          "score": [
+            2,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Alpha U16 Purple",
+              "seed": null,
+              "team": "alpha-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "I",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "HTC 3",
+              "seed": null,
+              "team": "htc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P27",
+          "pool": "I",
+          "score": [
+            12,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P1",
+          "pool": "H",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Hammer U16 Blue",
+              "seed": null,
+              "team": "hammer-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P2",
+          "pool": "H",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            },
+            {
+              "label": "Rebels U16",
+              "seed": null,
+              "team": "rebels-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P3",
+          "pool": "H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "H",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha U16 White",
+              "seed": null,
+              "team": "alpha-u16-white"
+            },
+            {
+              "label": "PA Power U16",
+              "seed": null,
+              "team": "pa-power-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "I",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC U16",
+              "seed": null,
+              "team": "dynasty-fhc-u16"
+            },
+            {
+              "label": "Alpha U16 Purple",
+              "seed": null,
+              "team": "alpha-u16-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P33",
+          "pool": "I",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P35",
+          "pool": "I",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC U16",
+              "seed": null,
+              "team": "dynasty-fhc-u16"
+            },
+            {
+              "label": "Powerhouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "H",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P10",
+          "pool": "H",
+          "score": [
+            0,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Rebels U16",
+              "seed": null,
+              "team": "rebels-u16"
+            },
+            {
+              "label": "Alpha U16 White",
+              "seed": null,
+              "team": "alpha-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P11",
+          "pool": "H",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "PA Power U16",
+              "seed": null,
+              "team": "pa-power-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P34",
+          "pool": "I",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Alpha U16 Purple",
+              "seed": null,
+              "team": "alpha-u16-purple"
+            },
+            {
+              "label": "HTC 3",
+              "seed": null,
+              "team": "htc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P8",
+          "pool": "H",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Hammer U16 Blue",
+              "seed": null,
+              "team": "hammer-u16-blue"
+            },
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P17",
+          "pool": "H",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Power U16",
+              "seed": null,
+              "team": "pa-power-u16"
+            },
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P30",
+          "pool": "H",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "Alpha U16 White",
+              "seed": null,
+              "team": "alpha-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P31",
+          "pool": "H",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Rebels U16",
+              "seed": null,
+              "team": "rebels-u16"
+            },
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "I",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            },
+            {
+              "label": "HTC 3",
+              "seed": null,
+              "team": "htc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "I",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            },
+            {
+              "label": "Dynasty FHC U16",
+              "seed": null,
+              "team": "dynasty-fhc-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "I",
+          "score": [
+            0,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Alpha U16 Purple",
+              "seed": null,
+              "team": "alpha-u16-purple"
+            },
+            {
+              "label": "Powerhouse",
+              "seed": null,
+              "team": "powerhouse"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P15",
+          "pool": "H",
+          "score": [
+            0,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            },
+            {
+              "label": "Hammer U16 Blue",
+              "seed": null,
+              "team": "hammer-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P16",
+          "pool": "H",
+          "score": [
+            6,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha U16 White",
+              "seed": null,
+              "team": "alpha-u16-white"
+            },
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P7",
+          "pool": "I",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Powerhouse",
+              "seed": null,
+              "team": "powerhouse"
+            },
+            {
+              "label": "HTC 3",
+              "seed": null,
+              "team": "htc-3"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P6",
+          "pool": "I",
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Dynasty FHC U16",
+              "seed": null,
+              "team": "dynasty-fhc-u16"
+            },
+            {
+              "label": "High Styx Thunder",
+              "seed": null,
+              "team": "high-styx-thunder"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P18",
+          "pool": "H",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            },
+            {
+              "label": "Rebels U16",
+              "seed": null,
+              "team": "rebels-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P22",
+          "pool": "H",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammer U16 Blue",
+              "seed": null,
+              "team": "hammer-u16-blue"
+            },
+            {
+              "label": "Alpha U16 White",
+              "seed": null,
+              "team": "alpha-u16-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P23",
+          "pool": "H",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U16",
+              "seed": null,
+              "team": "typhoon-elite-u16"
+            },
+            {
+              "label": "PA Power U16",
+              "seed": null,
+              "team": "pa-power-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P32",
+          "pool": "H",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "I",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Alpha U16 Purple",
+              "seed": null,
+              "team": "alpha-u16-purple"
+            },
+            {
+              "label": "Shore Byrds Owls",
+              "seed": null,
+              "team": "shore-byrds-owls"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P24",
+          "pool": "H",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SWS Purple",
+              "seed": null,
+              "team": "sws-purple"
+            },
+            {
+              "label": "Shore Byrds Blue Jays",
+              "seed": null,
+              "team": "shore-byrds-blue-jays"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P25",
+          "pool": "H",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Lightning",
+              "seed": null,
+              "team": "high-styx-lightning"
+            },
+            {
+              "label": "Rebels U16",
+              "seed": null,
+              "team": "rebels-u16"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P29",
+          "pool": "H",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Power U16",
+              "seed": null,
+              "team": "pa-power-u16"
+            },
+            {
+              "label": "Hammer U16 Blue",
+              "seed": null,
+              "team": "hammer-u16-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        }
+      ],
+      "name": "U16",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "H",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": 13,
+              "gf": 21,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "shore-byrds-blue-jays",
+              "w": 4
+            },
+            {
+              "ga": 10,
+              "gd": 7,
+              "gf": 17,
+              "l": 0,
+              "pts": 11,
+              "t": 2,
+              "team": "alpha-u16-white",
+              "w": 3
+            },
+            {
+              "ga": 7,
+              "gd": 9,
+              "gf": 16,
+              "l": 0,
+              "pts": 9,
+              "t": 3,
+              "team": "high-styx-lightning",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 5,
+              "gf": 13,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "hammer-u16-blue",
+              "w": 2
+            },
+            {
+              "ga": 16,
+              "gd": 1,
+              "gf": 17,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "sws-purple",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": 0,
+              "gf": 10,
+              "l": 2,
+              "pts": 5,
+              "t": 2,
+              "team": "pa-power-u16",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": -12,
+              "gf": 3,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "typhoon-elite-u16",
+              "w": 1
+            },
+            {
+              "ga": 24,
+              "gd": -23,
+              "gf": 1,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "rebels-u16",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "I",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 38,
+              "gf": 41,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "powerhouse",
+              "w": 5
+            },
+            {
+              "ga": 4,
+              "gd": 23,
+              "gf": 27,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "htc-3",
+              "w": 4
+            },
+            {
+              "ga": 18,
+              "gd": -5,
+              "gf": 13,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "dynasty-fhc-u16",
+              "w": 3
+            },
+            {
+              "ga": 24,
+              "gd": -17,
+              "gf": 7,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "alpha-u16-purple",
+              "w": 2
+            },
+            {
+              "ga": 26,
+              "gd": -18,
+              "gf": 8,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "shore-byrds-owls",
+              "w": 0
+            },
+            {
+              "ga": 29,
+              "gd": -21,
+              "gf": 8,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "high-styx-thunder",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-u16-purple",
+          "name": "Alpha U16 Purple"
+        },
+        {
+          "club": null,
+          "key": "alpha-u16-white",
+          "name": "Alpha U16 White"
+        },
+        {
+          "club": null,
+          "key": "dynasty-fhc-u16",
+          "name": "Dynasty FHC U16"
+        },
+        {
+          "club": null,
+          "key": "hammer-u16-blue",
+          "name": "Hammer U16 Blue"
+        },
+        {
+          "club": null,
+          "key": "high-styx-lightning",
+          "name": "High Styx Lightning"
+        },
+        {
+          "club": null,
+          "key": "high-styx-thunder",
+          "name": "High Styx Thunder"
+        },
+        {
+          "club": null,
+          "key": "htc-3",
+          "name": "HTC 3"
+        },
+        {
+          "club": null,
+          "key": "pa-power-u16",
+          "name": "PA Power U16"
+        },
+        {
+          "club": null,
+          "key": "powerhouse",
+          "name": "Powerhouse"
+        },
+        {
+          "club": null,
+          "key": "rebels-u16",
+          "name": "Rebels U16"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-blue-jays",
+          "name": "Shore Byrds Blue Jays"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-owls",
+          "name": "Shore Byrds Owls"
+        },
+        {
+          "club": null,
+          "key": "sws-purple",
+          "name": "SWS Purple"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u16",
+          "name": "Typhoon Elite U16"
+        }
+      ]
+    },
+    {
+      "format": null,
+      "games": [
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P32",
+          "pool": "L",
+          "score": [
+            1,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            },
+            {
+              "label": "U19 Viper Gold",
+              "seed": null,
+              "team": "u19-viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P21",
+          "pool": "J",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Alpha U19 White",
+              "seed": null,
+              "team": "alpha-u19-white"
+            },
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P41",
+          "pool": "L",
+          "score": [
+            2,
+            5
+          ],
+          "sides": [
+            {
+              "label": "New York Elite U19",
+              "seed": null,
+              "team": "new-york-elite-u19"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P19",
+          "pool": "J",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P20",
+          "pool": "J",
+          "score": [
+            10,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Power U19",
+              "seed": null,
+              "team": "pa-power-u19"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P45",
+          "pool": "K",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            },
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P23",
+          "pool": "L",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            },
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P24",
+          "pool": "L",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 Viper Gold",
+              "seed": null,
+              "team": "u19-viper-gold"
+            },
+            {
+              "label": "New York Elite U19",
+              "seed": null,
+              "team": "new-york-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P43",
+          "pool": "K",
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            },
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "L",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "U19 Viper Gold",
+              "seed": null,
+              "team": "u19-viper-gold"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P12",
+          "pool": "J",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Alpha U19 White",
+              "seed": null,
+              "team": "alpha-u19-white"
+            },
+            {
+              "label": "PA Power U19",
+              "seed": null,
+              "team": "pa-power-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P25",
+          "pool": "K",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            },
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P26",
+          "pool": "K",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            },
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P27",
+          "pool": "K",
+          "score": [
+            10,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            },
+            {
+              "label": "Hammers Blue 2",
+              "seed": null,
+              "team": "hammers-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P6",
+          "pool": "L",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "J",
+          "score": [
+            7,
+            0
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "J",
+          "score": [
+            12,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            },
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P35",
+          "pool": "K",
+          "score": [
+            6,
+            9
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            },
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P1",
+          "pool": "J",
+          "score": [
+            6,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P3",
+          "pool": "J",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "PA Power U19",
+              "seed": null,
+              "team": "pa-power-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P34",
+          "pool": "K",
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P36",
+          "pool": "K",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            },
+            {
+              "label": "Hammers Blue 2",
+              "seed": null,
+              "team": "hammers-blue-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P2",
+          "pool": "J",
+          "score": [
+            1,
+            11
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "Alpha U19 White",
+              "seed": null,
+              "team": "alpha-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-20",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P42",
+          "pool": "L",
+          "score": [
+            3,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "21:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P17",
+          "pool": "K",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue 2",
+              "seed": null,
+              "team": "hammers-blue-2"
+            },
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P8",
+          "pool": "K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            },
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P14",
+          "pool": "L",
+          "score": [
+            1,
+            5
+          ],
+          "sides": [
+            {
+              "label": "New York Elite U19",
+              "seed": null,
+              "team": "new-york-elite-u19"
+            },
+            {
+              "label": "HTC 2",
+              "seed": null,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P44",
+          "pool": "K",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue 2",
+              "seed": null,
+              "team": "hammers-blue-2"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "L",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "U19 Viper Gold",
+              "seed": null,
+              "team": "u19-viper-gold"
+            },
+            {
+              "label": "Majestx",
+              "seed": null,
+              "team": "majestx"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 4",
+          "label": null,
+          "number": "P16",
+          "pool": "K",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            },
+            {
+              "label": "Washington Wolves U19",
+              "seed": null,
+              "team": "washington-wolves-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:45",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P18",
+          "pool": "K",
+          "score": [
+            4,
+            5
+          ],
+          "sides": [
+            {
+              "label": "Typhoon Elite U19",
+              "seed": null,
+              "team": "typhoon-elite-u19"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P33",
+          "pool": "L",
+          "score": [
+            2,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": null,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "New York Elite U19",
+              "seed": null,
+              "team": "new-york-elite-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P7",
+          "pool": "K",
+          "score": [
+            0,
+            8
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue 2",
+              "seed": null,
+              "team": "hammers-blue-2"
+            },
+            {
+              "label": "HTC 1",
+              "seed": null,
+              "team": "htc-1"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            7,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Warhawks U19",
+              "seed": 3,
+              "team": "warhawks-u19"
+            },
+            {
+              "label": "U19 Viper Gold",
+              "seed": 4,
+              "team": "u19-viper-gold"
+            }
+          ],
+          "stage": "bracket",
+          "time": "13:00",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "K",
+          "score": [
+            1,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Parrotts",
+              "seed": null,
+              "team": "shore-byrds-parrotts"
+            },
+            {
+              "label": "NoVa Field Hockey Xtreme",
+              "seed": null,
+              "team": "nova-field-hockey-xtreme"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:00",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Majestx",
+              "seed": 1,
+              "team": "majestx"
+            },
+            {
+              "label": "HTC 2",
+              "seed": 2,
+              "team": "htc-2"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            6,
+            2
+          ],
+          "sides": [
+            {
+              "label": "U19 Viper Gold",
+              "seed": 4,
+              "team": "u19-viper-gold"
+            },
+            {
+              "label": "New York Elite U19",
+              "seed": 5,
+              "team": "new-york-elite-u19"
+            }
+          ],
+          "stage": "bracket",
+          "time": "14:30",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 3",
+          "label": null,
+          "number": "P37",
+          "pool": "J",
+          "score": [
+            6,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Alpha U19 White",
+              "seed": null,
+              "team": "alpha-u19-white"
+            },
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P38",
+          "pool": "J",
+          "score": [
+            5,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            },
+            {
+              "label": "PA Power U19",
+              "seed": null,
+              "team": "pa-power-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 0
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P39",
+          "pool": "J",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:15",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 5",
+          "label": null,
+          "number": "P30",
+          "pool": "J",
+          "score": [
+            0,
+            14
+          ],
+          "sides": [
+            {
+              "label": "Shore Byrds Pelicans",
+              "seed": null,
+              "team": "shore-byrds-pelicans"
+            },
+            {
+              "label": "Hammers Blue",
+              "seed": null,
+              "team": "hammers-blue"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:45",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 1",
+          "label": null,
+          "number": "P28",
+          "pool": "J",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "High Styx Stampede",
+              "seed": null,
+              "team": "high-styx-stampede"
+            },
+            {
+              "label": "PA Power U19",
+              "seed": null,
+              "team": "pa-power-u19"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        },
+        {
+          "date": "2025-12-21",
+          "field": "Roland E. Powell Convention Center - Court 2",
+          "label": null,
+          "number": "P29",
+          "pool": "J",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SWS U19",
+              "seed": null,
+              "team": "sws-u19"
+            },
+            {
+              "label": "Alpha U19 White",
+              "seed": null,
+              "team": "alpha-u19-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:30",
+          "winner": 1
+        }
+      ],
+      "name": "U19",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "J",
+          "rows": [
+            {
+              "ga": 9,
+              "gd": 32,
+              "gf": 41,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "hammers-blue",
+              "w": 4
+            },
+            {
+              "ga": 7,
+              "gd": 24,
+              "gf": 31,
+              "l": 0,
+              "pts": 13,
+              "t": 1,
+              "team": "alpha-u19-white",
+              "w": 4
+            },
+            {
+              "ga": 16,
+              "gd": 4,
+              "gf": 20,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "pa-power-u19",
+              "w": 2
+            },
+            {
+              "ga": 17,
+              "gd": -1,
+              "gf": 16,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "high-styx-stampede",
+              "w": 2
+            },
+            {
+              "ga": 28,
+              "gd": -18,
+              "gf": 10,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "sws-u19",
+              "w": 2
+            },
+            {
+              "ga": 44,
+              "gd": -41,
+              "gf": 3,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "shore-byrds-pelicans",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "K",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 22,
+              "gf": 28,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "htc-1",
+              "w": 5
+            },
+            {
+              "ga": 10,
+              "gd": 4,
+              "gf": 14,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "nova-field-hockey-xtreme",
+              "w": 4
+            },
+            {
+              "ga": 17,
+              "gd": 13,
+              "gf": 30,
+              "l": 2,
+              "pts": 9,
+              "t": 0,
+              "team": "typhoon-elite-u19",
+              "w": 3
+            },
+            {
+              "ga": 20,
+              "gd": -1,
+              "gf": 19,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "shore-byrds-parrotts",
+              "w": 2
+            },
+            {
+              "ga": 16,
+              "gd": -7,
+              "gf": 9,
+              "l": 4,
+              "pts": 3,
+              "t": 0,
+              "team": "washington-wolves-u19",
+              "w": 1
+            },
+            {
+              "ga": 33,
+              "gd": -31,
+              "gf": 2,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "hammers-blue-2",
+              "w": 0
+            }
+          ]
+        },
+        {
+          "name": "L",
+          "rows": [
+            {
+              "ga": 6,
+              "gd": 7,
+              "gf": 13,
+              "l": 0,
+              "pts": 12,
+              "t": 0,
+              "team": "majestx",
+              "w": 4
+            },
+            {
+              "ga": 8,
+              "gd": 4,
+              "gf": 12,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "htc-2",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": 3,
+              "gf": 12,
+              "l": 1,
+              "pts": 7,
+              "t": 1,
+              "team": "warhawks-u19",
+              "w": 2
+            },
+            {
+              "ga": 10,
+              "gd": -3,
+              "gf": 7,
+              "l": 3,
+              "pts": 3,
+              "t": 0,
+              "team": "u19-viper-gold",
+              "w": 1
+            },
+            {
+              "ga": 16,
+              "gd": -11,
+              "gf": 5,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "new-york-elite-u19",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19",
+      "teams": [
+        {
+          "club": null,
+          "key": "alpha-u19-white",
+          "name": "Alpha U19 White"
+        },
+        {
+          "club": null,
+          "key": "hammers-blue",
+          "name": "Hammers Blue"
+        },
+        {
+          "club": null,
+          "key": "hammers-blue-2",
+          "name": "Hammers Blue 2"
+        },
+        {
+          "club": null,
+          "key": "high-styx-stampede",
+          "name": "High Styx Stampede"
+        },
+        {
+          "club": null,
+          "key": "htc-1",
+          "name": "HTC 1"
+        },
+        {
+          "club": null,
+          "key": "htc-2",
+          "name": "HTC 2"
+        },
+        {
+          "club": null,
+          "key": "majestx",
+          "name": "Majestx"
+        },
+        {
+          "club": null,
+          "key": "new-york-elite-u19",
+          "name": "New York Elite U19"
+        },
+        {
+          "club": null,
+          "key": "nova-field-hockey-xtreme",
+          "name": "NoVa Field Hockey Xtreme"
+        },
+        {
+          "club": null,
+          "key": "pa-power-u19",
+          "name": "PA Power U19"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-parrotts",
+          "name": "Shore Byrds Parrotts"
+        },
+        {
+          "club": null,
+          "key": "shore-byrds-pelicans",
+          "name": "Shore Byrds Pelicans"
+        },
+        {
+          "club": null,
+          "key": "sws-u19",
+          "name": "SWS U19"
+        },
+        {
+          "club": null,
+          "key": "typhoon-elite-u19",
+          "name": "Typhoon Elite U19"
+        },
+        {
+          "club": null,
+          "key": "u19-viper-gold",
+          "name": "U19 Viper Gold"
+        },
+        {
+          "club": null,
+          "key": "warhawks-u19",
+          "name": "Warhawks U19"
+        },
+        {
+          "club": null,
+          "key": "washington-wolves-u19",
+          "name": "Washington Wolves U19"
+        }
+      ]
+    }
+  ],
+  "end": "2025-12-21",
+  "id": "nif-ocean-city-2025",
+  "kind": "national-event",
+  "name": "2025 National Indoor Festival, Ocean City",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "A National Indoor Festival: USA Field Hockey’s indoor event for club teams that is not a qualifier or a championship (each pool crowns a pool winner). Captured as an input to the national club rating only: no page of the site prints it."
+  ],
+  "organizer": "USA Field Hockey",
+  "place": "Ocean City, Md.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025110419290500278d26fd8bc434a",
+  "series": "nif-ocean-city",
+  "sources": [
+    {
+      "quote": "2025 National Indoor Festival | Ocean City Dec 20 - 21, 2025 Ocean City, MD",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h2025110419290500278d26fd8bc434a",
+      "what": "TourneyMachine’s results for the 2025 National Indoor Festival | Ocean City"
+    },
+    {
+      "quote": "Dec 20, 2025 - Dec 21, 2025 | Youth | Ocean City, MD, USA … Divisions & Pricing: U-10 Co-ed; U-12 Co-Ed; U-14 Co-Ed; U-14 Girls; U-16 Girls; U-19 Boys; U-19 Girls",
+      "url": "https://usafieldhockey.com/events/2025/december/19/nif-oc",
+      "what": "USA Field Hockey’s page for the 2025 National Indoor Festival, Ocean City (dates, venue and divisions)"
+    }
+  ],
+  "start": "2025-12-20",
+  "venue": "Roland E. Powell Convention Center"
+}

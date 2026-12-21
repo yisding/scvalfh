@@ -5,15 +5,17 @@ import { notFound } from 'next/navigation';
 import FestivalChrome from '../FestivalChrome';
 import FestivalGameList from '../FestivalGameList';
 import FestivalPoolTable from '../FestivalPoolTable';
+import NitqQualified from '../NitqQualified';
 import PlacementBracket from '../PlacementBracket';
 import { buildDivisionView } from '../division-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
-import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, placementNouns, type FestivalEventId } from '../../../lib/festival/festival';
+import { festivalInfo, festivalDivisionSlugs, getFestival, placementNouns, type FestivalKey } from '../../../lib/festival/festival';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { festivalModel } from '../festival-model';
+import { qualifiedByDivision } from '../qualify-view';
 
 /**
  * Shared by every event (DESIGN §37): app/festival/[division]/page.tsx and its /shootingstar twin render this with their
@@ -31,15 +33,15 @@ import { festivalModel } from '../festival-model';
  * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
  */
 
-export function divisionStaticParams(event: FestivalEventId): { division: string }[] {
+export function divisionStaticParams(event: FestivalKey): { division: string }[] {
   return HAS_FESTIVAL ? festivalDivisionSlugs(event).map((division) => ({ division })) : [];
 }
 
-export function divisionMetadata(event: FestivalEventId, division: string): Metadata {
+export function divisionMetadata(event: FestivalKey, division: string): Metadata {
   const view = HAS_FESTIVAL ? buildDivisionView(division, festivalModel(event)) : null;
   // No notFound() here: the page itself 404s (the club page's pattern).
   if (!view) return { title: 'Division not found' };
-  const info = FESTIVAL_EVENTS[event];
+  const info = festivalInfo(event);
   const title = `${view.name} at the ${info.short}`;
   const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? `${placementNouns(info).many}, ` : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
   return {
@@ -50,10 +52,12 @@ export function divisionMetadata(event: FestivalEventId, division: string): Meta
   };
 }
 
-export function DivisionPage({ event, division }: { event: FestivalEventId; division: string }) {
+export function DivisionPage({ event, division }: { event: FestivalKey; division: string }) {
   const m = festivalModel(event);
   const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
   if (!view) notFound();
+  // The NITQ's: this age group's teams gone on to the NIT (DESIGN §49.7).
+  const qualified = m.event.qualifying ? (qualifiedByDivision(m).find((d) => d.slug === view.slug) ?? null) : null;
 
   return (
     <div className="pb-section-lg">
@@ -76,6 +80,13 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
             <li>
               <a href="#bracket" className="sx-action">
                 {placementNouns(m.event).title}
+              </a>
+            </li>
+          ) : null}
+          {qualified ? (
+            <li>
+              <a href="#qualified" className="sx-action">
+                Qualified
               </a>
             </li>
           ) : null}
@@ -107,6 +118,14 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
               How ties are broken
             </Link>
           </p>
+        ) : m.event.tiebreak === 'points' ? (
+          <p className="sx-note">
+            In TourneyMachine’s order. The event’s club packet gives no points or tiebreak order, so teams level on
+            points share a rank (“=1”) here.{' '}
+            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+              About these tables
+            </Link>
+          </p>
         ) : (
           <p className="sx-note">
             In TourneyMachine’s order: points (3 for a win, 1 for a tie), then the head-to-head result, goal difference
@@ -135,6 +154,8 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
           ) : null}
         </section>
       ) : null}
+
+      {qualified ? <NitqQualified divisions={[qualified]} listUrl={m.event.qualifying!.listUrl} /> : null}
 
       <section aria-labelledby="schedule" className="sx-section">
         <SectionHeader id="schedule" kicker="Schedule" meta={`${plural(view.games, 'game')} · times ET`} />

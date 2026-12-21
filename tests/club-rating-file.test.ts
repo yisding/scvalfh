@@ -27,7 +27,7 @@ const ratingFile = (season: string): RatingFile =>
 describe('the rated games', () => {
   it('come from every listed event, scored, in the three age groups', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
-    expect(games.length).toBe(9818);
+    expect(games.length).toBe(10409);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(RATING_AGES).toContain(g.age);
@@ -77,6 +77,9 @@ describe('the club identity file', () => {
     expect(of('Next Level u16 Grey')).toBe('next-level-md');
     expect(of('U19 Saints Hockey Rocks')).toBe('saints-fhc');
     expect(of('AIM')).toBeNull();
+    // SFH plays eastern events, beside SF Hawks' own teams at the 2026 U-14 NIT (§55.2).
+    expect(of('SFH U14 Purple')).toBe('sfh');
+    expect(of('SF Hawks U14 COED')).toBe('sf-hawks');
   });
 
   it('ranks Rush Devils and Alpha/Empower as one line each, and Elevate/SURGE apart from both parents (§51.3)', () => {
@@ -148,6 +151,17 @@ describe('the forward-chain test (§53.1): each event predicted from the season�
     expect(poolChecks(results, 'indoor').hit).toBeGreaterThan(0.59);
   });
 
+  it('weighs the National Indoor Festivals so they cost the championships next to nothing (§55.3)', () => {
+    const without = games.filter((g) => g.role !== 'festival');
+    expect(without.length).toBeLessThan(games.length);
+    const champs = (gs: typeof games, season: string) => poolChecks(checkRating(gs, identity, season), 'championship');
+    for (const season of ['2024-25', '2025-26']) {
+      const [w, wo] = [champs(games, season), champs(without, season)];
+      expect(w.hit, season).toBeGreaterThan(wo.hit - 0.005);
+      expect(w.rmse, season).toBeLessThan(wo.rmse + 0.01);
+    }
+  });
+
   it('never predicts a game from itself or a later one: an event’s first day bounds what is fit', () => {
     const nit = games.filter((g) => g.event === 'nit-u16-2026');
     const first = nit.reduce((m, g) => (g.date < m ? g.date : m), nit[0]!.date);
@@ -199,6 +213,7 @@ describe('the rating files', () => {
     expect(f.priorSeason).toBe('2025-26');
     expect(f.events.sort()).toEqual([
       'national-hockey-festival-2026',
+      'nif-ocean-city-2026',
       'nitq-brighton-2027',
       'nitq-collegeville-2027',
       'nitq-ithaca-2027',

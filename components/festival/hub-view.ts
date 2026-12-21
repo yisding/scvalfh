@@ -1,5 +1,5 @@
 import { plural } from '../../lib/format';
-import { festivalResultsStamp, type FestivalClub } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalResultsStamp, type FestivalClub } from '../../lib/festival/festival';
 import {
   byDayAndSlot,
   clubHref,
@@ -7,7 +7,6 @@ import {
   finalsOf,
   gameRow,
   latestAndNext,
-  teamCard,
   type DayModel,
   type FestivalModel,
   type GameRowModel,
@@ -15,6 +14,7 @@ import {
   type TeamCardModel,
 } from './festival-model';
 import { clockET, dayKeyET, dayLabelET, stampWords } from './festival-time';
+import { cardOf } from './qualify-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
@@ -178,7 +178,7 @@ function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<S
     href: clubHref(club.slug, m.base),
     region: info?.regionLabel ?? club.region,
     site: info ? { name: info.name, href: info.href } : null,
-    teams: club.teamIds.map((id) => teamCard(m, id)),
+    teams: club.teamIds.map((id) => cardOf(m, id)),
   };
 }
 
@@ -205,7 +205,7 @@ export function buildHubView(m: FestivalModel, site: SiteClubLookup = siteClubIn
     fetchedAt,
     resultsUrl: tournament.resultsUrl,
     infoUrl: tournament.infoUrl,
-    cards: teams.map((t) => teamCard(m, t.id)),
+    cards: teams.map((t) => cardOf(m, t.id)),
     california: californiaGroups(m, site),
     latest: slotOf(latest),
     next: slotOf(next),
@@ -244,6 +244,8 @@ export function buildChrome(m: FestivalModel): FestivalChromeModel {
     resultsUrl: tournament.resultsUrl,
     complete: statusLine(m).complete,
     tabs: [
+      // An NITQ site's pages lead back to the season (DESIGN §49.8).
+      ...(m.event.site ? [{ id: 'season', href: FESTIVAL_EVENTS.nitq.base, label: 'All sites' }] : []),
       { id: 'overview', href: m.base, label: 'Overview' },
       { id: 'schedule', href: `${m.base}/schedule`, label: 'Schedule' },
       ...m.file.divisions.map((d) => ({ id: d.slug, href: divisionHref(d.slug, m.base), label: d.short })),

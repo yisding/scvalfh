@@ -5793,6 +5793,15 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
 - **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
   business, not a follower's.
 
+### 38.5 Winter Escape's schedule is posted, 2026-12-20
+
+Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." TourneyMachine has the Winter Escape's schedule
+(posted 2026-12-17, linked from Performance Sport Events' page), so §38.3 happens: `/winterescape` is an event of
+`lib/festival/events.ts` (§54), its registry entry here is gone, and `UPCOMING_EVENT_IDS` is `['sunshine']`. What the
+pre-event page said that the hub still says is in its "About these results": the organizers, the venue, the Open
+division's classes and five games, no pool winners, the Saturday showcase break, the college coaches' list. The
+Sunshine Showcase's schedule was not posted on 2026-12-20; its page is unchanged.
+
 ## 39. No live indicators on the season sites; gated ones on the tournament pages (2026-12-03)
 
 Owner decision, 2026-12-03, after the basketball site showed nine 7:00 and 7:30 PM games under "Live" with no score
@@ -7116,8 +7125,9 @@ and replaces README's "Players on club rosters alone are not people here" for vo
   school player as a former id (her pages follow her). One no roster lists any more keeps her record, its stints
   `gone`; a namesake who appears later on a team whose age group has no place for the class her pages give is
   somebody else, with an id of her own (her pages stay with the first).
-- **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball roster refresh runs it): the weekly
-  club roster check commits the copy alone, so the club people follow a refreshed copy at the next rebuild.
+- **Rebuilt with the registry**, whenever `pnpm build-players` runs (a volleyball refresh whose rosters or player
+  stats changed runs it): the weekly club roster check commits the copy alone, so the club people follow a refreshed
+  copy at the next rebuild.
 
 ### 47.2 Files filed under a club person
 
@@ -7279,8 +7289,9 @@ placement path and "If 1st in Pool E" lines are §35's; only the words differ. `
 (`placementNouns` in `lib/festival/events.ts`) makes the section, nav, link and metadata words "Crossovers", each game
 "1st v 1st crossover", and the division's summary `crossoversSummary` (components/festival/division-view.ts). Nothing
 says champion or finals: USA Field Hockey takes "the top 12 teams" to the NIT across all the qualifiers, and no source
-says how a qualifier's results count, so the pages do not guess. The home notice's "finals" line is the festival's
-only (`placementWord === 'finals'`).
+says how a qualifier's results count, so the pages do not guess. (Superseded for who qualifies by §49.7: USA
+Field Hockey's lists show 12 per age group per site.) The home notice's "finals" line is the festival's only
+(`placementWord === 'finals'`).
 
 ### 49.3 Rules
 
@@ -7326,6 +7337,107 @@ committed file and the same file with every game final and every crossover side 
 
 First-load JS is held to `standings` + 24 KB like the other events' (475–479 KB). The data files are 69 KB and 9 KB
 raw, small beside Shooting Star's.
+
+Re-measured 2026-12-20 with every game final, after §49.7 added "Qualified for the NIT" and "Last weekend" to the hub:
+`/nitq` 36.5 KB, so its line is 0.4 × (36.5 × 1.12 = 40.9 KB, rounded up); the largest division 31.2 KB, club 28.9 KB
+and team 18.9 KB stay under theirs.
+
+### 49.7 Who qualified, and last weekend's qualifier (2026-12-20)
+
+Owner ask, 2026-12-20: "For NITQ let's add the previous week's results to the page. Let's also make it more obvious
+which teams have qualified."
+
+**The rule.** USA Field Hockey's season page says only "Only the top 12 teams advance to the NIT", which §49.2 read as
+12 across all qualifiers. Its lists say otherwise: "2027 NIT Qualified Teams"
+(`usafieldhockey.com/events/2027/february/12/nit/qualified`, read 2026-12-20; it lists Collegeville alone so far) and
+the 2026 NIT's page before it name 12 teams per age group per site. At every site run in this event's format (six pools,
+then 1st v 1st, 2nd v 3rd both ways and 4th v 4th crossovers) the 12 were exactly each pool's winner and the winner of
+each 2nd v 3rd crossover: Collegeville's U-16 and U-19 (December 12-13, 2026) and Ithaca's (December 2025), checked
+name by name against the captures in `data/field-hockey/ranking-results/`. So `components/festival/qualify-view.ts`
+reads the crossovers that way, for an event with `qualifying` (lib/festival/events.ts; the NITQ alone):
+
+- a side of a 1st v 1st crossover is in as soon as it plays (named, or alone at 1st of a finished pool);
+- a 2nd v 3rd crossover's winner is in and its loser out; a level one went to a shoot-out TourneyMachine does not post,
+  so both stay open;
+- a side of a 4th v 4th crossover is out; and once a division's 12 places are taken, so is every team left (U-19's one
+  pool of four has no 4th v 4th crossover).
+
+**Where it shows.** A "Qualified for the NIT" section right under the hub's status line (each age group's teams, pool
+winners first, each with how: "1st in Pool A", "Won 2nd v 3rd crossover, 4–1 v FDL U19 White"; how many of its 12
+places are decided; USA Field Hockey's list linked, and the rule said in words), the same for one age group on its
+division page (`#qualified`, in its "On this page" row), a line on every team card ("Qualified for the NIT · …" in the
+win colour, or "Did not qualify for the NIT · …"), and an "NIT" row on the team page. The words carry the meaning; the
+colour repeats it. Until USA Field Hockey posts the site's list the section says the marks are unofficial. Nothing says
+"eliminated" or "champion" (§49.2).
+
+**Last weekend.** (Superseded by §49.8, which replaced it.) The hub printed the qualifier played the weekend before,
+Collegeville's, from a file built by hand out of its capture in `ranking-results/` and USA Field Hockey's list. Once
+every site is its own set of pages, that weekend is a site like any other.
+
+### 49.8 The season, weekend by weekend (2026-12-20)
+
+Owner ask, 2026-12-20: "So I want the NITQ page to continue to track the qualifiers through each weekend. Think through
+what the best way to display that would be. Don't be afraid to change anything existing."
+
+**Shape.** The 2026-27 season is fourteen qualifiers on six weekends, Dec 12 to Jan 18 (USA Field Hockey's "2026-27
+NITQ Host Locations" table, `NITQ_SEASON` in `lib/festival/nitq-season.ts`), each its own TourneyMachine tournament, up
+to four on one weekend. A family fan follows a team through one site, but the question the season asks is "who has
+gone on to the NIT so far", across sites. So:
+
+- **`/nitq` is the season hub** (`components/festival/pages/NitqSeasonPage.tsx`, view
+  `components/festival/nitq-season-view.ts`): a status line ("Weekend 2 of 6 · 2 of 14 sites played · 68 of 324 NIT
+  places decided"); the weekend under way, else the last one played ("This weekend" / "Last weekend"), then "Next",
+  each site a card with its venue, dates, status line, how many of each age group it has sent on, and links to its
+  results and schedule; "Qualified for the NIT", per age group (with the NIT's own dates) per site, every team that has
+  gone on, linked to its team page at its site, the site marked "Official" once USA Field Hockey lists it; the
+  California teams under the site they played; all fourteen sites in date order, those with no posted schedule
+  unlinked; About. What has started and finished is the files' game statuses, never the clock (§35).
+- **Each site is a festival-family tournament** at `/nitq/<site>` (`app/nitq/[site]/…`: hub, schedule, divisions,
+  clubs, club, team), keyed `nitq/<slug>` (`FestivalKey` in `lib/festival/festival.ts`). Its facts are the NITQ's with
+  its own base, title ("Indoor Qualifier: Ithaca"), tournament and venue (`nitqSiteEvent`, `lib/festival/events.ts`),
+  so §49.1 to §49.7 hold per site. Its chrome adds an "All sites" tab to `/nitq`. Only sites with a file get pages
+  (`dynamicParams = false`), so a site appears when its schedule is posted, with no code change.
+- **Old URLs** (`/nitq/schedule`, `/nitq/clubs/…`, `/nitq/teams/…`, `/nitq/u16`, `/nitq/u19`), which were Brighton's,
+  redirect permanently to Brighton's (`nitqLegacyRedirects`, next.config.ts).
+
+**Data.** `data/field-hockey/nitq.json` is now `{ sites: { <slug>: FestivalFile } }` (`NitqSeasonFileSchema`,
+`lib/festival/nitq-schema.ts`: each key a registry site, its first day the registry's, no tournament twice).
+`scripts/fetch-nitq.ts` (`pnpm fetch-nitq`) reads each site playing within a fortnight of today: a site new to the file
+is found in TourneyMachine's search (customer USA Field Hockey, the site's first day and town), then read from its
+HTML pages as §49.1, the venue named by the registry or else by the tournament's title ("2026 Ithaca College NITQ").
+A site that cannot be read keeps its committed entry and fails the run after the rest are written. `fetch-festival`
+refuses `--event nitq`. Team slugs are made unique across the season at load (a later site's colliding slug takes
+`-<site>`), since the follow list keys off a slug alone. All sites share one curated clubs file.
+
+**USA Field Hockey's lists.** `data/field-hockey/nitq-qualified.json` (`NitqOfficialFileSchema`) is its "NIT Qualified
+Teams" page, read by `pnpm fetch-nitq --official` (`lib/sources/usafh-nit-qualified.ts`; DATA-SOURCES §1.16j): per site
+and age group, the heading, the tournament its Results link opens, and the names as printed. A list is tied to a site
+by that tournament and to teams by their words (`nitqNameWords`: lower case, no "U16"/"U19", no punctuation, sorted);
+when every name hits exactly one team, the list overrides §49.7's reading for that division (`withOfficial`,
+`components/festival/qualify-view.ts`) and the marks say "Official". `tests/nitq-qualify.test.ts` holds the rule to
+every list committed, so a site played to another format shows in the refresh's copy check.
+
+**Following.** One list for the season (`scvalfh.nitqTeams`, `<html data-nitq-follow>`). Each site's layout ships its
+own teams' marks; the season hub ships marks for the teams it names. A site hub's "Your teams" empty state is hidden
+per followed slug (`emptyBySlug`, `components/festival/follow-css.ts`), not by the attribute alone, since a team
+followed at another site is not one of this site's. No page-load sync runs for the NITQ (shipping every slug would
+cost more than the stamp it would correct).
+
+**Refresh.** `.github/workflows/update-data-nitq.yml` runs every 10 minutes through each site's game days (14:00 to
+01:59 UTC on the season's Saturdays, Sundays and Monday Jan 18), reading only when a playing site's version stamp
+moved, and daily at 11:17 UTC through December and January to find newly posted sites and read USA Field Hockey's
+lists. It runs the file tests before committing, and the page and qualify tests as a non-blocking copy check.
+
+**Budgets.** By §49.6's rule, each site line now holds the largest page of its kind across the posted sites,
+re-measured 2026-12-20 with four sites (Ithaca's, 88 of 96 games final, the largest but for the club page): site hub
+32.8 KB (0.4 ×), schedule 27.7 (0.3 ×), clubs 22.5 (0.3 ×, up from 0.2), division 31.9 (0.4 ×, up from 0.3), club
+28.8 (0.3 ×), team 18.8 (0.2 ×). The season hub grows with every team qualified: 25.9 KB with 68 of 324 places
+decided, and about 31.7 KB projected for a full season (Brighton's results copied to all fourteen sites add 5.8 KB of
+gzip to the page's markup), so 0.4 × (`NITQ_SEASON_HUB`). First-load JS of the six routes stays at `standings` + 24 KB
+(475.6–478.8 KB).
+
+**Surfacing.** The home notice spans the season ("National Indoor Tournament Qualifiers", "14 sites · Dec 12–Jan 18")
+and links `/nitq`; the More sheet row reads "Indoor qualifiers". A club page links each site its teams played.
 
 ## 50. Regional Club Championships kept for a national rating (2026-12-19)
 
@@ -7748,7 +7860,7 @@ Shooting Star, the 2025 Winter Escape, the 2025 Region 7 U-16 and Region 8N U-14
 results), Region 5's 2025 U-19 sheet (one PDF, not read) and The Training Center's 2026 qualifier. 87 new team names
 needed a hand tie (`club-identity.json`), and Cal Cup 2025's "SoCal Whipits" one more: 23 new clubs, prefixes for spellings ("HHFHC" is Hartford Havoc, "Rye
 Academy" Rye FHA, "W C EAGLES"), and 19 names left out for want of a source ("Elite", "Thunder", "Storm"). Brighton's and Ithaca's 2026-27 qualifiers
-(December 19-20) then added 167 games, to 9,818. Ithaca's U-19 had "Surge Orange" and "Surge Black", and both are
+(December 19-20) then added 167 games. Ithaca's U-19 had "Surge Orange" and "Surge Black", and both are
 Electric Surge's colors (USA Field Hockey's 2016 U-14 NIT team list prints "Electric Surge Black" and "Electric Surge
 Orange"), so "Surge Orange", one of the 19 until then, is tied too. "SI Huskies" and "Stampede U19 Black" are left out.
 
@@ -7773,3 +7885,222 @@ much on showcases and indoor), so they stay.
 
 So the rating picks about three championship winners in four. A quarter of decisive championship games go against
 the better-rated team, many by a goal; more data has moved that by half a point, not five.
+
+## 54. NFHCA Winter Escape Showcase (2026-12-20)
+
+Owner ask, 2026-12-20: "Create a PR for the Winter Escape update." The NFHCA Winter Escape Showcase (Jan 15–17, 2027,
+Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance Sport Events) posted its schedule on TourneyMachine
+on 2026-12-17: 136 teams and 340 games in an Open 11v11 division and 7v7 divisions for U10, U12 and U14. It leaves
+§38's pre-event page (§38.5) and joins the `/festival` family as a fourth event under `/winterescape`, read from
+TourneyMachine's HTML pages as §49's `/nitq` is. §35, §37 and §49.1 hold for it except where this section says
+otherwise. Five California teams play, all in the Open division: HTC CA and HTC CA 2, Myto, RUSH Devils and NorCal
+Wolves (a NorCal Impact team).
+
+### 54.1 What the pages source learned
+
+`lib/sources/tourneymachine-pages.ts` and `lib/sources/tourneymachine.ts` (DATA-SOURCES §1.16i):
+
+- **Divisions left out.** The tournament page lists three showcases beside the four divisions (GK/Shooter Showcase,
+  READY2PLAY, UCS): sessions for individual players. `skipDivisions` now applies to the pages source too, and
+  `scripts/fetch-festival.ts` does not fetch their pages. A division's key is still its place in the page's full list
+  (Open 2, U10 4, U12 5, U14 6). A division added or removed before another would move that key; nothing outside one
+  read depends on it (URLs use slugs, and the committed file's games are matched by division slug and game number).
+- **"OPEN Division".** No age in the name: `divisionLabels` gives it slug `open` and short "Open", after the aged
+  divisions and before adults.
+- **Fields by letter.** "Boombah Sports Complex - A1": `tmPageField` gives id `field-a1`, name "Field A1" and a
+  number that orders A1…C4 (letter × 100 + number); "Legacy Center - Field 1" reads as before.
+- **Pool places without "Pool".** "A 1st Place" is Pool A's 1st.
+- **A side fed by another game.** "Bracket Winner B1" and "Bracket Loser B1" (U12's B21 and B22). The schema's side
+  gains `from: { game, outcome: 'winner' | 'loser' }`: a placement side has exactly one origin, a pool place
+  (`source`), another placement game of its division (`from`) or, below, words alone (`labelOnly`). Once the staff
+  name the team, the committed file's `from` is kept, as its `source` is (§49.1).
+- **Stand-in entries.** U10's pool table lists "U10 1st Place*" and "U12 5th Place*" as if they were teams, with one
+  game, P11, between them. An entry pair that each play only that game and are both named as a place (or, on a later
+  read, whose game the committed file already holds as such) is taken out of the pool and the teams, and the game is
+  a placement game on the next free row of the first bracket column. "U10 1st Place" in a one-pool division is that
+  pool's 1st (`source`); "U12 5th Place" names no pool of this division and U12 has two, so the side is
+  `labelOnly: true`: the pages print TourneyMachine's words and claim nothing more. If the entry is later renamed to
+  a team of the division, the side takes that team.
+
+### 54.2 Placement games, not finals or crossovers
+
+`placementWord: 'placement'` (`placementNouns`: "Placement games", "placement game"). The club packet says only that
+"7v7 will be awarded medals", not which games decide them, so nothing is called a final, a title or a champion.
+
+- A game's label is what feeds it: "1st v 4th", "Winners of B1 and B2", "Losers of B1 and B2", "1st v U12 5th Place"
+  (`finalLabel`). A fed side reads "Winner of B1" until TourneyMachine names the team; the pages do not read the
+  feeder's score ahead of it.
+- The division's summary (`placementSummary`, components/festival/division-view.ts) says the pairings in words, pool
+  by pool as TourneyMachine has them (U12: "Pool A: 1st v 4th and 2nd v 3rd. Pool B: 1st v 2nd and 3rd v 4th. Then
+  B21 (winners of B1 and B2) and B22 (losers of B1 and B2)."; U14: Pools B and C by place, "Pool A has no placement
+  games"; U10's P11 with TourneyMachine's words for its other side), then the packet's sentence.
+- The bracket's columns are titled by the pools that feed them, following `from` back to the pools (`sourcePools`);
+  two pools that no game pairs read "Pools A and B", not "Pool A v Pool B".
+- A team's placement path (§35) reads "If 2nd in Pool A: plays Pool A 3rd", and a pool no placement game is fed from
+  says its pool games are the whole schedule.
+
+### 54.3 The Open division, and no tiebreak claimed
+
+The Open division is pool play alone: 12 pools of 8 or 10, each team playing five games inside its pool, so a pool is
+not a round robin. The division page says so, with the packet's "does NOT recognize pool winners for the 11 vs 11 age
+divisions": "No placement games in this division, and the showcase recognizes no pool winners in 11v11. Each team
+plays 5 games, all against teams of its own pool, so not every team of a pool meets."
+
+The packet states no points system and no tiebreak order. `tiebreak: 'points'` is new: tables stay in TourneyMachine's
+order with its points column, two neighbours level on points share a rank ("=1"), and the pages name no rule that
+would separate them (no "3 points for a win", no goal difference order, no head-to-head or shoot-out). A placement
+side fed by a shared rank stays open until TourneyMachine names the team; the path says the order is the one the
+event staff post.
+
+The packet says nothing of a placement game level at the end either, so `placementTie: 'unstated'` (the other three
+events' rules send one to a shoot-out, `'shoot-out'`): a level final score shows as it is, with no winner and without
+the other events' "Tied — shoot-out" note, and a side that game feeds stays its slot ("Winner of B1") until
+TourneyMachine names the team (review of PR #392).
+
+**Between two rounds of placement games** (review of PR #392). U12's B21 and B22 are fed by B1 and B2 (`from`). A
+team's placement path lists them under the game that feeds them, each with its condition and no score read ahead:
+"Then B21 with a win (Sun 10:00 AM ET · Field C1) or B22 with a loss (Sun 10:00 AM ET · Field C2)"; once
+TourneyMachine names the team in one, "Then plays …". After B1 is final and before B21 names its teams, the team has
+no next game on the schedule, yet its schedule is not over: `TeamCardModel.fedAhead` ('B1') makes the card's and the
+team page's Next line "A placement game, set by its result in B1", not "No more games on the schedule". Once the
+feeding game is decided only the team's own outcome counts; a level one keeps both.
+
+Games are "55 minute games (2 x 25 min halves)" (`statedGameMinutes` and `scheduleGameMinutes` 55). One venue, so a
+game row shows its field alone ("Field B3"). Saturday's 2 to 4 PM showcase break is said in "About these results";
+only 7v7 games are listed in it.
+
+### 54.4 Routes, surfacing, following
+
+The six routes under `/winterescape` (divisions `u10`, `u12`, `u14`, `open`), prerendered and in every registry as
+§37.2; `app/winterescape/page.tsx` renders `HubPage` where it rendered `UpcomingEventPage`, so the URL holds. The More
+sheet's "Winter Escape" row stays. A home notice ("NFHCA Winter Escape Showcase", "Sanford, Fla. · Jan 15–17", "Results
+and pool tables") comes after the other three, with its own over-stamp (`<html data-wes-over>`). The hub's California
+section lists NorCal Wolves under Northern California and HTC CA, Myto and RUSH Devils under Southern California; the
+site's club pages for NorCal Impact, HTC and Myto link "At the NFHCA Winter Escape Showcase" (HTC's two, California
+first). RUSH Devils is a joint squad (§51.3), so it links no site club. Follows: key `scvalfh.winterEscapeTeams`,
+`<html data-wes-follow>`, restamp `__sxWes`. The head script with the fourth row is 950 B, over its 896 B line; the
+line is re-set by its own rule (measure × 1.12, rounded up to 128 B) to 1,088 B.
+
+Clubs (`data/field-hockey/winterescape-clubs.json`): 75 curated, 68 of them carried from the other events' files with
+their evidence where the match prefix fits these team names (the organizer and the name strings are Shooting Star's);
+Myto, RUSH Devils, Next Level (PA) and Pine Tree Premier are new, with quotes (DATA-SOURCES §1.16i). Shooting Star's
+Next Level is the Maryland club and is not carried: USA Field Hockey lists "Next Level (PA)" at Lancaster, Pa.
+
+### 54.5 Refresh
+
+`.github/workflows/update-data-winterescape.yml`, §49.5's job with `--event winterescape`, the event's tests
+(`tests/winterescape-file.test.ts`) and copy check (`tests/ui/winterescape-pages.test.ts`), window Jan 15–17 Eastern.
+Games start on the hour and are scheduled as 55 minutes, so the derived runs are every 10 minutes (:07 to :57) from
+the first slot's end until about an hour after the day's last, with one catch-up a day. The earliest run is 14:07
+UTC, so UTC hour 13 (the NCVA refresh's) is untouched and `cronClearHoursUtc` is empty. Five page reads a refresh,
+the Open division's about 1.1 MB. The frozen slots are `tests/fixtures/winterescape/slots-2027.json`. The job fires
+only once the file is on `main`.
+
+### 54.6 Budgets
+
+By §37.7's rule (measured × 1.12 over the `schedule` baseline, 117.6 KB, rounded up to 0.1), from the larger of the
+committed file and the same file with all 340 games final and every placement side named, built 2026-12-20:
+
+| Page (HTML gzip) | Committed | All final | Limit (multiplier) |
+|---|---|---|---|
+| `/winterescape` | 49.1 KB | 51.5 KB | 0.5 × |
+| `/winterescape/schedule` | 60.2 KB | 66.1 KB | 0.7 × |
+| `/winterescape/clubs` | 34.9 KB | 35.5 KB | 0.4 × |
+| Largest division (Open) | 62.1 KB | 66.1 KB | 0.7 × |
+| Largest club (Key Biscayne) | 33.3 KB | 35.7 KB | 0.4 × |
+| Largest team | 22.9 KB | 23.3 KB | 0.3 × |
+
+First-load JS is held to `standings` + 24 KB like the other events' (476–479 KB). The data files are 281 KB and 77 KB
+raw: the game file is the largest of the four events' after Shooting Star's, the Open division's 265 pool games being
+most of it.
+
+**The vinext server's memory cache.** The event's 233 pages (466 `.html` and `.rsc` files, 57,204,546 bytes) took
+`dist/server/prerendered-routes` from 763,620,234 to 820,824,780 bytes, past `cacheMaxMemorySize`'s 768 MB
+(805,306,368 bytes): `vinext start` evicted the earliest-seeded routes while seeding, and the pull request's vinext
+smoke answered `x-nextjs-cache: MISS` for 619 pages (`/schedule`, the JV game pages, the festival's club pages). The
+setting had not been measured since 2026-10-06 (367,917,653 bytes) and was at 0.95 × before this change. By its own
+rule in `next.config.ts` (at least 2 × the folder, rounded up to a multiple of 128 MB) it is now **1,664 MB**
+(1,744,830,464 bytes, 2.13 ×).
+
+## 55. The National Indoor Festivals in the club rating (2026-12-20)
+
+Owner asks, 2026-12-20: "Should we add the NIF OC to our club rankings algorithm?", then, after the answer (neutral on
+the forward-chain test, but it fills a thin 2026-27 and is USA Field Hockey's own event): "Ok let's add both the NIF and
+the NIF OC." USA Field Hockey's National Indoor Festivals, February's in Virginia Beach (NIF) and since December 2025
+a second in Ocean City, Md. (NIF OC), are now rating inputs, captured like the qualifiers (DATA-SOURCES §1.16k,
+`scripts/lib/nif-editions.ts`). §51.1 had left out "indoor events other than USA Field Hockey's"; the festivals are
+USA Field Hockey's, and they were missing only because nobody had captured them. No page shows the rating still.
+(`data/field-hockey/club-events.json` leaves the festivals out of the NorCal club calendar for its own reason, no
+Northern California club lists them; that stays.)
+
+### 55.1 What is rated
+
+The 2025 and 2026 NIF and the 2025 and 2026 NIF OC: 591 games in the girls' divisions, every division captured. Rated:
+U-16 and U-19 at all four, and U-14 only where TourneyMachine names it girls (the 2025 NIF's "Girls U-14", the 2026
+NIF OC's "U-14 Girls"). Each event
+offered a U-14 Co-Ed beside U-14 Girls; the 2026 NIF and the 2025 NIF OC print one "U14", and the 2026 NIF's holds
+teams from the 2025 NIF's co-ed U-14, so neither is rated (co-ed play is left out, §51.1). U-10 and U-12 are co-ed and
+never rated. The 2026 NIF OC (Dec. 19-20) was captured on 2026-12-21, once all 201 of its games were scored.
+
+### 55.2 The teams' clubs
+
+Tied by hand as §53.6's were (`club-identity.json`, checked 2026-12-20), most by the clubs' existing prefixes. New:
+
+- **Clubs** seen nowhere else, each with every age group under one name: Delaware Surge ("Delaware Surge Kona",
+  "… U16 Pipeline"; never Electric Surge's or Elevate/SURGE's "Surge"), RAM, CFHC, Beastie Elite, Steel FHC and
+  Sistas with Stix. None is in USA Field Hockey's December 2026 rankings, so none has a state.
+- **SFH is not SF Hawks.** The prefix "sfh" was San Francisco Hawks'; it is now a club of its own. Shooting Star's
+  club file (`shootingstar-clubs.json`) already kept "SFH" apart as a club outside California, and its teams play
+  eastern events: "SFH U14 Purple" and "SFH U14 Orange" at the 2026 U-14 NIT in Manheim, Pa., where SF Hawks played as
+  "SF Hawks U14 COED"; "SFH U16" at Shooting Star 2026 and the Millersville qualifier; three teams at the Ocean City
+  festivals. Those three earlier names (2025-26 and 2026-27 games) leave SF Hawks' rating; the 2025-26 championships
+  check went from 74.3% to 74.5% of winners with it.
+- **A prefix** "paac" for PA Accelerated: USA Field Hockey's 2021-22 qualifier assignments list "PAAC TOUGH" under the
+  club PA Accelerated.
+- **`teams` entries**: "Little FireStyx" and "… II" (Firestyx's U-14; Firestyx plays every other age group at the same
+  festival), "Xtremee" (NoVa Field Hockey Xtreme, whose U-16 team at the same festival is "Xtreme"), Summit's "U16 Monroe", "U16 Madison" and "U19 Kinsman" (its 2025 NIF teams were "Summit Monroe",
+  "Summit Madison" and "Summit Kinsman"), "Nova Extreme" (NoVa Field Hockey Xtreme) and "Hammer U16 Blue" (Hammers).
+- **Left out**, with why: "Hockey Rocks" and "Hockey Rocks Gold" (Saints FHC plays as "Saints Hockey Rocks", in the
+  same division as "Hockey Rocks", and no page says whether the bare name is Saints'), "STORM U16" and "STORM U19"
+  (as §53.6's "Storm"), "Rebels U16".
+
+Of the 2,024 team names the rating already read, only the three SFH names changed club (each checked against the file
+before).
+
+### 55.3 A festival's weight
+
+At an indoor game's weight (1, §53.2) the festivals cost the forward-chain test (§53.1) about a point of 2025-26
+championship winners: almost all of it from the 2026 NIF, played two months before the regionals. The 2025 NIF and the
+2025 NIF OC alone moved nothing. A festival is where clubs bring their second and third teams ("HTC 3", "Hammers Blue
+2"); its own games are the hardest the rating predicts (about half their winners), and at full weight they move a
+club's program, which its championship side shares (§53.3). So festivals are a role of their own, `festival`, with
+`festivalWeight` (`scripts/lib/club-rating/model.ts`), and the check reports them apart.
+
+| Festival games' weight | 2024-25 championships | 2025-26 championships | 2025-26 showcases | 2026-27 showcases | Every outdoor game |
+|---|---|---|---|---|---|
+| Not rated (before) | 71.4% (2.456) | 74.5% (2.305) | 62.5% (2.736) | 68.5% (2.555) | 68.5% (2.549) |
+| 0 | 71.3% (2.454) | 74.5% (2.304) | 62.6% (2.743) | 68.5% (2.557) | 68.5% (2.552) |
+| **0.25, as built** | **71.5% (2.453)** | **74.5% (2.307)** | **62.7% (2.740)** | **68.5% (2.557)** | **68.5% (2.551)** |
+| 0.5 | 71.1% (2.459) | 74.0% (2.314) | 62.8% (2.741) | 68.5% (2.558) | 68.4% (2.554) |
+| 1 (an indoor game's) | 71.1% (2.463) | 73.6% (2.321) | 62.5% (2.741) | 68.2% (2.560) | 68.1% (2.556) |
+
+Winners picked (margin error in goals), measured on 2026-12-21 with all four festivals and the SFH split (55.2). "Every
+outdoor game" pools the championship and showcase lines of all three seasons. "Not rated" and 0 differ only in which games the check can predict: at 0 a
+club the festivals alone had shown counts as known, so its later games are predicted too. 0.25 is within a fifth of a
+point of leaving the festivals out on every outdoor line, and keeps their games in the fit. `tests/club-rating-file.test.ts` holds the
+championships within half a point and a hundredth of a goal of leaving them out.
+
+### 55.4 What the festivals add
+
+Clubs USA Field Hockey ranks but the rating saw seldom (Delaware Surge, RAM and the Virginia and Maryland clubs whose
+indoor season is the festivals), and, from the December festival in Ocean City, games early in a season that has few
+(2026-27 had the Thanksgiving showcases and the first qualifiers alone; the 2026 NIF OC adds 128 games). Their own
+games are predicted at 56% (2024-25), 51% (2025-26) and 54% (2026-27, the NIF OC) of winners; the check prints them as
+`festival`.
+
+### 55.5 Adding a festival
+
+Once one has finished: a line in `scripts/lib/nif-editions.ts` (its TourneyMachine id, from USA Field Hockey's event
+page; its girls' divisions, U-14 only where TourneyMachine names it girls), `pnpm fetch-past-results --set ranking
+--edition <id>`, its new team names tied (`tests/club-rating-file.test.ts` lists them), `pnpm build-club-rating` for
+each season it changes, and the rated-game count in that test.

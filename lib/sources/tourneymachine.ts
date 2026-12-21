@@ -230,8 +230,10 @@ export function zoneOffset(local: string, zone: string): string {
 interface DivisionFacts {
   key: number;
   name: string;
-  /** The age in its name (U-14 → 14); null for an adult division. */
+  /** The age in its name (U-14 → 14); null for an adult or an open division. */
   age: number | null;
+  /** Named "Open" with no age: the NFHCA Winter Escape's "OPEN Division" (the classes of 2027 to 2030, DESIGN §54). */
+  open: boolean;
   format: FestivalDivision['format'];
   coed: boolean;
 }
@@ -246,11 +248,13 @@ function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['
   if (format === null || !(named ? ['11v11', '7v7'] : ['11v11', '7v7', 'Indoor']).includes(format)) {
     throw new Error(`tourneymachine: division ${key} (${name}) names no 11v11 or 7v7 format`);
   }
-  if (!age && !/\badult/i.test(name)) throw new Error(`tourneymachine: division ${key} (${name}) names no age group`);
+  const open = !age && /\bopen\b/i.test(name);
+  if (!age && !open && !/\badult/i.test(name)) throw new Error(`tourneymachine: division ${key} (${name}) names no age group`);
   return {
     key,
     name,
     age: age ? Number(age[1]) : null,
+    open,
     format: format as DivisionFacts['format'],
     coed: /\bco-?ed\b/i.test(name),
   };
@@ -260,29 +264,32 @@ function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['
 const qualifier = (d: DivisionFacts): { slug: string; label: string } =>
   d.coed ? { slug: 'coed', label: 'Co-Ed' } : { slug: d.format.toLowerCase(), label: d.format };
 
-/** Display order: youngest first and adults last; within an age, Co-Ed, then 7v7, then 11v11. */
+/** Display order: youngest first, then an open division, and adults last; within an age, Co-Ed, then 7v7, then 11v11. */
 function byDivisionOrder(a: DivisionFacts, b: DivisionFacts): number {
   const rank = (d: DivisionFacts) => (d.coed ? 0 : d.format === '7v7' ? 1 : 2);
-  return (a.age ?? Infinity) - (b.age ?? Infinity) || rank(a) - rank(b) || a.key - b.key;
+  const age = (d: DivisionFacts) => d.age ?? (d.open ? 1_000 : Infinity);
+  // Two adult divisions are level on age: Infinity less Infinity is NaN, so the tie is said outright.
+  return (age(a) === age(b) ? 0 : age(a) - age(b)) || rank(a) - rank(b) || a.key - b.key;
 }
 
 /**
  * Each division's slug and short label, deterministically from the feed's names: 'u16' and 'U16' when the age group
  * has one division, 'u14-coed' / 'U14 Co-Ed', 'u14-7v7' / 'U14 7v7' and 'u14-11v11' / 'U14 11v11' when it has
- * several, 'adult' / 'Adult'. Returned in display order.
+ * several, 'adult' / 'Adult', 'open' / 'Open'. Returned in display order.
  */
 export function divisionLabels(
   divisions: ReadonlyArray<{ key: number; name: string }>,
   defaultFormat: DivisionFacts['format'] | null = null,
 ): Array<DivisionFacts & { slug: string; short: string }> {
   const facts = divisions.map((d) => divisionFacts(d.key, d.name, defaultFormat)).sort(byDivisionOrder);
-  const perAge = new Map<number | null, number>();
-  for (const d of facts) perAge.set(d.age, (perAge.get(d.age) ?? 0) + 1);
+  const group = (d: DivisionFacts) => d.age ?? (d.open ? 'open' : 'adult');
+  const perAge = new Map<number | string, number>();
+  for (const d of facts) perAge.set(group(d), (perAge.get(group(d)) ?? 0) + 1);
   const taken = new Set<string>();
   return facts.map((d) => {
-    const base = d.age === null ? 'adult' : `u${d.age}`;
-    const shortBase = d.age === null ? 'Adult' : `U${d.age}`;
-    const shared = (perAge.get(d.age) ?? 0) > 1;
+    const base = d.age === null ? (d.open ? 'open' : 'adult') : `u${d.age}`;
+    const shortBase = d.age === null ? (d.open ? 'Open' : 'Adult') : `U${d.age}`;
+    const shared = (perAge.get(group(d)) ?? 0) > 1;
     const q = qualifier(d);
     return {
       ...d,

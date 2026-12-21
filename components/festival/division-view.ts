@@ -1,10 +1,13 @@
 import { listWords, plural } from '../../lib/format';
+import type { FestivalDivision } from '../../lib/festival/festival';
 import {
   bracketColumns,
   byDayAndSlot,
+  finalLabel,
   finalsOf,
   gameRow,
   poolTable,
+  sourcePools,
   type BracketColumnModel,
   type DayModel,
   type FestivalModel,
@@ -79,8 +82,10 @@ export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewM
         ? null
         : m.event.placementWord === 'crossovers'
           ? crossoversSummary(columns)
-          : finalsSummary(columns, division.pools.map((p) => p.name)),
-    poolsOnlyNote: columns.length > 0 ? null : poolsOnlyNote(m, division.pools.length, games),
+          : m.event.placementWord === 'placement'
+            ? placementSummary(m, division)
+            : finalsSummary(columns, division.pools.map((p) => p.name)),
+    poolsOnlyNote: columns.length > 0 ? null : poolsOnlyNote(m, division, games),
     bracketUrl: division.bracketUrl,
     days: byDayAndSlot(games, (g) => gameRow(m, g)),
   };
@@ -92,7 +97,9 @@ export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewM
  * will be recognized by the Shooting Star staff" (DESIGN §37). Crossover games, where a division has them, are said
  * to count in neither table.
  */
-function poolsOnlyNote(m: FestivalModel, pools: number, games: readonly { kind: string }[]): string {
+function poolsOnlyNote(m: FestivalModel, division: FestivalDivision, games: readonly { kind: string }[]): string {
+  const pools = division.pools.length;
+  if (m.event.id === 'winterescape') return poolsOnlyShowcaseNote(m, division);
   const crossovers = games.filter((g) => g.kind === 'crossover').length;
   const cross =
     crossovers === 0
@@ -107,11 +114,67 @@ function poolsOnlyNote(m: FestivalModel, pools: number, games: readonly { kind: 
 }
 
 /**
+ * The Winter Escape's Open division (DESIGN §54): pool games only, and its club packet says "NFHCA Winter Escape does
+ * NOT recognize pool winners for the 11 vs 11 age divisions". A pool there is a group of eight or ten of which each
+ * team meets five ("Team Game Guarantee: 5 games"), so the count is said from the file when every team has the same.
+ */
+function poolsOnlyShowcaseNote(m: FestivalModel, division: FestivalDivision): string {
+  const counts = new Set(
+    division.pools.flatMap((p) => p.teamIds.map((id) => (m.gamesOfPool.get(p.id) ?? []).filter((g) => g.sides.some((s) => s.teamId === id)).length)),
+  );
+  const [each] = counts;
+  const largest = Math.max(...division.pools.map((p) => p.teamIds.length));
+  const games =
+    counts.size === 1 && each !== undefined && each > 0
+      ? ` Each team plays ${plural(each, 'game')}, all against teams of its own pool${largest - 1 > each ? ', so not every team of a pool meets' : ''}.`
+      : '';
+  return `No placement games in this division, and the showcase recognizes no pool winners in 11v11.${games}`;
+}
+
+/**
+ * The Winter Escape's 7v7 placement games in words (DESIGN §54), from the pairings alone: which pool places meet, pool
+ * by pool or pair of pools, then the games fed by other games' winners and losers, then the pools that feed none. The
+ * club packet says only "7v7 will be awarded medals", so no game is called a final and nothing is said of a tie.
+ */
+export function placementSummary(m: FestivalModel, division: FestivalDivision): string {
+  const games = [...(m.placementOfDivision.get(division.key) ?? [])].sort(
+    (a, b) => (a.layout?.column ?? 0) - (b.layout?.column ?? 0) || (a.layout?.row ?? 0) - (b.layout?.row ?? 0) || a.key - b.key,
+  );
+  const order = division.pools.map((p) => p.id);
+  const name = (id: string) => m.poolById.get(id)!.name;
+  const fed = games.filter((g) => g.sides.some((s) => s.from));
+  /** 'Pool A' or 'Pool B v Pool C' → its games' labels, in the drawing's order. */
+  const groups = new Map<string, string[]>();
+  for (const g of games) {
+    if (fed.includes(g)) continue;
+    const pools = [...new Set(g.sides.map((s) => s.source?.poolId).filter((id): id is string => !!id))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    const title = pools.map(name).join(' v ') || 'Other games';
+    groups.set(title, [...(groups.get(title) ?? []), finalLabel(g, 'placement')]);
+  }
+  const parts = ['After pool play, teams meet by pool place.'];
+  for (const [title, labels] of groups) parts.push(`${title}: ${listWords(labels)}.`);
+  // A side TourneyMachine names with words alone ("U12 5th Place" in U10's P11): said as its, with no pool claimed.
+  for (const g of games) {
+    for (const s of g.sides) if (s.labelOnly) parts.push(`TourneyMachine names the other side of ${g.number} “${s.label}”, with no pool or team.`);
+  }
+  if (fed.length > 0) {
+    const lower = (label: string) => label.charAt(0).toLowerCase() + label.slice(1);
+    parts.push(`Then ${listWords(fed.map((g) => `${g.number} (${lower(finalLabel(g, 'placement'))})`))}.`);
+  }
+  const feeding = new Set(games.flatMap((g) => sourcePools(m, g)));
+  const none = division.pools.filter((p) => !feeding.has(p.id)).map((p) => p.name);
+  if (none.length === 1) parts.push(`${none[0]} has no placement games.`);
+  if (none.length > 1) parts.push(`Pools ${listWords(none.map((n) => n.replace(/^Pool /, '')))} have no placement games.`);
+  parts.push('The event’s club packet says 7v7 “will be awarded medals”, and not which games decide them.');
+  return parts.join(' ');
+}
+
+/**
  * The NITQ's crossovers in words (DESIGN §49), from the pairings and USA Field Hockey's indoor regulations: after pool
  * play, paired pools meet by place as TourneyMachine draws them ("Pools A and F Crossovers": 1st v 1st, 2nd v 3rd,
  * 3rd v 2nd, 4th v 4th), and "in the event of a tie during crossover competition, the teams will go directly to the
- * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion or of which teams go on to
- * the NIT: USA Field Hockey takes its top 12 across all the qualifiers, and no source says how.
+ * designated court and compete in a shoot-out" (D.b.viii). Nothing is said of a champion; which teams go on to the
+ * NIT is the page's "Qualified for the NIT" section (components/festival/qualify-view.ts, DESIGN §49.7).
  */
 export function crossoversSummary(columns: readonly BracketColumnModel[]): string {
   // A2 v F3 and F2 v A3 both read "2nd v 3rd": said once, "both ways".
